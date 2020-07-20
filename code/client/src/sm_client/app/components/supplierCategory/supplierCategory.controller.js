@@ -1,4 +1,4 @@
-// LINT_TAG 3C734F434924628843E333FB8DFCFF92F26FB8173CFB8F4DE786D3F5ACD529C8
+// LINT_TAG 1F0EF16128B91A3E42901850A92E08598AA3FE20FF481BA5FE3E80EBE79C6CA5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8,7 +8,7 @@ import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm.controller
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 
 class SupplierCategoryController extends ComponentController {
-    constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $compile, $timeout) {
+    constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
         super('supplierCategory', dataService, $state, $q, $scope, suppliercategorydomain);
 
         $("#list").css("display", "block");
@@ -21,18 +21,19 @@ class SupplierCategoryController extends ComponentController {
         let self = this;
         this.goingToState = null;
         this.domain = suppliercategorydomain;
+        this.messageDialogBoxService = messageDialogBoxService;
         /*Based on menu item access set following flag*/
         if (!this.userData.menuAccessMap.SRfrmSrSetup468) {
             this.gridCanEdit = false;
-            this.isSrSetupReadOnly = true;
+            this.domain.isSrSetupReadOnly = true;
             this.warningMessage = this.vari[0].NOT_AUTH_ACCESS_SR_SETUP_WARNING_MESSAGE;
             this.$state.go('error', { "data": this.warningMessage });
         } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "E") {
             this.gridCanEdit = true;
-            this.isSrSetupReadOnly = false;
+            this.domain.isSrSetupReadOnly = false;
         } else if (this.userData.menuAccessMap.SRfrmSrSetup468.accessType == "V") {
             this.gridCanEdit = false;
-            this.isSrSetupReadOnly = true;
+            this.domain.isSrSetupReadOnly = true;
         }
 
         this.vari = this.dataService.returnLanguage();
@@ -145,7 +146,7 @@ class SupplierCategoryController extends ComponentController {
         this.loadListGrid();
 
         this.commentAttachSettings = {
-            "isViewOnly":          this.isSrSetupReadOnly,
+            "isViewOnly":          this.domain.isSrSetupReadOnly,
             "moduleType":          "SR",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -193,7 +194,7 @@ class SupplierCategoryController extends ComponentController {
 
         this.descElement = {
             "id":               "tadesc",
-            "isReadOnly":       this.isSrSetupReadOnly,
+            "isReadOnly":       this.domain.isSrSetupReadOnly,
             "dataSource":       this.ta,
             "bindValue":        "srCategoryDescription",
             "ngChangeEvent":    "updateField",
@@ -345,14 +346,16 @@ class SupplierCategoryController extends ComponentController {
         gridConfig['bindingOptions'] = {
             "dataSource":            'vm.results',
             'editing.allowUpdating': false,
-            'editing.allowDeleting': 'vm.gridcanedit',
-            'editing.allowAdding':   'vm.gridcanedit',
+            'editing.allowDeleting': false,
+            'editing.allowAdding':   false,
         };
         gridConfig['onContentReady'] = (e) => {
             $log.info('list onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
+                this.domain.currentRecordIndex = 0;
+                this.domain.currentSelectedCategoryRecord = e.component.selectRowsByIndexes(0)[0];
             }
         };
         gridConfig['onSelectionChanged'] = (e) => {
@@ -366,20 +369,10 @@ class SupplierCategoryController extends ComponentController {
             this.historyGridData = [];
             dataGrid.refresh();
             if (this.categoryListGridData && e.data) {
+                this.domain.currentRecordIndex = this.domain.categoryListGridData.indexOf(e.data);
+                this.domain.currentSelectedCategoryRecord = e.data;
                 this.getSrCategoryData(e.data);
             }
-            angular.element('#genTab').trigger('click');
-        };
-        gridConfig['onRowRemoving'] = (e) => {
-            $log.info('list onRowRemoving', e);
-            let defer = $.Deferred();
-            this.deleteSrCategory(e.data, defer);
-            e.cancel = defer.promise();
-        };
-        gridConfig['onInitNewRow'] = (e) => {
-            $log.info('list onInitNewRow', e);
-            this.isCategoryCreating = true;
-            this.emptyCategoryInfo();
             angular.element('#genTab').trigger('click');
         };
         return gridConfig;
@@ -398,6 +391,7 @@ class SupplierCategoryController extends ComponentController {
                     this.$state.go('error', { "data": data.message });
                 }
                 this.categoryListGridData = data.srCategoryList;
+                this.domain.categoryListGridData = this.categoryListGridData;
                 $log.info('RESULTS: ', this.categoryListGridData);
                 if (this.categoryListGridData) {
                     this.getSrCategoryData(this.categoryListGridData[0]);
@@ -929,10 +923,29 @@ class SupplierCategoryController extends ComponentController {
                 } else {
                     this.warningMessage = this.vari[0][message];
                 }
-                // angular.element('#warningMess').modal('show');
-                defer.reject(this.warningMessage);
+                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                defer.resolve();
+                // defer.resolve();
+                if ( this.domain.categoryListGridData && this.domain.categoryListGridData.length > 0 ) {
+                    let rowIndex = this.domain.categoryListGridData.indexOf( row );
+                    if ( rowIndex > -1 ) {
+                        this.domain.categoryListGridData.splice( rowIndex, 1 );
+                    }
+                    this.domain.currentSelectedCategoryRecord = null;
+
+                    if (this.domain.categoryListGridData.length > 0) {
+                        if (rowIndex == 0) {
+                            this.domain.currentSelectedCategoryRecord = this.domain.categoryListGridData[rowIndex];
+                        } else {
+                            rowIndex--;
+                            this.domain.currentSelectedCategoryRecord = this.domain.categoryListGridData[rowIndex];
+                        }
+                        this.domain.currentRecordIndex = rowIndex;
+                        this.setRecord(this.domain.categoryListGridData[this.domain.currentRecordIndex]);
+                    } else {
+                        this.domain.currentSelectedCategoryRecord = null;
+                    }
+                }
             }
         });
     }
@@ -940,6 +953,36 @@ class SupplierCategoryController extends ComponentController {
     donotUpdatePnCert() {
         this.updatePnCert = false;
         this.saveSrCategory();
+    }
+
+    addNewSrCategory() {
+        this.isCategoryCreating = true;
+        this.dataModified();
+        this.domain.currentSelectedCategoryRecord = null;
+        this.emptyCategoryInfo();
+        angular.element('#genTab').trigger('click');
+    }
+
+    saveData() {
+        this.validateAndSaveSrCategory();
+    }
+
+    deleteRecord() {
+        if (this.domain.currentSelectedCategoryRecord && this.domain.currentSelectedCategoryRecord.srSetupPk > 0) {
+            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSrCategory(this.domain.currentSelectedCategoryRecord);
+                }
+            });
+        }
+    }
+
+    cancelData() {
+        this.setUpdatingFlagsToFalse();
+        this.domain.resetDataModifiedFlages();
+        this.srCategorySpecificData = this.domain.srCategorySpecificData;
+        this.updateCategoryInfo();
     }
 
     validateAndSaveSrCategory() {
@@ -1082,9 +1125,13 @@ class SupplierCategoryController extends ComponentController {
                     }
                 } else if (this.goingToState) {
                     this.setUpdatingFlagsToFalse();
+                    this.isCategoryCreating = false;
+                    this.domain.resetDataModifiedFlages();
                     this.$state.go(this.goingToState);
                 } else {
                     this.setUpdatingFlagsToFalse();
+                    this.isCategoryCreating = false;
+                    this.domain.resetDataModifiedFlages();
                     this.$state.go('app.suppliercategory', {}, { "reload": 'app.suppliercategory' });
                 }
             });
@@ -1346,6 +1393,7 @@ class SupplierCategoryController extends ComponentController {
 
     updateField(toValue) {
         this.isSrCategroyUpdated = true;
+        this.dataModified();
     }
 
     updateRecDate(id) {
@@ -1395,7 +1443,10 @@ class SupplierCategoryController extends ComponentController {
         this.UpdateWarningMessage = "";
         this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating || this.isAttachmentUpdating) ? true : this.isSrCategroyUpdated;
         $log.info("isSrCategroyUpdated:", this.isSrCategroyUpdated);
-        if (this.isSrCategroyUpdated) {
+        if (this.isCategoryCreating || this.domain.dataEdited) {
+            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else if (this.isSrCategroyUpdated) {
             if (event1) {
                 event1.preventDefault();
             }
@@ -1557,13 +1608,65 @@ class SupplierCategoryController extends ComponentController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.isSrSetupReadOnly';
+        editorConfig.readOnly = 'vm.domain.isSrSetupReadOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.comment',
-            "readOnly": 'vm.isSrSetupReadOnly',
+            "readOnly": 'vm.domain.isSrSetupReadOnly',
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    prevRecord() {
+        if (this.domain.categoryListGridData && this.domain.categoryListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.categoryListGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    nextRecord() {
+        if (this.domain.categoryListGridData && this.domain.categoryListGridData.length > 1
+            && this.domain.currentRecordIndex < this.domain.categoryListGridData.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.categoryListGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    firstRecord() {
+        if (this.domain.categoryListGridData && this.domain.categoryListGridData.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.categoryListGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    lastRecord() {
+        if (this.domain.categoryListGridData && this.domain.categoryListGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.categoryListGridData.length - 1;
+            this.setRecord(this.domain.categoryListGridData[this.domain.currentRecordIndex]);
+        }
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedCategoryRecord = record;
+        let dataGrid = getGridInstance(this.categoryListGridContainer);
+        dataGrid.selectRows(this.domain.currentSelectedCategoryRecord, false);
+        this.getSrCategoryData(record);
+    }
+
+    allowPrev () {
+        return ( this.domain.categoryListGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+    }
+
+    allowNext () {
+        return ( this.domain.categoryListGridData && this.domain.saveDataDisable
+            && this.domain.currentRecordIndex < ( this.domain.categoryListGridData.length - 1 ) ) ? true : false;
+    }
+
+    dataModified() {
+        this.domain.saveDataDisable = false;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
+        this.domain.dataEdited = true;
     }
 }
 

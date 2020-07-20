@@ -1,13 +1,58 @@
 <div id="supplierCategory">
-    <h3 class="page-title">
-        <span id="headerAuditType" class="blue-text">SR Category:{{vm.srCategory}}</span>
-        <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a><br>
-        <div class="header-menu detail-wrapper collapse">
-            <p>{{vm.vari[0].DESCRIPTION}}: <span id="headerStatus" class="blue-text">{{vm.ta.srCategoryDescription}}</span></p>
+    <div class="row margin-btn-rows" style="padding-bottom:10px">
+        <div>
+            <div class="col-xs-8">
+                <div class="col-xs-2">
+                    <label>{{vm.vari[0].SR_CATEGORY}}</label>
+                </div>
+                <div class="col-xs-2">
+                    <input type="text" class="col-xs-3 form-control uppercase" ng-readonly="true" ng-model="vm.srCategory"
+                        name="none" autocomplete="off"/>
+                </div>
+                <div class="col-xs-4">
+                    <input type="text" class="col-xs-5 form-control" ng-readonly="true" ng-model="vm.ta.srCategoryDescription" 
+                        maxlength="30" name="none" autocomplete="off"/>
+                </div>
+            </div>
+            <div class="col-xs-4">
+                <div class="pull-right">
+                    <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()"
+                        ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+
+                    <button class="btn" title="Back" ng-disabled="!vm.allowPrev()"
+                        ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+
+                    <button class="btn" title="Forward" ng-disabled="!vm.allowNext()"
+                        ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+
+                    <button class="btn" title="End" ng-disabled="!vm.allowNext()"
+                        ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+
+                    <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable || vm.domain.isSrSetupReadOnly" 
+                        ng-click="vm.addNewSrCategory()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+
+                    <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || vm.domain.isSrSetupReadOnly 
+                        || vm.domain.categoryListGridData.length == 0 || !vm.domain.currentSelectedCategoryRecord 
+                        || !(vm.domain.currentSelectedCategoryRecord.srSetupPk >0)" 
+                        ng-click="vm.deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+
+                    <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.isSrSetupReadOnly" 
+                        ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+
+                    <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.isSrSetupReadOnly" 
+                        ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                </div>
+            </div>
         </div>
-    </h3>
+    </div> 
+
     <div class="audit-process-wrapper">
         <ul class="nav nav-tabs" role="tablist">
+            <li id="listTab" role="presentation" class="tablinks" ng-click="vm.openListTab($event)">
+                <a id="lstTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
+                        {{vm.vari[0].SR_CATEGORY_LIST}}
+                    </a>
+            </li>
             <li id="generalTab" role="presentation" class="tablinks" onclick="openTab(event, 'general')">
                 <a id="genTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].GENERAL}}
@@ -63,11 +108,6 @@
                         {{vm.vari[0].HISTORY}}
                     </a>
             </li>
-            <li id="listTab" role="presentation" class="tablinks" ng-click="vm.openListTab($event)">
-                <a id="lstTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
-                        {{vm.vari[0].LIST}}
-                    </a>
-            </li>
         </ul>
         <div id="general" class="tabcontent white-bk" style="padding:20px">
             <div class="row ">
@@ -77,7 +117,7 @@
                         <hr class="sqm-hr">
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].SR_CATEGORY}}">
                             <label class="wrap-lablel" style="width:95px" ng-mouseenter="vm.openHelpInfo('SR_Category', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SR_CATEGORY}}</label>
-                            <input type="text"  id="generalSrCategory" class="form-control uppercase" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.srCategory" ng-change="vm.updateField()" name="generalSrCategory" autocomplete="off">
+                            <input type="text"  id="generalSrCategory" class="form-control uppercase" ng-readonly="vm.domain.isSrSetupReadOnly" ng-model="vm.srCategory" ng-change="vm.updateField()" name="generalSrCategory" autocomplete="off">
                         </div>
                         <div class="row ">
                         <div class="col-xs-12">
@@ -86,20 +126,20 @@
                             <label class="wrap-lablel" style="width:95px" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
                             <label ng-click="vm.openZoomMemoForm(vm.descElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                            <textarea id="" class="form-control" cols="30" rows="5" ng-model="vm.ta.srCategoryDescription" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></textarea>
+                            <textarea id="" class="form-control" cols="30" rows="5" ng-model="vm.ta.srCategoryDescription" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"></textarea>
                         </div>
                         </div>
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}">
                             <label ng-mouseenter="vm.openHelpInfo('Use_Active_Cal_Months', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>
-                            <select ng-options="key as value for (key, value) in vm.activeOrCalendarMonths" class="form-control" ng-model="vm.calcActiveOrCal" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                            <select ng-options="key as value for (key, value) in vm.activeOrCalendarMonths" class="form-control" ng-model="vm.calcActiveOrCal" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].RATINGS_UTILIZE_WORK_DAY_CALENDAR}}">
                             <label>NOTE:{{vm.vari[0].RATINGS_UTILIZE_WORK_DAY_CALENDAR}}</label>
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}" ng-mouseenter="vm.openHelpInfo('Consider_a_supplier_dormant', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}</label>
-                            <input type="text" validate-number class="form-control" ng-model="vm.dormantInactiveMonths" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                            <input type="text" validate-number class="form-control" ng-model="vm.dormantInactiveMonths" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                         </div>
                     </div>
                     <div>
@@ -126,9 +166,9 @@
                             <label ng-attr-title="{{vm.vari[0].INTERNAL_CONTACT}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].INTERNAL_CONTACT}}</label>
                             <div class="row">
                                 <div class="col-xs-12">
-                                    <input type="text" class="form-control" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.defaultInternalContact1" ng-change="vm.onDefaultContact1Change()" ng-blur="vm.onDefaultContact1Blur()" name="none" autocomplete="off"/>
+                                    <input type="text" class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly" ng-model="vm.defaultInternalContact1" ng-change="vm.onDefaultContact1Change()" ng-blur="vm.onDefaultContact1Blur()" name="none" autocomplete="off"/>
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 75px)" ng-click="vm.viewInfoDrilldown(vm.defaultInternalContact1, vm.vari[0].INTERNAL_CONTACT, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
-                                    <span ng-hide = "vm.isSrSetupReadOnly" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.openLoginIdFindForm('defaultInternalContact1', 'genTab')"><i class="fa fa-ellipsis-v"></i></span>
+                                    <span ng-hide = "vm.domain.isSrSetupReadOnly" class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.openLoginIdFindForm('defaultInternalContact1', 'genTab')"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -136,9 +176,9 @@
                             <label ng-attr-title="{{vm.vari[0].INTERNAL_CONTACT2}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].INTERNAL_CONTACT2}}</label>
                             <div class="row">
                                 <div class="col-xs-12">
-                                    <input type="text" class="form-control" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.defaultInternalContact2" ng-change="vm.onDefaultContact2Change()" ng-blur="vm.onDefaultContact2Blur()" name="none" autocomplete="off"/>
+                                    <input type="text" class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly" ng-model="vm.defaultInternalContact2" ng-change="vm.onDefaultContact2Change()" ng-blur="vm.onDefaultContact2Blur()" name="none" autocomplete="off"/>
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 75px)" ng-click="vm.viewInfoDrilldown(vm.defaultInternalContact2, vm.vari[0].INTERNAL_CONTACT, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
-                                    <span class="form-control-feedback" ng-hide = "vm.isSrSetupReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.openLoginIdFindForm('defaultInternalContact2', 'genTab')"><i class="fa fa-ellipsis-v"></i></span>
+                                    <span class="form-control-feedback" ng-hide = "vm.domain.isSrSetupReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.openLoginIdFindForm('defaultInternalContact2', 'genTab')"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -150,7 +190,7 @@
                     <hr class="sqm-hr">
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}" ng-mouseenter="vm.openHelpInfo('Use_certif_value_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}</label>
-                        <select ng-options="key as value for (key, value) in vm.certValue" class="form-control" ng-model="vm.srCertFromSmPn" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                        <select ng-options="key as value for (key, value) in vm.certValue" class="form-control" ng-model="vm.srCertFromSmPn" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                     </div>
                     <div class="row">
                         <div class="col-sm-9">
@@ -158,11 +198,11 @@
                             <hr class="sqm-hr">
                             <div class="">
                                 <label class="wrap-lablel" style="width:100px" ng-attr-title="{{vm.vari[0].DOLLAR_AMOUNT}}" ng-mouseenter="vm.openHelpInfo('Credit_Dollar', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DOLLAR_AMOUNT}}</label>
-                                <input type="text" validate-number class="form-control" ng-model="vm.certCreditAmount" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                <input type="text" validate-number class="form-control" ng-model="vm.certCreditAmount" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                             </div>
                             <div >
                                 <label class="wrap-lablel" style="width:95px" ng-attr-title="{{vm.vari[0].PERCENTAGE}}" ng-mouseenter="vm.openHelpInfo('Credit_Percentage', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERCENTAGE}}</label>
-                                <input type="text" validate-number class="form-control" ng-model="vm.certCreditPercnt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                <input type="text" validate-number class="form-control" ng-model="vm.certCreditPercnt" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                             </div>
                         </div>
                     </div>
@@ -170,7 +210,7 @@
                         <div class="col-sm-9">
                             <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].USE_RATING_OF}}" ng-mouseenter="vm.openHelpInfo('Use_Rating_Of', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
-                            <select ng-options="key as value for (key, value) in vm.ratingOptions" class="form-control" ng-model="vm.bidcalcUseRate" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                            <select ng-options="key as value for (key, value) in vm.ratingOptions" class="form-control" ng-model="vm.bidcalcUseRate" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                         </div>
                     </div>
                     <!--<div class="row equal-margin">
@@ -179,7 +219,7 @@
                             <hr class="sqm-hr">
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}" ng-mouseenter="vm.openHelpInfo('If_No_Activity_Receipts', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
-                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoActiv"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.onCarryOverPrevMonthNoActivity()">
+                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoActiv"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.onCarryOverPrevMonthNoActivity()">
                             </div>
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px" ng-mouseenter="vm.openHelpInfo('If_No_Activity_Receipts', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RATING_APPLIED}}</label>
@@ -193,7 +233,7 @@
                             <hr class="sqm-hr">
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}" ng-mouseenter="vm.openHelpInfo('If_No_Activity_Receipts', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
-                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoRecpt"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.onCarryOverPrevMonthNoReceipt()">
+                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoRecpt"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.onCarryOverPrevMonthNoReceipt()">
                             </div>
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px" ng-mouseenter="vm.openHelpInfo('If_No_Activity_Receipts', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RATING_APPLIED}}</label>
@@ -210,29 +250,29 @@
                     <div>
                         <div >
                             <label ng-attr-title="{{vm.vari[0].CATEGORY_USED_IN_SKIP_LOT_PROCESSING}}" >{{vm.vari[0].CATEGORY_USED_IN_SKIP_LOT_PROCESSING}}</label>
-                            <input type="checkbox" class="sqm-checkbox" ng-model="vm.useInSkipLot"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                            <input type="checkbox" class="sqm-checkbox" ng-model="vm.useInSkipLot"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                         </div>
                         <div >
                             <label ng-attr-title="{{vm.vari[0].SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE}}" >{{vm.vari[0].SET_RESET_SUPPLIERS_IN_CATEGORY_FOR_USE}}</label>
-                            <input type="checkbox" class="sqm-checkbox" ng-model="vm.setResetCategoryForSkipLot" ng-disabled="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-true-value="'true'" ng-false-value="'false'" style="float:right" ng-change="vm.updateField()"/>
+                            <input type="checkbox" class="sqm-checkbox" ng-model="vm.setResetCategoryForSkipLot" ng-disabled="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-true-value="'true'" ng-false-value="'false'" style="float:right" ng-change="vm.updateField()"/>
                         </div >
                         <br/>
                         <label style="margin-right:20px; width:95px;" ng-attr-title="{{vm.vari[0].RESET}}" class="wrap-lablel">
-                            <input type="radio" class="sqm-radio" ng-model="vm.setOrResetFlag" value="reset" ng-disabled="vm.isSrSetupReadOnly || vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'" ng-change="vm.updateField()"> {{vm.vari[0].RESET}}
+                            <input type="radio" class="sqm-radio" ng-model="vm.setOrResetFlag" value="reset" ng-disabled="vm.domain.isSrSetupReadOnly || vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'" ng-change="vm.updateField()"> {{vm.vari[0].RESET}}
                         </label>
                         <label ng-attr-title="{{vm.vari[0].SET}}" class="wrap-lablel" style="width:95px">
-                            <input type="radio" class="sqm-radio" ng-model="vm.setOrResetFlag" value="set" ng-disabled="vm.isSrSetupReadOnly || vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'" ng-change="vm.updateField()" checked> {{vm.vari[0].SET}}
+                            <input type="radio" class="sqm-radio" ng-model="vm.setOrResetFlag" value="set" ng-disabled="vm.domain.isSrSetupReadOnly || vm.setResetCategoryForSkipLot == 'false' || vm.useInSkipLot == 'F'" ng-change="vm.updateField()" checked> {{vm.vari[0].SET}}
                         </label><br/>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}" >{{vm.vari[0].RATING_REQUIRED_TO_BE_ELIGIBLE_FOR_SUPPLIER_SKIP_LOT_PROCESSING}}</label>
-                            <input type="text" validate-number class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.skipLotRequiredRating" ng-change="vm.updateField()"/>
+                            <input type="text" validate-number class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.skipLotRequiredRating" ng-change="vm.updateField()"/>
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-9">
                             <label class="sr-cat-header-fontsize wrap-lablel" style="width:180px" ng-attr-title="{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}">{{vm.vari[0].SKIP_LOT_USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
-                            <select ng-options="key as value for (key, value) in vm.SkipLotRatingOptions" class="form-control" ng-model="vm.skipLotUseRating" ng-disabled="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-change="vm.updateField()"></select>
+                            <select ng-options="key as value for (key, value) in vm.SkipLotRatingOptions" class="form-control" ng-model="vm.skipLotUseRating" ng-disabled="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-change="vm.updateField()"></select>
                         </div>
                     </div>
                     <div class="row">
@@ -241,21 +281,21 @@
                             <hr class="sqm-hr">
                             <div>   
                                 <label ng-attr-title="{{vm.vari[0].SKIP_LOTS}}" class="wrap-lablel" style="width:117px" ng-mouseenter="vm.openHelpInfo('Skip_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKIP_LOTS}}</label>
-                                <input type="text" validate-number class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.skipFrequency" ng-click="alert(vm.skipLotUseRating)" ng-change="vm.updateField()">
+                                <input type="text" validate-number class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.skipFrequency" ng-click="alert(vm.skipLotUseRating)" ng-change="vm.updateField()">
                             </div>
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}" class="wrap-lablel" style="width:190px" ng-mouseenter="vm.openHelpInfo('Qualifying_Lots_Rqstd', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
-                                <input type="text" validate-number  class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.qualLotsReq" ng-change="vm.updateField()">
+                                <input type="text" validate-number  class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.qualLotsReq" ng-change="vm.updateField()">
                             </div>
                             <div >
                                 <label ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}" class="wrap-lablel" style="width:170px" ng-mouseenter="vm.openHelpInfo('Override_Num_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
-                                <input type="text" validate-number  class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.overrideDays" ng-change="vm.updateField()">
+                                <input type="text" validate-number  class="form-control" ng-readonly="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.overrideDays" ng-change="vm.updateField()">
                             </div>
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}" >{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}</label>
-                                <input type="checkbox" ng-model="vm.lowRatingDisableSkipLot"  ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox" ng-disabled="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-change="vm.updateField()"/><br/>
+                                <input type="checkbox" ng-model="vm.lowRatingDisableSkipLot"  ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox" ng-disabled="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-change="vm.updateField()"/><br/>
                                 <label ng-attr-title="{{vm.vari[0].RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS}}" >{{vm.vari[0].RESET_QUAL_LOTS_TO_ZERO_FOR_SUPPLIERS_PARTS}}</label>
-                                <input type="checkbox" ng-model="vm.lowRatingResetQualLots"  ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox" style="float:right" ng-disabled="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-change="vm.updateField()"/>
+                                <input type="checkbox" ng-model="vm.lowRatingResetQualLots"  ng-true-value="'T'" ng-false-value="'F'" class="sqm-checkbox" style="float:right" ng-disabled="vm.domain.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-change="vm.updateField()"/>
                             </div>
                         </div>
                     </div>
@@ -279,32 +319,32 @@
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}" class="wrap-lablel" style="width:405px" ng-mouseenter="vm.openHelpInfo('Points_Subtracted_for_CAs_Gen', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.caPoints" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control" ng-model="vm.caPoints" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}" class="wrap-lablel" style="width:465px" ng-mouseenter="vm.openHelpInfo('Points_Subtracted_for_Late_Response', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}</label>
-                        <input type="text" validate-number  class="form-control" ng-model="vm.caLatePoints" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number  class="form-control" ng-model="vm.caLatePoints" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}" class="wrap-lablel" style="width:440px" ng-mouseenter="vm.openHelpInfo('Points_Subtracted_for_Late_Action', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.caLateFlwPnts" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control" ng-model="vm.caLateFlwPnts" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}" class="wrap-lablel" style="width:517px">{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}</label>
-                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.includeLateTasks" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly">
+                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.includeLateTasks" ng-change="vm.updateField()" ng-disabled="vm.domain.isSrSetupReadOnly">
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].CA_STATUS_RATE}}" class="wrap-lablel" style="width:440px" ng-mouseenter="vm.openHelpInfo('Base_rating_CA_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_STATUS_RATE}}</label>
-						<select ng-options="key as value for (key, value) in vm.caStatusRates" class="form-control" ng-model="vm.caStatusRate" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+						<select ng-options="key as value for (key, value) in vm.caStatusRates" class="form-control" ng-model="vm.caStatusRate" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                         <!-- <input type="text" class="form-control" ng-model="vm.caStatusRate" ng-readonly="" ng-change="vm.updateField()" name="none" autocomplete="off"> -->
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}" class="wrap-lablel" style="width:517px" ng-mouseenter="vm.openHelpInfo('Use_Cause_Code_from_CCA', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}</label>
-                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useCaCcaCode" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly ">
+                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useCaCcaCode" ng-change="vm.updateField()" ng-disabled="vm.domain.isSrSetupReadOnly ">
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].TREAT_NEG_TRUE_CA_RATING}}" class="wrap-lablel" style="width:517px" ng-mouseenter="vm.openHelpInfo('Treat_negative_True_CA_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TREAT_NEG_TRUE_CA_RATING}}</label>
-                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.ncAllowNegative" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly">
+                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.ncAllowNegative" ng-change="vm.updateField()" ng-disabled="vm.domain.isSrSetupReadOnly">
                     </div>
                 </div>
             </div>
@@ -331,19 +371,19 @@
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
                                     <label ng-attr-title="{{vm.vari[0].RATE_METHOD}}" class="wrap-lablel" style="width:105px" ng-mouseenter="vm.openHelpInfo('Rate_Method', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RATE_METHOD}}</label>
-                                    <select  ng-options="key as value for (key, value) in vm.RateMethod" class="form-control" ng-model="vm.winOrScaleDel" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                                    <select  ng-options="key as value for (key, value) in vm.RateMethod" class="form-control" ng-model="vm.winOrScaleDel" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
                                     <label ng-attr-title="{{vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}" class="wrap-lablel" style="width:250px" ng-mouseenter="vm.openHelpInfo('Exclude_Receivers_with', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}</label>
-                                    <input type="text" class="form-control uppercase" ng-model="vm.recPurchaseTypes" ng-attr-title="{{vm.vari[0].ENTER_PURCHASE_SEP_SEMI_S_O}}" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
+                                    <input type="text" class="form-control uppercase" ng-model="vm.recPurchaseTypes" ng-attr-title="{{vm.vari[0].ENTER_PURCHASE_SEP_SEMI_S_O}}" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="equal-margin">
-                                <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.qualUsesDateRec" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.qualUsesDateRec" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                 <label ng-attr-title="{{vm.vari[0].QUAL_USES_DATE_REC}}" class="wrap-lablel" style="width:517px" ng-mouseenter="vm.openHelpInfo('Base_Quality_ratings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUAL_USES_DATE_REC}}</label>
                             </div>
                             <div class="equal-margin">
-                                <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useWorkDays" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useWorkDays" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                 <label ng-attr-title="{{vm.vari[0].USE_WORK_DAYS_FOR_CALCULATION}}" class="wrap-lablel" style="width:517px" ng-mouseenter="vm.openHelpInfo('Use_Work_Days_for_Calculations', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_WORK_DAYS_FOR_CALCULATION}}</label>
                             </div>
                             <div class="row">
@@ -353,15 +393,15 @@
                                         <hr class="sqm-hr">
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateScheduled"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateRecDate('dateScheduled')">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateScheduled"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateRecDate('dateScheduled')">
                                         <label ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}" ng-mouseenter="vm.openHelpInfo('Date_Scheduled', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_SCHEDULED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDatePromised"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateRecDate('datePromised')">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDatePromised"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateRecDate('datePromised')">
                                         <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}" ng-mouseenter="vm.openHelpInfo('Date_Originally_Promised', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateMRP"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateRecDate('dateMRP')">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateMRP"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateRecDate('dateMRP')">
                                         <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}" ng-mouseenter="vm.openHelpInfo('Date_MRP_Needs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                                     </div>
                                     <div class="equal-margin">
@@ -370,11 +410,11 @@
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].PIECES}}" class="wrap-lablel" style="width:50px" ng-mouseenter="vm.openHelpInfo('Quality_Weighting_Pieces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PIECES}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.riWeightPieces" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="text" validate-number class="form-control" ng-model="vm.riWeightPieces" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].LOTS}}" class="wrap-lablel" style="width:50px" ng-mouseenter="vm.openHelpInfo('Quality_Weighting_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOTS}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.riWeightLots" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="text" validate-number class="form-control" ng-model="vm.riWeightLots" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                     </div>
                                 </div>
                                 <div class="col-sm-6 col-md-6">
@@ -383,11 +423,11 @@
                                         <hr class="sqm-hr">
                                     </div>
                                     <div> 
-                                        <input type="radio" class="sqm-radio" ng-model="vm.nullDateOntime" value="F" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="radio" class="sqm-radio" ng-model="vm.nullDateOntime" value="F" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                         <label ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" ng-mouseenter="vm.openHelpInfo('Receivers_with_No_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IGNORE_BLANK_DATES}}</label>
                                     </div>
                                     <div>  
-                                        <input type="radio" class="sqm-radio" ng-model="vm.nullDateOntime" value="T" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="radio" class="sqm-radio" ng-model="vm.nullDateOntime" value="T" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                         <label ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}" ng-mouseenter="vm.openHelpInfo('Receivers_with_No_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>
                                     </div>
                                     <div class="equal-margin" style="padding-top: 30px;">
@@ -396,11 +436,11 @@
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].PIECES}}" class="wrap-lablel" style="width:205px" ng-mouseenter="vm.openHelpInfo('Delivery_Weighting_Pieces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PIECES}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.riDelivPieces" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="text" validate-number class="form-control" ng-model="vm.riDelivPieces" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                     </div>
                                     <div class="equal-margin">
                                         <label ng-attr-title="{{vm.vari[0].LOTS}}" class="wrap-lablel" style="width:205px" ng-mouseenter="vm.openHelpInfo('Delivery_Weighting_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOTS}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.riDelivLots" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="text" validate-number class="form-control" ng-model="vm.riDelivLots" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                     </div>
                                 </div>
                             </div>    
@@ -414,13 +454,13 @@
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}" class="wrap-lablel" style="width:145px" ng-mouseenter="vm.openHelpInfo('Allowable_Days_Early', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.earlyShipDays" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="text" validate-number class="form-control" ng-model="vm.earlyShipDays" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                     </div>
                                 </div> 
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}" class="wrap-lablel" style="width:105px" ng-mouseenter="vm.openHelpInfo('Allowable_Days_Late', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOWABLE_LATE}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.lateShipDays" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="text" validate-number class="form-control" ng-model="vm.lateShipDays" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                     </div>
                             </div> 
                         </div>
@@ -456,7 +496,7 @@
                     <hr class="sqm-hr">
                     <div>
                         <label ng-attr-title="{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}" ng-mouseenter="vm.openHelpInfo('Use_NC_Scales_for_Calculations', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}</label>
-                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useNcScales"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"/>
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useNcScales"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"/>
                     </div>
                     <tipgrid gridcontainer="vm.ncScaleGridContainer" gridconfig="vm.ncScaleGridConfig" results="vm.ncScaleData" gridcanedit="vm.ncScaleGridCanEdit"></tipgrid>
                 </div>
@@ -465,11 +505,11 @@
                     <hr class="sqm-hr">
                     <div class="form-inline" style="margin:10px 0">
                         <label class="wrap-lablel" style="width:50px" ng-attr-title="{{vm.vari[0].PIECES}}">{{vm.vari[0].PIECES}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.ncWeightPieces" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control" ng-model="vm.ncWeightPieces" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="form-inline" style="margin:10px 0;">
                         <label class="wrap-lablel" style="width:50px" ng-attr-title="{{vm.vari[0].LOTS}}">{{vm.vari[0].LOTS}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.ncWeightLots" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control" ng-model="vm.ncWeightLots" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                 </div>
             </div>
@@ -492,11 +532,11 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:220px" ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size"  ng-model="vm.receivingDeliveryWeight" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control custom-input-size"  ng-model="vm.receivingDeliveryWeight" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.poLineDeliveryWeight" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.poLineDeliveryWeight" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:50px"  ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
@@ -508,23 +548,23 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:225px" ng-attr-title="{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Quality_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qualitativeAnalysisWeight" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qualitativeAnalysisWeight" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Quality_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qriQual" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qriQual" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Quality_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.finalNcRatingWeight" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.finalNcRatingWeight" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Quality_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qca" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qca" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <!-- <div class="equal-margin">
                         <label class="wrap-lablel" style="width:230px"  ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.dpmoWeight" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.dpmoWeight" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div> -->
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:50px"  ng-attr-title="{{vm.vari[0].TOTAL}}" ng-mouseenter="vm.openHelpInfo('Total_Quality_Setting', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL}}</label>
@@ -536,31 +576,31 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Overall_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.rriDel" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.rriDel" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Overall_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.poLineDeliveryWeightOverall" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.poLineDeliveryWeightOverall" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:225px"  ng-attr-title="{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Overall_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qualitativeAnalysisWeightOverall" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qualitativeAnalysisWeightOverall" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Overall_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.rriQual" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.rriQual" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Overall_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.finalNcRatingWeightOverall" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.finalNcRatingWeightOverall" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Overall_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.rca" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.rca" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <!-- <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.dpmoWeightOverall" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.dpmoWeightOverall" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div> -->
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:50px"  ng-attr-title="{{vm.vari[0].TOTAL}}" ng-mouseenter="vm.openHelpInfo('Totals_Overall_Setting', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL}}</label>
@@ -597,27 +637,27 @@
                         <hr class="sqm-hr">
                         <div>
                             <label class="wrap-lablel" style="width:90px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
-                            <select ng-model="vm.pnValidate" ng-options="code for code in vm.partNumberValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                            <select ng-model="vm.pnValidate" ng-options="code for code in vm.partNumberValidations" class="form-control" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                         </div>
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:70px;" ng-attr-title="{{vm.vari[0].CAPABILITY}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CAPABILITY}}</label>
-                            <select ng-model="vm.capabilityValidate" ng-options="code for code in vm.capabilityValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                            <select ng-model="vm.capabilityValidate" ng-options="code for code in vm.capabilityValidations" class="form-control" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                         </div>
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SUPPLIER_TYPE}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER_TYPE}}</label>
-                            <select ng-model="vm.vendorTypeValidate" ng-options="code for code in vm.supplierTypeValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                            <select ng-model="vm.vendorTypeValidate" ng-options="code for code in vm.supplierTypeValidations" class="form-control" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                         </div>
                         <div class="equal-margin">
                             <label class="wrap-lablel" style="width:120px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE}}</label>
-                            <select ng-model="vm.commodityValidate" ng-options="code for code in vm.commodityCodeValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                            <select ng-model="vm.commodityValidate" ng-options="code for code in vm.commodityCodeValidations" class="form-control" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].PART_STATUS_EFFECTIVE_FROM}}">{{vm.vari[0].PART_STATUS_EFFECTIVE_FROM}}</label>
-                            <input class="sqm-checkbox" type="checkbox" ng-model="vm.partStatusEffectiveFrom"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"/><br/>
+                            <input class="sqm-checkbox" type="checkbox" ng-model="vm.partStatusEffectiveFrom"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"/><br/>
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].PART_STATUS_EFFECTIVE_TO}}">{{vm.vari[0].PART_STATUS_EFFECTIVE_TO}}</label>
-                            <input class="sqm-checkbox" type="checkbox" ng-model="vm.partStatusEffectiveTo"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"/><br/>
+                            <input class="sqm-checkbox" type="checkbox" ng-model="vm.partStatusEffectiveTo"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"/><br/>
                         </div>
                 </div>
             </div>
@@ -641,17 +681,17 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}" ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}</label>
                         <div class="row">
                             <div class="col-xs-12">
-                                <input type="text" class="form-control" ng-model="vm.ratingAlertUser" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" maxlength="8" name="none" autocomplete="off"/>
+                                <input type="text" class="form-control" ng-model="vm.ratingAlertUser" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" maxlength="8" name="none" autocomplete="off"/>
                                 <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"  ng-click="vm.openLoginIdFindForm('ratingAlertUser', 'rptTab')"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:400px;" ng-attr-title="{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}">{{vm.vari[0].SENDING_ALERT_NOTIFICATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.alertRatingPercnt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.alertRatingPercnt" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
                     </div>
                     <div style="margin: 25px 0">
-                        <select ng-model="vm.alertUseRate" ng-options="key as value for (key, value) in vm.alertUseRateOptions" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                        <select ng-model="vm.alertUseRate" ng-options="key as value for (key, value) in vm.alertUseRateOptions" class="form-control" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                     </div>
                 </div>
                 <div class="col-offset-2 col-md-5 col-sm-12">  
@@ -659,11 +699,11 @@
                     <hr class="sqm-hr">
                     <div>
                         <label class="wrap-lablel" style="width:155px;" ng-attr-title="{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}" ng-mouseenter="vm.openHelpInfo('Del_Perf_Target', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.gblDlvrPrfmTrgt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control" ng-model="vm.gblDlvrPrfmTrgt" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                     <div class="equal-margin">
                         <label class="wrap-lablel" style="width:190px;" ng-attr-title="{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}" ng-mouseenter="vm.openHelpInfo('Qual_Perf_Target', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.gblQltyPrfmTrgt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <input type="text" validate-number class="form-control" ng-model="vm.gblQltyPrfmTrgt" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div>
                 </div>
             </div>
@@ -690,11 +730,11 @@
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
                                     <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].RATE_METHOD }}" ng-mouseenter="vm.openHelpInfo('Rate_Method', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RATE_METHOD}}</label>
-                                    <select ng-model="vm.poRateMethod" ng-options="poRate for poRate in vm.PoRateMethods" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                                    <select ng-model="vm.poRateMethod" ng-options="poRate for poRate in vm.PoRateMethods" class="form-control" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
                                     <label class="wrap-lablel" style="width:256px;" ng-attr-title="{{vm.vari[0].EXCLUDE_POS_WITH_THIS_BUYER}}">{{vm.vari[0].EXCLUDE_POS_WITH_THIS_BUYER}}</label>
-                                    <input type="text" ng-model="vm.poPurchaseTypes" class="form-control uppercase" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
+                                    <input type="text" ng-model="vm.poPurchaseTypes" class="form-control uppercase" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row">
@@ -704,15 +744,15 @@
                                         <hr class="sqm-hr">
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateScheduled"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updatePoDate('dateScheduled')">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateScheduled"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updatePoDate('dateScheduled')">
                                         <label ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}" ng-mouseenter="vm.openHelpInfo('Date_Scheduled', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_SCHEDULED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDatePromised"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updatePoDate('datePromised')">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDatePromised"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updatePoDate('datePromised')">
                                         <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}" ng-mouseenter="vm.openHelpInfo('Date_Originally_Promised', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateMRP"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updatePoDate('dateMRP')">
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateMRP"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updatePoDate('dateMRP')">
                                         <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}" ng-mouseenter="vm.openHelpInfo('Date_MRP_Needs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                                     </div>
                                     <!-- <div class="equal-margin">
@@ -721,11 +761,11 @@
                                     </div>
                                     <div class="equal-margin">
                                         <label class="wrap-lablel" style="width:50px;" ng-attr-title="{{vm.vari[0].PIECES}}">{{vm.vari[0].PIECES}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.poDelivPieces" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="text" validate-number class="form-control" ng-model="vm.poDelivPieces" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                     </div>
                                     <div class="equal-margin">
                                         <label class="wrap-lablel" style="width:35px;" ng-attr-title="{{vm.vari[0].LOTS}}">{{vm.vari[0].LOTS}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.poDelivLots" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="text" validate-number class="form-control" ng-model="vm.poDelivLots" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                     </div> -->
                                 </div>
                                 <div class="col-sm-6 col-md-6">
@@ -734,11 +774,11 @@
                                         <hr class="sqm-hr">
                                     </div>
                                     <div> 
-                                        <input type="radio" class="sqm-radio" ng-model="vm.poNullDateOntime" value="F" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="radio" class="sqm-radio" ng-model="vm.poNullDateOntime" value="F" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                         <label ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}">{{vm.vari[0].IGNORE_BLANK_DATES}}</label>
                                     </div>
                                     <div>  
-                                        <input type="radio" class="sqm-radio" ng-model="vm.poNullDateOntime" value="T" ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="radio" class="sqm-radio" ng-model="vm.poNullDateOntime" value="T" ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                         <label ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>
                                     </div>                                 
                                 </div>
@@ -753,13 +793,13 @@
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label class="wrap-lablel" style="width:140px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}" ng-mouseenter="vm.openHelpInfo('Allowable_Days_Early', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.poEarlyShipDays" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="text" validate-number class="form-control" ng-model="vm.poEarlyShipDays" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                     </div>
                                 </div> 
                                 <div class="col-sm-6 col-md-6">
                                     <div>
                                         <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}" ng-mouseenter="vm.openHelpInfo('Allowable_Days_Late', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOWABLE_LATE}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.poLateShipDays" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <input type="text" validate-number class="form-control" ng-model="vm.poLateShipDays" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()">
                                     </div>
                             </div> 
                         </div>
@@ -803,7 +843,7 @@
                     </div>
                     <div style="float:right" class="equal-margin">
                             <label class="wrap-lablel" style="width:40px;" ng-attr-title="{{vm.vari[0].TOTAL}}">{{vm.vari[0].TOTAL}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.qiTotal" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
+                            <input type="text" class="form-control uppercase" ng-model="vm.qiTotal" ng-readonly="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>
@@ -829,7 +869,7 @@
             </div>
             <div class="row">
                 <div class="col-md-offset-11 col-md-1 col-sm-12">
-                    <button class="btn btn-primary btn-md"  ng-disabled="vm.isSrSetupReadOnly" ng-click="vm.isSrSetupReadOnly || vm.validateAndSaveSrCategory()" ng-attr-title="{{vm.vari[0].SAVE}}">{{vm.vari[0].SAVE}}</button>
+                    <button class="btn btn-primary btn-md"  ng-disabled="vm.domain.isSrSetupReadOnly" ng-click="vm.domain.isSrSetupReadOnly || vm.validateAndSaveSrCategory()" ng-attr-title="{{vm.vari[0].SAVE}}">{{vm.vari[0].SAVE}}</button>
                 </div>
             </div>
         </div>
