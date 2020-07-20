@@ -1,4 +1,4 @@
-// LINT_TAG 17980C4ACD0D90A071956C4FA1D06937BAEF2B5A00B7EC48B31D7C41745420D3
+// LINT_TAG E155BE90E94EA38544E1559381C5B458169E2D8C639400A7021C03B1CF60AC90
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -3293,6 +3293,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
         this.chProductComplaint.product.partNumber = selectedRow[0].partNumber;
+        this.chProductComplaint.product.partDescription = selectedRow[0].partDesc;
         this.dataModified();
     }
 
