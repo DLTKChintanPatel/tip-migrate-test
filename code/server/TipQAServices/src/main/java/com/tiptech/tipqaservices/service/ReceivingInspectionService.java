@@ -7815,7 +7815,17 @@ public class ReceivingInspectionService {
         GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
         List<RiTransact> riTransactList = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
         if(riTransactList.isEmpty()) {
-            return false;
+            if("T".equals(itemMaster.getTraceByLotCode()) ||
+               "T".equals(itemMaster.getTraceByDateCode()) ||
+               "T".equals(itemMaster.getTraceByReceiverNumber()) ||
+               "T".equals(itemMaster.getTraceByHeatCode()) ||
+               "T".equals(itemMaster.getTraceByTraceCode()) ||
+               "T".equals(itemMaster.getTraceByUid()) ||
+               "T".equals(itemMaster.getTraceByShelfLife())
+            ) {
+                return false;
+            }
+            return true;
         }
         for(RiTransact riTransact : riTransactList) {
             if ("T".equals(itemMaster.getTraceByLotCode()) && isNullorEmpty(riTransact.getLotCode())) {
