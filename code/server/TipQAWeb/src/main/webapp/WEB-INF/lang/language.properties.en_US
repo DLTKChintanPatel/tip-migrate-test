@@ -10196,3 +10196,5 @@ SHOW_NAME = Show Name
 CH_NUMBER_NOT_VALID = CH Number not valid: %1%
 PO_RELEASE_NUMBER = PO Release Number
 INVALID_LOCATION_CODE = Please enter a valid location code
+SR_CATEGORY = SR Category
+SR_CATEGORY_LIST = SR Category List
