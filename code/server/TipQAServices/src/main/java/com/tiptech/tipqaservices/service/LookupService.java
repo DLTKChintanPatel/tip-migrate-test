@@ -544,7 +544,9 @@ public class LookupService {
             supplierRecordData.setToolMfgOnly((String) temp[9]);
             supplierRecordData.setSubtierType((String) temp[10]);
             supplierRecordData.setSupplierStatus((String) temp[11]);
-            //supplierRecordData.setSiteCode((String) temp[13]);
+            if("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
+                supplierRecordData.setSiteCode((String) temp[13]);
+            }
             supplierList.add(supplierRecordData);
         }
         response.setgVendorDataList(supplierList);

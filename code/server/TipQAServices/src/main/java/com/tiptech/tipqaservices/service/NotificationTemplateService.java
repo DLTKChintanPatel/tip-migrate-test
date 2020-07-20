@@ -1151,7 +1151,7 @@ public class NotificationTemplateService {
             if(taskAssignee) {
                 notificationTemplate.setContentText(
                         notificationTemplate.getContentText() + sep + sep + "<b style='color: red;'>Note: You are receiving this " +
-                                "email because one or more tasks have been assigned to you.<b>");
+                                "email because one or more tasks have been assigned to you. Please review the document for further details.<b>");
             }
 
             result = sendCaEmail(notificationTemplate, templateDescription, escalation, caRecord, emailOptions, rtype,

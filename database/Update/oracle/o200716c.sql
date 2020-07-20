@@ -1,20 +1,21 @@
 /*
-   Quality Database Modification Oracle Script
+   Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 07/17/2020
+       date: 15/07/2020
    versions: 10.0.0.14
-      issue: TWJ-686
-       desc: Increase length of CURR_LEVEL for table RI_SAMP_LEVEL
+      issue: TWJ-573
+       desc: Add new column MRP_DISPOSITION_CODE in G_BUSINESS_UNIT
 */
+
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  column_not_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200717b';
+  filename := 'o200716c';
   res := update_begin_step(filename, '10.0.0.14');
   if res = 1 then
     Begin
@@ -27,11 +28,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		Execute Immediate
-		'ALTER TABLE RI_SAMP_LEVEL MODIFY CURR_LEVEL VARCHAR2(20 CHAR)';
 
+	  BEGIN
 		Execute Immediate
-		'ALTER TABLE RI_SAMP_LEVEL_HIST MODIFY CURR_LEVEL VARCHAR2(20 CHAR)';
+		'ALTER TABLE G_BUSINESS_UNIT ADD MRP_DISPOSITION_CODE VARCHAR2(10 CHAR) DEFAULT ''Accept''';
+	  EXCEPTION
+		WHEN column_exists THEN
+		  NULL;
+	  END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -43,3 +47,5 @@ BEGIN
   End If;	 
 END;
 /
+
+Exit;
