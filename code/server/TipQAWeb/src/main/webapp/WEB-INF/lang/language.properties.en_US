@@ -10200,3 +10200,5 @@ RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART = This receipt is eligible for auto completi
 CH_NUMBER_NOT_VALID = CH Number not valid: %1%
 PO_RELEASE_NUMBER = PO Release Number
 INVALID_LOCATION_CODE = Please enter a valid location code
+PLEASE_SELECT_AT_LEAST_ONE_REP = %1%: Please select at least one.
+PLEASE_ENTER_STATUS_OR_CHNUMBER = Please enter a Record status or a Complaint number before continuing.
