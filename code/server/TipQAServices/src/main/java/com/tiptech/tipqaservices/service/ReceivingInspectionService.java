@@ -2227,6 +2227,30 @@ public class ReceivingInspectionService {
             }
 
             if(req.isInitialize()) {
+                //validate the values passed in
+                String message = validateInitialization(session, riSetup, riRecord, req, itemMaster);
+                if (StringUtils.isNotEmpty(message)) {
+                    response.setMessage(message);
+                    return response;
+                }
+
+                //validate the serial numbers passed in
+                if (!"T".equals(req.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn())) {
+                    List<String> serialNumbers = getSerialList(req.getSerialList());
+                    if (serialNumbers != null && !serialNumbers.isEmpty()) {
+                        List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+
+                        if (!curList.isEmpty()) {
+                            if ("M".equals(riSetup.getCheckDupPnSn())) {
+                                response.setMessage("DUP_SN_FOR_INSPECT_WARN");
+                            } else {
+                                response.setMessage("DUP_SN_FOR_INSPECT");
+                            }
+                            return response;
+                        }
+                    }
+                }
+
                 if(req.isCheckForAutomation()) {
                     //Check for automated completion using certified supplier and part
                     if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
@@ -2250,29 +2274,6 @@ public class ReceivingInspectionService {
                                     return response;
                                 }
                             }
-                        }
-                    }
-                }
-                //validate the values passed in
-                String message = validateInitialization(session, riSetup, riRecord, req, itemMaster);
-                if (StringUtils.isNotEmpty(message)) {
-                    response.setMessage(message);
-                    return response;
-                }
-
-                //validate the serial numbers passed in
-                if (!"T".equals(req.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn())) {
-                    List<String> serialNumbers = getSerialList(req.getSerialList());
-                    if (serialNumbers != null && !serialNumbers.isEmpty()) {
-                        List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
-
-                        if (!curList.isEmpty()) {
-                            if ("M".equals(riSetup.getCheckDupPnSn())) {
-                                response.setMessage("DUP_SN_FOR_INSPECT_WARN");
-                            } else {
-                                response.setMessage("DUP_SN_FOR_INSPECT");
-                            }
-                            return response;
                         }
                     }
                 }
@@ -5728,7 +5729,8 @@ public class ReceivingInspectionService {
             tdto.setTransactList(tlist);
 //            tdto.setUserAcceptedAllWarnings(req.getUserAcceptedAllWarnings());
             RITransactListResponseDTO res = saveRiTransactList(session, tdto);
-            if(StringUtils.isNotEmpty(res.getMessage())) {
+            //If autocompleting because of certified supplier/part or matching completed source inspection than User must have accepted all warnings earlier. hence we don't need to warn again. For skip lot completion default behaviour will continue
+            if(StringUtils.isNotEmpty(res.getMessage()) && !req.isSkipUsingCertifiedSupPart() && !req.isSkipUsingSourceInspection()) {
                 response.setMessage(res.getMessage());
                 return response;
             }
@@ -5742,8 +5744,8 @@ public class ReceivingInspectionService {
                 GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
 
                 String fkey = validateByPartTrace(req.getTransactList(), part);
-
-                if(fkey.length() > 0) {
+                //If autocompleting because of certified supplier/part or matching completed source inspection than User must have accepted all warnings earlier. hence we don't need to warn again. For skip lot completion default behaviour will continue
+                if(fkey.length() > 0 && !req.isSkipUsingCertifiedSupPart() && !req.isSkipUsingSourceInspection()) {
                     ResultAndMessage resultPair = new ResultAndMessage();
                     resultPair.setIsSuccessful(false);
                     if("M".equals(riSetup.getInvokeTraceControl())) {
