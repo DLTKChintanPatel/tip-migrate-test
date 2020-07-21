@@ -1,4 +1,4 @@
-// LINT_TAG 3A28B8EB114D4D8E3750110FE8321BACA5F557C79DF521347853492023F5C5F5
+// LINT_TAG C4E144D013384661A31837DF0AB0A7535370915512CE337106C4B572D0F54A2B
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -48,6 +48,7 @@ public class GUiElements  extends DomainBase {
      private String appliesToAM;
      private String appliesToDM;
      private String appliesToGT;
+     private String appliesToSR;
      private String dataCaptureLevel;
      private String carryForwardData;
      private String machineCapable;
@@ -60,7 +61,7 @@ public class GUiElements  extends DomainBase {
         this.carryForwardData = "F";
     }
 
-    public GUiElements(String label, String elementType, long revision, String RStatus, String mruCapable, String groupName, String whoModified, Date dateModified, String businessUnit, String appliesToOperation, String appliesToNC, String appliesToCH, String appliesToRI, String appliesToIP, String appliesToCA, String appliesToAM, String appliesToDM, String appliesToGT, String dataCaptureLevel, String carryForwardData) {
+    public GUiElements(String label, String elementType, long revision, String RStatus, String mruCapable, String groupName, String whoModified, Date dateModified, String businessUnit, String appliesToOperation, String appliesToNC, String appliesToCH, String appliesToRI, String appliesToIP, String appliesToCA, String appliesToAM, String appliesToDM, String appliesToGT, String appliesToSR, String dataCaptureLevel, String carryForwardData) {
         this.label = label;
         this.elementType = elementType;
         this.revision = revision;
@@ -79,6 +80,7 @@ public class GUiElements  extends DomainBase {
         this.appliesToAM = appliesToAM;
         this.appliesToDM = appliesToDM;
         this.appliesToGT = appliesToGT;
+        this.appliesToSR = appliesToSR;
         this.dataCaptureLevel = dataCaptureLevel;
         this.carryForwardData = carryForwardData;
     }
@@ -243,6 +245,14 @@ public class GUiElements  extends DomainBase {
 
     public void setAppliesToGT(String appliesToGT) {
         this.appliesToGT = appliesToGT;
+    }
+
+    public String getAppliesToSR() {
+        return appliesToSR;
+    }
+
+    public void setAppliesToSR(String appliesToSR) {
+        this.appliesToSR = appliesToSR;
     }
 
     public String getDataCaptureLevel() {
