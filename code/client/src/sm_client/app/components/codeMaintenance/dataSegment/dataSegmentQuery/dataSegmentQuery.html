@@ -45,6 +45,10 @@
                         <div id="appliesToRI" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToRI"></div>
                         <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">RI</label>
                     </div>
+                    <div class="col-sm-3 col-md-3">
+                        <div id="appliesToSR" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToSR"></div>
+                        <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SR_MODULE}}</label>
+                    </div>
                 </div>
                 <hr style="background: #ddd; height: 2px; margin: 5px 0;">
                 <div class="row">
