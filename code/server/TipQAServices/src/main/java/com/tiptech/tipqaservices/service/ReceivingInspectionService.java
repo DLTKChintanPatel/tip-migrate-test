@@ -2256,7 +2256,7 @@ public class ReceivingInspectionService {
                     if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
                         boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
                         boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
-                        if((supplierCertified && !partNonCertified) || ("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified && partNonCertified)) {
+                        if((supplierCertified && !partNonCertified) || ("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && (supplierCertified || !partNonCertified))) {
                             response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
                             return response;
                         }
@@ -7462,7 +7462,7 @@ public class ReceivingInspectionService {
                     if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
                         boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
                         boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
-                        if((supplierCertified && !partNonCertified) || ("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified && partNonCertified)) {
+                        if((supplierCertified && !partNonCertified) || ("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && (supplierCertified || !partNonCertified))) {
                             //Automate
                             boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable());
                         } else {
@@ -8215,7 +8215,9 @@ public class ReceivingInspectionService {
         if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
             boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
             boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
-            if("T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified && partNonCertified) {
+            if((supplierCertified && !partNonCertified) || ("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && (supplierCertified || !partNonCertified))) {
+                //Continue to automate
+            } else {
                 return false;
             }
             if("T".equals(gBusinessUnit.getAutoProcessSupplierApproved())) {

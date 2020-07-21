@@ -318,7 +318,7 @@ public class NonconformanceRatingDAO {
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        
+        logger.debug("getSuppliersForNcRating query: "+sql.toString());
         query.setParameterList("BU_LIST", businessUnitMBUList);
         query.setParameter("businessUnit", request.getBusinessUnit());
         query.setParameter("fromDate", startDateOfMonth);
@@ -356,6 +356,7 @@ public class NonconformanceRatingDAO {
         logger.debug("SQL query is : " + sql.toString());
         
         List<Object[]> qryResponseList = query.list();
+        logger.debug("getSuppliersForNcRating result list: "+qryResponseList.size());
         List<SpSupplierSearch> response = new ArrayList();
         qryResponseList.forEach((qryResponse) -> {
             response.add(new SpSupplierSearch(qryResponse, calcType));
