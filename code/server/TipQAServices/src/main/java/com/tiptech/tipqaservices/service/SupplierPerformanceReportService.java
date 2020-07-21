@@ -52,6 +52,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 @Service(value = "SupplierPerformanceReportService")
 @Scope("singleton")
 public class SupplierPerformanceReportService {
@@ -333,6 +335,9 @@ public class SupplierPerformanceReportService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         SrVendorLetter SrVendorLetter = supplierCommunicationDAO.getLetterSetup(request.getSetupType(), businessUnitList);
         SrVendorLetterQm letterSetupQm = supplierCommunicationDAO.getLetterSetupQmDetail(SrVendorLetter.getSrVendorLetterPk());
+        if (letterSetupQm == null) {
+            letterSetupQm = new SrVendorLetterQm();
+        }
         String defaultSiteCode = userInfo.getDefaultSiteCode();
 
 
