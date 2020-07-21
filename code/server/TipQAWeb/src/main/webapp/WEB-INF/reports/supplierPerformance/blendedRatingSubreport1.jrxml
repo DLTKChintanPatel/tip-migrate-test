@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="blendedRatingSubReport1" pageWidth="555" pageHeight="752" columnWidth="515" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5905061a-3af2-4abb-9a29-5ef4fd44db59">
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="blendedRatingSubReport1" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="515" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5905061a-3af2-4abb-9a29-5ef4fd44db59">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -202,28 +203,28 @@
 				<textElement textAlignment="Center">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{delivery1Month}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($F{delivery1Month}!=null?$F{delivery1Month}:0)]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="250" y="-1" width="34" height="14" uuid="af5569a3-5d9f-4f43-949c-378c61e74b85"/>
 				<textElement textAlignment="Center">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{delivery3Month}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($F{delivery3Month}!=null?$F{delivery3Month}:0)]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="290" y="-1" width="30" height="14" uuid="257563ea-214e-4f37-8e97-a868d6b0cdbd"/>
 				<textElement textAlignment="Center">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{delivery6Month}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($F{delivery6Month}!=null?$F{delivery6Month}:0)]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="330" y="-1" width="35" height="14" uuid="3e5f8e4f-58a7-4851-b093-fa4f2352baaa"/>
 				<textElement textAlignment="Center">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{delivery12Month}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($F{delivery12Month}!=null?$F{delivery12Month}:0)]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="490" y="-2" width="35" height="14" uuid="89ddeda6-986e-4164-9fcd-e8ce497ea91c"/>

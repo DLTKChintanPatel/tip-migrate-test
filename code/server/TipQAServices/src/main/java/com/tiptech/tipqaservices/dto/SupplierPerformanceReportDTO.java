@@ -28,9 +28,13 @@ public class SupplierPerformanceReportDTO {
     private String closingComment;
     private String qualityPerformanceChartlabel;
     private String trendsText;
+    private String showYearMonth;
+    private String showBlendedRating;
+    private String show6MonthTrend;
     private String showCaSummary;
     private String showNcSummary;
     private String showDeliveryDetail;
+    private String showPoDelivery;
 
     public byte[] getCompanyLogo() {
         return companyLogo;
@@ -198,5 +202,37 @@ public class SupplierPerformanceReportDTO {
 
     public void setShowDeliveryDetail(String showDeliveryDetail) {
         this.showDeliveryDetail = showDeliveryDetail;
+    }
+
+    public String getShowPoDelivery() {
+        return showPoDelivery;
+    }
+
+    public void setShowPoDelivery(String showPoDelivery) {
+        this.showPoDelivery = showPoDelivery;
+    }
+
+    public String getShowYearMonth() {
+        return showYearMonth;
+    }
+
+    public void setShowYearMonth(String showYearMonth) {
+        this.showYearMonth = showYearMonth;
+    }
+
+    public String getShowBlendedRating() {
+        return showBlendedRating;
+    }
+
+    public void setShowBlendedRating(String showBlendedRating) {
+        this.showBlendedRating = showBlendedRating;
+    }
+
+    public String getShow6MonthTrend() {
+        return show6MonthTrend;
+    }
+
+    public void setShow6MonthTrend(String show6MonthTrend) {
+        this.show6MonthTrend = show6MonthTrend;
     }
 }
