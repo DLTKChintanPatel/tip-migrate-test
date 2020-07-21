@@ -4,6 +4,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.IpToolUsageDAO;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.IpResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.IpResultToolUsageHist;
 import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
@@ -12,6 +13,8 @@ import com.tiptech.tipqaservices.dto.IpToolUsageRequestDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageResponseDTO;
 import com.tiptech.tipqaservices.dto.IpToolUsageSaveResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -60,7 +63,10 @@ public class IpToolUsageService {
         ipResultToolUsage.setDateUsed(dateUtils.getCurrentDBDate());
         ipResultToolUsage = ipToolUsageDAO.saveTool(ipResultToolUsage);        
         BeanUtils.copyProperties(req, ipResultToolUsage);   //merge back modified values.
-        req.setToolFamily(gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum()).getToolFamily());
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
+        if(gtMaster != null && isNullorEmpty(gtMaster.getToolFamily())){
+            req.setToolFamily(gtMaster.getToolFamily());
+        }
         resp.setIpToolUsage(req);  //return new values to caller. 
         return resp;
     }
