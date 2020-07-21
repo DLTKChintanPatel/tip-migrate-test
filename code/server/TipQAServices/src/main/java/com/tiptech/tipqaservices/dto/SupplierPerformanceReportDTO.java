@@ -35,6 +35,7 @@ public class SupplierPerformanceReportDTO {
     private String showNcSummary;
     private String showDeliveryDetail;
     private String showPoDelivery;
+    private String showMonthDetail;
 
     public byte[] getCompanyLogo() {
         return companyLogo;
@@ -234,5 +235,13 @@ public class SupplierPerformanceReportDTO {
 
     public void setShow6MonthTrend(String show6MonthTrend) {
         this.show6MonthTrend = show6MonthTrend;
+    }
+
+    public String getShowMonthDetail() {
+        return showMonthDetail;
+    }
+
+    public void setShowMonthDetail(String showMonthDetail) {
+        this.showMonthDetail = showMonthDetail;
     }
 }
