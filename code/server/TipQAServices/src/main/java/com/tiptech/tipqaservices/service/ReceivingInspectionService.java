@@ -1845,7 +1845,7 @@ public class ReceivingInspectionService {
 
         validationType = ValidationType.Validation;
         resultPair = validationService.validatePart(riRecord.getPartNumber(), riRecord.getBusinessUnit(), validationType);
-        if(!isNull(resultPair)) {
+        if(!isNull(resultPair) && !resultPair.isSuccessful) {
             resultPair.setMessage("ENTER_VALID_PART_NUMBER");
             addThisFailure(fails, resultPair, validationType, "partNumber", warningsAccepted);
         }
