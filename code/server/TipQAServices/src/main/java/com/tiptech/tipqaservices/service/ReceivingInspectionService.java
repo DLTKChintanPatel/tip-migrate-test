@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorSubtiersDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
 import com.tiptech.tipqadatamodel.dao.GWarehouseToItemRelDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
@@ -62,6 +63,7 @@ import com.tiptech.tipqadatamodel.domain.GUiRecordsToElements;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.GVendorSubtiers;
+import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWarehouseToItemRel;
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
@@ -399,6 +401,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private SrReceiverDAO srReceiverDAO;
+
+    @Autowired
+    private GVendorSurveyDAO gVendorSurveyDAO;
 
     @Autowired
     private UiLayoutDAO uiLayoutDAO;
@@ -2222,6 +2227,30 @@ public class ReceivingInspectionService {
             }
 
             if(req.isInitialize()) {
+                //Check for automated completion using certified supplier and part
+                if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
+                    boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
+                    boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
+                    if((supplierCertified && !partNonCertified) || ("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified && partNonCertified)) {
+                        response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
+                        return response;
+                    }
+                }
+                //Check for automated completion using matching completed source inspection
+                if("T".equals(gBusinessUnit.getAutoProcessRiSrcClose())) {
+                    List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
+                    if(!matchedSourceInspections.isEmpty()) {
+                        boolean isFaiRequired = this.isFaiRequired(riRecord, riSetup, buList);
+                        if(!isFaiRequired) {
+                            if (matchedSourceInspections.size() > 0) {
+                                RiRecord sourceInspection = matchedSourceInspections.get(0);
+                                response.setSourceInspection(sourceInspection.getReceiverNum());
+                                response.setMessage("MATCHING_SOURCE_INSPECTION_FOUND");
+                                return response;
+                            }
+                        }
+                    }
+                }
                 //validate the values passed in
                 String message = validateInitialization(session, riSetup, riRecord, req, itemMaster);
                 if (StringUtils.isNotEmpty(message)) {
@@ -7365,6 +7394,7 @@ public class ReceivingInspectionService {
         List<String> receiverToProcess = req.getInspectionList();
         GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(req.getBusinessUnit());
         List<String> buList = new ArrayList<>();
+        List<String> leftOverAfterAutomationBasedonCertification = new ArrayList<>();
         List<String> incompleteProcessList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
         if (gBusinessUnit.getParentBu() != null) {
@@ -7377,58 +7407,88 @@ public class ReceivingInspectionService {
             if(gBusinessUnit == null || "F".equals(gBusinessUnit.getAutoProcessRiSrcClose()) && "F".equals(gBusinessUnit.getAutoProcessRiSkipClose())) {
                 response.setMessage("BU_PARAM_FOR_RI_AUTOMATION_BASED_ON_SI_NOT_ENABLED");
             } else {
-                Set<String> automateRiFromSi = new HashSet<>();
-                Set<String> processedRi = new HashSet<>();
+
                 for (String receiverNumber : receiverToProcess) {
-                    //process RI Record to completion
                     RiRecord riRecord = receivingDAO.getRiRecord(req.getBusinessUnit(), 0, receiverNumber);
-                    if("S".equals(riRecord.getInspOrigin())) {
-                        automateRiFromSi.add(riRecord.getReceiverNum());
-                        continue;
-                    } else {
-                        processedRi.add(riRecord.getReceiverNum());
-                    }
                     if(!"W".equals(riRecord.getInspStatus())) {
                         notAutomatedReceivers.put(riRecord.getReceiverNum(), "ONE_OR_MORE_RI_AT_STATUS_W_FOR_AUTOMATION");
                         continue;
                     }
-                    //Find matching source inspection
-                    List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
-                    if (matchedSourceInspections.isEmpty()) {
-//                        notAutomatedReceivers.put(riRecord.getReceiverNum(), "MATCHING_SOURCE_INSPECTION_NOT_FOUND");
-                        incompleteProcessList.add(riRecord.getReceiverNum());
-                    } else {
-
-                        //Check for FAI
-                        boolean isFaiRequired = this.isFaiRequired(riRecord, riSetup, buList);
-                        if(isFaiRequired) {
-                            notAutomatedReceivers.put(riRecord.getReceiverNum(), "RECEIPT_QUALIFIES_FOR_FAI");
-                        }
-                        if(isFaiRequired) {
-                            continue;
-                        }
-
-                        if (matchedSourceInspections.size() > 0) {
-                            RiRecord sourceInspection = matchedSourceInspections.get(0);
-
-                            //Close RI after all conditions are met for completion
-                            boolean receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable());
-
-                            if(receiverAutomated) {
-                                //Update qty in source inspection which are consumed
-                                BigDecimal srcRemainQty = sourceInspection.getSrcRmainQtyAcpt().subtract(riRecord.getLotQty());
-                                sourceInspection.setSrcRmainQtyAcpt(srcRemainQty);
-                                if(srcRemainQty.compareTo(BigDecimal.ZERO) <= 0) {
-                                    sourceInspection.setSrcFullyReceived("T");
-                                }
-                                receivingDAO.saveOrUpdate(sourceInspection);
-                            }
+                    //Do not automate if traceability required
+                    if("T".equals(gBusinessUnit.getAutoProcessCheckItemTrace()) && !isReceiverTracebilityMeetItemMasterTracebility(riRecord)) {
+                        notAutomatedReceivers.put(riRecord.getReceiverNum(), "RECEIPT_WITH_MISSING_TRACEABILITY");
+                        continue;
+                    }
+                    //Check if it qualifies for automation based on certification
+                    //process RI Record to completion
+                    if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
+                        boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
+                        boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
+                        if((supplierCertified && !partNonCertified) || ("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified && partNonCertified)) {
+                            //Automate
+                            boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable());
+                        } else {
+                            //Do not automate and check for another eligibility
+                            leftOverAfterAutomationBasedonCertification.add(riRecord.getReceiverNum());
                         }
                     }
                 }
-                //Handle special case.....do this only for automation based on matching completed Source Inspection
-                if(!automateRiFromSi.isEmpty()) {
-                    this.handleAutomationFromSi(gBusinessUnit.getBusinessUnit(), automateRiFromSi, automatedReceivers, notAutomatedReceivers, processedRi, riSetup, buList, gBusinessUnit.getAutoProcessSkipTraceable());
+
+
+                if(leftOverAfterAutomationBasedonCertification != null && !leftOverAfterAutomationBasedonCertification.isEmpty()) {
+                    //Auto completion based on source inspection
+                    Set<String> automateRiFromSi = new HashSet<>();
+                    Set<String> processedRi = new HashSet<>();
+
+                    for (String receiverNumber : leftOverAfterAutomationBasedonCertification) {
+
+                            //process RI Record to completion
+                            RiRecord riRecord = receivingDAO.getRiRecord(req.getBusinessUnit(), 0, receiverNumber);
+                            if("S".equals(riRecord.getInspOrigin())) {
+                                automateRiFromSi.add(riRecord.getReceiverNum());
+                                continue;
+                            } else {
+                                processedRi.add(riRecord.getReceiverNum());
+                            }
+                            //Find matching source inspection
+                            List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
+                            if (matchedSourceInspections.isEmpty()) {
+        //                        notAutomatedReceivers.put(riRecord.getReceiverNum(), "MATCHING_SOURCE_INSPECTION_NOT_FOUND");
+                                incompleteProcessList.add(riRecord.getReceiverNum());
+                            } else {
+
+                                //Check for FAI
+                                boolean isFaiRequired = this.isFaiRequired(riRecord, riSetup, buList);
+                                if(isFaiRequired) {
+                                    notAutomatedReceivers.put(riRecord.getReceiverNum(), "RECEIPT_QUALIFIES_FOR_FAI");
+                                }
+                                if(isFaiRequired) {
+                                    continue;
+                                }
+
+                                if (matchedSourceInspections.size() > 0) {
+                                    RiRecord sourceInspection = matchedSourceInspections.get(0);
+
+                                    //Close RI after all conditions are met for completion
+                                    boolean receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable());
+
+                                    if(receiverAutomated) {
+                                        //Update qty in source inspection which are consumed
+                                        BigDecimal srcRemainQty = sourceInspection.getSrcRmainQtyAcpt().subtract(riRecord.getLotQty());
+                                        sourceInspection.setSrcRmainQtyAcpt(srcRemainQty);
+                                        if(srcRemainQty.compareTo(BigDecimal.ZERO) <= 0) {
+                                            sourceInspection.setSrcFullyReceived("T");
+                                        }
+                                        receivingDAO.saveOrUpdate(sourceInspection);
+                                    }
+                                }
+                            }
+                        //Handle special case.....do this only for automation based on matching completed Source Inspection
+                        if(!automateRiFromSi.isEmpty()) {
+                            this.handleAutomationFromSi(gBusinessUnit.getBusinessUnit(), automateRiFromSi, automatedReceivers, notAutomatedReceivers, processedRi, riSetup, buList, gBusinessUnit.getAutoProcessSkipTraceable());
+                        }
+
+                    }
                 }
 
                 if(incompleteProcessList != null && !incompleteProcessList.isEmpty()) {
@@ -7815,7 +7875,17 @@ public class ReceivingInspectionService {
         GItemMaster itemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
         List<RiTransact> riTransactList = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
         if(riTransactList.isEmpty()) {
-            return false;
+            if("T".equals(itemMaster.getTraceByLotCode()) ||
+               "T".equals(itemMaster.getTraceByDateCode()) ||
+               "T".equals(itemMaster.getTraceByReceiverNumber()) ||
+               "T".equals(itemMaster.getTraceByHeatCode()) ||
+               "T".equals(itemMaster.getTraceByTraceCode()) ||
+               "T".equals(itemMaster.getTraceByUid()) ||
+               "T".equals(itemMaster.getTraceByShelfLife())
+            ) {
+                return false;
+            }
+            return true;
         }
         for(RiTransact riTransact : riTransactList) {
             if ("T".equals(itemMaster.getTraceByLotCode()) && isNullorEmpty(riTransact.getLotCode())) {
@@ -8102,15 +8172,14 @@ public class ReceivingInspectionService {
     private boolean automateReceiverWithCertifiedSupplierOrPart(RiRecord riRecord, GBusinessUnit gBusinessUnit,
                                                                 List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs) throws Exception {
         if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
-            boolean supplierCertified = isSupplierCertified(riRecord);
-            boolean partNonCertified = isReceiverPartNonCertified(riRecord);
+            boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
+            boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
             if("T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified && partNonCertified) {
                 return false;
             }
             if("T".equals(gBusinessUnit.getAutoProcessSupplierApproved())) {
-                //TODO not sure what to do with this parameter
+                //TODO - per Jim no need to this now. This is very confusing parameter which we did for moog. They are not using it now.
             }
-           //TODO. Is there any additional business logic involved?
             completeAndCloseReceiver(riRecord, gBusinessUnit, automationLogs);
         }
         return false;
@@ -8160,174 +8229,175 @@ public class ReceivingInspectionService {
         riRecord.setDateInsp(now);
         riRecord.setInspBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
         receivingDAO.saveRiRecord(session, riRecord);
-        insertIntoGhostTrans(riRecord, oldRiRecord);
+        this.peformOpearionsToSkipRI(riRecord, riRecord.getBusinessUnit(), oldRiRecord);
         return true;
     }
 
-    private void insertIntoGhostTrans(RiRecord riRecord, RiRecord oldRecord) throws Exception {
-        if(riRecord.getInspStatus().equals(oldRecord.getInspStatus()) &&
-                ((oldRecord.getQtyAccepted() == null) ? (riRecord.getQtyAccepted() == null || riRecord.getQtyAccepted().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyAccepted().compareTo(riRecord.getQtyAccepted()) == 0)) &&
-                ((oldRecord.getQtyRejected() == null) ? (riRecord.getQtyRejected() == null  || riRecord.getQtyRejected().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyRejected().compareTo(riRecord.getQtyRejected()) == 0)) &&
-                ((oldRecord.getQtyMrb() == null) ? (riRecord.getQtyMrb() == null || riRecord.getQtyMrb().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyMrb().compareTo(riRecord.getQtyMrb()) == 0)) &&
-                ((oldRecord.getQtyScrap() == null) ? (riRecord.getQtyScrap() == null || riRecord.getQtyScrap().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyScrap().compareTo(riRecord.getQtyScrap()) == 0)) &&
-                ((oldRecord.getQtyDestroyed() == null) ? (riRecord.getQtyDestroyed() == null || riRecord.getQtyDestroyed().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyDestroyed().compareTo(riRecord.getQtyDestroyed()) == 0) )) {
-            return;
-        }
-        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(riRecord.getBusinessUnit());
-        BigDecimal riRecordQtyAccepted = !isNull(riRecord.getQtyAccepted()) ? riRecord.getQtyAccepted() : BigDecimal.ZERO;
-        BigDecimal riRecordQtyRejected = !isNull(riRecord.getQtyRejected()) ? riRecord.getQtyRejected() : BigDecimal.ZERO;
-        BigDecimal riRecordQtyMrb = !isNull(riRecord.getQtyMrb()) ? riRecord.getQtyMrb() : BigDecimal.ZERO;
-        BigDecimal riRecordQtyScrap = !isNull(riRecord.getQtyScrap()) ? riRecord.getQtyScrap() : BigDecimal.ZERO;
-        BigDecimal riRecordQtyDestroyed = !isNull(riRecord.getQtyDestroyed()) ? riRecord.getQtyDestroyed() : BigDecimal.ZERO;
+    //TODO- Remove
+//    private void insertIntoGhostTrans(RiRecord riRecord, RiRecord oldRecord) throws Exception {
+//        if(riRecord.getInspStatus().equals(oldRecord.getInspStatus()) &&
+//                ((oldRecord.getQtyAccepted() == null) ? (riRecord.getQtyAccepted() == null || riRecord.getQtyAccepted().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyAccepted().compareTo(riRecord.getQtyAccepted()) == 0)) &&
+//                ((oldRecord.getQtyRejected() == null) ? (riRecord.getQtyRejected() == null  || riRecord.getQtyRejected().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyRejected().compareTo(riRecord.getQtyRejected()) == 0)) &&
+//                ((oldRecord.getQtyMrb() == null) ? (riRecord.getQtyMrb() == null || riRecord.getQtyMrb().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyMrb().compareTo(riRecord.getQtyMrb()) == 0)) &&
+//                ((oldRecord.getQtyScrap() == null) ? (riRecord.getQtyScrap() == null || riRecord.getQtyScrap().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyScrap().compareTo(riRecord.getQtyScrap()) == 0)) &&
+//                ((oldRecord.getQtyDestroyed() == null) ? (riRecord.getQtyDestroyed() == null || riRecord.getQtyDestroyed().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyDestroyed().compareTo(riRecord.getQtyDestroyed()) == 0) )) {
+//            return;
+//        }
+//        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(riRecord.getBusinessUnit());
+//        BigDecimal riRecordQtyAccepted = !isNull(riRecord.getQtyAccepted()) ? riRecord.getQtyAccepted() : BigDecimal.ZERO;
+//        BigDecimal riRecordQtyRejected = !isNull(riRecord.getQtyRejected()) ? riRecord.getQtyRejected() : BigDecimal.ZERO;
+//        BigDecimal riRecordQtyMrb = !isNull(riRecord.getQtyMrb()) ? riRecord.getQtyMrb() : BigDecimal.ZERO;
+//        BigDecimal riRecordQtyScrap = !isNull(riRecord.getQtyScrap()) ? riRecord.getQtyScrap() : BigDecimal.ZERO;
+//        BigDecimal riRecordQtyDestroyed = !isNull(riRecord.getQtyDestroyed()) ? riRecord.getQtyDestroyed() : BigDecimal.ZERO;
+//
+//        //TODO confirm
+//        List<SrReceiver> srReceiverList = srReceiverDAO.getSrReceiverListOrderByLotQty(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
+//        if ((riRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0)) {
+//            while (riRecordQtyAccepted.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
+//                BigDecimal lotQty = srReceiverList.get(0).getLotQty();
+//                String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
+//                BigDecimal qtyToInsert = riRecordQtyAccepted.min(lotQty);
+//                savToGHostTables(qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, gBusinessUnit, hostOrderNumber);
+//                riRecordQtyAccepted = riRecordQtyAccepted.subtract(qtyToInsert);
+//                lotQty = lotQty.subtract(qtyToInsert);
+//                if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
+//                    srReceiverList.remove(0);
+//                } else {
+//                    srReceiverList.get(0).setLotQty(lotQty);
+//                }
+//            }
+//        }
+//        if (riRecordQtyRejected.compareTo(BigDecimal.ZERO) != 0) {
+//            while (riRecordQtyRejected.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
+//                BigDecimal lotQty = srReceiverList.get(0).getLotQty();
+//                String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
+//                BigDecimal qtyToInsert = riRecordQtyRejected.min(lotQty);
+//                savToGHostTables(BigDecimal.ZERO, qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, gBusinessUnit, hostOrderNumber);
+//                riRecordQtyRejected = riRecordQtyRejected.subtract(qtyToInsert);
+//                lotQty = lotQty.subtract(qtyToInsert);
+//                if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
+//                    srReceiverList.remove(0);
+//                } else {
+//                    srReceiverList.get(0).setLotQty(lotQty);
+//                }
+//            }
+//        }
+//        if (riRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
+//            while (riRecordQtyMrb.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
+//                BigDecimal lotQty = srReceiverList.get(0).getLotQty();
+//                String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
+//                BigDecimal qtyToInsert = riRecordQtyMrb.min(lotQty);
+//                savToGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, gBusinessUnit, hostOrderNumber);
+//                riRecordQtyMrb = riRecordQtyMrb.subtract(qtyToInsert);
+//                lotQty = lotQty.subtract(qtyToInsert);
+//                if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
+//                    srReceiverList.remove(0);
+//                } else {
+//                    srReceiverList.get(0).setLotQty(lotQty);
+//                }
+//            }
+//        }
+//
+//        if (riRecordQtyScrap.compareTo(BigDecimal.ZERO) != 0) {
+//            while (riRecordQtyScrap.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
+//                BigDecimal lotQty = srReceiverList.get(0).getLotQty();
+//                String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
+//                BigDecimal qtyToInsert = riRecordQtyScrap.min(lotQty);
+//                savToGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qtyToInsert, BigDecimal.ZERO, riRecord, gBusinessUnit, hostOrderNumber);
+//                riRecordQtyScrap = riRecordQtyScrap.subtract(qtyToInsert);
+//                lotQty = lotQty.subtract(qtyToInsert);
+//                if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
+//                    srReceiverList.remove(0);
+//                } else {
+//                    srReceiverList.get(0).setLotQty(lotQty);
+//                }
+//            }
+//        }
+//        boolean dispositionCode = "Accept".equalsIgnoreCase(gBusinessUnit.getMrpDispositionCode());
+//        if (riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) != 0) {
+//            while (riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
+//                BigDecimal lotQty = srReceiverList.get(0).getLotQty();
+//                String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
+//                BigDecimal qtyToInsert = riRecordQtyDestroyed.min(lotQty);
+//                if(dispositionCode) {
+//                    savToGHostTables(qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, gBusinessUnit, hostOrderNumber);
+//                } else {
+//                    savToGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qtyToInsert, riRecord, gBusinessUnit, hostOrderNumber);
+//                }
+//                riRecordQtyDestroyed = riRecordQtyDestroyed.subtract(qtyToInsert);
+//                lotQty = lotQty.subtract(qtyToInsert);
+//                if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
+//                    srReceiverList.remove(0);
+//                } else {
+//                    srReceiverList.get(0).setLotQty(lotQty);
+//                }
+//            }
+//        }
+//    }
 
-        //TODO confirm
-        List<SrReceiver> srReceiverList = srReceiverDAO.getSrReceiverListOrderByLotQty(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
-        if ((riRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0)) {
-            while (riRecordQtyAccepted.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
-                BigDecimal lotQty = srReceiverList.get(0).getLotQty();
-                String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
-                BigDecimal qtyToInsert = riRecordQtyAccepted.min(lotQty);
-                savToGHostTables(qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, gBusinessUnit, hostOrderNumber);
-                riRecordQtyAccepted = riRecordQtyAccepted.subtract(qtyToInsert);
-                lotQty = lotQty.subtract(qtyToInsert);
-                if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
-                    srReceiverList.remove(0);
-                } else {
-                    srReceiverList.get(0).setLotQty(lotQty);
-                }
-            }
-        }
-        if (riRecordQtyRejected.compareTo(BigDecimal.ZERO) != 0) {
-            while (riRecordQtyRejected.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
-                BigDecimal lotQty = srReceiverList.get(0).getLotQty();
-                String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
-                BigDecimal qtyToInsert = riRecordQtyRejected.min(lotQty);
-                savToGHostTables(BigDecimal.ZERO, qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, gBusinessUnit, hostOrderNumber);
-                riRecordQtyRejected = riRecordQtyRejected.subtract(qtyToInsert);
-                lotQty = lotQty.subtract(qtyToInsert);
-                if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
-                    srReceiverList.remove(0);
-                } else {
-                    srReceiverList.get(0).setLotQty(lotQty);
-                }
-            }
-        }
-        if (riRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
-            while (riRecordQtyMrb.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
-                BigDecimal lotQty = srReceiverList.get(0).getLotQty();
-                String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
-                BigDecimal qtyToInsert = riRecordQtyMrb.min(lotQty);
-                savToGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, gBusinessUnit, hostOrderNumber);
-                riRecordQtyMrb = riRecordQtyMrb.subtract(qtyToInsert);
-                lotQty = lotQty.subtract(qtyToInsert);
-                if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
-                    srReceiverList.remove(0);
-                } else {
-                    srReceiverList.get(0).setLotQty(lotQty);
-                }
-            }
-        }
+        //TODO - Remove
+//    private void savToGHostTables(BigDecimal riRecordQtyAccepted, BigDecimal riRecordQtyRejected, BigDecimal riRecordQtyMrb,
+//                                  BigDecimal riRecordQtyScrap, BigDecimal riRecordQtyDestroyed, RiRecord riRecord, GBusinessUnit bu, String hostOrderNumber) throws Exception {
+//        List<String> buList = getBusinessUnitList(bu);
+//        GHostTrans gHostTrans = new GHostTrans();
+//        String[] propertiesToIgnore = new String[] { "hostPoKey", "lineNumber", "useInvtAbbrv", "origLotQty" };
+//        copyProperties( riRecord, gHostTrans, propertiesToIgnore );
+//        gHostTrans.setHostOrderNumber(hostOrderNumber); //hostOrderNumber can be "multiple"
+//        gHostTrans.setTranstat( "R" );
+//        gHostTrans.setModuleCode( "RI" );
+//        gHostTrans.setQaOrderNumber( riRecord.getReceiverNum() );
+//        gHostTrans.setOperationCode( riRecord.getCurrentOperation() );
+//        gHostTrans.setLineNumber(riRecord.getLineNumber());
+//        gHostTrans.setReceiptLine(null);
+//        gHostTrans.setOpControlInspection( "F" );
+//        gHostTrans.setOpControlManufacturing( "F" );
+//        gHostTrans.setOpControlOsp( "F" );
+//        gHostTrans.setQtyAccepted(riRecordQtyAccepted);
+//        gHostTrans.setQtyRejected(riRecordQtyRejected);
+//        gHostTrans.setQtyMrb(riRecordQtyMrb);
+//        gHostTrans.setQtyScrap(riRecordQtyScrap);
+//        gHostTrans.setQtyDestroyed(riRecordQtyDestroyed);
+//        if(!isNullorEmpty(riRecord.getInspBy())) {
+//            gHostTrans.setPersonnelId(userDAO.getPersonnelId(riRecord.getInspBy()));
+//        }
+//        gHostTrans.setInspId( riRecord.getRisn() );
+//        gHostTrans.setDateModified( dateUtils.getCurrentSQLDate() );
+//        if ( "C".equals( riRecord.getInspStatus() ) ) {
+//            gHostTrans.setDateCompleted( riRecord.getDateCompleted() );
+//        } else {
+//            gHostTrans.setDateCompleted( null );
+//        }
+//
+//        List<GWarehouse> warehouses = warehouseDAO.getWarehouseList(buList, riRecord.getWarehouse(), null, null,
+//                null, null);
+//        GWarehouse warehouse = null;
+//        if (warehouses.size() == 1) {
+//            warehouse = warehouses.get(0);
+//            if (warehouse != null) {
+//                gHostTrans.setLocationAccept(warehouse.getLocationAccept());
+//                gHostTrans.setLocationReject(warehouse.getLocationReject());
+//                gHostTrans.setLocationMrb(warehouse.getLocationMrb());
+//                gHostTrans.setLocationScrap(warehouse.getLocationScrap());
+//                gHostTrans.setLocationDit(warehouse.getLocationDit());
+//                gHostTrans.setLocationAcceptBin(warehouse.getLocationAcceptBin());
+//                gHostTrans.setLocationRejectBin(warehouse.getLocationRejectBin());
+//                gHostTrans.setLocationMrbBin(warehouse.getLocationMrbBin());
+//                gHostTrans.setLocationScrapBin(warehouse.getLocationScrapBin());
+//                gHostTrans.setLocationDitBin(warehouse.getLocationDitBin());
+//            }
+//        }
+//        inspectionDAO.saveGHostTrans(gHostTrans);
+//    }
 
-        if (riRecordQtyScrap.compareTo(BigDecimal.ZERO) != 0) {
-            while (riRecordQtyScrap.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
-                BigDecimal lotQty = srReceiverList.get(0).getLotQty();
-                String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
-                BigDecimal qtyToInsert = riRecordQtyScrap.min(lotQty);
-                savToGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qtyToInsert, BigDecimal.ZERO, riRecord, gBusinessUnit, hostOrderNumber);
-                riRecordQtyScrap = riRecordQtyScrap.subtract(qtyToInsert);
-                lotQty = lotQty.subtract(qtyToInsert);
-                if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
-                    srReceiverList.remove(0);
-                } else {
-                    srReceiverList.get(0).setLotQty(lotQty);
-                }
-            }
-        }
-        boolean dispositionCode = "Accept".equalsIgnoreCase(gBusinessUnit.getMrpDispositionCode());
-        if (riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) != 0) {
-            while (riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) > 0 && !srReceiverList.isEmpty()) {
-                BigDecimal lotQty = srReceiverList.get(0).getLotQty();
-                String hostOrderNumber = srReceiverList.get(0).getHostOrderNumber();
-                BigDecimal qtyToInsert = riRecordQtyDestroyed.min(lotQty);
-                if(dispositionCode) {
-                    savToGHostTables(qtyToInsert, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, gBusinessUnit, hostOrderNumber);
-                } else {
-                    savToGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, qtyToInsert, riRecord, gBusinessUnit, hostOrderNumber);
-                }
-                riRecordQtyDestroyed = riRecordQtyDestroyed.subtract(qtyToInsert);
-                lotQty = lotQty.subtract(qtyToInsert);
-                if (lotQty.compareTo(BigDecimal.ZERO) == 0) {
-                    srReceiverList.remove(0);
-                } else {
-                    srReceiverList.get(0).setLotQty(lotQty);
-                }
-            }
-        }
+    private boolean isSupplierCertified(RiRecord riRecord, boolean manageBySite) {
+        GVendorSurvey vendorSurvey = gVendorSurveyDAO.getSurveyRecord( riRecord.getBusinessUnit(), riRecord.getSupplier(), manageBySite ? riRecord.getSiteCode() : null);
+        return  !isNull(vendorSurvey) && "T".equals(vendorSurvey.getCertificationFlag());
     }
 
-    private void savToGHostTables(BigDecimal riRecordQtyAccepted, BigDecimal riRecordQtyRejected, BigDecimal riRecordQtyMrb,
-                                  BigDecimal riRecordQtyScrap, BigDecimal riRecordQtyDestroyed, RiRecord riRecord, GBusinessUnit bu, String hostOrderNumber) throws Exception {
-        List<String> buList = getBusinessUnitList(bu);
-        GHostTrans gHostTrans = new GHostTrans();
-        String[] propertiesToIgnore = new String[] { "hostPoKey", "lineNumber", "useInvtAbbrv", "origLotQty" };
-        copyProperties( riRecord, gHostTrans, propertiesToIgnore );
-        gHostTrans.setHostOrderNumber(hostOrderNumber); //hostOrderNumber can be "multiple"
-        gHostTrans.setTranstat( "R" );
-        gHostTrans.setModuleCode( "RI" );
-        gHostTrans.setQaOrderNumber( riRecord.getReceiverNum() );
-        gHostTrans.setOperationCode( riRecord.getCurrentOperation() );
-        gHostTrans.setLineNumber(riRecord.getLineNumber());
-        gHostTrans.setReceiptLine(null);
-        gHostTrans.setOpControlInspection( "F" );
-        gHostTrans.setOpControlManufacturing( "F" );
-        gHostTrans.setOpControlOsp( "F" );
-        gHostTrans.setQtyAccepted(riRecordQtyAccepted);
-        gHostTrans.setQtyRejected(riRecordQtyRejected);
-        gHostTrans.setQtyMrb(riRecordQtyMrb);
-        gHostTrans.setQtyScrap(riRecordQtyScrap);
-        gHostTrans.setQtyDestroyed(riRecordQtyDestroyed);
-        if(!isNullorEmpty(riRecord.getInspBy())) {
-            gHostTrans.setPersonnelId(userDAO.getPersonnelId(riRecord.getInspBy()));
-        }
-        gHostTrans.setInspId( riRecord.getRisn() );
-        gHostTrans.setDateModified( dateUtils.getCurrentSQLDate() );
-        if ( "C".equals( riRecord.getInspStatus() ) ) {
-            gHostTrans.setDateCompleted( riRecord.getDateCompleted() );
-        } else {
-            gHostTrans.setDateCompleted( null );
-        }
-
-        List<GWarehouse> warehouses = warehouseDAO.getWarehouseList(buList, riRecord.getWarehouse(), null, null,
-                null, null);
-        GWarehouse warehouse = null;
-        if (warehouses.size() == 1) {
-            warehouse = warehouses.get(0);
-            if (warehouse != null) {
-                gHostTrans.setLocationAccept(warehouse.getLocationAccept());
-                gHostTrans.setLocationReject(warehouse.getLocationReject());
-                gHostTrans.setLocationMrb(warehouse.getLocationMrb());
-                gHostTrans.setLocationScrap(warehouse.getLocationScrap());
-                gHostTrans.setLocationDit(warehouse.getLocationDit());
-                gHostTrans.setLocationAcceptBin(warehouse.getLocationAcceptBin());
-                gHostTrans.setLocationRejectBin(warehouse.getLocationRejectBin());
-                gHostTrans.setLocationMrbBin(warehouse.getLocationMrbBin());
-                gHostTrans.setLocationScrapBin(warehouse.getLocationScrapBin());
-                gHostTrans.setLocationDitBin(warehouse.getLocationDitBin());
-            }
-        }
-        inspectionDAO.saveGHostTrans(gHostTrans);
-    }
-
-    private boolean isSupplierCertified(RiRecord riRecord) {
-        GHostVendorPncert gHostVendorPncert = supplierPartCertificationsDAO.getGHostVendorPnCert(riRecord.getSupplier(),
-                riRecord.getSupplierPartNumber(), riRecord.getBusinessUnit(),riRecord.getSiteCode(), riRecord.getHostOrganization());
-        return  !isNull(gHostVendorPncert) && "T".equals(gHostVendorPncert.getCertificationFlag());
-    }
-
-    private boolean isReceiverPartNonCertified(RiRecord riRecord) {
+    private boolean isReceiverPartNonCertified(RiRecord riRecord, boolean manageBySite, boolean useHostOrg) {
         boolean partCertificationStatus = false;
-        List<SrPnCert> partCertifications = supplierPartCertificationsDAO.getPartCertifications(riRecord.getSupplier(),
-                riRecord.getSiteCode(), riRecord.getBusinessUnit(), true);
+        List<SrPnCert> partCertifications = supplierPartCertificationsDAO.getPartCertification(riRecord.getSupplier(),
+                riRecord.getSiteCode(), riRecord.getBusinessUnit(), riRecord.getPartNumber(), riRecord.getHostOrganization(), manageBySite, useHostOrg);
         for(SrPnCert srPnCert : partCertifications) {
             partCertificationStatus = partCertificationStatus || "F".equals(srPnCert.getCertificationFlag());
         }
