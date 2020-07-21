@@ -1,4 +1,4 @@
-// LINT_TAG A3418DC8C3F7C62344166EC496C63D3207712D3C81035F0345EBA99858130529
+// LINT_TAG 36C6A96DB256F61401BE7227B6A39545F3FEC59C9283AB1FECA682DB4DCA7999
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -281,7 +281,6 @@ import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
-import com.tiptech.tipqaservices.dto.ReprocessForAutomationReqDTO;
 import com.tiptech.tipqaservices.dto.SaveDeleteRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.StandaloneTcCreateRequestDTO;
@@ -9023,40 +9022,37 @@ stgSpecificCriteria.getSiteCode() : null,
         return response;
     }
 
-    public void processReceiverAutomation(List<RiRecord> receiverRecords, AgentInfoDTO agentInfo, long logId) throws IOException, SQLException {
-        List<String> eligibleReceiversForAutomation = new ArrayList<>();
+    public void processReceiverAutomation(List<RiRecord> receiverRecords, AgentInfoDTO agentInfo, long logId) throws Exception {
         List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs = new ArrayList<>();
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Started Automation Process");
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
             for (RiRecord receiver : receiverRecords) {
-                boolean isEligible = false;
                 try {
-                    isEligible = receivingInspectionService.isReceiverEligibleforAutomation(receiver, automationLogs);
-
-                    //generating logs
+                    boolean isAutomated = receivingInspectionService.automateReceiver(receiver, gBusinessUnit, automationLogs);
                     for (Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> logDetails : automationLogs) {
                         agentLog.addAgentLogDetails(agentInfo, logId, logDetails.getLeft(), logDetails.getRight(), logs);
+                    }
+                    if(isAutomated) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Receiver "+ receiver.getReceiverNum() + " is successfully Automated", logs);
                     }
                     automationLogs.clear();
                 } catch (Throwable th) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "Exception Occured while automating " + receiver.getReceiverNum(), logs);
-                }
-                if (isEligible) {
-                    eligibleReceiversForAutomation.add(receiver.getReceiverNum());
+                            "Exception Occurred while automating " + receiver.getReceiverNum(), logs);
                 }
             }
-            ReprocessForAutomationReqDTO request = new ReprocessForAutomationReqDTO();
-            request.setInspectionList(eligibleReceiversForAutomation);
-            request.setBusinessUnit(agentInfo.getBusinessUnit());
-            receivingInspectionService.reprocessForAutomation(request);
         } catch (Throwable e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception Occured while automating receivers", logs);
+                    "Exception Occurred while automating receivers", logs);
         } finally {
             agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Automation Process Ended");
         }
-
     }
 
 }
