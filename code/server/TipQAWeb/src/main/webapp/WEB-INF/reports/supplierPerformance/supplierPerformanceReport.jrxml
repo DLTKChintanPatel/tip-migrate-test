@@ -30,8 +30,12 @@
 	<parameter name="caDetailsDataSubreport7" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="ncDetailsDataSubreport8" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="showDeliveryDetail" class="java.lang.String"/>
+	<parameter name="showYearMonth" class="java.lang.String"/>
+	<parameter name="showBlendedRating" class="java.lang.String"/>
+	<parameter name="show6MonthTrend" class="java.lang.String"/>
 	<parameter name="showCaSummary" class="java.lang.String"/>
 	<parameter name="showNcSummary" class="java.lang.String"/>
+	<parameter name="showPoDelivery" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -112,7 +116,9 @@
 				<subreportExpression><![CDATA["qualityPerformanceChartSubreport3.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport isUsingCache="true" overflowType="Stretch">
-				<reportElement positionType="Float" x="0" y="120" width="555" height="20" uuid="09843f83-fab3-4d01-80c1-34536839ebb4"/>
+				<reportElement positionType="Float" x="0" y="120" width="555" height="20" uuid="09843f83-fab3-4d01-80c1-34536839ebb4">
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showBlendedRating}) && $P{blendedRatingDataSubreport1} != null)]]></printWhenExpression>
+				</reportElement>
 				<subreportParameter name="blendedRatingDataSubreport1">
 					<subreportParameterExpression><![CDATA[$P{blendedRatingDataSubreport1}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -120,7 +126,9 @@
 				<subreportExpression><![CDATA["blendedRatingSubreport1.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport isUsingCache="true" overflowType="Stretch">
-				<reportElement positionType="Float" x="0" y="80" width="555" height="20" uuid="fc668a30-0364-4a66-9d6d-04269251d8e2"/>
+				<reportElement positionType="Float" x="0" y="80" width="555" height="20" uuid="fc668a30-0364-4a66-9d6d-04269251d8e2">
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showYearMonth}) && $P{yearMonthRangeDataSubreport5} != null)]]></printWhenExpression>
+				</reportElement>
 				<subreportParameter name="yearMonthRangeDataSubreport5">
 					<subreportParameterExpression><![CDATA[$P{yearMonthRangeDataSubreport5}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -128,7 +136,9 @@
 				<subreportExpression><![CDATA["yearMonthRangeSubreport5.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport isUsingCache="true" overflowType="Stretch">
-				<reportElement positionType="Float" x="0" y="100" width="555" height="20" uuid="c1e059ec-55d6-49a7-91a7-2da6a940b6bb"/>
+				<reportElement positionType="Float" x="0" y="100" width="555" height="20" uuid="c1e059ec-55d6-49a7-91a7-2da6a940b6bb">
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{show6MonthTrend}) && $P{monthlyRatingHistoryDataSubreport4} != null)]]></printWhenExpression>
+				</reportElement>
 				<subreportParameter name="{monthlyRatingHistoryDataSubreport4}">
 					<subreportParameterExpression><![CDATA[$P{monthlyRatingHistoryDataSubreport4}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -137,7 +147,7 @@
 			</subreport>
 			<subreport isUsingCache="true" overflowType="Stretch">
 				<reportElement positionType="Float" x="0" y="180" width="555" height="20" uuid="69fd7669-5f8c-4240-975e-ff79c398f0c3">
-					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showDeliveryDetail}) && $P{poDetailsDataSubreport6} != null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showPoDelivery}) && $P{poDetailsDataSubreport6} != null)]]></printWhenExpression>
 				</reportElement>
 				<subreportParameter name="poDetailsDataSubreport6">
 					<subreportParameterExpression><![CDATA[$P{poDetailsDataSubreport6}]]></subreportParameterExpression>
