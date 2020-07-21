@@ -2227,26 +2227,28 @@ public class ReceivingInspectionService {
             }
 
             if(req.isInitialize()) {
-                //Check for automated completion using certified supplier and part
-                if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
-                    boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
-                    boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
-                    if((supplierCertified && !partNonCertified) || ("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified && partNonCertified)) {
-                        response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
-                        return response;
+                if(req.isCheckForAutomation()) {
+                    //Check for automated completion using certified supplier and part
+                    if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
+                        boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
+                        boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
+                        if((supplierCertified && !partNonCertified) || ("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified && partNonCertified)) {
+                            response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
+                            return response;
+                        }
                     }
-                }
-                //Check for automated completion using matching completed source inspection
-                if("T".equals(gBusinessUnit.getAutoProcessRiSrcClose())) {
-                    List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
-                    if(!matchedSourceInspections.isEmpty()) {
-                        boolean isFaiRequired = this.isFaiRequired(riRecord, riSetup, buList);
-                        if(!isFaiRequired) {
-                            if (matchedSourceInspections.size() > 0) {
-                                RiRecord sourceInspection = matchedSourceInspections.get(0);
-                                response.setSourceInspection(sourceInspection.getReceiverNum());
-                                response.setMessage("MATCHING_SOURCE_INSPECTION_FOUND");
-                                return response;
+                    //Check for automated completion using matching completed source inspection
+                    if("T".equals(gBusinessUnit.getAutoProcessRiSrcClose())) {
+                        List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
+                        if(!matchedSourceInspections.isEmpty()) {
+                            boolean isFaiRequired = this.isFaiRequired(riRecord, riSetup, buList);
+                            if(!isFaiRequired) {
+                                if (matchedSourceInspections.size() > 0) {
+                                    RiRecord sourceInspection = matchedSourceInspections.get(0);
+                                    response.setSourceInspection(sourceInspection.getReceiverNum());
+                                    response.setMessage("MATCHING_SOURCE_INSPECTION_FOUND");
+                                    return response;
+                                }
                             }
                         }
                     }
@@ -5670,30 +5672,48 @@ public class ReceivingInspectionService {
         } else {
             busUnit = gBusinessUnit.getBusinessUnit();
         }
+        RiMaster riMaster = null;
+        RiRecord sourceInspection = null;
+        if(req.isSkipUsingCertifiedSupPart()) {
+            //nothing to do here
 
-        RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "S");
-        if(riMaster == null) {
-            response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
-            return response;
+        } else if(req.isSkipUsingSourceInspection()) {
+            if(StringHelper.isNullorEmpty(req.getSourceInspectionUsed())) {
+                response.setMessage("MATCHING_COMPLETED_SOURCE_INSPECTION_NOT_FOUND");
+                return response;
+            } else {
+                sourceInspection = receivingDAO.getRiRecord(req.getBusinessUnit(), 0, req.getSourceInspectionUsed());
+                if(sourceInspection == null) {
+                    response.setMessage("MATCHING_COMPLETED_SOURCE_INSPECTION_NOT_FOUND");
+                    return response;
+                }
+            }
+        } else {//Skip using skiplot
+            riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "S");
+            if(riMaster == null) {
+                response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
+                return response;
+            }
+
+            //  confirm we can skip
+            if(riMaster.getQualLotsReq() == null || riMaster.getQualLotsReq() <= 0) {
+                response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
+                return response;
+            }
+
+            if(riMaster.getQualLotsCompl() == null || riMaster.getQualLotsCompl() < riMaster.getQualLotsReq()) {
+                response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
+                return response;
+            }
+
+            Long lotsSkipped = (riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0);
+            Long skipLots = (riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0);
+            if(lotsSkipped >= skipLots) {
+                response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
+                return response;
+            }
         }
 
-        //  confirm we can skip
-        if(riMaster.getQualLotsReq() == null || riMaster.getQualLotsReq() <= 0) {
-            response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
-            return response;
-        }
-
-        if(riMaster.getQualLotsCompl() == null || riMaster.getQualLotsCompl() < riMaster.getQualLotsReq()) {
-            response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
-            return response;
-        }
-
-        Long lotsSkipped = (riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0);
-        Long skipLots = (riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0);
-        if(lotsSkipped >= skipLots) {
-            response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
-            return response;
-        }
         // updateRelation riTransact(s)
 
         List<RiTransact> tlist = req.getTransactList();
@@ -5776,11 +5796,27 @@ public class ReceivingInspectionService {
         receivingDAO.saveRiRecord(session, riRecord);
         response.setRiRecord(riRecord);
 
-        // updateRelation riMaster
-        riMaster.setLotsSkipped((riMaster.getLotsSkipped() != null) ? (riMaster.getLotsSkipped() + 1L) : 1L);
-        riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
-        riMaster.setLastSkipSn(riRecord.getRisn());
-        riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
+        if(req.isSkipUsingCertifiedSupPart()) {
+            //nothing to do here
+        } else if(req.isSkipUsingSourceInspection()) {
+            //Update qty in source inspection which are consumed
+            if(sourceInspection != null) {
+                BigDecimal srcRemainQty = sourceInspection.getSrcRmainQtyAcpt().subtract(riRecord.getLotQty());
+                sourceInspection.setSrcRmainQtyAcpt(srcRemainQty);
+                if(srcRemainQty.compareTo(BigDecimal.ZERO) <= 0) {
+                    sourceInspection.setSrcFullyReceived("T");
+                }
+                receivingDAO.saveOrUpdate(sourceInspection);
+            }
+        } else {
+            // updateRelation riMaster
+            if(riMaster != null) {
+                riMaster.setLotsSkipped((riMaster.getLotsSkipped() != null) ? (riMaster.getLotsSkipped() + 1L) : 1L);
+                riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
+                riMaster.setLastSkipSn(riRecord.getRisn());
+                riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
+            }
+        }
         this.peformOpearionsToSkipRI(riRecord, busUnit, oldRiRecord);
         return response;
     }
@@ -7404,7 +7440,7 @@ public class ReceivingInspectionService {
         RiSetup riSetup = riSetupDAO.getSiConfig(req.getBusinessUnit());
 
         if(receiverToProcess != null && !receiverToProcess.isEmpty()) {
-            if(gBusinessUnit == null || "F".equals(gBusinessUnit.getAutoProcessRiSrcClose()) && "F".equals(gBusinessUnit.getAutoProcessRiSkipClose())) {
+            if(gBusinessUnit == null || "F".equals(gBusinessUnit.getAutoProcessRiSrcClose()) && "F".equals(gBusinessUnit.getAutoProcessRiSkipClose()) && "F".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
                 response.setMessage("BU_PARAM_FOR_RI_AUTOMATION_BASED_ON_SI_NOT_ENABLED");
             } else {
 
@@ -7431,6 +7467,9 @@ public class ReceivingInspectionService {
                             //Do not automate and check for another eligibility
                             leftOverAfterAutomationBasedonCertification.add(riRecord.getReceiverNum());
                         }
+                    } else {
+                        //Do not automate and check for another eligibility
+                        leftOverAfterAutomationBasedonCertification.add(riRecord.getReceiverNum());
                     }
                 }
 
