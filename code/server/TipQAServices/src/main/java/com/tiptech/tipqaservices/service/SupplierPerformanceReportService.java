@@ -33,6 +33,7 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -304,11 +305,42 @@ public class SupplierPerformanceReportService {
         parameters.put("ncDetailsDataSubreport8", dataSource8);
         parameters.put("showDeliveryDetail", reportDto.getShowDeliveryDetail());
         parameters.put("showYearMonth",reportDto.getShowYearMonth());
+        parameters.put("showMonthDetail",reportDto.getShowMonthDetail());
         parameters.put("showBlendedRating",reportDto.getShowBlendedRating());
         parameters.put("show6MonthTrend", reportDto.getShow6MonthTrend());
         parameters.put("showCaSummary", reportDto.getShowCaSummary());
         parameters.put("showNcSummary", reportDto.getShowNcSummary());
         parameters.put("showPoDelivery", reportDto.getShowPoDelivery());
+        SupplierRatingDTO currentMonthRatings = new SupplierRatingDTO();
+        if(!subReport1DataMonthlyRating.isEmpty()) {
+            currentMonthRatings = subReport1DataMonthlyRating.get(subReport1DataMonthlyRating.size() - 1);
+            if(currentMonthRatings.getRatingMonth() == startMonth && currentMonthRatings.getRatingYear() == startYear) {
+                parameters.put("piecesTotal", currentMonthRatings.getPiecesTotal());
+                parameters.put("piecesEarly", currentMonthRatings.getPiecesEarly());
+                parameters.put("piecesLate", currentMonthRatings.getPiecesLate());
+                parameters.put("piecesAccept", currentMonthRatings.getPiecesAccept());
+                parameters.put("piecesReject", currentMonthRatings.getPiecesReject());
+                parameters.put("ncOverallPieces", currentMonthRatings.getNcOverallPieces());
+                parameters.put("caLateAction", currentMonthRatings.getCaLateAction());
+            } else {
+                parameters.put("piecesTotal", BigDecimal.ZERO);
+                parameters.put("piecesEarly", BigDecimal.ZERO);
+                parameters.put("piecesLate", BigDecimal.ZERO);
+                parameters.put("piecesAccept", BigDecimal.ZERO);
+                parameters.put("piecesReject", BigDecimal.ZERO);
+                parameters.put("ncOverallPieces", BigDecimal.ZERO);
+                parameters.put("caLateAction", BigDecimal.ZERO);
+            }
+        } else {
+            parameters.put("piecesTotal", BigDecimal.ZERO);
+            parameters.put("piecesEarly", BigDecimal.ZERO);
+            parameters.put("piecesLate", BigDecimal.ZERO);
+            parameters.put("piecesAccept", BigDecimal.ZERO);
+            parameters.put("piecesReject", BigDecimal.ZERO);
+            parameters.put("ncOverallPieces", BigDecimal.ZERO);
+            parameters.put("caLateAction", BigDecimal.ZERO);
+        }
+
         try {
             long start = System.currentTimeMillis();
             jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
@@ -467,7 +499,7 @@ public class SupplierPerformanceReportService {
             reportDto.setShowCaSummary(reportSetup.getShowCaSummary());
             reportDto.setShowNcSummary(reportSetup.getShowNcSummary());
             reportDto.setShowDeliveryDetail(reportSetup.getShowDeliveryDtl());
-
+            reportDto.setShowMonthDetail(reportSetup.getShowMonthDetail());
             reportDto.setShowPoDelivery(letterSetupQm.getShowPoDelivery());
             reportDtoList.add(reportDto);
         }
