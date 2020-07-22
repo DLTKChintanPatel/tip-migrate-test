@@ -10192,6 +10192,7 @@ OP_NOT_APPLICABLE_TO_IP = The selected Operation COde is not applicable to In-Pr
 REQUESTED_BY = Requested By
 REQUESTED_BY_NAME = Requested By Name
 SHOW_NAME = Show Name
+RECEIVER_AUTOMATED_USING_SKIP_LOT = This receipt has been automated using certified Supplier or Part.
 RECEIPT_WITH_MISSING_TRACEABILITY = This Receipt does not have required traceability based on Item Master.
 MATCHING_COMPLETED_SOURCE_INSPECTION_NOT_FOUND = Matching completed Source Inspection record for this receipt not found.
 BU_PARAM_FOR_RI_AUTOMATION_BASED_ON_SI_NOT_ENABLED = Business unit parameters "Automatically Process Receivers with Certified Supplier or Parts to Completion" and/or "Process Receivers with matching completed Source Inspection to Completion" and/or " Automatically Process Receivers Eligible for Skip Lot to Completion" are not enabled.
