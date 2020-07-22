@@ -1,4 +1,4 @@
-// LINT_TAG A9AC89E3985405EFB2D697609FBBA4413C02AA663154FD56C42C553E57FB46F2
+// LINT_TAG F586BE1AE8E6AF1DF755FA6C9CE21207EE33EB164C0AF036DE3EFDCF01D4C5A6
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -578,11 +578,7 @@ public class DateUtils {
     }
 
     public Date getDateForMissingGHostTableDate() {
-        Calendar cal = Calendar.getInstance();
-        cal.setTime(getCurrentDBDate());
-        cal.add(Calendar.MONTH,-1);
-        Date result = cal.getTime();
-        return result;
+        return  getDateFromISOString("1970-01-01 01:00:00");
     }
 
     /**
