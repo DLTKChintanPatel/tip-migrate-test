@@ -7464,7 +7464,7 @@ public class ReceivingInspectionService {
                         boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
                         if((supplierCertified && !partNonCertified) || ("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && (supplierCertified || !partNonCertified))) {
                             //Automate
-                            boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable());
+                            boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "CERTIFIED_SUP_PART");
                         } else {
                             //Do not automate and check for another eligibility
                             leftOverAfterAutomationBasedonCertification.add(riRecord.getReceiverNum());
@@ -7511,7 +7511,7 @@ public class ReceivingInspectionService {
                                     RiRecord sourceInspection = matchedSourceInspections.get(0);
 
                                     //Close RI after all conditions are met for completion
-                                    boolean receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable());
+                                    boolean receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "SOURCE_INSPECTION");
 
                                     if(receiverAutomated) {
                                         //Update qty in source inspection which are consumed
@@ -7612,7 +7612,7 @@ public class ReceivingInspectionService {
                                             continue;
                                         }
 
-                                        boolean receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, autoProcessSkipTraceable);
+                                        boolean receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, autoProcessSkipTraceable, "SOURCE_INSPECTION");
 
                                         //Close RI after all conditions are met for completion
                                         if (receiverAutomated) {
@@ -7680,7 +7680,7 @@ public class ReceivingInspectionService {
     }
 
     @Transactional
-    public boolean closeRiByAutomation(RiRecord riRecord, RiRecord sourceInspection, List<String> buList, Map<String, String> automatedReceivers, Map<String, String> notAutomatedReceivers, String autoProcessSkipTraceable) throws Throwable {
+    public boolean closeRiByAutomation(RiRecord riRecord, RiRecord sourceInspection, List<String> buList, Map<String, String> automatedReceivers, Map<String, String> notAutomatedReceivers, String autoProcessSkipTraceable, String automatedUsing) throws Throwable {
         RiRecord oldRiRecord = riRecord.clone();    //Need to do deep copy
         Session session = sessionFactory.getCurrentSession();
         RiSetup riSetup = riSetupDAO.getSiConfig(session, riRecord.getBusinessUnit());
@@ -7749,7 +7749,11 @@ public class ReceivingInspectionService {
         if (sourceInspection != null) {
             automatedReceivers.put(riRecord.getReceiverNum(), sourceInspection.getReceiverNum());
         } else {
-            automatedReceivers.put(riRecord.getReceiverNum(), "SKIP_LOT");
+            if("SKIP_LOT".equals(automatedUsing)) {
+                automatedReceivers.put(riRecord.getReceiverNum(), "SKIP_LOT");
+            } else if ("CERTIFIED_SUP_PART".equals(automatedUsing)) {
+                automatedReceivers.put(riRecord.getReceiverNum(), "CERTIFIED_SUP_PART");
+            }
         }
         this.peformOpearionsToSkipRI(riRecord, riRecord.getBusinessUnit(), oldRiRecord);
         return true;
@@ -8085,7 +8089,7 @@ public class ReceivingInspectionService {
             Long skipLots = riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0;
             if (qlotComplete >= riMaster.getQualLotsReq() && lotsSkipped < skipLots) {
                 //Close RI after all conditions are met for completion
-                boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable());
+                boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "SKIP_LOT");
 
                 if (receiverAutomated) {
                     riMaster.setLotsSkipped((riMaster.getLotsSkipped() != null) ? (riMaster.getLotsSkipped() + 1L) : 1L);
