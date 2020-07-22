@@ -540,7 +540,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                         }
                     });
                 } else if (data.message == 'MATCHING_SOURCE_INSPECTION_FOUND') {
-                    let message = this.getVariMessage(message);
+                    let message = this.getVariMessage(data.message);
                     message = message.replace("%1%", data.sourceInspection);
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                         if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
