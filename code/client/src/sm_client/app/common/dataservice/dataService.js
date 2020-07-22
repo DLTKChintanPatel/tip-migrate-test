@@ -1003,7 +1003,7 @@ class DataService {
     //@RequestMapping(value = "/Nonconformances/Lock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO lockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceLock(nonconformanceGetRequestDto) {
-        return this.doPut('Nonconformances/Lock', nonconformanceGetRequestDto);
+        return this.doPut('Nonconformances/Lock', nonconformanceGetRequestDto, true);
     }
 
     recordLockStatus(recordLockRequestDto) {
@@ -1406,7 +1406,7 @@ class DataService {
     }
 
     lockRecord(qryParms) {
-        return this.doPut('lockRecord', qryParms);
+        return this.doPut('lockRecord', qryParms, true);
     }
     unLockRecord(qryParms, sync) {
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
@@ -1734,7 +1734,7 @@ class DataService {
     }
 
     lockAudit(params) {
-        return this.doPut('audit/lock', params);
+        return this.doPut('audit/lock', params, true);
     }
 
     unlockAudit(params, cleanup) {
@@ -2450,7 +2450,7 @@ class DataService {
     }
 
     lockCa(params) {
-        return this.doPut('ca/lock', params);
+        return this.doPut('ca/lock', params, true);
     }
 
     saveTaskPlans(params, hideLoadPanel, sync) {
@@ -2524,7 +2524,7 @@ class DataService {
     }
 
     complaintHandlingLock(nonconformanceGetRequestDto) {
-        return this.doPut('ch/Lock', nonconformanceGetRequestDto);
+        return this.doPut('ch/Lock', nonconformanceGetRequestDto, true);
     }
 
     getCHApprovals(params) {
@@ -3254,7 +3254,7 @@ class DataService {
     }
 
     lockSourceInspection(params) {
-        return this.doPut('Si/lock', params);
+        return this.doPut('Si/lock', params, true);
     }
 
     //Receiving Inspection
@@ -7695,7 +7695,7 @@ class DataService {
     }
 
     lockDocument(params) {
-        return this.doPut('dm/lock', params);
+        return this.doPut('dm/lock', params, true);
     }
 
     unlockDocument(params, cleanup) {
@@ -8793,7 +8793,7 @@ class DataService {
     }
 
     lockGtMaster(params) {
-        return this.doPut('gt/lockGtMaster', params);
+        return this.doPut('gt/lockGtMaster', params, true);
     }
 
     unlockGtMaster(params) {
