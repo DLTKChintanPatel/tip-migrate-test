@@ -1,4 +1,4 @@
-// LINT_TAG 202CA81861B83184C3B966E895260A6C872C79B126A78302097D94ACBC8E2877
+// LINT_TAG 34FC1F39F2258228A4C249235CF6D67199D857A347F9C6F023249AF0805FCCFC
 package com.tiptech.tipqadatamodel.domain;
 
 public class SrVendorLetterQm  extends DomainBase {
@@ -14,6 +14,18 @@ public class SrVendorLetterQm  extends DomainBase {
     private long periodsPoDelivery;
      
     public SrVendorLetterQm() {
+    }
+
+    public SrVendorLetterQm(String configName, String businessUnit, long srVendorLetterPk, String showPoDelivery, String showPoDeliveryOntime, String showPoDeliveryEarly, String showPoDeliveryLate, String showPoDeliveryOutstanding, long periodsPoDelivery) {
+        this.configName = configName;
+        this.businessUnit = businessUnit;
+        this.srVendorLetterPk = srVendorLetterPk;
+        this.showPoDelivery = showPoDelivery;
+        this.showPoDeliveryOntime = showPoDeliveryOntime;
+        this.showPoDeliveryEarly = showPoDeliveryEarly;
+        this.showPoDeliveryLate = showPoDeliveryLate;
+        this.showPoDeliveryOutstanding = showPoDeliveryOutstanding;
+        this.periodsPoDelivery = periodsPoDelivery;
     }
 
     public String getConfigName() {

@@ -1,4 +1,4 @@
-// LINT_TAG 23290915AC73DEBCED04187C340E0EF310FB30A2108EECEBE80C396B56930514
+// LINT_TAG EA25A630FEB608CCA947D453FF78F97386B3C0803C99A4121FE53F6EDAE5C327
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,6 +54,7 @@ import com.tiptech.tipqadatamodel.dto.ChApprovalGroupListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChComplaintFindFormDTO;
 import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
+import com.tiptech.tipqadatamodel.dto.ChListingResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeToApprovalGroupDTO;
@@ -71,8 +72,8 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
@@ -1386,7 +1387,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append("    ORDER BY CH.CH_LETTER ASC \n");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("chsn", chsn);
@@ -1620,7 +1621,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append("ORDER  BY CH_IDENTIFICATION.chsn");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("statusList", request.getSelectedStatus());
 
@@ -1744,7 +1745,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append(" ORDER BY " + orderByForQuery + " \n");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("businessUnit", businessUnit);
 
@@ -1820,7 +1821,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append(" ORDER BY GA.APPROVAL_GROUP \n");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
 
         if (!isNullorEmpty(approvalGroup)) {
@@ -1917,7 +1918,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append(" ORDER BY CH_IDENTIFICATION.CHSN");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         if(!isNullorEmpty(chnumber)) {
             query.setParameter("chnumber", chnumber);
@@ -2537,6 +2538,126 @@ public class ComplaintHandlingDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "chnumber", chNumber));
         conditions.add(new QueryCondition(ConditionType.EQ, "chStatus", chStatus));
         ChIdentification response = querySingle(ChIdentification.class, conditions);
+        return response;
+    }
+
+    public List<ChListingResultDTO> getChListingResults(String bu, List<String> buList, String assignedTo, String department, String chnumber, List<String> chTypeList, String customer, Date dateFrom, Date dateTo, String groupBy, String partNumber, List<String> statusList, StringBuilder sb) {
+        StringBuilder sql = sb;
+        if (sb == null) {
+            sql = new StringBuilder(512);
+        }
+
+        sql.append("SELECT CH_IDENTIFICATION.CHNUMBER, \n");
+        sql.append("CH_PRODUCT.CH_LETTER, \n");
+        sql.append("CH_IDENTIFICATION.CH_STATUS, \n");
+        sql.append("CH_PRODUCT.LOT_NUMBER, \n");
+        sql.append("CH_PRODUCT.LINE_QTY, \n");
+        sql.append("CH_PRODUCT.PART_NUMBER, \n");
+        sql.append("CH_IDENTIFICATION.CH_SUMMARY,  \n");
+        sql.append("G_ITEM_MASTER.PART_DESC, \n");
+        sql.append("CH_IDENTIFICATION.CUSTOMER_NUMBER, \n");
+        sql.append("G_CUSTOMER.CUSTOMER_NAME, \n");
+        sql.append("CH_IDENTIFICATION.CH_TYPE, \n");
+        sql.append("CH_TYPE.TYPE_DESC \n");
+        sql.append("FROM CH_IDENTIFICATION \n");
+        sql.append("LEFT JOIN CH_PRODUCT ON  (CH_IDENTIFICATION.CHSN=CH_PRODUCT.CHSN) AND (CH_IDENTIFICATION.BUSINESS_UNIT=CH_PRODUCT.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER ON  (CH_PRODUCT.PART_NUMBER=G_ITEM_MASTER.PART_NUMBER) AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:busUnitList)) \n");
+        sql.append("LEFT JOIN CH_TYPE ON  (CH_IDENTIFICATION.CH_TYPE=CH_TYPE.CH_TYPE) AND (CH_TYPE.TYPE_REV=CH_IDENTIFICATION.CH_TYPE_REV) AND (CH_IDENTIFICATION.BUSINESS_UNIT=CH_TYPE.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN G_CUSTOMER ON  (CH_IDENTIFICATION.CUSTOMER_NUMBER=G_CUSTOMER.CUSTOMER_NUMBER) AND (G_CUSTOMER.BUSINESS_UNIT IN (:busUnitList)) \n");
+        sql.append("WHERE CH_IDENTIFICATION.BUSINESS_UNIT = :busUnit \n");
+        if (dateFrom != null) {
+            sql.append("AND  (CH_IDENTIFICATION.CH_DATE_CREAT >= :dateFrom) \n");
+        }
+        if (dateTo != null) {
+            sql.append("AND (CH_IDENTIFICATION.CH_DATE_CREAT < :dateTo) \n");
+        }
+        sql.append("AND  (CH_IDENTIFICATION.CH_TYPE in (:chTypeList)) \n");
+        if  (statusList != null && !statusList.isEmpty()) {
+            sql.append("AND  (CH_IDENTIFICATION.CH_STATUS in (:chStatusList)) \n");
+        }
+        if (StringUtils.isNotEmpty(partNumber)) {
+            sql.append("AND (CH_PRODUCT.PART_NUMBER = :partNumber) \n");
+        }
+        if (StringUtils.isNotEmpty(chnumber)) {
+            sql.append("AND (CH_IDENTIFICATION.CHNUMBER = :chnumber) \n");
+        }
+        if (StringUtils.isNotEmpty(assignedTo)) {
+            sql.append("AND (CH_IDENTIFICATION.CH_WHO_RESP = :assignedTo) \n");
+        }
+        if (StringUtils.isNotEmpty(department)) {
+            sql.append("AND (CH_IDENTIFICATION.CH_WHO_RESP IN (SELECT LOGINID FROM AC_IDS_BUM WHERE AC_IDS_BUM.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT AND AC_IDS_BUM.DEPT_NUM = :assigneeDept) ) \n");
+        }
+        if (StringUtils.isNotEmpty(customer)) {
+            sql.append("AND (CH_IDENTIFICATION.CUSTOMER_NUMBER = :customer) \n");
+        }
+        switch(groupBy) {
+            case "chType":
+                sql.append("ORDER BY CH_IDENTIFICATION.CH_TYPE, ");
+                break;
+            case "customer":
+                sql.append("ORDER BY CH_IDENTIFICATION.CUSTOMER_NUMBER, ");
+                break;
+            default:
+                sql.append("ORDER BY CH_PRODUCT.PART_NUMBER, ");
+                break;
+        }
+        sql.append("CH_IDENTIFICATION.CHNUMBER, CH_PRODUCT.CH_LETTER_ORD \n");
+
+        logger.debug(sql.toString());
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("busUnit", bu);
+        query.setParameterList("busUnitList", buList);
+        query.setParameterList("chTypeList", chTypeList);
+
+        if (dateFrom != null) {
+            query.setParameter("dateFrom", dateFrom);
+        }
+        if (dateTo != null) {
+            query.setParameter("dateTo", dateTo);
+        }
+        if  (statusList != null && !statusList.isEmpty()) {
+            query.setParameterList("chStatusList", statusList);
+        }
+        if (StringUtils.isNotEmpty(partNumber)) {
+            query.setParameter("partNumber", partNumber);
+        }
+        if (StringUtils.isNotEmpty(chnumber)) {
+            query.setParameter("chnumber", chnumber);
+        }
+        if (StringUtils.isNotEmpty(assignedTo)) {
+            query.setParameter("assignedTo", assignedTo);
+        }
+        if (StringUtils.isNotEmpty(department)) {
+            query.setParameter("assigneeDept", department);
+        }
+        if (StringUtils.isNotEmpty(customer)) {
+            query.setParameter("customer", customer);
+        }
+
+        List<Object[]> queryResponse = query.list();
+        List<ChListingResultDTO> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            ChListingResultDTO dto = new ChListingResultDTO();
+
+            dto.setChnumber((String) item[0]);
+            dto.setChLetter((String) item[1]);
+            dto.setChStatus((String) item[2]);
+            dto.setLotNumber((String) item[3]);
+            dto.setLineQty((BigDecimal) item[4]);
+            dto.setPartNumber((String) item[5]);
+            dto.setChSummary((String) item[6]);
+            dto.setPartDesc((String) item[7]);
+            dto.setCustomerNumber((String) item[8]);
+            dto.setCustomerName((String) item[9]);
+            dto.setChType((String) item[10]);
+            dto.setTypeDesc((String) item[11]);
+
+            response.add(dto);
+        }
+
         return response;
     }
 }

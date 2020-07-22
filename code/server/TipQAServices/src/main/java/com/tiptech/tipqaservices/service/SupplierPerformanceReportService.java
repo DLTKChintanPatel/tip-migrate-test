@@ -13,10 +13,7 @@ import com.tiptech.tipqadatamodel.dao.SupplierPerformancePoDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceReportDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceCaDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceRatingDAO;
-import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
-import com.tiptech.tipqadatamodel.domain.SupplierRating;
+import com.tiptech.tipqadatamodel.domain.*;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.PoDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.RatingFilterDTO;
@@ -36,6 +33,7 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -54,6 +52,8 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 
 @Service(value = "SupplierPerformanceReportService")
 @Scope("singleton")
@@ -96,32 +96,184 @@ public class SupplierPerformanceReportService {
     
     @Autowired
     EmailService emailService;
-    
+
     @Autowired
     ReportService reportService;
     
-    public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req, SupplierSearchDTO supplierInfo,SupplierPerformanceReportDTO reportDto ,int startYear, int startMonth, int endYear, int endMonth, boolean bySiteCode, List<String> businessUnits) throws IOException{
+    public JasperPrint fillJasperReport(String compiledReportFilePath, SupplierLetterDistributionRequestDTO req, SrVendorLetter reportSetup, SrVendorLetterQm letterSetupQm, SupplierSearchDTO supplierInfo,SupplierPerformanceReportDTO reportDto, boolean bySiteCode, List<String> businessUnits) throws IOException{
+
+        //Prepare data for getting rating data from db
+        int startYear = Integer.parseInt(req.getYear());
+        int startMonth = Integer.parseInt(req.getMonth());
+
+        long targetMonths = 24; // Todo: value come from report setup parameter "Period to show"
+        Date activityDateLimit = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonths));
+        //endYear and endMonth are in the past
+        int endYear = DateUtils.getYearFromDate(activityDateLimit);
+        int endMonth = DateUtils.getMonthFromDate(activityDateLimit);
+        endMonth = endMonth; //to fix lint error: avoid unused variables
+        if(req.isLimitRating()){
+            int limitedRatingEndYear = startYear;
+            if (limitedRatingEndYear != endYear) {
+                endMonth = 1;
+                endYear = startYear;
+            }
+        }
+
+        //calculate targetMonths for PO Details based On report setup parameter "Period to show"
+        long targetMonthsPoDetails = letterSetupQm.getPeriodsPoDelivery();
+        Date activityDateLimitPoDetails = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsPoDetails));
+        //endYear and endMonth are in the past
+        int endYearPoDetails = DateUtils.getYearFromDate(activityDateLimitPoDetails);
+        int endMonthPoDetails = DateUtils.getMonthFromDate(activityDateLimitPoDetails);
+        if(req.isLimitRating()){
+            int limitedRatingEndYearPoDetails = startYear;
+            if (limitedRatingEndYearPoDetails != endYearPoDetails) {
+                endMonthPoDetails = 1;
+                endYearPoDetails = startYear;
+            }
+        }
+
+        //calculate targetMonths for CA Details based On report setup parameter "Period to show"
+        long targetMonthsCaDetails = reportSetup.getPeriodsCaSummary();
+        Date activityDateLimitCaDetails = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsCaDetails));
+        //endYear and endMonth are in the past
+        int endYearCaDetails = DateUtils.getYearFromDate(activityDateLimitCaDetails);
+        int endMonthCaDetails = DateUtils.getMonthFromDate(activityDateLimitCaDetails);
+        if(req.isLimitRating()){
+            int limitedRatingEndYearCaDetails = startYear;
+            if (limitedRatingEndYearCaDetails != endYearCaDetails) {
+                endMonthCaDetails = 1;
+                endYearCaDetails = startYear;
+            }
+        }
+
+        //calculate targetMonths for NC Details based On report setup parameter "Period to show"
+        long targetMonthsNcDetails = reportSetup.getPeriodsNcSummary();
+        Date activityDateLimitNcDetails = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsNcDetails));
+        //endYear and endMonth are in the past
+        int endYearNcDetails = DateUtils.getYearFromDate(activityDateLimitNcDetails);
+        int endMonthNcDetails = DateUtils.getMonthFromDate(activityDateLimitNcDetails);
+        if(req.isLimitRating()){
+            int limitedRatingEndYearNcDetails = startYear;
+            if (limitedRatingEndYearNcDetails != endYearNcDetails) {
+                endMonthNcDetails = 1;
+                endYearNcDetails = startYear;
+            }
+        }
+
+        //calculate targetMonths for Blended Rating based On report setup parameter "Period to show"
+        long targetMonthsBlendedRating = reportSetup.getPeriodsBlendedRating();
+        Date activityDateBlendedRating = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsBlendedRating));
+        //endYear and endMonth are in the past
+        int endYearBlendedRating = DateUtils.getYearFromDate(activityDateBlendedRating);
+        int endMonthBlendedRating = DateUtils.getMonthFromDate(activityDateBlendedRating);
+        if(req.isLimitRating()){
+            int limitedRatingEndYearBlendedRating = startYear;
+            if (limitedRatingEndYearBlendedRating != endYearBlendedRating) {
+                endMonthBlendedRating = 1;
+                endYearBlendedRating = startYear;
+            }
+        }
+
+        //calculate targetMonths for One Month Rating based On report setup parameter "Period to show"
+        long targetMonthsMonthlyRating = reportSetup.getPeriods6MonthTrend();
+        Date activityDateMonthlyRating = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsMonthlyRating));
+        //endYear and endMonth are in the past
+        int endYearMonthlyRating = DateUtils.getYearFromDate(activityDateMonthlyRating);
+        int endMonthMonthlyRating = DateUtils.getMonthFromDate(activityDateMonthlyRating);
+        if(req.isLimitRating()){
+            int limitedRatingEndYearMonthlyRating = startYear;
+            if (limitedRatingEndYearMonthlyRating != endYearMonthlyRating) {
+                endMonthMonthlyRating = 1;
+                endYearMonthlyRating = startYear;
+            }
+        }
+
+        //calculate targetMonths for Year Month Range based On report setup parameter "Period to show"
+        long targetMonthsYearMonthRange = reportSetup.getPeriodsYearMonth();
+        Date activityDateYearMonthRange = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsYearMonthRange));
+        //endYear and endMonth are in the past
+        int endYearYearMonthRange = DateUtils.getYearFromDate(activityDateYearMonthRange);
+        int endMonthYearMonthRange = DateUtils.getMonthFromDate(activityDateYearMonthRange);
+        if(req.isLimitRating()){
+            int limitedRatingEndYearYearMonthRange = startYear;
+            if (limitedRatingEndYearYearMonthRange != endYearYearMonthRange) {
+                endMonthYearMonthRange = 1;
+                endYearYearMonthRange = startYear;
+            }
+        }
+
+        //calculate targetMonths for Delivery Performance Chart based On report setup parameter "Period to show"
+        long targetMonthsDeliveryPerformance = reportSetup.getPeriodsDelvryChart();
+        Date activityDateDeliveryPerformance = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsDeliveryPerformance));
+        //endYear and endMonth are in the past
+        int endYearDeliveryPerformance = DateUtils.getYearFromDate(activityDateDeliveryPerformance);
+        int endMonthDeliveryPerformance = DateUtils.getMonthFromDate(activityDateDeliveryPerformance);
+        if(req.isLimitRating()){
+            int limitedRatingEndYearDeliveryPerformance = startYear;
+            if (limitedRatingEndYearDeliveryPerformance != endYearDeliveryPerformance) {
+                endMonthDeliveryPerformance = 1;
+                endYearDeliveryPerformance = startYear;
+            }
+        }
+
+        //calculate targetMonths for Quality  Performance Chart based On report setup parameter "Period to show"
+        long targetMonthsQualityPerformance = reportSetup.getPeriodsQualityChart();
+        Date activityDateQualityPerformance = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonthsQualityPerformance));
+        //endYear and endMonth are in the past
+        int endYearQualityPerformance = DateUtils.getYearFromDate(activityDateQualityPerformance);
+        int endMonthQualityPerformance = DateUtils.getMonthFromDate(activityDateQualityPerformance);
+        if(req.isLimitRating()){
+            int limitedRatingEndYearQualityPerformance = startYear;
+            if (limitedRatingEndYearQualityPerformance != endYearQualityPerformance) {
+                endMonthQualityPerformance = 1;
+                endYearQualityPerformance = startYear;
+            }
+        }
+
+
         JasperPrint jasperPrint = null;
-        List<SupplierRatingDTO> subReport1Data =  getLetterDistributionData(req, supplierInfo, startYear, startMonth, endYear, endMonth, bySiteCode);   
-        JRBeanCollectionDataSource dataSource1 = new JRBeanCollectionDataSource(subReport1Data);
-        JRBeanCollectionDataSource dataSource2 = new JRBeanCollectionDataSource(subReport1Data);
-        JRBeanCollectionDataSource dataSource3 = new JRBeanCollectionDataSource(subReport1Data);
-        JRBeanCollectionDataSource dataSource4 = new JRBeanCollectionDataSource(subReport1Data);
-        JRBeanCollectionDataSource dataSource5 = new JRBeanCollectionDataSource(subReport1Data);
+        List<SupplierRatingDTO> subReport1DataBlendedRating =  getLetterDistributionData(req, supplierInfo, startYear, startMonth, endYearBlendedRating, endMonthBlendedRating, bySiteCode);
+        JRBeanCollectionDataSource dataSource1 = new JRBeanCollectionDataSource(subReport1DataBlendedRating);
+
+        List<SupplierRatingDTO> subReport1DataDeliveryPerformance =  getLetterDistributionData(req, supplierInfo, startYear, startMonth, endYearDeliveryPerformance, endMonthDeliveryPerformance, bySiteCode);
+        JRBeanCollectionDataSource dataSource2 = new JRBeanCollectionDataSource(subReport1DataDeliveryPerformance);
+
+        List<SupplierRatingDTO> subReport1DataQualityPerformance =  getLetterDistributionData(req, supplierInfo, startYear, startMonth, endYearQualityPerformance, endMonthQualityPerformance, bySiteCode);
+        JRBeanCollectionDataSource dataSource3 = new JRBeanCollectionDataSource(subReport1DataQualityPerformance);
+
+        List<SupplierRatingDTO> subReport1DataMonthlyRating =  getLetterDistributionData(req, supplierInfo, startYear, startMonth, endYearMonthlyRating, endMonthMonthlyRating, bySiteCode);
+        JRBeanCollectionDataSource dataSource4 = new JRBeanCollectionDataSource(subReport1DataMonthlyRating);
+
+        List<SupplierRatingDTO> subReport1DataYearMonthRange =  getLetterDistributionData(req, supplierInfo, startYear, startMonth, endYearYearMonthRange, endMonthYearMonthRange, bySiteCode);
+        JRBeanCollectionDataSource dataSource5 = new JRBeanCollectionDataSource(subReport1DataYearMonthRange);
         
         Calendar cal = Calendar.getInstance();
         cal.clear();
         cal.set(startYear, startMonth-1, 1); //Year, month and day of month
         Date toDate = cal.getTime();
-        //endYear is in past
+
+        //calculcate fromDate for PO Details
         cal.clear();
-        cal.set(endYear, endMonth-1, 1); //Year, month and day of month
-        Date fromDate = cal.getTime();
-        List<PoDetailsDTO> poDetailsData =  supplierPerformancePoDAO.getPoDetailsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnits, bySiteCode, fromDate, toDate);
+        cal.set(endYearPoDetails, endMonthPoDetails-1, 1); //Year, month and day of month
+        Date fromDatePoDetails = cal.getTime();
+
+        //calculcate fromDate for CA Details
+        cal.clear();
+        cal.set(endYearCaDetails, endMonthCaDetails-1, 1); //Year, month and day of month
+        Date fromDateCaDetails = cal.getTime();
+
+        //calculcate fromDate for NC Details
+        cal.clear();
+        cal.set(endYearNcDetails, endMonthNcDetails-1, 1); //Year, month and day of month
+        Date fromDateNcDetails = cal.getTime();
+
+        List<PoDetailsDTO> poDetailsData =  supplierPerformancePoDAO.getPoDetailsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnits, bySiteCode, fromDatePoDetails, toDate);
         JRBeanCollectionDataSource dataSource6 = new JRBeanCollectionDataSource(poDetailsData);
-        List<Correct> caDetailsData = supplierPerformanceCaDAO.getSupplierCaRecordsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnits, bySiteCode, fromDate, toDate);
+        List<Correct> caDetailsData = supplierPerformanceCaDAO.getSupplierCaRecordsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnits, bySiteCode, fromDateCaDetails, toDate);
         JRBeanCollectionDataSource dataSource7 = new JRBeanCollectionDataSource(caDetailsData);
-        List<Nonconform> ncDetailsData = nonconformanceRatingDAO.getSupplierNcRecordsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnits, bySiteCode, fromDate, toDate, supplierInfo.getSrCategory());
+        List<Nonconform> ncDetailsData = nonconformanceRatingDAO.getSupplierNcRecordsForReport(supplierInfo.getSupplier(), supplierInfo.getSiteCode(), businessUnits, bySiteCode, fromDateNcDetails, toDate, supplierInfo.getSrCategory());
         JRBeanCollectionDataSource dataSource8 = new JRBeanCollectionDataSource(ncDetailsData);
 
         Map parameters = new HashMap();
@@ -153,8 +305,43 @@ public class SupplierPerformanceReportService {
         parameters.put("caDetailsDataSubreport7", dataSource7);
         parameters.put("ncDetailsDataSubreport8", dataSource8);
         parameters.put("showDeliveryDetail", reportDto.getShowDeliveryDetail());
+        parameters.put("showYearMonth",reportDto.getShowYearMonth());
+        parameters.put("showMonthDetail",reportDto.getShowMonthDetail());
+        parameters.put("showBlendedRating",reportDto.getShowBlendedRating());
+        parameters.put("show6MonthTrend", reportDto.getShow6MonthTrend());
         parameters.put("showCaSummary", reportDto.getShowCaSummary());
         parameters.put("showNcSummary", reportDto.getShowNcSummary());
+        parameters.put("showPoDelivery", reportDto.getShowPoDelivery());
+        SupplierRatingDTO currentMonthRatings = new SupplierRatingDTO();
+        if(!subReport1DataMonthlyRating.isEmpty()) {
+            currentMonthRatings = subReport1DataMonthlyRating.get(subReport1DataMonthlyRating.size() - 1);
+            if(currentMonthRatings.getRatingMonth() == startMonth && currentMonthRatings.getRatingYear() == startYear) {
+                parameters.put("piecesTotal", currentMonthRatings.getPiecesTotal());
+                parameters.put("piecesEarly", currentMonthRatings.getPiecesEarly());
+                parameters.put("piecesLate", currentMonthRatings.getPiecesLate());
+                parameters.put("piecesAccept", currentMonthRatings.getPiecesAccept());
+                parameters.put("piecesReject", currentMonthRatings.getPiecesReject());
+                parameters.put("ncOverallPieces", currentMonthRatings.getNcOverallPieces());
+                parameters.put("caLateAction", currentMonthRatings.getCaLateAction());
+            } else {
+                parameters.put("piecesTotal", BigDecimal.ZERO);
+                parameters.put("piecesEarly", BigDecimal.ZERO);
+                parameters.put("piecesLate", BigDecimal.ZERO);
+                parameters.put("piecesAccept", BigDecimal.ZERO);
+                parameters.put("piecesReject", BigDecimal.ZERO);
+                parameters.put("ncOverallPieces", BigDecimal.ZERO);
+                parameters.put("caLateAction", BigDecimal.ZERO);
+            }
+        } else {
+            parameters.put("piecesTotal", BigDecimal.ZERO);
+            parameters.put("piecesEarly", BigDecimal.ZERO);
+            parameters.put("piecesLate", BigDecimal.ZERO);
+            parameters.put("piecesAccept", BigDecimal.ZERO);
+            parameters.put("piecesReject", BigDecimal.ZERO);
+            parameters.put("ncOverallPieces", BigDecimal.ZERO);
+            parameters.put("caLateAction", BigDecimal.ZERO);
+        }
+
         try {
             long start = System.currentTimeMillis();
             jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
@@ -179,26 +366,20 @@ public class SupplierPerformanceReportService {
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"supplierPerformance"+File.separator+"compiled" + File.separator + "supplierPerformanceReport.jasper";
         logger.info("Compiled report path: "+compiledReportFilePath);
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        SrVendorLetter SrVendorLetter = supplierCommunicationDAO.getLetterSetup(request.getSetupType(), businessUnitList);        
-        String defaultSiteCode = userInfo.getDefaultSiteCode();
-        
-        //Prepare data for getting rating data from db
-        int startYear = Integer.parseInt(request.getYear());
-        int startMonth = Integer.parseInt(request.getMonth());
-        long targetMonths = 24; // Todo: value come from report setup parameter "Period to show"
-        if(request.isLimitRating()){
-            targetMonths = 12;
+        SrVendorLetter SrVendorLetter = supplierCommunicationDAO.getLetterSetup(request.getSetupType(), businessUnitList);
+        SrVendorLetterQm letterSetupQm = supplierCommunicationDAO.getLetterSetupQmDetail(SrVendorLetter.getSrVendorLetterPk());
+        if (letterSetupQm == null) {
+            letterSetupQm = new SrVendorLetterQm();
         }
-        Date activityDateLimit = DateUtils.truncate(DateUtils.addOrSubtractMonths(DateUtils.getFirstDateOfMonth(startYear, startMonth), -1 * (int)targetMonths));
-        //endYear and endMonth are in the past
-        int endYear = DateUtils.getYearFromDate(activityDateLimit);
-        int endMonth = DateUtils.getMonthFromDate(activityDateLimit);
+        String defaultSiteCode = userInfo.getDefaultSiteCode();
+
+
         boolean bySiteCode = "supplier".equals(request.getReportOption())? false : true;
         
         //Build list of vendor and sites from query data.
         List<SupplierSearchDTO> vendorList = supplierPerformanceReportDAO.getSupplierSiteList(request);
         List<SupplierPerformanceReportDTO> reportDtoList = new ArrayList<>();
-        this.fillCommonReportProperties(vendorList, reportDtoList, SrVendorLetter, request.getBusinessUnit());
+        this.fillCommonReportProperties(vendorList, reportDtoList, SrVendorLetter, letterSetupQm, request.getBusinessUnit());
         this.fillUncommonReportProperties(vendorList, reportDtoList);
         Map<String, SupplierPerformanceReportDTO> reportDtoMap = new HashMap<>();
         for(SupplierPerformanceReportDTO reportDto : reportDtoList){
@@ -211,7 +392,7 @@ public class SupplierPerformanceReportService {
         for(SupplierSearchDTO vendorOrSite : vendorList){
             if(vendorOrSite.isUseForPrinting() && !(bySiteCode && defaultSiteCode.equals(vendorOrSite.getSiteCode()))){
                 SupplierPerformanceReportDTO reportDto = reportDtoMap.get(vendorOrSite.getSupplier()+vendorOrSite.getSiteCode());
-                JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, vendorOrSite, reportDto, startYear , startMonth, endYear, endMonth, bySiteCode, businessUnitList);
+                JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, SrVendorLetter, letterSetupQm, vendorOrSite, reportDto, bySiteCode, businessUnitList);
                 if(jasperPrint != null){
                     reportList.add(jasperPrint);
                 }
@@ -234,8 +415,8 @@ public class SupplierPerformanceReportService {
         if(reportList.isEmpty()){
             logger.info("Can not find any supplier based on your inputs.");
             response.setMessage("SUPPLIER_NOT_FOUND_TO_SEND_REPORT");
-            JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, new SupplierSearchDTO(),
-                    new SupplierPerformanceReportDTO(), startYear , startMonth, endYear, endMonth, bySiteCode, businessUnitList);
+            JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, SrVendorLetter, letterSetupQm, new SupplierSearchDTO(),
+                    new SupplierPerformanceReportDTO(), bySiteCode, businessUnitList);
             reportList.add(jasperPrint);
         }
             if(!doSend){
@@ -263,7 +444,7 @@ public class SupplierPerformanceReportService {
             filterDto);
         List<SupplierRatingDTO> ratingList = new ArrayList<>();
         for(SupplierRating rating : blendRateList){
-            if(request.isIncludeMonth() || (!StringHelper.isNullorEmpty(rating.getRiActivity()) && !EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.equals(rating.getRiActivity()))){
+            if(request.isIncludeMonth() || (!isNullorEmpty(rating.getRiActivity()) && !EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.equals(rating.getRiActivity()))){
                 SupplierRatingDTO ratingDTO = new SupplierRatingDTO();
                 PropertyHelper.copyProperties(rating, ratingDTO);
                 supplierRatingService.updateRiPercentages(ratingDTO);
@@ -274,7 +455,7 @@ public class SupplierPerformanceReportService {
         return ratingList;
     }
     
-    private void fillCommonReportProperties(List<SupplierSearchDTO> vendorList, List<SupplierPerformanceReportDTO> reportDtoList, SrVendorLetter reportSetup, String businessUnit){
+    private void fillCommonReportProperties(List<SupplierSearchDTO> vendorList, List<SupplierPerformanceReportDTO> reportDtoList, SrVendorLetter reportSetup, SrVendorLetterQm letterSetupQm, String businessUnit){
         byte[] companyLogo = userInfo.getReportHeaderImage();
         String companyDetails = "";
         if (reportSetup.getAddressMtsn() != null) {
@@ -313,9 +494,14 @@ public class SupplierPerformanceReportService {
             reportDto.setAuthorTitle(reportSetup.getAuthTitle());
             reportDto.setQualityPerformanceChartlabel(reportSetup.getPrfmChartAvgLbl());
             reportDto.setTrendsText(trendsText != null ? trendsText : "");
+            reportDto.setShowYearMonth(reportSetup.getShowYearMonth());
+            reportDto.setShow6MonthTrend(reportSetup.getShow6MonthTrend());
+            reportDto.setShowBlendedRating(reportSetup.getShowBlendedRating());
             reportDto.setShowCaSummary(reportSetup.getShowCaSummary());
             reportDto.setShowNcSummary(reportSetup.getShowNcSummary());
             reportDto.setShowDeliveryDetail(reportSetup.getShowDeliveryDtl());
+            reportDto.setShowMonthDetail(reportSetup.getShowMonthDetail());
+            reportDto.setShowPoDelivery(letterSetupQm.getShowPoDelivery());
             reportDtoList.add(reportDto);
         }
     }
@@ -380,7 +566,7 @@ public class SupplierPerformanceReportService {
     
     private boolean validateRatingFilter(String filterCriteria){
         boolean isValid = false;
-        if(StringHelper.isNullorEmpty(filterCriteria)){
+        if(isNullorEmpty(filterCriteria)){
             return false;
         }
         Character c = filterCriteria.charAt(0);
@@ -389,5 +575,5 @@ public class SupplierPerformanceReportService {
         }
         return isValid;
     }
-    
+
 }

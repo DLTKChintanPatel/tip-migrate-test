@@ -1,4 +1,4 @@
-// LINT_TAG 49EBA96F4F1FFD0F7C0DB7FF4D65708783CD9E576EC163A6136F4A977E15F8B3
+// LINT_TAG 26362D8AE552B20A96F2C80A61D60594438595136D64C2F4DF53C6FD0DCB12E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -146,7 +146,7 @@ public class SupplierPerformanceReceivingDAO {
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-
+        logger.debug("getReceivingSuppliersForRating query: "+sql.toString());
         query.setParameterList("BU_LIST", businessUnitMBUList);
         query.setParameter("BU", request.getBusinessUnit());
         query.setParameter("startDateOfMonth", startDateOfMonth);
@@ -182,6 +182,7 @@ public class SupplierPerformanceReceivingDAO {
         }
         
         List<Object[]> qryResponseList = query.list();
+        logger.debug("getReceivingSuppliersForRating result list: "+qryResponseList.size());
         List<SpSupplierSearch> response = new ArrayList();
         for (Object[] qryResponse : qryResponseList) {
             response.add(new SpSupplierSearch(qryResponse, calcType));

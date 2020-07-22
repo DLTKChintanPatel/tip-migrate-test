@@ -1,4 +1,4 @@
-// LINT_TAG 1E01ED9B96AF02D6F25157F9B3280D7853D5FF83E34630574918A72F4CD23F78
+// LINT_TAG 8B25B6ECDF33C357DE51CF0FB60D73B520BC729AC41699C9B0216F2DDE5142F4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -318,7 +318,7 @@ public class NonconformanceRatingDAO {
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-        
+        logger.debug("getSuppliersForNcRating query: "+sql.toString());
         query.setParameterList("BU_LIST", businessUnitMBUList);
         query.setParameter("businessUnit", request.getBusinessUnit());
         query.setParameter("fromDate", startDateOfMonth);
@@ -356,6 +356,7 @@ public class NonconformanceRatingDAO {
         logger.debug("SQL query is : " + sql.toString());
         
         List<Object[]> qryResponseList = query.list();
+        logger.debug("getSuppliersForNcRating result list: "+qryResponseList.size());
         List<SpSupplierSearch> response = new ArrayList();
         qryResponseList.forEach((qryResponse) -> {
             response.add(new SpSupplierSearch(qryResponse, calcType));

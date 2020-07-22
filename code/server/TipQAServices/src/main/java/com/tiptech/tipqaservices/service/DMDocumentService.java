@@ -1,4 +1,4 @@
-// LINT_TAG D1E7B50BF05C75F2B222B401A6AD978748B62F6542BF87D0070287860EEA9292
+// LINT_TAG 7C0295250B20517914CEB63488626477873606B1B3E84E2CCEC90A33F2B74933
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1799,15 +1799,8 @@ public class DMDocumentService {
 
                     //Email
                     notificationTemplateService.writeEmailRecordForDm(dmDocument,
-                            dmType.getDmTypeExt().getNotiTempltReassigned(), "", false,
-                            approvalResponse.get(0).getPresp(), "");
-
-                   // String dmsn = Long.toString(dmDocument.getDmsn());
-//                    emailService.createEmailRecord(null,dmsn, "DM", dmDocument.getWhoResp(), dmDocument.getDmStatus(),
-//                              userInfo.getLoginId(), dmDocument.getBusinessUnit(), null, null,
-//                              null, dmDocument.getDmsn(), 0, null,  null,
-//                              null, null,  false, false, "", "", "", null, null, null);
-
+                            ((dmType != null && dmType.getDmTypeExt() != null)  ? dmType.getDmTypeExt().getNotiTempltReassigned():null),
+                            "", false, approvalResponse.get(0).getPresp(), "");
                     response.setDmApprGroup(approvalResponse);
                 }
                 

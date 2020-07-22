@@ -1,4 +1,4 @@
-// LINT_TAG 172FF7DC907DEC49FDC6485948A0A389A229A822805F1131A99BF9B212375552
+// LINT_TAG 8BC390E57C2216637B1ED1CCF66020F9B7A1177B586DE168B4FC9696D5FA0AF4
 package com.tiptech.tipqaservices.service;
 
 
@@ -13,9 +13,11 @@ import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
 import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
+import com.tiptech.tipqadatamodel.dto.ChListingResultDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ChLetterReportDetailDTO;
 import com.tiptech.tipqaservices.dto.ChLetterReportRequestDTO;
+import com.tiptech.tipqaservices.dto.ChListingReportRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -35,7 +37,10 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.InputStream;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -79,13 +84,24 @@ public class ComplaintHandlingReportService {
         return response;
     }
 
-//    public ReportResponseDTO getListingReport(ChListingReportRequestDTO req) throws Exception {
-//        ReportResponseDTO response = new ReportResponseDTO();
-//        String webAppContextPath = context.getRealPath("");
-//        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chListing" + File.separator + "chListing.jasper";
-//        response = fillChListingReport(compiledReportFilePath, req);
-//        return response;
-//    }
+    public ReportResponseDTO getListingReport(ChListingReportRequestDTO req) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chListing" + File.separator;
+        switch( req.getGroupBy() ) {
+            case "chType":
+                compiledReportFilePath = compiledReportFilePath + "chListingType.jasper";
+                break;
+            case "customer":
+                compiledReportFilePath = compiledReportFilePath + "chListingCustomer.jasper";
+                break;
+            default:
+                compiledReportFilePath = compiledReportFilePath + "chListing.jasper";
+                break;
+        }
+        response = fillChListingReport(compiledReportFilePath, req);
+        return response;
+    }
 //
 //    public ReportResponseDTO getParetoReport(ChParetoReportRequestDTO req) throws Exception {
 //        ReportResponseDTO response = new ReportResponseDTO();
@@ -247,6 +263,67 @@ public class ComplaintHandlingReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "ChLetterReport.pdf");
+        return response;
+    }
+
+    private ReportResponseDTO fillChListingReport(String compiledReportFilePath, ChListingReportRequestDTO req) throws Exception {
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+        SimpleDateFormat sdfShort = new SimpleDateFormat("MM/dd/yyyy");
+        SimpleDateFormat sdfLong = new SimpleDateFormat("MMMM dd, yyyy hh:mm:ss a");
+        String fromDateStr = "";
+        if (req.getDateFrom() != null) {
+            fromDateStr = sdfShort.format(req.getDateFrom());
+        }
+        Date toDate = req.getDateTo();
+        String toDateStr = "";
+        if (toDate != null) {
+            toDateStr = sdfShort.format(req.getDateTo());
+            Calendar c = Calendar.getInstance();
+            c.setTime(toDate);
+            c.add(Calendar.DATE, 1);
+            toDate = c.getTime();
+        }
+
+        Map params = new HashMap();
+
+        params.put("dateFrom", fromDateStr);
+        params.put("dateTo", toDateStr);
+        String groupBy;
+        switch(req.getGroupBy()) {
+            case "chType":
+                groupBy = "ChType";
+                break;
+            case "customer":
+                groupBy = "Customer";
+                break;
+            default:
+                groupBy = "Part Number";
+                break;
+        }
+        params.put("groupBy", groupBy);
+        params.put("reportTime", sdfLong.format(new Date()));
+
+        StringBuilder sb = null;
+        if (req.isShowSql()) {
+            sb = new StringBuilder(512);
+        }
+
+        List<ChListingResultDTO> chList = complaintHandlingDAO.getChListingResults(req.getBusinessUnit(), buList, req.getAssignedTo(), req.getDepartment(), req.getChnumber(), req.getChTypeList(), req.getCustomer(), req.getDateFrom(), toDate, req.getGroupBy(), req.getPartNumber(), req.getStatusList(), sb);
+        JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(chList);
+
+        if (sb != null) {
+            params.put("reportSql", sb.toString());
+        } else {
+            params.put("reportSql", "");
+        }
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "ChListingReport.pdf");
         return response;
     }
 }

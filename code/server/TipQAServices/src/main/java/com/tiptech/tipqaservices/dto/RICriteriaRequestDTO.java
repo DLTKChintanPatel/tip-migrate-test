@@ -1,4 +1,4 @@
-// LINT_TAG CEBACD2687293E5BB373B312144F446FA4B8065B0A8837309E48C3594F1D37B6
+// LINT_TAG AE19926E9B8ED6AB9A469EB48149BBC4B457852A43113FC8279271B7E40272B9
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiSubTierAssociation;
@@ -43,6 +43,8 @@ public class RICriteriaRequestDTO extends RequestDTO {
 
     private List<String> userAcceptedWarnings;
     List<RiSubTierAssociation> riSubTierAssociations;
+
+    private boolean checkForAutomation;
 
     public RICriteriaRequestDTO() {
     }
@@ -261,6 +263,14 @@ public class RICriteriaRequestDTO extends RequestDTO {
 
     public void setInspOrigin(String inspOrigin) {
         this.inspOrigin = inspOrigin;
+    }
+
+    public boolean isCheckForAutomation() {
+        return checkForAutomation;
+    }
+
+    public void setCheckForAutomation(boolean checkForAutomation) {
+        this.checkForAutomation = checkForAutomation;
     }
 
     @Override

@@ -1,4 +1,4 @@
-// LINT_TAG C569F5129568EC699672D1F053D41B23C900EB4A630F678908A8781D7322DF0C
+// LINT_TAG 20EF8358DFC8277876B385AB99D748F3F1A35684CAAF8482632D89F50CBE4CE1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -193,26 +193,28 @@ public class SupplierPerformanceService {
                         request, calcType, businessUnitMBUList));
             }
 
+            logger.debug("Supplier size 1: "+suppliers.size());
             suppliers.addAll(supplierPerformanceReceivingDAO.getReceivingSuppliersForRating(
                     request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
-
+            logger.debug("Supplier size 2: "+suppliers.size());
             suppliers.addAll(supplierPerformancePoDAO.getPoSuppliersForRating(
                     request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
-
+            logger.debug("Supplier size 3: "+suppliers.size());
             suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
                     request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.CA_CREATED));
-
+            logger.debug("Supplier size 4: "+suppliers.size());
             suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
                     request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_RESPONSE));
-
+            logger.debug("Supplier size 5: "+suppliers.size());
             suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
                     request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION));
-
+            logger.debug("Supplier size 6: "+suppliers.size());
             suppliers.addAll(supplierPerformanceCaDAO.getCaSuppliersForRating(
                     request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES.LATE_ACTION_IN_TASK));
-
+            logger.debug("Supplier size 7: "+suppliers.size());
             suppliers.addAll(nonconformanceRatingDAO.getSuppliersForNcRating(
                     request, calcType, startDateOfMonth, endDateOfMonth, businessUnitMBUList));
+            logger.debug("Supplier size 7: "+suppliers.size());
         }
 
         List<SpSupplierSearch> nonNullSuppliers = new ArrayList<>();
@@ -221,8 +223,9 @@ public class SupplierPerformanceService {
                 nonNullSuppliers.add(distinctSupplier);
             }
         }
+        logger.debug("distinctSupplier1: "+nonNullSuppliers.size());
         List<SpSupplierSearch> distinctSuppliers = nonNullSuppliers.stream().filter(distinctByKey(s -> s.toString())).collect(Collectors.toList());
-
+        logger.debug("distinctSupplier2: "+nonNullSuppliers.size());
         return distinctSuppliers;
     }
     
@@ -257,13 +260,14 @@ public class SupplierPerformanceService {
 
         Date startDateOfMonth = DateUtils.getFirstDateOfMonth(Integer.parseInt(request.getRatingYear()), Integer.parseInt(request.getRatingMonth()));
         Date endDateOfMonth   = DateUtils.getLastDateOfMonth(Integer.parseInt(request.getRatingYear()), Integer.parseInt(request.getRatingMonth()));
-        
+        logger.debug("Before creating supplier list");
         List<SpSupplierSearch> suppliers = getSupplierCollection(request, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+        logger.debug("After creating supplier list");
         boolean doNotCalculateRating = request.isDoNotCalculateRating();
         List<AgentLogDTO> logs = new ArrayList<>();
         if (!isNull(suppliers)) {
-            Boolean firstResultPopulated = false; 
-            
+            Boolean firstResultPopulated = false;
+            logger.debug("SpSupplierSearch "+suppliers.size());
             for (SpSupplierSearch spSupplierSearch : suppliers) {
                 try {
                     GVendor gVendor = gVendorDAO.getGVendor(spSupplierSearch.getSupplier(), request.getBusinessUnit());

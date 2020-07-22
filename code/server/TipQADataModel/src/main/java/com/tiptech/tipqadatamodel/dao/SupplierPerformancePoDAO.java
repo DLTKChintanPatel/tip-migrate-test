@@ -1,4 +1,4 @@
-// LINT_TAG CE99B9088880DCE31AEB242AE5561BC04B095F4A7F5CF2D61E5AE2EA5E0B3217
+// LINT_TAG FD42D68DBEB9A1920C8C4D4B21BADA0BBF65CD23505FBA79CACA85C2ECA694FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -160,7 +160,7 @@ public class SupplierPerformancePoDAO {
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-
+        logger.debug("getPoSuppliersForRating query: "+sql.toString());
         query.setParameterList("BU_LIST", businessUnitMBUList);
         query.setParameter("BU", request.getBusinessUnit());
         query.setParameter("startDateOfMonth", startDateOfMonth);
@@ -196,6 +196,7 @@ public class SupplierPerformancePoDAO {
         }
         
         List<Object[]> qryResponseList = query.list();
+        logger.debug("getPoSuppliersForRating result list: "+qryResponseList.size());
         List<SpSupplierSearch> response = new ArrayList();
         for (Object[] qryResponse : qryResponseList) {
             response.add(new SpSupplierSearch(qryResponse, calcType));

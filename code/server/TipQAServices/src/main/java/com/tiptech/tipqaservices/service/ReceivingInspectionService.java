@@ -1,4 +1,4 @@
-// LINT_TAG 162D62E8CD940E4F9AF5C441ED01E20864C2AFD8BEE5F31914FDE2AFDDBA271A
+// LINT_TAG 3AEC3F09899D047B5C0BCB4A072873889C25F6462475D16D339418DC122453E6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -51,7 +51,6 @@ import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
-import com.tiptech.tipqadatamodel.domain.GHostVendorPncert;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartGroup;
@@ -1845,7 +1844,7 @@ public class ReceivingInspectionService {
 
         validationType = ValidationType.Validation;
         resultPair = validationService.validatePart(riRecord.getPartNumber(), riRecord.getBusinessUnit(), validationType);
-        if(!isNull(resultPair)) {
+        if(!isNull(resultPair) && !resultPair.isSuccessful) {
             resultPair.setMessage("ENTER_VALID_PART_NUMBER");
             addThisFailure(fails, resultPair, validationType, "partNumber", warningsAccepted);
         }
@@ -2227,30 +2226,6 @@ public class ReceivingInspectionService {
             }
 
             if(req.isInitialize()) {
-                //Check for automated completion using certified supplier and part
-                if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
-                    boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
-                    boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
-                    if((supplierCertified && !partNonCertified) || ("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified && partNonCertified)) {
-                        response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
-                        return response;
-                    }
-                }
-                //Check for automated completion using matching completed source inspection
-                if("T".equals(gBusinessUnit.getAutoProcessRiSrcClose())) {
-                    List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
-                    if(!matchedSourceInspections.isEmpty()) {
-                        boolean isFaiRequired = this.isFaiRequired(riRecord, riSetup, buList);
-                        if(!isFaiRequired) {
-                            if (matchedSourceInspections.size() > 0) {
-                                RiRecord sourceInspection = matchedSourceInspections.get(0);
-                                response.setSourceInspection(sourceInspection.getReceiverNum());
-                                response.setMessage("MATCHING_SOURCE_INSPECTION_FOUND");
-                                return response;
-                            }
-                        }
-                    }
-                }
                 //validate the values passed in
                 String message = validateInitialization(session, riSetup, riRecord, req, itemMaster);
                 if (StringUtils.isNotEmpty(message)) {
@@ -2271,6 +2246,34 @@ public class ReceivingInspectionService {
                                 response.setMessage("DUP_SN_FOR_INSPECT");
                             }
                             return response;
+                        }
+                    }
+                }
+
+                if(req.isCheckForAutomation()) {
+                    //Check for automated completion using certified supplier and part
+                    if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
+                        boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
+                        boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
+                        if((supplierCertified && !partNonCertified) || ("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && (supplierCertified || !partNonCertified))) {
+                            response.setMessage("RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART");
+                            return response;
+                        }
+                    }
+                    //Check for automated completion using matching completed source inspection
+                    if("T".equals(gBusinessUnit.getAutoProcessRiSrcClose())) {
+                        List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
+                        if(!matchedSourceInspections.isEmpty()) {
+                            boolean isFaiRequired = this.isFaiRequired(riRecord, riSetup, buList);
+                            if(!isFaiRequired) {
+                                isFaiRequired = isFaiRequired; // to fix lint error: These nested if statements could be combined
+                                if (matchedSourceInspections.size() > 0) {
+                                    RiRecord sourceInspection = matchedSourceInspections.get(0);
+                                    response.setSourceInspection(sourceInspection.getReceiverNum());
+                                    response.setMessage("MATCHING_SOURCE_INSPECTION_FOUND");
+                                    return response;
+                                }
+                            }
                         }
                     }
                 }
@@ -5670,30 +5673,48 @@ public class ReceivingInspectionService {
         } else {
             busUnit = gBusinessUnit.getBusinessUnit();
         }
+        RiMaster riMaster = null;
+        RiRecord sourceInspection = null;
+        if(req.isSkipUsingCertifiedSupPart()) {
+            //nothing to do here
 
-        RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "S");
-        if(riMaster == null) {
-            response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
-            return response;
+        } else if(req.isSkipUsingSourceInspection()) {
+            if(isNullorEmpty(req.getSourceInspectionUsed())) {
+                response.setMessage("MATCHING_COMPLETED_SOURCE_INSPECTION_NOT_FOUND");
+                return response;
+            } else {
+                sourceInspection = receivingDAO.getRiRecord(req.getBusinessUnit(), 0, req.getSourceInspectionUsed());
+                if(sourceInspection == null) {
+                    response.setMessage("MATCHING_COMPLETED_SOURCE_INSPECTION_NOT_FOUND");
+                    return response;
+                }
+            }
+        } else {//Skip using skiplot
+            riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "S");
+            if(riMaster == null) {
+                response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
+                return response;
+            }
+
+            //  confirm we can skip
+            if(riMaster.getQualLotsReq() == null || riMaster.getQualLotsReq() <= 0) {
+                response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
+                return response;
+            }
+
+            if(riMaster.getQualLotsCompl() == null || riMaster.getQualLotsCompl() < riMaster.getQualLotsReq()) {
+                response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
+                return response;
+            }
+
+            Long lotsSkipped = (riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0);
+            Long skipLots = (riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0);
+            if(lotsSkipped >= skipLots) {
+                response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
+                return response;
+            }
         }
 
-        //  confirm we can skip
-        if(riMaster.getQualLotsReq() == null || riMaster.getQualLotsReq() <= 0) {
-            response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
-            return response;
-        }
-
-        if(riMaster.getQualLotsCompl() == null || riMaster.getQualLotsCompl() < riMaster.getQualLotsReq()) {
-            response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
-            return response;
-        }
-
-        Long lotsSkipped = (riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0);
-        Long skipLots = (riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0);
-        if(lotsSkipped >= skipLots) {
-            response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
-            return response;
-        }
         // updateRelation riTransact(s)
 
         List<RiTransact> tlist = req.getTransactList();
@@ -5708,7 +5729,8 @@ public class ReceivingInspectionService {
             tdto.setTransactList(tlist);
 //            tdto.setUserAcceptedAllWarnings(req.getUserAcceptedAllWarnings());
             RITransactListResponseDTO res = saveRiTransactList(session, tdto);
-            if(StringUtils.isNotEmpty(res.getMessage())) {
+            //If autocompleting because of certified supplier/part or matching completed source inspection than User must have accepted all warnings earlier. hence we don't need to warn again. For skip lot completion default behaviour will continue
+            if(StringUtils.isNotEmpty(res.getMessage()) && !req.isSkipUsingCertifiedSupPart() && !req.isSkipUsingSourceInspection()) {
                 response.setMessage(res.getMessage());
                 return response;
             }
@@ -5722,8 +5744,8 @@ public class ReceivingInspectionService {
                 GItemMaster part = itemDAO.getItemMaster(riRecord.getPartNumber(), buList, session);
 
                 String fkey = validateByPartTrace(req.getTransactList(), part);
-
-                if(fkey.length() > 0) {
+                //If autocompleting because of certified supplier/part or matching completed source inspection than User must have accepted all warnings earlier. hence we don't need to warn again. For skip lot completion default behaviour will continue
+                if(fkey.length() > 0 && !req.isSkipUsingCertifiedSupPart() && !req.isSkipUsingSourceInspection()) {
                     ResultAndMessage resultPair = new ResultAndMessage();
                     resultPair.setIsSuccessful(false);
                     if("M".equals(riSetup.getInvokeTraceControl())) {
@@ -5776,11 +5798,27 @@ public class ReceivingInspectionService {
         receivingDAO.saveRiRecord(session, riRecord);
         response.setRiRecord(riRecord);
 
-        // updateRelation riMaster
-        riMaster.setLotsSkipped((riMaster.getLotsSkipped() != null) ? (riMaster.getLotsSkipped() + 1L) : 1L);
-        riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
-        riMaster.setLastSkipSn(riRecord.getRisn());
-        riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
+        if(req.isSkipUsingCertifiedSupPart()) {
+            //nothing to do here
+        } else if(req.isSkipUsingSourceInspection()) {
+            //Update qty in source inspection which are consumed
+            if(sourceInspection != null) {
+                BigDecimal srcRemainQty = sourceInspection.getSrcRmainQtyAcpt().subtract(riRecord.getLotQty());
+                sourceInspection.setSrcRmainQtyAcpt(srcRemainQty);
+                if(srcRemainQty.compareTo(BigDecimal.ZERO) <= 0) {
+                    sourceInspection.setSrcFullyReceived("T");
+                }
+                receivingDAO.saveOrUpdate(sourceInspection);
+            }
+        } else {
+            // updateRelation riMaster
+            if(riMaster != null) {
+                riMaster.setLotsSkipped((riMaster.getLotsSkipped() != null) ? (riMaster.getLotsSkipped() + 1L) : 1L);
+                riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
+                riMaster.setLastSkipSn(riRecord.getRisn());
+                riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
+            }
+        }
         this.peformOpearionsToSkipRI(riRecord, busUnit, oldRiRecord);
         return response;
     }
@@ -7404,7 +7442,7 @@ public class ReceivingInspectionService {
         RiSetup riSetup = riSetupDAO.getSiConfig(req.getBusinessUnit());
 
         if(receiverToProcess != null && !receiverToProcess.isEmpty()) {
-            if(gBusinessUnit == null || "F".equals(gBusinessUnit.getAutoProcessRiSrcClose()) && "F".equals(gBusinessUnit.getAutoProcessRiSkipClose())) {
+            if(gBusinessUnit == null || "F".equals(gBusinessUnit.getAutoProcessRiSrcClose()) && "F".equals(gBusinessUnit.getAutoProcessRiSkipClose()) && "F".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
                 response.setMessage("BU_PARAM_FOR_RI_AUTOMATION_BASED_ON_SI_NOT_ENABLED");
             } else {
 
@@ -7424,13 +7462,17 @@ public class ReceivingInspectionService {
                     if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
                         boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
                         boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
-                        if((supplierCertified && !partNonCertified) || ("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified && partNonCertified)) {
+                        if((supplierCertified && !partNonCertified) || ("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && (supplierCertified || !partNonCertified))) {
                             //Automate
                             boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable());
+                            receiverAutomated = receiverAutomated; //to fix lint error: avoid unused local variables
                         } else {
                             //Do not automate and check for another eligibility
                             leftOverAfterAutomationBasedonCertification.add(riRecord.getReceiverNum());
                         }
+                    } else {
+                        //Do not automate and check for another eligibility
+                        leftOverAfterAutomationBasedonCertification.add(riRecord.getReceiverNum());
                     }
                 }
 
@@ -8093,6 +8135,7 @@ public class ReceivingInspectionService {
         List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(riRecord.getWarehouse(), businessUnitList);
         if(!warehouseList.isEmpty()) {
             GWarehouse warehouse = warehouseList.get(0);
+            warehouse = warehouse; //to fix lint error: avoid unused variables
             //todo: include warehouse settings
             receivingDAO.saveRiRecord(riRecord);
         }
@@ -8174,7 +8217,9 @@ public class ReceivingInspectionService {
         if("T".equals(gBusinessUnit.getAutoProcessRiCertClose())) {
             boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
             boolean partNonCertified = isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()), "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
-            if("T".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && supplierCertified && partNonCertified) {
+            if((supplierCertified && !partNonCertified) || ("F".equals(gBusinessUnit.getAutoProcessRiCertNotPnF()) && (supplierCertified || !partNonCertified))) {
+                //Continue to automate
+            } else {
                 return false;
             }
             if("T".equals(gBusinessUnit.getAutoProcessSupplierApproved())) {

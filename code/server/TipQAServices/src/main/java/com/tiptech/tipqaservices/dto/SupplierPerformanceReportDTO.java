@@ -1,4 +1,4 @@
-// LINT_TAG 486708C3B877786DA51005F6E97E4E7860F3B28F3C534BA089ADA1E31279501E
+// LINT_TAG 362A42A5DA4FFF353549B69E47E7C6BC7FD944451539E88D28F48FE85694C3DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,9 +28,14 @@ public class SupplierPerformanceReportDTO {
     private String closingComment;
     private String qualityPerformanceChartlabel;
     private String trendsText;
+    private String showYearMonth;
+    private String showBlendedRating;
+    private String show6MonthTrend;
     private String showCaSummary;
     private String showNcSummary;
     private String showDeliveryDetail;
+    private String showPoDelivery;
+    private String showMonthDetail;
 
     public byte[] getCompanyLogo() {
         return companyLogo;
@@ -198,5 +203,45 @@ public class SupplierPerformanceReportDTO {
 
     public void setShowDeliveryDetail(String showDeliveryDetail) {
         this.showDeliveryDetail = showDeliveryDetail;
+    }
+
+    public String getShowPoDelivery() {
+        return showPoDelivery;
+    }
+
+    public void setShowPoDelivery(String showPoDelivery) {
+        this.showPoDelivery = showPoDelivery;
+    }
+
+    public String getShowYearMonth() {
+        return showYearMonth;
+    }
+
+    public void setShowYearMonth(String showYearMonth) {
+        this.showYearMonth = showYearMonth;
+    }
+
+    public String getShowBlendedRating() {
+        return showBlendedRating;
+    }
+
+    public void setShowBlendedRating(String showBlendedRating) {
+        this.showBlendedRating = showBlendedRating;
+    }
+
+    public String getShow6MonthTrend() {
+        return show6MonthTrend;
+    }
+
+    public void setShow6MonthTrend(String show6MonthTrend) {
+        this.show6MonthTrend = show6MonthTrend;
+    }
+
+    public String getShowMonthDetail() {
+        return showMonthDetail;
+    }
+
+    public void setShowMonthDetail(String showMonthDetail) {
+        this.showMonthDetail = showMonthDetail;
     }
 }
