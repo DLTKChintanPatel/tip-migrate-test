@@ -1,4 +1,4 @@
-// LINT_TAG E867D8AA4CED49E52896FF87FB81C5A41E2AFDA793E0407D3F76560222147B33
+// LINT_TAG 4B681ECC1CEBA80A2A4C6C371AA26114A3820440F9E83BC8897ECDB388ACFB5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5710,5 +5710,50 @@ public class NonconformanceDAO extends BaseDAO {
             response.add(record);
         }
         return response;
+    }
+
+    public List<NcSerialMaster> getNcSerialMasterFromCls(Long ncsn, String letter, Long line, String aBusinessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append(" SELECT NCSN, SN, BUSINESS_UNIT, NC_TRANSACT_SN, DATE_CODE, LOT_CODE, HEAT_CODE, TRACE_CODE, QUANTITY,  ");
+        sql.append(" MOD_LINK_TRANSACT_SN, MOD_LINK_FROM, STORED_UID, RAW_UID, CONCATENATED_UID, NC_SERIAL_MASTER_PK ");
+        sql.append(" FROM NC_SERIAL_MASTER ");
+        sql.append(" WHERE BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND NCSN = :ncsn ");
+        sql.append(" AND NC_TRANSACT_SN IN (SELECT NC_TRANSACT_SN FROM NC_SERIAL_CLS WHERE LINE_NUMBER = :line AND NC_LETTER = :letter AND NCSN = :ncsn AND BUSINESS_UNIT = :businessUnit) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(NcSerialMaster.class);
+
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("businessUnit", aBusinessUnit);
+        query.setParameter("letter", letter);
+        query.setParameter("line", line);
+
+        List<NcSerialMaster> serialList = query.list();
+
+        return serialList;
+    }
+
+    public List<Nonconform> getRemainingOpenNcPerSerial(Long closingNcsn, String sn, String aBusinessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append(" SELECT * FROM NONCONFORM   ");
+        sql.append(" WHERE BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND NCSN != :closingNcsn AND NC_STATUS != 'VD' AND NC_STATUS != 'CLS' ");
+        sql.append(" AND NCSN IN (SELECT NC_SERIAL_MASTER.NCSN  FROM NC_SERIAL_MASTER WHERE NC_SERIAL_MASTER.SN = :sn AND BUSINESS_UNIT = :businessUnit) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(Nonconform.class);
+
+        query.setParameter("closingNcsn", closingNcsn);
+        query.setParameter("businessUnit", aBusinessUnit);
+        query.setParameter("sn", sn);
+
+        List<Nonconform> nonconformList = query.list();
+
+        return nonconformList;
     }
 }

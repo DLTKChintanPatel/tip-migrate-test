@@ -1,4 +1,4 @@
-// LINT_TAG A6273DA5CFDE2527E6BFE1B623EBF849C234AC1E70BEA752E203B898786434E2
+// LINT_TAG 6ADCDDEA676D3000A6FF9655A00A025F5886BC06E1674ACF327C555E87B81DB3
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dao;
 
@@ -53,20 +53,47 @@ public List<TestInspectDTO> getTestInspectList(String workOrder, String operatio
         return response;
     }
 
-    public List<TestInspectDTO> getTestInspectList( List<Long> snsn ,List<String> businessUnits) {             
+    public List<TestInspectDTO> getTestInspectList( List<Long> snsn ,List<String> businessUnits) {
         List<TestInspectDTO> response = new ArrayList();
-        
+
         Session session = sessionFactory.getCurrentSession();
-        
+
         Criteria cr = session.createCriteria(SnTransHist.class);
         cr.add(Restrictions.in("snsn", snsn));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", "A"));
         List<Object> queryResponse = cr.list();
-        
+
         queryResponse.stream().forEach((record) -> {
             response.add(new TestInspectDTO((SnTransHist)record));
         });
+
+        return response;
+    }
+
+    public SnTransHist getTestInspect( Long ncsn, String serialnum, String dateCode, String heatCode, String lotCode, List<String> businessUnits) {
+        SnTransHist response = new SnTransHist();
+
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(SnTransHist.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        if(!isNullorEmpty(serialnum)) {
+            cr.add(Restrictions.eq("serialnum", serialnum));
+        }
+        if(!isNullorEmpty(dateCode)) {
+            cr.add(Restrictions.eq("dateCode", dateCode));
+        }
+        if(!isNullorEmpty(heatCode)) {
+            cr.add(Restrictions.eq("heatCode", heatCode));
+        }
+        if(!isNullorEmpty(lotCode)) {
+            cr.add(Restrictions.eq("lotCode", lotCode));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("RStatus", "A"));
+
+        response = (SnTransHist) cr.uniqueResult();
 
         return response;
     }
