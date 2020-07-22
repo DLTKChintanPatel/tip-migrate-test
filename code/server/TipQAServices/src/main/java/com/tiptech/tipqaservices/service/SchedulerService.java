@@ -1,4 +1,4 @@
-// LINT_TAG 8BBA3BB830EA8D73B4C189EB6A7CE2A314D16827B6EC24A9E7FBED49D0313D8C
+// LINT_TAG 852A7EF7428E5C8C57395671F02B0B4FA3B5AD11FAC215EB8243A670E2B300F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -425,7 +425,8 @@ private void scheduleOverdueJobs() {
         double sXY = sX * sY;
         for (int index = 0; index < gDashboardValueWebList.size(); index++) {
             double pX = index + 2.0;
-            double pY = gDashboardValueWebList.get(0).getValue().doubleValue();
+            double pY = isNull(gDashboardValueWebList.get(index).getValue()) ?
+                    gDashboardValueWebList.get(index).getValue().doubleValue() : 0.0;
             sX += pX;
             sY += pY;
             sXX += pX * pX;
