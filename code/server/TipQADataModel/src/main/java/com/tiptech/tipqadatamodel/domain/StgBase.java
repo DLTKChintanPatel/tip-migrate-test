@@ -1,4 +1,4 @@
-// LINT_TAG 7EA0E01FF8D103D14F71F23C41951A94950E8D046DE4524A6A2CEE8D8360C608
+// LINT_TAG 67D4C26AFF3DF70DCA3A9167317AF4AE5831062C9B1A315D788FD4520DC50B71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -168,6 +168,7 @@ public class StgBase extends DomainBase {
         return result;
     }
 
+    ///todo Remove the method and the call of the method once TWJ-775 is resolved
     private InputStream getHBMFileAsInputStream(String filePath) throws Exception {
         ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
         String hbmAsTxt = "";
