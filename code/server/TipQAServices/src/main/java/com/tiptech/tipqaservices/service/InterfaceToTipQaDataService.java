@@ -4449,7 +4449,7 @@ public class InterfaceToTipQaDataService {
         try {
             if (gBusinessUnit == null || isNullorEmpty(gBusinessUnit.getSrCategoryDefault())) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Unable to start vendor agent due to incorrect setup. The business unit does have a default " +
+                        "Unable to start vendor agent due to incorrect setup. The business unit does not have a default " +
                          "SR Category.",
                         logs);
             } else {
