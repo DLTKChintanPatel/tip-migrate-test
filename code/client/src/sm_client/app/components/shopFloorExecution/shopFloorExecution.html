@@ -259,7 +259,7 @@
         <button id="traceabilityButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.shopDataDisabled" ng-click="vm.recordTraceability()"> {{vm.getVariMessage('TRACEABILITY')}}</button>
         <button id="serialNumberButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         <!-- for witness, remove operationStatus== 'S' if not needed-->
-        <button id="witnessButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.isWitnessDisabled || !vm.domain.selectedWorkOrderData || !vm.domain.selectedWorkOrderData.workOrder || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-hide="vm.userData.businessUnitObj.activateOpWitness == 'F'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
+        <button id="witnessButton" class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.domain.selectedWorkOrderData || !vm.domain.selectedWorkOrderData.workOrder || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-hide="vm.userData.businessUnitObj.activateOpWitness != 'T'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
         <button id="batchManagementButton" class="btn btn-md btn-sm btn-primary" ng-disabled="vm.disableGroupManagement()"  ng-click="vm.groupManagementClickedt()" ng-hide="vm.userData.businessUnitObj.activateWoGroupProcessing != 'T'"> {{ vm.vari[0].GROUP_MANAGEMENT }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
             <button id="multiTimeClockOnButton" class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1 || vm.domain.disableWOButtons" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || vm.userData.businessUnitObj.allowMultiTime != 'T'"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performMultiClock()"> <span class="glyphicon glyphicon-time"></button>
@@ -1306,7 +1306,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-default" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn btn-sm btn-default" ng-click="vm.notWitnessedQuantityWarnModalClickCancel()" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-md btn-sm btn-primary" data-dismiss="modal" ng-click="vm.notWitnessedQuantityWarnModalClickOk()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
@@ -2422,7 +2422,7 @@
             <div class="modal-footer">
                 <div class="row">
                     <div class="col-md-4">
-                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.createSfeWorkOrderGroupsForSelectedSteps()">{{vm.vari[0].CREATE_NEW_GROUP}}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.disableCreateNewGroup()" ng-click="vm.createSfeWorkOrderGroupsForSelectedSteps()">{{vm.vari[0].CREATE_NEW_GROUP}}</button>
                     </div>
                     <div class="col-md-4">
                         <button type="button" class="btn btn-sm btn-primary" ng-click="vm.viewExistingGroups()">{{vm.vari[0].VIEW_EXISTING_GROUPS}}</button>
@@ -2441,24 +2441,24 @@
 <!--SFE GROUP MANAGEMENT MODAL  START-->
 
 <div class="modal" id="sfeGroupManagement" tabindex="-1"  style="z-index: 1049;" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
-        <div class="modal-content">
+    <div id="groupManagementModalDocument" class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:70%;">
+        <div id="groupManagementModalContent" class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-left pull-left">{{vm.vari[0].WORK_ORDER_GROUP_MANAGEMENT}}</h5>
                 <div class="pull-right">
                     <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal" ng-click="vm.groupManagementCancelClicked()">{{vm.vari[0].CANCEL}}</button>
                     <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].OK}}" data-dismiss="modal" ng-click="vm.groupManagementOkClick()">{{vm.vari[0].OK}}</button>
-                    <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click=""> <span class="glyphicon glyphicon-fullscreen"></span></button>
+                    <button class="btn btn-md btn-sm btn-default" ng-attr-title="{{vm.vari[0].FULLSCREEN}}" ng-click="vm.toggleBetweenFullScreenAndModal()"> <span class="glyphicon glyphicon-fullscreen"></span></button>
                 </div>
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="batchManagementListingTab" role="presentation" class="tablinks active" onclick="openTab(event, 'groupListing')">
+                    <li id="groupManagementListingTab" role="presentation" class="tablinks active" onclick="openTab(event, 'groupListing')">
                         <a id="gmListing" ng-attr-title="{{vm.vari[0].GROUP_LISTING}}" class="inner_tab wrap-lablel " aria-controls="" ng-click="vm.goToBatchListingTab()">
                             <span>{{vm.vari[0].GROUP_LISTING}}</span>
                         </a>
                     </li>
-                    <li id="batchManagementWorkOrderTab" role="presentation" class="tablinks" onclick="openTab(event, 'batchManagemetnWorkOrder')">
+                    <li id="groupManagementWorkOrderTab" role="presentation" class="tablinks" onclick="openTab(event, 'batchManagemetnWorkOrder')">
                         <a id="bmWoTab" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" class="inner_tab wrap-lablel " aria-controls="" ng-click="vm.groupManagementWorkOrderTabClicked()">
                             <span>{{vm.vari[0].WORK_ORDER}}</span>
                         </a>
@@ -2513,6 +2513,9 @@
                                 pagescope= "vm">
                             </tipgrid>
                         </div>
+                    </div>
+                    <div class="row">
+                        <label>{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
                     </div>
                     <div class="col-xs-12 col-sm-12 col-md-12" ng-if="!vm.domain.hasCustomDataCapure">
                         {{vm.vari[0].CUSTOM_ELEMENTS_NOT_FOUND}}
