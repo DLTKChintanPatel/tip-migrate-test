@@ -1,4 +1,4 @@
-// LINT_TAG DAEA4E80B7F2387AF1B02E662695C823BD58401501A7E99DF34297F2D6F86457
+// LINT_TAG 54BB6E5842F30578B4842E9E020C13CC62C2826E1A995DB2D0FCD659C6CE8A80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,7 @@ public class ChProductDTO {
     private String workOrder;
     private String locateCode;
     private String commentsText;
+    private String partDescription;
     
     //ChProductStd
     private long chProductStdPk;
@@ -399,4 +400,11 @@ public class ChProductDTO {
         this.customerQarNumber = customerQarNumber;
     }
 
+    public String getPartDescription() {
+        return partDescription;
+    }
+
+    public void setPartDescription(String partDescription) {
+        this.partDescription = partDescription;
+    }
 }

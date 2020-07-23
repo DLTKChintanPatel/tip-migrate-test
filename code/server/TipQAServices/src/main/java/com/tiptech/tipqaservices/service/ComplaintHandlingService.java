@@ -1,4 +1,4 @@
-// LINT_TAG D2697FAE4F9BF3D877ED2BAAB80C72A5CA6876B4F5E622CC0E2FD4D44E9131D3
+// LINT_TAG 79B3C60349551A35277F2ADA53E37C9BB4510E4C332932759C7B3DD317FD244
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -70,6 +71,7 @@ import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -358,6 +360,9 @@ public class ComplaintHandlingService {
     
     @Autowired
     private NotificationTemplateService notificationTemplateService;
+
+    @Autowired
+    private ItemDAO itemDAO;
     
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
@@ -818,6 +823,15 @@ public class ComplaintHandlingService {
             ChProduct chProduct = chProductMap.get(key);
             ChProductDTO chProductDto = new ChProductDTO();
             BeanUtils.copyProperties(chProduct, chProductDto);
+
+            if(!isNullorEmpty(chProductDto.getPartNumber())) {
+                List<String> buList = new ArrayList<>();
+                buList.add(businessUnit);
+                GItemMaster gItemMaster = itemDAO.getItemMaster(chProductDto.getPartNumber(), buList);
+                if(gItemMaster != null && !isNullorEmpty(gItemMaster.getPartDesc())){
+                    chProductDto.setPartDescription(gItemMaster.getPartDesc());
+                }
+            }
 
             ChProductStd chProductStd = chProductStdMap.get(key);
             BeanUtils.copyProperties(chProductStd, chProductDto);
