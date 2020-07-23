@@ -1,4 +1,4 @@
-// LINT_TAG A0F4737026CB471F80718C9C8F4C81E341FD5E1EDFC7F0A2485D12009DEF16C4
+// LINT_TAG E36309A19A39E324340C9E4DCF9D66C01467C802C654658DD8DE218B6C9D6434
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -50,6 +50,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.NoResultException;
 import javax.persistence.TypedQuery;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -607,6 +608,29 @@ public class ItemDAO extends BaseDAO {
             session.close();
             throw e;
         }                
+    }
+
+    @Transactional
+    public GAltItem getAtlItem(String businessUnit, String partNumber, long altPartSeqNo) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GAltItem> criteria = builder.createQuery(GAltItem.class);
+        Root<GAltItem> root = criteria.from(GAltItem.class);
+
+        criteria.select(root).where(
+                builder.equal(root.get("partNumber"), partNumber),
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("altPartSeqNo"), altPartSeqNo)
+        );
+
+        GAltItem response = new GAltItem();
+        try{
+            response = session.createQuery(criteria).getSingleResult();
+        }
+        catch (NoResultException e){
+
+        }
+        return response;
     }
     
     @Transactional

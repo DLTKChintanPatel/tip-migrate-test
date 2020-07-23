@@ -1,4 +1,4 @@
-// LINT_TAG 4871C0014547F64CDE9611FF18BA5670DEC6CA68930DCEAD6F7DCB0525F29356
+// LINT_TAG 63E3E76DE3AD82DD8A947E621743D1BA75E64D45BACB123765E63E4C891F2DF2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GHostVendorCommodityStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
+import com.tiptech.tipqadatamodel.domain.StgAltItem;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
@@ -109,6 +110,7 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgGtTstStation> stgGtTstStationData;
 
     private List<StgClauseCode> stgClauseCodeData;
+    private List<StgAltItem> stgAltItemData;
 
 
     public List<StgNcHeader> getStgNcHeaderData() {
@@ -520,5 +522,13 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     public void setStgClauseCodeData(List<StgClauseCode> stgClauseCodeData) {
         this.stgClauseCodeData = stgClauseCodeData;
+    }
+
+    public List<StgAltItem> getStgAltItemData() {
+        return stgAltItemData;
+    }
+
+    public void setStgAltItemData(List<StgAltItem> stgAltItemData) {
+        this.stgAltItemData = stgAltItemData;
     }
 }

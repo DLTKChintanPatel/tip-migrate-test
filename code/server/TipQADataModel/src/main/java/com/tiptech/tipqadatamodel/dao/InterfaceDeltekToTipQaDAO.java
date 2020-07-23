@@ -1,4 +1,4 @@
-// LINT_TAG D6BF30A366788BD8EA6E692AD0BB79F7D4A096E9B5DF6BFB480B0E1611B78A0A
+// LINT_TAG B715C905B6DE902B4FD16B3870BE65C408E6F1E01B95C789F898B218B11F87E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1627,6 +1627,49 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             }
         }
         return subKeyRecord;
+    }
+
+    public List<Object[]> getHostAltItems(SessionFactory sessionFactory, DeltekToQAOptions agentOptions, String viewName,
+                                             Date altItemLastRan, AgentInfoDTO agentInfo ) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select TIME_STAMP,\n" +                 //0
+                " PART_NUMBER,\n" +                         //1
+                " ALT_PART_SEQ_NO,\n" +                     //2
+                " PREFERRED_PART,\n" +                      //3
+                " SUPPLIER,\n" +                            //4
+                " SUPPLIER_PART_NUMBER,\n" +                //5
+                " SUPPLIER_PART_REV,  \n" +                 //6
+                " MANUFACTURER,\n" +                        //7
+                " MFG_PART_NUMBER,\n" +                     //8
+                " MFG_PART_REV,\n" +                        //9
+                " HOST_ORGANIZATION from ");                //10
+        sql.append(viewName);
+        sql.append(" WHERE 1=1 ");
+        if (!agentOptions.companyID.isEmpty()) {
+            sql.append(" AND HOST_ORGANIZATION IN :hostOrganizationFilter ");
+        }
+        sql.append(" and (TIME_STAMP > :lastRan)  ");
+
+        Session session = null;
+        List<Object[]> hostAltItems;
+        try {
+            session = sessionFactory.openSession();
+
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            if (!agentOptions.companyID.isEmpty()) {
+                query.setParameterList("hostOrganizationFilter", agentOptions.companyID.split(";"));
+            }
+
+            Map<String, Object> queryParams = new HashMap<>();
+            queryParams.put("lastRan", altItemLastRan);
+
+            hostAltItems = getQueryResultFromERP(query, queryParams, agentInfo);
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  hostAltItems;
     }
 
 }

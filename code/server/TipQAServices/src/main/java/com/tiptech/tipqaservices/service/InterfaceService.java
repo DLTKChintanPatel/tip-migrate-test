@@ -1,4 +1,4 @@
-// LINT_TAG 780BEF09980702372336335E10CBDED7C5EAFBA4064B1A684B94BB6FEC1F4D51
+// LINT_TAG 397AD1457F4DB607B093BC295F0B5D8675A515AEB6C5565C568DDF9108541050
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
+import com.tiptech.tipqadatamodel.domain.StgAltItem;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
@@ -672,6 +673,10 @@ public class InterfaceService {
             case "ItemMaster":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgItemMaster.class,"itemMaster");
                 classes.add(columnsSet1);
+                if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                    columnsSet2 = getAgentMaintenanceGridColumns(StgAltItem.class, "altItem");
+                    classes.add(columnsSet2);
+                }
                 break;
             case "Inventory":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgSnTransactions.class,"snTransactions");
@@ -1497,6 +1502,17 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "altItem":
+                ignoredColumns = new ArrayList(){
+                    {
+                        add("businessUnit");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                        add("hostOrganization");
+                    }
+                };
+                break;
             default:
                 ignoredColumns = new ArrayList();
                 break;
@@ -2022,6 +2038,16 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "altItem":
+                nonEditableColumns = new ArrayList() {
+                {
+                    add("stgAltItemId");
+                    add("transactionType");
+                    add("errorCode");
+                    add("errorMsg");
+                }
+            };
+                break;
             default:
                 nonEditableColumns = new ArrayList();
                 break;
@@ -2202,6 +2228,13 @@ public class InterfaceService {
                         response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(itemMasterGridDataQueryDTO));
                     }
                     gridResults.setStgItemMasterData(stgItemMasterData);
+
+                    if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)){
+                        List<StgAltItem> stgAltItemData;
+                        AgentMaintenanceGridDataQueryDTO<StgAltItem> altItemGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgAltItem.class, request, false);
+                        stgAltItemData = interfaceDAO.getStgGridDataByBuAndHostMrpType(altItemGridDataQueryDTO);
+                        gridResults.setStgAltItemData(stgAltItemData);
+                    }
                     break;
                 case "Inventory":
                     if (!StringHelper.isNullorEmpty(request.getParentTable()) && "snTransactions".equals(request.getParentTable())) {
@@ -2700,6 +2733,9 @@ public class InterfaceService {
                     break;
                 case "ItemMaster":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgItemMasterData());
+                    if(req.getSavedOrUpdatedObj().getStgAltItemData() != null) {
+                        objects.addAll(req.getSavedOrUpdatedObj().getStgAltItemData());
+                    }
                     break;
                 case "Inventory":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgSnTransactionsData());
