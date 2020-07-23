@@ -1,4 +1,4 @@
-// LINT_TAG 6697019013F02A3E0D08ACE8CA23AE113D93AAB41A575F46F863E1B337BA9573
+// LINT_TAG 7E661CF5C3B0C6535DB4E2131937F9567ECEA56C40D73E79F4F3A5ABA1E27CBF
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -34,13 +34,21 @@ class chLetterController extends chReportsController {
         this.setupReport();
     }
 
+    clickShowName() {
+        if (this.showName) {
+            this.requestedBy = this.userData.loginId;
+        } else {
+            this.requestedBy = "";
+        }
+    }
+
     setupReport() {
         this.chLetterType = null;
         this.chNumber = null;
         this.includeGraphic = true;
-        this.showName = true;
+        this.showName = false;
         this.showChNumberRed = false;
-        this.requestedBy = this.userData.loginId;
+        this.requestedBy = "";
     }
 
     triggerReport() {

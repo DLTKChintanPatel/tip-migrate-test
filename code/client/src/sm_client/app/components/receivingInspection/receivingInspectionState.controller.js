@@ -1,4 +1,4 @@
-// LINT_TAG B0432B3D32D5796E6CA71B976FF105C338F7954110CCFA80F0458F0B3B50727B
+// LINT_TAG 5FA7211094DBCCD1C63607A3813454113CA93C59BDA97BDE678F6E8CDEBF11E8
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -505,15 +505,18 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
                     this.domain.initiationData.faiIncomplete = 'F';
                 }
-                this.actuallyDoInitiation();
+                this.actuallyDoInitiation(true, false);
             });
         } else {
-            this.actuallyDoInitiation();
+            this.actuallyDoInitiation(true, false);
         }
     }
 
-    actuallyDoInitiation () {
+    actuallyDoInitiation (checkForAutomation) {
         this.domain.suffixFocusId = 'Initiation';
+        this.skipUsingSourceInspection = false;
+        this.skipUsingCertifiedSupPart = false;
+        this.sourceInspectionUsed = null;
         let params = {
             ...this.domain.initiationData,
             "serialList":            this.domain.modifiedRiIdentRec.transactList,
@@ -521,13 +524,37 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             "businessUnit":          this.domain.modifiedRiIdentRec.riRecord.businessUnit,
             "risn":                  this.domain.modifiedRiIdentRec.riRecord.risn,
             "userAcceptedWarnings":  this.domain.modifiedRiIdentRec.userAcceptedWarnings,
-            "riSubTierAssociations": this.riSubTierAssociationsToSave
+            "riSubTierAssociations": this.riSubTierAssociationsToSave,
+            "checkForAutomation":    checkForAutomation
         };
         this.saveFunction = this.RIInitiationClickOK;
         return this.receivingInspectionService.getRiCriteriaList(params).then(data => {
             if (data.message) {
-                this.performNextStep = this.saveChanges;
-                this.handleValidationErrors(data.message);
+                if (data.message == 'RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART') {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                        if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.actuallyDoInitiation(false);
+                        } else {
+                            this.skipUsingCertifiedSupPart = true;
+                            this.doSkipLot({}, false);
+                        }
+                    });
+                } else if (data.message == 'MATCHING_SOURCE_INSPECTION_FOUND') {
+                    let message = this.getVariMessage(data.message);
+                    message = message.replace("%1%", data.sourceInspection);
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                        if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.actuallyDoInitiation(false);
+                        } else {
+                            this.skipUsingSourceInspection = true;
+                            this.sourceInspectionUsed = data.sourceInspection;
+                            this.doSkipLot({}, false);
+                        }
+                    });
+                } else {
+                    this.performNextStep = this.saveChanges;
+                    this.handleValidationErrors(data.message);
+                }
             } else {
                 angular.element('#riinitiationmodal').modal('hide');
                 this.openRiNcHistoryModal();
@@ -657,7 +684,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             params_.userAcceptedAllWarnings = this.domain.savedDataConfirmMsgs.length == 0;
             params_ = angular.merge({}, params_, params);
         }
-
+        params_.skipUsingSourceInspection = this.skipUsingSourceInspection;
+        params_.skipUsingCertifiedSupPart = this.skipUsingCertifiedSupPart;
+        params_.sourceInspectionUsed = this.sourceInspectionUsed;
         $log.info("doSkipLot params: ", params_);
         this.domain.skipLotParamsCashed = params_;
         this.dataService.skipRiInspect(params_).then(result => {

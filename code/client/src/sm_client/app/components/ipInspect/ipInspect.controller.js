@@ -1,4 +1,4 @@
-// LINT_TAG F1ADFECA285D6F166724A8C5032267A60017F4257AC386EB609F31B1ED2AD586
+// LINT_TAG 335E80C3F0457B419DCBD143EBDDA95135F9B340720BCC510BB3104996555EB4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1132,8 +1132,10 @@ class IpInspectController extends ComponentController {
     continueSaveNewIpRecord () {
         var self = this;
         let processCodeList = [];
-        for ( let i = 0;i < this.inspectionProcessCodeGridData.length;i++ ) {
-            processCodeList.push( this.inspectionProcessCodeGridData[i].processCode );
+        for ( let i = 0;i < this.inspectionProcessCodeGridData.length; i++ ) {
+            if (this.inspectionProcessCodeGridData[i]) {
+                processCodeList.push( this.inspectionProcessCodeGridData[i].processCode );
+            }
         }
         this.domain.ipDto.processCodeList = processCodeList;
         this.domain.ipDto.isFromSfe = this.domain.locus == 'SFE' ? true : false;
@@ -4232,9 +4234,11 @@ class IpInspectController extends ComponentController {
                         if (data.data.processCodeList) {
                             this.inspectionProcessCodeGridData = data.data.processCodeList;
                             for (let i = 0; i < this.inspectionProcessCodeGridData.length; i++) {
-                                this.inspectionProcessCodeGridData[i].ipsn = 0;
-                                this.inspectionProcessCodeGridData[i].ipRecordToProcPk = 0;
-                                this.inspectionProcessCodeGridData[i].canDelete = ipType.lockProcessCode == "T" ? true : false;
+                                if (this.inspectionProcessCodeGridData[i]) {
+                                    this.inspectionProcessCodeGridData[i].ipsn = 0;
+                                    this.inspectionProcessCodeGridData[i].ipRecordToProcPk = 0;
+                                    this.inspectionProcessCodeGridData[i].canDelete = ipType.lockProcessCode == "T" ? true : false;
+                                }
                             }
                         }
                     }
