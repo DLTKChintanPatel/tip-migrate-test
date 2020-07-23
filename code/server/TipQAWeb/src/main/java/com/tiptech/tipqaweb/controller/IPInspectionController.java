@@ -1,4 +1,4 @@
-// LINT_TAG 52681F8950D3C6CCF2B48F89369816668DCAC265405D7A64254338EA79291DD9
+// LINT_TAG 2DD4CE46257C4B21888C1A8A7FDA9DE3DD51EB67EF7516A7F03EEB75C55CF96
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -310,6 +310,7 @@ public class IPInspectionController {
                 response = inspectionService.createIpRecord(req);
             }
         } catch (Throwable th) {
+            th.printStackTrace();
             response = new IPInspectionResponseDTO();
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
             th.printStackTrace();

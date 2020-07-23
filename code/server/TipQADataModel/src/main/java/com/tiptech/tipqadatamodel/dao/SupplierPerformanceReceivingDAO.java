@@ -146,7 +146,7 @@ public class SupplierPerformanceReceivingDAO {
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-
+        logger.debug("getReceivingSuppliersForRating query: "+sql.toString());
         query.setParameterList("BU_LIST", businessUnitMBUList);
         query.setParameter("BU", request.getBusinessUnit());
         query.setParameter("startDateOfMonth", startDateOfMonth);
@@ -182,6 +182,7 @@ public class SupplierPerformanceReceivingDAO {
         }
         
         List<Object[]> qryResponseList = query.list();
+        logger.debug("getReceivingSuppliersForRating result list: "+qryResponseList.size());
         List<SpSupplierSearch> response = new ArrayList();
         for (Object[] qryResponse : qryResponseList) {
             response.add(new SpSupplierSearch(qryResponse, calcType));

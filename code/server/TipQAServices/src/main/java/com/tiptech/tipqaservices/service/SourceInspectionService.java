@@ -344,7 +344,7 @@ public class SourceInspectionService {
         }
 
         ResultAndMessage resultPair = validationService.validatePart(request.getPartNumber(), request.getBusinessUnit(), ValidationType.Lookup);
-        if(resultPair != null){
+        if(resultPair != null && !resultPair.isSuccessful) {
             response.setMessage("ENTER_VALID_PART_NUMBER");
             return response;
         }

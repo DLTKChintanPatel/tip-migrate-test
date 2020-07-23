@@ -1837,6 +1837,10 @@ public class CorrectiveActionService extends BaseDAO {
         CaProcessResponseDTO response = new CaProcessResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CaTypeHistDTO caTypeObj = caTypeDAO.getCaTypeHistDTO(correctObj.getCaType(), correctObj.getTypeRev(), businessUnitList);
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(caTypeObj.getBusinessUnit());
+        if((caTypeObj.getUseEmailForCa() == null || caTypeObj.getUseEmailForCa().isEmpty()) && gBusinessUnit != null) {
+            caTypeObj.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
+        }
         Date date = null;
         if (correctObj.getCaExtension() != null) {
             date = correctObj.getCaExtension();
@@ -2341,6 +2345,10 @@ public class CorrectiveActionService extends BaseDAO {
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWCL, businessUnit));
                 }
             }
+        }
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(correctObj.getBusinessUnit());
+        if((caTypeObj.getUseEmailForCa() == null || caTypeObj.getUseEmailForCa().isEmpty()) && gBusinessUnit != null) {
+            caTypeObj.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
         }
         if(sendEmail && "T".equals(caTypeObj.getUseEmailForCa())) {
             notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), "", false, assignedTo, ccLoginId, false, isProcessing);
@@ -3397,6 +3405,10 @@ public class CorrectiveActionService extends BaseDAO {
         agingService.saveAgingInfo("CA", fetched.getCasn(), previousStatus, fetched.getCaStatus(),
                 fetched.getCaWhoResp(), fetched.getCaDeptResp(), fetched.getCaRev(),
                 req.getComments(), userInfo.getLoginId(), fetched.getBusinessUnit());
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(caType.getBusinessUnit());
+        if((caType.getUseEmailForCa() == null || caType.getUseEmailForCa().isEmpty()) && gBusinessUnit != null) {
+            caType.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
+        }
         //Update the subscriber of CAs
         if("T".equals(caType.getUseEmailForCa())) {
             notificationTemplateService.writeEmailRecordForCa(fetched, "", req.getComments(), false, "", "", false, true);

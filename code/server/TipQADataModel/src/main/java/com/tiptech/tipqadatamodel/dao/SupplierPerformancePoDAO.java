@@ -160,7 +160,7 @@ public class SupplierPerformancePoDAO {
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-
+        logger.debug("getPoSuppliersForRating query: "+sql.toString());
         query.setParameterList("BU_LIST", businessUnitMBUList);
         query.setParameter("BU", request.getBusinessUnit());
         query.setParameter("startDateOfMonth", startDateOfMonth);
@@ -196,6 +196,7 @@ public class SupplierPerformancePoDAO {
         }
         
         List<Object[]> qryResponseList = query.list();
+        logger.debug("getPoSuppliersForRating result list: "+qryResponseList.size());
         List<SpSupplierSearch> response = new ArrayList();
         for (Object[] qryResponse : qryResponseList) {
             response.add(new SpSupplierSearch(qryResponse, calcType));

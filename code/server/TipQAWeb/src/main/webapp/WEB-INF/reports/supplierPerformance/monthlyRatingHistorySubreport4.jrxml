@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="blendedRatingSubReport1" pageWidth="555" pageHeight="752" columnWidth="515" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5905061a-3af2-4abb-9a29-5ef4fd44db59">
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="blendedRatingSubReport1" pageWidth="555" pageHeight="752" whenNoDataType="AllSectionsNoDetail" columnWidth="515" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="5905061a-3af2-4abb-9a29-5ef4fd44db59">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -90,7 +91,7 @@
 			<textField>
 				<reportElement x="50" y="0" width="61" height="14" uuid="bce22c7e-8ee1-47aa-96d4-4c5436da139f"/>
 				<textElement textAlignment="Center"/>
-				<textFieldExpression><![CDATA[$F{ncOverallFinal}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($F{ncOverallFinal}!=null?$F{ncOverallFinal}:0)]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="200" y="0" width="60" height="14" uuid="da8ccc32-1c96-46a4-95d0-3a7193e83f03"/>
@@ -100,7 +101,7 @@
 			<textField>
 				<reportElement x="269" y="0" width="70" height="14" uuid="b030b140-b9e9-49d2-9a2e-f791ca65a0f0"/>
 				<textElement textAlignment="Center"/>
-				<textFieldExpression><![CDATA[$F{poDelivery}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[($F{poDelivery}!=null?$F{poDelivery}:0)]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="360" y="-1" width="70" height="14" uuid="ff9f3ecb-971b-4239-a1b1-b09c858fb492"/>

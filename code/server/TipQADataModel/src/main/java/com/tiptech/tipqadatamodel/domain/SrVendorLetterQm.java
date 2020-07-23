@@ -16,6 +16,18 @@ public class SrVendorLetterQm  extends DomainBase {
     public SrVendorLetterQm() {
     }
 
+    public SrVendorLetterQm(String configName, String businessUnit, long srVendorLetterPk, String showPoDelivery, String showPoDeliveryOntime, String showPoDeliveryEarly, String showPoDeliveryLate, String showPoDeliveryOutstanding, long periodsPoDelivery) {
+        this.configName = configName;
+        this.businessUnit = businessUnit;
+        this.srVendorLetterPk = srVendorLetterPk;
+        this.showPoDelivery = showPoDelivery;
+        this.showPoDeliveryOntime = showPoDeliveryOntime;
+        this.showPoDeliveryEarly = showPoDeliveryEarly;
+        this.showPoDeliveryLate = showPoDeliveryLate;
+        this.showPoDeliveryOutstanding = showPoDeliveryOutstanding;
+        this.periodsPoDelivery = periodsPoDelivery;
+    }
+
     public String getConfigName() {
         return configName;
     }

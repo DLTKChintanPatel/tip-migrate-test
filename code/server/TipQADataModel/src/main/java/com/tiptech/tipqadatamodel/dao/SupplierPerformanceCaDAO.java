@@ -240,7 +240,7 @@ public class SupplierPerformanceCaDAO {
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
-
+        logger.debug("getCaSuppliersForRating query: "+sql.toString());
         //query.setParameter("targetDate", targetDate);
         query.setParameterList("BU_MBU_LIST", businessUnitMBUList);
         query.setParameter("BU", request.getBusinessUnit());
@@ -275,6 +275,7 @@ public class SupplierPerformanceCaDAO {
         }
         
         List<Object[]> qryResponseList = query.list();
+        logger.debug("getCaSuppliersForRating result list: "+qryResponseList.size());
         List<SpSupplierSearch> response = new ArrayList();
         for (Object[] qryResponse : qryResponseList) {
             response.add(new SpSupplierSearch(qryResponse, calcType));

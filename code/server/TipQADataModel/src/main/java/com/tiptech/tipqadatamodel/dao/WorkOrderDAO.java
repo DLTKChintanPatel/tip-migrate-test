@@ -1,4 +1,4 @@
-// LINT_TAG 17C4BA18671904E22F048219CF8CCBF3CED456A06293FD9CDC7DC82E789DE993
+// LINT_TAG EAEDDACA2E83214A96C5D5B0D3002F235D5E5F9F392949715865DBBDF95EE095
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -3029,5 +3029,137 @@ public class WorkOrderDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(session, GWorkOrderOperationSteps.class, conditions);
     }
+
+    public BigDecimal getClosedNcCountOfAWorkOrderOperationStep(String workOrder, String operationCode, long stepOrder, long stepOrderSub, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append(" SELECT COUNT (*) \n");
+        sb.append(" FROM NONCONFORM \n");
+        sb.append(" LEFT JOIN G_WORK_ORDER_OPERATION_STEPS  \n");
+        sb.append(" ON NONCONFORM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
+        sb.append(" AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
+        sb.append(" AND NONCONFORM.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
+        sb.append(" AND NONCONFORM.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER \n");
+        sb.append(" AND NONCONFORM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
+        sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = :workOrder  \n");
+        sb.append(" AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit  \n");
+        sb.append(" AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = :operationCode  \n");
+        sb.append(" AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder  \n");
+        sb.append(" AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = :stepOrderSub \n");
+        sb.append(" AND (NONCONFORM.NC_STATUS = 'CLS') \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
+
+        Object queryResult = query.getSingleResult();
+
+        return ( queryResult != null ) ? new BigDecimal( ( (Number) queryResult ).toString() ) : BigDecimal.ZERO;
+
+    }
+
+    public BigDecimal getOpenNcCountOfAWorkOrderOperationStep(String workOrder, String operationCode, long stepOrder, long stepOrderSub, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("         SELECT COUNT (*)\n");
+        sb.append("          FROM NONCONFORM\n");
+        sb.append("          LEFT JOIN G_WORK_ORDER_OPERATION_STEPS\n");
+        sb.append("          ON NONCONFORM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
+        sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
+        sb.append("          AND NONCONFORM.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n");
+        sb.append("          AND NONCONFORM.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n");
+        sb.append("          AND NONCONFORM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
+        sb.append("          WHERE G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = :workOrder\n");
+        sb.append("          AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit\n");
+        sb.append("          AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = :operationCode\n");
+        sb.append("          AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder\n");
+        sb.append("          AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = :stepOrderSub\n");
+        sb.append("          AND (NONCONFORM.NC_STATUS <> 'CLS') \n");
+        sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n");
+        sb.append("          AND (NONCONFORM.MOD_LINK_FROM <> 'NC')\n");
+        sb.append("          AND (NONCONFORM.NCNUMBER IN\n");
+        sb.append("                (SELECT NCNUMBER\n");
+        sb.append("                 FROM SN_TRANS_HIST\n");
+        sb.append("                 WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n");
+        sb.append("                 AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
+        sb.append("                 AND OPERATION = NONCONFORM.OPERATION_CODE\n");
+        sb.append("                 AND STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n");
+        sb.append("                 AND STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB)\n");
+        sb.append("              OR (NONCONFORM.NCSN IN\n");
+        sb.append("                      (SELECT NCSN\n");
+        sb.append("                       FROM SN_TRANS_HIST\n");
+        sb.append("                       WHERE  WORK_ORDER = NONCONFORM.WORK_ORDER\n");
+        sb.append("                       AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
+        sb.append("                       AND OPERATION = NONCONFORM.OPERATION_CODE\n");
+        sb.append("                       AND STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n");
+        sb.append("                       AND STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB))\n");
+        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = 'SFE')\n");
+        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = 'MES')\n");
+        sb.append("              OR (NONCONFORM.MOD_LINK_FROM = '')\n");
+        sb.append("              OR ((NONCONFORM.MOD_LINK_FROM = 'IP')\n");
+        sb.append("                   AND Nonconform.MOD_LINK_SN IN \n");
+        sb.append("                            (SELECT IPSN\n");
+        sb.append("                             FROM IP_RECORD\n");
+        sb.append("                             WHERE WORK_ORDER = NONCONFORM.WORK_ORDER\n");
+        sb.append("                             AND BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT\n");
+        sb.append("                             AND OPERATION_CODE = NONCONFORM.OPERATION_CODE\n");
+        sb.append("                             AND STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n");
+        sb.append("                             AND STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB)))\n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
+
+        Object queryResult = query.getSingleResult();
+
+        return ( queryResult != null ) ? new BigDecimal( ( (Number) queryResult ).toString() ) : BigDecimal.ZERO;
+
+    }
+
+
+    public BigDecimal getFailedChainNcCountOfAWorkOrderOperationStep(String workOrder, String operationCode, long stepOrder, long stepOrderSub, String businessUnit) {
+        StringBuilder sb = new StringBuilder(2048);
+
+        sb.append("         SELECT COUNT (*) \n");
+        sb.append("          FROM NONCONFORM\n");
+        sb.append("          LEFT JOIN G_WORK_ORDER_OPERATION_STEPS\n");
+        sb.append("          ON NONCONFORM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
+        sb.append("          AND NONCONFORM.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
+        sb.append("          AND NONCONFORM.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n");
+        sb.append("          AND NONCONFORM.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n");
+        sb.append("          AND NONCONFORM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
+        sb.append("          WHERE G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = :workOrder\n");
+        sb.append("          AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit \n");
+        sb.append("          AND G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = :operationCode \n");
+        sb.append("          AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER = :stepOrder \n");
+        sb.append("          AND G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB = :stepOrderSub\n");
+        sb.append("          AND (NONCONFORM.NC_STATUS <> 'CLS')\n");
+        sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n");
+        sb.append("          AND (NONCONFORM.MOD_LINK_FROM = 'NC')\n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("operationCode", operationCode);
+        query.setParameter("stepOrder", stepOrder);
+        query.setParameter("stepOrderSub", stepOrderSub);
+
+        Object queryResult = query.getSingleResult();
+
+        return ( queryResult != null ) ? new BigDecimal( ( (Number) queryResult ).toString() ) : BigDecimal.ZERO;
+
+    }
+
+
 
 }

@@ -3819,7 +3819,9 @@ public class CommonCodeMaintService {
                 attachRequest.setBusinessUnit(crit.getBusinessUnit());
                 attachRequest.setrStatus("A");
                 AttachmentResponseDTO attachResponse = attachmentService.getAttachment(attachRequest);
-                crit.setAttachment(attachResponse.getAttachment());
+                if(attachResponse != null) {
+                    crit.setAttachment(attachResponse.getAttachment());
+                }
             }
 
             //crit.setResultAttachmentGrp(processDMTemplatesAndGetResultAttachment(crit.getBusinessUnit(), crit));

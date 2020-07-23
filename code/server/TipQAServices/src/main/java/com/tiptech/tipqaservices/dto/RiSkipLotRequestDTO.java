@@ -1,4 +1,4 @@
-// LINT_TAG FBA033EF655CB78EEFEFEBABB71B3691C84846329763F5670306CF9F5AF70CF0
+// LINT_TAG 80BEB20CCD12B3323D50F4A6CE1B1EA1B5259D755CC73671103CD78DE68731F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,6 +37,7 @@ public class RiSkipLotRequestDTO extends RequestDTO {
 
     boolean skipUsingSourceInspection;
     boolean skipUsingCertifiedSupPart;
+    private String sourceInspectionUsed;
 
     public RiSkipLotRequestDTO() {}
 
@@ -182,6 +183,14 @@ public class RiSkipLotRequestDTO extends RequestDTO {
 
     public void setSkipUsingCertifiedSupPart(boolean skipUsingCertifiedSupPart) {
         this.skipUsingCertifiedSupPart = skipUsingCertifiedSupPart;
+    }
+
+    public String getSourceInspectionUsed() {
+        return sourceInspectionUsed;
+    }
+
+    public void setSourceInspectionUsed(String sourceInspectionUsed) {
+        this.sourceInspectionUsed = sourceInspectionUsed;
     }
 
     @Override
