@@ -1,4 +1,4 @@
-// LINT_TAG 79B3C60349551A35277F2ADA53E37C9BB4510E4C332932759C7B3DD317FD244
+// LINT_TAG FA574E987FA7270C329836434333936D1533787229799BB749175A8A486C60E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -902,6 +902,20 @@ public class ComplaintHandlingService {
         List<String> chTypesToCreate = allowDenyMap.get("CHTypesCreate");
 
         List<ChType> chTypeList = chTypeDAO.getChTypesToCreate(chTypesToCreate, businessUnitList);
+        response.setChTypeList(chTypeList);
+        return response;
+    }
+
+    public ChTypeListResponseDTO getChTypesToView(ChTypeRequestDTO request) throws Exception {
+        ChTypeListResponseDTO response = new ChTypeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        //Update the allow deny map in userInfo
+        Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        userInfo.setAllowDenyMap(allowDenyMap);
+
+        List<String> chTypesToView = allowDenyMap.get("CHTypesView");
+
+        List<ChType> chTypeList = chTypeDAO.getChTypesToCreate(chTypesToView, businessUnitList);
         response.setChTypeList(chTypeList);
         return response;
     }

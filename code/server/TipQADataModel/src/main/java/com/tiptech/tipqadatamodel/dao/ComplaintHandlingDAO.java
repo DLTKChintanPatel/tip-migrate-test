@@ -1,4 +1,4 @@
-// LINT_TAG CE5EC8BE6E218C1A0E706C5BA2BF34F966106074F274E5CD1C7B8E8CFE372087
+// LINT_TAG 23CAA0FC55A4C72FBE84C3D9450FC3B34D737F3BAEC7C75427C1CCE3F45578D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,8 @@ import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.ChListingResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
+import com.tiptech.tipqadatamodel.dto.ChToCAResultDTO;
+import com.tiptech.tipqadatamodel.dto.ChToNcResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeToApprovalGroupDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeToCauseDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeToComplaintDTO;
@@ -107,47 +109,43 @@ import static java.util.Objects.isNull;
 @Repository(value = "ComplaintHandlingDAO")
 @Transactional
 public class ComplaintHandlingDAO extends BaseDAO {
-    
+
     final static Logger logger = LogManager.getLogger(ComplaintHandlingDAO.class);
 
     @Autowired
     private MemosDAO memosDAO;
-    
+
     public ChIdentification getChRecord(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         ChIdentification chRecord = this.getChRecord(session, chsn, businessUnit);
         return chRecord;
     }
-    
+
     public ChIdentification getChRecord(Session session, long chsn, String businessUnit) {
-        if(session == null){
+        if (session == null) {
             session = sessionFactory.getCurrentSession();
         }
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChIdentification> criteria = builder.createQuery(ChIdentification.class);
         Root<ChIdentification> root = criteria.from(ChIdentification.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit)
-        );
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit));
         ChIdentification chRecord = session.createQuery(criteria).uniqueResult();
         return chRecord;
     }
-    
+
     public ChIdentification getChRecord(String chnumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChIdentification> criteria = builder.createQuery(ChIdentification.class);
         Root<ChIdentification> root = criteria.from(ChIdentification.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chnumber"), chnumber),
-                builder.equal(root.get("businessUnit"), businessUnit)
-        );
+        criteria.select(root).where(builder.equal(root.get("chnumber"), chnumber),
+                builder.equal(root.get("businessUnit"), businessUnit));
         ChIdentification chRecord = session.createQuery(criteria).uniqueResult();
         return chRecord;
     }
-    
-//        List<ChComplaint> chComplaints;
+
+    //        List<ChComplaint> chComplaints;
 //        List<ChEvaluation> chEvaluations;
 //        List<ChCca> chCca;
 //        List<ChAppr> chApprovals;
@@ -158,147 +156,125 @@ public class ComplaintHandlingDAO extends BaseDAO {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChProduct> criteria = builder.createQuery(ChProduct.class);
         Root<ChProduct> root = criteria.from(ChProduct.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit)
-        );
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit));
         List<ChProduct> chProducts = session.createQuery(criteria).getResultList();
         return chProducts;
     }
-    
-        
+
+
     public List<ChProductStd> getChProductsStandard(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChProductStd> criteria = builder.createQuery(ChProductStd.class);
         Root<ChProductStd> root = criteria.from(ChProductStd.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit)
-        );
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit));
         List<ChProductStd> chProductsStd = session.createQuery(criteria).getResultList();
         return chProductsStd;
     }
-    
+
     public List<ChComplaint> getChComplaints(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChComplaint> criteria = builder.createQuery(ChComplaint.class);
         Root<ChComplaint> root = criteria.from(ChComplaint.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit)
-        );
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit));
         List<ChComplaint> chComplaints = session.createQuery(criteria).getResultList();
         return chComplaints;
     }
-    
+
     public List<ChComplaintStd> getChComplaintsStd(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChComplaintStd> criteria = builder.createQuery(ChComplaintStd.class);
         Root<ChComplaintStd> root = criteria.from(ChComplaintStd.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit)
-        );
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit));
         List<ChComplaintStd> chComplaints = session.createQuery(criteria).getResultList();
         return chComplaints;
     }
-    
-    
+
+
     public List<ChEvaluation> getChEvaluations(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChEvaluation> criteria = builder.createQuery(ChEvaluation.class);
         Root<ChEvaluation> root = criteria.from(ChEvaluation.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit)
-        );
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit));
         List<ChEvaluation> chEvaluations = session.createQuery(criteria).getResultList();
         return chEvaluations;
     }
-    
+
     public List<ChEvaluationStd> getChEvaluationsStd(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChEvaluationStd> criteria = builder.createQuery(ChEvaluationStd.class);
         Root<ChEvaluationStd> root = criteria.from(ChEvaluationStd.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit)
-        );
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit));
         List<ChEvaluationStd> chEvaluationsStd = session.createQuery(criteria).getResultList();
         return chEvaluationsStd;
     }
-    
+
     public List<ChEvaluationStd> getChEvaluationsStandard(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChEvaluationStd> criteria = builder.createQuery(ChEvaluationStd.class);
         Root<ChEvaluationStd> root = criteria.from(ChEvaluationStd.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit)
-        );
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit));
         List<ChEvaluationStd> chChEvaluationsStd = session.createQuery(criteria).getResultList();
         return chChEvaluationsStd;
     }
-    
+
     public List<ChCca> getChCauseCorrectiveActions(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChCca> criteria = builder.createQuery(ChCca.class);
         Root<ChCca> root = criteria.from(ChCca.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit)
-        );
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit));
         List<ChCca> chCauseCorrectiveActions = session.createQuery(criteria).getResultList();
         return chCauseCorrectiveActions;
     }
-    
+
     public List<ChAppr> getChApprovals(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChAppr> criteria = builder.createQuery(ChAppr.class);
         Root<ChAppr> root = criteria.from(ChAppr.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit)
-        );
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit));
 //        criteria.addOrder(Order.asc("asmntOrder"));
         List<ChAppr> chApprovals = session.createQuery(criteria).getResultList();
         return chApprovals;
     }
-    
+
     public List<ChClosure> getChClosures(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChClosure> criteria = builder.createQuery(ChClosure.class);
         Root<ChClosure> root = criteria.from(ChClosure.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit)
-        );
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit));
         List<ChClosure> chClosures = session.createQuery(criteria).getResultList();
         return chClosures;
     }
-    
+
     public List<ChSerialMaster> getChSerialMaster(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChSerialMaster> criteria = builder.createQuery(ChSerialMaster.class);
         Root<ChSerialMaster> root = criteria.from(ChSerialMaster.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit)
-        );
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit));
         List<ChSerialMaster> serialMaster = session.createQuery(criteria).getResultList();
         return serialMaster;
     }
-    
+
     public void saveChRecord(ChIdentification chRecord) throws IllegalAccessException, InvocationTargetException {
         writeNonconformance(chRecord, true);
     }
@@ -306,11 +282,11 @@ public class ComplaintHandlingDAO extends BaseDAO {
     public void updateChRecord(ChIdentification chRecord) throws IllegalAccessException, InvocationTargetException {
         writeNonconformance(chRecord, false);
     }
-    
+
     private void writeNonconformance(ChIdentification chRecord, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         ZNextId zNextIdChRecord = null;
 
-        if(isNewRecord) {
+        if (isNewRecord) {
             zNextIdChRecord = getNext("CH_IDENTIFICATION", chRecord.getBusinessUnit(), "CHSN");
             chRecord.setChsn(zNextIdChRecord.getNextId());
 
@@ -342,7 +318,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
     private String getPaddedChsn(long aChsn) {
         String chsn = String.valueOf(aChsn);
 
@@ -350,21 +326,18 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         return paddedChsn;
     }
-    
-     public ChSerialMaster getChSerialMaster(long chsn, String serialNumber, String aBusinessUnit) {
+
+    public ChSerialMaster getChSerialMaster(long chsn, String serialNumber, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChSerialMaster> criteria = builder.createQuery(ChSerialMaster.class);
         Root<ChSerialMaster> root = criteria.from(ChSerialMaster.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("sn"), serialNumber),
-                builder.equal(root.get("businessUnit"), aBusinessUnit)
-        );
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn), builder.equal(root.get("sn"), serialNumber),
+                builder.equal(root.get("businessUnit"), aBusinessUnit));
         ChSerialMaster chRecord = session.createQuery(criteria).uniqueResult();
         return chRecord;
     }
-     
+
     public void saveChSerialMaster(ChSerialMaster chSerialMaster) throws IllegalAccessException, InvocationTargetException {
         writeChSerialMaster(chSerialMaster, true);
     }
@@ -378,7 +351,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         Transaction tx = session.beginTransaction();
         try {
             tx.setTimeout(10000);
-            if(isNewRecord) {
+            if (isNewRecord) {
                 session.save(chSerialMaster);
             } else {
                 session.update(chSerialMaster);
@@ -391,21 +364,19 @@ public class ComplaintHandlingDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
     public List<ChAging> getActionHistory(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChAging> criteria = builder.createQuery(ChAging.class);
         Root<ChAging> root = criteria.from(ChAging.class);
-        criteria.select(root).where(
-                builder.equal(root.get("chsn"), chsn),
-                builder.equal(root.get("businessUnit"), businessUnit)
-        );
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit));
 //        criteria.orderBy(Order.asc("actionDate"));
         List<ChAging> actionHistory = session.createQuery(criteria).getResultList();
         return actionHistory;
     }
-    
+
     public void saveChProduct(ChProduct chProduct, ChProductStd chProductStd, String memoText) throws IllegalAccessException, InvocationTargetException {
         writeChProduct(chProduct, chProductStd, memoText, true);
     }
@@ -426,15 +397,15 @@ public class ComplaintHandlingDAO extends BaseDAO {
             long tempMtsn;
             long mtsn;
 
-            tempMtsn = (chProduct.getProductMtsn()== null) ? 0 : chProduct.getProductMtsn();
-            if("T".equals(chProduct.getIsTextRevised())) {
+            tempMtsn = (chProduct.getProductMtsn() == null) ? 0 : chProduct.getProductMtsn();
+            if ("T".equals(chProduct.getIsTextRevised())) {
                 mtsn = memosDAO.updateMemo("CH", memoText, chProduct.getBusinessUnit(), 0);
             } else {
                 mtsn = tempMtsn;
             }
             chProduct.setProductMtsn(mtsn);
 
-            if(isNewRecord) {
+            if (isNewRecord) {
                 session.save(chProduct);
                 session.save(chProductStd);
             } else {
@@ -454,7 +425,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
     public void saveChProduct(ChProduct chProduct) throws IllegalAccessException, InvocationTargetException {
         writeChProduct(chProduct, true);
     }
@@ -462,6 +433,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
     public void updateChProduct(ChProduct chProduct) throws IllegalAccessException, InvocationTargetException {
         writeChProduct(chProduct, false);
     }
+
     private void writeChProduct(ChProduct chProduct, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -470,7 +442,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         ChProductAudit chProductHist = new ChProductAudit();
 
         try {
-            if(isNewRecord) {
+            if (isNewRecord) {
                 session.save(chProduct);
             } else {
                 session.update(chProduct);
@@ -486,7 +458,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
     public void saveChComplaint(ChComplaint chComplaint, ChComplaintStd chComplaintStd, String memoText) throws IllegalAccessException, InvocationTargetException {
         writeChComplaint(chComplaint, chComplaintStd, memoText, true);
     }
@@ -495,7 +467,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         writeChComplaint(chComplaint, chComplaintStd, memoText, false);
     }
 
-    private void writeChComplaint(ChComplaint chComplaint, ChComplaintStd chComplaintStd, String memoText, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+    private void writeChComplaint(ChComplaint chComplaint, ChComplaintStd chComplaintStd, String memoText,
+                                  boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
@@ -507,15 +480,15 @@ public class ComplaintHandlingDAO extends BaseDAO {
             long tempMtsn;
             long mtsn;
 
-            tempMtsn = (chComplaint.getEventProbMtsn()== null) ? 0 : chComplaint.getEventProbMtsn();
-            if("T".equals(chComplaint.getIsTextRevised())) {
+            tempMtsn = (chComplaint.getEventProbMtsn() == null) ? 0 : chComplaint.getEventProbMtsn();
+            if ("T".equals(chComplaint.getIsTextRevised())) {
                 mtsn = memosDAO.updateMemo("CH", memoText, chComplaint.getBusinessUnit(), 0);
             } else {
                 mtsn = tempMtsn;
             }
             chComplaint.setEventProbMtsn(mtsn);
 
-            if(isNewRecord) {
+            if (isNewRecord) {
                 session.save(chComplaint);
                 session.save(chComplaintStd);
             } else {
@@ -557,15 +530,15 @@ public class ComplaintHandlingDAO extends BaseDAO {
             long tempMtsn;
             long mtsn;
 
-            tempMtsn = (chEvaluation.getEvaluationMtsn()== null) ? 0 : chEvaluation.getEvaluationMtsn();
-            if("T".equals(chEvaluation.getIsTextRevised())) {
+            tempMtsn = (chEvaluation.getEvaluationMtsn() == null) ? 0 : chEvaluation.getEvaluationMtsn();
+            if ("T".equals(chEvaluation.getIsTextRevised())) {
                 mtsn = memosDAO.updateMemo("CH", memoText, chEvaluation.getBusinessUnit(), 0);
             } else {
                 mtsn = tempMtsn;
             }
             chEvaluation.setEvaluationMtsn(mtsn);
 
-            if(isNewRecord) {
+            if (isNewRecord) {
                 session.save(chEvaluation);
                 session.save(chEvaluationStd);
             } else {
@@ -577,7 +550,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             session.save(chEvaluationHist);
             BeanUtils.copyProperties(chEvaluationStd, chEvaluationStdHist);
             session.save(chEvaluationStdHist);
-            
+
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -586,7 +559,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
     public void saveChCca(ChCca chCca, String causeDescription, String caDescription, String preventDescription) throws IllegalAccessException, InvocationTargetException {
         writeChCca(chCca, causeDescription, caDescription, preventDescription, true);
     }
@@ -595,7 +568,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         writeChCca(chCca, causeDescription, caDescription, preventDescription, false);
     }
 
-    private void writeChCca(ChCca chCca, String causeDescription, String caDescription, String preventDescription, boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
+    private void writeChCca(ChCca chCca, String causeDescription, String caDescription, String preventDescription,
+                            boolean isNewRecord) throws IllegalAccessException, InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         tx.setTimeout(10000);
@@ -606,30 +580,30 @@ public class ComplaintHandlingDAO extends BaseDAO {
             long tempMtsn;
             long mtsn;
 
-            tempMtsn = (chCca.getCauseMtsn()== null) ? 0 : chCca.getCauseMtsn();
-            if("T".equals(chCca.getIsCauseTextRevised())) {
+            tempMtsn = (chCca.getCauseMtsn() == null) ? 0 : chCca.getCauseMtsn();
+            if ("T".equals(chCca.getIsCauseTextRevised())) {
                 mtsn = memosDAO.updateMemo("CH", causeDescription, chCca.getBusinessUnit(), 0);
             } else {
                 mtsn = tempMtsn;
             }
             chCca.setCauseMtsn(mtsn);
-            
-            tempMtsn = (chCca.getCorrectMtsn()== null) ? 0 : chCca.getCorrectMtsn();
-            if("T".equals(chCca.getIsCaTextRevised())) {
+
+            tempMtsn = (chCca.getCorrectMtsn() == null) ? 0 : chCca.getCorrectMtsn();
+            if ("T".equals(chCca.getIsCaTextRevised())) {
                 mtsn = memosDAO.updateMemo("CH", caDescription, chCca.getBusinessUnit(), 0);
             } else {
                 mtsn = tempMtsn;
             }
             chCca.setCorrectMtsn(mtsn);
-            tempMtsn = (chCca.getPreventMtsn()== null) ? 0 : chCca.getPreventMtsn();
-            if("T".equals(chCca.getIsPaTextRevised())) {
+            tempMtsn = (chCca.getPreventMtsn() == null) ? 0 : chCca.getPreventMtsn();
+            if ("T".equals(chCca.getIsPaTextRevised())) {
                 mtsn = memosDAO.updateMemo("CH", preventDescription, chCca.getBusinessUnit(), 0);
             } else {
                 mtsn = tempMtsn;
             }
             chCca.setPreventMtsn(mtsn);
-            
-            if(isNewRecord) {
+
+            if (isNewRecord) {
                 session.save(chCca);
             } else {
                 session.update(chCca);
@@ -646,7 +620,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
     public void saveChClosure(ChClosure chClosure, String commentText) throws IllegalAccessException, InvocationTargetException {
         writeChClosure(chClosure, commentText, true);
     }
@@ -666,15 +640,15 @@ public class ComplaintHandlingDAO extends BaseDAO {
             long tempMtsn;
             long mtsn;
 
-            tempMtsn = (chClosure.getCloseMtsn()== null) ? 0 : chClosure.getCloseMtsn();
-            if("T".equals(chClosure.getIsTextRevised())) {
+            tempMtsn = (chClosure.getCloseMtsn() == null) ? 0 : chClosure.getCloseMtsn();
+            if ("T".equals(chClosure.getIsTextRevised())) {
                 mtsn = memosDAO.updateMemo("CH", commentText, chClosure.getBusinessUnit(), 0);
             } else {
                 mtsn = tempMtsn;
             }
             chClosure.setCloseMtsn(mtsn);
-            
-            if(isNewRecord) {
+
+            if (isNewRecord) {
                 session.save(chClosure);
             } else {
                 session.update(chClosure);
@@ -691,7 +665,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
 //    public List<ChListDTO> getListCh(String businessUnit, List<String> businessUnitList, List<String> chTypes, QueryOptionsDTO qOptions) {
 //
 //        logger.debug("getListNc dao start: " + Long.toString(System.currentTimeMillis()));
@@ -928,10 +902,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
         cr.add(Restrictions.eq("chLetter", aLetter));
         cr.add(Restrictions.eq("sn", sn));
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
-        ChSerialProduct record = (ChSerialProduct)cr.uniqueResult();
+        ChSerialProduct record = (ChSerialProduct) cr.uniqueResult();
         return record;
     }
-    
+
     public ChSerialEvaluation getChSerialEvaluation(long chsn, String aLetter, String sn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChSerialEvaluation.class);
@@ -939,10 +913,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
         cr.add(Restrictions.eq("chLetter", aLetter));
         cr.add(Restrictions.eq("sn", sn));
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
-        ChSerialEvaluation record = (ChSerialEvaluation)cr.uniqueResult();
+        ChSerialEvaluation record = (ChSerialEvaluation) cr.uniqueResult();
         return record;
     }
-    
+
     public List<ChSerialProduct> getChSerialProduct(long chsn, String aBusinessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChSerialProduct.class);
@@ -951,18 +925,19 @@ public class ComplaintHandlingDAO extends BaseDAO {
         List<ChSerialProduct> records = cr.list();
         return records;
     }
-    
-    public List<ChSerialMaster> getChSerialMasterFromChSerialProduct(long chsn, String aLetter, String businessUnit, boolean forAssigned) {
+
+    public List<ChSerialMaster> getChSerialMasterFromChSerialProduct(long chsn, String aLetter, String businessUnit,
+                                                                     boolean forAssigned) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChSerialMaster.class);
         DetachedCriteria detachedCr = DetachedCriteria.forClass(ChSerialProduct.class);
         detachedCr.add(Restrictions.eq("businessUnit", businessUnit));
         detachedCr.add(Restrictions.eq("chsn", chsn));
-        if(aLetter != null) {
+        if (aLetter != null) {
             detachedCr.add(Restrictions.eq("chLetter", aLetter));
         }
         detachedCr.setProjection(Projections.projectionList().add(Projections.groupProperty("sn")));
-        if(forAssigned) {
+        if (forAssigned) {
             cr.add(Subqueries.propertyIn("sn", detachedCr));
         } else {
             cr.add(Subqueries.propertyNotIn("sn", detachedCr));
@@ -972,19 +947,19 @@ public class ComplaintHandlingDAO extends BaseDAO {
         List<ChSerialMaster> chSerialMasterList = cr.list();
         return chSerialMasterList;
     }
-    
+
     public List<ChSerialEvaluation> getChSerialEvaluation(long chsn, String aLetter, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChSerialEvaluation.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("chsn", chsn));
-        if(aLetter != null) {
+        if (aLetter != null) {
             cr.add(Restrictions.eq("chLetter", aLetter));
         }
         List<ChSerialEvaluation> chSerialEvaluationList = cr.list();
         return chSerialEvaluationList;
     }
-    
+
     public void saveChSerialProduct(ChSerialProduct traceableElement) throws IllegalAccessException, InvocationTargetException {
         writeChSerialProduct(traceableElement, true);
     }
@@ -999,7 +974,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         tx.setTimeout(10000);
 
         try {
-            if(isNewRecord) {
+            if (isNewRecord) {
                 session.save(traceableElement);
             } else {
                 session.update(traceableElement);
@@ -1013,7 +988,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
     public void deleteChSerialProduct(ChSerialProduct traceableElement) {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -1030,7 +1005,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             throw e;
         }
     }
-    
+
     public void updateChSerialEvaluation(ChSerialEvaluation chSerialEvaluation) throws IllegalAccessException, InvocationTargetException {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
@@ -1046,7 +1021,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
     }
 
-    public List<ChListDTO> queryChList(List<String> buList, String customer, List<String> chTypesViewable, QueryOptionsDTO qOptions) {
+    public List<ChListDTO> queryChList(List<String> buList, String customer, List<String> chTypesViewable,
+                                       QueryOptionsDTO qOptions) {
         List<ChListDTO> response = new ArrayList<>();
 
         Session session = sessionFactory.getCurrentSession();
@@ -1134,7 +1110,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append("IM.COUNTRY_CODE ");
 
         // handle selection additions here
-        for(SelectDTO s : selects) {
+        for (SelectDTO s : selects) {
             sql.append(", \n");
             sql.append(s.getDbField());
             sql.append(" AS ");
@@ -1145,21 +1121,23 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append("FROM CH_IDENTIFICATION \n");
         sql.append("LEFT JOIN AC_IDS ID1 ON ID1.LOGINID = CH_IDENTIFICATION.CH_WHO_RESP \n");
         sql.append("LEFT JOIN AC_IDS ID2 on ID2.LOGINID = CH_IDENTIFICATION.CH_AUTHOR \n");
-        sql.append("LEFT JOIN CH_PRODUCT ON CH_PRODUCT.CHSN = CH_IDENTIFICATION.CHSN AND CH_PRODUCT.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT \n");
-        sql.append("LEFT JOIN G_ITEM_MASTER IM ON CH_PRODUCT.PART_NUMBER = IM.PART_NUMBER AND IM.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append(
+                "LEFT JOIN CH_PRODUCT ON CH_PRODUCT.CHSN = CH_IDENTIFICATION.CHSN AND CH_PRODUCT.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT \n");
+        sql.append(
+                "LEFT JOIN G_ITEM_MASTER IM ON CH_PRODUCT.PART_NUMBER = IM.PART_NUMBER AND IM.BUSINESS_UNIT IN ( :buList ) \n");
 
-        for(String join : qOptions.getJoins()) {
+        for (String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
         }
 
         sql.append("WHERE CH_IDENTIFICATION.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("AND CH_IDENTIFICATION.CH_TYPE IN ( :typeList ) \n");
-        if(!isNull(customer) && !customer.isEmpty()) {
+        if (!isNull(customer) && !customer.isEmpty()) {
             sql.append("AND CH_IDENTIFICATION.CUSTOMER_NUMBER = :customer \n");
         }
 
-        for(String crit : qOptions.getCriteria()) {
+        for (String crit : qOptions.getCriteria()) {
             sql.append(crit);
             sql.append("\n");
         }
@@ -1170,185 +1148,185 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         query.setParameterList("buList", buList);
         query.setParameterList("typeList", chTypesViewable);
-        if(!isNull(customer) && !customer.isEmpty()) {
+        if (!isNull(customer) && !customer.isEmpty()) {
             query.setParameter("customer", customer);
         }
 
         Map<String, List> vars = qOptions.getLists();
-        for(String key : vars.keySet()) {
+        for (String key : vars.keySet()) {
             query.setParameterList(key, vars.get(key));
         }
         Map<String, Date> dates = qOptions.getDates();
-        for(String key : dates.keySet()) {
+        for (String key : dates.keySet()) {
             query.setParameter(key, dates.get(key));
         }
 
         List<Object[]> queryResponse = query.list();
-        for(Object[] item : queryResponse) {
+        for (Object[] item : queryResponse) {
             ChListDTO dto = new ChListDTO();
 
             int idx = 0;
-            dto.setApprovalMtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+            dto.setApprovalMtsn(item[idx] != null ? ((BigDecimal) item[idx]).longValue() : null);
             idx++;
-            dto.setAttachGrpAppr(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : Long.valueOf(0L));
+            dto.setAttachGrpAppr(item[idx] != null ? ((BigDecimal) item[idx]).longValue() : Long.valueOf(0L));
             idx++;
-            dto.setBusinessUnit((String)item[idx]);
+            dto.setBusinessUnit((String) item[idx]);
             idx++;
-            dto.setChnumber((String)item[idx]);
+            dto.setChnumber((String) item[idx]);
             idx++;
-            dto.setChsn(((BigDecimal)item[idx]).longValue());
+            dto.setChsn(((BigDecimal) item[idx]).longValue());
             idx++;
-            dto.setChAuthor((String)item[idx]);
+            dto.setChAuthor((String) item[idx]);
             idx++;
-            dto.setChDateAware(item[idx] != null ? (Date)item[idx] : null);
+            dto.setChDateAware(item[idx] != null ? (Date) item[idx] : null);
             idx++;
-            dto.setChDateCreat(item[idx] != null ? (Date)item[idx] : null);
+            dto.setChDateCreat(item[idx] != null ? (Date) item[idx] : null);
             idx++;
-            dto.setChDeptResp((String)item[idx]);
+            dto.setChDeptResp((String) item[idx]);
             idx++;
-            dto.setChIdentificationPk(((BigDecimal)item[idx]).longValue());
+            dto.setChIdentificationPk(((BigDecimal) item[idx]).longValue());
             idx++;
-            dto.setChLotQty(item[idx] != null ? (BigDecimal)item[idx] : null);
+            dto.setChLotQty(item[idx] != null ? (BigDecimal) item[idx] : null);
             idx++;
-            dto.setChQtyCh(item[idx] != null ? (BigDecimal)item[idx] : null);
+            dto.setChQtyCh(item[idx] != null ? (BigDecimal) item[idx] : null);
             idx++;
-            dto.setChRev((String)item[idx]);
+            dto.setChRev((String) item[idx]);
             idx++;
-            dto.setChSerials((String)item[idx]);
+            dto.setChSerials((String) item[idx]);
             idx++;
-            dto.setChStatus((String)item[idx]);
+            dto.setChStatus((String) item[idx]);
             idx++;
-            dto.setChSummary((String)item[idx]);
+            dto.setChSummary((String) item[idx]);
             idx++;
-            dto.setChType((String)item[idx]);
+            dto.setChType((String) item[idx]);
             idx++;
-            dto.setChTypeRev(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+            dto.setChTypeRev(item[idx] != null ? ((BigDecimal) item[idx]).longValue() : null);
             idx++;
-            dto.setChWhoResp((String)item[idx]);
+            dto.setChWhoResp((String) item[idx]);
             idx++;
-            dto.setCustomerAddr1((String)item[idx]);
+            dto.setCustomerAddr1((String) item[idx]);
             idx++;
-            dto.setCustomerAddr2((String)item[idx]);
+            dto.setCustomerAddr2((String) item[idx]);
             idx++;
-            dto.setCustomerAddr3((String)item[idx]);
+            dto.setCustomerAddr3((String) item[idx]);
             idx++;
-            dto.setCustomerAddr4((String)item[idx]);
+            dto.setCustomerAddr4((String) item[idx]);
             idx++;
-            dto.setCustomerCity((String)item[idx]);
+            dto.setCustomerCity((String) item[idx]);
             idx++;
-            dto.setCustomerContact((String)item[idx]);
+            dto.setCustomerContact((String) item[idx]);
             idx++;
-            dto.setCustomerCountry((String)item[idx]);
+            dto.setCustomerCountry((String) item[idx]);
             idx++;
-            dto.setCustomerEmail((String)item[idx]);
+            dto.setCustomerEmail((String) item[idx]);
             idx++;
-            dto.setCustomerFax((String)item[idx]);
+            dto.setCustomerFax((String) item[idx]);
             idx++;
-            dto.setCustomerHostAddressId((String)item[idx]);
+            dto.setCustomerHostAddressId((String) item[idx]);
             idx++;
-            dto.setCustomerName((String)item[idx]);
+            dto.setCustomerName((String) item[idx]);
             idx++;
-            dto.setCustomerNumber((String)item[idx]);
+            dto.setCustomerNumber((String) item[idx]);
             idx++;
-            dto.setCustomerPhone((String)item[idx]);
+            dto.setCustomerPhone((String) item[idx]);
             idx++;
-            dto.setCustomerState((String)item[idx]);
+            dto.setCustomerState((String) item[idx]);
             idx++;
-            dto.setCustomerType((String)item[idx]);
+            dto.setCustomerType((String) item[idx]);
             idx++;
-            dto.setCustomerZip((String)item[idx]);
+            dto.setCustomerZip((String) item[idx]);
             idx++;
-            dto.setDateModified(item[idx] != null ? (Date)item[idx] : null);
+            dto.setDateModified(item[idx] != null ? (Date) item[idx] : null);
             idx++;
-            dto.setEditSerials((String)item[idx]);
+            dto.setEditSerials((String) item[idx]);
             idx++;
-            dto.setEscsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+            dto.setEscsn(item[idx] != null ? ((BigDecimal) item[idx]).longValue() : null);
             idx++;
-            dto.setFracasIdentifier((String)item[idx]);
+            dto.setFracasIdentifier((String) item[idx]);
             idx++;
-            dto.setInstitution((String)item[idx]);
+            dto.setInstitution((String) item[idx]);
             idx++;
-            dto.setIsApprovalAttachmentRevised((String)item[idx]);
+            dto.setIsApprovalAttachmentRevised((String) item[idx]);
             idx++;
-            dto.setIsApprovalTextRevised((String)item[idx]);
+            dto.setIsApprovalTextRevised((String) item[idx]);
             idx++;
-            dto.setIsIdentPopupRevised((String)item[idx]);
+            dto.setIsIdentPopupRevised((String) item[idx]);
             idx++;
-            dto.setLastEscLoginid((String)item[idx]);
+            dto.setLastEscLoginid((String) item[idx]);
             idx++;
-            dto.setNextEscDate(item[idx] != null ? (Date)item[idx] : null);
+            dto.setNextEscDate(item[idx] != null ? (Date) item[idx] : null);
             idx++;
-            dto.setPatternFormat((String)item[idx]);
+            dto.setPatternFormat((String) item[idx]);
             idx++;
-            dto.setPopupComplete((String)item[idx]);
+            dto.setPopupComplete((String) item[idx]);
             idx++;
-            dto.setProcessDateNew(item[idx] != null ? (Date)item[idx] : null);
+            dto.setProcessDateNew(item[idx] != null ? (Date) item[idx] : null);
             idx++;
-            dto.setProcessDateWa(item[idx] != null ? (Date)item[idx] : null);
+            dto.setProcessDateWa(item[idx] != null ? (Date) item[idx] : null);
             idx++;
-            dto.setProcessDateWc(item[idx] != null ? (Date)item[idx] : null);
+            dto.setProcessDateWc(item[idx] != null ? (Date) item[idx] : null);
             idx++;
-            dto.setProcessDateWca(item[idx] != null ? (Date)item[idx] : null);
+            dto.setProcessDateWca(item[idx] != null ? (Date) item[idx] : null);
             idx++;
-            dto.setProcessDateWcl(item[idx] != null ? (Date)item[idx] : null);
+            dto.setProcessDateWcl(item[idx] != null ? (Date) item[idx] : null);
             idx++;
-            dto.setProcessDateWe(item[idx] != null ? (Date)item[idx] : null);
+            dto.setProcessDateWe(item[idx] != null ? (Date) item[idx] : null);
             idx++;
-            dto.setProduct((String)item[idx]);
+            dto.setProduct((String) item[idx]);
             idx++;
-            dto.setReportedByAddr1((String)item[idx]);
+            dto.setReportedByAddr1((String) item[idx]);
             idx++;
-            dto.setReportedByAddr2((String)item[idx]);
+            dto.setReportedByAddr2((String) item[idx]);
             idx++;
-            dto.setReportedByAddr3((String)item[idx]);
+            dto.setReportedByAddr3((String) item[idx]);
             idx++;
-            dto.setReportedByCity((String)item[idx]);
+            dto.setReportedByCity((String) item[idx]);
             idx++;
-            dto.setReportedByEmail((String)item[idx]);
+            dto.setReportedByEmail((String) item[idx]);
             idx++;
-            dto.setReportedByFax((String)item[idx]);
+            dto.setReportedByFax((String) item[idx]);
             idx++;
-            dto.setReportedByName((String)item[idx]);
+            dto.setReportedByName((String) item[idx]);
             idx++;
-            dto.setReportedByOccup((String)item[idx]);
+            dto.setReportedByOccup((String) item[idx]);
             idx++;
-            dto.setReportedByPhone((String)item[idx]);
+            dto.setReportedByPhone((String) item[idx]);
             idx++;
-            dto.setReportedByState((String)item[idx]);
+            dto.setReportedByState((String) item[idx]);
             idx++;
-            dto.setReportedByZip((String)item[idx]);
+            dto.setReportedByZip((String) item[idx]);
             idx++;
-            dto.setRevision(((BigDecimal)item[idx]).longValue());
+            dto.setRevision(((BigDecimal) item[idx]).longValue());
             idx++;
-            dto.setSourceCode((String)item[idx]);
+            dto.setSourceCode((String) item[idx]);
             idx++;
-            dto.setSystemic((String)item[idx]);
+            dto.setSystemic((String) item[idx]);
             idx++;
-            dto.setWhoModified((String)item[idx]);
+            dto.setWhoModified((String) item[idx]);
             List<String> slist = new ArrayList<>();
             idx++;
-            slist.add((String)item[idx]);
+            slist.add((String) item[idx]);
             idx++;
-            slist.add((String)item[idx]);
+            slist.add((String) item[idx]);
             dto.setAssignedToName(StringHelper.getConcatenatedString(slist, " "));
             slist = new ArrayList<>();
             idx++;
-            slist.add((String)item[idx]);
+            slist.add((String) item[idx]);
             idx++;
-            slist.add((String)item[idx]);
+            slist.add((String) item[idx]);
             dto.setAuthorName(StringHelper.getConcatenatedString(slist, " "));
             idx++;
-            dto.setPartNumber((String)item[idx]);
+            dto.setPartNumber((String) item[idx]);
             idx++;
-            dto.setProprietary((String)item[idx]);
+            dto.setProprietary((String) item[idx]);
             idx++;
-            dto.setCountryCode((String)item[idx]);
+            dto.setCountryCode((String) item[idx]);
 
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
-            if(selects.size() > 0) {
+            if (selects.size() > 0) {
                 int i = 75;
-                for(SelectDTO s : selects) {
+                for (SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
                     data.setName(s.getSelectAs());
@@ -1363,22 +1341,22 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
         return response;
     }
-    
+
     public List<ChLetterListResponseDTO> getChLetterList(long chsn, String status, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT CH.CH_LETTER, CH.LINE_QTY, CH.COMPLAINT_CODE, CC.COMPLAINT_DESC \n");
         sql.append(" FROM \n");
-        switch(status) {
+        switch (status) {
             case "NEW":
                 sql.append(" CH_COMPLAINT CH \n");
                 break;
-            case "WE": 
+            case "WE":
             case "WCL":
                 sql.append(" CH_EVALUATION CH \n");
                 break;
             default:
                 sql.append(" CH_COMPLAINT CH \n");
-        }   
+        }
         sql.append("    LEFT JOIN G_COMPLAINT_CODE CC \n");
         sql.append("    ON CC.COMPLAINT_CODE  = CH.COMPLAINT_CODE \n");
         sql.append("    AND CC.BUSINESS_UNIT IN (:businessUnitList) \n");
@@ -1403,7 +1381,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         return response;
     }
-    
+
     public List<ChApprovals> getChApprovalGroups(List<String> businessUnitList, String chType) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChApprovals.class);
@@ -1413,62 +1391,57 @@ public class ComplaintHandlingDAO extends BaseDAO {
         List<ChApprovals> chApprovals = cr.list();
         return chApprovals;
     }
-    
+
     public ChEvaluation getChEvaluationLetter(long chsn, String businessUnit, String chLetter) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChEvaluation.class);
         cr.add(Restrictions.eq("chsn", chsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("chLetter", chLetter));
-        ChEvaluation chEval = (ChEvaluation)cr.uniqueResult();
+        ChEvaluation chEval = (ChEvaluation) cr.uniqueResult();
         return chEval;
     }
-    
+
     public ChCca getChCcaLetter(long chsn, String businessUnit, String chLetter) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChCca.class);
         cr.add(Restrictions.eq("chsn", chsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("chLetter", chLetter));
-        ChCca chCca = (ChCca)cr.uniqueResult();
+        ChCca chCca = (ChCca) cr.uniqueResult();
         return chCca;
     }
-    
+
     public ChClosure getChClosureLetter(long chsn, String businessUnit, String chLetter) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(ChClosure.class);
         cr.add(Restrictions.eq("chsn", chsn));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("chLetter", chLetter));
-        ChClosure chClosure = (ChClosure)cr.uniqueResult();
+        ChClosure chClosure = (ChClosure) cr.uniqueResult();
         return chClosure;
     }
-    
-    public List<ChStandardLetter> getChLetterTypeList(List<String> businessUnits){
+
+    public List<ChStandardLetter> getChLetterTypeList(List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChStandardLetter> criteria = builder.createQuery(ChStandardLetter.class);
         Root<ChStandardLetter> root = criteria.from(ChStandardLetter.class);
-        criteria.select(root).where(
-            builder.in(root.get("businessUnit")).value(businessUnits)
-        );
+        criteria.select(root).where(builder.in(root.get("businessUnit")).value(businessUnits));
         criteria.orderBy(builder.asc(root.get("chLetterTypeOrder")));
         List<ChStandardLetter> chLetterTypeList = session.createQuery(criteria).getResultList();
         return chLetterTypeList;
     }
-    
-    public ChStandardLetter getChLetterType(String chLetterType, List<String> businessUnits){
+
+    public ChStandardLetter getChLetterType(String chLetterType, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChStandardLetter> criteria = builder.createQuery(ChStandardLetter.class);
         Root<ChStandardLetter> root = criteria.from(ChStandardLetter.class);
-        criteria.select(root).where(
-            builder.equal(root.get("chLetterType"), chLetterType),
-            builder.in(root.get("businessUnit")).value(businessUnits)
-        );
+        criteria.select(root).where(builder.equal(root.get("chLetterType"), chLetterType), builder.in(root.get("businessUnit")).value(businessUnits));
         return session.createQuery(criteria).uniqueResult();
     }
-    
+
     public List<ChProcessReportFullDTO> getChProcessReportList(String chRptType, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -1477,12 +1450,12 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         /** Build Predicate List Begins */
         List<Predicate> predicates = new ArrayList<>(2);
-        if(!isNullorEmpty(chRptType)) {
+        if (!isNullorEmpty(chRptType)) {
             predicates.add(builder.like(root.get("chRptType"), chRptType));
         }
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         /** Build Predicate List Ends */
-        
+
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         criteria.orderBy(builder.asc(root.get("chRptTypeOrder")));
         List<ChProcessReport> recordList = session.createQuery(criteria).getResultList();
@@ -1491,14 +1464,14 @@ public class ComplaintHandlingDAO extends BaseDAO {
             recordList = new ArrayList<>();
         }
         ArrayList<ChProcessReportFullDTO> dtoList = new ArrayList<>();
-        for(ChProcessReport record : recordList) {
+        for (ChProcessReport record : recordList) {
             ChProcessReportFullDTO dto = new ChProcessReportFullDTO();
             copyProperties(record, dto);
             dtoList.add(dto);
         }
         return dtoList;
     }
-    
+
     public ChProcessReport getChProcessReport(String chRptType, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -1507,19 +1480,19 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         /** Build Predicate List Begins */
         final List<Predicate> predicates = new ArrayList<>(2);
-        if(!isNullorEmpty(chRptType)) {
+        if (!isNullorEmpty(chRptType)) {
             predicates.add(builder.like(root.get("chRptType"), chRptType));
         }
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
         /** Build Predicate List Ends */
-        
+
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         criteria.orderBy(builder.asc(root.get("chRptTypeOrder")));
         ChProcessReport chProcessReport = session.createQuery(criteria).uniqueResult();
-        
+
         return chProcessReport;
     }
-    
+
     public List<ChVoidComplaintResponseDTO> getChVoidComplaintList(GetChVoidComplaintRequestDTO request, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT CH_IDENTIFICATION.CHSN,");
@@ -1541,13 +1514,16 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append("    CH_COMPLAINT.DATE_OF_INCIDENT, ");
         sql.append("    CH_EVALUATION.NCSN ");
         sql.append("FROM   CH_IDENTIFICATION");
-        sql.append("       LEFT OUTER JOIN CH_PRODUCT ON ( CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN AND CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT )");
-        sql.append("       LEFT OUTER JOIN CH_COMPLAINT ON ( CH_PRODUCT.CHSN = CH_COMPLAINT.CHSN AND CH_PRODUCT.CH_LETTER = CH_COMPLAINT.CH_LETTER AND CH_PRODUCT.BUSINESS_UNIT = CH_COMPLAINT.BUSINESS_UNIT ) ");
-        sql.append("       LEFT OUTER JOIN CH_EVALUATION ON (CH_COMPLAINT.CHSN = CH_EVALUATION.CHSN AND CH_COMPLAINT.CH_LETTER = CH_EVALUATION.CH_LETTER AND CH_COMPLAINT.BUSINESS_UNIT = CH_EVALUATION.BUSINESS_UNIT) ");
-        
+        sql.append(
+                "       LEFT OUTER JOIN CH_PRODUCT ON ( CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN AND CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT )");
+        sql.append(
+                "       LEFT OUTER JOIN CH_COMPLAINT ON ( CH_PRODUCT.CHSN = CH_COMPLAINT.CHSN AND CH_PRODUCT.CH_LETTER = CH_COMPLAINT.CH_LETTER AND CH_PRODUCT.BUSINESS_UNIT = CH_COMPLAINT.BUSINESS_UNIT ) ");
+        sql.append(
+                "       LEFT OUTER JOIN CH_EVALUATION ON (CH_COMPLAINT.CHSN = CH_EVALUATION.CHSN AND CH_COMPLAINT.CH_LETTER = CH_EVALUATION.CH_LETTER AND CH_COMPLAINT.BUSINESS_UNIT = CH_EVALUATION.BUSINESS_UNIT) ");
+
         sql.append("       WHERE CH_IDENTIFICATION.BUSINESS_UNIT IN (:businessUnitList) ");
         sql.append("       AND ( CH_IDENTIFICATION.CH_STATUS IN ( :statusList) ) ");
-        
+
         if (!isNullorEmpty(request.getChnumber())) {
             if (request.getChnumber().contains("%") || request.getChnumber().contains("_")) {
                 sql.append("AND ( CH_IDENTIFICATION.CHNUMBER like :chnumber)");
@@ -1604,22 +1580,22 @@ public class ComplaintHandlingDAO extends BaseDAO {
                 sql.append("AND ( CH_PRODUCT.SERIAL_NUM = :serialNum)");
             }
         }
-        
-        if (request.getChDateAwareFrom()!= null) {
+
+        if (request.getChDateAwareFrom() != null) {
             sql.append(" AND (CH_IDENTIFICATION.CH_DATE_AWARE >= :chDateAwareFrom)");
         }
-        if (request.getChDateAwareTo()!= null) {
+        if (request.getChDateAwareTo() != null) {
             sql.append(" AND (CH_IDENTIFICATION.CH_DATE_AWARE < :chDateAwareTo)");
         }
-        if (request.getDateOfIncidentFrom()!= null) {
+        if (request.getDateOfIncidentFrom() != null) {
             sql.append(" AND (CH_COMPLAINT.DATE_OF_INCIDENT >= :dateOfIncidentFrom)");
         }
-        if (request.getDateOfIncidentTo()!= null) {
+        if (request.getDateOfIncidentTo() != null) {
             sql.append(" AND (CH_COMPLAINT.DATE_OF_INCIDENT < :dateOfIncidentTo)");
         }
-        
+
         sql.append("ORDER  BY CH_IDENTIFICATION.chsn");
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
@@ -1649,16 +1625,16 @@ public class ComplaintHandlingDAO extends BaseDAO {
         if (!isNullorEmpty(request.getSerialNum())) {
             query.setParameter("serialNum", request.getSerialNum());
         }
-        if (request.getChDateAwareFrom()!= null) {
+        if (request.getChDateAwareFrom() != null) {
             query.setParameter("chDateAwareFrom", request.getChDateAwareFrom());
         }
-        if (request.getChDateAwareTo()!= null) {
+        if (request.getChDateAwareTo() != null) {
             query.setParameter("chDateAwareTo", request.getChDateAwareTo());
         }
-        if (request.getDateOfIncidentFrom()!= null) {
+        if (request.getDateOfIncidentFrom() != null) {
             query.setParameter("dateOfIncidentFrom", request.getDateOfIncidentFrom());
         }
-        if (request.getDateOfIncidentTo()!= null) {
+        if (request.getDateOfIncidentTo() != null) {
             query.setParameter("dateOfIncidentTo", request.getDateOfIncidentTo());
         }
 
@@ -1672,56 +1648,59 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return response;
     }
 
-    public List<ChIdentification> getChEscalationList(String chType, String chnumber, Date nextEscDateFrom, Date nextEscDateTo, List<String> selectedChStatus, List<String> businessUnitList) {
+    public List<ChIdentification> getChEscalationList(String chType, String chnumber, Date nextEscDateFrom, Date nextEscDateTo, List<String> selectedChStatus,
+                                                      List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChIdentification> criteria = builder.createQuery(ChIdentification.class);
         Root<ChIdentification> root = criteria.from(ChIdentification.class);
-        
+
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
-        
-        if(!isNullorEmpty(chType)){
-            if(chType.contains("%") || chType.contains("_")){
+
+        if (!isNullorEmpty(chType)) {
+            if (chType.contains("%") || chType.contains("_")) {
                 predicates.add(builder.like(root.get("chType"), chType));
-            }else{
+            } else {
                 predicates.add(builder.equal(root.get("chType"), chType));
-}
+            }
         }
-        
-        if(!isNullorEmpty(chnumber)){
-            if(chnumber.contains("%") || chnumber.contains("_")){
+
+        if (!isNullorEmpty(chnumber)) {
+            if (chnumber.contains("%") || chnumber.contains("_")) {
                 predicates.add(builder.like(root.get("chnumber"), chnumber));
-            }else{
+            } else {
                 predicates.add(builder.equal(root.get("chnumber"), chnumber));
             }
         }
-        
-        if(nextEscDateFrom != null) {
+
+        if (nextEscDateFrom != null) {
             predicates.add(builder.greaterThanOrEqualTo(root.<Date>get("nextEscDate"), nextEscDateFrom));
         }
-        
-        if(nextEscDateTo != null) {
+
+        if (nextEscDateTo != null) {
             predicates.add(builder.lessThanOrEqualTo(root.<Date>get("nextEscDate"), nextEscDateTo));
         }
-        
-        if(selectedChStatus != null && selectedChStatus.size() > 0) {
+
+        if (selectedChStatus != null && selectedChStatus.size() > 0) {
             predicates.add(builder.in(root.get("chStatus")).value(selectedChStatus));
         }
-        
+
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<ChIdentification> chIdentificationList = session.createQuery(criteria).getResultList();
         return chIdentificationList;
     }
 
-    public List<ChPersonListResponseDTO> getChPersonList(String loginid, String firstname, String lastname, String deptNum, String orderBy, String businessUnit, List<String> businessUnitList) {
+    public List<ChPersonListResponseDTO> getChPersonList(String loginid, String firstname, String lastname, String deptNum, String orderBy, String businessUnit,
+                                                         List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2048);
         String orderByForQuery = getOrderByForChPersonList(orderBy);
         sql.append(" SELECT DISTINCT AB.DEPT_NUM, GD.DEPT_CODE, GD.DEPT_NAME, \n");
         sql.append(" AC.LOGINID, AC.FIRSTNAME, AC.LASTNAME, AC.PHONE, AB.BUSINESS_UNIT \n");
         sql.append(" FROM AC_IDS AC \n");
         sql.append(" JOIN AC_IDS_BUM AB ON AB.LOGINID = AC.LOGINID \n");
-        sql.append(" LEFT JOIN G_DEPARTMENTS GD ON (AB.DEPT_NUM = GD.DEPT_NUMBER AND GD.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        sql.append(
+                " LEFT JOIN G_DEPARTMENTS GD ON (AB.DEPT_NUM = GD.DEPT_NUMBER AND GD.BUSINESS_UNIT IN (:businessUnitList)) \n");
         sql.append(" WHERE AB.BUSINESS_UNIT = :businessUnit \n");
         sql.append(" AND AB.ALLOW_BU_ACCESS = 'T' \n");
         sql.append(" AND AC.R_STATUS = 'A' \n");
@@ -1789,7 +1768,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             case "loginId":
                 return "AC.LOGINID";
             case "firstName":
-                return  "AC.FIRSTNAME";
+                return "AC.FIRSTNAME";
             case "lastName":
                 return "AC.LASTNAME";
             default:
@@ -1797,8 +1776,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
     }
 
-    public List<ChApprovalGroupListResponseDTO> getChApprovalGroupList(
-            String approvalGroup, String description, List<String> businessUnitList) {
+    public List<ChApprovalGroupListResponseDTO> getChApprovalGroupList(String approvalGroup, String description, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(2048);
 
         sql.append(" SELECT GA.APPROVAL_GROUP, GA.GROUP_NAME, GA.FORCE_LOGINID_USE, GA.BUSINESS_UNIT, GL.LOGINID \n");
@@ -1842,76 +1820,78 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         return response;
     }
-    
+
     public List<ChComplaintFindFormDTO> getComplaintsForFindForm(List<String> chTypeList, String chnumber, String chSummary,
-            String customerNumber, Date chDateCreatFrom, Date chDateCreatTo, Date dateModifiedFrom, Date dateModifiedTo,
-            String partNumber, String productGroup, String project, String programCode, String businessUnit) {
+                                                                 String customerNumber, Date chDateCreatFrom, Date chDateCreatTo,
+                                                                 Date dateModifiedFrom, Date dateModifiedTo, String partNumber, String productGroup, String project,
+                                                                 String programCode, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT CH_IDENTIFICATION.CHNUMBER, CH_IDENTIFICATION.CH_SUMMARY, CH_IDENTIFICATION.CUSTOMER_NUMBER, CH_IDENTIFICATION.CH_DATE_CREAT, CH_IDENTIFICATION.DATE_MODIFIED FROM CH_IDENTIFICATION ");
-        if(!isNullorEmpty(partNumber)) {
-            sql.append(" LEFT JOIN CH_PRODUCT ON (CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN)")
-                .append(" AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT)");
+        sql.append(
+                "SELECT CH_IDENTIFICATION.CHNUMBER, CH_IDENTIFICATION.CH_SUMMARY, CH_IDENTIFICATION.CUSTOMER_NUMBER, CH_IDENTIFICATION.CH_DATE_CREAT, CH_IDENTIFICATION.DATE_MODIFIED FROM CH_IDENTIFICATION ");
+        if (!isNullorEmpty(partNumber)) {
+            sql.append(" LEFT JOIN CH_PRODUCT ON (CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN)").append(
+                    " AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT)");
         }
 
-        if(!isNullorEmpty(productGroup) || !isNullorEmpty(programCode)) {
-            sql.append(" LEFT JOIN CH_COMPLAINT_STD ON (CH_IDENTIFICATION.CHSN = CH_COMPLAINT_STD.CHSN)")
-                .append(" AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_COMPLAINT_STD.BUSINESS_UNIT)");
+        if (!isNullorEmpty(productGroup) || !isNullorEmpty(programCode)) {
+            sql.append(" LEFT JOIN CH_COMPLAINT_STD ON (CH_IDENTIFICATION.CHSN = CH_COMPLAINT_STD.CHSN)").append(
+                    " AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_COMPLAINT_STD.BUSINESS_UNIT)");
         }
 
-        if(!isNullorEmpty(project)) {
-            sql.append(" LEFT JOIN CH_PRODUCT_STD ON (CH_IDENTIFICATION.CHSN = CH_PRODUCT_STD.CHSN)")
-                .append(" AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT_STD.BUSINESS_UNIT)");
+        if (!isNullorEmpty(project)) {
+            sql.append(" LEFT JOIN CH_PRODUCT_STD ON (CH_IDENTIFICATION.CHSN = CH_PRODUCT_STD.CHSN)").append(
+                    " AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT_STD.BUSINESS_UNIT)");
         }
 
-        if(!isNullorEmpty(businessUnit)) {
+        if (!isNullorEmpty(businessUnit)) {
             sql.append(" WHERE CH_IDENTIFICATION.BUSINESS_UNIT = :businessUnit ");
         }
 
-        if(!isNullorEmpty(chnumber)) {
+        if (!isNullorEmpty(chnumber)) {
             sql.append(" AND (CH_IDENTIFICATION.CHNUMBER = :chnumber)");
         }
 
-        if(!isNullorEmpty(chSummary)) {
+        if (!isNullorEmpty(chSummary)) {
             sql.append(" AND (CH_IDENTIFICATION.CH_SUMMARY =  :chSummary )");
         }
 
-        if(!isNullorEmpty(customerNumber)) {
+        if (!isNullorEmpty(customerNumber)) {
             sql.append(" AND (CH_IDENTIFICATION.CUSTOMER_NUMBER = :customerNumber )");
         }
 
-        if(chDateCreatFrom != null) {
+        if (chDateCreatFrom != null) {
             sql.append(" AND ((CH_IDENTIFICATION.CH_DATE_CREAT >= :chDateCreatFrom )");
         }
 
-        if(chDateCreatTo != null) {
+        if (chDateCreatTo != null) {
             sql.append(" AND (CH_IDENTIFICATION.CH_DATE_CREAT < :chDateCreatTo ))");
         }
 
-        if(dateModifiedFrom != null) {
+        if (dateModifiedFrom != null) {
             sql.append(" AND ((CH_IDENTIFICATION.DATE_MODIFIED >= :dateModifiedFrom )");
         }
 
-        if(dateModifiedTo != null) {
+        if (dateModifiedTo != null) {
             sql.append(" AND (CH_IDENTIFICATION.DATE_MODIFIED < :dateModifiedTo ))");
         }
 
-        if(!isNullorEmpty(partNumber)) {
+        if (!isNullorEmpty(partNumber)) {
             sql.append(" AND (CH_PRODUCT.PART_NUMBER = :partNumber )");
         }
 
-        if(!isNullorEmpty(productGroup)) {
+        if (!isNullorEmpty(productGroup)) {
             sql.append(" AND (CH_COMPLAINT_STD.PRODUCT_GROUP = :productGroup )");
         }
 
-        if(!isNullorEmpty(project)) {
+        if (!isNullorEmpty(project)) {
             sql.append(" AND (CH_PRODUCT_STD.PROJECT = :project )");
         }
 
-        if(!isNullorEmpty(programCode)) {
+        if (!isNullorEmpty(programCode)) {
             sql.append(" (AND (CH_COMPLAINT_STD.PROGRAM_CODE = :programCode )");
         }
 
-        if(chTypeList != null) {
+        if (chTypeList != null) {
             sql.append(" AND CH_TYPE IN ( :chTypeList )");
         }
 
@@ -1920,55 +1900,55 @@ public class ComplaintHandlingDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
 
-        if(!isNullorEmpty(chnumber)) {
+        if (!isNullorEmpty(chnumber)) {
             query.setParameter("chnumber", chnumber);
         }
 
-        if(!isNullorEmpty(chSummary)) {
+        if (!isNullorEmpty(chSummary)) {
             query.setParameter("chSummary", chSummary);
         }
 
-        if(!isNullorEmpty(customerNumber)) {
+        if (!isNullorEmpty(customerNumber)) {
             query.setParameter("customerNumber", customerNumber);
         }
 
-        if(chDateCreatFrom != null) {
+        if (chDateCreatFrom != null) {
             query.setParameter("chDateCreatFrom", chDateCreatFrom);
         }
 
-        if(chDateCreatTo != null) {
+        if (chDateCreatTo != null) {
             query.setParameter("chDateCreatTo", chDateCreatTo);
         }
 
-        if(dateModifiedFrom != null) {
+        if (dateModifiedFrom != null) {
             query.setParameter("dateModifiedFrom", dateModifiedFrom);
         }
 
-        if(dateModifiedTo != null) {
+        if (dateModifiedTo != null) {
             query.setParameter("dateModifiedTo", dateModifiedTo);
         }
 
-        if(!isNullorEmpty(partNumber)) {
+        if (!isNullorEmpty(partNumber)) {
             query.setParameter("partNumber", partNumber);
         }
 
-        if(!isNullorEmpty(productGroup)) {
+        if (!isNullorEmpty(productGroup)) {
             query.setParameter("productGroup", productGroup);
         }
 
-        if(!isNullorEmpty(project)) {
+        if (!isNullorEmpty(project)) {
             query.setParameter("project", project);
         }
 
-        if(!isNullorEmpty(programCode)) {
+        if (!isNullorEmpty(programCode)) {
             query.setParameter("programCode", programCode);
         }
 
-        if(!isNullorEmpty(businessUnit)) {
+        if (!isNullorEmpty(businessUnit)) {
             query.setParameter("businessUnit", businessUnit);
         }
 
-        if(chTypeList != null) {
+        if (chTypeList != null) {
             query.setParameter("chTypeList", chTypeList);
         }
 
@@ -1983,7 +1963,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
     }
 
     public ChType getChType(Session session, String chType, String businessUnit, String rStatus) {
-        if(session == null){
+        if (session == null) {
             session = sessionFactory.getCurrentSession();
         }
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -1993,20 +1973,20 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         predicates.add(builder.equal(root.get("chType"), chType));
-        
-        if(!isNullorEmpty(rStatus)) {
+
+        if (!isNullorEmpty(rStatus)) {
             predicates.add(builder.equal(root.get("RStatus"), rStatus));
 
         } else {
             predicates.add(builder.equal(root.get("RStatus"), "A"));
         }
-        
+
         criteria.orderBy(builder.desc(root.get("typeRev")));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<ChType> chTypeObjects = session.createQuery(criteria).list();
         ChType chTypeObject = null;
-        if(chTypeObjects != null && chTypeObjects.size() > 0) {
+        if (chTypeObjects != null && chTypeObjects.size() > 0) {
             chTypeObject = chTypeObjects.get(0);
         }
         return chTypeObject;
@@ -2050,9 +2030,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.equal(chTypeToCauseRoot.get("causeCode"), causeCodesRoot.get("causeCode")));
         predicates.add(builder.equal(chTypeToCauseRoot.get("businessUnit"), causeCodesRoot.get("businessUnit")));
 
-        criteria
-                .multiselect(chTypeToCauseRoot, causeCodesRoot.get("causeLongDesc"))
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.multiselect(chTypeToCauseRoot, causeCodesRoot.get("causeLongDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         return session.createQuery(criteria).getResultList();
     }
@@ -2071,9 +2049,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.equal(chTypeToCauseRoot.get("causeCode"), causeCodesRoot.get("causeCode")));
         predicates.add(builder.equal(chTypeToCauseRoot.get("businessUnit"), causeCodesRoot.get("businessUnit")));
 
-        criteria
-                .multiselect(chTypeToCauseRoot, causeCodesRoot.get("causeLongDesc"))
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.multiselect(chTypeToCauseRoot, causeCodesRoot.get("causeLongDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         return session.createQuery(criteria).getResultList();
     }
@@ -2096,21 +2072,17 @@ public class ComplaintHandlingDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>(2);
         predicates.add(builder.equal(chTypeToApprovalGroupRoot.get("chType"), chType));
         predicates.add(builder.in(chTypeToApprovalGroupRoot.get("businessUnit")).value(businessUnitList));
-        predicates.add(builder.equal(
-                chTypeToApprovalGroupRoot.get("groupId"), apprGroupsRoot.get("approvalGroup")));
-        predicates.add(builder.equal(
-                chTypeToApprovalGroupRoot.get("businessUnit"), apprGroupsRoot.get("businessUnit")));
+        predicates.add(builder.equal(chTypeToApprovalGroupRoot.get("groupId"), apprGroupsRoot.get("approvalGroup")));
+        predicates.add(builder.equal(chTypeToApprovalGroupRoot.get("businessUnit"), apprGroupsRoot.get("businessUnit")));
 
-        criteria
-                .multiselect(chTypeToApprovalGroupRoot, apprGroupsRoot.get("groupName"))
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.multiselect(chTypeToApprovalGroupRoot, apprGroupsRoot.get("groupName")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         return session.createQuery(criteria).getResultList();
 
     }
 
-    public List<ChTypeToApprovalGroupDTO> getChTypeToApprovalGroupList(
-            String chType, List<String> approvalGroupList, List<String> businessUnitList) {
+    public List<ChTypeToApprovalGroupDTO> getChTypeToApprovalGroupList(String chType, List<String> approvalGroupList,
+                                                                       List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChTypeToApprovalGroupDTO> criteria = builder.createQuery(ChTypeToApprovalGroupDTO.class);
@@ -2121,14 +2093,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.equal(chTypeToApprovalGroupRoot.get("chType"), chType));
         predicates.add(builder.in(chTypeToApprovalGroupRoot.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.in(chTypeToApprovalGroupRoot.get("groupId")).value(approvalGroupList));
-        predicates.add(builder.equal(
-                chTypeToApprovalGroupRoot.get("groupId"), apprGroupsRoot.get("approvalGroup")));
-        predicates.add(builder.equal(
-                chTypeToApprovalGroupRoot.get("businessUnit"), apprGroupsRoot.get("businessUnit")));
+        predicates.add(builder.equal(chTypeToApprovalGroupRoot.get("groupId"), apprGroupsRoot.get("approvalGroup")));
+        predicates.add(builder.equal(chTypeToApprovalGroupRoot.get("businessUnit"), apprGroupsRoot.get("businessUnit")));
 
-        criteria
-                .multiselect(chTypeToApprovalGroupRoot, apprGroupsRoot.get("groupName"))
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.multiselect(chTypeToApprovalGroupRoot, apprGroupsRoot.get("groupName")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         return session.createQuery(criteria).getResultList();
     }
@@ -2151,14 +2119,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>(2);
         predicates.add(builder.equal(chTypeToComplaintRoot.get("chType"), chType));
         predicates.add(builder.in(chTypeToComplaintRoot.get("businessUnit")).value(businessUnitList));
-        predicates.add(builder.equal(
-                chTypeToComplaintRoot.get("complaintCode"), complaintCodeRoot.get("complaintCode")));
-        predicates.add(builder.equal(
-                chTypeToComplaintRoot.get("businessUnit"), complaintCodeRoot.get("businessUnit")));
+        predicates.add(builder.equal(chTypeToComplaintRoot.get("complaintCode"), complaintCodeRoot.get("complaintCode")));
+        predicates.add(builder.equal(chTypeToComplaintRoot.get("businessUnit"), complaintCodeRoot.get("businessUnit")));
 
-        criteria
-                .multiselect(chTypeToComplaintRoot, complaintCodeRoot.get("complaintDesc"))
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.multiselect(chTypeToComplaintRoot, complaintCodeRoot.get("complaintDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         return session.createQuery(criteria).getResultList();
     }
@@ -2174,14 +2138,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.equal(chTypeToComplaintRoot.get("chType"), chType));
         predicates.add(builder.in(chTypeToComplaintRoot.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.in(chTypeToComplaintRoot.get("complaintCode")).value(complaintCodeList));
-        predicates.add(builder.equal(
-                chTypeToComplaintRoot.get("complaintCode"), complaintCodeRoot.get("complaintCode")));
-        predicates.add(builder.equal(
-                chTypeToComplaintRoot.get("businessUnit"), complaintCodeRoot.get("businessUnit")));
+        predicates.add(builder.equal(chTypeToComplaintRoot.get("complaintCode"), complaintCodeRoot.get("complaintCode")));
+        predicates.add(builder.equal(chTypeToComplaintRoot.get("businessUnit"), complaintCodeRoot.get("businessUnit")));
 
-        criteria
-                .multiselect(chTypeToComplaintRoot, complaintCodeRoot.get("complaintDesc"))
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.multiselect(chTypeToComplaintRoot, complaintCodeRoot.get("complaintDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         return session.createQuery(criteria).getResultList();
     }
@@ -2207,9 +2167,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.equal(chTypeToSourceRoot.get("sourceCode"), sourceCodeRoot.get("sourceCode")));
         predicates.add(builder.equal(chTypeToSourceRoot.get("businessUnit"), sourceCodeRoot.get("businessUnit")));
 
-        criteria
-                .multiselect(chTypeToSourceRoot, sourceCodeRoot.get("sourceDesc"))
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.multiselect(chTypeToSourceRoot, sourceCodeRoot.get("sourceDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         return session.createQuery(criteria).getResultList();
     }
@@ -2228,9 +2186,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.equal(chTypeToSourceRoot.get("sourceCode"), sourceCodeRoot.get("sourceCode")));
         predicates.add(builder.equal(chTypeToSourceRoot.get("businessUnit"), sourceCodeRoot.get("businessUnit")));
 
-        criteria
-                .multiselect(chTypeToSourceRoot, sourceCodeRoot.get("sourceDesc"))
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.multiselect(chTypeToSourceRoot, sourceCodeRoot.get("sourceDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         return session.createQuery(criteria).getResultList();
     }
@@ -2256,9 +2212,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.equal(chTypeToProgramRoot.get("programCode"), programCodeRoot.get("programCode")));
         predicates.add(builder.equal(chTypeToProgramRoot.get("businessUnit"), programCodeRoot.get("businessUnit")));
 
-        criteria
-                .multiselect(chTypeToProgramRoot, programCodeRoot.get("programDesc"))
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.multiselect(chTypeToProgramRoot, programCodeRoot.get("programDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         return session.createQuery(criteria).getResultList();
     }
@@ -2277,9 +2231,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.equal(chTypeToProgramRoot.get("programCode"), programCodeRoot.get("programCode")));
         predicates.add(builder.equal(chTypeToProgramRoot.get("businessUnit"), programCodeRoot.get("businessUnit")));
 
-        criteria
-                .multiselect(chTypeToProgramRoot, programCodeRoot.get("programDesc"))
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.multiselect(chTypeToProgramRoot, programCodeRoot.get("programDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         return session.createQuery(criteria).getResultList();
     }
@@ -2302,14 +2254,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>(2);
         predicates.add(builder.equal(chTypeToProductGroupRoot.get("chType"), chType));
         predicates.add(builder.in(chTypeToProductGroupRoot.get("businessUnit")).value(businessUnitList));
-        predicates.add(builder.equal(
-                chTypeToProductGroupRoot.get("productGroup"), productGroupRoot.get("productGroup")));
-        predicates.add(builder.equal(
-                chTypeToProductGroupRoot.get("businessUnit"), productGroupRoot.get("businessUnit")));
+        predicates.add(builder.equal(chTypeToProductGroupRoot.get("productGroup"), productGroupRoot.get("productGroup")));
+        predicates.add(builder.equal(chTypeToProductGroupRoot.get("businessUnit"), productGroupRoot.get("businessUnit")));
 
-        criteria
-                .multiselect(chTypeToProductGroupRoot, productGroupRoot.get("productGroupDesc"))
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.multiselect(chTypeToProductGroupRoot, productGroupRoot.get("productGroupDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         return session.createQuery(criteria).getResultList();
     }
@@ -2325,14 +2273,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.equal(chTypeToProductGroupRoot.get("chType"), chType));
         predicates.add(builder.in(chTypeToProductGroupRoot.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.in(chTypeToProductGroupRoot.get("productGroup")).value(productGroupList));
-        predicates.add(builder.equal(
-                chTypeToProductGroupRoot.get("productGroup"), productGroupRoot.get("productGroup")));
-        predicates.add(builder.equal(
-                chTypeToProductGroupRoot.get("businessUnit"), productGroupRoot.get("businessUnit")));
+        predicates.add(builder.equal(chTypeToProductGroupRoot.get("productGroup"), productGroupRoot.get("productGroup")));
+        predicates.add(builder.equal(chTypeToProductGroupRoot.get("businessUnit"), productGroupRoot.get("businessUnit")));
 
-        criteria
-                .multiselect(chTypeToProductGroupRoot, productGroupRoot.get("productGroupDesc"))
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.multiselect(chTypeToProductGroupRoot, productGroupRoot.get("productGroupDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         return session.createQuery(criteria).getResultList();
     }
@@ -2355,19 +2299,17 @@ public class ComplaintHandlingDAO extends BaseDAO {
         List<Predicate> predicates = new ArrayList<>(2);
         predicates.add(builder.equal(chTypeToProductSubgroupRoot.get("chType"), chType));
         predicates.add(builder.in(chTypeToProductSubgroupRoot.get("businessUnit")).value(businessUnitList));
-        predicates.add(builder.equal(
-                chTypeToProductSubgroupRoot.get("productSubgroup"), productSubgroupRoot.get("productSubgroup")));
-        predicates.add(builder.equal(
-                chTypeToProductSubgroupRoot.get("businessUnit"), productSubgroupRoot.get("businessUnit")));
+        predicates.add(builder.equal(chTypeToProductSubgroupRoot.get("productSubgroup"), productSubgroupRoot.get("productSubgroup")));
+        predicates.add(builder.equal(chTypeToProductSubgroupRoot.get("businessUnit"), productSubgroupRoot.get(
+                "businessUnit")));
 
-        criteria
-                .multiselect(chTypeToProductSubgroupRoot, productSubgroupRoot.get("productSubgroupDesc"))
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.multiselect(chTypeToProductSubgroupRoot, productSubgroupRoot.get("productSubgroupDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         return session.createQuery(criteria).getResultList();
     }
 
-    public List<ChTypeToProductSubgroupDTO> getChTypeToProductSubgroupList(String chType, List<String> productSubgroupList, List<String> businessUnitList) {
+    public List<ChTypeToProductSubgroupDTO> getChTypeToProductSubgroupList(String chType, List<String> productSubgroupList,
+                                                                           List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChTypeToProductSubgroupDTO> criteria = builder.createQuery(ChTypeToProductSubgroupDTO.class);
@@ -2378,14 +2320,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
         predicates.add(builder.equal(chTypeToProductSubgroupRoot.get("chType"), chType));
         predicates.add(builder.in(chTypeToProductSubgroupRoot.get("businessUnit")).value(businessUnitList));
         predicates.add(builder.in(chTypeToProductSubgroupRoot.get("productSubgroup")).value(productSubgroupList));
-        predicates.add(builder.equal(
-                chTypeToProductSubgroupRoot.get("productSubgroup"), productSubgroupRoot.get("productSubgroup")));
-        predicates.add(builder.equal(
-                chTypeToProductSubgroupRoot.get("businessUnit"), productSubgroupRoot.get("businessUnit")));
+        predicates.add(builder.equal(chTypeToProductSubgroupRoot.get("productSubgroup"), productSubgroupRoot.get("productSubgroup")));
+        predicates.add(builder.equal(chTypeToProductSubgroupRoot.get("businessUnit"), productSubgroupRoot.get("businessUnit")));
 
-        criteria
-                .multiselect(chTypeToProductSubgroupRoot, productSubgroupRoot.get("productSubgroupDesc"))
-                .where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        criteria.multiselect(chTypeToProductSubgroupRoot, productSubgroupRoot.get("productSubgroupDesc")).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
         return session.createQuery(criteria).getResultList();
     }
@@ -2405,10 +2343,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
         List<GApprGroups> approvals = queryList(GApprGroups.class, conditions);
 
-        Set<String> apprSet = approvals
-                .stream()
-                .map(approval -> approval.getApprovalGroup())
-                .collect(Collectors.toSet());
+        Set<String> apprSet = approvals.stream().map(approval -> approval.getApprovalGroup()).collect(Collectors.toSet());
 
         Set<String> personSet = getLoginidSet(assigneePersonOrApprGroups, businessUnit);
 
@@ -2430,10 +2365,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "loginid", loginids));
 
         List<AcIdsBum> persons = queryList(AcIdsBum.class, conditions);
-        return persons
-                .stream()
-                .map(p -> p.getLoginid())
-                .collect(Collectors.toSet());
+        return persons.stream().map(p -> p.getLoginid()).collect(Collectors.toSet());
     }
 
     public List<ChTypeRptTypeRel> getChTypeToProcessReportTypeList(String chType, List<String> businessUnitList) {
@@ -2460,7 +2392,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
     public void deleteChTypeToProcessReportType(ChTypeRptTypeRel chTypeRptTypeRel) {
         deleteObject(chTypeRptTypeRel);
     }
-    
+
     public Boolean saveChAppr(ChAppr chAppr) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -2474,8 +2406,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
             cr.add(Restrictions.eq("presp", chAppr.getPresp()));
             //had to add pk because you can reject and have multiple if the same ncsn and presp now
             cr.add(Restrictions.eq("chApprPk", chAppr.getChApprPk()));
-            ChAppr result = (ChAppr)cr.uniqueResult();
-            if(result != null) {
+            ChAppr result = (ChAppr) cr.uniqueResult();
+            if (result != null) {
                 session.flush();
                 session.clear();
                 chAppr.setChApprPk(result.getChApprPk());
@@ -2485,7 +2417,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             session.close();
             isSuccess = true;
         } catch (Exception e) {
-            if(tx != null) {
+            if (tx != null) {
                 tx.rollback();
             }
             session.close();
@@ -2494,7 +2426,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
         return isSuccess;
     }
-    
+
     public List<ProcessAgentEscalationChDTO> getChIdentificationRecordsOfMaximumActionDate(String chStatus, String businessUnit) {
         StringBuilder sql = new StringBuilder();
         sql.append(" SELECT CI.CH_IDENTIFICATION_PK, \n");
@@ -2516,13 +2448,13 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append("        AND CIA.ACTION_DATE = ( SELECT MAX(B.ACTION_DATE) FROM CH_AGING B \n");
         sql.append("                    WHERE CIA.CHSN = B.CHSN AND CIA.BUSINESS_UNIT = B.BUSINESS_UNIT ) \n");
         sql.append(" WHERE CI.CH_STATUS = :chStatus AND CI.BUSINESS_UNIT = :businessUnit \n");
-        
+
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        
+
         query.setParameter("chStatus", chStatus);
         query.setParameter("businessUnit", businessUnit);
-        
+
         List<Object[]> queryList = query.list();
         List<ProcessAgentEscalationChDTO> response = new ArrayList<>();
         queryList.forEach((element) -> {
@@ -2531,7 +2463,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         });
         return response;
     }
-    
+
     public ChIdentification getChEscalationRecord(String chNumber, String chStatus, String businessUnit) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
@@ -2541,7 +2473,9 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return response;
     }
 
-    public List<ChListingResultDTO> getChListingResults(String bu, List<String> buList, String assignedTo, String department, String chnumber, List<String> chTypeList, String customer, Date dateFrom, Date dateTo, String groupBy, String partNumber, List<String> statusList, StringBuilder sb) {
+    public List<ChListingResultDTO> getChListingResults(String bu, List<String> buList, String assignedTo, String department, String chnumber, List<String> chTypeList,
+                                                        String customer, Date dateFrom, Date dateTo, String groupBy,
+                                                        String partNumber, List<String> statusList, StringBuilder sb) {
         StringBuilder sql = sb;
         if (sb == null) {
             sql = new StringBuilder(512);
@@ -2560,10 +2494,14 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append("CH_IDENTIFICATION.CH_TYPE, \n");
         sql.append("CH_TYPE.TYPE_DESC \n");
         sql.append("FROM CH_IDENTIFICATION \n");
-        sql.append("LEFT JOIN CH_PRODUCT ON  (CH_IDENTIFICATION.CHSN=CH_PRODUCT.CHSN) AND (CH_IDENTIFICATION.BUSINESS_UNIT=CH_PRODUCT.BUSINESS_UNIT) \n");
-        sql.append("LEFT JOIN G_ITEM_MASTER ON  (CH_PRODUCT.PART_NUMBER=G_ITEM_MASTER.PART_NUMBER) AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:busUnitList)) \n");
-        sql.append("LEFT JOIN CH_TYPE ON  (CH_IDENTIFICATION.CH_TYPE=CH_TYPE.CH_TYPE) AND (CH_TYPE.TYPE_REV=CH_IDENTIFICATION.CH_TYPE_REV) AND (CH_IDENTIFICATION.BUSINESS_UNIT=CH_TYPE.BUSINESS_UNIT) \n");
-        sql.append("LEFT JOIN G_CUSTOMER ON  (CH_IDENTIFICATION.CUSTOMER_NUMBER=G_CUSTOMER.CUSTOMER_NUMBER) AND (G_CUSTOMER.BUSINESS_UNIT IN (:busUnitList)) \n");
+        sql.append(
+                "LEFT JOIN CH_PRODUCT ON  (CH_IDENTIFICATION.CHSN=CH_PRODUCT.CHSN) AND (CH_IDENTIFICATION.BUSINESS_UNIT=CH_PRODUCT.BUSINESS_UNIT) \n");
+        sql.append(
+                "LEFT JOIN G_ITEM_MASTER ON  (CH_PRODUCT.PART_NUMBER=G_ITEM_MASTER.PART_NUMBER) AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:busUnitList)) \n");
+        sql.append(
+                "LEFT JOIN CH_TYPE ON  (CH_IDENTIFICATION.CH_TYPE=CH_TYPE.CH_TYPE) AND (CH_TYPE.TYPE_REV=CH_IDENTIFICATION.CH_TYPE_REV) AND (CH_IDENTIFICATION.BUSINESS_UNIT=CH_TYPE.BUSINESS_UNIT) \n");
+        sql.append(
+                "LEFT JOIN G_CUSTOMER ON  (CH_IDENTIFICATION.CUSTOMER_NUMBER=G_CUSTOMER.CUSTOMER_NUMBER) AND (G_CUSTOMER.BUSINESS_UNIT IN (:busUnitList)) \n");
         sql.append("WHERE CH_IDENTIFICATION.BUSINESS_UNIT = :busUnit \n");
         if (dateFrom != null) {
             sql.append("AND  (CH_IDENTIFICATION.CH_DATE_CREAT >= :dateFrom) \n");
@@ -2572,7 +2510,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             sql.append("AND (CH_IDENTIFICATION.CH_DATE_CREAT < :dateTo) \n");
         }
         sql.append("AND  (CH_IDENTIFICATION.CH_TYPE in (:chTypeList)) \n");
-        if  (statusList != null && !statusList.isEmpty()) {
+        if (statusList != null && !statusList.isEmpty()) {
             sql.append("AND  (CH_IDENTIFICATION.CH_STATUS in (:chStatusList)) \n");
         }
         if (StringUtils.isNotEmpty(partNumber)) {
@@ -2585,12 +2523,13 @@ public class ComplaintHandlingDAO extends BaseDAO {
             sql.append("AND (CH_IDENTIFICATION.CH_WHO_RESP = :assignedTo) \n");
         }
         if (StringUtils.isNotEmpty(department)) {
-            sql.append("AND (CH_IDENTIFICATION.CH_WHO_RESP IN (SELECT LOGINID FROM AC_IDS_BUM WHERE AC_IDS_BUM.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT AND AC_IDS_BUM.DEPT_NUM = :assigneeDept) ) \n");
+            sql.append(
+                    "AND (CH_IDENTIFICATION.CH_WHO_RESP IN (SELECT LOGINID FROM AC_IDS_BUM WHERE AC_IDS_BUM.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT AND AC_IDS_BUM.DEPT_NUM = :assigneeDept) ) \n");
         }
         if (StringUtils.isNotEmpty(customer)) {
             sql.append("AND (CH_IDENTIFICATION.CUSTOMER_NUMBER = :customer) \n");
         }
-        switch(groupBy) {
+        switch (groupBy) {
             case "chType":
                 sql.append("ORDER BY CH_IDENTIFICATION.CH_TYPE, ");
                 break;
@@ -2618,7 +2557,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         if (dateTo != null) {
             query.setParameter("dateTo", dateTo);
         }
-        if  (statusList != null && !statusList.isEmpty()) {
+        if (statusList != null && !statusList.isEmpty()) {
             query.setParameterList("chStatusList", statusList);
         }
         if (StringUtils.isNotEmpty(partNumber)) {
@@ -2654,6 +2593,143 @@ public class ComplaintHandlingDAO extends BaseDAO {
             dto.setCustomerName((String) item[9]);
             dto.setChType((String) item[10]);
             dto.setTypeDesc((String) item[11]);
+
+            response.add(dto);
+        }
+
+        return response;
+    }
+
+    public List<ChToCAResultDTO> getChToCaListingResults(String busUnit, String chnumber, String location, List<String> chTypeList, StringBuilder sb) {
+        StringBuilder sql = sb;
+        if (sb == null) {
+            sql = new StringBuilder(512);
+        }
+
+        sql.append("SELECT CH_IDENTIFICATION.CHNUMBER, \n");
+        sql.append("CORRECT.CANUMBER, \n");
+        sql.append("CORRECT.CA_STATUS, \n");
+        sql.append("CORRECT.CA_SUMMARY, \n");
+        sql.append("CH_IDENTIFICATION.CH_DATE_CREAT, \n");
+        sql.append("CH_IDENTIFICATION.CH_WHO_RESP \n");
+        sql.append("FROM  CH_IDENTIFICATION \n");
+        sql.append("INNER JOIN CH_PRODUCT ON CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN AND CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT \n");
+        if (StringUtils.isNotEmpty(location)) {
+            sql.append("INNER JOIN CH_EVALUATION_MED ON CH_IDENTIFICATION.CHSN = CH_EVALUATION_MED.CHSN ");
+            sql.append("AND CH_IDENTIFICATION.BUSINESS_UNIT = CH_EVALUATION_MED.BUSINESS_UNIT \n");
+        }
+        sql.append("INNER JOIN CORRECT ON CH_PRODUCT.CASN = CORRECT.CASN AND CH_PRODUCT.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+        sql.append("WHERE CH_IDENTIFICATION.BUSINESS_UNIT = :busUnit \n");
+        if (chTypeList != null && !chTypeList.isEmpty()) {
+            sql.append("AND CH_IDENTIFICATION.CH_TYPE IN (:chTypeList) \n");
+        }
+        if (StringUtils.isNotEmpty(location)) {
+            sql.append("AND CH_EVALUATION_MED.CH_LOCATION = :location \n");
+        }
+        if (StringUtils.isNotEmpty(chnumber)) {
+            sql.append("AND CH_IDENTIFICATION.CHNUMBER = :chnumber \n");
+        }
+        sql.append("ORDER BY CH_IDENTIFICATION.CHSN ASC \n");
+
+        logger.debug(sql.toString());
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("busUnit", busUnit);
+        if (chTypeList != null && !chTypeList.isEmpty()) {
+            query.setParameterList("chTypeList", chTypeList);
+        }
+        if (StringUtils.isNotEmpty(location)) {
+            query.setParameter("location", location);
+        }
+        if (StringUtils.isNotEmpty(chnumber)) {
+            query.setParameter("chnumber", chnumber);
+        }
+
+        List<Object[]> queryResponse = query.list();
+        List<ChToCAResultDTO> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            ChToCAResultDTO dto = new ChToCAResultDTO();
+
+            dto.setChnumber((String) item[0]);
+            dto.setCanumber((String) item[1]);
+            dto.setCaStatus((String) item[2]);
+            dto.setCaSummary((String) item[3]);
+            dto.setDateCreate((Date) item[4]);
+            dto.setWhoResp((String) item[5]);
+
+            response.add(dto);
+        }
+
+        return response;
+    }
+
+    public List<ChToNcResultDTO> getChToNcListingResults(String busUnit, String chnumber, String location, List<String> chTypeList, StringBuilder sb) {
+        StringBuilder sql = sb;
+        if (sb == null) {
+            sql = new StringBuilder(512);
+        }
+
+        sql.append("SELECT DISTINCT \n");
+        sql.append("CH_IDENTIFICATION.CHSN, \n");
+        sql.append("CH_IDENTIFICATION.CHNUMBER, \n");
+        sql.append("NONCONFORM.NCNUMBER, \n");
+        sql.append("NONCONFORM.NC_QTY_NC, \n");
+        sql.append("NONCONFORM.NC_STATUS, \n");
+        sql.append("NONCONFORM.NC_WHO_RESP, \n");
+        sql.append("NONCONFORM.NC_SUMMARY, \n");
+        sql.append("NONCONFORM.NC_DATE_CREAT \n");
+        sql.append("FROM CH_IDENTIFICATION \n");
+        sql.append("LEFT JOIN  CH_EVALUATION ON (CH_EVALUATION.CHSN = CH_IDENTIFICATION.CHSN) AND (CH_EVALUATION.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN CH_SERIAL_EVALUATION ON (CH_EVALUATION.CHSN = CH_SERIAL_EVALUATION.CHSN) ");
+        sql.append("AND (CH_EVALUATION.BUSINESS_UNIT = CH_SERIAL_EVALUATION.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN NONCONFORM ON (CH_EVALUATION.NCSN = NONCONFORM.NCSN OR CH_SERIAL_EVALUATION.NCSN = NONCONFORM.NCSN) AND NONCONFORM.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT \n");
+        if (StringUtils.isNotEmpty(location)) {
+            sql.append("INNER JOIN CH_EVALUATION_MED ON (CH_IDENTIFICATION.CHSN = CH_EVALUATION_MED.CHSN) ");
+            sql.append("AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_EVALUATION_MED.BUSINESS_UNIT) \n");
+        }
+        sql.append("WHERE CH_IDENTIFICATION.BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND (CH_EVALUATION.NCSN IS NOT NULL OR CH_SERIAL_EVALUATION.NCSN IS NOT NULL) \n");
+        if (chTypeList != null && !chTypeList.isEmpty()) {
+            sql.append("AND CH_IDENTIFICATION.CH_TYPE IN (:chTypeList) \n");
+        }
+        if (StringUtils.isNotEmpty(chnumber)) {
+            sql.append("AND CH_IDENTIFICATION.CHNUMBER = :chnumber \n");
+        }
+        if (StringUtils.isNotEmpty(location)) {
+            sql.append("AND CH_EVALUATION_MED.CH_LOCATION = :location \n");
+        }
+        sql.append("ORDER BY CH_IDENTIFICATION.CHSN ASC ");
+
+        logger.debug(sql.toString());
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("busUnit", busUnit);
+        if (chTypeList != null && !chTypeList.isEmpty()) {
+            query.setParameterList("chTypeList", chTypeList);
+        }
+        if (StringUtils.isNotEmpty(location)) {
+            query.setParameter("location", location);
+        }
+        if (StringUtils.isNotEmpty(chnumber)) {
+            query.setParameter("chnumber", chnumber);
+        }
+
+        List<Object[]> queryResponse = query.list();
+        List<ChToNcResultDTO> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            ChToNcResultDTO dto = new ChToNcResultDTO();
+
+            dto.setChnumber((String) item[1]);
+            dto.setNcnumber((String) item[2]);
+            dto.setNcQtyNc((BigDecimal) item[3]);
+            dto.setNcStatus((String) item[4]);
+            dto.setWhoResp((String) item[5]);
+            dto.setNcSummary((String) item[6]);
+            dto.setDateCreate((Date) item[7]);
 
             response.add(dto);
         }
