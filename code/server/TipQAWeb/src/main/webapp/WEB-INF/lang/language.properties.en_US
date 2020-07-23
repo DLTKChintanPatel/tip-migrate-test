@@ -10207,3 +10207,4 @@ NO_EMAIL = No Email
 EMAIL_NOTIFICATION_OPTION = Email Notification Option
 HIGH_ALERT_EMAIL = High Alert Email
 LOW_ALERT_EMAIL = Low Alert Email
+ALTERNATE_ITEM = Alternate Item

@@ -832,12 +832,13 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgPersonnelBumJob.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgGtCalResult.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgGtCalStdUsed.hbm.xml"/>
-   	<mapping resource="com/tiptech/tipqadatamodel/domain/StgGtTstStation.hbm.xml"/>
+   	    <mapping resource="com/tiptech/tipqadatamodel/domain/StgGtTstStation.hbm.xml"/>
    	    <mapping resource="com/tiptech/tipqadatamodel/domain/SnSpecInstReviewHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrAttachments.hbm.xml"/>
-	<mapping resource="com/tiptech/tipqadatamodel/domain/GAgentServiceToServer.hbm.xml"/>
-      <mapping resource="com/tiptech/tipqadatamodel/domain/SfeWorkOrderGroups.hbm.xml"/>
-      <mapping resource="com/tiptech/tipqadatamodel/domain/SfeWorkOrderGroupsHist.hbm.xml"/>
-	<mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardConfig.hbm.xml"/>
+	    <mapping resource="com/tiptech/tipqadatamodel/domain/GAgentServiceToServer.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SfeWorkOrderGroups.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SfeWorkOrderGroupsHist.hbm.xml"/>
+	    <mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardConfig.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/StgAltItem.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>
