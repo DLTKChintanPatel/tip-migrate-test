@@ -1,4 +1,4 @@
-// LINT_TAG 2BFFEC1F31C3CFD887A076AD0CBA9D3E59CEC3D51AAA4BB1FF8A952DB275F892
+// LINT_TAG A993603ECC2F26E4B58E8CE8E1D05E1E18D41116148D7150238D7F03CEBB90D8
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -716,6 +716,33 @@ public final class EnumTypes {
         private final String value;
 
         private RECEIVER_TRANSACTION_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum DEFAULT_NOTIFICATION_TEMPLATE {
+        DASHBOARD("Default <Type> Alert Notification");
+        private final String value;
+
+        private DEFAULT_NOTIFICATION_TEMPLATE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum DASHBO_NOTIFICATION_TYPE {
+        HIGH("High"),
+        LOW("Low");
+        private final String value;
+
+        private DASHBO_NOTIFICATION_TYPE(String value) {
             this.value = value;
         }
 
