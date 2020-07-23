@@ -1,4 +1,4 @@
-// LINT_TAG CC22DDAE8F6EA6242AA9486ADB4CBE3231B9420B57E830D50120FBA09DE317AB
+// LINT_TAG 981C85E63728996649EFBAE82BB872E6A7802F9F94CE466203012F86127E1A8C
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1187,7 +1187,8 @@ class SfeListController extends ShopFloorExecutionController {
                 let firstCondition = toBeSelected.availableQuantity > 0;
                 let secondCondition = this.domain.selectedGroupOperationListRows[0].operationCode == toBeSelected.operationCode;
                 let thirdCondition = !workOrders.includes(toBeSelected.workOrder);
-                canSelect = firstCondition && secondCondition && thirdCondition;
+                canSelect = firstCondition && secondCondition
+                    && thirdCondition && this.domain.selectedGroupOperationListRows[0].availableQuantity > 0;
             }
         }
         return canSelect;
