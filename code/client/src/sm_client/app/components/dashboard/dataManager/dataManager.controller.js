@@ -1,4 +1,4 @@
-// LINT_TAG CC5EF8B55EA24440528DF1E13C91530B07C6FF9FD6A1C8BFC13DE44CEC76C24D
+// LINT_TAG A771B0AE162889DCC6165C315882E67A485A30F160F9D3E6906FCC9ACB2857C7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -7,6 +7,7 @@ import { gridOption } from '../../grid/grid.controller';
 import controller from '../../../app.controller';
 import lodash from 'lodash';
 import queryBuild from '../../supplierManagement/purchasingDetail/queryBuild/queryBuild';
+import { openNotificationTemplateFindForm } from "../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller";
 const REST = new WeakMap();
 
 class DataManagerController extends ComponentController {
@@ -239,6 +240,7 @@ class DataManagerController extends ComponentController {
                 var recordDetails = data.data;
                 var self = this;
                 if (recordDetails) {
+                    this.setNotificationTemplateValue(self, recordDetails);
                     if (recordDetails.isDefined === "T" && recordDetails.queryType) {
                         this.fetchOperatorsForQueryType(recordDetails.queryType).then( res => {
                             self.fieldsForQueryType = res.data.fields;
@@ -630,9 +632,20 @@ class DataManagerController extends ComponentController {
     }
 
     addDataset() {
-        this.lastClickedCell = null;
-        this.initAddDataSet();
-        angular.element('#AddDataSetModal').modal('show');
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataManagerService.getDefaultEmailTemplate(params).then(data => {
+            if (data.message) {
+                let warningMessage = this.getVariMessage(result.data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.lastClickedCell = null;
+                this.initAddDataSet();
+                this.setNotificationTemplateValue(this, data);
+                angular.element('#AddDataSetModal').modal('show');
+            }
+        });
     }
 
     saveUpdateDataSet() {
@@ -672,6 +685,8 @@ class DataManagerController extends ComponentController {
         dataToBeSaved.trendHigh = this.addDataSet.trendHigh;
         dataToBeSaved.pointsToSave = this.addDataSet.pointsToSave;
         dataToBeSaved.pointsToPlot = this.addDataSet.pointsToPlot;
+        dataToBeSaved.highAlertNotiTemplatePk = this.addDataSet.highAlertNotiTemplatePk;
+        dataToBeSaved.lowAlertNotiTemplatePk = this.addDataSet.lowAlertNotiTemplatePk;
 
         if (this.isFreeFormDataset) {
             dataToBeSaved.sqlQuery = this.getFreeFormQuery();
@@ -1417,6 +1432,30 @@ class DataManagerController extends ComponentController {
                 this.messageDialogBoxService.show(successMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
+    }
+
+    openNotificationTemplateFindForm(isFromHigh) {
+        this.isFromHigh = isFromHigh;
+        openNotificationTemplateFindForm(this, 'DASHBO');
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            if ( this.isFromHigh) {
+                this.addDataSet.highAlertNotiTemplate = template.description;
+                this.addDataSet.highAlertNotiTemplatePk = template.gNotificationTemplatePk;
+            } else {
+                this.addDataSet.lowAlertNotiTemplate = template.description;
+                this.addDataSet.lowAlertNotiTemplatePk = template.gNotificationTemplatePk;
+            }
+        }
+    }
+
+    setNotificationTemplateValue(self, data) {
+        self.addDataSet.highAlertNotiTemplate = data.highAlertNotiTemplate;
+        self.addDataSet.highAlertNotiTemplatePk = data.highAlertNotiTemplatePk;
+        self.addDataSet.lowAlertNotiTemplate = data.lowAlertNotiTemplate;
+        self.addDataSet.lowAlertNotiTemplatePk = data.lowAlertNotiTemplatePk;
     }
 }
 export default DataManagerController;
