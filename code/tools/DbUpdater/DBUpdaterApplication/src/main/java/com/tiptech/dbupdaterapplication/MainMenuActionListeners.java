@@ -42,28 +42,32 @@ public class MainMenuActionListeners implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        switch (e.getActionCommand().toLowerCase()) {
-            case "create":
-                new CreateNewDatabase(mainMenu);
-                break;
-            case "update":
-                processUpdateDatabase();
-                break;
-            case "connect":
-                try {
-                    new ConnectToDatabase(mainMenu);
-                } catch (Throwable ex) {
-                    Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
-                }
-                break;
-            case "license":
-                processApplyLicense();
-                break;
-            case "compare":
-                processCompareDatabase();
-                break;
-            default:
-                break;
+        String actionCommand = e.getActionCommand().toLowerCase();
+        Boolean hasTipQADirectory = checkTipQADirectory(actionCommand);
+        if (hasTipQADirectory) {
+            switch (actionCommand) {
+                case "create":
+                    new CreateNewDatabase(mainMenu);
+                    break;
+                case "update":
+                    processUpdateDatabase();
+                    break;
+                case "connect":
+                    try {
+                        new ConnectToDatabase(mainMenu);
+                    } catch (Throwable ex) {
+                        Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                    break;
+                case "license":
+                    processApplyLicense();
+                    break;
+                case "compare":
+                    processCompareDatabase();
+                    break;
+                default:
+                    break;
+            }
         }
     }
 
@@ -753,5 +757,26 @@ public class MainMenuActionListeners implements ActionListener {
 
     private String updateLicenseContentForOracle(String sql){
         return "BEGIN " + sql + " END;";
+    }
+
+    private boolean checkTipQADirectory(String action) {
+        if (action.equals("create") || action.equals("update") || action.equals("compare")) {
+            String dbScripts = Settings.directory
+                    + File.separator
+                    + "WEB-INF"
+                    + File.separator
+                    + "database_scripts";
+
+            File dbUpdaterFolder = new File(dbScripts);
+            if(!dbUpdaterFolder.exists()) {
+                JOptionPane.showMessageDialog(mainMenu,
+                        "TipQA directory is not set. Check Manual Install checkbox and choose the TipQAWeb directory.",
+                        "Error",
+                        JOptionPane.ERROR_MESSAGE);
+
+                return false;
+            }
+        }
+        return true;
     }
 }

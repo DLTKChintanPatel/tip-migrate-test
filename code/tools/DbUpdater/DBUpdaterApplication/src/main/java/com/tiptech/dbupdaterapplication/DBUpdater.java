@@ -5,6 +5,7 @@
  */
 package com.tiptech.dbupdaterapplication;
 
+
 /**
  *
  * @author toha
@@ -12,13 +13,7 @@ package com.tiptech.dbupdaterapplication;
 public class DBUpdater {
      public static void main(String[] args) {
          try {
-            String directory = Utils.getDirectory();
-            if(directory.isEmpty()) {
-                new ChooseDirectory();
-            } else {
-                Settings.directory = directory;
-                new MainMenu();
-            }
+             new ChooseDirectory();
         }catch(Exception ex) {
             ex.printStackTrace();
         } 

@@ -1,17 +1,12 @@
 // LINT_TAG A134861F72526C1C4E14491C1778656944EC3947515B39D29C485C3154C1CA69
 package com.tiptech.dbupdaterapplication;
 
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JOptionPane;
-import javax.swing.JPanel;
-import javax.swing.JProgressBar;
-import javax.swing.JTextField;
+import javax.swing.*;
 import java.awt.Cursor;
 import java.awt.Font;
 import java.awt.TextArea;
+import java.awt.event.ItemEvent;
+import java.awt.event.ItemListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
@@ -28,6 +23,7 @@ public class MainMenu extends JFrame {
     private JButton compareDatabaseButton;
     private JButton  applyLicenceButton;
     private JButton createNewDatabaseButton;
+    private JCheckBox manualInstallCheckBox;
     private TextArea logs;
     private MainMenuActionListeners actionListeners;
     static JProgressBar progressBar;
@@ -95,39 +91,67 @@ public class MainMenu extends JFrame {
         directoryLabel.setBounds(5,60,100,20);
         leftPanel.add(directoryLabel);
 
-        directory = new JTextField(Settings.directory);
+        manualInstallCheckBox = new JCheckBox("Manual Install");
+        manualInstallCheckBox.setBounds(5,90,150,20);
+        manualInstallCheckBox.addItemListener(new ItemListener(){
+            @Override
+            public void itemStateChanged(ItemEvent e) {
+                if(e.getStateChange() == ItemEvent.SELECTED){
+                    directory.setEnabled(true);
+                    directory.setText(Settings.directory);
+                }
+                else if(e.getStateChange() == ItemEvent.DESELECTED){
+                    directory.setEnabled(false);
+                    directory.setText("");
+                }
+
+                validate();
+                repaint();
+            }
+        });
+        leftPanel.add(manualInstallCheckBox);
+
+        directory = new JTextField();
         directory.setEditable(false);
         directory.setBounds(100,60,350,25);
         directory.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        directory.setEnabled(false);
+        if (manualInstallCheckBox.isSelected()) {
+            directory.setText(Settings.directory);
+        }
         directory.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
+                if (!manualInstallCheckBox.isSelected()) {
+                    return;
+                }
                 super.mouseClicked(e);
                 String folderPath = Utils.selectDirectory(directory.getText());
-                
-                String dbScripts = folderPath
-                        +File.separator
-                        +"WEB-INF"
-                        +File.separator
-                        +"database_scripts";
-                
-                File dbUpdaterFolder = new File(dbScripts);
-                if(!dbUpdaterFolder.exists()) {
-                   System.out.println(dbScripts);
-                   
-                   //@TODO Show an error
-                   directory.setText("");
-                   JOptionPane.showMessageDialog(that,
+                if (!folderPath.isEmpty()) {
+                    String dbScripts = folderPath
+                            +File.separator
+                            +"WEB-INF"
+                            +File.separator
+                            +"database_scripts";
+
+                    File dbUpdaterFolder = new File(dbScripts);
+                    if(!dbUpdaterFolder.exists()) {
+                        System.out.println(dbScripts);
+
+                        //@TODO Show an error
+                        directory.setText("");
+                        JOptionPane.showMessageDialog(that,
                                 "Please select a valid application directory",
                                 "Error",
                                 JOptionPane.ERROR_MESSAGE);
-                   
-                }
-                else{
-                    directory.setText(folderPath);
-                    Settings.directory = folderPath;
-                    Utils.saveDirectory(folderPath);
-                    checkVersion();
+
+                    }
+                    else{
+                        directory.setText(folderPath);
+                        Settings.directory = folderPath;
+                        Utils.saveDirectory(folderPath);
+                        checkVersion();
+                    }
                 }
             }
         });
@@ -135,7 +159,7 @@ public class MainMenu extends JFrame {
         leftPanel.add(directory);
 
         logs = new TextArea();
-        logs.setBounds(5,90,445,430);
+        logs.setBounds(5,120,445,400);
         logs.setEditable(false);
         progressBar = new JProgressBar(0, 100);
         progressBar.setValue(0);
