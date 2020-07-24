@@ -1,4 +1,4 @@
-// LINT_TAG 6F3C0E7DA193197513E5BA5401EDBBE213990EBEEC35173339F12873B75066C6
+// LINT_TAG 585234C799489DAC971246AA8301FC768541410AC5F7125A06732AADDE40FC42
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -112,14 +112,6 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 let elementSpec = {};
                 elementSpec.elementId = this.customDataCaptureView[i].elementId;
                 elementSpec.isRequired = this.customDataCaptureView[i].isRequired ? "T" : "F";
-                if (this.customDataCaptureView[i].elementType == 'recordAsset') {
-                    elementSpec.elementSpecInputType = this.customDataCaptureView[i].assetInputType;
-                    if (this.customDataCaptureView[i].assetInputType === "assetNumber") {
-                        elementSpec.elementSpecInputValue = this.customDataCaptureView[i].assetNumber;
-                    } else if (this.customDataCaptureView[i].assetInputType === 'assetFamily') {
-                        elementSpec.elementSpecInputValue = this.customDataCaptureView[i].assetFamily;
-                    }
-                }
                 elementSpecData.push(elementSpec);
             }
             if ( this.isDataModified ) {

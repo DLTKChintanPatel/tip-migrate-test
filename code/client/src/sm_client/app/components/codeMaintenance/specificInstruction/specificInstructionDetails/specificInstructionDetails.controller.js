@@ -1,4 +1,4 @@
-// LINT_TAG 4C84CA4D28E38358D677762967089E0436597E36F01A29952AD73BA3AE7343B1
+// LINT_TAG 5B8336FC97397E3EF1E0D0B8C90D4937F473154A2A0E16FC27FAA9E533FBE08
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -721,16 +721,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                     let elementSpecData = {};
                     elementSpecData.elementId = elementId;
                     elementSpecData.isRequired = element.isRequired ? "T" : "F";
-                    if (element.elementType == 'recordAsset') {
-                        let attr = JSON.parse(element.attributes);
-                        if (attr.assetInputType === "assetNumber") {
-                            elementSpecData.elementSpecInputType = 'assetNumber';
-                            elementSpecData.elementSpecInputValue = element.assetNumber;
-                        } else if (attr.assetInputType === 'assetFamily') {
-                            elementSpecData.elementSpecInputType = 'assetFamily';
-                            elementSpecData.elementSpecInputValue = element.assetFamily;
-                        }
-                    }
                     elementList.push(elementSpecData);
                 });
             }
