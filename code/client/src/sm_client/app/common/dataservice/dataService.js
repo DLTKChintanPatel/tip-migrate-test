@@ -1014,6 +1014,10 @@ class DataService {
         return this.doPut('recordLockStatusWithValue', recordLockRequestDto);
     }
 
+    updateRecordLockWithNewSession(params) {
+        return this.doPut("updateRecordLockWithNewSession", params);
+    }
+
     //@RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO unlockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceUnlock(nonconformanceGetRequestDto) {

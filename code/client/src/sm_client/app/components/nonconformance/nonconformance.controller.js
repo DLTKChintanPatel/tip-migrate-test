@@ -407,6 +407,16 @@ class NonconformanceController extends ComponentController {
         });
     }
 
+    fetchRecordLockStatus(ncsn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       ncsn,
+            "moduleCode":   "NC"
+        };
+        return this.dataService.recordLockStatus(params);
+    }
+
     onNotificationArrived(data) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setScreenViewOnly(true);
@@ -416,10 +426,38 @@ class NonconformanceController extends ComponentController {
             this.domain.lockedNcsn = 0;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
-            let message = this.generateRecordLockInfoMessage(data);
-            this.domain.recordLockStatusMessage = angular.copy(message);
-            this.domain.lockedByOther = false;
+            this.handleRecordLockForSameUserOnNotificationArrived(data);
         }
+    }
+
+    handleRecordLockForSameUserOnNotificationArrived(data) {
+        let message = this.generateRecordLockInfoMessage(data);
+        this.domain.recordLockStatusMessage = angular.copy(message);
+        this.fetchRecordLockStatus(data.lockSn)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                } else {
+                    if (this.isLockedByLoggedInUserButInDifferentSession({
+                        isLocked: data.isLocked,
+                        lockedBy: data.lockedBy,
+                        lockedInOtherSession: data.lockedInOtherSession
+                    })) {
+                        this.messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                            .then(() => this.resetEditFlags())
+                        this.setScreenViewOnly(true);
+                        this.domain.lockedByOther = true;
+                        this.domain.lockedNcsn = 0;
+                    } else {
+                        this.domain.lockedByOther = false;
+                    }
+                }
+            });
+    }
+
+    isLockedByLoggedInUserButInDifferentSession({isLocked, lockedBy, lockedInOtherSession} = {}) {
+        return isLocked && lockedBy == this.userData.loginId && lockedInOtherSession === 'T'
     }
 
     saveAndCleanup(request, cleanup) {
@@ -630,6 +668,12 @@ class NonconformanceController extends ComponentController {
 
     saveOrCancelData() {
         return this.isEditingRecord();
+    }
+
+    resetEditFlags() {
+        this.domain.isNcUpdating = false;
+        this.domain.isNcCreating = false;
+        this.domain.isNcCreateInit = false;
     }
 
     cancelChanges() {

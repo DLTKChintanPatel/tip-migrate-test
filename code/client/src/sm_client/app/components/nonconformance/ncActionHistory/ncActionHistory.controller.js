@@ -36,7 +36,7 @@ class NcActionHistoryController extends NonconformanceController {
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (self.notificationService) {
-                    self.notificationService.subscribe(self.ncRec.ncsn + self.userData.businessUnit, self);
+                    self.notificationService.subscribe("NC"+self.ncRec.ncsn + self.userData.businessUnit, self);
                 }
             }
         });

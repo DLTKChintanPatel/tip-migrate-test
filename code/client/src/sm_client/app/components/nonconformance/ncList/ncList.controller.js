@@ -721,7 +721,7 @@ class NcListController extends NonconformanceController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (this.notificationService) {
-                    this.notificationService.subscribe(ncsn + this.userData.businessUnit, this);
+                    this.notificationService.subscribe("NC"+ncsn + this.userData.businessUnit, this);
                 }
             }
         });

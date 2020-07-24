@@ -2743,7 +2743,7 @@ class ncDiscrepancyController extends NonconformanceController {
                             this.setScreenViewOnly(false);
                         } else {
                             if (this.notificationService) {
-                                this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                this.notificationService.subscribe("NC"+this.ncRecord.ncsn + this.userData.businessUnit, this);
                             }
                         }
                     });
@@ -3308,7 +3308,7 @@ class ncDiscrepancyController extends NonconformanceController {
             if (this.ncRecord.ncsn) {
                 super.unlockNc(this.ncRecord.ncsn, true);
                 if (this.ncRecord) {
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    this.notificationService.unsubscribe("NC"+this.ncRecord.ncsn + this.userData.businessUnit, this);
                 }
             }
             this.timeout(() => {
@@ -3346,7 +3346,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                     this.domain.lockedByOther = false;
                     if (this.ncRecord) {
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        this.notificationService.unsubscribe("NC"+this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;
@@ -3366,7 +3366,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.saveData( true );
                         super.unlockNc(this.ncRecord.ncsn, true);
                         if (this.ncRecord) {
-                            this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                            this.notificationService.unsubscribe("NC"+this.ncRecord.ncsn + this.userData.businessUnit, this);
                         }
                     }
                     doLogout = false;

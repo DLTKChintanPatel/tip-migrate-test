@@ -95,7 +95,7 @@ class NcApprovalsController extends NonconformanceController {
                 this.setScreenViewOnly(false);
             } else {
                 if (this.notificationService) {
-                    this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    this.notificationService.subscribe("NC"+this.ncRecord.ncsn + this.userData.businessUnit, this);
                 }
             }
         });
@@ -1096,7 +1096,7 @@ class NcApprovalsController extends NonconformanceController {
                 }
                 this.domain.lockedByOther = false;
                 if (this.ncRecord) {
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    this.notificationService.unsubscribe("NC"+this.ncRecord.ncsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -1113,7 +1113,7 @@ class NcApprovalsController extends NonconformanceController {
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
                     if (this.ncRecord) {
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        this.notificationService.unsubscribe("NC"+this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                 }
                 doLogout = false;
