@@ -1,4 +1,4 @@
-// LINT_TAG D4BD8442A3E6CF39AE6E34587F1F228F86CA3117E7651D7278ACDBD347E49E49
+// LINT_TAG 9F1B73FFCA4FF572B19738683E7170B11E46B5A67AA40F68740CE4BF9686DD48
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -127,6 +127,7 @@ class SmAddressController extends SupplierMasterController {
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
+        let self = this;
         this.sortableOptionsSMDrawer = {
             "connectWith": '#SMAddressParentId .tipitem',
             'ui-floating': true,
@@ -173,6 +174,14 @@ class SmAddressController extends SupplierMasterController {
                 this.updating = false;
             }
         };
+        if (this.userData.isWebAdmin == false || this.isFromSupplierCategoryUIConfig == false) {
+            this.sortableOptionsSMDrawer = {
+                "disabled": true,
+            };
+            this.sortableOptionsCriticalView = {
+                "disabled": true,
+            };
+        }
     }
 
     updateSMAddress(self) {
