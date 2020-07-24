@@ -1,4 +1,4 @@
-// LINT_TAG BA78032E86F56659978CEB37700444B0DFD284B2E6418DE0460C1FDFC4F86BB6
+// LINT_TAG D55504638AF938ACB5C834D69045BF628A2F76665BE0251352A1C190FD2543FE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -20,6 +20,7 @@ public class GLockFile  extends DomainBase {
      private String businessUnit;
      private String lockedForOffline;
      private String lockValue;
+     private String sessionId;
 
     public GLockFile() {
     }
@@ -108,8 +109,13 @@ public class GLockFile  extends DomainBase {
     }
 
 
+    public String getSessionId() {
+        return sessionId;
+    }
 
-
+    public void setSessionId(String sessionId) {
+        this.sessionId = sessionId;
+    }
 }
 
 
