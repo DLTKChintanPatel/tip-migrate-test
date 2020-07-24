@@ -1,4 +1,4 @@
-// LINT_TAG F5D61F8A3A749151B75D8102A164377698556BC88BDCA8C778E6D8B73019A249
+// LINT_TAG 31B28CF625CB12B2A9B8B4736F40171604B66119EC914A035897DD3EA649F892
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -189,6 +189,9 @@ public class RecordLockingController {
         try {
             if (request != null && request.validate()) {
                 response = recordLockingService.updateRecordLockWithNewSession(request);
+                if(response.isSuccess()) {
+                    pushNotificationService.publish(request.getModuleCode()+request.getLockSN()+request.getBusinessUnit(), response.getLockStatus());
+                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

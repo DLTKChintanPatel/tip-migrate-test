@@ -10203,3 +10203,4 @@ INVALID_LOCATION_CODE = Please enter a valid location code
 PLEASE_SELECT_AT_LEAST_ONE_REP = %1%: Please select at least one.
 PLEASE_ENTER_STATUS_OR_CHNUMBER = Please enter a Record status or a Complaint number before continuing.
 LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE = This record is locked with the same Login ID as you. Unlocking this record will lose all data from the other locked session. Do you wish to continue and unlock this record?
+LOCKED_BY_SAME_USER_IN_OTHER_SESSION = This record is locked with the same Login ID as you. Unlocking this record will lose all data from the other locked session.

@@ -1,7 +1,8 @@
-// LINT_TAG CCB875DDE7F1E9B6CD6C681F350C8067267192F2488D0616F4E6E1FEFA2C3C2B
+// LINT_TAG 43FAC28A1A2557DDD42BDB831617321B6834055FDA013C9D47F4F3C48E8EF12E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.RecordLockingDAO;
 import com.tiptech.tipqadatamodel.dao.TimeTrackingDAO;
 import com.tiptech.tipqadatamodel.domain.GLockFile;
@@ -39,6 +40,9 @@ public class RecordLockingService {
     
     @Autowired
     private RecordLockingDAO recordLockingDAO;
+
+    @Autowired
+    private AcIdsDAO acIdsDAO;
     
     @Autowired
     private BusinessUnitService businessUnitService;
@@ -349,6 +353,7 @@ public class RecordLockingService {
         if(gLockFileToSave != null) {
             gLockFileToSave.setLockBy(userInfo.getLoginId());
             gLockFileToSave.setLockDate(dateUtils.getCurrentDBDate());
+            gLockFileToSave.setSessionId(session.getId());
             response.setSuccess(recordLockingDAO.saveOrUpdateRecordLock(request.getRecordLock(), false));
             response.setRecordLock(gLockFileToSave);
         }
@@ -419,11 +424,18 @@ public class RecordLockingService {
 
         if (!gLockFiles.isEmpty()) {
             GLockFile gLockFileToSave = gLockFiles.get(0);
-            gLockFileToSave.setLockBy(userInfo.getLoginId());
+            gLockFileToSave.setLockBy(req.getLoginId());
             gLockFileToSave.setLockDate(dateUtils.getCurrentDBDate());
             gLockFileToSave.setSessionId(session.getId());
             response.setSuccess(recordLockingDAO.saveOrUpdateRecordLock(gLockFileToSave, false));
             response.setRecordLock(gLockFileToSave);
+            RecordLockStatusDTO lockStatus = new RecordLockStatusDTO(gLockFileToSave.getLockSn(),
+                    gLockFileToSave.getModuleCode(),
+                    gLockFileToSave.getLockBy(),
+                    gLockFileToSave.getLockDate(),
+                    acIdsDAO.getLoginIdFullNameById(gLockFileToSave.getLockBy()),
+                    true);
+            response.setLockStatus(lockStatus);
         } else {
             response.setSuccess(false);
         }
