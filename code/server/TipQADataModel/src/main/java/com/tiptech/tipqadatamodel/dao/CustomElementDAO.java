@@ -1,4 +1,4 @@
-// LINT_TAG 2E139E2154A7DD6EDBFF4F0D9AB2CB9BD9237C2DFEFD8FA8ED1807CA2C353828
+// LINT_TAG 172240ED149E94BD6947EACFD0EE60CB66E06689058F4635641A9314CF2BC2C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,8 +73,7 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber,
-                                                        String elementSpecInputType, String elementSpecInputValue) {
+    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnCustomData.class);
         Projection proj = Projections.max("revision");
@@ -90,12 +89,6 @@ public class CustomElementDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(batchNumber)) {
             maxRevisionQuery.add(Restrictions.eq("batchNumber", batchNumber));
-        }
-        if(!StringHelper.isNullorEmpty(elementSpecInputType)) {
-            maxRevisionQuery.add(Restrictions.eq("elementSpecInputType", elementSpecInputType));
-        }
-        if(!StringHelper.isNullorEmpty(elementSpecInputValue)) {
-            maxRevisionQuery.add(Restrictions.eq("elementSpecInputValue", elementSpecInputValue));
         }
         maxRevisionQuery.setProjection(proj);
         Criteria cr = session.createCriteria(SnCustomData.class);
