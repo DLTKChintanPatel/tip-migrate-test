@@ -1,4 +1,4 @@
-// LINT_TAG 68FC87CD49B7F33CA39DB5A32942635536815A986F3AA2C3716A49A57A7BED90
+// LINT_TAG 455E58288D9CCCEB80B7A68DBD8732FAF00ED8891D6A86B435D753A9AE2B7507
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -3068,6 +3068,50 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Alternate"),
                 gWorkOrders.getAlternate() != null ? gWorkOrders.getAlternate() : "NULL");
 //        text = text.replace(generateKeyForFields("Date Released"), sanitizeString(getDateString(itemMaster.));
+        return text;
+    }
+
+    public void writeEmailForDashboardTrendWarning(long notificationTemplatePk, String trendName, Long value,
+                                                   Long trendLimit, String loginId, String businessUnit) {
+        GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplateByPk(notificationTemplatePk);
+
+        try {
+            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(businessUnit, "CRONS", "EMAIL", "CRONS");
+            TEmailOptions emailOptions = new TEmailOptions();
+            if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+            }
+            AcIds acIds = businessUnitDAO.getAcIds(loginId);
+            if (!isNull(acIds)) {
+                List<String> toEmails = new ArrayList<>();
+                toEmails.add(acIds.getEmail());
+
+                Date today = dateUtils.getCurrentDBDate();
+                String emailContent = populateFieldsForIntWoRoute(notificationTemplate.getContentText(), trendName, value,
+                        trendLimit);
+                String subject = populateFieldsForIntWoRoute(notificationTemplate.getSubject(), trendName, value,
+                        trendLimit);
+                notificationTemplate.setContentText(emailContent);
+                notificationTemplate.setSubject(subject);
+
+                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
+
+                sendEmailAndInsertLogEmail(emailMsg, today,
+                        getEmailErrorTextHeader(notificationTemplate.getDescription(), "Dashboard", trendName,
+                                loginId),
+                        getEmailSuccessfulMessage(notificationTemplate.getDescription(), "Dashboard", trendName,
+                                loginId), emailOptions);
+
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private String populateFieldsForIntWoRoute(String text, String trendName, Long value, Long trendLimit) {
+        text = text.replace("<Trend Name>", trendName);
+        text = text.replace("<Limit>", trendLimit.toString());
+        text = text.replace("<Value>", value.toString());
         return text;
     }
 }

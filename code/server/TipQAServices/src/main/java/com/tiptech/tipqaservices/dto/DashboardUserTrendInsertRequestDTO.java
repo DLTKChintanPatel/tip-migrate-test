@@ -1,4 +1,4 @@
-// LINT_TAG FD3DCCDEE7C9EE88C54074D114F13163CB22089D3E7F9D1681869FB1C117AC8A
+// LINT_TAG 568FDB027CFB29CE3466FC898A09117887F2D2C3D1E0B81DABDFB2B6DB2D1737
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -7,6 +7,9 @@ public class DashboardUserTrendInsertRequestDTO extends BaseRequestDTO {
     private String loginid;
     private Long displayOrder;
     private Long itemId;
+    private String emailOnAlertHigh;
+    private String emailOnAlertLow;
+    private String emailSent;
 
     public String getLoginid() {
         return loginid;
@@ -30,5 +33,29 @@ public class DashboardUserTrendInsertRequestDTO extends BaseRequestDTO {
 
     public void setItemId(Long itemId) {
         this.itemId = itemId;
+    }
+
+    public String getEmailOnAlertHigh() {
+        return emailOnAlertHigh;
+    }
+
+    public void setEmailOnAlertHigh(String emailOnAlertHigh) {
+        this.emailOnAlertHigh = emailOnAlertHigh;
+    }
+
+    public String getEmailOnAlertLow() {
+        return emailOnAlertLow;
+    }
+
+    public void setEmailOnAlertLow(String emailOnAlertLow) {
+        this.emailOnAlertLow = emailOnAlertLow;
+    }
+
+    public String getEmailSent() {
+        return emailSent;
+    }
+
+    public void setEmailSent(String emailSent) {
+        this.emailSent = emailSent;
     }
 }
