@@ -1,6 +1,6 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="SMAddressParentId" class="white-bk">
-        <div class="row" ng-if="!vm.activateBySiteCode">
+        <div class="row" ng-if="!vm.activateBySiteCode && !vm.isFromSupplierCategoryUIConfig">
             <span style="display:inline-block">
                 <button class="btn btn-default" ng-disabled="vm.addressEdited || !vm.hasPrevious()" ng-click="vm.first()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn btn-default" ng-disabled="vm.addressEdited || !vm.hasPrevious()" ng-click="vm.prev()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
@@ -10,7 +10,7 @@
                 <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited || vm.smRecord.useForReports == 'T'" ng-click="vm.clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
             </span>
         </div>
-        <div class="row" ng-if="vm.activateBySiteCode">
+        <div class="row" ng-if="vm.activateBySiteCode && !vm.isFromSupplierCategoryUIConfig">
             <span style="display:inline-block" class="pull-left">
                 <!-- <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited" ng-click="vm.createAddress()"><span class="glyphicon glyphicon-plus"></span></button> -->
                 <!-- <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createAddress()" ng-hide="vm.isSmAddressViewOnly">{{vm.vari[0].NEW}}</button> -->
@@ -25,7 +25,12 @@
                 <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited || vm.smRecord.useForReports == 'T'" ng-click="vm.clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
             </span>
         </div> -->
-        <!-- <tipadminuidrawer  sortable-obptions="vm.sortableOptionsSMDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
+        <tipadminuidrawer ng-show="vm.isFromSupplierCategoryUIConfig && vm.userData.isWebAdmin" 
+            sortable-obptions="vm.sortableOptionsSMDrawer" 
+            elements-array="vm.adminDrawerView" 
+            lang="vm.vari[0]" 
+            is-visible="true">
+        </tipadminuidrawer>
         <div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
                 <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.criticalView">

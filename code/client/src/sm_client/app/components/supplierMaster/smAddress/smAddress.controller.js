@@ -1,11 +1,11 @@
-// LINT_TAG 8055F1B71B89851B0A7FB31AB996905620AE707E5CB5C0729E2B960CDBB249AB
+// LINT_TAG D4BD8442A3E6CF39AE6E34587F1F228F86CA3117E7651D7278ACDBD347E49E49
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class SmAddressController extends SupplierMasterController {
-    constructor(smAddressService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+    constructor(smAddressService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, suppliercategorydomain) {
         super('smAddress', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
 
         this.stateParams = $stateParams;
@@ -13,7 +13,16 @@ class SmAddressController extends SupplierMasterController {
         this.location =  $location;
         this.smAddressService = smAddressService;
         this.messageDialogBoxService = messageDialogBoxService;
-
+        this.isFromSupplierCategoryUIConfig = false;
+        if (this.stateName.includes('suppliercategoryuiconfig')) {
+            this.isFromSupplierCategoryUIConfig = true;
+            this.domain.clear();
+            this.smRecord = null;
+            this.supplierCategoryDomain = suppliercategorydomain;
+            this.domain.setSupplierReadOnly(true);
+            this.setScreenViewOnly();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+        }
         if (!this.domain.accessMap.tsAddress7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
@@ -24,7 +33,7 @@ class SmAddressController extends SupplierMasterController {
         } else {
             this.userCanEdit = false;
         }
-        this.isSmAddressViewOnly = (!this.userCanEdit);  //(this.domain.getSupplierReadOnly() || !this.userCanEdit)
+        this.isSmAddressViewOnly = (!this.userCanEdit || this.isFromSupplierCategoryUIConfig);  //(this.domain.getSupplierReadOnly() || !this.userCanEdit)
         this.loadUILayout();
         this.activate();
         this.addressList = [];
@@ -120,24 +129,65 @@ class SmAddressController extends SupplierMasterController {
     initUISortingOptions() {
         this.sortableOptionsSMDrawer = {
             "connectWith": '#SMAddressParentId .tipitem',
-            "disabled":    true,
             'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.adminDrawerView.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.adminDrawerView.map(function (i) {
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateSMAddress(self);
+                }
+                this.updating = false;
             }
         };
         this.sortableOptionsCriticalView = {
             "connectWith": '#SMAddressParentId .tipitem',
-            "disabled":    true,
             'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.criticalView.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.criticalView.map(function (i) {
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateSMAddress(self);
+                }
+                this.updating = false;
             }
         };
+    }
+
+    updateSMAddress(self) {
+        console.log('updateSMAddress');
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+
+        let uiLayout = {
+            "criticalView":    criticalView,
+            "adminDrawerView": adminDrawerView
+        };
+        let uiLayoutString = angular.toJson(uiLayout);
+        self.supplierCategoryDomain.generalUILayout = uiLayoutString;
+        self.supplierCategoryDomain.generalUILayoutChanged = true;
+        self.supplierCategoryDomain.dataModified();
     }
 
     assignViewDataSources(criticalView, adminDrawerView) {
