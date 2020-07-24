@@ -1,4 +1,4 @@
-// LINT_TAG 72ADF7CA9FFB5A5CBA9ACEFD615A5B2C661DF37D6249951EC10DF68C5C3D174A
+// LINT_TAG AA593430EAFFBA55CF129D6DEBF1B95EDF291868A4D59283777A70848508C1EA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2189,6 +2189,13 @@ class NcIdentificationController extends NonconformanceController {
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.setAccess();
                 this.enableDisableFields();
+                // TWJ-576
+                for (let i = 0; i < this.criticalView.length; i++) {
+                    if (this.criticalView[i].id == "dueDate") {
+                        this.criticalView[i].isReadOnly = this.isDueDateReadOnly();
+                        break;
+                    }
+                }
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {

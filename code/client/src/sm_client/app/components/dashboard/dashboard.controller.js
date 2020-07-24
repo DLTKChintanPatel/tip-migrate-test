@@ -1,4 +1,4 @@
-// LINT_TAG 931726FA8EA64460CA0F16D4A87287A1D5948F3D9B23BFB07CAB3C02DBCEF7BF
+// LINT_TAG 847A8A81E272FC4434637C842957E4C7D0A3A8A3DBD78889E5723FD3120102A6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1433,7 +1433,7 @@ class DashboardController extends ComponentController {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.dashboardService.getSelectConfigGridColumns(self);
-        gridConfig.height = 400;
+        gridConfig.height = 300;
         return gridConfig;
     }
 
@@ -1446,6 +1446,9 @@ class DashboardController extends ComponentController {
                 angular.element("#warningMess").modal("show");
             } else if (data.gDashboardConfigList && data.gDashboardConfigList.length > 0) {
                 self.selectDashboardConfigGridData = data.gDashboardConfigList;
+                this.noEmailCheckBoxValue = 'F';
+                this.emailOnAlertHighCheckBoxValue = 'F';
+                this.emailOnAlertLowCheckBoxValue = 'F';
                 angular.element('#selectDashboardConfigModal').modal('show');
             }
         });
@@ -1466,10 +1469,13 @@ class DashboardController extends ComponentController {
             dataGrid.selectRows(findRow);
         } else {
             let params = {
-                "loginid":      this.userData.loginId,
-                "businessUnit": this.userData.businessUnit,
-                "displayOrder": this.trendGridData.length + 1,
-                "itemId":       selectedRow.itemId
+                "loginid":          this.userData.loginId,
+                "businessUnit":     this.userData.businessUnit,
+                "displayOrder":     this.trendGridData.length + 1,
+                "itemId":           selectedRow.itemId,
+                "emailOnAlertHigh": this.emailOnAlertHighCheckBoxValue,
+                "emailOnAlertLow":  this.emailOnAlertLowCheckBoxValue,
+                "emailSent":        this.noEmailCheckBoxValue == 'T' ? 'F' : 'T'
             };
 
             this.dashboardService.insertDashboardTrendRow(params).then(data => {
@@ -1623,6 +1629,11 @@ class DashboardController extends ComponentController {
                 })
                 .appendTo(container);
         };
+    }
+
+    emailCheckboxChanged() {
+        this.noEmailCheckBoxValue = (this.emailOnAlertHighCheckBoxValue == 'T' || this.emailOnAlertLowCheckBoxValue == 'T')
+            ? 'F' : this.noEmailCheckBoxValue;
     }
 }
 export default DashboardController;

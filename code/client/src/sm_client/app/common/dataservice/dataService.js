@@ -1,5 +1,5 @@
 
-// LINT_TAG A434AC1B20BC8EFBD33EB699E4E20932AED0C5D760222DAF710ED11E7649CE5F
+// LINT_TAG C449F5AD7D7D0BC96CCC268D49A634ECCB64989E2B7F6629597F73C61365D0BB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8930,6 +8930,10 @@ class DataService {
 
     deleteSfeWorkOrderGroupRow(params) {
         return this.doPut('sf/deleteSfeWorkOrderGroupRow', params);
+    }
+
+    getDefaultDashboardEmailTemplate(params) {
+        return this.doPut('dashboard/getDefaultDashboardEmailTemplate', params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG 2BE7B8A284D3192673AE94193BA53B99762306D63AF98B2331F07ACC217B69
+// LINT_TAG 97987C92A2D2F6FCDDE3577625346E2E6AEF0524A622394057581BB2FC7F4519
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,12 +7,12 @@ import 'angular-sanitize';
 import chToNcRelationComponent from './chToNcRelation.component';
 import chToNcRelationService from './chToNcRelation.svc';
 
-import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
+import locationFindForm from '../../../../common/locationFindForm/locationFindForm';
 
 let chtoncrelation = angular.module( 'chtoncrelation', [
     'ui.router',
     'ui.bootstrap',
-    loginIdFindForm.name
+    locationFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

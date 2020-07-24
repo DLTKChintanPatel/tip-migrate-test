@@ -1,4 +1,4 @@
-// LINT_TAG 7E661CF5C3B0C6535DB4E2131937F9567ECEA56C40D73E79F4F3A5ABA1E27CBF
+// LINT_TAG DA40A58912FAE1EBDAD2BE4BEAD89E15437C376918195E193CE9A523B5859708
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
@@ -93,11 +93,11 @@ class chLetterController extends chReportsController {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (!data.success) {
-                    this.chNumber = null;
                     this.showChNumberRed = true;
                     let warn = this.vari[0].CH_NUMBER_NOT_VALID;
                     warn = warn.replace("%1%", this.chNumber);
                     this.messageDialogBoxService.show(warn, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.chNumber = null;
                 } else {
                     this.showChNumberRead = false;
                 }

@@ -37,7 +37,7 @@
             <div class="modal-body">
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
-                        <div class="col-md-6 col-sm-12">
+                        <div class="col-md-6 col-sm-6">
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATASET_TYPE}}">{{vm.vari[0].DATASET_TYPE}}</legend>
                                 <div class="row">
@@ -53,6 +53,32 @@
                                     </div>
                                 </div>
                             </fieldset>
+                        </div>
+                        <div class="col-md-6 col-sm-6" style="float: right;">
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label>{{vm.vari[0].HIGH_ALERT}}</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <input type="text" class="form-control"
+                                        ng-model="vm.addDataSet.highAlertNotiTemplate"/>
+                                    <span ng-click="vm.openNotificationTemplateFindForm(true)"
+                                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <label>{{vm.vari[0].LOW_ALERT}}</label>
+                                </div>
+                                <div class="col-md-9">
+                                    <input type="text" class="form-control"
+                                        ng-model="vm.addDataSet.lowAlertNotiTemplate" />
+                                    <span ng-click="vm.openNotificationTemplateFindForm(false)"
+                                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -365,3 +391,6 @@
             </div>
         </div>
     </div>
+
+    
+<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipnotificationtemplatefindform>

@@ -1,4 +1,4 @@
-// LINT_TAG F99C88BC6745EEE7D20906D5F13394491E1AFA28ED04C1105100C9F8E554AB18
+// LINT_TAG 13D5AE992EF8CA1716C64E7629F8001B52AB1FB38369176C03956E2D0EEF403E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,12 +7,12 @@ import 'angular-sanitize';
 import chToCaRelationComponent from './chToCaRelation.component';
 import chToCaRelationService from './chToCaRelation.svc';
 
-import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
+import locationFindForm from '../../../../common/locationFindForm/locationFindForm';
 
 let chtocarelation = angular.module( 'chtocarelation', [
     'ui.router',
     'ui.bootstrap',
-    loginIdFindForm.name
+    locationFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
