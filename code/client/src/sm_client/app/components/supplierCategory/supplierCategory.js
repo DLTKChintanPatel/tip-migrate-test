@@ -1,4 +1,4 @@
-// LINT_TAG 71A171DB177BE4C30C682FA583D3139B1DE989B9B10AC164579E3928C56F6EE8
+// LINT_TAG B8A7D9422550CA6378CC588D1825D2DCC982698461C0F3E8894E744B3C1AE576
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,10 +17,12 @@ import { openZoomMemoForm } from '../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import messageDialogBoxService from '../../components/messageDialogBox/messageDialogBox';
 import 'angular-ui-sortable';
+import supplierCategoryUiConfig from "./supplierCategoryUiConfig/supplierCategoryUiConfig";
 
 let supplierCategory = angular.module('app.suppliercategory', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap', 'ui.sortable', 'adminuidrawer',
-    'tipqauicomponent', 'zoommemoform', 'infodrilldownform', messageDialogBoxService.name
+    'tipqauicomponent', 'zoommemoform', 'infodrilldownform', messageDialogBoxService.name,
+    supplierCategoryUiConfig.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

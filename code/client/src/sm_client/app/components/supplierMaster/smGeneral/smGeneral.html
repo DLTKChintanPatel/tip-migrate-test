@@ -22,8 +22,13 @@
                                     <span class="glyphicon glyphicon-remove"></span>
                                 </button> -->
                             </div>
-    <div id="SMIdentificationParentId" class="white-bk">
-        <!-- <tipadminuidrawer  sortable-obptions="vm.sortableOptionsSMDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
+    <div id="SMGeneralParentId" class="white-bk">
+        <tipadminuidrawer ng-show="vm.isFromSupplierCategoryUIConfig && vm.userData.isWebAdmin" 
+            sortable-obptions="vm.sortableOptionsSMDrawer" 
+            elements-array="vm.adminDrawerView" 
+            lang="vm.vari[0]" 
+            is-visible="true">
+        </tipadminuidrawer>
         <div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
                 <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.criticalView">
@@ -43,6 +48,7 @@
                 </div>
                 <div style="clear: both;"></div>
             </div>
+            <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromSupplierCategoryUIConfig && vm.userData.isWebAdmin"></div>
         </div>
         <div class="fixed-footer-button">
             <!-- <div class="div-display-inline">

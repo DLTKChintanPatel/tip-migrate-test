@@ -48,68 +48,77 @@
 
     <div class="audit-process-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li id="listTab" role="presentation" class="tablinks" ng-click="vm.openListTab($event)">
+            <li id="listTab" role="presentation" class="tablinks" ng-click="vm.openClickedTab($event, 'list', 'lstTab')">
                 <a id="lstTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].SR_CATEGORY_LIST}}
                     </a>
             </li>
-            <li id="generalTab" role="presentation" class="tablinks" onclick="openTab(event, 'general')">
+            <li id="generalTab" role="presentation" class="tablinks" ng-click="vm.openClickedTab($event, 'general', 'genTab')">
                 <a id="genTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].GENERAL}}
                     </a>
             </li>
-            <li id="correctiveActionTab" role="presentation" class="tablinks" onclick="openTab(event, 'correctiveAction')">
+            <li id="correctiveActionTab" role="presentation" class="tablinks" ng-click="vm.openClickedTab($event, 'correctiveAction', 'caTab')">
                 <a id="caTab" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].CORRECTIVE_ACTION}}
                     </a>
             </li>
-            <li id="receivingTab" role="presentation" class="tablinks" onclick="openTab(event, 'receiving')">
+            <li id="receivingTab" role="presentation" class="tablinks" ng-click="vm.openClickedTab($event, 'receiving', 'recTab')">
                 <a id="recTab" ng-attr-title="{{vm.vari[0].RECEIVING}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].RECEIVING}} 
                     </a>
             </li>
-            <li id="nonconformanceTab" role="presentation" class="tablinks" onclick="openTab(event, 'nonconformance')">
+            <li id="nonconformanceTab" role="presentation" class="tablinks" ng-click="vm.openClickedTab($event, 'nonconformance', 'ncTab')">
                 <a id="ncTab" ng-attr-title="{{vm.vari[0].NONCONFORMANCE}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].NONCONFORMANCE}} 
                     </a>
             </li>
-            <li id="blendedRatingTab" role="presentation" class="tablinks" onclick="openTab(event, 'blendedRating')">
+            <li id="blendedRatingTab" role="presentation" class="tablinks" ng-click="vm.openClickedTab($event, 'blendedRating', 'blendTab')">
                 <a id="blendTab" ng-attr-title="{{vm.vari[0].BLENDED_RATING}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].BLENDED_RATING}} 
                     </a>
             </li>
-            <li id="validationTab" role="presentation" class="tablinks" onclick="openTab(event, 'validation')">
+            <li id="validationTab" role="presentation" class="tablinks" ng-click="vm.openClickedTab($event, 'validation', 'valTab')">
                 <a id="valTab" ng-attr-title="{{vm.vari[0].VALIDATION}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].VALIDATION}}
                     </a>
             </li>
-            <li id="reportingTab" role="presentation" class="tablinks" onclick="openTab(event, 'reporting')">
+             <li id="uiConfigurationTab" role="presentation" class="tablinks" ng-click="vm.openClickedTab($event, 'uiConfig', 'uiConfigTab')">
+                <a id="uiConfigTab" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" 
+                    style="width:150px; height: 40px;" aria-controls="tab_disposition">
+                    {{vm.vari[0].UI_CONFIG}}
+                </a>
+             </li>
+            <li id="reportingTab" role="presentation" class="tablinks" ng-click="vm.openClickedTab($event, 'reporting', 'rptTab')">
                 <a id="rptTab" ng-attr-title="{{vm.vari[0].REPORTING}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].REPORTING}} 
                     </a>
             </li>
-            <li id="poTab" role="presentation" class="tablinks" onclick="openTab(event, 'po')">
+            <li id="poTab" role="presentation" class="tablinks" ng-click="vm.openClickedTab($event, 'po', 'pordTab')">
                 <a id="pordTab" ng-attr-title="{{vm.vari[0].PO}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].PO}} 
                     </a>
             </li>
-            <li id="qualitativeTab" role="presentation" class="tablinks" onclick="openTab(event, 'qualitative')">
+            <li id="qualitativeTab" role="presentation" class="tablinks" ng-click="vm.openClickedTab($event, 'qualitative', 'qualTab')">
                 <a id="qualTab" ng-attr-title="{{vm.vari[0].QUALITATIVE}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].QUALITATIVE}} 
                     </a>
             </li>
-            <li id="commentsTab" role="presentation" class="tablinks" onclick="openTab(event, 'comments')">
+            <li id="commentsTab" role="presentation" class="tablinks" ng-click="vm.openClickedTab($event, 'comments', 'comTab')">
                 <a id="comTab" ng-attr-title="{{vm.vari[0].COMMENTS}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].COMMENTS}}
                     </a>
             </li>
-            <li id="historyTab" role="presentation" class="tablinks" ng-click="vm.openHistoryTab($event)">
+            <li id="historyTab" role="presentation" class="tablinks" ng-click="vm.openClickedTab($event, 'history', 'histTab')">
                 <a id="histTab" ng-attr-title="{{vm.vari[0].HISTORY}}" class="inner_tab wrap-lablel " style="width:150px; height: 40px;" aria-controls="tab_disposition">
                         {{vm.vari[0].HISTORY}}
                     </a>
             </li>
         </ul>
-        <div id="general" class="tabcontent white-bk" style="padding:20px">
+        <div id="uiConfig" class="tabcontent white-bk" style="padding:20px" ng-show="vm.uiConfigTabActive">
+            <ui-view></ui-view>
+        </div>
+        <div id="general" class="tabcontent white-bk" style="padding:20px" ng-hide="vm.uiConfigTabActive">
             <div class="row ">
                 <div class="col-md-4 col-sm-6 col-xs-12">
                     <div>
@@ -310,7 +319,7 @@
             </div>
         </div>
 
-        <div id="correctiveAction" class="tabcontent white-bk">          
+        <div id="correctiveAction" class="tabcontent white-bk" ng-hide="vm.uiConfigTabActive">          
             <div class="row">
                 <div class="col-sm-6 col-md-6">
                     <div class="equal-margin">
@@ -360,7 +369,7 @@
             </div>
         </div>
 
-        <div id="receiving" class="tabcontent white-bk">           
+        <div id="receiving" class="tabcontent white-bk" ng-hide="vm.uiConfigTabActive">
                 <div class="row">
                     <div class="col-sm-12 col-md-12">
                         <div class="col-sm-5 col-md-5">
@@ -489,7 +498,7 @@
                 </div>         
         </div>
         
-        <div id="nonconformance" class="tabcontent white-bk" style="padding:20px">
+        <div id="nonconformance" class="tabcontent white-bk" style="padding:20px" ng-hide="vm.uiConfigTabActive">
             <div class="row">   
                 <div class="col-md-5 col-sm-12">  
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:200px" ng-attr-title="{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}">{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}</label>
@@ -525,7 +534,7 @@
             </div>
         </div>
 
-        <div id="blendedRating" class="tabcontent white-bk" style="padding:20px">
+        <div id="blendedRating" class="tabcontent white-bk" style="padding:20px" ng-hide="vm.uiConfigTabActive">
             <div class="row">
                 <div class="col-md-4">
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:135px" ng-attr-title="{{vm.vari[0].DELIVERY_SETTINGS}}">{{vm.vari[0].DELIVERY_SETTINGS}}</label>
@@ -620,7 +629,7 @@
             </div>
         </div>
 
-        <div id="validation" class="tabcontent white-bk" style="padding:20px">
+        <div id="validation" class="tabcontent white-bk" style="padding:20px" ng-hide="vm.uiConfigTabActive">
             <div class="row">
                 <div class="col-md-offset-2 col-md-3 col-sm-12">
                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:140px;" ng-attr-title="{{vm.vari[0].VALIDATION_CODES}}">{{vm.vari[0].VALIDATION_CODES}}</label>
@@ -672,7 +681,7 @@
                 </div>
             </div>
         </div>
-        <div id="reporting" class="tabcontent white-bk" style="padding:20px">
+        <div id="reporting" class="tabcontent white-bk" style="padding:20px" ng-hide="vm.uiConfigTabActive">
             <div class="row">   
                 <div class="col-md-5 col-sm-12">
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:265px;" ng-attr-title="{{vm.vari[0].DEFAULT_RATING_ALERT_NOTIFICATION}}">{{vm.vari[0].DEFAULT_RATING_ALERT_NOTIFICATION}}</label>
@@ -719,7 +728,7 @@
             </div>
         </div>
 
-    <div id="po" class="tabcontent white-bk">           
+    <div id="po" class="tabcontent white-bk" ng-hide="vm.uiConfigTabActive">
                 <div class="row">
                     <div class="col-sm-12 col-md-12">
                         <div class="col-sm-5 col-md-5">
@@ -828,7 +837,7 @@
             </div>         
         </div>
 
-        <div id="qualitative" class="tabcontent white-bk">
+        <div id="qualitative" class="tabcontent white-bk" ng-hide="vm.uiConfigTabActive">
             <div class="row">
                 <div class="col-sm-6 col-md-6">
                     <div class="equal-margin">
@@ -859,7 +868,7 @@
             </div>
         </div>
 
-        <div id="comments" class="tabcontent white-bk" style="padding:20px">
+        <div id="comments" class="tabcontent white-bk" style="padding:20px" ng-hide="vm.uiConfigTabActive">
             <div class="row">
                 <div class="col-md-10 col-sm-12">
                     <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMENTS}}</label>
@@ -875,7 +884,7 @@
         </div>
 
        
-    <div id="history" class="tabcontent white-bk">
+    <div id="history" class="tabcontent white-bk" ng-hide="vm.uiConfigTabActive">
         <div class="row equal-margin">   
             <div class="col-md-12 col-sm-12">
                 <tipgrid gridcontainer="vm.historyGridContainer" gridconfig="vm.historyGridConfig" results="vm.historyGridData" gridcanedit="vm.historyGridCanEdit"></tipgrid>
@@ -889,7 +898,7 @@
             </div>
         </div>
     </div>
-    <div id="list" class="tabcontent white-bk" style="padding:20px">
+    <div id="list" class="tabcontent white-bk" style="padding:20px" ng-hide="vm.uiConfigTabActive">
         <div class="row equal-margin">   
             <div class="col-md-12 col-sm-12">
                 <tipgrid gridcontainer="vm.categoryListGridContainer" gridconfig="vm.categoryListGridConfig" results="vm.categoryListGridData" gridcanedit="vm.categoryListgridCanEdit"></tipgrid>

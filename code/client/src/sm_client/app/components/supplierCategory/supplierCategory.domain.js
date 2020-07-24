@@ -1,4 +1,4 @@
-// LINT_TAG E7D82099ED5FA863F1FF3C173599FB525989ECECE0DF06237C4EA4050C0DE6DD
+// LINT_TAG 2F4B688D83934C3E2EC91BB2FCAF75172945B14AA429A00499B4E3BEE6D509D7
 
 import $log from 'hlog';
 
@@ -8,10 +8,18 @@ class SupplierCategoryDomain {
     constructor() {
         SC.set(this, {});
         this.srCategorySpecificData = null;
+        this.originalSrCategorySpecificData = {};
         this.isSrSetupReadOnly = false;
         this.resetDataModifiedFlages();
         this.categoryListGridData = [];
         this.currentSelectedCategoryRecord = null;
+    }
+
+    dataModified() {
+        this.saveDataDisable = false;
+        this.createNewDisable = true;
+        this.deleteDisable = true;
+        this.dataEdited = true;
     }
 
     resetDataModifiedFlages() {
@@ -19,6 +27,14 @@ class SupplierCategoryDomain {
         this.createNewDisable = false;
         this.deleteDisable = false;
         this.dataEdited = false;
+    }
+
+    setOriginalSrCategorySpecificData(record) {
+        this.originalSrCategorySpecificData = angular.copy(record);
+    }
+
+    clearOriginalSrCategorySpecificData() {
+        this.originalSrCategorySpecificData = {};
     }
 
     dumpToLog() {

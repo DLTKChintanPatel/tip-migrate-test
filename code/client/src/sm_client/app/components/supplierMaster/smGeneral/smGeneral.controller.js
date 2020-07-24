@@ -1,13 +1,14 @@
-// LINT_TAG DDD15B30ED2DCF4820F30C3CEA6C320EB1D8CD62DDCC3558DA4466F65B345016
+// LINT_TAG 5349BD8C3EB27220E5B246826028E9037485C4D1B3903FAA585288CED2EF7B36
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class SmGeneralController extends SupplierMasterController {
-    constructor(smGeneralService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, messageDialogBoxService) {
+    constructor(smGeneralService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, messageDialogBoxService, suppliercategorydomain) {
         super('smGeneral', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location);
 
         //
@@ -18,9 +19,19 @@ class SmGeneralController extends SupplierMasterController {
         this.smGeneralService = smGeneralService;
 
         this.messageDialogBoxService = messageDialogBoxService;
-
         this.smFilterOperationsLineItem = {};
         this.stateName = $state.current.name;
+        this.name = 'smGeneral';
+        this.isFromSupplierCategoryUIConfig = false;
+        if (this.stateName.includes('suppliercategoryuiconfig')) {
+            this.isFromSupplierCategoryUIConfig = true;
+            this.domain.clear();
+            this.smRecord = null;
+            this.supplierCategoryDomain = suppliercategorydomain;
+            this.domain.setSupplierReadOnly(true);
+            this.setScreenViewOnly();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+        }
         $log.info("tsGeneralInfo7: " + this.domain.accessMap.tsGeneralInfo7);
         if (!this.domain.accessMap.tsGeneralInfo7) {
             // should never get here as this tab should have been hidden
@@ -34,7 +45,7 @@ class SmGeneralController extends SupplierMasterController {
         }
 
         if (this.domain.supplierSelected && !this.domain.isCreating) {
-            this.isSmGeneralViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
+            this.isSmGeneralViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.isFromSupplierCategoryUIConfig);
             this.loadGVendor();
         }
         this.smLineItem = {};
@@ -96,6 +107,21 @@ class SmGeneralController extends SupplierMasterController {
                     self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             }
+        });
+
+        $scope.$on('SR_CATEGORY_UI_CONFIG_LOADED', (event, categoryInfo) => {
+            if (categoryInfo) {
+                this.getSrSetupToSaveConfiguration(categoryInfo);
+            } else {
+                this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+                this.loadUILayout();
+            }
+        });
+
+        $scope.$on('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES', () => {
+            this.domain.clear();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+            this.loadUILayout();
         });
 
         $scope.$on('tip:logout', () => {
@@ -161,47 +187,144 @@ class SmGeneralController extends SupplierMasterController {
         this.smPwadmin = this.domain.getSmPwadmin();
     }
 
+    updateSMGeneral(self) {
+        console.log('updateSMGeneral');
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let quantityView = this.getViewWithoutDataSources(this.quantityView);
+        let standardView = this.getViewWithoutDataSources(this.standardView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+
+        let uiLayout = {
+            "criticalView":    criticalView,
+            "quantityView":    quantityView,
+            "standardView":    standardView,
+            "adminDrawerView": adminDrawerView
+        };
+        let uiLayoutString = angular.toJson(uiLayout);
+        self.supplierCategoryDomain.generalUILayout = uiLayoutString;
+        self.supplierCategoryDomain.generalUILayoutChanged = true;
+        self.supplierCategoryDomain.dataModified();
+    }
+
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
+        let self = this;
         this.sortableOptionsSMDrawer = {
             "connectWith": '#SMGeneralParentId .tipitem',
             'ui-floating': true,
-            "disabled":    true,
-            "stop":        (e, ui) => {
-                var logEntry = this.adminDrawerView.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.adminDrawerView.map(function (i) {
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateSMGeneral(self);
+                }
+                this.updating = false;
             }
         };
         this.sortableOptionsCriticalView = {
             "connectWith": '#SMGeneralParentId .tipitem',
             'ui-floating': true,
-            "disabled":    true,
-            "stop":        (e, ui) => {
-                var logEntry = this.criticalView.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.criticalView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateSMGeneral(self);
+                }
+                this.updating = false;
             }
         };
         this.sortableOptionsQuantityView = {
             "connectWith": '#SMGeneralParentId .tipitem',
             'ui-floating': true,
-            "disabled":    true,
-            "stop":        (e, ui) => {
-                var logEntry = this.quantityView.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.quantityView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateSMGeneral(self);
+                }
+                this.updating = false;
             }
         };
         this.sortableOptionsStandardView = {
             "connectWith": '#SMGeneralParentId .tipitem',
             'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.standardView.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.standardView.map(function (i) {
+                        if (i.validationType == 'D') {
+                            i.validationType = 'O';
+                        }
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateSMGeneral(self);
+                }
+                this.updating = false;
             }
         };
+
+        if (this.userData.isWebAdmin == false || this.isFromSupplierCategoryUIConfig == false) {
+            this.sortableOptionsSMDrawer = {
+                "disabled": true,
+            };
+            this.sortableOptionsCriticalView = {
+                "disabled": true,
+            };
+            this.sortableOptionsQuantityView = {
+                "disabled": true,
+            };
+            this.sortableOptionsStandardView = {
+                "disabled": true,
+            };
+        }
     }
 
     initAttachmentBars() {
@@ -358,17 +481,20 @@ class SmGeneralController extends SupplierMasterController {
                 "ngChangeEventName": "dataModified",
             },
             {
-                "id":                "supplierType",
-                "elementType":       "dropdown",
-                "displayLabelID":    "SM_SUPPLIER_TYPE",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "smLineItem",
-                "bindValue":         "vtype",
-                "dropdownselection": "smSupplierType",
-                "ngChangeEventName": "onSupplierTypeChange"
+                "id":                      "supplierType",
+                "elementType":             "dropdown",
+                "displayLabelID":          "SM_SUPPLIER_TYPE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "isRequired":              false,
+                "drawRedBorder":           false,
+                "dataSourceName":          "smLineItem",
+                "bindValue":               "vtype",
+                "dropdownselection":       "smSupplierType",
+                "ngChangeEventName":       "onSupplierTypeChange",
+                "isLookupIconVisible":     (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin),
+                "isNullIconVisible":       (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin),
+                "isValidationIconVisible": (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin)
             },
             {
                 "id":                "supplierLimitedToToolManufacturing",
@@ -697,11 +823,16 @@ class SmGeneralController extends SupplierMasterController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout() {
-        let smType = this.smRecord.smType;
+        let srCategory = this.isFromSupplierCategoryUIConfig ?
+            lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory') : this.domain.srSetup.srCategory;
+        let typeRev = this.isFromSupplierCategoryUIConfig ?
+            lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev') : this.domain.srSetup.srCategoryRev;
+
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   'smGeneral',
-            "typeCode":     smType,
+            "typeCode":     srCategory,
+            "typeRev":      typeRev,
             "businessUnit": this.userData.businessUnit
         };
         super.loadUILayout(params).then(result =>{
@@ -728,7 +859,7 @@ class SmGeneralController extends SupplierMasterController {
                 }
             } else {
                 this.defaultUiFields();
-                $log.info("using default UI Layout for screen:" + params.screenName + " type:" + smType);
+                $log.info("using default UI Layout for screen:" + params.screenName + " type:" + srCategory);
                 if (result && result.message) {
                     $log.warn("Error from server on uiLoad: ", result.message);
                 }
@@ -748,6 +879,9 @@ class SmGeneralController extends SupplierMasterController {
                 this.setScreenViewOnly();
             }
             $('#comments').attr('contenteditable', !this.lookUpUIElementById["comments"].isReadOnly);
+            if (this.isFromSupplierCategoryUIConfig) {
+                this.uiConfigSetup();
+            }
         });
         this.updateViews();
     }
@@ -765,9 +899,20 @@ class SmGeneralController extends SupplierMasterController {
         }
     }
 
+    getSrSetupToSaveConfiguration(categoryInfo) {
+        this.getSrSetupRecord(categoryInfo).then(data => {
+            this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+            this.saveConfiguration();
+        });
+    }
+
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        let smType = this.smRecord.smType;
+        let srCategoryFromUIConfig = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
+        let srCategoryRevFromUIConfig = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
+        let srCategory = srCategoryFromUIConfig;
+        let typeRev = srCategoryRevFromUIConfig;
 
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let quantityView = this.getViewWithoutDataSources(this.quantityView);
@@ -780,7 +925,8 @@ class SmGeneralController extends SupplierMasterController {
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   this.name,
-            "typeCode":     smType,
+            "typeCode":     srCategory,
+            "typeRev":      typeRev,
             "businessUnit": this.userData.businessUnit,
             "layoutObject": uiLayoutString
         };
@@ -791,6 +937,36 @@ class SmGeneralController extends SupplierMasterController {
                 angular.element('#warningMess').modal('show');
             }
         });
+    }
+
+    uiConfigSetup() {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+        this.setTypeCodes();
+    }
+
+    activateTypeCodeSetup() {
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.adminDrawerView ];
+        super.activateTypeCodeSetup(combinedArrayOfAllSection);
+    }
+
+    assignTypeCodeChangeEvent() {
+        let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.adminDrawerView ];
+        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSrCategoryUiConfig);
+    }
+
+    setTypeCodes() {
+        let self = this;
+        if (self.lookUpUIElementById) {
+            self.lookUpUIElementById.supplierType.validationType = self.supplierCategoryDomain.srCategorySpecificData.supplierCategory.vendorTypeValidate;
+        }
+    }
+
+    updateSrCategoryUiConfig(scope) {
+        let self = scope;
+        self.supplierCategoryDomain.dataModified();
+        self.supplierCategoryDomain.setOriginalSrCategorySpecificData(self.supplierCategoryDomain.srCategorySpecificData);
+        self.supplierCategoryDomain.srCategorySpecificData.supplierCategory.vendorTypeValidate = self.lookUpUIElementById.supplierType.validationType;
     }
 
     getSRCategory(id) {
@@ -1087,6 +1263,9 @@ class SmGeneralController extends SupplierMasterController {
     }
 
     loadGVendor() {
+        if (this.isFromSupplierCategoryUIConfig && this.userData.isWebAdmin) {
+            return;
+        }
         let gVendorRequestDto = {
             "vnumber":      this.domain.currentSupplierNumber,
             "businessUnit": this.domain.supplierBusinessUnit

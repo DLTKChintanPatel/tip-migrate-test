@@ -1,6 +1,7 @@
-// LINT_TAG 1F0EF16128B91A3E42901850A92E08598AA3FE20FF481BA5FE3E80EBE79C6CA5
+// LINT_TAG E7CEA1491658EC53874241FCD69E9CEEAED6984113A2CD75B05AABFC638B10E6
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoubleClick } from '../grid/grid.controller';
@@ -16,12 +17,14 @@ class SupplierCategoryController extends ComponentController {
         $log.info('Suppier category Constructor for[', name, ']');
         this.$scope = $scope;
         this.$compile = $compile;
+        this.$timeout = $timeout;
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
         let self = this;
         this.goingToState = null;
         this.domain = suppliercategorydomain;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.uiConfigTabActive = false;
         /*Based on menu item access set following flag*/
         if (!this.userData.menuAccessMap.SRfrmSrSetup468) {
             this.gridCanEdit = false;
@@ -355,7 +358,7 @@ class SupplierCategoryController extends ComponentController {
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.domain.currentRecordIndex = 0;
-                this.domain.currentSelectedCategoryRecord = e.component.selectRowsByIndexes(0)[0];
+                this.domain.currentSelectedCategoryRecord = e.component.getSelectedRowsData(0)[0];
             }
         };
         gridConfig['onSelectionChanged'] = (e) => {
@@ -373,7 +376,9 @@ class SupplierCategoryController extends ComponentController {
                 this.domain.currentSelectedCategoryRecord = e.data;
                 this.getSrCategoryData(e.data);
             }
-            angular.element('#genTab').trigger('click');
+            this.$timeout(()=> {
+                angular.element('#genTab').trigger('click');
+            }, 30);
         };
         return gridConfig;
     }
@@ -408,7 +413,7 @@ class SupplierCategoryController extends ComponentController {
             "supplierCategory": categoryInfo.srCategory
         };
 
-        this.supplierCategoryService.getSrCategoryData(params).then(data => {
+        return this.supplierCategoryService.getSrCategoryData(params).then(data => {
             $log.info('getSrCategoryData: ', data);
             if (data.message) {
                 this.$state.go('error', { "data": data.message });
@@ -957,10 +962,16 @@ class SupplierCategoryController extends ComponentController {
 
     addNewSrCategory() {
         this.isCategoryCreating = true;
-        this.dataModified();
+        this.domain.dataModified();
         this.domain.currentSelectedCategoryRecord = null;
+        this.domain.setOriginalSrCategorySpecificData(this.domain.srCategorySpecificData);
         this.emptyCategoryInfo();
-        angular.element('#genTab').trigger('click');
+        if (this.$state.current.name.includes('suppliercategoryuiconfig')) {
+            this.$state.go('app.suppliercategory');
+        }
+        this.$timeout(()=> {
+            angular.element('#genTab').trigger('click');
+        });
     }
 
     saveData() {
@@ -981,8 +992,12 @@ class SupplierCategoryController extends ComponentController {
     cancelData() {
         this.setUpdatingFlagsToFalse();
         this.domain.resetDataModifiedFlages();
-        this.srCategorySpecificData = this.domain.srCategorySpecificData;
+        this.isCategoryCreating = false;
+        this.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
+        this.domain.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
+        this.domain.clearOriginalSrCategorySpecificData();
         this.updateCategoryInfo();
+        this.$scope.$broadcast('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES');
     }
 
     validateAndSaveSrCategory() {
@@ -995,9 +1010,18 @@ class SupplierCategoryController extends ComponentController {
         }
     }
 
+    setValuesFromDomain() {
+        let vendorTypeValid = lodash.get(this.domain, 'srCategorySpecificData.supplierCategory.vendorTypeValidate');
+        this.vendorTypeValidate = vendorTypeValid;
+    }
+
     saveSrCategory() {
-        this.isCategoryUpdating = this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isSrCategroyUpdated  || this.commentOriginal != this.comment ? true : false || this.isAttachmentUpdating;
+        this.isCategoryUpdating = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating
+            || this.isSrCategroyUpdated  || this.commentOriginal != this.comment ? true : false || this.isAttachmentUpdating
+            || (this.domain.dataEdited && !this.isCategoryCreating));
         this.isCategoryUpdating = this.isCategoryCreating ? false : this.isCategoryUpdating;
+        this.setValuesFromDomain();
+
         let params = {
             "businessUnit":                     this.userData.businessUnit,
             "loginId":                          this.userData.loginId,
@@ -1123,7 +1147,7 @@ class SupplierCategoryController extends ComponentController {
                         }
                         angular.element('#warningMess').modal('show');
                     }
-                } else if (this.goingToState) {
+                } else if (this.goingToState && !this.goingToUiConfigStates()) { //
                     this.setUpdatingFlagsToFalse();
                     this.isCategoryCreating = false;
                     this.domain.resetDataModifiedFlages();
@@ -1132,6 +1156,10 @@ class SupplierCategoryController extends ComponentController {
                     this.setUpdatingFlagsToFalse();
                     this.isCategoryCreating = false;
                     this.domain.resetDataModifiedFlages();
+                    let categoryInfo = {};
+                    categoryInfo.srCategory = params.srCategory;
+                    categoryInfo.businessUnit = params.businessUnit;
+                    this.$scope.$broadcast('SR_CATEGORY_UI_CONFIG_LOADED', categoryInfo);
                     this.$state.go('app.suppliercategory', {}, { "reload": 'app.suppliercategory' });
                 }
             });
@@ -1309,7 +1337,7 @@ class SupplierCategoryController extends ComponentController {
         this.rca = 10;
         this.pnValidate = "L";
         this.capabilityValidate = "O";
-        this.vendorTypeValidate = "O";
+        this.domain.srCategorySpecificData.supplierCategory.vendorTypeValidate = "O";
         this.commodityValidate = "O";
         this.partStatusEffectiveFrom = "T";
         this.partStatusEffectiveTo = "T";
@@ -1393,7 +1421,8 @@ class SupplierCategoryController extends ComponentController {
 
     updateField(toValue) {
         this.isSrCategroyUpdated = true;
-        this.dataModified();
+        this.domain.dataModified();
+        this.domain.setOriginalSrCategorySpecificData(this.domain.srCategorySpecificData);
     }
 
     updateRecDate(id) {
@@ -1440,6 +1469,7 @@ class SupplierCategoryController extends ComponentController {
 
     openListTab(event1) {
         $log.info("openListTab event:", event1);
+        this.uiConfigTabActive = false;
         this.UpdateWarningMessage = "";
         this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating || this.isAttachmentUpdating) ? true : this.isSrCategroyUpdated;
         $log.info("isSrCategroyUpdated:", this.isSrCategroyUpdated);
@@ -1453,15 +1483,21 @@ class SupplierCategoryController extends ComponentController {
             this.UpdateWarningMessage = this.vari[0].SUPPLIER_CATEGORY_MODIFIED_WARNING_MESSAGE;
             angular.element('#SrCatUpdateWarningMess').modal('show');
         } else {
-            //openTab(event1, 'lstTab');
-            openTab(event, 'list');
+            this.$state.go("app.suppliercategory");
+            this.$timeout(()=> {
+                openTab(event1, 'list');
+            }, 300);
         }
     }
 
     openHistoryTab(event2) {
+        this.uiConfigTabActive = false;
         var dataGrid = getGridInstance(this.historyGridContainer);
         dataGrid.refresh();
-        openTab(event2, 'history');
+        this.$state.go("app.suppliercategory");
+        this.$timeout(()=> {
+            openTab(event2, 'history');
+        }, 300);
     }
 
     donotUpdateSrCat(event) {
@@ -1504,7 +1540,6 @@ class SupplierCategoryController extends ComponentController {
 
                 $log.info("goingtostate=", super.getGoingToState());
                 this.goingToState = super.getGoingToState();
-                this.openListTab(event);
                 doLogout = false;
                 break;
             // case "tip:download":
@@ -1650,7 +1685,9 @@ class SupplierCategoryController extends ComponentController {
         this.domain.currentSelectedCategoryRecord = record;
         let dataGrid = getGridInstance(this.categoryListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedCategoryRecord, false);
-        this.getSrCategoryData(record);
+        this.getSrCategoryData(record).then(() => {
+            this.$scope.$broadcast('SR_CATEGORY_UI_CONFIG_LOADED');
+        });
     }
 
     allowPrev () {
@@ -1662,11 +1699,34 @@ class SupplierCategoryController extends ComponentController {
             && this.domain.currentRecordIndex < ( this.domain.categoryListGridData.length - 1 ) ) ? true : false;
     }
 
-    dataModified() {
-        this.domain.saveDataDisable = false;
-        this.domain.createNewDisable = true;
-        this.domain.deleteDisable = true;
-        this.domain.dataEdited = true;
+    openClickedTab($event, tabId) {
+        switch (tabId) {
+            case 'list':
+                this.openListTab($event);
+                break;
+            case 'history':
+                this.openHistoryTab($event);
+                break;
+            case 'uiConfig':
+                this.uiConfigTabActive = true;
+                angular.element('#generalUiConfig').trigger('click');
+                openTab($event, tabId);
+                this.$state.go('app.suppliercategory.suppliercategoryuiconfig.general');
+                break;
+            default:
+                this.uiConfigTabActive = false;
+                this.$timeout(()=> {
+                    this.$state.go("app.suppliercategory");
+                    openTab($event, tabId);
+                }, 300);
+                break;
+        }
+    }
+
+    goingToUiConfigStates() {
+        return (this.goingToState.includes('app.suppliercategory.suppliercategoryuiconfig.general')
+            || this.goingToState.includes('app.suppliercategory.suppliercategoryuiconfig.address')
+            || this.goingToState.includes('app.suppliercategory.suppliercategoryuiconfig.surveyresult'));
     }
 }
 

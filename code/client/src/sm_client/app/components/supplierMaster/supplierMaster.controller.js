@@ -1,4 +1,4 @@
-// LINT_TAG 364895495258DB26A8D5BA9D66C39C51BDEB2693DB4623E8B91586A374E5FB8E
+// LINT_TAG 6AE28F2D96A9E7E112A4479D60E36472FFDF8369F6137F9CE9853E5AA483772B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -107,7 +107,10 @@ class SupplierMasterController extends ComponentController {
         let newSup = this.domain.supplierList[index];
         this.setupDomainValues(newSup);
         this.setHeaderInfo(newSup);
-        this.scope.$broadcast('SUPPLIER_CHANGED');
+        this.getSrSetupRecord(newSup).then(data => {
+            this.domain.setSrSetup(data);
+            this.scope.$broadcast('SUPPLIER_CHANGED');
+        });
     }
 
     setupDomainValues(newSup) {
@@ -388,6 +391,14 @@ class SupplierMasterController extends ComponentController {
                 }
             }
         });
+    }
+
+    getSrSetupRecord(categoryInfo) {
+        let request = {
+            "supplierCategory": categoryInfo.srCategory,
+            "businessUnit":     categoryInfo.businessUnit
+        };
+        return this.dataService.getSrSetup(request).then(result => result.data.supplierCategory);
     }
 }
 export default SupplierMasterController;

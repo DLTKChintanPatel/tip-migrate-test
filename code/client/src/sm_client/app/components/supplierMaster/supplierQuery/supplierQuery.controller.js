@@ -1,4 +1,4 @@
-// LINT_TAG A6BB49425C1964CBCE9B1D8C4D1CAB58ED774C63F2704666F616C7C37E3167CE
+// LINT_TAG A64E6A2ACFEA1723C788F278FC627E323E9B49DC3A8107249BA8C58D642FCCB5
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -142,6 +142,7 @@ class SupplierQueryController extends SupplierMasterController {
                     self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
                     self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
                     self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
+                    self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
                 }
             }
 
@@ -158,6 +159,7 @@ class SupplierQueryController extends SupplierMasterController {
                     self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
                     self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
                     self.changeSelectedRow();
+                    self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
                 }
             } else {
                 self.firstLoad = false;
@@ -169,7 +171,11 @@ class SupplierQueryController extends SupplierMasterController {
             self.smRowData = e.data;
             if (self.smRowData) {
                 if (gridDoubleClick(e)) {
-                    self.navigateToGeneralTab(self.smRowData);
+                    self.getSrSetupRecord(self.smRowData)
+                        .then(data => {
+                            self.domain.setSrSetup(data);
+                            self.navigateToGeneralTab(self.smRowData);
+                        });
                 } else {
                     self.domain.currentRecordIndex = self.smListGridData.indexOf(e.data);
                     self.domain.setSmRecord(self.smRowData);
@@ -181,6 +187,7 @@ class SupplierQueryController extends SupplierMasterController {
                     self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
                     self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
                     self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
+                    self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
                 }
             }
         };
