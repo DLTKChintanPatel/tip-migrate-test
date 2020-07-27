@@ -1,4 +1,4 @@
-// LINT_TAG 840175080D8F2A0341B68CF54191934527FB7F7A00263DCE60407F4F35177215
+// LINT_TAG 402323F88BA152797CEBB833348D80ACABBF5181FBA74B0487E22F7129D622BA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4001,7 +4001,7 @@ public class NonconformanceService {
             if(req.isAutoClose()) {
                 agingMemo = PropertyUtil.getString("THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED");
             }
-            Nonconform nonconformRes = updateNc(nonconformObj , null, true, "PROCESS", "", true, req.isFromInterface(), true);
+            Nonconform nonconformRes = updateNc(nonconformObj , agingMemo, true, "PROCESS", "", true, req.isFromInterface(), true);
 
             if (NonconformanceStatus.NEW.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.07
                 doMrbUploadHold(nonconformRes);   //JPC 12/27/15
@@ -4946,7 +4946,7 @@ public class NonconformanceService {
         String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
         int stepOrder = (ncRecord.getStepOrder() != null) ? Math.toIntExact(ncRecord.getStepOrder()) : 0;
         int stepOrderSub = (ncRecord.getStepOrderSub() != null) ? Math.toIntExact(ncRecord.getStepOrderSub()) : 0;
-        if (("".equals(modLinkFrom) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SN.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) //Splitting code for better visibility
+        if (("".equals(modLinkFrom) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) //Splitting code for better visibility
                 && ((!scrapQty.equals(BigDecimal.ZERO)) || (!qtyNcr.equals(BigDecimal.ZERO))) // previously it was just checking scrapQty. But as we also updating qtyNcr, so if any of them not Zero then proceed
                 && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
             Date currentDBDate = dateUtils.getCurrentDBDate();
@@ -7236,7 +7236,7 @@ public class NonconformanceService {
     public String doSnModLinkClose(Nonconform ncRec, List<String> businessUnitList) throws Exception {
         String response = new String();
 
-        BigDecimal ncrQty = ncRec.getNcLotQty();
+        BigDecimal ncrQty = BigDecimal.ZERO;
         BigDecimal accQty = BigDecimal.ZERO;
         BigDecimal scrapQty = BigDecimal.ZERO;
         //need to update per disposition code

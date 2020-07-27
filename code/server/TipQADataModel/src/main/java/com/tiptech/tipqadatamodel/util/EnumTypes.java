@@ -1,4 +1,4 @@
-// LINT_TAG A993603ECC2F26E4B58E8CE8E1D05E1E18D41116148D7150238D7F03CEBB90D8
+// LINT_TAG 741B8807F4589E730348FB0F14E0BDB60C3216ECC8428B98060717584485C695
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -749,5 +749,18 @@ public final class EnumTypes {
         public String getValue() {
             return value;
         }
+    }
+
+    public static enum ERROR_CODE {
+        INTERFACE_CHILD_FAILED(9, "One or more child records failed. Please review the child table record for details");
+        private Integer errorCode;
+        private  String errorMsg;
+
+        ERROR_CODE(Integer errorCode, String errorMsg) {
+            this.errorCode = errorCode;
+            this.errorMsg = errorMsg;
+        }
+        public Integer getErrorCode() { return errorCode; }
+        public String getErrorMsg() { return errorMsg; }
     }
 }
