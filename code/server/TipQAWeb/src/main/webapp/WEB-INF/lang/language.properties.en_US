@@ -10208,3 +10208,4 @@ EMAIL_NOTIFICATION_OPTION = Email Notification Option
 HIGH_ALERT_EMAIL = High Alert Email
 LOW_ALERT_EMAIL = Low Alert Email
 ALTERNATE_ITEM = Alternate Item
+PLEASE_ADD_MISSING_ASSET_INFO = Please add missing Asset Family / Number

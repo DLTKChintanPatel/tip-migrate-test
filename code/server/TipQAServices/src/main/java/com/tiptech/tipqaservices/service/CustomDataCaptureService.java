@@ -1,4 +1,4 @@
-// LINT_TAG 5963AD00AA46393589C23434F064C36565818BD5764DD8EA24D84763DB7E7D50
+// LINT_TAG 72B209A1FC0CD640FCB0FCB7F040409FCFBDD954D75638DF28E90658193B1E43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.ChCustomData;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.DmCustomData;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
@@ -64,6 +65,7 @@ import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RecordAssetGroupsDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
@@ -630,6 +632,22 @@ public class CustomDataCaptureService {
                     if ("T".equals(customRecordToSave.getEnableCustomDataCapture())) {
                         // This call adds the pieces to the query builder tables to make the item searchable
                         this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName());
+                    }
+
+                    if (!specData.getRecordAssetGroupsGrid().isEmpty()) {
+                        for (int i = 0; i < specData.getRecordAssetGroupsGrid().size(); i++) {
+                            RecordAssetGroupsDTO recordAssetGroup = specData.getRecordAssetGroupsGrid().get(i);
+                            GUiAssetSpecData gUiAssetSpecData = new GUiAssetSpecData();
+                            gUiAssetSpecData.setGUiCustomRecordsPk(customRecordToSave.getGUiCustomRecordsPk());
+                            gUiAssetSpecData.setGUiElementsId(specData.getElementId());
+                            gUiAssetSpecData.setScreenName("shopData");
+                            gUiAssetSpecData.setRowId(recordAssetGroup.getRowId());
+                            gUiAssetSpecData.setAssetValue(recordAssetGroup.getAssetCapture());
+                            gUiAssetSpecData.setGroupName(recordAssetGroup.getGroupName());
+                            gUiAssetSpecData.setIsRequired(recordAssetGroup.getIsRequired());
+                            gUiAssetSpecData.setGroupNo(recordAssetGroup.getGroupNo());
+                            customElementDao.createOrUpdateGUiAssetSpecData(session, gUiAssetSpecData);
+                        }
                     }
                 }
                 //Copy the elements of other screen in relation table with updated GUiRecordsToElements revision

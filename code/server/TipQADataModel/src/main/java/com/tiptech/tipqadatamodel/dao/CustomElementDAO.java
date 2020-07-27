@@ -1,4 +1,4 @@
-// LINT_TAG 172240ED149E94BD6947EACFD0EE60CB66E06689058F4635641A9314CF2BC2C9
+// LINT_TAG 81D81A059A93360F2F68218A78D69DA53E14B264B25CBA7FF3F48F0CC5C4F4CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.AmCustomData;
 import com.tiptech.tipqadatamodel.domain.CaCustomData;
 import com.tiptech.tipqadatamodel.domain.ChCustomData;
 import com.tiptech.tipqadatamodel.domain.DmCustomData;
+import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsData;
@@ -1406,5 +1407,10 @@ public class CustomElementDAO extends BaseDAO {
         }
 
         return response;
+    }
+
+    public boolean createOrUpdateGUiAssetSpecData(Session session, GUiAssetSpecData gUiAssetSpecData) {
+        session.save(gUiAssetSpecData);
+        return true;
     }
 }

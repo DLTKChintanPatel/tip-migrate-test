@@ -1,10 +1,12 @@
-// LINT_TAG BA612C3F20AF37BCB58336810FD833516A1912AC87E46706C38880A42EF5EF30
+// LINT_TAG 8411EF0A1F5DBF9E6F45E19DDEE58DC2BA48920076C5171B7F7516668DF235B5
 package com.tiptech.tipqadatamodel.dto;
+
+import java.util.List;
 
 public class ElementSpecificDataDTO extends BaseDTO {
     private long elementId;
     private String isRequired;
-
+    private List<RecordAssetGroupsDTO> recordAssetGroupsGrid;
 
     public long getElementId() {
         return elementId;
@@ -20,5 +22,13 @@ public class ElementSpecificDataDTO extends BaseDTO {
 
     public void setIsRequired(String isRequired) {
         this.isRequired = isRequired;
+    }
+
+    public List<RecordAssetGroupsDTO> getRecordAssetGroupsGrid() {
+        return recordAssetGroupsGrid;
+    }
+
+    public void setRecordAssetGroupsGrid(List<RecordAssetGroupsDTO> recordAssetGroupsGrid) {
+        this.recordAssetGroupsGrid = recordAssetGroupsGrid;
     }
 }
