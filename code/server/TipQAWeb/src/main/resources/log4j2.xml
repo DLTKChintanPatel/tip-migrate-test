@@ -24,15 +24,15 @@
         </RollingFile>
     </Appenders>
     <Loggers>
-        <Logger name="org.springframework.security.saml" level="ERROR" additivity="false">
+        <Logger name="org.springframework.security.saml" level="DEBUG" additivity="false">
             <AppenderRef ref="Console" />
             <AppenderRef ref="RollingFile" />
         </Logger>
-        <Logger name="org.opensaml" level="ERROR" additivity="false">
+        <Logger name="org.opensaml" level="DEBUG" additivity="false">
             <AppenderRef ref="Console" />
             <AppenderRef ref="RollingFile" />
         </Logger>
-        <Logger name="PROTOCOL_MESSAGE" level="ERROR" additivity="false">
+        <Logger name="PROTOCOL_MESSAGE" level="DEBUG" additivity="false">
             <AppenderRef ref="Console"/>
             <AppenderRef ref="RollingFile"/>
         </Logger>
