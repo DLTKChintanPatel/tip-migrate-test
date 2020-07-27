@@ -1,4 +1,4 @@
-// LINT_TAG E155BE90E94EA38544E1559381C5B458169E2D8C639400A7021C03B1CF60AC90
+// LINT_TAG F16187CAE22F74EEDF95E71D5E65BF127E3BF4550B442CC31383F53AE2A3CF39
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -3448,17 +3448,21 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "businessUnit": this.userData.businessUnit,
             "RStatus":      'A'
         };
-        this.chProductComplaintService.getItemMasterList(params1).then(data1 => {
-            if (data1.message) {
-                this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
-                angular.element('#warningMessChDiscrep').modal('show');
-            } else {
-                if (data1.itemMasterList.length > 0) {
-                    let itemMaster = data1.itemMasterList[0];
-                    this.chProductComplaint.product.partDescription = itemMaster.partDesc;
+        if (this.chProductComplaint.product.partNumber != null && this.chProductComplaint.product.partNumber != undefined && this.chProductComplaint.product.partNumber != "") {
+            this.chProductComplaintService.getItemMasterList(params1).then(data1 => {
+                if (data1.message) {
+                    this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+                    angular.element('#warningMessChDiscrep').modal('show');
+                } else {
+                    if (data1.itemMasterList.length > 0) {
+                        let itemMaster = data1.itemMasterList[0];
+                        this.chProductComplaint.product.partDescription = itemMaster.partDesc;
+                    }
                 }
-            }
-        });
+            });
+        } else {
+            this.chProductComplaint.product.partDescription = "";
+        }
     }
 
     viewLetterList() {
