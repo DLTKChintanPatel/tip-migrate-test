@@ -17,6 +17,13 @@ class SubscriptionIdentifierFindFormController {
     }
 
     initialize() {
+        $('#subscriptionIdentifierFind').find('.modal-content').resizable();
+        $('#subscriptionIdentifierFind').find('.modal-dialog').draggable();
+        $('#subscriptionIdentifierFind').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.subscriptionIdentifierFindFormGridConfig = this.getSubscriptionIdentifierFindFormGridConfig();
         this.subscriptionIdentifierFindFormGridData = [];
         this.findForm = {};

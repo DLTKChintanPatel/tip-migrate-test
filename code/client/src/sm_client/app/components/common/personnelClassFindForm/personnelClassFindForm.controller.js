@@ -17,6 +17,13 @@ class PersonnelClassFindFormController {
     }
 
     initialize() {
+        $('#personnelClassQueryModal').find('.modal-content').resizable();
+        $('#personnelClassQueryModal').find('.modal-dialog').draggable();
+        $('#personnelClassQueryModal').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.personnelClassFindFormGridConfig = this.getPersonnelClassFindFormGridConfig();
         this.personnelClassFindFormGridData = [];
         this.findForm = {};

@@ -28,6 +28,13 @@ class ProcedureCodeFindFormController {
     }
 
     initialize() {
+        $('#ProcedureCodeQuery').find('.modal-content').resizable();
+        $('#ProcedureCodeQuery').find('.modal-dialog').draggable();
+        $('#ProcedureCodeQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         //this.loginIdListGridConfig = this.getLoginIdListGridConfig();
         this.procedureCodeListGridConfig = this.getProcedureCodeListGridConfig();
         //this.loginIdListGridData = [];

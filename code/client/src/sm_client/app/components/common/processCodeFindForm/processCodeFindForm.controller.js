@@ -23,6 +23,13 @@ class ProcessCodeFindFormController {
     }
 
     initialize() {
+        $('#processCodeQuery').find('.modal-content').resizable();
+        $('#processCodeQuery').find('.modal-dialog').draggable();
+        $('#processCodeQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.processCodeListGridData = [];
         this.findForm = {};
     }

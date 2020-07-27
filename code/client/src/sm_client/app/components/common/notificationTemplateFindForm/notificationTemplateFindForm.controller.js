@@ -28,6 +28,19 @@ class NotificationTemplateFindFormController {
     }
 
     initialize() {
+        let ids = [
+            '#notificationTemplateFindForm',
+            '#editTemplateModalFindForm',
+        ];
+        for (let id of ids) {
+            $(id).find('.modal-content').resizable();
+            $(id).find('.modal-dialog').draggable();
+            $(id).on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
+        }
         this.moduleType = '';
     }
 

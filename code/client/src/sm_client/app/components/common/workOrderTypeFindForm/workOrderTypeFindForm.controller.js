@@ -26,6 +26,13 @@ class WorkOrderTypeFindFormController extends ComponentController {
         woff = this;
     }
     init() {
+        $('#WorkOrderTypeFind').find('.modal-content').resizable();
+        $('#WorkOrderTypeFind').find('.modal-dialog').draggable();
+        $('#WorkOrderTypeFind').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.lang = this.vari[0];
         this.workOrderTypeListGridConfig = this.getWorkOrderTypeListGridConfig();
         this.workOrderTypeListGridData = [];

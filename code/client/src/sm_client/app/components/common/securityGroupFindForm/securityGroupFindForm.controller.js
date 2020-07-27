@@ -17,6 +17,13 @@ class SecurityGroupFindFormController {
     }
 
     initialize() {
+        $('#securityGroupQuery').find('.modal-content').resizable();
+        $('#securityGroupQuery').find('.modal-dialog').draggable();
+        $('#securityGroupQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.securityGroupFindFormGridConfig = this.getSecurityGroupFindFormGridConfig();
         this.securityGroupFindFormGridData = [];
         this.findForm = {};
