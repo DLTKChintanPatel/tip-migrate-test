@@ -1,4 +1,4 @@
-// LINT_TAG E3FCE6167823B35C9944FBFBE2F2D0BE4A8358EA1193F5E976B6BD52A7DB8D88
+// LINT_TAG 89EE227AC12097E6C2034AFC49584F0E74B17B56CF8D94A65DB13F3BA93BF352
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -1019,6 +1019,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             "lotControlled":               false,
             "selectLinesNotSerialNumbers": true,
             "screenName":                  "TRACEABLE_ELEMENT_TRANSACTIONS",
+            "isFromSfe":                   this.isFromSfe
         };
         openLinkedNcCreationPrompt(this, params);
     }
