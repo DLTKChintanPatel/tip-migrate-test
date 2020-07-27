@@ -1,4 +1,4 @@
-// LINT_TAG 72625A9C1FEA8DEAD2CB17A9506067D2F9B34490C51EE88190A37B7841E5C697
+// LINT_TAG CD3B2D9523E9ACD782C85374E5453FD3E6FCDF8D7533D502AE30AE43460B03F3
 /**
  * Base controller class
  */
@@ -1765,6 +1765,56 @@ class ComponentController {
         message = message.replace('%3%', this.dateToFrmtDateDetailedCorrectHours(this.frmtDateToDate(recordLockInfoObj.dateLocked)));
 
         return message;
+    }
+
+    fetchRecordLockStatus(sn, moduleCode) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       sn,
+            "moduleCode":   moduleCode
+        };
+        return this.dataService.recordLockStatus(params);
+    }
+
+    handleRecordLockForSameUserOnNotificationArrived(data, moduleCode, {
+        showPromptIfLockedInOtherSession,
+        handleLockInOtherSession,
+        onClickOkInPrompt,
+        handleLockInSameSession,
+        messageDialogBoxService
+    } = {
+        "showPromptIfLockedInOtherSession": true
+    }) {
+        return this.fetchRecordLockStatus(data.lockSn, moduleCode)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    if (messageDialogBoxService) {
+                        messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    if (this.isLockedByLoggedInUserButInDifferentSession({
+                        "isLocked":             data.isLocked,
+                        "lockedBy":             data.lockedBy,
+                        "lockedInOtherSession": data.lockedInOtherSession
+                    })) {
+                        if (messageDialogBoxService && showPromptIfLockedInOtherSession) {
+                            messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                                .then(() => onClickOkInPrompt && onClickOkInPrompt());
+                        }
+                        if (handleLockInOtherSession) {
+                            handleLockInOtherSession();
+                        }
+                    } else if (handleLockInSameSession) {
+                        handleLockInSameSession();
+                    }
+                }
+            });
+    }
+
+    isLockedByLoggedInUserButInDifferentSession({ isLocked, lockedBy, lockedInOtherSession } = {}) {
+        return isLocked && lockedBy == this.userData.loginId && lockedInOtherSession === 'T';
     }
 
     checkStockRoom(userData) {

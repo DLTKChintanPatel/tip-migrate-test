@@ -1,4 +1,4 @@
-// LINT_TAG E3522EF610287C82FE1E53A2F31F91DA675E3508B7ED66039483A7D4F974FB12
+// LINT_TAG 9C12138EFF8D0C8E5A85F58D1296754C0DFB0618B8504560888CB1BBCDD1C84
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -473,8 +473,23 @@ class CorrectiveActionController extends ComponentController {
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.domain.lockedByOther = false;
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "CA", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => this.domain.lockedByOther = false,
+                "handleLockInOtherSession":         () => {
+                    this.setScreenViewOnly(true);
+                    this.domain.lockedByOther = true;
+                    this.domain.lockedCasn = 0; // TODO: this might need to set properly if used, otherwise remove it
+                },
+                "onClickOkInPrompt": () => this.resetEditFlags()
+            });
         }
+    }
+
+    resetEditFlags() {
+        this.domain.setIsCaCreating( false );
+        this.domain.setIsCaUpdating( false );
     }
 
     printCa () {
