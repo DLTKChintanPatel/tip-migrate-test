@@ -1,4 +1,4 @@
-// LINT_TAG 9F8D87EC92810B740F35F83C120D9A2AA2379049A90499254D709A300D0CCA72
+// LINT_TAG C8EFEFC0C16A7C6148A3D598518E2C51413F1D57EED2FD63BD3EC0E20467E856
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -22,7 +22,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.caTaskPlanGridGenericName = 'cataskplan';
         this.filter = $filter;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gridCanEdit = true;
+        this.gridCanEdit = !$stateParams.screenReadOnly;
         this.canCompleteReopen = true;
         this.canAddFollowupComments = true;
         this.currentLetter = $stateParams.currentLetter;
@@ -31,7 +31,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.domain.setProcessEnabled( false ); // cannot process from the Taskplan tab
-
+        this.screenReadOnly = $stateParams.screenReadOnly;
         $scope.$on( 'tip:logout', () => {
             $log.info( "caTaskPlan tip:logout" );
             this.removeOrAddListeners( false );
@@ -81,7 +81,9 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.caTaskPlanGridConfig = this.getTaskPlanGridConfig( this );
         this.initAttachmentBars();
         this.loadTaskPlanGrid();
-        this.applyEditCapabilities();
+        if (!this.screenReadOnly) {
+            this.applyEditCapabilities();
+        }
     }
 
     initAttachmentBars () {

@@ -1,4 +1,4 @@
-// LINT_TAG 53F2CF4D0B71D95F0D369F3CF05D5E9060381DD36580B6D8AAFEB1D1A4B0BD45
+// LINT_TAG C93AB91475ED21B9ED90D495EE3C82006B9258D94B3E3DB006E1965F3C0A3C4A
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1924,8 +1924,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     openTaskPlanning () {
         this.saveData().then( () => {
             let params = {
-                "currentLetter": this.caLineItem.caLetter,
-                "fromState":     this.$state.current.name
+                "currentLetter":  this.caLineItem.caLetter,
+                "fromState":      this.$state.current.name,
+                "screenReadOnly": !this.domain.userHasEditAccess
             };
             this.$state.go( 'app.correctiveaction.cataskplan', params );
         } );
