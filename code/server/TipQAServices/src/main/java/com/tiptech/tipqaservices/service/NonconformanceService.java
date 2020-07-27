@@ -1,4 +1,4 @@
-// LINT_TAG 840175080D8F2A0341B68CF54191934527FB7F7A00263DCE60407F4F35177215
+// LINT_TAG 402323F88BA152797CEBB833348D80ACABBF5181FBA74B0487E22F7129D622BA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4001,7 +4001,7 @@ public class NonconformanceService {
             if(req.isAutoClose()) {
                 agingMemo = PropertyUtil.getString("THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED");
             }
-            Nonconform nonconformRes = updateNc(nonconformObj , null, true, "PROCESS", "", true, req.isFromInterface(), true);
+            Nonconform nonconformRes = updateNc(nonconformObj , agingMemo, true, "PROCESS", "", true, req.isFromInterface(), true);
 
             if (NonconformanceStatus.NEW.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.07
                 doMrbUploadHold(nonconformRes);   //JPC 12/27/15
