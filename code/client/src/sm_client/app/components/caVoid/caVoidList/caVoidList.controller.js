@@ -1,4 +1,4 @@
-// LINT_TAG 9873255576F4F467AA4B756AC4E458B20091E3105059EBB39B03C81B17259900
+// LINT_TAG 73D8705568160BC506221D712B924787A08ECD5051F6F07B7D2C5B18FF4CE2B7
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
@@ -72,11 +72,12 @@ class caVoidListController extends caVoidController {
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.mapSource.store()._array;
+                self.domain.currentGridResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {
                         self.domain.currentGridResults = items;
+                        self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
                     });
                 }
             }
@@ -86,8 +87,8 @@ class caVoidListController extends caVoidController {
             if (gridDoubleClick(e)) {
                 self.navToFormViewTab(e);
             } else {
-                self.domain.currentVoidIndex = self.domain.voidGridData.indexOf(e.data);
-                self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
+                self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(e.data);
+                self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
             }
         };
         let superOnRowScroll = gridConfig.onRowScroll;
@@ -104,7 +105,7 @@ class caVoidListController extends caVoidController {
         let dataGrid = getGridInstance(this.caVoidGridContainer);
         this.scrollToListRow(dataGrid, this.domain.currentVoidIndex);
         dataGrid.selectRows([ this.domain.currentVoidRecord ]);
-        dataGrid.repaintRows([ this.domain.currentVoidIndex ]);
+        // dataGrid.repaintRows([ this.domain.currentVoidIndex ]);
     }
 
     scrollToListRow(dataGrid, rowIndex) {

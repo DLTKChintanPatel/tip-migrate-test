@@ -1,4 +1,4 @@
-// LINT_TAG CCEE3866CB6738373A3EDAEEE011D84471FC1BC347F4FC234951D45B4BC37783
+// LINT_TAG CE5803CFBA0E689B079FDC754ECF5B8C55DE73918C4ADAFAFBBCD691BEF559CD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -72,7 +72,7 @@ class AmTypeController extends ComponentController {
 
     lastRecord() {
         if (this.domain.amTypeGridResults && this.domain.amTypeGridResults.length > 1) {
-            this.domain.currentRecordIndex = this.domain.amTypeGridData.length - 1;
+            this.domain.currentRecordIndex = this.domain.amTypeGridResults.length - 1;
             this.setRecord(this.domain.amTypeGridResults[this.domain.currentRecordIndex]);
         }
     }

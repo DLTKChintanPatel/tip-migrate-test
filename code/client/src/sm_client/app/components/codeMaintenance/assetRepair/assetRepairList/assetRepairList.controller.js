@@ -1,4 +1,4 @@
-// LINT_TAG 36C99FD46B510C21FB60DD51D8C3F5A4DEDB2A10CBC3232B4C12C540CD223B33
+// LINT_TAG CAD83E5404D0AB44C2BA77A861F167DC8DA7EAE0DC36781BD5993BA9821791D8
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../AssetRepair.controller';
@@ -27,6 +27,11 @@ class AssetRepairListController extends AssetRepairController {
         if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
+
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData,
+            "paginate": false
+        });
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.updateGridRow();
@@ -67,7 +72,7 @@ class AssetRepairListController extends AssetRepairController {
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.mapSource.store()._array;
+                self.domain.currentGridResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {
@@ -79,8 +84,8 @@ class AssetRepairListController extends AssetRepairController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+            self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -88,7 +93,7 @@ class AssetRepairListController extends AssetRepairController {
                 self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

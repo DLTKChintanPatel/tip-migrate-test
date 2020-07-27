@@ -1,4 +1,4 @@
-// LINT_TAG A67C5B5A9A74B6A6FBCE8E9DCD8AB91C5D4E35D279A93D086A2BF6744CBD900B
+// LINT_TAG 3EAAC799AEA3CD388695A7221FE7B371ECBA1ABCE83291F50CFDDF309A75EAFC
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -82,7 +82,7 @@ class AmCommodityCodeListController extends CommodityToCommonRelation {
                             $log.info('My filtered datasource', items);
 
                             self_.amcommoditytocommonrelationdomain.commodityList = items;
-                            this.amcommoditytocommonrelationdomain.setCommodityListForUI(items);
+                            self_.amcommoditytocommonrelationdomain.setCommodityListForUI(items);
                         });
                 }
             }

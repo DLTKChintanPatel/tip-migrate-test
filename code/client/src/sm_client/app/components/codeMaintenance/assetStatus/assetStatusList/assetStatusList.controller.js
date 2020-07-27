@@ -1,4 +1,4 @@
-// LINT_TAG 8C72DA68911579403092F52FF03316FCB42EDFE502D12E7A7F677E4A5CFB1F03
+// LINT_TAG 1889BC19A0A2411583DD32A00132F9F198387CC6958A26B8D53F89791273F39
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller';
@@ -28,7 +28,7 @@ class AssetStatusListController extends AssetStatusController {
             this.routingListGridData = this.domain.originalGridData;
         }
 
-        this.mapSource = new DevExpress.data.DataSource({
+        this.domain.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.originalGridData,
             "paginate": false
         });
@@ -72,7 +72,7 @@ class AssetStatusListController extends AssetStatusController {
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.mapSource.store()._array;
+                self.domain.currentGridResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {

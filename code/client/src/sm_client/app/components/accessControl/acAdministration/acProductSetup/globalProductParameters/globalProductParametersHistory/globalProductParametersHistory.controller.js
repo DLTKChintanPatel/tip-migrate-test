@@ -1,4 +1,4 @@
-// LINT_TAG 43EBC6564E22D53ECEF55D67818A141650D04E9BC1B651FA5E56960E4C3AFAAE
+// LINT_TAG 8073C9A18F4D05CE9F03C6EAFDD243F9A52AACAD638C63769151D7E271932A17
 'use strict';
 import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -87,6 +87,10 @@ class globalProductParametersHistoryController extends globalProductParametersCo
             $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.historyGridContainer);
+
+            let filter = dataGrid.getCombinedFilter();
+            $log.info( 'filter', filter );
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
             //this.domain.historyGridData
             if (this.domain.historyGridData.length > 0) {

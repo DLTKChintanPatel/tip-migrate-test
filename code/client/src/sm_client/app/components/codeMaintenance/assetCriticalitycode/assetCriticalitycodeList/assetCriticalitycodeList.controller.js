@@ -1,4 +1,4 @@
-// LINT_TAG 1F041120791F902ED6D101E38E4CEDBB99B05EDA7AB297AF7A280C55E94327AF
+// LINT_TAG A2CF996DD791DE8DAB347638027D125685B69B0BEE00B307AAD06AEBD4BAB79F
 'use strict';
 import $log from 'hlog';
 import AssetCriticalitycodeController from '../AssetCriticalitycode.controller';
@@ -28,7 +28,7 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
             this.routingListGridData = this.domain.originalGridData;
         }
 
-        this.mapSource = new DevExpress.data.DataSource({
+        this.domain.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.originalGridData,
             "paginate": false
         });
@@ -72,7 +72,7 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.mapSource.store()._array;
+                self.domain.currentGridResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {

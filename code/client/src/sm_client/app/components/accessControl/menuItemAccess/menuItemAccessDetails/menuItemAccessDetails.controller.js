@@ -1,4 +1,4 @@
-// LINT_TAG C9CCA0C2FD6A8762A4E04B352E6A7D59D05A94FC166307A3E8D657B152159220
+// LINT_TAG BF18C587A08CE9FF392192D1DC31D3EEF6066301A9C412DDC7FF0958D2821DC1
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -325,6 +325,10 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             $log.info('onContentReady');
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.menuItemAccessListGridContainer);
+
+            let filter = dataGrid.getCombinedFilter();
+            $log.info( 'filter', filter );
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
             if (this.menuItemAccessGridData.length > 0) {
                 let lastSelectedRow = self.currentSelectedMenuItemAccessRecord;

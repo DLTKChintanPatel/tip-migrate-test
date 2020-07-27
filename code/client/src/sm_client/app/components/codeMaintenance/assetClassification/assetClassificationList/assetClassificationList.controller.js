@@ -1,4 +1,4 @@
-// LINT_TAG B8DD5C8ADC36582F17AC483C7541B4CC3AA81F80347D0A9F7B964107F8203F57
+// LINT_TAG 9A34B021A4BCF75CB1422991180950B423B59F519890E55CA5A05A93DFB77E38
 'use strict';
 import $log from 'hlog';
 import AssetClassificationController from '../AssetClassification.controller';
@@ -28,7 +28,7 @@ class AssetClassificationListController extends AssetClassificationController {
             this.routingListGridData = this.domain.originalGridData;
         }
 
-        this.mapSource = new DevExpress.data.DataSource({
+        this.domain.mapSource = new DevExpress.data.DataSource({
             "store":    this.domain.originalGridData,
             "paginate": false
         });
@@ -72,7 +72,7 @@ class AssetClassificationListController extends AssetClassificationController {
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.mapSource.store()._array;
+                self.domain.currentGridResults = self.domain.mapSource.store()._array;
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {
