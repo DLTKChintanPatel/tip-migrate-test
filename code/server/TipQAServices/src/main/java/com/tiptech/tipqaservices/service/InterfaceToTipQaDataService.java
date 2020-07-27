@@ -1,4 +1,4 @@
-// LINT_TAG A77166E496581205E0092B90B622436A3CFF393B12085A234ECA78396985F2E7
+// LINT_TAG DEEDC89B39BC112CB9A370AE45F30A1F0B36C89BABDB0FA827E0B85E7D08222A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9081,13 +9081,19 @@ stgSpecificCriteria.getSiteCode() : null,
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
             for (RiRecord receiver : receiverRecords) {
                 try {
-                    boolean isAutomated = receivingInspectionService.automateReceiver(receiver, gBusinessUnit, automationLogs);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Starting automation for receiver  "+ receiver.getReceiverNum() , logs);
+                    boolean isAutomated = receivingInspectionService.automateReceiver(receiver, gBusinessUnit, automationLogs, true);
                     for (Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> logDetails : automationLogs) {
-                        agentLog.addAgentLogDetails(agentInfo, logId, logDetails.getLeft(), logDetails.getRight(), logs);
+                        String logTrace = PropertyUtil.getString(logDetails.getRight());
+                        agentLog.addAgentLogDetails(agentInfo, logId, logDetails.getLeft(), logTrace, logs);
                     }
                     if(isAutomated) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Receiver "+ receiver.getReceiverNum() + " is successfully Automated", logs);
+                    } else {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Receiver "+ receiver.getReceiverNum() + " is not eligible for Automation", logs);
                     }
                     automationLogs.clear();
                 } catch (Throwable th) {
