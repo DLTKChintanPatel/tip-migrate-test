@@ -7996,6 +7996,9 @@ public class ReceivingInspectionService {
                 return false;
             }
         }
+        if(!("T".equals(riRecord.getIsSerialized()) || "T".equals(riRecord.getIsLotControlled()))) {
+            return false;
+        }
         return true;
     }
 
