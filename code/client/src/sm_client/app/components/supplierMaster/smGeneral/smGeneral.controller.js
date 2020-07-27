@@ -1,4 +1,4 @@
-// LINT_TAG 5349BD8C3EB27220E5B246826028E9037485C4D1B3903FAA585288CED2EF7B36
+// LINT_TAG 5D9E9DFAB8BF14A674A0F32A3159E35AC95CF269B053B2B2E2BA79FF8AFA8713
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -204,6 +204,7 @@ class SmGeneralController extends SupplierMasterController {
         self.supplierCategoryDomain.generalUILayout = uiLayoutString;
         self.supplierCategoryDomain.generalUILayoutChanged = true;
         self.supplierCategoryDomain.dataModified();
+        self.supplierCategoryDomain.setOriginalSrCategorySpecificData(self.supplierCategoryDomain.srCategorySpecificData);
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -827,6 +828,10 @@ class SmGeneralController extends SupplierMasterController {
             lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory') : this.domain.srSetup.srCategory;
         let typeRev = this.isFromSupplierCategoryUIConfig ?
             lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev') : this.domain.srSetup.srCategoryRev;
+        if (this.supplierCategoryDomain && this.supplierCategoryDomain.isCategoryCreating) {
+            srCategory = "";
+            typeRev = 0;
+        }
 
         let params = {
             "loginId":      this.userData.loginId,

@@ -1,4 +1,4 @@
-// LINT_TAG 8A9815625BC8C45FDF9BC17FC3D64992E23678601F585175844C4CA8C5F08249
+// LINT_TAG C0C37D385288638C017BFB0CBEA8818184BF787D7BA508956B2F8447923862EF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -890,6 +890,11 @@ class SmAddressController extends SupplierMasterController {
             lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory') : this.domain.srSetup.srCategory;
         let typeRev = this.isFromSupplierCategoryUIConfig ?
             lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev') : this.domain.srSetup.srCategoryRev;
+        if (this.supplierCategoryDomain && this.supplierCategoryDomain.isCategoryCreating) {
+            srCategory = "";
+            typeRev = 0;
+        }
+
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   'smAddress',

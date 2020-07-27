@@ -1,4 +1,4 @@
-// LINT_TAG E7CEA1491658EC53874241FCD69E9CEEAED6984113A2CD75B05AABFC638B10E6
+// LINT_TAG CED11A39A339F91BDEC9F21D9CFC4DDB58011EB43931713842A73AA50A63BD6D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -142,11 +142,12 @@ class SupplierCategoryController extends ComponentController {
         };
 
         this.srCategorySpecificData = {};
-        // this.isCategoryCreating = false;
         this.isCategoryUpdating = false;
         this.isCategoryDeleting = false;
         this.setUpdatingFlagsToFalse();
-        this.loadListGrid();
+        if (!this.$state.current.name.includes('suppliercategoryuiconfig')) {
+            this.loadListGrid();
+        }
 
         this.commentAttachSettings = {
             "isViewOnly":          this.domain.isSrSetupReadOnly,
@@ -405,7 +406,7 @@ class SupplierCategoryController extends ComponentController {
     }
 
     getSrCategoryData(categoryInfo) {
-        this.isCategoryCreating = false;
+        this.domain.isCategoryCreating = false;
         this.isCategoryUpdating = false;
         let params = {
             "loginId":          this.userData.loginId,
@@ -961,7 +962,7 @@ class SupplierCategoryController extends ComponentController {
     }
 
     addNewSrCategory() {
-        this.isCategoryCreating = true;
+        this.domain.isCategoryCreating = true;
         this.domain.dataModified();
         this.domain.currentSelectedCategoryRecord = null;
         this.domain.setOriginalSrCategorySpecificData(this.domain.srCategorySpecificData);
@@ -992,7 +993,7 @@ class SupplierCategoryController extends ComponentController {
     cancelData() {
         this.setUpdatingFlagsToFalse();
         this.domain.resetDataModifiedFlages();
-        this.isCategoryCreating = false;
+        this.domain.isCategoryCreating = false;
         this.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
         this.domain.srCategorySpecificData = angular.copy(this.domain.originalSrCategorySpecificData);
         this.domain.clearOriginalSrCategorySpecificData();
@@ -1018,15 +1019,15 @@ class SupplierCategoryController extends ComponentController {
     saveSrCategory() {
         this.isCategoryUpdating = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating
             || this.isSrCategroyUpdated  || this.commentOriginal != this.comment ? true : false || this.isAttachmentUpdating
-            || (this.domain.dataEdited && !this.isCategoryCreating));
-        this.isCategoryUpdating = this.isCategoryCreating ? false : this.isCategoryUpdating;
+            || (this.domain.dataEdited && !this.domain.isCategoryCreating));
+        this.isCategoryUpdating = this.domain.isCategoryCreating ? false : this.isCategoryUpdating;
         this.setValuesFromDomain();
 
         let params = {
             "businessUnit":                     this.userData.businessUnit,
             "loginId":                          this.userData.loginId,
             "srCategoryRev":                    this.srCategoryRevision,
-            "isCategoryCreating":               this.isCategoryCreating,
+            "isCategoryCreating":               this.domain.isCategoryCreating,
             "isCategoryUpdating":               this.isCategoryUpdating,
             "isCategoryDeleting":               this.isCategoryDeleting,
             "isRecScaleUpdating":               this.isRecScaleUpdating,
@@ -1147,14 +1148,14 @@ class SupplierCategoryController extends ComponentController {
                         }
                         angular.element('#warningMess').modal('show');
                     }
-                } else if (this.goingToState && !this.goingToUiConfigStates()) { //
+                } else if (this.goingToState && !this.goingToUiConfigStates()) { //to reload the list while saving from ui config state.
                     this.setUpdatingFlagsToFalse();
-                    this.isCategoryCreating = false;
+                    this.domain.isCategoryCreating = false;
                     this.domain.resetDataModifiedFlages();
                     this.$state.go(this.goingToState);
                 } else {
                     this.setUpdatingFlagsToFalse();
-                    this.isCategoryCreating = false;
+                    this.domain.isCategoryCreating = false;
                     this.domain.resetDataModifiedFlages();
                     let categoryInfo = {};
                     categoryInfo.srCategory = params.srCategory;
@@ -1300,7 +1301,6 @@ class SupplierCategoryController extends ComponentController {
     }
 
     loadCategoryInfo() {
-        // this.isCategoryCreating = true;
         this.srCategorySpecificData.supplierCategory = this.dupplicateCategoryResponse.supplierCategory;
         this.srCategorySpecificData.srCategoryComment = this.dupplicateCategoryResponse.srCategoryComment;
         this.srCategorySpecificData.deliveryScale = this.dupplicateCategoryResponse.deliveryScale;
@@ -1473,7 +1473,7 @@ class SupplierCategoryController extends ComponentController {
         this.UpdateWarningMessage = "";
         this.isSrCategroyUpdated = (this.isRecScaleUpdating || this.isNcScaleUpdating || this.isPoScaleUpdating || this.isQicWeightsUpdating || this.isCommentsUpdating || this.isAttachmentUpdating) ? true : this.isSrCategroyUpdated;
         $log.info("isSrCategroyUpdated:", this.isSrCategroyUpdated);
-        if (this.isCategoryCreating || this.domain.dataEdited) {
+        if (this.domain.isCategoryCreating || this.domain.dataEdited) {
             let warningMessage = this.vari[0].SAVE_DATA_WARNING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (this.isSrCategroyUpdated) {

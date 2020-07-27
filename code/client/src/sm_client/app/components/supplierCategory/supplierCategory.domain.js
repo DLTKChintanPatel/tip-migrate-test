@@ -1,4 +1,4 @@
-// LINT_TAG 2F4B688D83934C3E2EC91BB2FCAF75172945B14AA429A00499B4E3BEE6D509D7
+// LINT_TAG ACD247474A33555895129C2139F051E80160032B31B16FE60F5A20CF40243EFC
 
 import $log from 'hlog';
 
@@ -13,6 +13,7 @@ class SupplierCategoryDomain {
         this.resetDataModifiedFlages();
         this.categoryListGridData = [];
         this.currentSelectedCategoryRecord = null;
+        this.isCategoryCreating = false;
     }
 
     dataModified() {
