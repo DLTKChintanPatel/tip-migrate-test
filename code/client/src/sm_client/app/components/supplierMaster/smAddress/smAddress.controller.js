@@ -1,6 +1,7 @@
-// LINT_TAG 9F1B73FFCA4FF572B19738683E7170B11E46B5A67AA40F68740CE4BF9686DD48
+// LINT_TAG 8A9815625BC8C45FDF9BC17FC3D64992E23678601F585175844C4CA8C5F08249
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import SupplierMasterController from '../supplierMaster.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
@@ -39,13 +40,14 @@ class SmAddressController extends SupplierMasterController {
         this.addressList = [];
         this.initUISortingOptions();
         this.uilayoutPromise.then( () => {
-            this.loadSMAddressData();
-            if (this.activateBySiteCode) {
-                this.getSiteDetails();
-            } else {
-                this.getSiteDetailsList();
+            if (!this.isFromSupplierCategoryUIConfig) {
+                this.loadSMAddressData();
+                if (this.activateBySiteCode) {
+                    this.getSiteDetails();
+                } else {
+                    this.getSiteDetailsList();
+                }
             }
-            //this.getSiteDetailsList();
         });
 
         this.updateReports = false;
@@ -109,6 +111,21 @@ class SmAddressController extends SupplierMasterController {
             } else {
                 self.createAddress();
             }
+        });
+
+        $scope.$on('SR_CATEGORY_UI_CONFIG_LOADED', (event, categoryInfo) => {
+            if (categoryInfo) {
+                this.getSrSetupToSaveConfiguration(categoryInfo);
+            } else {
+                this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+                this.loadUILayout();
+            }
+        });
+
+        $scope.$on('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES', () => {
+            this.domain.clear();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+            this.loadUILayout();
         });
 
         this.loginIdFindFromData = '';
@@ -197,6 +214,33 @@ class SmAddressController extends SupplierMasterController {
         self.supplierCategoryDomain.generalUILayout = uiLayoutString;
         self.supplierCategoryDomain.generalUILayoutChanged = true;
         self.supplierCategoryDomain.dataModified();
+        self.supplierCategoryDomain.setOriginalSrCategorySpecificData(self.supplierCategoryDomain.srCategorySpecificData);
+    }
+
+    uiConfigSetup() {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+        this.setTypeCodes();
+    }
+
+    activateTypeCodeSetup() {
+        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+        super.activateTypeCodeSetup(combinedArrayOfAllSection);
+    }
+
+    assignTypeCodeChangeEvent() {
+        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSrCategoryUiConfig);
+    }
+
+    setTypeCodes() {
+        let self = this;
+    }
+
+    updateSrCategoryUiConfig(scope) {
+        let self = scope;
+        self.supplierCategoryDomain.dataModified();
+        self.supplierCategoryDomain.setOriginalSrCategorySpecificData(self.supplierCategoryDomain.srCategorySpecificData);
     }
 
     assignViewDataSources(criticalView, adminDrawerView) {
@@ -842,9 +886,15 @@ class SmAddressController extends SupplierMasterController {
 
     /** Load Ui layout from database. If there is not configuration exist in database it will load default config. */
     loadUILayout() {
+        let srCategory = this.isFromSupplierCategoryUIConfig ?
+            lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory') : this.domain.srSetup.srCategory;
+        let typeRev = this.isFromSupplierCategoryUIConfig ?
+            lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev') : this.domain.srSetup.srCategoryRev;
         let params = {
             "loginId":      this.userData.loginId,
             "screenName":   'smAddress',
+            "typeCode":     srCategory,
+            "typeRev":      typeRev,
             "businessUnit": this.userData.businessUnit
         };
         this.uilayoutPromise = super.loadUILayout(params).then(result =>{
@@ -883,6 +933,9 @@ class SmAddressController extends SupplierMasterController {
             if ( this.isSmAddressViewOnly ) {
                 this.setScreenViewOnly();
             }
+            if (this.isFromSupplierCategoryUIConfig) {
+                this.uiConfigSetup();
+            }
         });
     }
 
@@ -890,31 +943,43 @@ class SmAddressController extends SupplierMasterController {
     enableDisableField() {
     }
 
+    getSrSetupToSaveConfiguration(categoryInfo) {
+        this.getSrSetupRecord(categoryInfo).then(data => {
+            this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+            this.saveConfiguration();
+        });
+    }
+
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-    /*     let smType = this.smRecord.smType
+        let srCategoryFromUIConfig = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
+        let srCategoryRevFromUIConfig = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
+        let srCategory = srCategoryFromUIConfig;
+        let typeRev = srCategoryRevFromUIConfig;
 
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
-        let uiLayout = {criticalView: criticalView, adminDrawerView: adminDrawerView};
+        let uiLayout = { "criticalView": criticalView, "adminDrawerView": adminDrawerView };
         let uiLayoutString = angular.toJson(uiLayout);  //Angular toJson strips out any $$ properties.
 
         let params = {
-            loginId : this.userData.loginId,
-            screenName : this.name,
-            typeCode: smType,
-            businessUnit: this.userData.businessUnit,
-            layoutObject: uiLayoutString
-        }
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     srCategory,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
         $log.info("UI Layout save obj:", params);
         super.saveUILayout(params).then(result =>{
-            if(result.message){
+            if (result.message) {
                 let warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
- */    }
+    }
 
     emptySiteInfo() {
         // addressTab
