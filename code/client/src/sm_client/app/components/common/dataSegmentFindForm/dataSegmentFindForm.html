@@ -7,18 +7,18 @@
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="findDataSegmentQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findDataSegmentQuery')">
+                    <li id="findDataSegmentQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findDataSegmentQuery', 'tabcontent-dataSegment')">
                         <a id="fdatasegmentQuery" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
-                    <li id="findDataSegmentQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findDataSegmentQueryResult')">
+                    <li id="findDataSegmentQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findDataSegmentQueryResult', 'tabcontent-dataSegment')">
                         <a id="fdatasegmentResult" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="findDataSegmentQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findDataSegmentQuery" class="tabcontent-dataSegment white-bk" style="display: block;">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
@@ -109,7 +109,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="findDataSegmentQueryResult" class="tabcontent white-bk">
+                <div id="findDataSegmentQueryResult" class="tabcontent-dataSegment white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-7 col-sm-7">
                             <!-- <button type="button" class="btn btn-default" ng-hide="vm.isFromSpecificInstruction" data-dismiss="modal" ng-attr-title="{{vm.vari[0].ADD}}" ng-click="vm.addNewDataSegment()" >{{vm.vari[0].ADD }}</button> -->
