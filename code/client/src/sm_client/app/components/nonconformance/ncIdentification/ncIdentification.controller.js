@@ -5011,6 +5011,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.planner = selectedRow.planner;
             this.ncRecord.ncPnDesc = selectedRow.partDesc;
             this.ncRecord.customerNumber = selectedRow.customerNumber;
+            this.updateSiteCode();
             this.loadPartNumberDetails(this.ncRecord.ncPn);
             this.dataModified();
         } else {
