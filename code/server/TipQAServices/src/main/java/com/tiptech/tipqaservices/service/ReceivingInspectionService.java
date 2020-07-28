@@ -8172,11 +8172,16 @@ public class ReceivingInspectionService {
                                     List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs, boolean isFromInterface) throws Throwable {
         boolean receiverAutomated = false;
         RiSetup riSetup = riSetupDAO.getSiConfig(gBusinessUnit.getBusinessUnit());
-        if(!isAllRequiredParameterExist(riRecord, gBusinessUnit,riSetup, automationLogs)) {
+        if(!isAllRequiredParameterExist(riRecord, gBusinessUnit, riSetup, automationLogs)) {
             return false;
         }
 
         if("T".equals(gBusinessUnit.getAutoProcessCheckItemTrace()) && !isReceiverTracebilityMeetItemMasterTracebility(riRecord)) {
+            return false;
+        }
+
+        if(this.isFaiRequired(riRecord, riSetup, getBusinessUnitList(gBusinessUnit))) {
+            automationLogs.add(new Pair(EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "RECEIPT_QUALIFIES_FOR_FAI"));
             return false;
         }
 
