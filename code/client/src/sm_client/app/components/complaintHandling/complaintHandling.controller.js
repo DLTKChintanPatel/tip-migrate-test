@@ -1,4 +1,4 @@
-// LINT_TAG 72B505EC1CFD96137FDC9E3EA849371ABD02938FCB0D07DE00A7E231C2F07B9E
+// LINT_TAG DE83EE72A4A95457426694F8B7E48EC62EBA795F1F4429288BFE13741842E1D6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -378,8 +378,18 @@ class ComplaintHandlingController extends ComponentController {
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
-            this.domain.lockedByOther = false;
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "CH", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => this.domain.lockedByOther = false,
+                "handleLockInOtherSession":         () => {
+                    this.setScreenViewOnly(true);
+                    this.domain.lockedByOther = true;
+                    this.domain.lockedChsn = 0;
+                },
+                "onClickOkInPrompt": () => this.resetEditFlags()
+            });
         } else {
             this.domain.lockedByOther = false;
         }
@@ -617,6 +627,11 @@ class ComplaintHandlingController extends ComponentController {
 
     saveOrCancelData() {
         return this.isEditingRecord();
+    }
+
+    resetEditFlags() {
+        this.domain.isChUpdating = false;
+        this.domain.isChCreating = false;
     }
 
     cancelChanges() {

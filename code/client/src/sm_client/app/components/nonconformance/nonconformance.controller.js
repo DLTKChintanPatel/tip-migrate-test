@@ -1,4 +1,4 @@
-// LINT_TAG 73234E82F99369DF9344389EF4F3D505ABD2798722002C82FFA178DD1D92BCA5
+// LINT_TAG 9B5A4D113ADD6220558E9DE7085F0C39B4786219642B3F6FF6D7FA10B8FA03E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -407,16 +407,6 @@ class NonconformanceController extends ComponentController {
         });
     }
 
-    fetchRecordLockStatus(ncsn) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       ncsn,
-            "moduleCode":   "NC"
-        };
-        return this.dataService.recordLockStatus(params);
-    }
-
     onNotificationArrived(data) {
         if ( data.isLocked && data.lockedBy != this.userData.loginId) {
             this.setScreenViewOnly(true);
@@ -426,38 +416,18 @@ class NonconformanceController extends ComponentController {
             this.domain.lockedNcsn = 0;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
-            this.handleRecordLockForSameUserOnNotificationArrived(data);
-        }
-    }
-
-    handleRecordLockForSameUserOnNotificationArrived(data) {
-        let message = this.generateRecordLockInfoMessage(data);
-        this.domain.recordLockStatusMessage = angular.copy(message);
-        this.fetchRecordLockStatus(data.lockSn)
-            .then(result => result.data)
-            .then(data => {
-                if (data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
-                } else {
-                    if (this.isLockedByLoggedInUserButInDifferentSession({
-                        isLocked: data.isLocked,
-                        lockedBy: data.lockedBy,
-                        lockedInOtherSession: data.lockedInOtherSession
-                    })) {
-                        this.messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION"), this.enums.MESSAGE_DIALOG_BOX.OK)
-                            .then(() => this.resetEditFlags())
-                        this.setScreenViewOnly(true);
-                        this.domain.lockedByOther = true;
-                        this.domain.lockedNcsn = 0;
-                    } else {
-                        this.domain.lockedByOther = false;
-                    }
-                }
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "NC", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => this.domain.lockedByOther = false,
+                "handleLockInOtherSession":         () => {
+                    this.setScreenViewOnly(true);
+                    this.domain.lockedByOther = true;
+                    this.domain.lockedNcsn = 0;
+                },
+                "onClickOkInPrompt": () => this.resetEditFlags()
             });
-    }
-
-    isLockedByLoggedInUserButInDifferentSession({isLocked, lockedBy, lockedInOtherSession} = {}) {
-        return isLocked && lockedBy == this.userData.loginId && lockedInOtherSession === 'T'
+        }
     }
 
     saveAndCleanup(request, cleanup) {

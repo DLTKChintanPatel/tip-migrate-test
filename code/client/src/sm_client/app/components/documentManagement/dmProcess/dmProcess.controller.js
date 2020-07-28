@@ -1,4 +1,4 @@
-// LINT_TAG FB773CFB74D224470C922918D1EE54E8E2662ABCF5BD1AC5E94E98BE38BB37FB
+// LINT_TAG 486D9F2359685440D02DEBE30051547FEA698B0DCEB4EB7EF9BA47651513FB44
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1373,6 +1373,20 @@ class dmProcessController extends ComponentController {
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             });
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "DM", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => this.domain.lockedByOther = false,
+                "handleLockInOtherSession":         () => {
+                    this.domain.screenViewOnly = true;
+                    this.screenIsViewOnly = true;
+                    this.setScreenViewOnly(true);
+                    this.domain.lockedByOther = true;
+                    this.domain.lockedDmsn = 0; // TODO: need to check after the session lock commit
+                },
+                "onClickOkInPrompt": () => this.resetEditFlags()
+            });
         }
     }
 
@@ -1988,6 +2002,10 @@ class dmProcessController extends ComponentController {
     cancelChanges() {
         this.Scope.$broadcast("DM_CANCEL_CHANGES");
         this.unlockDm();
+    }
+
+    resetEditFlags() {
+        this.domain.saveDataDisable = true;
     }
 
     drilldownAssignedTo() {
