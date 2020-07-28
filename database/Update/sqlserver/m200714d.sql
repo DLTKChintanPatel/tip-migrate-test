@@ -1,17 +1,17 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2019
-    mods by: Enosis
-       date: 15/07/2020
+   Copyright (C) TIP Technologies, Inc. 1989-2020
+    mods by: tab
+       date: 07/14/2020
    versions: 10.0.0.14
-      issue: TWJ-573
-       desc: Add new column MRP_DISPOSITION_CODE in G_BUSINESS_UNIT
+      issue: TWJ-216
+       desc: Add APPLIES_TO_TC and APPLIES_TO_MFG_PLAN fields to G_OPERATION
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm200715c'
+select @filename = 'm200714d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.14';
 if @res = 1
@@ -26,10 +26,16 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-	set @ex = dbo.columnExists('G_BUSINESS_UNIT', 'MRP_DISPOSITION_CODE');
+	set @ex = dbo.columnExists('G_OPERATION_EXT', 'APPLIES_TO_TC');
 	if @ex < 1
 	begin
-		ALTER TABLE G_BUSINESS_UNIT ADD MRP_DISPOSITION_CODE NVARCHAR(10) NOT NULL DEFAULT 'Accept';
+    ALTER TABLE G_OPERATION_EXT ADD APPLIES_TO_TC NVARCHAR(1) NOT NULL DEFAULT 'F'
+	end;
+
+	set @ex = dbo.columnExists('G_OPERATION_EXT', 'APPLIES_TO_MFG_PLAN');
+	if @ex < 1
+	begin
+    ALTER TABLE G_OPERATION_EXT ADD APPLIES_TO_MFG_PLAN NVARCHAR(1) NOT NULL DEFAULT 'F' ;
 	end;
 
 	-- ----------------------------------------------------------------------

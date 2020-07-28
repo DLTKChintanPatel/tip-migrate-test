@@ -78,7 +78,7 @@ Contributor(s):
             <column name="CHANGE_SOURCE" length="1" />
         </property>
         <property name="currLevel" type="string">
-            <column name="CURR_LEVEL" length="8" />
+            <column name="CURR_LEVEL" length="20" />
         </property>
         <property name="currLvlRev" type="long">
             <column name="CURR_LVL_REV" precision="10" scale="0"/>

@@ -1,4 +1,4 @@
-// LINT_TAG 2FCEDDF77FF6EA1956BD552569988F413BBB323D364CF9F51A03158D32CA4804
+// LINT_TAG 455E58288D9CCCEB80B7A68DBD8732FAF00ED8891D6A86B435D753A9AE2B7507
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -880,16 +880,21 @@ public class NotificationTemplateService {
         return str == null ? "" : str;
     }
 
+    public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments,
+                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, boolean isProcessing) throws  Exception{
+        return writeEmailRecordForCa(caRecord, templateDescription,  comments, escalation, toId, ccLoginId, taskAssignee, isProcessing, null, null);
+    }
+
     @Transactional
     public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, boolean isProcessing) throws Exception {
+                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, boolean isProcessing, String taskCode, String taskDescription) throws Exception {
         boolean res = false;
         Transaction tx = null;
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            res = writeEmailRecordForCa(session, caRecord, templateDescription, comments, escalation, toId, ccLoginId, taskAssignee, isProcessing);
+            res = writeEmailRecordForCa(session, caRecord, templateDescription, comments, escalation, toId, ccLoginId, taskAssignee, isProcessing, taskCode, taskDescription);
 
             tx.commit();
         } catch (Exception e) {
@@ -1046,7 +1051,7 @@ public class NotificationTemplateService {
 
     public boolean writeEmailRecordForCa(org.hibernate.Session session, Correct caRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
-                                         String ccLoginId, boolean taskAssignee, boolean isProcessing) throws Exception {
+                                         String ccLoginId, boolean taskAssignee, boolean isProcessing, String taskCode, String taskDescription) throws Exception {
         boolean result = false;
         if (caRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -1141,8 +1146,16 @@ public class NotificationTemplateService {
             primaryLogins.remove(userLogin);
             ccLogins.remove(userLogin);
 
+            String sep = System.lineSeparator();
+
+            if(taskAssignee) {
+                notificationTemplate.setContentText(
+                        notificationTemplate.getContentText() + sep + sep + "<b style='color: red;'>Note: You are receiving this " +
+                                "email because one or more tasks have been assigned to you. Please review the document for further details.<b>");
+            }
+
             result = sendCaEmail(notificationTemplate, templateDescription, escalation, caRecord, emailOptions, rtype,
-                    comments, primaryLogins, ccLogins, emailByLogin, nameByLogin);
+                    comments, primaryLogins, ccLogins, emailByLogin, nameByLogin, taskCode, taskDescription);
 
             if (!escalation && isProcessing) {
                 GNotificationTemplate subscriberNotificationTemplate = new GNotificationTemplate();
@@ -1151,7 +1164,7 @@ public class NotificationTemplateService {
                 } else {
                     subscriberNotificationTemplate = null;
                 }
-                String sep = System.lineSeparator();
+
                 subscriberNotificationTemplate.setContentText(
                         subscriberNotificationTemplate.getContentText() + sep + sep + "Note: You are receiving this " +
                          "message as part of the subscription.");
@@ -1175,9 +1188,20 @@ public class NotificationTemplateService {
                                 boolean escalation, Correct caRecord, TEmailOptions emailOptions, String rtype,
                                 String comments, Set<String> primaryLogins, Set<String> ccLogins,
                                 Map<String, String> emailByLogin, Map<String, String> nameByLogin) throws SQLException {
+
+        return sendCaEmail(notificationTemplate, templateDescription, escalation, caRecord, emailOptions, rtype,
+                 comments, primaryLogins, ccLogins, emailByLogin, nameByLogin, null, null);
+
+
+    }
+
+    private boolean sendCaEmail(GNotificationTemplate notificationTemplate, String templateDescription,
+                                boolean escalation, Correct caRecord, TEmailOptions emailOptions, String rtype,
+                                String comments, Set<String> primaryLogins, Set<String> ccLogins,
+                                Map<String, String> emailByLogin, Map<String, String> nameByLogin, String taskCode, String taskDescription) throws SQLException {
         if (!primaryLogins.isEmpty()) {
             String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
-            populateTemplateFieldsForCA(notificationTemplate, caRecord, comments, emailOptions, formattedWhoResp);
+            populateTemplateFieldsForCA(notificationTemplate, caRecord, comments, emailOptions, formattedWhoResp, taskCode, taskDescription);
 
             String sep = System.lineSeparator();
             String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
@@ -1296,11 +1320,11 @@ public class NotificationTemplateService {
     }
 
     public void populateTemplateFieldsForCA(GNotificationTemplate template, Correct caRecord, String comments,
-                                            TEmailOptions emailOptions, String formattedWhoResp) {
+                                            TEmailOptions emailOptions, String formattedWhoResp, String taskCode, String taskDescription) {
         template.setContentText(populateFieldsForCA(template.getContentText(), caRecord, false, comments, emailOptions,
-                formattedWhoResp));
+                formattedWhoResp, taskCode, taskDescription));
         template.setSubject(
-                populateFieldsForCA(template.getSubject(), caRecord, true, comments, emailOptions, formattedWhoResp));
+                populateFieldsForCA(template.getSubject(), caRecord, true, comments, emailOptions, formattedWhoResp, taskCode, taskDescription));
         // to handle default notifications
         if ("SMTP_USERNAME".equals(template.getFromEmail())) {
             template.setFromEmail(emailOptions.smtpUserName);
@@ -1308,7 +1332,7 @@ public class NotificationTemplateService {
     }
 
     public String populateFieldsForCA(String text, Correct caRecord, boolean forSubject, String comments,
-                                      TEmailOptions emailOptions, String formattedWhoResp) {
+                                      TEmailOptions emailOptions, String formattedWhoResp, String taskCode, String taskDescription) {
 
         if (text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
@@ -1340,6 +1364,9 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Work Order"), sanitizeString(caRecord.getWorkOrder()));
         text = text.replace(generateKeyForFields("PO Number"), sanitizeString(caRecord.getCaPo()));
         text = text.replace(generateKeyForFields("Project"), sanitizeString(caRecord.getCaProject()));
+        text = text.replace(generateKeyForFields("Task Code"), sanitizeString(taskCode));
+        text = text.replace(generateKeyForFields("Task Description"), sanitizeString(taskDescription));
+
         if (!forSubject) {
             // Extra fields to support default Notifications
             text = text.replace(generateKeyForFields("CORRECT.CA_WHO_RESP"), sanitizeString(caRecord.getCaWhoResp()));
@@ -1385,7 +1412,7 @@ public class NotificationTemplateService {
         errorMsg = errorMsg.replace("<RT>", recordType);
         errorMsg = errorMsg.replace("<RN>", recordNumber);
         if(!StringHelper.isNullorEmpty(user)) {
-            errorMsg = errorMsg.replace("<USER>", user);
+        errorMsg = errorMsg.replace("<USER>", user);
         }
         errorMsg = errorMsg.replace("<NT>", templateDescription);
         return errorMsg;
@@ -1398,7 +1425,7 @@ public class NotificationTemplateService {
         msg = msg.replace("<RT>", recordType);
         msg = msg.replace("<RN>", recordNumber);
         if(!StringHelper.isNullorEmpty(user)) {
-            msg = msg.replace("<USER>", user);
+        msg = msg.replace("<USER>", user);
         }
         msg = msg.replace("<NT>", templateDescription);
         return msg;
@@ -2271,8 +2298,8 @@ public class NotificationTemplateService {
             if(useToBeAudited) {
                 toId = amRecord.getToBeAudited();
             } else {
-                toId = amRecord.getAssignedTo();
-            }
+            toId = amRecord.getAssignedTo();
+        }
         }
 
         org.hibernate.Session session = sessionFactory.getCurrentSession();
@@ -3041,6 +3068,50 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Alternate"),
                 gWorkOrders.getAlternate() != null ? gWorkOrders.getAlternate() : "NULL");
 //        text = text.replace(generateKeyForFields("Date Released"), sanitizeString(getDateString(itemMaster.));
+        return text;
+    }
+
+    public void writeEmailForDashboardTrendWarning(long notificationTemplatePk, String trendName, Long value,
+                                                   Long trendLimit, String loginId, String businessUnit) {
+        GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplateByPk(notificationTemplatePk);
+
+        try {
+            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(businessUnit, "CRONS", "EMAIL", "CRONS");
+            TEmailOptions emailOptions = new TEmailOptions();
+            if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+            }
+            AcIds acIds = businessUnitDAO.getAcIds(loginId);
+            if (!isNull(acIds)) {
+                List<String> toEmails = new ArrayList<>();
+                toEmails.add(acIds.getEmail());
+
+                Date today = dateUtils.getCurrentDBDate();
+                String emailContent = populateFieldsForIntWoRoute(notificationTemplate.getContentText(), trendName, value,
+                        trendLimit);
+                String subject = populateFieldsForIntWoRoute(notificationTemplate.getSubject(), trendName, value,
+                        trendLimit);
+                notificationTemplate.setContentText(emailContent);
+                notificationTemplate.setSubject(subject);
+
+                GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
+
+                sendEmailAndInsertLogEmail(emailMsg, today,
+                        getEmailErrorTextHeader(notificationTemplate.getDescription(), "Dashboard", trendName,
+                                loginId),
+                        getEmailSuccessfulMessage(notificationTemplate.getDescription(), "Dashboard", trendName,
+                                loginId), emailOptions);
+
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+
+    private String populateFieldsForIntWoRoute(String text, String trendName, Long value, Long trendLimit) {
+        text = text.replace("<Trend Name>", trendName);
+        text = text.replace("<Limit>", trendLimit.toString());
+        text = text.replace("<Value>", value.toString());
         return text;
     }
 }

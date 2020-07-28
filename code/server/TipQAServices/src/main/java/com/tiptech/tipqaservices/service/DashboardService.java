@@ -1,4 +1,4 @@
-// LINT_TAG 80068DAED6F8BDD0CF08DB628523C10F912BE3F231EC82225660EEC7727C051
+// LINT_TAG DFC5A495EB8FD91AAAE905F7EE9A44542C6149E3395DB6DA98558112780C0A5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.GDashboardUserWebDAO;
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
+import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceBlendDAO;
@@ -29,11 +30,13 @@ import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
+import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardActionCountDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardDrillDownDTO;
@@ -45,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqaservices.dto.DefaultDashboardNotificationTemplateDTO;
 import com.tiptech.tipqaservices.dto.ReorderDashboardTrendRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryResponseDTO;
@@ -80,6 +84,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.apache.commons.lang.StringUtils;
@@ -161,6 +166,9 @@ public class DashboardService {
 
     @Autowired
     private InspectionDAO inspectionDAO;
+
+    @Autowired
+    private NotificationTemplateDAO notificationTemplateDAO;
 
     public List<DashboardResponseDTO> getQueries(String loginId, String businessUnit) throws SQLException {
         return gDashboardConfigWebDAO.getQueries()
@@ -418,51 +426,8 @@ public class DashboardService {
         return fields;
     }
 
-    public DashboardResponseDTO getQuery(String loginId, String businessUnit, long dashboardConfigWebPk) {
-
-        GDashboardConfigWeb gDashBoardConfigWeb = gDashboardConfigWebDAO.getQuery(dashboardConfigWebPk);
-        DashboardResponseDTO dashboardResponseDTO = new DashboardResponseDTO();
-        dashboardResponseDTO.setItemId(gDashBoardConfigWeb.getItemId());
-        dashboardResponseDTO.setDescription(gDashBoardConfigWeb.getDescription());
-        dashboardResponseDTO.setrStatus(gDashBoardConfigWeb.getrStatus());
-        dashboardResponseDTO.setgDashboardConfigWebPk(gDashBoardConfigWeb.getgDashboardConfigWebPk());
-        dashboardResponseDTO.setScheduleInterval(gDashBoardConfigWeb.getScheduleInterval());
-        dashboardResponseDTO.setScheduleIntervalTime(gDashBoardConfigWeb.getScheduleIntervalTime()); //?
-        dashboardResponseDTO.setScheduleType(gDashBoardConfigWeb.getScheduleType());
-        dashboardResponseDTO.setPointsToPlot(gDashBoardConfigWeb.getPointsToPlot());
-        dashboardResponseDTO.setPointsToSave(gDashBoardConfigWeb.getPointsToSave());
-
-        dashboardResponseDTO.setAlarmHigh(gDashBoardConfigWeb.getAlarmHigh());
-        dashboardResponseDTO.setAlarmLow(gDashBoardConfigWeb.getAlarmLow());
-        dashboardResponseDTO.setAlertHigh(gDashBoardConfigWeb.getAlertHigh());
-        dashboardResponseDTO.setAlertLow(gDashBoardConfigWeb.getAlertLow());
-        dashboardResponseDTO.setTrendHigh(gDashBoardConfigWeb.getTrendHigh());
-        dashboardResponseDTO.setTrendLow(gDashBoardConfigWeb.getTrendLow());
-        dashboardResponseDTO.setWhoModified(gDashBoardConfigWeb.getWhoModified());
-        dashboardResponseDTO.setDateModified(gDashBoardConfigWeb.getDateModified());
-        dashboardResponseDTO.setIsDefined(gDashBoardConfigWeb.getIsDefined());
-        dashboardResponseDTO.setDrillDownTable(gDashBoardConfigWeb.getDrillDownTable());
-
-        if (gDashBoardConfigWeb.getQuery() != null) {
-            try {
-                String query = gDashBoardConfigWeb.getQuery().getSubString(1, (int) gDashBoardConfigWeb.getQuery().length());
-                if("T".equals(dashboardResponseDTO.getIsDefined())) {
-                    GDashboardConfigWebQuery queryObj = new ObjectMapper().readValue(query, GDashboardConfigWebQuery.class);
-                    dashboardResponseDTO.setQueryType(queryObj.getQueryType());
-                    dashboardResponseDTO.setExecuteBusinessUnit(queryObj.getExecuteBusinessUnit());
-                    dashboardResponseDTO.setColumnList(queryObj.getColumnList());
-                    dashboardResponseDTO.setConditions(queryObj.getConditions());
-                    dashboardResponseDTO.setAggregateColumn(queryObj.getAggregateColumn());
-                    dashboardResponseDTO.setAggregateFunction(queryObj.getAggregateFunction());
-                }else{
-                    dashboardResponseDTO.setFreeFormQuery(query);
-                    dashboardResponseDTO.setExecuteBusinessUnit(gDashBoardConfigWeb.getExecuteBusinessUnit());
-                }
-            } catch (Exception e) {
-                LOGGER.info("Error reading query", e);
-            }
-        }
-        return dashboardResponseDTO;
+    public DashboardResponseDTO getQuery(long dashboardConfigWebPk) {
+        return gDashboardConfigWebDAO.getQueryWithNotificationTemplate(dashboardConfigWebPk);
     }
 
     public boolean saveQuery(String loginId, String businessUnit, String masterBusinessUnit, DashboardQueryDTO query) {
@@ -1230,9 +1195,9 @@ public class DashboardService {
     public DashboardTrendDataListResponseDTO insertDashboardUserTrendData(DashboardUserTrendInsertRequestDTO request) {
         GDashboardUserWeb gDashboardUserWeb = new GDashboardUserWeb();
         BeanUtils.copyProperties(request, gDashboardUserWeb);
-        gDashboardUserWeb.setEmailOnAlertHigh("F");
-        gDashboardUserWeb.setEmailOnAlertLow("F");
-        gDashboardUserWeb.setEmailSent("F");
+        gDashboardUserWeb.setEmailOnAlertHigh(request.getEmailOnAlertHigh());
+        gDashboardUserWeb.setEmailOnAlertLow(request.getEmailOnAlertLow());
+        gDashboardUserWeb.setEmailSent(request.getEmailSent());
         gDashboardUserWebDAO.saveObject(gDashboardUserWeb);
         DashboardCountRequestDTO dashboardCountRequest = new DashboardCountRequestDTO();
         dashboardCountRequest.setLoginid(request.getLoginid());
@@ -1323,6 +1288,30 @@ public class DashboardService {
             response.setMessage(PropertyUtil.getString("NON_INTEGER_ERROR"));
         } catch(Exception e){
             response.setMessage(PropertyUtil.getString("SQL_ERROR").replace("%s%", e.getMessage()));
+        }
+        return response;
+    }
+
+    public DefaultDashboardNotificationTemplateDTO getDefaultDashboardEmailTemplate(BaseRequestDTO request) {
+        DefaultDashboardNotificationTemplateDTO response = new DefaultDashboardNotificationTemplateDTO();
+        List<String> defaultNotificationDescriptions = new ArrayList<>();
+        defaultNotificationDescriptions.add(EnumTypes.DEFAULT_NOTIFICATION_TEMPLATE.DASHBOARD.getValue().replace("<Type>",
+                EnumTypes.DASHBO_NOTIFICATION_TYPE.HIGH.getValue()));
+        defaultNotificationDescriptions.add(EnumTypes.DEFAULT_NOTIFICATION_TEMPLATE.DASHBOARD.getValue().replace("<Type>",
+                EnumTypes.DASHBO_NOTIFICATION_TYPE.LOW.getValue()));
+        List<GNotificationTemplate> defaultTemplateList = notificationTemplateDAO.getNotificationTemplatesByDescriptionList(
+                "DASHBO", request.getBusinessUnit(), defaultNotificationDescriptions);
+        if (!Objects.isNull(defaultTemplateList) && !defaultNotificationDescriptions.isEmpty()) {
+            for (GNotificationTemplate defaultTemplate : defaultTemplateList) {
+                if (defaultTemplate.getDescription().contains(EnumTypes.DASHBO_NOTIFICATION_TYPE.HIGH.getValue())) {
+                    response.setHighAlertNotiTemplate(defaultTemplate.getDescription());
+                    response.setHighAlertNotiTemplatePk(defaultTemplate.getgNotificationTemplatePk());
+                }
+                if (defaultTemplate.getDescription().contains(EnumTypes.DASHBO_NOTIFICATION_TYPE.LOW.getValue())) {
+                    response.setLowAlertNotiTemplate(defaultTemplate.getDescription());
+                    response.setLowAlertNotiTemplatePk(defaultTemplate.getgNotificationTemplatePk());
+                }
+            }
         }
         return response;
     }

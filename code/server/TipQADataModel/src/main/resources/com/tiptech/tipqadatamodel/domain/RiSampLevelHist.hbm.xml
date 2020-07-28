@@ -81,7 +81,7 @@ Contributor(s):
             <column name="CHANGE_SOURCE" length="1" />
         </property>
         <property name="currLevel" type="string">
-            <column name="CURR_LEVEL" length="8" />
+            <column name="CURR_LEVEL" length="20" />
         </property>
         <property name="discontinue" type="string">
             <column name="DISCONTINUE" not-null="true" length="1" />

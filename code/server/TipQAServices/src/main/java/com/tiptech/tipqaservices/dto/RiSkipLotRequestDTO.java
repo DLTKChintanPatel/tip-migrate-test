@@ -1,4 +1,4 @@
-// LINT_TAG 2D53E51866815DDF838965C3361ABD870D7E23D6F64125CC203A2B1F95336FC0
+// LINT_TAG 80BEB20CCD12B3323D50F4A6CE1B1EA1B5259D755CC73671103CD78DE68731F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,10 @@ public class RiSkipLotRequestDTO extends RequestDTO {
     private String iitype;
     private String reinspect;
     private String faiIncomplete;
+
+    boolean skipUsingSourceInspection;
+    boolean skipUsingCertifiedSupPart;
+    private String sourceInspectionUsed;
 
     public RiSkipLotRequestDTO() {}
 
@@ -163,6 +167,30 @@ public class RiSkipLotRequestDTO extends RequestDTO {
 
     public void setFaiIncomplete(String faiIncomplete) {
         this.faiIncomplete = faiIncomplete;
+    }
+
+    public boolean isSkipUsingSourceInspection() {
+        return skipUsingSourceInspection;
+    }
+
+    public void setSkipUsingSourceInspection(boolean skipUsingSourceInspection) {
+        this.skipUsingSourceInspection = skipUsingSourceInspection;
+    }
+
+    public boolean isSkipUsingCertifiedSupPart() {
+        return skipUsingCertifiedSupPart;
+    }
+
+    public void setSkipUsingCertifiedSupPart(boolean skipUsingCertifiedSupPart) {
+        this.skipUsingCertifiedSupPart = skipUsingCertifiedSupPart;
+    }
+
+    public String getSourceInspectionUsed() {
+        return sourceInspectionUsed;
+    }
+
+    public void setSourceInspectionUsed(String sourceInspectionUsed) {
+        this.sourceInspectionUsed = sourceInspectionUsed;
     }
 
     @Override

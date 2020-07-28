@@ -144,7 +144,7 @@
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="128" y="24" width="100" height="15" uuid="bb2a320d-5ee9-4293-853e-53649adf444c"/>
+				<reportElement x="128" y="24" width="189" height="15" uuid="bb2a320d-5ee9-4293-853e-53649adf444c"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>

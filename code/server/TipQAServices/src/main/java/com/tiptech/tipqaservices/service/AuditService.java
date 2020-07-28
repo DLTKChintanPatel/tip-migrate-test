@@ -500,7 +500,7 @@ public class AuditService {
                     amRecord.setIsTextRevised("F");
                     if(request.isIsAuditCreating()){
                         this.initializeAuditRecord(req, amRecord);
-                        if ("C".equals(amRecord.getAuditStatus())) {
+                        if ("C".equals(amRecord.getAuditStatus()) || isNullorEmpty(amRecord.getAssignedTo())) {
                             clearEscalationFields(amRecord);
                         } else if (shouldUpdateEscalationFields(amRecord, null, amType)) {
                             setAmRecordEscalationFields(amRecord, amType);
@@ -511,7 +511,7 @@ public class AuditService {
                         }
                     }
                     else if(request.isIsAuditUpdating()){
-                        if ("C".equals(amRecord.getAuditStatus())) {
+                        if ("C".equals(amRecord.getAuditStatus()) || isNullorEmpty(amRecord.getAssignedTo())) {
                             clearEscalationFields(amRecord);
                         } else if (shouldUpdateEscalationFields(amRecord, oldAmRecord, amType)) {
                             setAmRecordEscalationFields(amRecord, amType);

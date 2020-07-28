@@ -1,8 +1,11 @@
-// LINT_TAG 23BF538B7401F173EB6A0B6033816368D9454D4BD35F64774C6856B06785CD1A
+// LINT_TAG DCC842D3FDC58BBE4A08DF2B9DE272EB3324F7806BC19962911A8320618F8F33
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
+
+import java.util.ArrayList;
 import java.util.List;
+
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -348,6 +351,7 @@ public class NotificationTemplateDAO extends BaseDAO {
         insertDefaultNotificationTemplate(session, businessUnit, "GT", "Program Notification", getDefaultGtProgramNotificationTemplate());
         insertCHDefaultNotificationTemplate(session, businessUnit);
         insertCHDefaultEscalationTemplate(session, businessUnit);
+        insertDashboardDefaultNotificationTemplate(session, businessUnit);
     }
 
     private String getDefaultGtProgramNotificationTemplate() {
@@ -416,4 +420,67 @@ public class NotificationTemplateDAO extends BaseDAO {
         return true;
     }
 
+    public GNotificationTemplate getNotificationTemplateByPk(long gNotificationTemplatePk) {
+        Session session = sessionFactory.getCurrentSession();
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "gNotificationTemplatePk", gNotificationTemplatePk));
+        GNotificationTemplate response = querySingle(session, GNotificationTemplate.class, conditions);
+        response.setContentText(response.getContent());
+        return response;
+    }
+
+    private void insertDashboardDefaultNotificationTemplate(Session session, String businessUnit) {
+        session.save(prepareTemplateForDashboard(businessUnit, true));
+        session.save(prepareTemplateForDashboard(businessUnit, false));
+    }
+
+    private GNotificationTemplate prepareTemplateForDashboard(String businessUnit, boolean isHigh) {
+        GNotificationTemplate newTemplate = new GNotificationTemplate();
+        newTemplate.setBusinessUnit(businessUnit);
+        newTemplate.setDescription("Default " + (isHigh ? "High" : "Low") + " Alert Notification");
+        newTemplate.setModuleType("DashBo");
+        newTemplate.setSubject("Trend <Trend Name> Has Reached " + (isHigh ? "or Exceeded the High" : "or Gone Below the Low") + " Alert");
+        newTemplate.setFromEmail("SMTP_USERNAME");
+        newTemplate.setContent("The email is being sent to let you know that the Dashboard Trend <Trend Name>, has " +
+                "reached " + (isHigh ? "or exceeded the high" : "or gone below the low") + " limit <Limit> with the Value of <Value>.");
+        return newTemplate;
+    }
+
+    public List<GNotificationTemplate> getNotificationTemplatesByDescriptionList(
+            String moduleType,
+            String businessUnit,
+            List<String> descriptionList
+    ) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("SELECT G_NOTIFICATION_TEMPLATE_PK, "
+                + "DESCRIPTION, "
+                + "BUSINESS_UNIT, "
+                + "MODULE_TYPE, "
+                + "SUBJECT, "
+                + "FROM_EMAIL, "
+                + "REVISED_BY, "
+                + "DATE_REVISED, "
+                + "CONTENT\n"
+                + "FROM G_NOTIFICATION_TEMPLATE ");
+        sb.append(" WHERE BUSINESS_UNIT = :businessUnit ");
+        sb.append(" AND MODULE_TYPE = :moduleType ");
+        if(descriptionList != null && !descriptionList.isEmpty()) {
+            sb.append(" AND DESCRIPTION in :descriptionList ");
+        }
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("moduleType", moduleType);
+        if(descriptionList != null && !descriptionList.isEmpty()) {
+            query.setParameterList("descriptionList", descriptionList);
+        }
+
+        query.addEntity(GNotificationTemplate.class);
+        List<GNotificationTemplate> response = query.list();
+        for(GNotificationTemplate element: response) {
+            element.setContentText(element.getContent());
+        }
+
+        return response;
+    }
 }

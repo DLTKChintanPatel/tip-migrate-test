@@ -1,3 +1,4 @@
+// LINT_TAG 7FA312DBCEB27A586D4CB97CE6B5BCB27C88A265CC2E6D03D8D9B9E3BD36A5A4
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dto;
 
@@ -23,6 +24,9 @@ public class TestInspectDTO extends BaseDTO{
     @JsonDeserialize(using=JsonDateDeserializer.class)       
     private Date opdatetime;
     private String operator;
+
+    public TestInspectDTO() {
+    }
 
     public TestInspectDTO(SnTransHist record) {
         this.serialnum = record.getSerialnum();

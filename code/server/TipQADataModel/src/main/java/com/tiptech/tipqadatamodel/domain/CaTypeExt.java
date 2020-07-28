@@ -1,4 +1,4 @@
-// LINT_TAG B0B131FCA1F2D5ABBA0ABC5B435B08BB910D3EB7D98B459E770368BEF8E53679
+// LINT_TAG 658A4B61F70041D48AA62A0D58A6EA04A9F2B93253D5AF29F1951B96E94028D5
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -17,6 +17,11 @@ public class CaTypeExt {
     private String notiTempltWarnUser;
     private String notiTempltReassigned;
     private String notiTempltEscalation;
+    private String reqTaskActionDueDate;
+    private String statusForTaskEmail;
+    private String sendTaskEmailAssigned;
+    private String sendTaskEmailApproved;
+    private String sendTaskEmailPrior;
     @JsonIgnore
     private CaType caType;
 
@@ -96,5 +101,45 @@ public class CaTypeExt {
 
     public void setCaType(CaType caType) {
         this.caType = caType;
+    }
+
+    public String getReqTaskActionDueDate() {
+        return reqTaskActionDueDate;
+    }
+
+    public void setReqTaskActionDueDate(String reqTaskActionDueDate) {
+        this.reqTaskActionDueDate = reqTaskActionDueDate;
+    }
+
+    public String getStatusForTaskEmail() {
+        return statusForTaskEmail;
+    }
+
+    public void setStatusForTaskEmail(String statusForTaskEmail) {
+        this.statusForTaskEmail = statusForTaskEmail;
+    }
+
+    public String getSendTaskEmailAssigned() {
+        return sendTaskEmailAssigned;
+    }
+
+    public void setSendTaskEmailAssigned(String sendTaskEmailAssigned) {
+        this.sendTaskEmailAssigned = sendTaskEmailAssigned;
+    }
+
+    public String getSendTaskEmailApproved() {
+        return sendTaskEmailApproved;
+    }
+
+    public void setSendTaskEmailApproved(String sendTaskEmailApproved) {
+        this.sendTaskEmailApproved = sendTaskEmailApproved;
+    }
+
+    public String getSendTaskEmailPrior() {
+        return sendTaskEmailPrior;
+    }
+
+    public void setSendTaskEmailPrior(String sendTaskEmailPrior) {
+        this.sendTaskEmailPrior = sendTaskEmailPrior;
     }
 }

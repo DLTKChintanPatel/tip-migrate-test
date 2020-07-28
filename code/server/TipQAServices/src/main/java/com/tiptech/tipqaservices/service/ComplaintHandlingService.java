@@ -1,4 +1,4 @@
-// LINT_TAG C5FDFABD15A02FFF69B7C05AB694C0244284A38C6A8ED6B1E62002AFBB6E8D87
+// LINT_TAG FA574E987FA7270C329836434333936D1533787229799BB749175A8A486C60E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-//import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
@@ -24,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -71,6 +71,7 @@ import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
+import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -107,9 +108,6 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.CHApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.CHApprovalCommentsResponseDTO;
@@ -211,25 +209,13 @@ import com.tiptech.tipqaservices.dto.ReassignChRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignChResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
+import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.ValidationResponse;
 import com.tiptech.tipqaservices.dto.VoidChIdentificationStatusRequestDTO;
 import com.tiptech.tipqaservices.enums.ComplaintHandlingStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
-import java.lang.reflect.InvocationTargetException;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
-
-import java.util.Set;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -241,7 +227,25 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-@Service(value = "ComplaintHnadlingService")
+import java.lang.reflect.InvocationTargetException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
+
+//import com.tiptech.tipqadatamodel.dao.AgingDAO;
+
+@Service(value = "ComplaintHandlingService")
 @Scope("singleton")
 public class ComplaintHandlingService {
     
@@ -356,6 +360,9 @@ public class ComplaintHandlingService {
     
     @Autowired
     private NotificationTemplateService notificationTemplateService;
+
+    @Autowired
+    private ItemDAO itemDAO;
     
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
@@ -684,7 +691,31 @@ public class ComplaintHandlingService {
         return response;
     }
  
-    
+    public SuccessDTO checkIdentification(ChRecordGetRequestDTO request) throws Exception {
+        SuccessDTO response = new SuccessDTO();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        //Update the allow deny map in userInfo
+        Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
+        if (allowDenyMap == null || allowDenyMap.isEmpty()) {
+            allowDenyMap = userService.getAllowDenyMap(request.getBusinessUnit(), buList, userInfo.getSecurityGroups());
+            userInfo.setAllowDenyMap(allowDenyMap);
+        }
+        List<String> chTypesToView = allowDenyMap.get("CHTypesView");
+
+        ChIdentification chRecord = null;
+        if(request.getChnumber()!= null){
+            chRecord = complaintHandlingDAO.getChRecord(request.getChnumber(), request.getBusinessUnit());
+        }
+        else{
+            chRecord = complaintHandlingDAO.getChRecord(request.getChsn(), request.getBusinessUnit());
+        }
+        if (chRecord != null && chTypesToView != null && chTypesToView.contains(chRecord.getChType())) {
+            response.setSuccess(true);
+        }
+        return response;
+    }
+
     public ComplaintHandlingDTO getChRecord(ChRecordGetRequestDTO aRequest) throws Exception {
         ComplaintHandlingDTO chResponse = new ComplaintHandlingDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
@@ -793,6 +824,15 @@ public class ComplaintHandlingService {
             ChProductDTO chProductDto = new ChProductDTO();
             BeanUtils.copyProperties(chProduct, chProductDto);
 
+            if(!isNullorEmpty(chProductDto.getPartNumber())) {
+                List<String> buList = new ArrayList<>();
+                buList.add(businessUnit);
+                GItemMaster gItemMaster = itemDAO.getItemMaster(chProductDto.getPartNumber(), buList);
+                if(gItemMaster != null && !isNullorEmpty(gItemMaster.getPartDesc())){
+                    chProductDto.setPartDescription(gItemMaster.getPartDesc());
+                }
+            }
+
             ChProductStd chProductStd = chProductStdMap.get(key);
             BeanUtils.copyProperties(chProductStd, chProductDto);
             
@@ -862,6 +902,20 @@ public class ComplaintHandlingService {
         List<String> chTypesToCreate = allowDenyMap.get("CHTypesCreate");
 
         List<ChType> chTypeList = chTypeDAO.getChTypesToCreate(chTypesToCreate, businessUnitList);
+        response.setChTypeList(chTypeList);
+        return response;
+    }
+
+    public ChTypeListResponseDTO getChTypesToView(ChTypeRequestDTO request) throws Exception {
+        ChTypeListResponseDTO response = new ChTypeListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        //Update the allow deny map in userInfo
+        Map<String, List<String>> allowDenyMap = userService.getAllowDenyMap(request.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+        userInfo.setAllowDenyMap(allowDenyMap);
+
+        List<String> chTypesToView = allowDenyMap.get("CHTypesView");
+
+        List<ChType> chTypeList = chTypeDAO.getChTypesToCreate(chTypesToView, businessUnitList);
         response.setChTypeList(chTypeList);
         return response;
     }
@@ -3382,6 +3436,40 @@ public class ComplaintHandlingService {
         }
         //response.setChTypeList(chTypeDAO.getChTypeList(request.getChType(), "A", businessUnitList));
         List<ChType> chTypeList = chTypeDAO.getChTypeList(request.getChType(), "A", businessUnitList);
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
+        if(chTypeList != null) {
+            for (ChType chType : chTypeList) {
+                if (chType.getChTypeExt() == null) {
+                    ChTypeExt chTypeExt = new ChTypeExt();
+                    chTypeExt.setUseEmailForCh(gBusinessUnit.getUseEmailForCh());
+                    chTypeExt.setNotiTempltEscalation("Default CH Escalation Template");
+                    chTypeExt.setNotiTempltReassigned("Default CH Notification Template");
+                    chTypeExt.setNotiTempltWarnUser("Default CH Escalation Template");
+                    chType.setChTypeExt(chTypeExt);
+                } else {
+                    chType.getChTypeExt().setChType(null);
+                    if (chType.getChTypeExt().getUseEmailForCh() == null) {
+                        chType.getChTypeExt().setUseEmailForCh(gBusinessUnit.getUseEmailForCh());
+                    }
+                }
+            }
+        }
+        response.setChTypeList(chTypeList);
+        return response;
+    }
+
+    public ChTypeListResponseDTO getAllChTypeList(ChTypeListRequestDTO request) {
+        ChTypeListResponseDTO response = new ChTypeListResponseDTO();
+        List<String> buList;
+
+        if ("T".equals(request.getAllowQueryLbu())) {
+            buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        } else {
+            buList = new ArrayList<>(1);
+            buList.add(request.getBusinessUnit());
+        }
+        //response.setChTypeList(chTypeDAO.getChTypeList(request.getChType(), "A", businessUnitList));
+        List<ChType> chTypeList = chTypeDAO.getAllChTypeList(buList);
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         if(chTypeList != null) {
             for (ChType chType : chTypeList) {

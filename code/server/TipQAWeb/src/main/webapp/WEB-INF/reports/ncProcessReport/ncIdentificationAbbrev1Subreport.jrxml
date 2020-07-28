@@ -134,7 +134,7 @@
 				<text><![CDATA[Part Revision]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="143" y="40" width="100" height="13" uuid="8db5ba6f-f047-47e2-a9e1-3e84b3cc91a7"/>
+				<reportElement x="143" y="40" width="286" height="13" uuid="8db5ba6f-f047-47e2-a9e1-3e84b3cc91a7"/>
 				<textFieldExpression><![CDATA[$F{ncPnRev}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">

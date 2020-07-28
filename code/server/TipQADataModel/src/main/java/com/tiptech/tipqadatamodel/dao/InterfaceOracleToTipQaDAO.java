@@ -1,4 +1,4 @@
-// LINT_TAG 808C67704EB07F878DEF889BADA6B0B5CFDC79C8E7077C20F0A27C0936F14A71
+// LINT_TAG 8DD75095F41D854FDBB4AF2B1ECCF0B228C970904B370BC083B071191376D594
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -603,7 +603,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     for (Object[] queryResult : hostItemMasters) {
 
                         String partNumber = (String) queryResult[4];
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ItemMaster record: " + partNumber, logs);
+                        String warehouse = (String) queryResult[1];
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ItemMaster record: " + partNumber + "; Warehouse: " + warehouse, logs);
 
                         StgItemMaster stgItemMaster = new StgItemMaster();
                         stgItemMaster.setHostOrganization((String) queryResult[1]);
@@ -4519,10 +4520,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             viewName = "TIPQA_RECEIVER_V";
         }
         String mainViewName = viewName;
+        Date baseDate = dateUtils.getDateForMissingGHostTableDate();
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
         lastRan = hostDateObj.getDateModified();
         if(!isNull(startDate) && startDate.compareTo(lastRan)>0) {
             lastRan = startDate;
+        }
+        if(lastRan.compareTo(baseDate)==0) {
+            lastRan = dateUtils.getCurrentDBDate();
         }
 
         Date hostRecordDate = null;

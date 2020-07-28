@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!DOCTYPE hibernate-mapping SYSTEM "classpath://org/hibernate/hibernate-mapping-3.0.dtd">
 <hibernate-mapping>
   <class dynamic-insert="false" name="com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb" optimistic-lock="version" table="G_DASHBOARD_CONFIG_WEB">
     <comment>Dashboard Web Configuration </comment>
@@ -97,6 +97,16 @@
     <property name="executeBusinessUnit" type="string">
       <column length="3" name="EXECUTE_BUSINESS_UNIT"/>
     </property>
+    <property name="highAlertNotiTemplatePk" type="java.lang.Long">
+      <column name="HIGH_ALERT_NOTI_TEMPLATE_PK" precision="10" scale="0">
+        <comment>Notification template pk used to send email when alert high</comment>
+      </column>
+    </property>
+    <property name="lowAlertNotiTemplatePk" type="java.lang.Long">
+      <column name="LOW_ALERT_NOTI_TEMPLATE_PK" precision="10" scale="0">
+        <comment>Notification template pk used to send email when alert low</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
@@ -139,7 +149,7 @@
       CREATE OR REPLACE TRIGGER "G_DASHBOARD_USER_WEB_TRG" BEFORE INSERT ON G_DASHBOARD_CONFIG_WEB FOR EACH ROW  WHEN ((NEW.G_DASHBOARD_CONFIG_WEB_PK IS NULL) OR (NEW.G_DASHBOARD_CONFIG_WEB_PK = 0)) BEGIN :NEW.G_DASHBOARD_CONFIG_WEB_PK := G_DASHBOARD_USER_WEB_SEQ.NEXTVAL; END;
     </create>
     <drop></drop>
-    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"/>
   </database-object>
 
 </hibernate-mapping>

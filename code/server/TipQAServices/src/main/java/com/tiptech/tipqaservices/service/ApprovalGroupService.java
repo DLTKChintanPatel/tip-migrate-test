@@ -1,4 +1,4 @@
-// LINT_TAG 621ED11FE8F52E3F7ED01107F9B13E965758945FABB952A1A3EE4DADD0C83A71
+// LINT_TAG 9476AC5EECFF46685BBFF1DDC0E8173BC3B20B1FA3FE03B5BF99F36C8E635549
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -658,8 +658,10 @@ public class ApprovalGroupService {
                             || "DM".equals(req.getModule()) || "NC".equals(req.getModule()) || "TM".equals(req.getModule())) {
                         List<GApprGroupsToLoginRel> gApprGroupsRelRecords = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(null, req.getApprovalGroup(), buList, req.getModule(), null);
                         List<String> moduleRelLoginIdList = new ArrayList<>();
-                        for(GApprGroupsToLoginRel gApprGroupsRel : gApprGroupsRelRecords) {
-                            moduleRelLoginIdList.add(gApprGroupsRel.getLoginid());
+                        if(!isNull(gApprGroupsRelRecords)) {
+                            for (GApprGroupsToLoginRel gApprGroupsRel : gApprGroupsRelRecords) {
+                                moduleRelLoginIdList.add(gApprGroupsRel.getLoginid());
+                            }
                         }
                         if (gSecToApprList != null && !gSecToApprList.isEmpty()) {
                             uniqueLoginIdList = new ArrayList<>();

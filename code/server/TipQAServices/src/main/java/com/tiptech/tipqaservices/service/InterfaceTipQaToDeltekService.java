@@ -1,4 +1,4 @@
-// LINT_TAG DDA67BF020C990B862438B5FFE70CE1CFA445596CBBBBD4F6B5B38D69330A4BA
+// LINT_TAG 7DF02CAEAED383F0117D4BA7C624097498243EE5CBCBB656067A310F38CABF90
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.GHostVendorStatus;
 import com.tiptech.tipqadatamodel.domain.QAToDeltekOptions;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
+import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.TipQaAslOut;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -51,6 +52,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
 
@@ -462,14 +464,19 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 return false;
             }
 
-            List<GHostSerialAssignments> hostSerialAssignmentsList = snProcDAO.getGHostSerialAssignList(agentInfo.getBusinessUnit(), deltekOptions.companyID);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found" + hostSerialAssignmentsList.size() + " records.", logs);
+            SnSetup snSetup = snProcDAO.getSnSetup(agentInfo.getBusinessUnit());
+            List<GHostSerialAssignments> hostSerialAssignmentsList = snProcDAO.getGHostSerialAssignList(agentInfo.getBusinessUnit(),
+                    deltekOptions.companyID, snSetup.getDfltLabelOpCode());
+            List<GHostSerialAssignments> hostSnAssignmentsQueue = new ArrayList<>();
 
-            for(GHostSerialAssignments hostSerialAssignment : hostSerialAssignmentsList) {
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Processing serial Assign record: (SerialId= " + hostSerialAssignment.getSerialnum() + ")", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Found " + hostSerialAssignmentsList.size() + " records.", logs);
 
-                processSingleSerialAssignRecord(hostSerialAssignment, agentInfo, logId, logs);
+            for( int index = 0; index < hostSerialAssignmentsList.size(); index++){
+                hostSnAssignmentsQueue.add(hostSerialAssignmentsList.get(index));
+                if(shouldSendSnAssignmentRecords(index, hostSerialAssignmentsList)){
+                    processSerialAssignRecords(hostSnAssignmentsQueue, agentInfo, logId, logs);
+                    hostSnAssignmentsQueue.clear();
+                }
             }
 
         } catch (Exception e) {
@@ -483,34 +490,42 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         return response;
     }
 
-    private void processSingleSerialAssignRecord(GHostSerialAssignments hostSerialAssignment,
+    private void processSerialAssignRecords(List<GHostSerialAssignments> hostSerialAssignments,
                                                  AgentInfoDTO agentInfo,
                                                  long logId,
                                                  List<AgentLogDTO> logs) {
         boolean deltekRequestComplete = false;
         try {
-            TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.insertSnAssignOut(hostSerialAssignment.getSerialnum(),
-                    hostSerialAssignment.getWorkOrder(),
-                    hostSerialAssignment.getHostOrganization(),
-                    agentInfo);
+            List<String> serialIds = hostSerialAssignments.stream().map(item -> item.getSerialnum()).collect(Collectors.toList());
+            String workOrder = hostSerialAssignments.get(0).getWorkOrder();
+            String hostOrg = hostSerialAssignments.get(0).getHostOrganization();
+            TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.insertSnAssignOut(serialIds, workOrder, hostOrg, agentInfo);
+            String transStatTobeSaved = "";
 
             switch(soapResponse.getSeverity()) {
                 case WARNING:
-                    hostSerialAssignment.setErrorMsg(soapResponse.getMessage());
+                    transStatTobeSaved = "R";
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Info/Warning message: " + soapResponse.getMessage(), logs);
+                    logger.error(soapResponse.getMessage());
+                    break;
                 case SUCCESS:
-                    hostSerialAssignment.setTranstat("C");
+                    transStatTobeSaved = "C";
                     break;
                 case ERROR:
-                    hostSerialAssignment.setTranstat("E");
-                    hostSerialAssignment.setErrorMsg(soapResponse.getMessage());
+                    transStatTobeSaved = "E";
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Error message: " + soapResponse.getMessage(), logs);
+                    logger.error(soapResponse.getMessage());
                     break;
                 default:
                     break;
             }
+            for(GHostSerialAssignments hostSerialAssignmentToBeUpdated: hostSerialAssignments){
+                hostSerialAssignmentToBeUpdated.setTranstat(transStatTobeSaved);
+                hostSerialAssignmentToBeUpdated.setErrorMsg(soapResponse.getMessage());
+                snProcDAO.saveOrUpdateGHostSerialAssignments(hostSerialAssignmentToBeUpdated);
+            }
             deltekRequestComplete = true;
-            snProcDAO.saveOrUpdateGHostSerialAssignments(hostSerialAssignment);
+
         } catch (Exception ex) {
             if(!deltekRequestComplete) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -1216,5 +1231,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             return BigDecimal.ZERO;
         }
         return new BigDecimal(value);
+    }
+
+    private Boolean shouldSendSnAssignmentRecords(int index, List<GHostSerialAssignments> hostSerialAssignmentsList){
+        return index+1 == hostSerialAssignmentsList.size()
+                || !hostSerialAssignmentsList.get(index).getWorkOrder().equals(hostSerialAssignmentsList.get(index+1).getWorkOrder());
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 48FDBF082BA4625C1033F718C6F8A7CBF543E9E55B892172D307EB05A1AAE7DC
+// LINT_TAG F9BD1F74636B31B827DA7F111807ED7CB5BEAA3C54569070CD68FCCB5A65833A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1108,16 +1108,101 @@ public class DMDocumentDAO extends BaseDAO {
         }
         return Integer.toString(major) + minor;
     }
+
+    private String getDMDocumentHistColumnString() {
+        StringBuilder sb = new StringBuilder(1000);
+        sb.append( " HIST.DMSN, ");
+        sb.append( " HIST.REVISION, ");
+        sb.append( " HIST.DOC_REV, ");
+        sb.append( " HIST.DM_STATUS, ");
+        sb.append( " HIST.WHO_RESP, ");
+        sb.append( " HIST.DOC_AUTHOR, ");
+        sb.append( " HIST.OWNER, ");
+        sb.append( " HIST.DOC_TITLE, ");
+        sb.append( " HIST.DM_CATEGORY, ");
+        sb.append( " HIST.DEPT_NUMBER, ");
+        sb.append( " HIST.DM_TYPE_CODE, ");
+        sb.append( " HIST.DATE_CHECKEDOUT, ");
+        sb.append( " HIST.CHECKEDOUT_BY, ");
+        sb.append( " HIST.EVAL_MTSN, ");
+        sb.append( " HIST.ATTACH_GRP_EVAL, ");
+        sb.append( " HIST.REL_MTSN, ");
+        sb.append( " HIST.ATTACH_GRP_REL, ");
+        sb.append( " HIST.WHO_MODIFIED, ");
+        sb.append( " HIST.DATE_MODIFIED, ");
+        sb.append( " HIST.REV_SUPERSEDES_PRE_REV, ");
+        sb.append( " HIST.DATE_VERIFIED, ");
+        sb.append( " HIST.VERIFIED_BY, ");
+        sb.append( " HIST.DOC_REVIEW_DATE, ");
+        sb.append( " HIST.IS_VERIFIED, ");
+        sb.append( " HIST.BUSINESS_UNIT, ");
+        sb.append( " HIST.FILENAME, ");
+        sb.append( " HIST.APPROVAL_MTSN, ");
+        sb.append( " HIST.ATTACH_GRP_APPR, ");
+        sb.append( " HIST.NEXT_ESC_DATE, ");
+        sb.append( " HIST.LAST_ESC_LOGINID, ");
+        sb.append( " HIST.DOC_PATH, ");
+        sb.append( " HIST.DMRSN, ");
+        sb.append( " HIST.DOC_SUPERSEDED, ");
+        sb.append( " HIST.DATE_RELEASED, ");
+        sb.append( " HIST.FACTORY_CODE, ");
+        sb.append( " HIST.LOCATION, ");
+        sb.append( " HIST.DM_REFERENCE_DOC, ");
+        sb.append( " HIST.DOCUMENT_REVISION, ");
+        sb.append( " HIST.Document_Identifier, ");
+        sb.append( " HIST.IS_APPROVAL_TEXT_REVISED, ");
+        sb.append( " HIST.IS_APPROVAL_ATTACHMENT_REVISED, ");
+        sb.append( " HIST.PARENT_DOCUMENT, ");
+        sb.append( " HIST.DOC_LINK_SN, ");
+        sb.append( " HIST.DOC_LINK_FROM, ");
+        sb.append( " HIST.DOC_LINK_ACTIVE, ");
+        sb.append( " HIST.NCSN, ");
+        sb.append( " HIST.PO_NUMBER, ");
+        sb.append( " HIST.PO_LINE, ");
+        sb.append( " HIST.DATE_CREATE, ");
+        sb.append( " HIST.CONTRACT, ");
+        sb.append( " HIST.PROJECT, ");
+        sb.append( " HIST.PRIORITY_RATING, ");
+        sb.append( " HIST.ALLOW_VIEW_FROM_PORTAL, ");
+        sb.append( " HIST.IS_FILL_IN_TEMPLATE, ");
+        sb.append( " HIST.PRODUCT_GROUP, ");
+        sb.append( " HIST.PRODUCT_SUBGROUP, ");
+        sb.append( " HIST.FRACAS_IDENTIFIER, ");
+        sb.append( " HIST.PROGRAM_CODE, ");
+        sb.append( " HIST.ESCSN, ");
+        sb.append( " HIST.WHO_MODIFIED_SECONDARY, ");
+        sb.append( " HIST.DATE_MODIFIED_SECONDARY, ");
+        sb.append( " HIST.DATE_CREATE_SECONDARY, ");
+        sb.append( " HIST.FILENAME_SECONDARY, ");
+        sb.append( " HIST.DATE_FILE_MODIFIED_PRIMARY, ");
+        sb.append( " HIST.DATE_FILE_MODIFIED_SECONDARY, ");
+        sb.append( " HIST.STATUS_SECONDARY, ");
+        sb.append( " HIST.ALW_RELEASE_SECD_ONLY, ");
+        sb.append( " HIST.DOC_PATH_SECONDARY, ");
+        sb.append( " HIST.DMRSN_SECONDARY, ");
+        sb.append( " HIST.ALW_EDIT_PERIODIC_REVIEW_C, ");
+        sb.append( " HIST.DATE_CHECKEDIN, ");
+        sb.append( " HIST.CHECKEDIN_BY, ");
+        sb.append( " HIST.STATUS_CHKOUTINUNDO, ");
+        sb.append( " HIST.DM_DOCUMENT_PK, ");
+        sb.append( " HIST.DM_DOCUMENT_HIST_PK, ");
+        sb.append( " HIST.RELEASE_NUM, ");
+        sb.append( " HIST.DETAIL_TASK_PLAN_REQ, ");
+        sb.append( " HIST.TASK_PLAN_READY_TO_EXECUTE ");
+
+        return sb.toString();
+    }
     
     public List<DmDocumentHist> getupperLevelDocumentHistList ( Session session, String businessUnit, Long dmsn ) {
 
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( "SELECT hist.* \n" );
-        sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
+        sb.append( "SELECT \n " );
+        sb.append(getDMDocumentHistColumnString());
+        sb.append( " FROM DM_DOCUMENT_HIST hist \n" );
         sb.append( "WHERE     DMSN = :DMSN \n" );
         sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
         sb.append( "AND DM_STATUS = 'REL' \n" );
-        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DM_STATUS = hist.DM_STATUS AND hist2.DOC_REV = hist.DOC_REV ) \n" );
+        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DM_STATUS = hist.DM_STATUS AND hist2.DOC_REV = hist.DOC_REV AND hist2.BUSINESS_UNIT = hist.BUSINESS_UNIT) \n" );
         sb.append( "ORDER BY hist.DATE_RELEASED DESC, hist.REVISION DESC \n");
         
         if(session == null){
@@ -1134,14 +1219,26 @@ public class DMDocumentDAO extends BaseDAO {
             histList.add( record );
         }
 
-        for(int i = 0; i < histList.size(); i++) {
-            if ("T".equals(histList.get(i).getRevSupersedesPreRev()) && i < histList.size() - 1) {
-                DmDocumentHist hist = histList.get(i + 1);
-                hist.setDocSuperseded("T");
+        //Update the DM_RELEASED table if we want to supersedes the prior
+        for(int i = 1; i < histList.size(); i++) {
+            if ("T".equals(histList.get(0).getRevSupersedesPreRev())) {
+                DmDocumentHist hist = histList.get(i);
+                if("F".equals(histList.get(i).getDocSuperseded())) {
+                    hist.setDocSuperseded("T");
+                }
                 DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
-                if (released != null) {
+                if (released != null && "F".equals(released.getDocSuperseded())) {
                     released.setDocSuperseded("T");
                 }
+            }
+        }
+
+        //One we update the data then set correct flag in DmDocumentHist response dto
+        for(int i = 0; i < histList.size(); i++) {
+            DmDocumentHist hist = histList.get(i);
+            DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
+            if (released != null && "T".equals(released.getDocSuperseded())) {
+                hist.setDocSuperseded("T");
             }
         }
         
@@ -1608,8 +1705,9 @@ public class DMDocumentDAO extends BaseDAO {
     public List<DmDocumentHist> getDmDocumentReleasedList ( String businessUnit, long dmsn ,boolean isReleased) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( "SELECT hist.* \n" );
-        sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
+        sb.append( "SELECT \n " );
+        sb.append(getDMDocumentHistColumnString());
+        sb.append( " FROM DM_DOCUMENT_HIST hist \n" );
         sb.append( "WHERE DMSN = :DMSN \n" );
         sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
         if(isReleased) {
@@ -2327,8 +2425,9 @@ public class DMDocumentDAO extends BaseDAO {
     public List<DmDocumentHist> getDmDocumentHistList ( String businessUnit, long dmsn ) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( "SELECT hist.* \n" );
-        sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
+        sb.append( "SELECT  \n " );
+        sb.append(getDMDocumentHistColumnString());
+        sb.append( " FROM DM_DOCUMENT_HIST hist \n" );
         sb.append( "WHERE DMSN = :DMSN \n" );
         sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
         sb.append( "ORDER BY hist.REVISION ASC \n");
@@ -2591,8 +2690,9 @@ public class DMDocumentDAO extends BaseDAO {
     public DmDocumentHist getDmDocumentHist(long dmsn, String businessUnit, Long revision) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
-        sb.append( "SELECT hist.* \n" );
-        sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
+        sb.append( "SELECT \n " );
+        sb.append(getDMDocumentHistColumnString());
+        sb.append( " FROM DM_DOCUMENT_HIST hist \n" );
         sb.append( "WHERE DMSN = :DMSN \n" );
         sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
         sb.append( "AND REVISION = :REVISION \n" );

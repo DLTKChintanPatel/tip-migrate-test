@@ -1,4 +1,4 @@
-// LINT_TAG 19BC05E0BB21BFDA7297C8B0A58603A117D2148F0E90167461B3A53F4E0F2932
+// LINT_TAG 6201FA6CD27E2D522040AB67B45F1ADA47A3795098D380518B6CF8B74AE745CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +52,23 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
         
         if(manageSupplierBySiteCode){
             cr.add(Restrictions.eq("siteCode", siteCode));
+        }
+        List pnCerts = cr.list();
+        return pnCerts;
+    }
+
+    public List<SrPnCert> getPartCertification(String supplierNumber, String siteCode, String businessUnit, String partNumber, String hostOrg, boolean manageSupplierBySiteCode, boolean useHostOrg) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(SrPnCert.class);
+        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        if(manageSupplierBySiteCode){
+            cr.add(Restrictions.eq("siteCode", siteCode));
+        }
+        if(useHostOrg) {
+            cr.add(Restrictions.eq("hostOrganization", hostOrg));
         }
         List pnCerts = cr.list();
         return pnCerts;

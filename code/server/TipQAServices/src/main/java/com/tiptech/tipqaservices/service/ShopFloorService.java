@@ -1,4 +1,4 @@
-// LINT_TAG 79B4BC1EBCE78345099B82FFA20B4A30458D73EA1891EBA14EE4251F4DB9D74F
+// LINT_TAG 4CE693B72FEA5D45BFDA1BBA9355B35E5D198BE3B842B5F9C9D14D0215353D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3683,13 +3683,13 @@ public class ShopFloorService {
         BeanUtils.copyProperties(req, instructionReq);
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getStepOrderSub(), businessUnitList, req.getRouteCode(), req.getRouteNumber());
-       if(instructionList.isEmpty()){
+       if(instructionList.isEmpty() || req.isManageByRoute()){
             instructionList = shopFloorDAO.getWorkinstructionListWithWoNA(req.getOperationCode(), 
                     req.getPartNumber(), req.getPartRevision(), 
                     req.getWorkOrder(), req.getStepOrder(), 
                     req.getStepOrderSub(), businessUnitList, 
                     req.getRouteCode(), req.getRouteNumber());
-           if(instructionList.isEmpty()) {
+           if(instructionList.isEmpty() && !req.isManageByRoute()) {
                instructionList = shopFloorDAO.getSpecificInstructions( instructionReq, businessUnitList );
            }
        }
@@ -4362,10 +4362,34 @@ public class ShopFloorService {
                             dto.setSerialNumbersAssociatedToBatch(serialNums);
 }
                     }
-                    shopFloorDAO.updateOrSaveSfeBatchRecords(newBatchRecord, true, serialNums, null); 
-                    dto.setBatchReocord(newBatchRecord);
-                    dto.setIsNewBatch(true);
-                    batchRecordDtos.add(dto);
+                    if(req.getGroupNumber() != null) {
+                        SfeWorkOrderGroups groupRecord = shopFloorDAO.getWorkOrderGroupBySnsnAndGroupNumber(req.getSnsn(), req.getGroupNumber(), req.getBusinessUnit());
+                        if(groupRecord != null) {
+                            groupRecord.setBatchNumber(newBatchRecord.getBatchNumber());
+                            groupRecord.setRevision(groupRecord.getRevision() + 1);
+                            groupRecord.setDateModified(dateUtils.getCurrentDBDate());
+                            groupRecord.setWhoModified(userInfo.getLoginId());
+                            groupRecord.setGroupQuantity(newBatchRecord.getQuantity());
+                            SfeBatchRecordsDTO batchRecordDto = new SfeBatchRecordsDTO();
+                            List<SfeBatchRecordsDTO> batchRecordsDTOS = new ArrayList<>();
+                            batchRecordDto.setBatchReocord(newBatchRecord);
+                            batchRecordDto.setSerialNumbersAssociatedToBatch(serialNums);
+                            batchRecordDto.setIsNewBatch(true);
+                            List<SfeWorkOrderGroups> groupList = new ArrayList<>();
+                            groupList.add(groupRecord);
+                            batchRecordsDTOS.add(batchRecordDto);
+                            shopFloorDAO.saveOrUpdateSfeWorkOrderGroupsList(groupList, false, batchRecordsDTOS, null);
+                            dto.setBatchReocord(newBatchRecord);
+                            dto.setIsNewBatch(true);
+                            batchRecordDtos.add(dto);
+                            response.setUpdatedGroup(groupRecord);
+                        }
+                    } else {
+                        shopFloorDAO.updateOrSaveSfeBatchRecords(newBatchRecord, true, serialNums, null);
+                        dto.setBatchReocord(newBatchRecord);
+                        dto.setIsNewBatch(true);
+                        batchRecordDtos.add(dto);
+                    }
                 }
             }
         } else {
@@ -4620,6 +4644,12 @@ public class ShopFloorService {
                             batchDto.setTemplateRouterCodeUsed(workOrderData.getTemplateRouteCodeUsed());
                             batchDto.setTemplateRouteRevUsed(workOrderData.getTemplateRouteRevUsed());
                             BeanUtils.copyProperties(operationStep, batchDto);
+                            batchDto.setOpenNcCount(workOrderDAO.getOpenNcCountOfAWorkOrderOperationStep(operationStep.getWorkOrder(), operationStep.getOperationCode(),
+                                    operationStep.getStepOrder(), operationStep.getStepOrderSub(), operationStep.getBusinessUnit()));
+                            batchDto.setClosedNcCount(workOrderDAO.getClosedNcCountOfAWorkOrderOperationStep(operationStep.getWorkOrder(), operationStep.getOperationCode(),
+                                    operationStep.getStepOrder(), operationStep.getStepOrderSub(), operationStep.getBusinessUnit()));
+                            batchDto.setOpenFailchainNcCount(workOrderDAO.getFailedChainNcCountOfAWorkOrderOperationStep(operationStep.getWorkOrder(), operationStep.getOperationCode(),
+                                    operationStep.getStepOrder(), operationStep.getStepOrderSub(), operationStep.getBusinessUnit()));
                             BeanUtils.copyProperties(record, batchDto);
                             batchDto.setGworkOrderOperStepsPk(operationStep.getGWorkOrderOperStepsPk());
                             batchDto.setMinStepSn(shopFloorDAO.getMinStepSn(operationStep.getWorkOrder(), operationStep.getOperationCode(), operationStep.getStepOrder(), operationStep.getStepOrderSub(), operationStep.getBusinessUnit()));

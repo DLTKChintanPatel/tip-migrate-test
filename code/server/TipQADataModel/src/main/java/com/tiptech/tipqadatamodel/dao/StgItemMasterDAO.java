@@ -1,4 +1,4 @@
-// LINT_TAG DFC75DEA7F3BE411E67C83893A816D564D73B29A31DC8EAA9EBF969734A9E130
+// LINT_TAG D4D8E72BFD66811A193ABED738B91F9D3A285CA5C3F72FD23F238658FCF2B3FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,7 +84,7 @@ public class StgItemMasterDAO {
 
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved itemMaster: " + itemMaster.getPartNumber(), logs);
+                        "Saved itemMaster: " + itemMaster.getPartNumber() + "; Warehouse: " + itemMaster.getWarehouse() , logs);
             }
             response = true;
         } 

@@ -1,11 +1,11 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2019
+   Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 15/07/2020
+       date: 07/23/2020
    versions: 10.0.0.14
-      issue: TWJ-573
-       desc: Add new column MRP_DISPOSITION_CODE in G_BUSINESS_UNIT
+      issue: TWJ-517
+       desc: Add new column for notification template in G_DASHBOARD_CONFIG_WEB
 */
 
 
@@ -15,7 +15,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200715c';
+  filename := 'o200723b';
   res := update_begin_step(filename, '10.0.0.14');
   if res = 1 then
     Begin
@@ -31,7 +31,14 @@ BEGIN
 
 	  BEGIN
 		Execute Immediate
-		'ALTER TABLE G_BUSINESS_UNIT ADD MRP_DISPOSITION_CODE VARCHAR2(10 CHAR) DEFAULT ''Accept'' NOT NULL';
+		'ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD HIGH_ALERT_NOTI_TEMPLATE_PK NUMBER(10,0)';
+	  EXCEPTION
+		WHEN column_exists THEN
+		  NULL;
+	  END;
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE G_DASHBOARD_CONFIG_WEB ADD LOW_ALERT_NOTI_TEMPLATE_PK NUMBER(10,0)';
 	  EXCEPTION
 		WHEN column_exists THEN
 		  NULL;
