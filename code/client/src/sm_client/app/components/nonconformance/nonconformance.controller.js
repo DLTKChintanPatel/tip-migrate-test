@@ -1,4 +1,4 @@
-// LINT_TAG 73234E82F99369DF9344389EF4F3D505ABD2798722002C82FFA178DD1D92BCA5
+// LINT_TAG C66D836C576DE54CE67FC1A942600819CED77DB92F440F0ED028C1F712C8CB6F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -32,7 +32,7 @@ class NonconformanceController extends ComponentController {
         this.name = name;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig" || this.$state.previousState.url == "/nontraceableresult" || this.$state.previousState.url == "/traceableresult" || this.$state.previousState.url == "/ipinspectresult" || this.$state.previousState.url == "/dmparentdocument" || this.$state.previousState.url == "/assetrepairformview" ||  this.$state.previousState.url == "/traceableelementtransactionsformview") {
+        if (this.$state.previousState.url == "/sfetcmanageindenturenc" || this.$state.previousState.url == "/sfetcmanageindentureconfig" || this.$state.previousState.url == "/nontraceableresult" || this.$state.previousState.url == "/traceableresult" || this.$state.previousState.url == "/dmparentdocument" || this.$state.previousState.url == "/assetrepairformview" ||  this.$state.previousState.url == "/traceableelementtransactionsformview") {
             this.savePreviousState();
         }
 

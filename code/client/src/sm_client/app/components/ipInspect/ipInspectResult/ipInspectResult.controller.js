@@ -1,4 +1,4 @@
-// LINT_TAG CF9ED902EE7917FB1E5B000E1C11DA952105E9BB8C9831A1A21E5679B09EC1D9
+// LINT_TAG D160390228EF8B14CDB068AB4453820BEE4AA081C16AD9D4F060DEF66835C7DE
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -257,7 +257,7 @@ class IpInspectResultController extends IpInspectController {
             if (gridDoubleClick(e)) {
                 let rowData = e.data;
                 if (rowData && rowData.childNcsn) {
-                    self.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.childNcsn });
+                    self.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.childNcsn, "stateToReturn": this.$state.current.name });
                 }
             } else {
                 if ( e.key ) {
@@ -286,7 +286,7 @@ class IpInspectResultController extends IpInspectController {
             if (gridDoubleClick(e)) {
                 let rowData = e.data;
                 if (rowData && rowData.ncsn) {
-                    this.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn });
+                    this.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn, "stateToReturn": this.$state.current.name });
                 }
             }
         };
