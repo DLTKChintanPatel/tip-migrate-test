@@ -1,4 +1,4 @@
-// LINT_TAG E6A517C338AC44C27A514EE49270D0893379E6E329A266B3F10B8E832CBA75F7
+// LINT_TAG DCEEF66D0EEAED3D2633F0C117E678D53E429CFB23E4864C1D1E89DCE1D1BB32
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -24,7 +24,8 @@ let ncDiscrepancy = angular.module('ncDiscrepancy', [
                     "ncData":             null,
                     "autoDisplayPopup75": false,
                     "reverse":            false,
-                    "currentNumber":      null
+                    "currentNumber":      null,
+                    "stateToReturn":      null
                 },
             });
     })

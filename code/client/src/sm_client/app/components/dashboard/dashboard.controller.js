@@ -1,4 +1,4 @@
-// LINT_TAG 847A8A81E272FC4434637C842957E4C7D0A3A8A3DBD78889E5723FD3120102A6
+// LINT_TAG E0D8E53453B30B7FE4AEB9FB0D355119413070BF399C45EEF2A71F4E9BFB7A22
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1423,7 +1423,7 @@ class DashboardController extends ComponentController {
             if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#warningMess").modal("show");
-            } else if (data.trendDataList && data.trendDataList.length > 0) {
+            } else if (data.trendDataList) {
                 self.trendGridData = data.trendDataList;
             }
         });
@@ -1446,7 +1446,7 @@ class DashboardController extends ComponentController {
                 angular.element("#warningMess").modal("show");
             } else if (data.gDashboardConfigList && data.gDashboardConfigList.length > 0) {
                 self.selectDashboardConfigGridData = data.gDashboardConfigList;
-                this.noEmailCheckBoxValue = 'F';
+                this.noEmailCheckBoxValue = 'T';
                 this.emailOnAlertHighCheckBoxValue = 'F';
                 this.emailOnAlertLowCheckBoxValue = 'F';
                 angular.element('#selectDashboardConfigModal').modal('show');

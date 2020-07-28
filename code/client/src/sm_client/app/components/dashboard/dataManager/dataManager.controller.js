@@ -1,4 +1,4 @@
-// LINT_TAG A771B0AE162889DCC6165C315882E67A485A30F160F9D3E6906FCC9ACB2857C7
+// LINT_TAG 8C4C8756EEF093A50C9EF58FFA0A7F909FCA66987E2757337B61C4081E80AF3B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1062,6 +1062,11 @@ class DataManagerController extends ComponentController {
         let ogName = field.opGroup;
         $log.info("ogName: " + ogName);
         this.lookUpUIElementById[id + 1].dropdownselection = "op" + ogName;
+        let selectedOp = this.lookUpUIElementById[id + 1];
+        let selectedVal = this.lookUpUIElementById[id + 2];
+        selectedOp.dataSource[selectedOp.bindValue] = "";
+        selectedVal.dataSource[selectedVal.bindValue] = "";
+        selectedVal.elementType = "QBinput"
     }
 
     onOperationChange(bindValue, id) {
@@ -1071,9 +1076,10 @@ class DataManagerController extends ComponentController {
         if ( oid ) {
             let op = this.getOpById(oid);
             var element = this.lookUpUIElementById[id + 1];
+            element.elementType = "QBinput";
             if ( op.valAllowed == "F" ) {
                 element.isReadOnly = true;
-                element.bindValue = "";
+                element.dataSource[element.bindValue] = "";
             } else {
                 element.isReadOnly = false;
                 switch ( op.valType ) {
