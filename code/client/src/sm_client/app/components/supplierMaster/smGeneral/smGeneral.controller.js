@@ -1,4 +1,4 @@
-// LINT_TAG 5D9E9DFAB8BF14A674A0F32A3159E35AC95CF269B053B2B2E2BA79FF8AFA8713
+// LINT_TAG D67566D18F223D3D3D6E56FC866AAD227C94D988BF9FE09D1AC8EBECF3E0B2A6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -833,62 +833,66 @@ class SmGeneralController extends SupplierMasterController {
             typeRev = 0;
         }
 
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   'smGeneral',
-            "typeCode":     srCategory,
-            "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit
-        };
-        super.loadUILayout(params).then(result =>{
-            $log.info("loadUILayout received: ", result);
-            if (result && angular.isString(result.layoutObject)) {
-                this.defaultUiFields();
-                let uiLayoutObj = angular.fromJson(result.layoutObject);
-                if (uiLayoutObj) {
-                    $log.info("Loading custom layout from server");
-                    let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
-                    let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.adminDrawerView ]);
-                    if (uiLayoutObj.criticalView) {
-                        this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+        this.defaultUiFields();
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all([ loadCustomElementPromise ]).then(() => {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   'smGeneral',
+                "typeCode":     srCategory,
+                "typeRev":      typeRev,
+                "businessUnit": this.userData.businessUnit
+            };
+            super.loadUILayout(params).then(result =>{
+                $log.info("loadUILayout received: ", result);
+                if (result && angular.isString(result.layoutObject)) {
+                    let uiLayoutObj = angular.fromJson(result.layoutObject);
+                    if (uiLayoutObj) {
+                        $log.info("Loading custom layout from server");
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.quantityView, uiLayoutObj.standardView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.quantityView, this.standardView, this.adminDrawerView ]);
+                        if (uiLayoutObj.criticalView) {
+                            this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.quantityView) {
+                            this.quantityView = this.mergeUiLayout(uiLayoutObj.quantityView, this.quantityView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.standardView) {
+                            this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.adminDrawerView) {
+                            this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                        }
                     }
-                    if (uiLayoutObj.quantityView) {
-                        this.quantityView = this.mergeUiLayout(uiLayoutObj.quantityView, this.quantityView, allSavedElements, allDefaultElements);
-                    }
-                    if (uiLayoutObj.standardView) {
-                        this.standardView = this.mergeUiLayout(uiLayoutObj.standardView, this.standardView, allSavedElements, allDefaultElements);
-                    }
-                    if (uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                } else {
+                    this.defaultUiFields();
+                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + srCategory);
+                    if (result && result.message) {
+                        $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-            } else {
-                this.defaultUiFields();
-                $log.info("using default UI Layout for screen:" + params.screenName + " type:" + srCategory);
-                if (result && result.message) {
-                    $log.warn("Error from server on uiLoad: ", result.message);
+                this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+                let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.adminDrawerView ];
+                this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.enableDisableField();
+                if (this.smRecord) {
+                    if ((this.smRecord.smStatus && this.smRecord.smStatus !== 'NEW')) {
+                        this.setScreenViewOnly();
+                    }
                 }
-            }
-            this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-            let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.adminDrawerView ];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            this.enableDisableField();
-            if (this.smRecord) {
-                if ((this.smRecord.smStatus && this.smRecord.smStatus !== 'NEW')) {
+                this.drawAsterisks();
+                this.applyMenuItemAccess();
+                if ( this.isSmGeneralViewOnly ) {
                     this.setScreenViewOnly();
                 }
-            }
-            this.drawAsterisks();
-            this.applyMenuItemAccess();
-            if ( this.isSmGeneralViewOnly ) {
-                this.setScreenViewOnly();
-            }
-            $('#comments').attr('contenteditable', !this.lookUpUIElementById["comments"].isReadOnly);
-            if (this.isFromSupplierCategoryUIConfig) {
-                this.uiConfigSetup();
-            }
+                $('#comments').attr('contenteditable', !this.lookUpUIElementById["comments"].isReadOnly);
+                if (this.isFromSupplierCategoryUIConfig) {
+                    this.uiConfigSetup();
+                }
+            });
+            // this.loadCustomElementsData();
+            this.updateViews();
         });
-        this.updateViews();
     }
 
     /** Disable and enable field based on SM type */
@@ -914,6 +918,7 @@ class SmGeneralController extends SupplierMasterController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
+        this.updateRecordsToElementsRelation();
         let srCategoryFromUIConfig = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
         let srCategoryRevFromUIConfig = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
         let srCategory = srCategoryFromUIConfig;

@@ -1,7 +1,9 @@
-// LINT_TAG 6AE28F2D96A9E7E112A4479D60E36472FFDF8369F6137F9CE9853E5AA483772B
+// LINT_TAG C6367C00C7532117A2EFE5DACF04E0DB630BD9F6737A2DC076412569E05AEDEE
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import ComponentController from '../components.controller';
+import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 class SupplierMasterController extends ComponentController {
     constructor(name, dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $element, $timeout) {
@@ -11,6 +13,7 @@ class SupplierMasterController extends ComponentController {
         // this.$stateParams = $stateParams;
         // this.labels = this.dataService.returnLanguage()[0];
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.vari = this.dataService.returnLanguage();
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -399,6 +402,160 @@ class SupplierMasterController extends ComponentController {
             "businessUnit":     categoryInfo.businessUnit
         };
         return this.dataService.getSrSetup(request).then(result => result.data.supplierCategory);
+    }
+
+    /**Called when user click on Add Data segment from Sr Category setup */
+    addDataSegment() {
+        let findFormParams = {
+            "appliesTo": "SR"
+        };
+        openDataSegmentFindForm(this, false, findFormParams, this.timeout);
+    }
+
+    /**Called when user click on Ok button in data segment find form*/
+    dataSegmentFindFormGridClickOK(selectedRow) {
+        let selectedElements = selectedRow.length > 0 ? selectedRow : null;
+        if (selectedElements) {
+            for (let i = 0; i < selectedElements.length; i++) {
+                let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
+                if (duplicateElement) {
+                    this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let newElementToAdd = angular.copy(selectedElements[i]);
+                    this.prepareElementToDisplay(newElementToAdd);
+                    this.adminDrawerView.push(newElementToAdd);
+                    this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
+                    this.hasCustomElement = true;
+                    this.isCustomElementUpdated = true;
+                }
+            }
+        }
+    }
+
+    /**Call this function for each custom element */
+    prepareElementToDisplay(elementToView) {
+        elementToView.id = elementToView.elementId;
+        elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
+        elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
+        elementToView.isReadOnly = false;
+        elementToView.isVisible = true;
+        elementToView.isCustomElement = true;
+        elementToView.canDelete = false;
+        if (elementToView.elementType === 'timeControlled') {
+            elementToView.width = "col-xs-12 col-sm-8 col-md-8"; //default is 'col-xs-12 col-sm-6 col-md-4'
+        }
+        //Convert String to JSON object
+        if (elementToView.attributes) {
+            let lData = JSON.parse(elementToView.attributes);
+            for (let key in lData) {
+                elementToView[key] = lData[key];
+            }
+        }
+        elementToView.dataSourceName = 'customElementData';
+        elementToView.ngChangeEventName = "dataModified";
+        elementToView.zoomMemoEventName = "openZoomMemoForm";
+        elementToView.bindValue = elementToView.elementId;
+        elementToView.bindValue2 = elementToView.elementId + 'ev2';
+        elementToView.bindValue3 = elementToView.elementId + 'ev3';
+        if (elementToView.defaultSelectedOption) {
+            this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
+        }
+        if (elementToView.maxLimitTc) {
+            elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
+        }
+        if (elementToView.elementType === 'attachmentbarWithTextarea') {
+            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSaveEvent = () => {
+                this[elementToView.ngChangeEventName]();
+            };
+        }
+    }
+
+    getAttachmentSettings() {
+        let attachmentSetting = {
+            "isViewOnly":          false,
+            "moduleType":          "SR",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(attachmentSetting);
+        return attachmentSetting;
+    }
+
+    /**Load custom element in screen */
+    loadCustomElements() {
+        let moduleFk = lodash.get(this.domain, 'srSetup.supplierCategory.srSetupPk');
+        let moduleRev = lodash.get(this.domain, 'srSetup.supplierCategory.srCategoryRev');
+        let moduleSn = lodash.get(this.domain, 'srSetup.supplierCategory.srCategoryRev');
+        let params = {
+            "moduleFk":     moduleFk,
+            "moduleRev":    moduleRev,
+            "moduleSn":     moduleSn,
+            "businessUnit": this.userData.businessUnit,
+            "moduleName":   "SR",
+            "screenName":   this.name
+        };
+        this.customElementData = {};
+        if (params.moduleFk && params.moduleFk != 0 && params.moduleRev && params.moduleRev != 0) {
+            return this.dataService.getAllCustomElements(params).then(data => {
+                let message = data.data.message;
+                if (message) {
+                    let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (data.data.elements && data.data.elements.length > 0) {
+                        this.hasCustomElement = true;
+                        this.isCustomElementUpdated = false;
+                        for (let i = 0; i < data.data.elements.length; i++) {
+                            data.data.elements[i].isCustomElement = true;
+                            this.prepareElementToDisplay(data.data.elements[i]);
+                            this.adminDrawerView.push(data.data.elements[i]);
+                        }
+                    }
+                }
+            });
+        } else {
+            return this.$q.resolve([]);
+        }
+    }
+
+    updateRecordsToElementsRelation() {
+        let elementSpecData = [];
+        for (let element in this.lookUpUIElementById) {
+            if (this.lookUpUIElementById[element].isCustomElement) {
+                let spec = {};
+                spec.elementId = this.lookUpUIElementById[element].elementId;
+                spec.isRequired = this.lookUpUIElementById[element].isRequired ? "T" : "F";
+                elementSpecData.push(spec);
+            }
+        }
+        let moduleFk = lodash.get(this.domain, 'srSetup.supplierCategory.srSetupPk');
+        let moduleRev = lodash.get(this.domain, 'srSetup.supplierCategory.srCategoryRev');
+        if (this.hasCustomElement && this.isCustomElementUpdated) {
+            let params = {
+                "enableDataCapture": true,
+                "moduleFk":          moduleFk,
+                "moduleRev":         moduleRev,
+                "moduleName":        "SR",
+                "loginId":           this.userData.loginId,
+                "elementSpecData":   elementSpecData,
+                "screenName":        this.name,
+                "businessUnit":      this.userData.businessUnit
+            };
+            this.dataService.updateRecordsToElementsRelation(params).then(data => {
+                let message = data.data.message;
+                if (message) {
+                    this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.isCustomElementUpdated = false;
+                }
+            });
+        }
     }
 }
 export default SupplierMasterController;

@@ -18,6 +18,16 @@
                 <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited || vm.smRecord.useForReports == 'T'" ng-click="vm.clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
             </span>
         </div>
+        <div class="row" ng-hide="!vm.isFromSupplierCategoryUIConfig">
+            <div class="col-sm-12">
+                <div class="pull-right">
+                    <button class="btn btn-sm btn-primary" type="button" name="button"
+                        ng-disabled="vm.supplierCategoryDomain.isSrSetupReadOnly"
+                        ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}
+                    </button>
+                </div>
+            </div>
+        </div>
 
         <!-- <div class="row">
             <span style="white-space:nowrap; display:inline-block" class="pull-left">

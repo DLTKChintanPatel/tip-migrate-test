@@ -1,4 +1,4 @@
-// LINT_TAG B8A7D9422550CA6378CC588D1825D2DCC982698461C0F3E8894E744B3C1AE576
+// LINT_TAG CD9A38B1917CB456A448F26132969EA976FED34614DF6356778DAF36FD3AD7AC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,11 +18,13 @@ import infoDrilldownForm from '../common/infoDrilldownForm/infoDrilldownForm';
 import messageDialogBoxService from '../../components/messageDialogBox/messageDialogBox';
 import 'angular-ui-sortable';
 import supplierCategoryUiConfig from "./supplierCategoryUiConfig/supplierCategoryUiConfig";
+import dataSegmentFindForm from '../common/dataSegmentFindForm/dataSegmentFindForm';
 
 let supplierCategory = angular.module('app.suppliercategory', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap', 'ui.sortable', 'adminuidrawer',
     'tipqauicomponent', 'zoommemoform', 'infodrilldownform', messageDialogBoxService.name,
-    supplierCategoryUiConfig.name
+    supplierCategoryUiConfig.name,
+    dataSegmentFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
