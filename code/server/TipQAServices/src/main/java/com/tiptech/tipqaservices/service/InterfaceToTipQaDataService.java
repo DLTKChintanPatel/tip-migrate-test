@@ -1,4 +1,4 @@
-// LINT_TAG 74466B3B78A6CC20BF8E1945825871A66C23EC3C32CA1C9B01044F3983D03949
+// LINT_TAG DEEDC89B39BC112CB9A370AE45F30A1F0B36C89BABDB0FA827E0B85E7D08222A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.AcIdsBumDAO;
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.BaseDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
@@ -920,6 +921,7 @@ public class InterfaceToTipQaDataService {
         }
         String agentRecordType = isWOSubAgent ? "Work Order Bom" : "Bom";
         String agentLogExceptionPrefix = isWOSubAgent ? "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " : "InterfaceToTipQaDAO.processAgentBom Exception: ";
+        String workOrderExceptionPrefix = "InterfaceToTipQaDataService.processAgentWorkOrderBom Exception: ";
         int agentRecordProcessCount = 0;
         Boolean isErrorFromBOMLower = false;
 
@@ -966,6 +968,11 @@ public class InterfaceToTipQaDataService {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                         ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomUpper);
                         setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, agentLogExceptionPrefix);
+
+                        if(isWOSubAgent){
+                            StgWorkOrder latestParentStgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, stgBomUpper.getWorkOrder());
+                            setErrorStatusInParentStgTable(logId, logs, latestParentStgWorkOrder, stgWorkOrderDAO, agentInfo, workOrderExceptionPrefix);
+                        }
                         continue;
                     }
 
@@ -995,6 +1002,11 @@ public class InterfaceToTipQaDataService {
                                         agentLogExceptionPrefix + ex.getMessage(), logs, stackTrace);
                                 setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, agentLogExceptionPrefix);
                                 logger.error(ex);
+
+                                if(isWOSubAgent){
+                                    StgWorkOrder latestParentStgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, stgBomUpper.getWorkOrder());
+                                    setErrorStatusInParentStgTable(logId, logs, latestParentStgWorkOrder, stgWorkOrderDAO, agentInfo, workOrderExceptionPrefix);
+                                }
                                 continue;
                             }
                         }
@@ -1024,6 +1036,11 @@ public class InterfaceToTipQaDataService {
                                 agentLogExceptionPrefix + ex.getMessage(), logs, stackTrace);
                         setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, agentLogExceptionPrefix);
                         logger.error(ex);
+
+                        if(isWOSubAgent){
+                            StgWorkOrder latestParentStgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, stgBomUpper.getWorkOrder());
+                            setErrorStatusInParentStgTable(logId, logs, latestParentStgWorkOrder, stgWorkOrderDAO, agentInfo, workOrderExceptionPrefix);
+                        }
                         continue;
                     }
 
@@ -1052,11 +1069,19 @@ public class InterfaceToTipQaDataService {
                             logger.error(ex);
                         }
                     }
-                    ErrorHandler.handleError(ErrorHandler.getStat(response), errorMessage, stgBomUpper);
-                    stgBomUpper.setrStatus(response ? "C" : "E");
+
+                    if(stgBomUpper.getErrorCode() != EnumTypes.ERROR_CODE.INTERFACE_CHILD_FAILED.getErrorCode()){
+                        ErrorHandler.handleError(ErrorHandler.getStat(response), errorMessage, stgBomUpper);
+                        stgBomUpper.setrStatus(response ? "C" : "E");
+                    }
 
                     try {
                         stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo, logs);
+
+                        if(isWOSubAgent && "E".equals(stgBomUpper.getrStatus())){
+                            StgWorkOrder latestParentStgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, stgBomUpper.getWorkOrder());
+                            setErrorStatusInParentStgTable(logId, logs, latestParentStgWorkOrder, stgWorkOrderDAO, agentInfo, workOrderExceptionPrefix);
+                        }
                     } catch (Exception e) {
                         String stackTrace =  AgentUtil.getStackTraceMessage(e);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -1121,6 +1146,10 @@ public class InterfaceToTipQaDataService {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                 stgBomlower.setrStatus("E");
                 ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomlower);
+
+                if(!"E".equals(stgBomUpper.getrStatus())){
+                    ErrorHandler.setStgTableError(EnumTypes.ERROR_CODE.INTERFACE_CHILD_FAILED, stgBomUpper);
+                }
 
                 try {
                     stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
@@ -1270,6 +1299,9 @@ public class InterfaceToTipQaDataService {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                         agentLogExceptionPrefix + e.getMessage(), logs, stackTrace);
                 logger.error(e);
+            }
+            if(!lowerBomResponse && "E".equals(stgBomUpper.getrStatus())){
+                ErrorHandler.setStgTableError(EnumTypes.ERROR_CODE.INTERFACE_CHILD_FAILED, stgBomUpper);
             }
         }
 
@@ -2871,6 +2903,11 @@ public class InterfaceToTipQaDataService {
                         logs);
                 processWorkOrderOperationSteps(gWorkOrder, stgWorkOrderRouteHeader, businessUnit, agentInfo, logId,
                         logs);
+
+                if(!saveResult){
+                    StgWorkOrder latestParentStgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, stgWorkOrderRouteHeader.getWorkOrder());
+                    setErrorStatusInParentStgTable(logId, logs, latestParentStgWorkOrder, stgWorkOrderDAO, agentInfo, "InterfaceToTipQaDataService.processAgentWorkOrderRouting Exception: ");
+                }
             }
             response = true;
         } catch (Exception e) {
@@ -3062,6 +3099,12 @@ public class InterfaceToTipQaDataService {
             }
             stgWoOpStep.setrStatus(saveResult ? "C" : "E");
             stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo, logs);
+
+            if(!saveResult){
+                setErrorStatusInParentStgTable(logId, logs, stgWorkOrderRouteHeader, stgWorkOrderRouteHeaderDAO, agentInfo, "InterfaceToTipQaDataService.processAgentWorkOrderOperationSteps Exception: ");//why not design as base?
+                StgWorkOrder latestParentStgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(businessUnit, stgWorkOrderRouteHeader.getWorkOrder());
+                setErrorStatusInParentStgTable(logId, logs, latestParentStgWorkOrder, stgWorkOrderDAO, agentInfo, "InterfaceToTipQaDataService.processAgentWorkOrderOperationSteps Exception: ");
+            }
         }
     }
 
@@ -3190,13 +3233,16 @@ public class InterfaceToTipQaDataService {
 
                 stgWoPickListDAO.updateRStatus(stgWoPickList.getWorkOrder(), businessUnit);
 
+                if(!saveResult){
+                    StgWorkOrder stgWorkOrderWithError = stgWorkOrderDAO.getStgWorkOrder(businessUnit, stgWoPickList.getWorkOrder());
+                    setErrorStatusInParentStgTable(logId, logs, stgWorkOrderWithError, stgWorkOrderDAO, agentInfo, "InterfaceToTipQaDataService.processAgentPickList Exception: ");
+                }
                 response = true;
-
             }
         } catch (Exception e) {
             String stackTrace = AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processAgentPicList Exception: " + e.getMessage(), logs, stackTrace);
+                    "InterfaceToTipQaDAO.processAgentPickList Exception: " + e.getMessage(), logs, stackTrace);
             logger.error(e);
         }
         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
@@ -9035,13 +9081,19 @@ stgSpecificCriteria.getSiteCode() : null,
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
             for (RiRecord receiver : receiverRecords) {
                 try {
-                    boolean isAutomated = receivingInspectionService.automateReceiver(receiver, gBusinessUnit, automationLogs);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Starting automation for receiver  "+ receiver.getReceiverNum() , logs);
+                    boolean isAutomated = receivingInspectionService.automateReceiver(receiver, gBusinessUnit, automationLogs, true);
                     for (Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> logDetails : automationLogs) {
-                        agentLog.addAgentLogDetails(agentInfo, logId, logDetails.getLeft(), logDetails.getRight(), logs);
+                        String logTrace = PropertyUtil.getString(logDetails.getRight());
+                        agentLog.addAgentLogDetails(agentInfo, logId, logDetails.getLeft(), logTrace, logs);
                     }
                     if(isAutomated) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Receiver "+ receiver.getReceiverNum() + " is successfully Automated", logs);
+                    } else {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Receiver "+ receiver.getReceiverNum() + " is not eligible for Automation", logs);
                     }
                     automationLogs.clear();
                 } catch (Throwable th) {
@@ -9146,6 +9198,27 @@ stgSpecificCriteria.getSiteCode() : null,
                     agentRecordProcessCount + " Records have been processed by the Alternate Item Agent");
         }
         return response;
+    }
+    
+    private String setErrorStatusInParentStgTable(long logId, List<AgentLogDTO> logs, StgBase base,
+                                                BaseDAO baseDAO, AgentInfoDTO agentInfo, String logMsg) {
+        String errorMessage = null;
+
+        if(base.getrStatus() == "E"){
+            return errorMessage;
+        }
+
+        try {
+            ErrorHandler.setStgTableError(EnumTypes.ERROR_CODE.INTERFACE_CHILD_FAILED, base);
+            baseDAO.saveOrUpdate(base);
+        } catch (Exception ex) {
+            errorMessage = ex.getMessage();
+            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    logMsg + ex.getMessage(), logs, stackTrace);
+            logger.error(ex);
+        }
+        return errorMessage;
     }
 
 }

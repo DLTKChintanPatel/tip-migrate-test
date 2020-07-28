@@ -1,4 +1,4 @@
-// LINT_TAG 699D0D4F7264CF8DDB3E2DBE52155D10224F9A616C2B1B36061B5C4BB9794768
+// LINT_TAG 299EF3CC269DE4A4905B581478045642EBBE5D1BDFCD9A9EFFED16A511CC6A93
 package com.tiptech.tipqaservices.service;
 
 
@@ -14,10 +14,15 @@ import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.dto.ChListingResultDTO;
+import com.tiptech.tipqadatamodel.dto.ChToCAResultDTO;
+import com.tiptech.tipqadatamodel.dto.ChToNcResultDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ChLetterReportDetailDTO;
 import com.tiptech.tipqaservices.dto.ChLetterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.ChListingReportRequestDTO;
+import com.tiptech.tipqaservices.dto.ChToRelationReportRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -62,6 +67,9 @@ public class ComplaintHandlingReportService {
     private ComplaintHandlingDAO complaintHandlingDAO;
 
     @Autowired
+    private ComplaintHandlingService complaintHandlingService;
+
+    @Autowired
     private CustomerDAO customerDAO;
 
     @Autowired
@@ -79,7 +87,7 @@ public class ComplaintHandlingReportService {
     public ReportResponseDTO getLetterReport(ChLetterReportRequestDTO req) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chLetter" + File.separator + "chLetter.jasper";
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chLetter" + File.separator + "chLetter.jasper";
         response = fillChLetterReport(compiledReportFilePath, req);
         return response;
     }
@@ -87,8 +95,8 @@ public class ComplaintHandlingReportService {
     public ReportResponseDTO getListingReport(ChListingReportRequestDTO req) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chListing" + File.separator;
-        switch( req.getGroupBy() ) {
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chListing" + File.separator;
+        switch (req.getGroupBy()) {
             case "chType":
                 compiledReportFilePath = compiledReportFilePath + "chListingType.jasper";
                 break;
@@ -110,22 +118,22 @@ public class ComplaintHandlingReportService {
 //        response = fillChParetoReport(compiledReportFilePath, req);
 //        return response;
 //    }
-//
-//    public ReportResponseDTO getCaRelationReport(ChToCaRelationReportRequestDTO req) throws Exception {
-//        ReportResponseDTO response = new ReportResponseDTO();
-//        String webAppContextPath = context.getRealPath("");
-//        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chToCaRelation" + File.separator + "chToCaRelation.jasper";
-//        response = fillChToCaRelationReport(compiledReportFilePath, req);
-//        return response;
-//    }
-//
-//    public ReportResponseDTO getNcRelationReport(ChToNcRelationReportRequestDTO req) throws Exception {
-//        ReportResponseDTO response = new ReportResponseDTO();
-//        String webAppContextPath = context.getRealPath("");
-//        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chToNcRelation" + File.separator + "chToNcRelation.jasper";
-//        response = fillChToNcRelationReport(compiledReportFilePath, req);
-//        return response;
-//    }
+
+    public ReportResponseDTO getCaRelationReport(ChToRelationReportRequestDTO req) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chToCaRelation" + File.separator + "chToCaRelation.jasper";
+        response = fillChToCaRelationReport(compiledReportFilePath, req);
+        return response;
+    }
+
+    public ReportResponseDTO getNcRelationReport(ChToRelationReportRequestDTO req) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chToNcRelation" + File.separator + "chToNcRelation.jasper";
+        response = fillChToNcRelationReport(compiledReportFilePath, req);
+        return response;
+    }
 
     private ReportResponseDTO fillChLetterReport(String compiledReportFilePath, ChLetterReportRequestDTO req) throws Exception {
 
@@ -174,7 +182,7 @@ public class ComplaintHandlingReportService {
         if ("T".equals(let.getShowIntroduction()) && let.getIntroductionMtsn() > 0) {
             MemoRequestDTO mreq = new MemoRequestDTO("CH", null, let.getIntroductionMtsn());
             MemoResponseDTO dto = memoService.getMemoText(mreq, let.getBusinessUnit());
-            params.put("introduction", s + dto.getMemoHtml() +e);
+            params.put("introduction", s + dto.getMemoHtml() + e);
         } else {
             params.put("introduction", null);
         }
@@ -228,12 +236,13 @@ public class ComplaintHandlingReportService {
             if (chProd.getProductMtsn() > 0) {
                 MemoRequestDTO mreq = new MemoRequestDTO("CH", null, chProd.getProductMtsn());
                 MemoResponseDTO dto = memoService.getMemoText(mreq, chProd.getBusinessUnit());
-                detail.setProductComments(s + dto.getMemoHtml() +e);
+                detail.setProductComments(s + dto.getMemoHtml() + e);
             }
             detail.setChLetter(chProd.getChLetter());
             detail.setPartNumber(chProd.getPartNumber());
             detail.setLotNumber(chProd.getLotNumber());
-            ChEvaluation eval = complaintHandlingDAO.getChEvaluationLetter(chProd.getChsn(), chProd.getBusinessUnit(), chProd.getChLetter());
+            ChEvaluation eval = complaintHandlingDAO.getChEvaluationLetter(chProd.getChsn(), chProd.getBusinessUnit(),
+                    chProd.getChLetter());
             if ("T".equals(let.getShowInvestigationSummary()) && eval != null && eval.getEvaluationMtsn() > 0) {
                 MemoRequestDTO mreq = new MemoRequestDTO("CH", null, eval.getEvaluationMtsn());
                 MemoResponseDTO dto = memoService.getMemoText(mreq, eval.getBusinessUnit());
@@ -250,7 +259,7 @@ public class ComplaintHandlingReportService {
         JRBeanCollectionDataSource detailSource = new JRBeanCollectionDataSource(detailList);
 
         byte imageHeader[] = userInfo.getReportHeaderImage();
-        if(req.isIncludeGraphic() && imageHeader != null){
+        if (req.isIncludeGraphic() && imageHeader != null) {
             InputStream companyLogoStream = new ByteArrayInputStream(imageHeader);
             BufferedImage image = ImageIO.read(companyLogoStream);
             params.put("companyLogo", image);
@@ -260,7 +269,7 @@ public class ComplaintHandlingReportService {
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, detailSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "ChLetterReport.pdf");
         return response;
@@ -291,7 +300,7 @@ public class ComplaintHandlingReportService {
         params.put("dateFrom", fromDateStr);
         params.put("dateTo", toDateStr);
         String groupBy;
-        switch(req.getGroupBy()) {
+        switch (req.getGroupBy()) {
             case "chType":
                 groupBy = "ChType";
                 break;
@@ -310,7 +319,8 @@ public class ComplaintHandlingReportService {
             sb = new StringBuilder(512);
         }
 
-        List<ChListingResultDTO> chList = complaintHandlingDAO.getChListingResults(req.getBusinessUnit(), buList, req.getAssignedTo(), req.getDepartment(), req.getChnumber(), req.getChTypeList(), req.getCustomer(), req.getDateFrom(), toDate, req.getGroupBy(), req.getPartNumber(), req.getStatusList(), sb);
+        List<ChListingResultDTO> chList = complaintHandlingDAO.getChListingResults(req.getBusinessUnit(), buList, req.getAssignedTo(), req.getDepartment(), req.getChnumber(), req.getChTypeList(), req.getCustomer(),
+                req.getDateFrom(), toDate, req.getGroupBy(), req.getPartNumber(), req.getStatusList(), sb);
         JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(chList);
 
         if (sb != null) {
@@ -321,9 +331,94 @@ public class ComplaintHandlingReportService {
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "ChListingReport.pdf");
         return response;
+    }
+
+    private ReportResponseDTO fillChToCaRelationReport(String compiledReportFilePath, ChToRelationReportRequestDTO req) throws Exception {
+        SimpleDateFormat sdfLong = new SimpleDateFormat("MMMM dd, yyyy hh:mm:ss a");
+        Map params = new HashMap();
+
+        params.put("reportTime", sdfLong.format(new Date()));
+
+        StringBuilder sb = null;
+        if (req.isShowSql()) {
+            sb = new StringBuilder(512);
+        }
+
+        ChTypeRequestDTO treq = new ChTypeRequestDTO();
+        treq.setBusinessUnit(req.getBusinessUnit());
+        ChTypeListResponseDTO resp = complaintHandlingService.getChTypesToView(treq);
+        List<String> chTypeList = null;
+        if (resp != null && resp.getChTypeList() != null && !resp.getChTypeList().isEmpty()) {
+            chTypeList = resp.getChTypeList().stream().map( item -> ( item.getChType() )).collect(
+                    Collectors.toList());
+        }
+
+        List<ChToCAResultDTO> chList = complaintHandlingDAO.getChToCaListingResults(req.getBusinessUnit(), req.getChnumber(), req.getLocation(), chTypeList, sb);
+        if (chList.isEmpty() && StringUtils.isNotEmpty(req.getChnumber())) {
+            ChToCAResultDTO dto = new ChToCAResultDTO();
+            dto.setChnumber(req.getChnumber());
+            chList.add(dto);
+        }
+        JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(chList);
+
+        if (sb != null) {
+            params.put("reportSql", sb.toString());
+        } else {
+            params.put("reportSql", "");
+        }
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "ChToCaRelationReport.pdf");
+        return response;
+    }
+
+    private ReportResponseDTO fillChToNcRelationReport(String compiledReportFilePath, ChToRelationReportRequestDTO req) throws Exception {
+        SimpleDateFormat sdfLong = new SimpleDateFormat("MMMM dd, yyyy hh:mm:ss a");
+        Map params = new HashMap();
+
+        params.put("reportTime", sdfLong.format(new Date()));
+
+        StringBuilder sb = null;
+        if (req.isShowSql()) {
+            sb = new StringBuilder(512);
+        }
+
+        ChTypeRequestDTO treq = new ChTypeRequestDTO();
+        treq.setBusinessUnit(req.getBusinessUnit());
+        ChTypeListResponseDTO resp = complaintHandlingService.getChTypesToView(treq);
+        List<String> chTypeList = null;
+        if (resp != null && resp.getChTypeList() != null && !resp.getChTypeList().isEmpty()) {
+            chTypeList = resp.getChTypeList().stream().map( item -> ( item.getChType() )).collect(
+                    Collectors.toList());
+        }
+
+        List<ChToNcResultDTO> chList = complaintHandlingDAO.getChToNcListingResults(req.getBusinessUnit(), req.getChnumber(), req.getLocation(), chTypeList, sb);
+        if (chList.isEmpty() && StringUtils.isNotEmpty(req.getChnumber())) {
+            ChToNcResultDTO dto = new ChToNcResultDTO();
+            dto.setChnumber(req.getChnumber());
+            chList.add(dto);
+        }
+        JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(chList);
+
+        if (sb != null) {
+            params.put("reportSql", sb.toString());
+        } else {
+            params.put("reportSql", "");
+        }
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "ChToNcRelationReport.pdf");
+        return response;
+
     }
 }

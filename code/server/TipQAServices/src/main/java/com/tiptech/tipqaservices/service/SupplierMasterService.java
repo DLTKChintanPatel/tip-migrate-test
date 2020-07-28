@@ -1484,6 +1484,7 @@ public class SupplierMasterService {
         BeanUtils.copyProperties( partStatus, gHostVendorPartStatus );
         gHostVendorPartStatus.setHostOrganizationAsl( partStatus.getHostOrganization() );
         gHostVendorPartStatus.setHostOrganizationPart( partStatus.getHostOrganization() );
+        gHostVendorPartStatus.setHostOrganizationVendor( partStatus.getHostOrganization() );
         if ( isDeleting ) {
             gHostVendorPartStatus.setTransType( "D" );
         } else {
@@ -1625,6 +1626,9 @@ public class SupplierMasterService {
 
         boolean success = srCommodityStatusDAO.saveCommodityStatus( commodityStatus );
         response.setIsSuccess( success );
+        if(success) {
+            srCommodityStatusDAO.updateGHostVendorCommodityStatus(commodityStatus.getBusinessUnit(), commodityStatus.getSupplierNumber(), commodityStatus.getSupplierStatus(), commodityStatus.getSiteCode(), commodityStatus.getCommRefNum());
+        }
         response.setSmRecord( commodityStatus );
         return response;
     }
