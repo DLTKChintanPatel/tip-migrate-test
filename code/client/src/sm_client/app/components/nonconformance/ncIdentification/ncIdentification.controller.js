@@ -1,4 +1,4 @@
-// LINT_TAG 7ECAB57101F533AAEDBAE675ADBC4529759FE75273AF04E4B30A566A1C6D4FA1
+// LINT_TAG 568C4E29FF44798D7233360DB6C61E514ACD23EC5CBEDD1C10F1A9FA0B9B2CEB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6940,7 +6940,7 @@ class NcIdentificationController extends NonconformanceController {
         if (this.ncRecord && this.ncType) {
             if (this.ncType.editDateDueWoReverse == "F" && this.ncRecord.ncStatus != "NEW" && this.ncRecord.ncStatus != "SPR" && this.ncRecord.ncStatus != "WPD") {
                 return true;
-            } else if (this.ncType.editDateDueWoReverse == "T" && this.ncRecord.ncStatus != "CLS" && this.ncPwAdmin.alwEditWoRev == "F") {
+            } else if (this.ncType.editDateDueWoReverse == "T" && this.ncRecord.ncStatus != "CLS" && this.ncRecord.ncStatus != "NEW" && this.ncPwAdmin.alwEditWoRev == "F") {
                 return true;
             } else if (this.ncType.editDateDueWoReverse == "T" && this.ncRecord.ncStatus == "CLS" && this.ncPwAdmin.alwEditWoRevCls == "F") {
                 return true;

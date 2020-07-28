@@ -43,25 +43,25 @@
         </div>
         <div class="fixed-footer-button">
            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveAndNavBack()">{{vm.vari[0].SAVE}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled ="vm.screenReadOnly" ng-click="vm.saveAndNavBack()">{{vm.vari[0].SAVE}}</button>
             </div>
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit" ng-click="vm.openCorrectiveActionCodeGrid()">{{vm.vari[0].INSERT_TASK}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit || vm.screenReadOnly" ng-click="vm.openCorrectiveActionCodeGrid()">{{vm.vari[0].INSERT_TASK}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit" ng-click="vm.openTaskPlanTemplatesGrid()">{{vm.vari[0].TASK_PLAN_TEMPLATES}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit || vm.screenReadOnly" ng-click="vm.openTaskPlanTemplatesGrid()">{{vm.vari[0].TASK_PLAN_TEMPLATES}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit" ng-click="vm.deleteTasks()">{{vm.vari[0].DELETE_TASKS}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit || vm.screenReadOnly" ng-click="vm.deleteTasks()">{{vm.vari[0].DELETE_TASKS}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button"  ng-disabled="vm.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit" ng-click="vm.resequence()">{{vm.vari[0].RESEQUENCE_PLAN}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button"  ng-disabled="vm.caPwadmin.allowTaskPlanSequence === 'F' || !vm.gridCanEdit || vm.screenReadOnly" ng-click="vm.resequence()">{{vm.vari[0].RESEQUENCE_PLAN}}</button>
             </div>
             <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickComplete()" ng-disabled="!vm.canCompleteReopen">Complete/Reopen</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.clickComplete()" ng-disabled="!vm.canCompleteReopen || vm.screenReadOnly">Complete/Reopen</button>
             </div>
         </div>
     </div>
