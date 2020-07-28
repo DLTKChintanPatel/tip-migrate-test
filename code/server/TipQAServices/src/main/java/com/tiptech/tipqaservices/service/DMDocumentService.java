@@ -1,4 +1,4 @@
-// LINT_TAG D1E7B50BF05C75F2B222B401A6AD978748B62F6542BF87D0070287860EEA9292
+// LINT_TAG 3D4E8A9561F232365C613E82283A1804EE20B1A9A05BCFBA2F7D1ABA9E53FD7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2735,7 +2735,9 @@ public class DMDocumentService {
          
         DmDocument dmDocument = new DmDocument();
         dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
-        
+
+        DmReleased dmReleasedToDelete = null;
+
         String validate = validateReverse(dmDocument, req, businessUnits);
         if(!isNullorEmpty(validate)){
             response.setMessage(validate);
@@ -2767,6 +2769,8 @@ public class DMDocumentService {
             case "WR":
                 dmDocument.setDmStatus("WR");
                 dmDocument.setNextEscDate(setDmEscDate("WR",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
+                dmReleasedToDelete = dmDocumentDAO.getDmReleased(dmDocument.getBusinessUnit(), dmDocument.getDmsn(),
+                        dmDocument.getDocRev());
                 break;
             case "OBS":
                 dmDocument.setDmStatus("WE");
@@ -2829,6 +2833,10 @@ public class DMDocumentService {
             List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(),
                     dmDocument.getBusinessUnit());
             response.setChildDocs(childDocs);
+        }
+
+        if (!isNull(dmReleasedToDelete)) {
+            dmDocumentDAO.deleteObject(dmReleasedToDelete);
         }
         
         return response;
