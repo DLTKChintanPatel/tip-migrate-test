@@ -31,6 +31,9 @@
         <property name="isRequired" type="string">
             <column name="IS_REQUIRED" length="1" />
         </property>
+        <property name="assetValue" type="string">
+            <column name="ASSET_VALUE" length="80" />
+        </property>
     </class>
 
     <database-object>

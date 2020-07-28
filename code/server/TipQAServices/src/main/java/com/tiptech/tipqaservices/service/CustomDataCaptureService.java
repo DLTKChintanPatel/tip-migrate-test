@@ -1,4 +1,4 @@
-// LINT_TAG 72B209A1FC0CD640FCB0FCB7F040409FCFBDD954D75638DF28E90658193B1E43
+// LINT_TAG 79385E8A5B8A8C78B8EE0992E09672F56CA15BAB364EFFB7EA97262E63C3B59A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -634,7 +634,7 @@ public class CustomDataCaptureService {
                         this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName());
                     }
 
-                    if (!specData.getRecordAssetGroupsGrid().isEmpty()) {
+                    if (specData.getRecordAssetGroupsGrid() != null && !specData.getRecordAssetGroupsGrid().isEmpty()) {
                         for (int i = 0; i < specData.getRecordAssetGroupsGrid().size(); i++) {
                             RecordAssetGroupsDTO recordAssetGroup = specData.getRecordAssetGroupsGrid().get(i);
                             GUiAssetSpecData gUiAssetSpecData = new GUiAssetSpecData();
@@ -642,7 +642,7 @@ public class CustomDataCaptureService {
                             gUiAssetSpecData.setGUiElementsId(specData.getElementId());
                             gUiAssetSpecData.setScreenName("shopData");
                             gUiAssetSpecData.setRowId(recordAssetGroup.getRowId());
-                            gUiAssetSpecData.setAssetValue(recordAssetGroup.getAssetCapture());
+                            gUiAssetSpecData.setAssetValue(recordAssetGroup.getAssetValue());
                             gUiAssetSpecData.setGroupName(recordAssetGroup.getGroupName());
                             gUiAssetSpecData.setIsRequired(recordAssetGroup.getIsRequired());
                             gUiAssetSpecData.setGroupNo(recordAssetGroup.getGroupNo());

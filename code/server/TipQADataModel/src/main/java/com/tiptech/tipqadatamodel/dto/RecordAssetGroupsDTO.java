@@ -1,10 +1,10 @@
-// LINT_TAG 4DAAE7B412F8D1A3BCCD6A16F34B0FB3ED87467FED1011B51EB41DDAB2E6EB33
+// LINT_TAG FD137412E20CC1D44B47B70FD939177C2BAAEE165C49DA8F2F09E2AB184B92CF
 package com.tiptech.tipqadatamodel.dto;
 
 public class RecordAssetGroupsDTO extends BaseDTO {
     private String groupName;
     private long groupNo;
-    private String assetCapture;
+    private String assetValue;
     private String isRequired;
     private long rowId;
 
@@ -24,12 +24,12 @@ public class RecordAssetGroupsDTO extends BaseDTO {
         this.groupNo = groupNo;
     }
 
-    public String getAssetCapture() {
-        return assetCapture;
+    public String getAssetValue() {
+        return assetValue;
     }
 
-    public void setAssetCapture(String assetCapture) {
-        this.assetCapture = assetCapture;
+    public void setAssetValue(String assetValue) {
+        this.assetValue = assetValue;
     }
 
     public String getIsRequired() {
