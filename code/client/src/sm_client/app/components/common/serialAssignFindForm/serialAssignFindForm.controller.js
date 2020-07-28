@@ -22,7 +22,7 @@ class SerialAssignFindFormController {
 
     initialize () {
         $('#serialAssignQuery').find('.modal-content').resizable();
-        $('#serialAssignQuery').find('.modal-dialog').draggable();
+        $('#serialAssignQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#serialAssignQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

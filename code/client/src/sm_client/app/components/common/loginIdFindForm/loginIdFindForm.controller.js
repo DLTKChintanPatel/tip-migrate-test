@@ -27,7 +27,7 @@ class LoginIdFindFormController {
 
     initialize() {
         $('#loginIdQuery').find('.modal-content').resizable({});
-        $('#loginIdQuery').find('.modal-dialog').draggable();
+        $('#loginIdQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#loginIdQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

@@ -24,7 +24,7 @@ class AlternatePartFindFormController {
         ffo = this;
 
         $('#alternatePartQuery').find('.modal-content').resizable({});
-        $('#alternatePartQuery').find('.modal-dialog').draggable();
+        $('#alternatePartQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#alternatePartQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

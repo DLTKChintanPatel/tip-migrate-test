@@ -34,7 +34,7 @@ class InventoryItemNumberFindFormController extends ComponentController {
 
     init() {
         $('#InventoryItemNumberFind').find('.modal-content').resizable({});
-        $('#InventoryItemNumberFind').find('.modal-dialog').draggable();
+        $('#InventoryItemNumberFind').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#InventoryItemNumberFind').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

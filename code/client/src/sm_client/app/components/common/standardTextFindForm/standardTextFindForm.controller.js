@@ -29,7 +29,7 @@ class StandardTextFindFormController extends ComponentController {
 
     initModal() {
         $('#standardTextQuery').find('.modal-content').resizable();
-        $('#standardTextQuery').find('.modal-dialog').draggable();
+        $('#standardTextQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#standardTextQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

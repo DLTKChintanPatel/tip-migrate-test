@@ -17,7 +17,7 @@ class ModelNumberInfoFormController {
         this.modelNumberInfo = {};
         globalThis = this;
         $('#modelNumberInfoModal').find('.modal-content').resizable({});
-        $('#modelNumberInfoModal').find('.modal-dialog').draggable();
+        $('#modelNumberInfoModal').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#modelNumberInfoModal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

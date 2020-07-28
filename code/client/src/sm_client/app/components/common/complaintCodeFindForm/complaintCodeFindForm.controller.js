@@ -29,7 +29,7 @@ class ComplaintCodeFindFormController {
 
     initialize() {
         $('#complaintQuery').find('.modal-content').resizable({});
-        $('#complaintQuery').find('.modal-dialog').draggable();
+        $('#complaintQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#complaintQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

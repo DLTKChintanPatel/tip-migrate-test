@@ -22,7 +22,7 @@ class SupplierFindFormController extends ComponentController {
 
     initializeForm() {
         $('.modal2').find('.modal-content').resizable();
-        $('.modal2').find('.modal-dialog').draggable();
+        $('.modal2').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('.modal2').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

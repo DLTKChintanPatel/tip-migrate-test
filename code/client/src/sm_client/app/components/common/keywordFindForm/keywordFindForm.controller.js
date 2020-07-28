@@ -20,7 +20,7 @@ class keywordFindFormController {
 
     initialize() {
         $('#keywordQueryDm').find('.modal-content').resizable({});
-        $('#keywordQueryDm').find('.modal-dialog').draggable();
+        $('#keywordQueryDm').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#keywordQueryDm').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

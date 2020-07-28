@@ -26,7 +26,7 @@ class StockRoomLocFindFormController {
 
     initialize() {
         $('#stockRoomFamilyQuery').find('.modal-content').resizable();
-        $('#stockRoomFamilyQuery').find('.modal-dialog').draggable();
+        $('#stockRoomFamilyQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#stockRoomFamilyQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

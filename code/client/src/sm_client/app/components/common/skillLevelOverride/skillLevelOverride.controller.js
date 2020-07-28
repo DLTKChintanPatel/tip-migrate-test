@@ -23,7 +23,7 @@ class SkillLevelOverrideController {
 
     initialize() {
         $('#skillLevelOverrideModal').find('.modal-content').resizable();
-        $('#skillLevelOverrideModal').find('.modal-dialog').draggable();
+        $('#skillLevelOverrideModal').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#skillLevelOverrideModal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

@@ -23,7 +23,7 @@ class DefectCodeFindFormController {
 
     initialize() {
         $('#defectCodeFindForm').find('.modal-content').resizable({});
-        $('#defectCodeFindForm').find('.modal-dialog').draggable();
+        $('#defectCodeFindForm').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#defectCodeFindForm').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

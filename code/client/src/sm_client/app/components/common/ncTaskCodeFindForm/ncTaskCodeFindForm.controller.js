@@ -47,7 +47,7 @@ class NcTaskCodeFindFormController {
 
     initialize() {
         $('#taskCodeQuery').find('.modal-content').resizable();
-        $('#taskCodeQuery').find('.modal-dialog').draggable();
+        $('#taskCodeQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#taskCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

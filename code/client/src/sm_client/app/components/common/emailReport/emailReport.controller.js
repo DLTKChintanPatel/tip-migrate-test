@@ -17,7 +17,7 @@ class EmailReportController {
         this.emailData = {};
         controller = this;
         $('#emailReport').find('.modal-content').resizable({});
-        $('#emailReport').find('.modal-dialog').draggable();
+        $('#emailReport').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#emailReport').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

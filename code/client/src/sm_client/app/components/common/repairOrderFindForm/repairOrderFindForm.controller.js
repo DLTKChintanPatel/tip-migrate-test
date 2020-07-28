@@ -18,7 +18,7 @@ class RepairOrderFindFormController {
 
     initialize() {
         $('#repairOrderQuery').find('.modal-content').resizable();
-        $('#repairOrderQuery').find('.modal-dialog').draggable();
+        $('#repairOrderQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#repairOrderQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

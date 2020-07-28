@@ -23,7 +23,7 @@ class AssetCategoryFindFormController {
 
     initialize() {
         $('#assetCategoryQuery').find('.modal-content').resizable({});
-        $('#assetCategoryQuery').find('.modal-dialog').draggable();
+        $('#assetCategoryQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#assetCategoryQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

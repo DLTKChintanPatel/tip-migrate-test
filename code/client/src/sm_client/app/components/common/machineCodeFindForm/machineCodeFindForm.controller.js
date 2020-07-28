@@ -24,7 +24,7 @@ class MachineCodeFindFormController {
         this.vari = this.dataService.returnLanguage();
         childScope = this;
         $('#machineQuery').find('.modal-content').resizable({});
-        $('#machineQuery').find('.modal-dialog').draggable();
+        $('#machineQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#machineQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

@@ -30,7 +30,7 @@ class OperationFindFormController extends ComponentController {
 
     initialize() {
         $('#OperationFind').find('.modal-content').resizable();
-        $('#OperationFind').find('.modal-dialog').draggable();
+        $('#OperationFind').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#OperationFind').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

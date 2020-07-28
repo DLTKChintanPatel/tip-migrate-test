@@ -21,7 +21,7 @@ class AssetLimitaionFindFormController {
 
     initialize() {
         $('#assetLimitaionQuery').find('.modal-content').resizable({});
-        $('#assetLimitaionQuery').find('.modal-dialog').draggable();
+        $('#assetLimitaionQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#assetLimitaionQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

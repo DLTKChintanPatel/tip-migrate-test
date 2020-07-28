@@ -22,7 +22,7 @@ class FactoryFindFormController {
 
     initialize () {
         $('#factoryQuery').find('.modal-content').resizable({});
-        $('#factoryQuery').find('.modal-dialog').draggable();
+        $('#factoryQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#factoryQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

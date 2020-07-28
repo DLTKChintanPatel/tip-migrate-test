@@ -19,7 +19,7 @@ class CountryCodeFindFormController {
 
     initialize() {
         $('#countryCodeQuery').find('.modal-content').resizable({});
-        $('#countryCodeQuery').find('.modal-dialog').draggable();
+        $('#countryCodeQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#countryCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

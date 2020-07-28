@@ -20,7 +20,7 @@ class WorkCenterFindController {
 
     initialize() {
         $('#workCenterQuery').find('.modal-content').resizable();
-        $('#workCenterQuery').find('.modal-dialog').draggable();
+        $('#workCenterQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#workCenterQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

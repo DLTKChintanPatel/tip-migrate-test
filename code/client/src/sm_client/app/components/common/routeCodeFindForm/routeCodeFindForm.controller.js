@@ -23,7 +23,7 @@ class RouteCodeFindFormController {
 
     initialize() {
         $('#routeCodeQuery').find('.modal-content').resizable();
-        $('#routeCodeQuery').find('.modal-dialog').draggable();
+        $('#routeCodeQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#routeCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

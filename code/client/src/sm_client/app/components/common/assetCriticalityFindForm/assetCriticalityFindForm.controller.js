@@ -25,7 +25,7 @@ class AssetCriticalityFindFormController {
 
     initialize() {
         $('#assetCriticalityFindFormQuery').find('.modal-content').resizable({});
-        $('#assetCriticalityFindFormQuery').find('.modal-dialog').draggable();
+        $('#assetCriticalityFindFormQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#assetCriticalityFindFormQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

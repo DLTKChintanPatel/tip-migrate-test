@@ -22,7 +22,7 @@ class CommodityFindFormController {
 
     initialize () {
         $('#commodityQuery').find('.modal-content').resizable({});
-        $('#commodityQuery').find('.modal-dialog').draggable();
+        $('#commodityQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#commodityQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

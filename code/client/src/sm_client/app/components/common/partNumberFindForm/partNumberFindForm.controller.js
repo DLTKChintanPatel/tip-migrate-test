@@ -66,7 +66,7 @@ class PartNumberFindFormController {
         ];
         for (let id of ids) {
             $(id).find('.modal-content').resizable();
-            $(id).find('.modal-dialog').draggable();
+            $(id).find('.modal-dialog').draggable({ handle:'.modal-header'});
             $(id).on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'

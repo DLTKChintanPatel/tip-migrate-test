@@ -26,7 +26,7 @@ class CriticalityCodeFindFormController {
 
     initialize() {
         $('#criticalityCodeQuery').find('.modal-content').resizable({});
-        $('#criticalityCodeQuery').find('.modal-dialog').draggable();
+        $('#criticalityCodeQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#criticalityCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

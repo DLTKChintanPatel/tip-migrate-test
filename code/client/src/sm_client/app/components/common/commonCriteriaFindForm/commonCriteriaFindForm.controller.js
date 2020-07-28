@@ -25,7 +25,7 @@ class CommonCriteriaFindFormController {
 
     initialize () {
         $('#commonCriteriaQuery').find('.modal-content').resizable({});
-        $('#commonCriteriaQuery').find('.modal-dialog').draggable();
+        $('#commonCriteriaQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#commonCriteriaQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

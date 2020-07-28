@@ -23,7 +23,7 @@ class CaCategoryFindFormController {
 
     initialize() {
         $('#caCategoryQuery').find('.modal-content').resizable({});
-        $('#caCategoryQuery').find('.modal-dialog').draggable();
+        $('#caCategoryQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#caCategoryQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

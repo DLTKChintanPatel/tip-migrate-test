@@ -18,7 +18,7 @@ class SubscriptionIdentifierFindFormController {
 
     initialize() {
         $('#subscriptionIdentifierFind').find('.modal-content').resizable();
-        $('#subscriptionIdentifierFind').find('.modal-dialog').draggable();
+        $('#subscriptionIdentifierFind').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#subscriptionIdentifierFind').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

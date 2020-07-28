@@ -19,7 +19,7 @@ class FracasIdentifierFindFormController {
 
     initialize() {
         $('#fracasIdentifierQuery').find('.modal-content').resizable({});
-        $('#fracasIdentifierQuery').find('.modal-dialog').draggable();
+        $('#fracasIdentifierQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#fracasIdentifierQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

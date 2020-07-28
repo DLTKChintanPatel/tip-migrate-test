@@ -19,7 +19,7 @@ class DispositionCodeFindFormController {
 
     initialize() {
         $('#dispositionCodeQuery').find('.modal-content').resizable({});
-        $('#dispositionCodeQuery').find('.modal-dialog').draggable();
+        $('#dispositionCodeQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#dispositionCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

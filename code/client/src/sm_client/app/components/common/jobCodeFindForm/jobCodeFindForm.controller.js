@@ -18,7 +18,7 @@ class JobCodeFindFormController {
 
     initialize() {
         $('#jobCodeQuery').find('.modal-content').resizable({});
-        $('#jobCodeQuery').find('.modal-dialog').draggable();
+        $('#jobCodeQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#jobCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

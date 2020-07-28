@@ -26,7 +26,7 @@ class ToolTypeFindFormController {
 
     initialize() {
         $('#toolTypeFindFormQuery').find('.modal-content').resizable();
-        $('#toolTypeFindFormQuery').find('.modal-dialog').draggable();
+        $('#toolTypeFindFormQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#toolTypeFindFormQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

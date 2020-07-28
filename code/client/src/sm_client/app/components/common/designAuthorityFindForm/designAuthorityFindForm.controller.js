@@ -18,7 +18,7 @@ class DesignAuthorityFindFormController {
 
     initialize() {
         $('#designAuthorityQuery').find('.modal-content').resizable({});
-        $('#designAuthorityQuery').find('.modal-dialog').draggable();
+        $('#designAuthorityQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#designAuthorityQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

@@ -25,7 +25,7 @@ class BinLocationFindFormController {
 
     initialize () {
         $('#binLocationQuery').find('.modal-content').resizable({});
-        $('#binLocationQuery').find('.modal-dialog').draggable();
+        $('#binLocationQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#binLocationQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

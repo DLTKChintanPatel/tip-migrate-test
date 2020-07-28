@@ -40,7 +40,7 @@ class ReassigneeFindFormController {
 
     initialize() {
         $('#reassignModel').find('.modal-content').resizable();
-        $('#reassignModel').find('.modal-dialog').draggable();
+        $('#reassignModel').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#reassignModel').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

@@ -26,7 +26,7 @@ class AssetFamilyFindFormController {
 
     initialize() {
         $('#assetFamilyQuery').find('.modal-content').resizable({});
-        $('#assetFamilyQuery').find('.modal-dialog').draggable();
+        $('#assetFamilyQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#assetFamilyQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

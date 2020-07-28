@@ -20,7 +20,7 @@ class WorkOrderOperationStepsFindFormController {
 
     initialize() {
         $('#workOrderOperationStepsQuery').find('.modal-content').resizable();
-        $('#workOrderOperationStepsQuery').find('.modal-dialog').draggable();
+        $('#workOrderOperationStepsQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#workOrderOperationStepsQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

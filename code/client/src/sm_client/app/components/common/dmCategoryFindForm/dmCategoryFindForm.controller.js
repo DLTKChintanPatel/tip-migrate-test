@@ -22,7 +22,7 @@ class DMCategoryFindFormController {
 
     initialize() {
         $('#dmCategoryQuery').find('.modal-content').resizable({});
-        $('#dmCategoryQuery').find('.modal-dialog').draggable();
+        $('#dmCategoryQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#dmCategoryQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

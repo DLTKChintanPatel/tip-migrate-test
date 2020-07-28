@@ -27,7 +27,7 @@ class WorkOrderTypeFindFormController extends ComponentController {
     }
     init() {
         $('#WorkOrderTypeFind').find('.modal-content').resizable();
-        $('#WorkOrderTypeFind').find('.modal-dialog').draggable();
+        $('#WorkOrderTypeFind').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#WorkOrderTypeFind').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

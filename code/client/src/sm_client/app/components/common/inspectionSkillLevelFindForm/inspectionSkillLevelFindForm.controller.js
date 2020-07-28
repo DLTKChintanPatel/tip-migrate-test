@@ -20,7 +20,7 @@ class InspectionSkillLevelFindFormController {
 
     initialize() {
         $('#inspSkillLevelQuery').find('.modal-content').resizable({});
-        $('#inspSkillLevelQuery').find('.modal-dialog').draggable();
+        $('#inspSkillLevelQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#inspSkillLevelQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

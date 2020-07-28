@@ -18,7 +18,7 @@ class PartGroupFindFormController {
 
     initialize() {
         $('#partGroupQuery').find('.modal-content').resizable();
-        $('#partGroupQuery').find('.modal-dialog').draggable();
+        $('#partGroupQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#partGroupQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

@@ -67,7 +67,7 @@ class CopyMultiNcFormController {
         //this.buildHeight();
 
         $('#copyMultiNcModal').find('.modal-content').resizable({});
-        $('#copyMultiNcModal').find('.modal-dialog').draggable();
+        $('#copyMultiNcModal').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#copyMultiNcModal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

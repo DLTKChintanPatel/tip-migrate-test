@@ -18,7 +18,7 @@ class PersonnelClassFindFormController {
 
     initialize() {
         $('#personnelClassQueryModal').find('.modal-content').resizable();
-        $('#personnelClassQueryModal').find('.modal-dialog').draggable();
+        $('#personnelClassQueryModal').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#personnelClassQueryModal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

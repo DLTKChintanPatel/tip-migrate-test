@@ -18,7 +18,7 @@ class SecurityGroupFindFormController {
 
     initialize() {
         $('#securityGroupQuery').find('.modal-content').resizable();
-        $('#securityGroupQuery').find('.modal-dialog').draggable();
+        $('#securityGroupQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#securityGroupQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

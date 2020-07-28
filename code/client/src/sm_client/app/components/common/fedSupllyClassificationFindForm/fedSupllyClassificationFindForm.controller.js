@@ -26,7 +26,7 @@ class FedSupllyClassificationFindFormController {
 
     initialize() {
         $('#fedSupllyClassificationFindFormQuery').find('.modal-content').resizable({});
-        $('#fedSupllyClassificationFindFormQuery').find('.modal-dialog').draggable();
+        $('#fedSupllyClassificationFindFormQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#fedSupllyClassificationFindFormQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

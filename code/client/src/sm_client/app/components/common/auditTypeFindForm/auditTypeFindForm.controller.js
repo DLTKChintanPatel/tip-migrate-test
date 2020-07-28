@@ -19,7 +19,7 @@ class AuditTypeFindFormController {
 
     initialize() {
         $('#auditTypeQuery').find('.modal-content').resizable({});
-        $('#auditTypeQuery').find('.modal-dialog').draggable();
+        $('#auditTypeQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#auditTypeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

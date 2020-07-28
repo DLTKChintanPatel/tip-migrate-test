@@ -19,7 +19,7 @@ class ExportClassificationFindFormController {
 
     initialize() {
         $('#exportClassificationQuery').find('.modal-content').resizable({});
-        $('#exportClassificationQuery').find('.modal-dialog').draggable();
+        $('#exportClassificationQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#exportClassificationQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

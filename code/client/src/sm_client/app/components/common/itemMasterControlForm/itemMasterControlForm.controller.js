@@ -19,7 +19,7 @@ class ItemMasterControlFormController extends ComponentController {
         this.initAttachmentBars();
         this.clearData();
         $('#itemMasterControlModal').find('.modal-content').resizable({});
-        $('#itemMasterControlModal').find('.modal-dialog').draggable();
+        $('#itemMasterControlModal').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#itemMasterControlModal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

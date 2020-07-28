@@ -18,7 +18,7 @@ class DepartmentFindFormController {
 
     initialize() {
         $('#departmentQuery').find('.modal-content').resizable({});
-        $('#departmentQuery').find('.modal-dialog').draggable();
+        $('#departmentQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#departmentQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

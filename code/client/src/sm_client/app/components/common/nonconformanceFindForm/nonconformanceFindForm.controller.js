@@ -33,7 +33,7 @@ class NonconformanceFindFormController {
 
     initialize() {
         $('#nonconformanceQuery').find('.modal-content').resizable();
-        $('#nonconformanceQuery').find('.modal-dialog').draggable();
+        $('#nonconformanceQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#nonconformanceQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

@@ -26,7 +26,7 @@ class FedSupplyCodeFindFormController {
 
     initialize() {
         $('#fedSupplyCodeFindFormQuery').find('.modal-content').resizable({});
-        $('#fedSupplyCodeFindFormQuery').find('.modal-dialog').draggable();
+        $('#fedSupplyCodeFindFormQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#fedSupplyCodeFindFormQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

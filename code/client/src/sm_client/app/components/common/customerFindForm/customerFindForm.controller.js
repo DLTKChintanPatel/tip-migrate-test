@@ -22,7 +22,7 @@ class CustomerFindFormController {
 
     initialize () {
         $('#customerQuery').find('.modal-content').resizable({});
-        $('#customerQuery').find('.modal-dialog').draggable();
+        $('#customerQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#customerQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

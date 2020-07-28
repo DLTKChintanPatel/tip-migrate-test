@@ -78,7 +78,7 @@ class DmTaskCodeFindFormController {
 
     initialize() {
         $('#dmTaskCodeQuery').find('.modal-content').resizable({});
-        $('#dmTaskCodeQuery').find('.modal-dialog').draggable();
+        $('#dmTaskCodeQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#dmTaskCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

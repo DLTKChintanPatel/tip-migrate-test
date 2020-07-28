@@ -24,7 +24,7 @@ class CaTaskPlanTemplateFindFormController {
 
     initialize() {
         $('#caTaskPlanTemplateQuery').find('.modal-content').resizable({});
-        $('#caTaskPlanTemplateQuery').find('.modal-dialog').draggable();
+        $('#caTaskPlanTemplateQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#caTaskPlanTemplateQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

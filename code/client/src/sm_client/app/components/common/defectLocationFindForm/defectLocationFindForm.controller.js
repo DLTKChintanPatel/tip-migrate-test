@@ -21,7 +21,7 @@ class DefectLocationFindFormController {
 
     initialize() {
         $('#defectLocationQuery').find('.modal-content').resizable({});
-        $('#defectLocationQuery').find('.modal-dialog').draggable();
+        $('#defectLocationQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#defectLocationQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

@@ -19,7 +19,7 @@ class DmTypeFindFormController {
 
     initialize() {
         $('#dmTypeFormQuery').find('.modal-content').resizable({});
-        $('#dmTypeFormQuery').find('.modal-dialog').draggable();
+        $('#dmTypeFormQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#dmTypeFormQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

@@ -24,7 +24,7 @@ class ProcessCodeFindFormController {
 
     initialize() {
         $('#processCodeQuery').find('.modal-content').resizable();
-        $('#processCodeQuery').find('.modal-dialog').draggable();
+        $('#processCodeQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
         $('#processCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
