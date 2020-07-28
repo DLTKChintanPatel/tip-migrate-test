@@ -1,4 +1,4 @@
-// LINT_TAG 9312484AEA3997BB8E20FD31395D862233B308AD9EC12C6D3D26F5A85DDD126F
+// LINT_TAG F298CA8FD9D99A3D08511B4EB79F73F5A9C3D1E90EB721F487F9C98EB387487F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -207,6 +207,8 @@ private void scheduleOverdueJobs() {
 
     public String formatValueQuery(GDashboardConfigWebQuery q, QueryOptionsDTO queryOptions) throws JsonProcessingException {
         StringBuilder query = new StringBuilder(2048);
+        StringBuilder conditions = new StringBuilder(2048);
+        StringBuilder joinClauses = new StringBuilder(2048);
         String dbField;
         String tableName = "";
         String column = "";
@@ -285,19 +287,24 @@ private void scheduleOverdueJobs() {
             }
             q.setAggregate(aggregate);
 
+            for (String crit : queryOptions.getCriteria()) {
+//                crit = crit.replace(tableName, "");
+//                crit = crit.replace(".", "");
+                conditions.append(crit).append("\n");
+            }
+
+            for(String joinClause: queryOptions.getJoins()){
+                joinClauses.append(" ").append(joinClause).append("\n");
+            }
+
             query.append(aggregate)
                     .append(" FROM ")
                     .append(tableName)
-                    .append(" WHERE 1=1 ");
-
-            for (String crit : queryOptions.getCriteria()) {
-                crit = crit.replace(tableName, "");
-                crit = crit.replace(".", "");
-                query.append(crit)
-                        .append("\n");
-            }
+                    .append(joinClauses)
+                    .append(" WHERE 1=1 ")
+                    .append(conditions);
             //check for businessUnit
-            query.append(" and BUSINESS_UNIT = '").append(q.getExecuteBusinessUnit()).append("'")
+            query.append(" AND " + tableName + ".BUSINESS_UNIT = '").append(q.getExecuteBusinessUnit()).append("'")
                     .append("\n");
         }
         return query.toString();

@@ -1,4 +1,4 @@
-// LINT_TAG 162D62E8CD940E4F9AF5C441ED01E20864C2AFD8BEE5F31914FDE2AFDDBA271A
+// LINT_TAG 1E7DC8C1B425B47F81F0422186F0C566C3B785D58B4F874C3816936C29FBE5E9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -983,7 +983,7 @@ public class ReceivingInspectionService {
         }
     }
 
-    private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
+    public void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;
         List<String> criteria = qOptions.getCriteria();
@@ -2297,15 +2297,15 @@ public class ReceivingInspectionService {
                             boolean isFaiRequired = this.isFaiRequired(riRecord, riSetup, buList);
                             if(!isFaiRequired) {
                                 if (matchedSourceInspections.size() > 0) {
-                                    RiRecord sourceInspection = matchedSourceInspections.get(0);
-                                    response.setSourceInspection(sourceInspection.getReceiverNum());
-                                    response.setMessage("MATCHING_SOURCE_INSPECTION_FOUND");
-                                    return response;
-                                }
+                                RiRecord sourceInspection = matchedSourceInspections.get(0);
+                                response.setSourceInspection(sourceInspection.getReceiverNum());
+                                response.setMessage("MATCHING_SOURCE_INSPECTION_FOUND");
+                                return response;
                             }
                         }
                     }
                 }
+            }
             }
 
             if(!isNull(itemMaster)) {
