@@ -1,4 +1,4 @@
-// LINT_TAG A2CF996DD791DE8DAB347638027D125685B69B0BEE00B307AAD06AEBD4BAB79F
+// LINT_TAG 7D379D1D7B653F3DDC57021DD602540D5B9DE0005EE131B4E1A1877A7C49592A
 'use strict';
 import $log from 'hlog';
 import AssetCriticalitycodeController from '../AssetCriticalitycode.controller';
@@ -72,7 +72,7 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.domain.mapSource.store()._array;
+                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {

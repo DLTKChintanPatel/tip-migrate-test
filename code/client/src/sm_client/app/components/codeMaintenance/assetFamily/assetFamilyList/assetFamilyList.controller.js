@@ -1,4 +1,4 @@
-// LINT_TAG 45224B95E300E205630E0961758C2E617E98BEACDBDC2D2A600258E028BF20AC
+// LINT_TAG B5CA38DD88107F58F456D3C7FB1619EA0E8F3DFB51F37F3139492FCA81F664CD
 'use strict';
 
 import $log from 'hlog';
@@ -121,7 +121,7 @@ class AssetFamilyListController extends AssetFamilyController {
                             } else {
                                 self.domain.firstLoad = false;
                             }
-                            this.changeMovementFlags();
+                            self.changeMovementFlags();
                         });
                 }
             }

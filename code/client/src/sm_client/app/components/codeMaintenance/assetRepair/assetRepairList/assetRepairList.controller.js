@@ -1,4 +1,4 @@
-// LINT_TAG CAD83E5404D0AB44C2BA77A861F167DC8DA7EAE0DC36781BD5993BA9821791D8
+// LINT_TAG 9F56199A9E09B85CEF8D3C15EA4A194FBB27AC751729701DCBD23493F0624148
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../AssetRepair.controller';
@@ -72,7 +72,7 @@ class AssetRepairListController extends AssetRepairController {
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.domain.mapSource.store()._array;
+                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {

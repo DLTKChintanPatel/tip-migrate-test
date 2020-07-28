@@ -1,4 +1,4 @@
-// LINT_TAG 32AF17FABA8A5DA3EB31CD731C498EE20E5B14665FFB0A7361C4FEF5854C63DE
+// LINT_TAG 5B636EA0932D5AD84C62DC66E117D97D02C21C70DEA8CFCDE6F8A44083F000BB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -88,7 +88,7 @@ class GlobalProductParametersController extends ComponentController {
     nextRecord() {
         if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.historyGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 

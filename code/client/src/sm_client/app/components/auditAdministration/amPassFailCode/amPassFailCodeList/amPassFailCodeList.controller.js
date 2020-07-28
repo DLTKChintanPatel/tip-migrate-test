@@ -1,4 +1,4 @@
-// LINT_TAG B3B7176C3E81760775DDE097371404EFF28A3AA6430803426198F4F563ED8A8E
+// LINT_TAG 85EB67A87720B5D64788C56A1F76DCF0669B0F28FB208CFCC8F078F6377078C3
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
@@ -66,7 +66,7 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
             }
             self.mapSource.filter(filter ? filter : null);
             self.mapSource.sort(sortOptions ? sortOptions : null);
-            self.domain.amPfMapList = self.mapSource.store()._array;
+            self.domain.amPfMapList = self.mapSource.store()._array.slice();
             // dataGrid.filter(filter);
             if (filter || sortOptions) {
                 this.mapSource.load()

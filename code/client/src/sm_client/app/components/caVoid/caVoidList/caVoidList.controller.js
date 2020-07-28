@@ -1,4 +1,4 @@
-// LINT_TAG 73D8705568160BC506221D712B924787A08ECD5051F6F07B7D2C5B18FF4CE2B7
+// LINT_TAG 70B04688E796D7A0A03678DC8C0EE44ECC64DAF5F0B75D2BFC1327C51D5FE6EA
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
@@ -105,7 +105,7 @@ class caVoidListController extends caVoidController {
         let dataGrid = getGridInstance(this.caVoidGridContainer);
         this.scrollToListRow(dataGrid, this.domain.currentVoidIndex);
         dataGrid.selectRows([ this.domain.currentVoidRecord ]);
-        // dataGrid.repaintRows([ this.domain.currentVoidIndex ]);
+        dataGrid.repaintRows([ this.domain.currentVoidIndex ]);
     }
 
     scrollToListRow(dataGrid, rowIndex) {

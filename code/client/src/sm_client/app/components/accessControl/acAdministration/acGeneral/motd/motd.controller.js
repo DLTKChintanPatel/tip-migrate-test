@@ -1,4 +1,4 @@
-// LINT_TAG D547D2862DE8C937585713D6226717E6875B975D7FB6B75480D6458B2E4506DE
+// LINT_TAG 2ACFAD770F664E55DE7E1E88E6CAC575D1D482BCD0073AC62E2606FD19E16118
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -94,8 +94,9 @@ class MotdController extends ComponentController {
                 this.domain.recordEdited = false;
 
                 if (isNew) {
-                    this.domain.motdListGridData.push(data.gMotdTitle);
-                    this.domain.currentRecordIndex = this.domain.motdListGridData.length - 1;
+                    this.domain.motdListGridData.push(data.gMotd);
+                    this.domain.currentMotdGridResults.push(data.gMotd);
+                    this.domain.currentRecordIndex = this.domain.currentMotdGridResults.length - 1;
                     this.changeRecord();
                 } else {
                     self.domain.selectedRow.gmotdPk = data.gMotd.gmotdPk;

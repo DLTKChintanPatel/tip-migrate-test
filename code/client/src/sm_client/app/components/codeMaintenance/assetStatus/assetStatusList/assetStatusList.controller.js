@@ -1,4 +1,4 @@
-// LINT_TAG 1889BC19A0A2411583DD32A00132F9F198387CC6958A26B8D53F89791273F39
+// LINT_TAG AA8843036D694726BF9A0EEBE6E0DF33AE28503C1FE8B807F53C3D217FFBC21B
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller';
@@ -72,7 +72,7 @@ class AssetStatusListController extends AssetStatusController {
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.domain.mapSource.store()._array;
+                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {

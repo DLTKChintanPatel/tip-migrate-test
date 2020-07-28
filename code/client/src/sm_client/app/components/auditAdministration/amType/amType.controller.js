@@ -1,4 +1,4 @@
-// LINT_TAG CE5803CFBA0E689B079FDC754ECF5B8C55DE73918C4ADAFAFBBCD691BEF559CD
+// LINT_TAG C262659FB501C8FF1E66D89F3FEC23C0506682559AC09CB4F6E82155C9F4911D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -102,10 +102,15 @@ class AmTypeController extends ComponentController {
                         this.domain.amTypeGridData = this.domain.amTypeGridData.filter(row => row.amTypePk > 0);
                         this.domain.amTypeGridData.push(data.amType);
                         this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
-                        this.domain.currentRecordIndex = this.domain.amTypeGridData.length - 1;
+                        this.domain.amTypeGridResults.push(data.amType);
+                        this.domain.currentRecordIndex = this.domain.amTypeGridResults.length - 1;
                         this.domain.currentSelectedRecord = data.amType;
                     } else {
-                        this.domain.amTypeGridData[this.domain.currentRecordIndex] = data.amType;
+                        let index = this.domain.amTypeGridData.indexOf(this.domain.currentSelectedRecord);
+                        if (index != -1) {
+                            this.domain.amTypeGridData[index] = data.amType;
+                        }
+                        this.domain.amTypeGridResults[this.domain.currentRecordIndex] = data.amType;
                         this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
                         this.domain.currentSelectedRecord = data.amType;
                     }
@@ -150,9 +155,10 @@ class AmTypeController extends ComponentController {
                     angular.element('#amTypeWarningModal').modal('show');
                 } else {
                     this.domain.amTypeGridData.splice(this.domain.amTypeGridData.indexOf(this.domain.currentSelectedRecord), 1);
-                    if (this.domain.amTypeGridData.length) {
+                    this.domain.amTypeGridResults.splice(this.domain.amTypeGridResults.indexOf(this.domain.currentSelectedRecord), 1);
+                    if (this.domain.amTypeGridResults.length) {
                         this.domain.currentRecordIndex = 0;
-                        this.domain.currentSelectedRecord = this.domain.amTypeGridData[0];
+                        this.domain.currentSelectedRecord = this.domain.amTypeGridResults[0];
                     }
                     this.domain.clearFlags();
                     this.$state.go('app.amtype.amtypelist');
@@ -178,7 +184,8 @@ class AmTypeController extends ComponentController {
                 } else {
                     this.domain.amTypeGridData.push(data.amType);
                     this.domain.amTypeGridOriginalData = angular.copy(this.amTypeGridData);
-                    this.domain.currentRecordIndex = this.domain.amTypeGridData.length - 1;
+                    this.domain.amTypeGridResults.push(data.amType);
+                    this.domain.currentRecordIndex = this.domain.amTypeGridResults.length - 1;
                     this.domain.currentSelectedRecord = data.amType;
                     this.domain.clearFlags();
                 }

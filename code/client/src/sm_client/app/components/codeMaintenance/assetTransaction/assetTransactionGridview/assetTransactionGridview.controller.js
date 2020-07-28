@@ -1,4 +1,4 @@
-// LINT_TAG E2011700E8FCFFFB94174D5D4EDEEA784574A25C12B5F59456D3F7E6B3928D5E
+// LINT_TAG D36419D4DE71E52EF13F10BF6AF26BC9B97B7AE8269052A8E520FCEFE38EB2E2
 'use strict';
 import $log from 'hlog';
 import AssetTransactionController from '../assetTransaction.controller';
@@ -90,7 +90,7 @@ class AssetTransactionGridViewController extends AssetTransactionController {
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.domain.mapSource.store()._array;
+                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {

@@ -1,4 +1,4 @@
-// LINT_TAG 2EF5A866B5289D330E01E71CDB61BCE1D14948950ED9D73EB23488B39CC06878
+// LINT_TAG B9D40AD6DD1F74331F60EF588E2C970F88177752C604CB445FA7C75F0D29EDAC
 'use strict';
 import $log from 'hlog';
 import AssetCategoryController from '../assetCategory.controller';
@@ -72,7 +72,7 @@ class AssetCategoryListController extends AssetCategoryController {
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.domain.mapSource.store()._array;
+                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {

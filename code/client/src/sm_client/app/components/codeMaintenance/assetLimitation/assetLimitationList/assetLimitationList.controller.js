@@ -1,4 +1,4 @@
-// LINT_TAG A4ED79614A85C1C6984195307B297F809648BF710F5ECF90417AB471FA324D3B
+// LINT_TAG 692DBCE5617AB81F1F9013C6285DC029C4AFA868742A58FF3F3FA8EF2748FDD1
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller';
@@ -72,7 +72,7 @@ class AssetLimitationListController extends AssetLimitationController {
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.currentGridResults = self.domain.mapSource.store()._array;
+                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {
