@@ -116,7 +116,9 @@ public class Utils {
         try {
             JarFile jarfile = new JarFile(new File( tipQAWarLocation));
             Enumeration<JarEntry> enu = jarfile.entries();
-            destDir = "." + File.separator + Settings.defaultTipQAWarExtractedFolder;
+            destDir = System.getProperty("user.dir") + File.separator + Settings.defaultTipQAWarExtractedFolder;
+            File parent = new File(System.getProperty("user.dir"));
+            parent.setWritable(true);
             while (enu.hasMoreElements()) {
                 JarEntry jarEntry = enu.nextElement();
 
