@@ -1,4 +1,4 @@
-// LINT_TAG 28BFE1260BB685E7F6C030AEDFF947EF83C7C1FC66E7337EB5C185BDA133DEB2
+// LINT_TAG 8F54DA09B1412F19A1E5ED441DA808589AB6B53C5AE2EE540919C311B9410CCA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -515,7 +515,7 @@ public class ComplaintHandlingController {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("CH"+req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new BaseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");
@@ -590,7 +590,7 @@ public class ComplaintHandlingController {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("CH"+req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new ChProcessToNextStatusResponseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");
