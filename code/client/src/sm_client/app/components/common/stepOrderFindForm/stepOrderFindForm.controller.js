@@ -19,6 +19,19 @@ class StepOrderFindFormController {
     }
 
     initialize() {
+        let ids = [
+            '#stepOrderQuery',
+            '#stepOrderWarning',
+        ];
+        for (let id of ids) {
+            $(id).find('.modal-content').resizable();
+            $(id).find('.modal-dialog').draggable();
+            $(id).on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
+        }
         this.stepOrderListGridConfig = this.getStepOrderListGridConfig();
         this.stepOrderListGridData = [];
         this.findForm = {};

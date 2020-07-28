@@ -22,6 +22,13 @@ class SkillLevelOverrideController {
     }
 
     initialize() {
+        $('#skillLevelOverrideModal').find('.modal-content').resizable();
+        $('#skillLevelOverrideModal').find('.modal-dialog').draggable();
+        $('#skillLevelOverrideModal').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.skillLevelOverrideListGridConfig = this.getSkillLevelOverrideListGridConfig();
         this.skillLevelOverrideListGridData = [];
     }

@@ -1,4 +1,4 @@
-// LINT_TAG B9F03D1594A190B53FF5EE69FE5DDE91ED85912D9557B25DDBEA666380904F67
+// LINT_TAG 79A945A225A02B94C304C70D2C13CAA93659D94B77FBB930D96403F9389BD044
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,6 +21,13 @@ class AssetStatusFindFormController {
     }
 
     initialize() {
+        $('#assetStatusQuery').find('.modal-content').resizable({});
+        $('#assetStatusQuery').find('.modal-dialog').draggable();
+        $('#assetStatusQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.AssetStatusListGridConfig = this.getAssetStatusListGridConfig();
         this.AssetStatusListGridData = [];
         this.findForm = {};

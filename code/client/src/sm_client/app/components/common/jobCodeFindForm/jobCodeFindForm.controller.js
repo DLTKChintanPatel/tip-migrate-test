@@ -1,4 +1,4 @@
-// LINT_TAG F4CE95FF00F8EC83D9CB6FFB99AA72CB0FF2549913F9F3A776E2113CB9A124F6
+// LINT_TAG C531BBDA340C9DC786C13A20EF40475846F4366536CDF12C6D9A95FF83701764
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,6 +17,13 @@ class JobCodeFindFormController {
     }
 
     initialize() {
+        $('#jobCodeQuery').find('.modal-content').resizable({});
+        $('#jobCodeQuery').find('.modal-dialog').draggable();
+        $('#jobCodeQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.jobCodeListGridConfig = this.getJobCodeListGridConfig();
         this.jobCodeListGridData = [];
         this.findForm = {};

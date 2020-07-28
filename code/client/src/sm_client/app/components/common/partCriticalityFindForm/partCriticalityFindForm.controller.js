@@ -19,6 +19,13 @@ class PartCriticalityFindFormController {
     }
 
     initialize() {
+        $('#partCriticalityQuery').find('.modal-content').resizable();
+        $('#partCriticalityQuery').find('.modal-dialog').draggable();
+        $('#partCriticalityQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.partCriticalityListGridConfig = this.getPartCriticalityListGridConfig();
         this.partCriticalityListGridData = [];
         this.findForm = {};

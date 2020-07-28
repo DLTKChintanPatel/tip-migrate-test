@@ -39,6 +39,13 @@ class DmDocumentFindFormController extends ComponentController {
         this.findDmDocumentQuery = true;
         this.findDmDocumentQueryResult = false;
         dmTemp = this;
+        $('#dmDocumentFindFormModal').find('.modal-content').resizable({});
+        $('#dmDocumentFindFormModal').find('.modal-dialog').draggable();
+        $('#dmDocumentFindFormModal').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
     }
 
     setup () {

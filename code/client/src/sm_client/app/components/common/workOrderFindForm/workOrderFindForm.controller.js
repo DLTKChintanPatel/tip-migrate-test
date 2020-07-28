@@ -38,6 +38,13 @@ class WorkOrderFindFormController extends ComponentController {
         this.getWorkOrderTypeList();
     }
     init() {
+        $('#WorkOrderFind').find('.modal-content').resizable();
+        $('#WorkOrderFind').find('.modal-dialog').draggable();
+        $('#WorkOrderFind').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.lang = this.vari[0];
         this.workOrderListGridConfig = this.getWorkOrderListGridConfig();
         this.workOrderListGridData = [];

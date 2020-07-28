@@ -20,6 +20,13 @@ class SkillLevelFindFormController {
     }
 
     initialize() {
+        $('#skillLevelQuery').find('.modal-content').resizable();
+        $('#skillLevelQuery').find('.modal-dialog').draggable();
+        $('#skillLevelQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.skillLevelListGridConfig = this.getSkillLevelListGridConfig();
         this.skillLevelListGridData = [];
         this.findForm = {};

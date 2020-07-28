@@ -47,6 +47,13 @@ class RecordLockFindFormController {
     }
 
     initialize() {
+        $('#recordLockFind').find('.modal-content').resizable();
+        $('#recordLockFind').find('.modal-dialog').draggable();
+        $('#recordLockFind').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.recordLockFindFormGridConfig = this.getRecordLockFindFormGridConfig();
         this.recordLockFindFormGridData = [];
         this.findForm = {};

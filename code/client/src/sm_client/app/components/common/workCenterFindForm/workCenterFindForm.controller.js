@@ -22,6 +22,13 @@ class WorkCenterFindFormController {
     }
 
     initialize() {
+        $('#workCenterFormQuery').find('.modal-content').resizable();
+        $('#workCenterFormQuery').find('.modal-dialog').draggable();
+        $('#workCenterFormQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.workCenterListGridConfig = this.getWorkCenterListGridConfig();
         this.workCenterListGridData = [];
         this.findForm = {};

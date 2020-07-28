@@ -46,6 +46,13 @@ class NcTaskCodeFindFormController {
     }
 
     initialize() {
+        $('#taskCodeQuery').find('.modal-content').resizable();
+        $('#taskCodeQuery').find('.modal-dialog').draggable();
+        $('#taskCodeQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.taskCodeListGridConfig = this.getTaskCodeListGridConfig();
         this.taskCodeListGridData = [];
         this.findForm = {};

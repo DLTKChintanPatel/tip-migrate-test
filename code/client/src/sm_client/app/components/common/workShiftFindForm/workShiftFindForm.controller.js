@@ -17,6 +17,13 @@ class WorkShiftFindFormController {
     }
 
     initialize() {
+        $('#workShiftFind').find('.modal-content').resizable();
+        $('#workShiftFind').find('.modal-dialog').draggable();
+        $('#workShiftFind').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.workShiftFindFormGridConfig = this.getWorkShiftFindFormGridConfig();
         this.workShiftFindFormGridData = [];
         this.findForm = {};

@@ -20,6 +20,13 @@ class SkillClassificationFindFormController {
     }
 
     initialize() {
+        $('#skillClassificationQuery').find('.modal-content').resizable();
+        $('#skillClassificationQuery').find('.modal-dialog').draggable();
+        $('#skillClassificationQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.skillClassificationListGridConfig = this.getSkillClassificationListGridConfig();
         this.skillClassificationListGridData = [];
         this.findForm = {};

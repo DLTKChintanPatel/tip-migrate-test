@@ -1,4 +1,4 @@
-// LINT_TAG 6839EECA4B4E3AFFFA9B6E0F49FB589176F7A3D35A819BBED1B25EA48221EA48
+// LINT_TAG CE670322F1BF72F07F0D6AAFFB98204FE2EABADA6A125C75A2802A86642D5019
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,6 +18,13 @@ class MaterialExpirationWarningMessagesController {
     }
 
     initialize() {
+        $('#materialExpirationWarningMessagesId').find('.modal-content').resizable({});
+        $('#materialExpirationWarningMessagesId').find('.modal-dialog').draggable();
+        $('#materialExpirationWarningMessagesId').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.materialExpirationWarningMessagesListGridConfig = this.getMaterialExpirationWarningMessagesListGridConfig();
         this.materialExpirationWarningMessagesListGridData = [];
     }

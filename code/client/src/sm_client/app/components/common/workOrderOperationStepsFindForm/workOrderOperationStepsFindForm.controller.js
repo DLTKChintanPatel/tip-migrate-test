@@ -19,6 +19,13 @@ class WorkOrderOperationStepsFindFormController {
     }
 
     initialize() {
+        $('#workOrderOperationStepsQuery').find('.modal-content').resizable();
+        $('#workOrderOperationStepsQuery').find('.modal-dialog').draggable();
+        $('#workOrderOperationStepsQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.workOrderOperationStepsListGridConfig = this.getWorkOrderOperationStepsListGridConfig();
         this.workOrderOperationStepsListGridData = [];
         this.findForm = {};

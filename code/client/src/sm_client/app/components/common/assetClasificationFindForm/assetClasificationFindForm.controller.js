@@ -1,4 +1,4 @@
-// LINT_TAG 24240D67A19A772911CF8FC83D081288989C4484FF85F61E8F8291C3B2AA602
+// LINT_TAG 17D4BBF5F734A2E329C4D6950A54AA3262DCF0867259443B53157A1A1F51FF03
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,6 +25,13 @@ class AssetClassifictaionFindFormController {
     }
 
     initialize() {
+        $('#assetClassifictaionFindFormQuery').find('.modal-content').resizable({});
+        $('#assetClassifictaionFindFormQuery').find('.modal-dialog').draggable();
+        $('#assetClassifictaionFindFormQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.assetClassifictaionListGridConfig = this.getassetClassifictaionListGridConfig();
         this.assetClassifictaionListGridData = [];
         this.findForm = {};
