@@ -1,4 +1,4 @@
-// LINT_TAG 43FAC28A1A2557DDD42BDB831617321B6834055FDA013C9D47F4F3C48E8EF12E
+// LINT_TAG CF66554E8C70E03BB237E25D144545487AF3422F73C6E58E6BECBC3E6DCCAF24
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.RiTime;
 import com.tiptech.tipqadatamodel.dto.TimeTrackingDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.MassRecordLockRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockQueryResponseDTO;
@@ -69,7 +70,7 @@ public class RecordLockingService {
         String currentSessionID = session.getId();
 
         if (lockedResponse == null || loginId.equals(lockedResponse[0])){
-            if (lockedResponse != null && !currentSessionID.equals((String) lockedResponse[3])) {
+            if (lockedResponse != null && !StringHelper.areEqual(currentSessionID, (String) lockedResponse[3])) {
                 recordLockingResponse.setSuccess(false);
                 recordLockingResponse.setMessage("This record is locked with the same Login ID as you. But Session Id is different.");
                 RecordLockStatusDTO lockStatus = new RecordLockStatusDTO(lockSN, moduleCode, (String)lockedResponse[0], (Date)lockedResponse[1], (String)lockedResponse[2], true);
@@ -144,9 +145,20 @@ public class RecordLockingService {
             throw new IllegalArgumentException(objToString(loginId, String.class));
         }
 
+        String currentSessionID = session.getId();
+
         if (lockedResponse == null || loginId.equals(lockedResponse[0])){
+            if (lockedResponse != null && !StringHelper.areEqual(currentSessionID, (String) lockedResponse[3])) {
+                recordLockingResponse.setSuccess(false);
+                recordLockingResponse.setMessage("This record is locked with the same Login ID as you. But Session Id is different.");
+                RecordLockStatusDTO lockStatus = new RecordLockStatusDTO(lockSN, moduleCode, (String)lockedResponse[0], (Date)lockedResponse[1], (String)lockedResponse[2], true, lockValue);
+                lockStatus.setLockedInOtherSession("T");
+                recordLockingResponse.setLockStatus(lockStatus);
+                return recordLockingResponse;
+            }
+
             if (lockedResponse == null) {
-                recordLockingDAO.lockRecordWithValue(lockSN, moduleCode, loginId, lockValue, businessUnit);
+                recordLockingDAO.lockRecordWithValue(lockSN, moduleCode, loginId, lockValue, businessUnit, currentSessionID);
             }
             recordLockingResponse.setSuccess(true);
             recordLockingResponse.setMessage("The record has been locked successfully.");
@@ -215,7 +227,7 @@ public class RecordLockingService {
         } else {
             String currentSessionID = session.getId();
             response = new RecordLockStatusDTO(lockSN, moduleCode, (String)lockedResponse[0], (Date)lockedResponse[1], (String)lockedResponse[2], true);
-            if (loginId.equals(lockedResponse[0]) && !currentSessionID.equals((String) lockedResponse[3])) {
+            if (loginId.equals(lockedResponse[0]) && !StringHelper.areEqual(currentSessionID, (String) lockedResponse[3])) {
                 response.setLockedInOtherSession("T");
             }
         }
@@ -228,11 +240,14 @@ public class RecordLockingService {
             throw new IllegalArgumentException(objToString(loginId, String.class));
         }
         RecordLockStatusDTO response = new RecordLockStatusDTO();
-        if (lockedResponse == null || loginId.equals(lockedResponse[0])){
+        if (lockedResponse == null) {
             response.setIsLocked(false);
-        }
-        else {
+        } else {
+            String currentSessionID = session.getId();
             response = new RecordLockStatusDTO(lockSN, moduleCode, (String)lockedResponse[0], (Date)lockedResponse[1], (String)lockedResponse[2], true, lockValue);
+            if (loginId.equals(lockedResponse[0]) && !StringHelper.areEqual(currentSessionID, (String) lockedResponse[3])) {
+                response.setLockedInOtherSession("T");
+            }
         }
         return response;
     }
@@ -287,7 +302,8 @@ public class RecordLockingService {
     }
 
     public RecordLockingResponseDTO unLockRecordWithValue(long lockSN, String moduleCode, String loginId, String lockValue, String businessUnit) throws Exception{
-        boolean success = recordLockingDAO.deleteLockRecordWithValue(lockSN, moduleCode, loginId, lockValue, businessUnit);
+        String currentSessionID = session.getId();
+        boolean success = recordLockingDAO.deleteLockRecordWithValue(lockSN, moduleCode, loginId, lockValue, businessUnit, currentSessionID);
         RecordLockingResponseDTO recordLockingResponse = new RecordLockingResponseDTO();
         recordLockingResponse.setSuccess(success);
         if (success){
@@ -418,7 +434,7 @@ public class RecordLockingService {
     public SaveRecordLockResponseDTO updateRecordLockWithNewSession(RecordLockingRequestDTO req) {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         List<GLockFile> gLockFiles = recordLockingDAO.getRecordLocksWithValue(req.getLockSN(), req.getLoginId(), null, null,
-                req.getModuleCode(), null, null, null, businessUnitList);
+                req.getModuleCode(), null, null, req.getLockValue(), businessUnitList);
 
         SaveRecordLockResponseDTO response = new SaveRecordLockResponseDTO();
 
