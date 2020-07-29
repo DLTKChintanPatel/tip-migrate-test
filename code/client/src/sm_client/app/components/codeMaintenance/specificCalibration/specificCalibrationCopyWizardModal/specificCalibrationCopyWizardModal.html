@@ -145,7 +145,7 @@
                         aria-labelledby="gtSpecificCriteriaCopyWizardModal-result-tab">
                         <div class="row margin-btn-rows">
                             <div class="pull-right">
-                                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
+                                <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.confirmCancelWithoutSaving()">{{vm.vari[0].CANCEL}}</button>
                                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].BACK}}" ng-click="vm.navBackToTab(vm.screenNames.copyTo)">{{vm.vari[0].BACK_ARROW }}</button>
                                 <button type="button" class="btn btn-primary" ng-disabled="vm.isCritCreated" ng-click="vm.createCritFromWizard()" ng-attr-title="{{vm.vari[0].DONE}}">{{vm.vari[0].DONE }}</button>
                                 <button type="button" class="btn btn-primary" ng-click="vm.againFunction()" ng-attr-title="{{vm.vari[0].AGAIN}}">{{vm.vari[0].AGAIN }}</button>
