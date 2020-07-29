@@ -1,4 +1,4 @@
-// LINT_TAG 15BF864E6DE6FFBFE372590DEDCA838477A1CED17FCE41823F5DDD30D3DFFFE7
+// LINT_TAG BC42B71155F864917F9FA5C98D50863440A0A14E513A8E3753566C462939CDD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,7 +90,7 @@ public class CustomElementCreateRequestDTO extends CustomElementDTO{
 
     public boolean validate() throws Exception {
         boolean result;
-        if (StringHelper.isNullorEmpty(this.getBusinessUnit()) || StringHelper.isNullorEmpty(this.getLabel()) || StringHelper.isNullorEmpty(this.getElementType())) {
+        if (StringHelper.isNullorEmpty(this.getBusinessUnit()) || StringHelper.isNullorEmpty(this.getElementType())) {
             String message = "Custom Element create request expects a value for the following : \nReceived the values :"
                     +"\nbusinessUnit : "+getBusinessUnit()
                     +"\nlabel : "+getLabel()
