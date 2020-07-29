@@ -2789,6 +2789,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncRecNum",
             "ngChangeEventName":       "receiverModified",
+            "ngBlurEventName":         "lookUpReceiver",
             "ngClickEventName":        "openNcReceiverFindForm",
             "ngClickEvent2Name":       "openAssociatedReceiverModal",
             "maxlength":               50,
@@ -5018,6 +5019,47 @@ class NcIdentificationController extends NonconformanceController {
             this.addNewAssociatedReceivers(selectedRow);
         }
     }
+
+    lookUpReceiver () {
+        if (this.ncRecord && this.ncRecord.ncRecNum) {
+            let params = {
+                "receiverNumber":  this.ncRecord.ncRecNum,
+                "businessUnit":    this.ncRecord.businessUnit || this.userData.businessUnit,
+                "isNotTraceble":   false,
+                "isSerialized":    false,
+                "isLotControlled": false
+            };
+
+            this.dataService.findReceiverList( params ).then( data =>{
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#warningMessNcIdent' ).modal( 'show' );
+                } else {
+                    let receiverData = data.data.receiverList ? data.data.receiverList[0] : {};
+                    this.ncRecord.ncRecNum = receiverData.receiverNum;
+                    this.ncRecord.ncLotQty = receiverData.lotQty;
+                    this.ncRecord.ncPn = receiverData.partNumber;
+                    this.ncRecord.ncPnRev = receiverData.partRevision;
+                    this.ncRecord.ncLn = receiverData.lineNumber;
+                    this.ncRecord.ncPo = receiverData.poNumber ? receiverData.poNumber.toUpperCase() : receiverData.poNumber;
+                    this.ncRecord.releaseNum = receiverData.releaseNum;
+                    this.ncRecord.ncProject = receiverData.wdsProject;
+                    this.ncRecord.ncCommodity = receiverData.commRefNum;
+                    this.ncRecord.ncSupplier = receiverData.supplier;
+                    this.ncRecord.siteCode = receiverData.siteCode;
+                    this.ncRecord.ncModelNumber = receiverData.modelNumber;
+                    this.ncRecord.ncPartCriticality = receiverData.partCriticalityCode;
+                    this.ncRecord.ncBuyer = receiverData.partBuyer;
+                    this.ncRecord.planner = receiverData.planner;
+                    this.ncRecord.ncPnDesc = receiverData.partDesc;
+                    this.ncRecord.customerNumber = receiverData.customerNumber;
+                    this.updateSiteCode();
+                    this.loadPartNumberDetails(this.ncRecord.ncPn);
+                }
+            } );
+        }
+    }
+
     //loginId find form
     //3 separate buttons open the same find form.
     //setting a value to determine which button is pressed
