@@ -6239,12 +6239,14 @@ public class ReceivingInspectionService {
                 gHostTrans.setReasonCdScrap(warehouse.getReasonCdScrap() == null ? null: warehouse.getReasonCdScrap().toUpperCase());
                 gHostTrans.setReceiptLine(riRecord.getReceiptLine());
 
-                if(!"T".equals(bu.getUseCauseCodePaymentDisp()) || transactList.isEmpty()) {
+//                if(!"T".equals(bu.getUseCauseCodePaymentDisp()) || transactList.isEmpty()) {
                     logger.log( Level.DEBUG, "save gHostTrans data" );
+                    gHostTrans.setPaymentDisp(bu.getCostpointDisposition());
+                    gHostTrans.setPaymentDispDit(bu.getCostpointDitPaymentDisp());
                     gHostTransPk = inspectionDAO.saveGHostTrans( gHostTrans );
-                } else {
-                    saveGHostTransPerNcline(gHostTrans, riRecord); // TODO: need to fix
-                }
+//                } else {
+//                    saveGHostTransPerNcline(gHostTrans, riRecord); // will create only one GHostTrans record for this time
+//                }
             }
         }
 

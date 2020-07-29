@@ -1,4 +1,4 @@
-// LINT_TAG B715C905B6DE902B4FD16B3870BE65C408E6F1E01B95C789F898B218B11F87E0
+// LINT_TAG DC8822FCCE1943A3628F6D8A909BC4A8C1F26516585514B7C29C66326E44AD4C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,33 +8,32 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
+import com.tiptech.tipqadatamodel.domain.OrganizationFilterItem;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-import com.tiptech.tipqadatamodel.domain.OrganizationFilterItem;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
+
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
-
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
-
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
-import static java.util.Objects.isNull;
-
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
-import org.hibernate.query.NativeQuery;
+
+import static java.util.Objects.isNull;
 
 
 /**
@@ -1608,8 +1607,8 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         sql.append(viewName);
         sql.append(" WHERE WAREHOUSE =:WH ")
                 .append(" AND RISN =:RISN ")
-                .append(" AND LOT_CODE =:LC ")
-                .append(" AND TRANS_TYPE =:transType ");
+                .append(StringHelper.isNullorEmpty(lotCode) ? "" : " AND LOT_CODE =:LC ")
+                .append(StringHelper.isNullorEmpty(transType) ? "" : " AND TRANS_TYPE =:transType ");
 
         Session session = null;
         List<Object[]> subKeyRecord;
@@ -1618,8 +1617,12 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("WH", warehouse);
             query.setParameter("RISN", risn);
-            query.setParameter("LC", lotCode);
-            query.setParameter("transType", transType);
+            if(StringHelper.isNullorEmpty(lotCode)) {
+                query.setParameter("LC", lotCode);
+            }
+            if(StringHelper.isNullorEmpty(transType)) {
+                query.setParameter("transType", transType);
+            }
             subKeyRecord = query.list();
         } finally {
             if (session != null) {

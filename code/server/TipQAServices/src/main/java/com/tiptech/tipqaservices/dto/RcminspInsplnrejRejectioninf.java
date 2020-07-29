@@ -1,8 +1,10 @@
-// LINT_TAG 7EEAA6F607AB45891A4DE2BBAF0C0E28C59E35D9E35829465D26B43A2C5F3996
+// LINT_TAG ED1E9EFB8BC05A47DED024F98169DE4C8A8502F1E30D84F23F0CBDF92E75FDCF
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.math.BigDecimal;
 
 public class RcminspInsplnrejRejectioninf {
     private String rcminspInsplnrejRejectioninfRejQty;
@@ -12,6 +14,7 @@ public class RcminspInsplnrejRejectioninf {
     private String rejRsnCd;
     private String scrpRsnCd;
     private EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE transType;
+    private BigDecimal quantity;
 
     public String getXmlString() {
         StringBuilder sb = new StringBuilder();
@@ -111,5 +114,13 @@ public class RcminspInsplnrejRejectioninf {
 
     public void setTransType(EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE transType) {
         this.transType = transType;
+    }
+
+    public BigDecimal getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(BigDecimal quantity) {
+        this.quantity = quantity;
     }
 }

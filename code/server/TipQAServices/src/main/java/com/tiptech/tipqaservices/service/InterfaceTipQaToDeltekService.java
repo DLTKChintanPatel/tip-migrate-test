@@ -1,4 +1,4 @@
-// LINT_TAG 7DF02CAEAED383F0117D4BA7C624097498243EE5CBCBB656067A310F38CABF90
+// LINT_TAG A63395A3B81113D4856153A90E089825B59D313BBC5500DB332C19D9B7B49D60
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -657,13 +657,13 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             GHostReceiverStatus ghrStatus = inspectionDAO.getGHostReceiverStatus(hostTrans.getBusinessUnit(), hostTrans.getInspId());
             boolean ghrStatusExist = ghrStatus != null;
             setHeaderFieldsOfReceiverOutRootFromHostTrans(receiverOutSoapRequestDTO, hostTrans, ghrStatusExist, currentDate);
-            setHeaderFieldsOfReceiverInspectionDetailsFromHostTrans(receiverOutSoapRequestDTO, hostTrans, ghrStatusExist, inspImplId);
-            setRejectionInspectionQtyRecordsForReceiverOut(receiverOutSoapRequestDTO, hostTrans, ghrStatusExist);
+            setHeaderFieldsOfReceiverInspectionDetailsFromHostTrans(receiverOutSoapRequestDTO, hostTrans, ghrStatus, inspImplId);
             List<GHostTransDisp> hostTransDispList = gHostTransDispDAO.getGHostTransDispListForReceiver(
                     hostTrans.getQaOrderNumber(),
                     hostTrans.getHostInspId(),
                     hostTrans.getBusinessUnit());
-            setCommonInspectionRecordsForReceiverOut(receiverOutSoapRequestDTO, hostTrans, hostTransDispList);
+            setCommonInspectionRecordsForReceiverOut(receiverOutSoapRequestDTO, hostTrans, hostTransDispList, agentInfo, logId, logs);
+            setRejectionInspectionQtyRecordsForReceiverOut(receiverOutSoapRequestDTO, hostTrans, hostTransDispList, ghrStatusExist);
 
             TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.updateReceiverOut(receiverOutSoapRequestDTO, hostTrans.getHostOrganization(), agentInfo);
             logger.debug("InterfaceTIipQaToDeltekService.processSingleReceiverOutHostTrans wsRequest: " + soapResponse.getSoapMethodRequest());
@@ -724,10 +724,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                         hostTrans.getDateCompleted() == null ? currentDate : hostTrans.getDateCompleted()
                 )
         );
-        if (receiverOutSoapRequestDTO.getTransType() == EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT) {
-            receiverOutSoapRequestDTO.setRecptId(hostTrans.getHostOrderNumber());
-            receiverOutSoapRequestDTO.setWhseId(hostTrans.getWarehouse());
-        }
+//        if (receiverOutSoapRequestDTO.getTransType() == EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT) {
+        receiverOutSoapRequestDTO.setRecptId(hostTrans.getHostOrderNumber());
+        receiverOutSoapRequestDTO.setWhseId(hostTrans.getWarehouse());
+//        }
     }
 
     private String objectToString(Object object) {
@@ -748,29 +748,27 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     private void setHeaderFieldsOfReceiverInspectionDetailsFromHostTrans(
             RcminspInsphdrQcinspections receiverOutSoapRequestDTO,
             GHostTrans hostTrans,
-            boolean ghrStatusExist,
+            GHostReceiverStatus ghrStatus,
             String inspImplId) {
         RcminspInsplnInspdetails rcminspInsplnInspdetails = new RcminspInsplnInspdetails();
-        rcminspInsplnInspdetails.setTransType(ghrStatusExist
+        rcminspInsplnInspdetails.setTransType(ghrStatus != null
                 ? EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.UPDATE
                 : EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT);
-        BigDecimal accptQtyInsp = hostTrans.getHostQtyAccepted();
+        BigDecimal accptQtyInsp = BigDecimal.ZERO; //hostTrans.getHostQtyAccepted();
         if(accptQtyInsp == null || accptQtyInsp.compareTo(BigDecimal.ZERO) == -1) {
             accptQtyInsp = hostTrans.getQtyAccepted();
         }
-        BigDecimal qtyMrb = hostTrans.getHostQtyMrb();
+        BigDecimal qtyMrb = BigDecimal.ZERO; //hostTrans.getHostQtyMrb();
         if(qtyMrb == null || qtyMrb.compareTo(BigDecimal.ZERO) == -1) {
             qtyMrb = hostTrans.getQtyMrb();
         }
-        if(accptQtyInsp.compareTo(BigDecimal.ZERO) > 0) {
-            rcminspInsplnInspdetails.setAccptLocId(hostTrans.getLocationAccept());
-            rcminspInsplnInspdetails.setAccptQtyInsp(objectToString(accptQtyInsp));
-        }
+//        if(accptQtyInsp.compareTo(BigDecimal.ZERO) > 0) {
+        rcminspInsplnInspdetails.setAccptLocId(hostTrans.getLocationAccept());
+        rcminspInsplnInspdetails.setAccptQtyInsp(objectToString(accptQtyInsp));
+//        }
 
         rcminspInsplnInspdetails.setInspEmplId(inspImplId);
-        // as per discussion on 7/2/2016, for now no MRP qty will be sent
-        // making the condition false
-        if(false && qtyMrb.compareTo(BigDecimal.ZERO) > 0) {
+        if(qtyMrb.compareTo(BigDecimal.ZERO) > 0 || didSendMrbInPreviousForReceiver(ghrStatus)) { // found the later condition from legacy S/W requirement
             rcminspInsplnInspdetails.setMrbLocId(hostTrans.getLocationMrb());
             rcminspInsplnInspdetails.setMrbQtyInsp(objectToString(qtyMrb));
         }
@@ -779,30 +777,104 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         receiverOutSoapRequestDTO.setRcminspInsplnInspdetails(rcminspInsplnInspdetails);
     }
 
+    private boolean didSendMrbInPreviousForReceiver(GHostReceiverStatus ghrStatus) {
+        return ghrStatus != null && ghrStatus.getQtyMrb() != null && ghrStatus.getQtyMrb().compareTo(BigDecimal.ZERO) > 0;
+    }
+    private boolean didSendMrbInPreviousForMaterial(GHostTransactStatus ghtStatus) {
+        return ghtStatus != null && ghtStatus.getQtyMrb() != null && ghtStatus.getQtyMrb().compareTo(BigDecimal.ZERO) > 0;
+    }
+
+    private String getKeyForRejectionInspectionQtyRecord(String disposition, String paymentDisp) {
+        if(paymentDisp == null) {
+            paymentDisp = "";
+        }
+        return disposition + " "+ paymentDisp;
+    }
+
+    private void putRejectionRecordIntoMap(Map<String, List<RcminspInsplnrejRejectioninf>> rejectionRecordsMap, RcminspInsplnrejRejectioninf rejectRecord) {
+        String key = getKeyForRejectionInspectionQtyRecord(rejectRecord.getsRejDispnCd(), rejectRecord.getsOpRejDispnCd());
+        if(!rejectionRecordsMap.containsKey(key)) {
+            rejectionRecordsMap.put(key, new ArrayList<>());
+        }
+        rejectionRecordsMap.get(key).add(rejectRecord);
+    }
+
     private void setRejectionInspectionQtyRecordsForReceiverOut(
             RcminspInsphdrQcinspections receiverOutSoapRequestDTO,
             GHostTrans hostTrans,
+            List<GHostTransDisp> transDispList,
             boolean ghrStatusExist) {
         List<RcminspInsplnrejRejectioninf> rcminspInsplnrejRejectioninfList = new ArrayList<>();
-        BigDecimal rejectQty = hostTrans.getHostQtyRejected();
-        if(rejectQty == null || rejectQty.compareTo(BigDecimal.ZERO) == -1) {
-            rejectQty = hostTrans.getQtyRejected();
+        Map<String, List<RcminspInsplnrejRejectioninf>> rejectionRecordsMap = new HashMap<>();
+        if(transDispList == null || transDispList.isEmpty()) { // non-traceable
+            BigDecimal rejectQty = BigDecimal.ZERO; //hostTrans.getHostQtyRejected();
+            if(rejectQty == null || rejectQty.compareTo(BigDecimal.ZERO) == -1) {
+                rejectQty = hostTrans.getQtyRejected();
+            }
+            BigDecimal scrapQty = BigDecimal.ZERO; //hostTrans.getHostQtyScrap();
+            if(scrapQty == null || scrapQty.compareTo(BigDecimal.ZERO) == -1) {
+                scrapQty = hostTrans.getQtyScrap();
+            }
+            BigDecimal destroyedQty = BigDecimal.ZERO; //hostTrans.getHostQtyDestroyed();
+            if(destroyedQty == null || destroyedQty.compareTo(BigDecimal.ZERO) == -1) {
+                destroyedQty = hostTrans.getQtyDestroyed();
+            }
+            if(rejectQty.compareTo(BigDecimal.ZERO) > 0) {
+                String disposition = "R";
+                String paymentDisp = hostTrans.getPaymentDisp();
+                RcminspInsplnrejRejectioninf rejectRecord = createSingleRejectionInspectionQtyRecordForReceiverOut(
+                        hostTrans, disposition, rejectQty, paymentDisp, ghrStatusExist
+                );
+                putRejectionRecordIntoMap(rejectionRecordsMap, rejectRecord);
+            }
+            if(scrapQty.compareTo(BigDecimal.ZERO) > 0) {
+                String disposition = "S";
+                String paymentDisp = hostTrans.getPaymentDisp();
+                RcminspInsplnrejRejectioninf scrapRecord = createSingleRejectionInspectionQtyRecordForReceiverOut(
+                                hostTrans, disposition, scrapQty, paymentDisp, ghrStatusExist
+                        );
+                putRejectionRecordIntoMap(rejectionRecordsMap, scrapRecord);
+            }
+            if(destroyedQty.compareTo(BigDecimal.ZERO) > 0) {
+                String disposition = "S"; // destroyed as scrap
+                String paymentDisp = StringHelper.isNullorEmpty(hostTrans.getPaymentDispDit())
+                        ? hostTrans.getPaymentDisp()
+                        : hostTrans.getPaymentDispDit();
+                RcminspInsplnrejRejectioninf destroyedRecord = createSingleRejectionInspectionQtyRecordForReceiverOut(
+                                hostTrans, disposition, destroyedQty, paymentDisp, ghrStatusExist
+                        );
+                putRejectionRecordIntoMap(rejectionRecordsMap, destroyedRecord);
+            }
+        } else {
+            for(GHostTransDisp transDisp: transDispList) {
+                if (transDisp.getDisposition() != null
+                        && transDisp.getQuantity() != null
+                        && transDisp.getQuantity().compareTo(BigDecimal.ZERO) > 0
+                        && "DRS".contains(transDisp.getDisposition())) {
+                    String disposition = findDispositionForRejectRecord(transDisp.getDisposition());
+                    String paymentDisp = transDisp.getPaymentDisp(); // for DIT, paymentDisp should have been populated with the correct value while creating Host records
+                    RcminspInsplnrejRejectioninf rejectRecord = createSingleRejectionInspectionQtyRecordForReceiverOut(
+                            hostTrans, disposition, transDisp.getQuantity(), paymentDisp, ghrStatusExist
+                    );
+                    putRejectionRecordIntoMap(rejectionRecordsMap, rejectRecord);
+                }
+            }
         }
-        BigDecimal scrapQty = hostTrans.getHostQtyScrap();
-        if(scrapQty == null || scrapQty.compareTo(BigDecimal.ZERO) == -1) {
-            scrapQty = hostTrans.getQtyScrap();
-        }
-        if(rejectQty != null && rejectQty.compareTo(BigDecimal.ZERO) > 0) {
-            rcminspInsplnrejRejectioninfList.add(
-                    createSingleRejectionInspectionQtyRecordForReceiverOut(
-                            hostTrans, "R", objectToString(rejectQty), ghrStatusExist
-                    ));
-        }
-        if(scrapQty != null && scrapQty.compareTo(BigDecimal.ZERO) > 0) {
-            rcminspInsplnrejRejectioninfList.add(
-                    createSingleRejectionInspectionQtyRecordForReceiverOut(
-                            hostTrans, "S", objectToString(scrapQty), ghrStatusExist
-                    ));
+        for(Map.Entry<String, List<RcminspInsplnrejRejectioninf>> entry: rejectionRecordsMap.entrySet()) {
+            RcminspInsplnrejRejectioninf combinedRecord = null;
+            for(RcminspInsplnrejRejectioninf rejectRecord: entry.getValue()) {
+                if(combinedRecord == null) {
+                    combinedRecord = rejectRecord;
+                } else {
+                    combinedRecord.setQuantity(
+                            combinedRecord.getQuantity().add(rejectRecord.getQuantity())
+                    );
+                }
+            }
+            if(combinedRecord != null) {
+                combinedRecord.setRcminspInsplnrejRejectioninfRejQty(objectToString(combinedRecord.getQuantity()));
+                rcminspInsplnrejRejectioninfList.add(combinedRecord);
+            }
         }
         receiverOutSoapRequestDTO.getRcminspInsplnInspdetails()
                 .setRcminspInsplnrejRejectioninfList(rcminspInsplnrejRejectioninfList);
@@ -811,34 +883,86 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
     private RcminspInsplnrejRejectioninf createSingleRejectionInspectionQtyRecordForReceiverOut(
             GHostTrans hostTrans,
             String type,
-            String quantity,
+            BigDecimal quantity,
+            String paymentDisp,
             boolean ghrStatusExist) {
         RcminspInsplnrejRejectioninf rejectionRecord = new RcminspInsplnrejRejectioninf();
         rejectionRecord.setTransType(ghrStatusExist
                 ? EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.UPDATE
                 : EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT);
-        rejectionRecord.setRcminspInsplnrejRejectioninfRejQty(quantity);
-        rejectionRecord.setsOpRejDispnCd(hostTrans.getPaymentDisp());
+        rejectionRecord.setRcminspInsplnrejRejectioninfRejQty(objectToString(quantity));
+        rejectionRecord.setsOpRejDispnCd(paymentDisp);
         rejectionRecord.setsRejDispnCd(type);
         rejectionRecord.setRejLocId(hostTrans.getLocationReject());
         rejectionRecord.setRejRsnCd(hostTrans.getReasonCdReject());
         if("S".equals(type)) {
             rejectionRecord.setScrpRsnCd(objectToString(hostTrans.getReasonCdScrap()));
         }
+        rejectionRecord.setQuantity(quantity);
         return rejectionRecord;
+    }
+
+    private SessionFactory getSeseionFactoryToFecthSerialLotSubkey (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+        if (!isNull(sessionFactoryDel)) {
+            try (Session session = sessionFactoryDel.openSession()) {
+                String mainViewName = "TIPQA_SERIAL_LOT_SUB_KEY_V";
+                Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, mainViewName, agentInfo);
+                if (!isMainViewPresent) {
+                    agentLog.addAgentLogDetails(
+                            agentInfo,
+                            logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "Serial Lot View: " + mainViewName + " is missing",
+                            logs);
+                    session.close();
+                    sessionFactoryDel = null;
+                }
+            } catch (Exception ex) {
+                putExceptionLog(agentInfo, logId, logs, "getSeseionFactoryToFecthSerialLotSubkey", ex, null);
+                sessionFactoryDel = null;
+            }
+        }
+        return sessionFactoryDel;
+    }
+
+    private long getMaxLotSerialSubKeyAvailableInView(GHostTrans hostTrans, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) {
+        long maxSubKey = 0L;
+        SessionFactory sessionFactoryDel = getSeseionFactoryToFecthSerialLotSubkey(agentInfo, logId, logs);
+        if(sessionFactoryDel != null) {
+            String mainViewName = "TIPQA_SERIAL_LOT_SUB_KEY_V";
+            List<Object[]> subKeyList = interfaceDeltekToTipQaDAO.getHostLotSerialSubKey(
+                    sessionFactoryDel,
+                    mainViewName,
+                    hostTrans.getWarehouse(),
+                    hostTrans.getQaOrderNumber(),
+                    null,
+                    null
+            );
+            if(subKeyList != null && subKeyList.size() > 0) {
+                for(Object[] element: subKeyList) {
+                    long subkey = element[0] == null ? 0L: ((BigDecimal)element[0]).longValue();
+                    maxSubKey = Math.max(maxSubKey, subkey);
+                }
+            }
+        }
+        return maxSubKey;
     }
 
     private void setCommonInspectionRecordsForReceiverOut(
             RcminspInsphdrQcinspections receiverOutSoapRequestDTO,
             GHostTrans hostTrans,
-            List<GHostTransDisp> hostTransDispList) {
+            List<GHostTransDisp> hostTransDispList,
+            AgentInfoDTO agentInfoDTO,
+            long logId,
+            List<AgentLogDTO> logs) {
+        long maxSubKey = getMaxLotSerialSubKeyAvailableInView(hostTrans, agentInfoDTO, logId, logs);
         List<MmmsrltInvttrnlnsrltCommon> commonRecordList = new ArrayList<>();
         Map<String, List<GHostTransDisp>> hostTransDispBySubKey = new HashMap<>();
         for(GHostTransDisp transDisp: hostTransDispList) {
-            String subKey = objectToString(transDisp.getHostSerialLotSubKey());
-            if(StringHelper.isNullorEmpty(subKey)) {
-                subKey = "0";
-            }
+            long subKeyLongValue = transDisp.getHostSerialLotSubKey() == null ? 0L: transDisp.getHostSerialLotSubKey();
+            String subKey = objectToString(subKeyLongValue);
+            maxSubKey = Math.max(maxSubKey, subKeyLongValue);
             if(!hostTransDispBySubKey.containsKey(subKey)) {
                 hostTransDispBySubKey.put(subKey, new ArrayList<>());
             }
@@ -847,52 +971,10 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
         for(Map.Entry<String, List<GHostTransDisp>> entry: hostTransDispBySubKey.entrySet()) {
             if(entry.getKey().equals("0")) {
-                GHostTransactStatus hostTransactStatus = inspectionDAO.getGHostTransactStatus(
-                        hostTrans.getBusinessUnit(),
-                        hostTrans.getInspId(),
-                        0);
                 for(GHostTransDisp transDisp: entry.getValue()) {
-                    if(transDisp.getDisposition() != null && transDisp.getQuantity() != null) {
-                        if(transDisp.getDisposition().equals("A")) {
-                            commonRecordList.add(
-                                    createSingleCommonTraceableRecordForReceiverOut(
-                                            transDisp,
-                                            transDisp.getQuantity(),
-                                            BigDecimal.ZERO,
-                                            BigDecimal.ZERO,
-                                            null,
-                                            hostTrans,
-                                            "0",
-                                            false,
-                                            hostTransactStatus));
-                        }
-                        // as per discussion on 7/2/2016, for now no MRP qty/transaction will be sent
-                        // making the condition false
-                        else if(false && transDisp.getDisposition().equals("N")) {
-                            commonRecordList.add(
-                                    createSingleCommonTraceableRecordForReceiverOut(
-                                            transDisp,
-                                            BigDecimal.ZERO,
-                                            transDisp.getQuantity(),
-                                            BigDecimal.ZERO,
-                                            null,
-                                            hostTrans,
-                                            "0",
-                                            false,
-                                            hostTransactStatus));
-                        } else if(transDisp.getDisposition().equals("R") || transDisp.getDisposition().equals("S")) {
-                            commonRecordList.add(
-                                    createSingleCommonTraceableRecordForReceiverOut(
-                                            transDisp,
-                                            BigDecimal.ZERO,
-                                            BigDecimal.ZERO,
-                                            transDisp.getQuantity(),
-                                            transDisp,
-                                            hostTrans,
-                                            "0",
-                                            false,
-                                            hostTransactStatus));
-                        }
+                    MmmsrltInvttrnlnsrltCommon commonRecord = createSingleCommonTraceableRecordForZeroSubKey(transDisp, hostTrans);
+                    if(commonRecord != null) {
+                        commonRecordList.add(commonRecord);
                     }
                 }
             } else {
@@ -905,88 +987,81 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 GHostTransDisp scrapedRecord = null;
                 for(GHostTransDisp transDisp: entry.getValue()) {
                     if(transDisp.getDisposition() != null && transDisp.getQuantity() != null) {
-                        if(transDisp.getDisposition().equals("A")) {
-                            acceptedQty = acceptedQty.add(transDisp.getQuantity());
-                            acceptedRecord = transDisp;
-                        }
-                        // as per discussion on 7/2/2016, for now no MRP qty/transaction will be sent
-                        // making the condition false
-                        else if( false && transDisp.getDisposition().equals("N")) {
-                            mrbQty = mrbQty.add(transDisp.getQuantity());
-                            acceptedRecord = transDisp;
-                        } else if(transDisp.getDisposition().equals("R")) {
-                            rejectQty = rejectQty.add(transDisp.getQuantity());
-                            rejectedRecord = transDisp;
-                        } else if(transDisp.getDisposition().equals("S")) {
-                            scrapQty = scrapQty.add(transDisp.getQuantity());
-                            scrapedRecord = transDisp;
+                        switch(transDisp.getDisposition()) {
+                            case "A":
+                                acceptedQty = acceptedQty.add(transDisp.getQuantity());
+                                acceptedRecord = transDisp;
+                                break;
+                            case "N":
+                                mrbQty = mrbQty.add(transDisp.getQuantity());
+                                acceptedRecord = transDisp;
+                                break;
+                            case "R":
+                                rejectQty = rejectQty.add(transDisp.getQuantity());
+                                rejectedRecord = transDisp;
+                                break;
+                            case "S":
+                            case "D":
+                                scrapQty = scrapQty.add(transDisp.getQuantity());
+                                scrapedRecord = transDisp;
+                                break;
+                            default:
+                                break;
                         }
                     }
                 }
 
-                // as per discussion on 7/2/2016, for now no MRP qty/transaction will be sent
-                // setting the value to zero, though it should not be greater than zero as of current implementation,
-                // still doing it to be safe
-                mrbQty = BigDecimal.ZERO;
-
                 if(acceptedRecord == null && rejectedRecord == null && scrapedRecord == null) {
                     continue;
                 }
-                if(acceptedRecord == null) {
-                    acceptedRecord = rejectedRecord != null ? rejectedRecord: scrapedRecord;
-                }
+
                 GHostTransactStatus hostTransactStatus = inspectionDAO.getGHostTransactStatus(
                         acceptedRecord.getBusinessUnit(),
                         hostTrans.getInspId(),
                         acceptedRecord.getHostSerialLotSubKey());
                 boolean ghtStatusExist = hostTransactStatus != null;
-                if(acceptedRecord == null && rejectedRecord == null) {
-                    commonRecordList.add(
-                            createSingleCommonTraceableRecordForReceiverOut(
-                                    acceptedRecord,
-                                    acceptedQty,
-                                    mrbQty,
-                                    rejectQty,
-                                    null,
-                                    hostTrans,
-                                    entry.getKey(),
-                                    ghtStatusExist,
-                                    hostTransactStatus));
-                } else if(acceptedRecord == null || rejectedRecord == null) {
-                    commonRecordList.add(
-                            createSingleCommonTraceableRecordForReceiverOut(
-                                    acceptedRecord,
-                                    acceptedQty,
-                                    mrbQty,
-                                    rejectedRecord != null ? rejectQty: scrapQty,
-                                    rejectedRecord != null ? rejectedRecord: scrapedRecord,
-                                    hostTrans,
-                                    entry.getKey(),
-                                    ghtStatusExist,
-                                    hostTransactStatus));
+                if(scrapedRecord == null || rejectedRecord == null) {
+                    MmmsrltInvttrnlnsrltCommon commonRecord = createSingleCommonTraceableRecordForReceiverOut(
+                            acceptedRecord,
+                            acceptedQty,
+                            mrbQty,
+                            rejectedRecord != null ? rejectQty: scrapQty,
+                            rejectedRecord != null ? rejectedRecord: scrapedRecord,
+                            hostTrans,
+                            entry.getKey(),
+                            ghtStatusExist,
+                            hostTransactStatus);
+                    if(commonRecord != null) {
+                        commonRecordList.add(commonRecord);
+                    }
                 } else {
-                    commonRecordList.add(
-                            createSingleCommonTraceableRecordForReceiverOut(
-                                    acceptedRecord,
-                                    acceptedQty,
-                                    mrbQty,
-                                    rejectQty,
-                                    rejectedRecord,
-                                    hostTrans,
-                                    entry.getKey(),
-                                    ghtStatusExist,
-                                    hostTransactStatus));
-                    commonRecordList.add(
-                            createSingleCommonTraceableRecordForReceiverOut(
-                                    scrapedRecord,
-                                    BigDecimal.ZERO,
-                                    BigDecimal.ZERO,
-                                    scrapQty,
-                                    scrapedRecord,
-                                    hostTrans,
-                                    "0",
-                                    ghtStatusExist,
-                                    hostTransactStatus));
+                    MmmsrltInvttrnlnsrltCommon commonRecord = createSingleCommonTraceableRecordForReceiverOut(
+                            acceptedRecord,
+                            acceptedQty,
+                            mrbQty,
+                            rejectQty,
+                            rejectedRecord,
+                            hostTrans,
+                            entry.getKey(),
+                            ghtStatusExist,
+                            hostTransactStatus);
+                    if(commonRecord != null) {
+                        commonRecordList.add(commonRecord);
+                    }
+                    MmmsrltInvttrnlnsrltCommon commonRecordWithScrap = createSingleCommonTraceableRecordForReceiverOut(
+                            scrapedRecord,
+                            BigDecimal.ZERO,
+                            BigDecimal.ZERO,
+                            scrapQty,
+                            scrapedRecord,
+                            hostTrans,
+                            objectToString(maxSubKey + 1L),
+                            false,
+                            null);
+                    if(commonRecordWithScrap != null) {
+                        commonRecordList.add(commonRecordWithScrap);
+                        maxSubKey = maxSubKey + 1L;
+                    }
                 }
             }
         }
@@ -994,8 +1069,52 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         receiverOutSoapRequestDTO.getRcminspInsplnInspdetails().setMmmsrltInvttrnlnsrltCommonList(commonRecordList);
     }
 
+    private MmmsrltInvttrnlnsrltCommon createSingleCommonTraceableRecordForZeroSubKey(GHostTransDisp transDisp, GHostTrans hostTrans) {
+        if(transDisp.getDisposition() != null && transDisp.getQuantity() != null) {
+            if(transDisp.getDisposition().equals("A")) {
+                return createSingleCommonTraceableRecordForReceiverOut(
+                        transDisp,
+                        transDisp.getQuantity(),
+                        BigDecimal.ZERO,
+                        BigDecimal.ZERO,
+                        null,
+                        hostTrans,
+                        "0",
+                        false,
+                        null);
+            } else if(transDisp.getDisposition().equals("N")) {
+                return createSingleCommonTraceableRecordForReceiverOut(
+                                transDisp,
+                                BigDecimal.ZERO,
+                                transDisp.getQuantity(),
+                                BigDecimal.ZERO,
+                                null,
+                                hostTrans,
+                                "0",
+                                false,
+                                null);
+            } else if(transDisp.getDisposition().equals("R") || transDisp.getDisposition().equals("S")) {
+                return createSingleCommonTraceableRecordForReceiverOut(
+                                transDisp,
+                                BigDecimal.ZERO,
+                                BigDecimal.ZERO,
+                                transDisp.getQuantity(),
+                                transDisp,
+                                hostTrans,
+                                "0",
+                                false,
+                                null);
+            }
+        }
+        return null;
+    }
+
+    private String findDispositionForRejectRecord(String disposition) {
+        return disposition != null && "D".equals(disposition) ? "S": disposition;
+    }
+
     private MmmsrltInvttrnlnsrltCommon createSingleCommonTraceableRecordForReceiverOut(
-            GHostTransDisp acceptedRecord,
+            GHostTransDisp sourceRecord,
             BigDecimal acceptedQty,
             BigDecimal mrbQty,
             BigDecimal rejectQty,
@@ -1005,30 +1124,54 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             boolean ghtStatusExist,
             GHostTransactStatus ghtStatus
     ) {
+        if(sourceRecord == null && rejectedRecord == null) {
+            return null;
+        }
+        if(sourceRecord == null) {
+            sourceRecord = rejectedRecord;
+        }
         MmmsrltInvttrnlnsrltCommon commonRecord = new MmmsrltInvttrnlnsrltCommon();
         commonRecord.setTransType(ghtStatusExist
                 ? EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.UPDATE
                 : EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT);
         commonRecord.setSubKey(subKey);
-        commonRecord.setTrnQty(objectToString(acceptedQty.add(mrbQty).add(rejectQty)));
-        commonRecord.setLotId(acceptedRecord != null ? acceptedRecord.getLotCode() : null);
-        if(acceptedQty.compareTo(BigDecimal.ZERO) > 0) {
+        BigDecimal transQty = acceptedQty.add(mrbQty).add(rejectQty);
+        commonRecord.setTrnQty(objectToString(transQty));
+        commonRecord.setLotId(sourceRecord != null ? sourceRecord.getLotCode() : null);
+//        if(acceptedQty.compareTo(BigDecimal.ZERO) > 0) {
             commonRecord.setMmmsrltInvttrnlnsrltCommonAccptQty(objectToString(acceptedQty));
-        }
-        if(mrbQty.compareTo(BigDecimal.ZERO) > 0) {
+//        }
+        if(mrbQty.compareTo(BigDecimal.ZERO) > 0 || didSendMrbInPreviousForMaterial(ghtStatus)) {
             commonRecord.setMmmsrltInvttrnlnsrltCommonMrbQty(objectToString(mrbQty));
         }
         if(rejectedRecord != null) {
-            commonRecord.setRejectionDisposition(rejectedRecord.getDisposition());
+            commonRecord.setRejectionDisposition(findDispositionForRejectRecord(rejectedRecord.getDisposition()));
             commonRecord.setRejectionLocation(hostTrans.getLocationReject());
-            commonRecord.setRejectionQty(objectToString(rejectedRecord.getQuantity()));
+            commonRecord.setRejectionQty(objectToString(rejectQty));
             commonRecord.setRejectionReason(objectToString(hostTrans.getReasonCdReject()));
         }
-        if(acceptedRecord != null && !StringHelper.isNullorEmpty(acceptedRecord.getSerialNum())) {
-            commonRecord.setSerialId(acceptedRecord.getSerialNum());
+        if(sourceRecord != null && !StringHelper.isNullorEmpty(sourceRecord.getSerialNum())) {
+            commonRecord.setSerialId(sourceRecord.getSerialNum());
         }
-        if(acceptedRecord != null && acceptedRecord.getShelfLifeExpire() != null) {
-            commonRecord.setShelfLifeExpDt(getDateStringForDeltekOutbound(acceptedRecord.getShelfLifeExpire()));
+        if(sourceRecord != null && sourceRecord.getShelfLifeExpire() != null) {
+            commonRecord.setShelfLifeExpDt(getDateStringForDeltekOutbound(sourceRecord.getShelfLifeExpire()));
+        }
+        if(ghtStatus == null && hostTrans.getInspId() != null) {
+            ghtStatus = new GHostTransactStatus(0, 0, hostTrans.getInspId().longValue(), hostTrans.getBusinessUnit(), Long.valueOf(subKey));
+        }
+        if(ghtStatus != null) {
+            switch (rejectedRecord.getDisposition()) {
+                case "R":
+                    ghtStatus.setQtyReject(rejectQty);
+                    break;
+                case "S":
+                case "D":
+                    ghtStatus.setQtyScrap(rejectQty);
+                    break;
+                default:
+                    break;
+            }
+            ghtStatus.setHostTransQty(transQty);;
         }
         commonRecord.setGhtStatus(ghtStatus);
         return commonRecord;
@@ -1042,6 +1185,13 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             long logId,
             List<AgentLogDTO> logs,
             Date currentDate) {
+
+        hostTrans.setHostQtyAccepted(hostTrans.getQtyAccepted());
+        hostTrans.setHostQtyMrb(hostTrans.getQtyMrb());
+        hostTrans.setHostQtyRejected(hostTrans.getQtyRejected());
+        hostTrans.setHostQtyScrap(hostTrans.getQtyScrap());
+        hostTrans.setHostQtyDestroyed(hostTrans.getQtyDestroyed());
+
         agentLog.addAgentLogDetails(
                 agentInfo,
                 logId,
@@ -1085,6 +1235,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 }
                 List<RiTransact> transactList = riTransactDAO.getRiTransactByReceiver(hostTrans.getBusinessUnit(), hostTrans.getQaOrderNumber());
                 for(RiTransact transact: transactList) {
+                    if(StringHelper.isNullorEmpty(transact.getLotCode())) {
+                        continue;
+                    }
                     List<Object[]> subKeyList = interfaceDeltekToTipQaDAO.getHostLotSerialSubKey(
                             sessionFactoryDel,
                             mainViewName,
@@ -1119,7 +1272,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         if(action != null) {
             if("A".equals(action)) {
                 return "N";
-            } else if ("R".equals(action)) {
+            } else if ("RSD".contains(action)) {
                 return "O";
             } else {
                 return "Z";
