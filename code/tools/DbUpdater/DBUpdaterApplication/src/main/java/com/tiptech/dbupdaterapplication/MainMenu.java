@@ -1,8 +1,10 @@
 // LINT_TAG A134861F72526C1C4E14491C1778656944EC3947515B39D29C485C3154C1CA69
 package com.tiptech.dbupdaterapplication;
 
+import javax.swing.AbstractButton;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -12,6 +14,8 @@ import javax.swing.JTextField;
 import java.awt.Cursor;
 import java.awt.Font;
 import java.awt.TextArea;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
@@ -28,6 +32,7 @@ public class MainMenu extends JFrame {
     private JButton compareDatabaseButton;
     private JButton  applyLicenceButton;
     private JButton createNewDatabaseButton;
+    private JCheckBox manualInstallCheckBox;
     private TextArea logs;
     private MainMenuActionListeners actionListeners;
     static JProgressBar progressBar;
@@ -43,8 +48,9 @@ public class MainMenu extends JFrame {
         this.createGui();
         repaint();
         Log.log = this.logs;
-        if(checkConnection()) {
-            checkVersion();
+        boolean hasTipQADirectory = DbUpdaterHelper.checkTipQADirectory(this, "versionCheck", true);
+        if(checkConnection() && hasTipQADirectory) {
+            checkVersion(true, false);
         }
     }
 
@@ -68,6 +74,7 @@ public class MainMenu extends JFrame {
         JPanel  rightPanel = createRightPanel();
         panel.add(rightPanel);
         add(panel);
+        repaint();
         
     }
 
@@ -95,39 +102,81 @@ public class MainMenu extends JFrame {
         directoryLabel.setBounds(5,60,100,20);
         leftPanel.add(directoryLabel);
 
-        directory = new JTextField(Settings.directory);
+        manualInstallCheckBox = new JCheckBox("Manual Install");
+        manualInstallCheckBox.setBounds(5,90,150,20);
+        manualInstallCheckBox.setSelected(Settings.isManualInstall);
+
+        manualInstallCheckBox.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent actionEvent) {
+                AbstractButton abstractButton = (AbstractButton) actionEvent
+                        .getSource();
+                boolean isSelected = abstractButton.getModel().isSelected();
+                if(isSelected) {
+                    directory.setEnabled(true);
+                    directory.setText(Settings.directory);
+                } else {
+                    boolean hasUserAcceptedWarning = warnUserAboutDirectoryChange();
+                    if(!hasUserAcceptedWarning) {
+                        manualInstallCheckBox.setSelected(true);
+                        return;
+                    }
+                    manualInstallCheckBox.setSelected(false);
+                    directory.setEnabled(false);
+                    directory.setText("");
+                    Utils.saveDirectory("");
+                    Settings.directory = System.getProperty("user.dir") + File.separator + Settings.defaultTipQAWarExtractedFolder;
+                }
+                validate();
+                repaint();
+            }
+        });
+        leftPanel.add(manualInstallCheckBox);
+
+        directory = new JTextField();
         directory.setEditable(false);
         directory.setBounds(100,60,350,25);
         directory.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+        directory.setEnabled(false);
+        if (manualInstallCheckBox.isSelected()) {
+            directory.setText(Settings.directory);
+            directory.setEnabled(true);
+        }
         directory.addMouseListener(new MouseAdapter() {
             @Override
             public void mouseClicked(MouseEvent e) {
+                if (!manualInstallCheckBox.isSelected()) {
+                    return;
+                }
                 super.mouseClicked(e);
                 String folderPath = Utils.selectDirectory(directory.getText());
-                
-                String dbScripts = folderPath
-                        +File.separator
-                        +"WEB-INF"
-                        +File.separator
-                        +"database_scripts";
-                
-                File dbUpdaterFolder = new File(dbScripts);
-                if(!dbUpdaterFolder.exists()) {
-                   System.out.println(dbScripts);
-                   
-                   //@TODO Show an error
-                   directory.setText("");
-                   JOptionPane.showMessageDialog(that,
+                if (!folderPath.isEmpty()) {
+                    String dbScripts = folderPath
+                            +File.separator
+                            +"WEB-INF"
+                            +File.separator
+                            +"database_scripts";
+
+                    File dbUpdaterFolder = new File(dbScripts);
+                    if(!dbUpdaterFolder.exists()) {
+                        manualInstallCheckBox.setSelected(false);
+                        directory.setEnabled(false);
+                        System.out.println(dbScripts);
+
+                        //@TODO Show an error
+                        directory.setText("");
+                        JOptionPane.showMessageDialog(that,
                                 "Please select a valid application directory",
                                 "Error",
                                 JOptionPane.ERROR_MESSAGE);
-                   
-                }
-                else{
-                    directory.setText(folderPath);
-                    Settings.directory = folderPath;
-                    Utils.saveDirectory(folderPath);
-                    checkVersion();
+
+                    }
+                    else{
+                        directory.setText(folderPath);
+                        Settings.directory = folderPath;
+                        Utils.saveDirectory(folderPath);
+                        checkVersion();
+                    }
                 }
             }
         });
@@ -135,7 +184,7 @@ public class MainMenu extends JFrame {
         leftPanel.add(directory);
 
         logs = new TextArea();
-        logs.setBounds(5,90,445,430);
+        logs.setBounds(5,120,445,400);
         logs.setEditable(false);
         progressBar = new JProgressBar(0, 100);
         progressBar.setValue(0);
@@ -231,29 +280,33 @@ public class MainMenu extends JFrame {
     }
 
     public String checkVersion() {
-        return checkVersion(true);
+        return checkVersion(true, true);
     }
 
-    public String checkVersion(boolean showErrorMessage) {
-        String databaseVersion = getSQLUpdateVersion();
-        String tipqaVersion = getTipQaVersion();
-        if( tipqaVersion != null && (databaseVersion == null || Utils.compareVersion(databaseVersion, tipqaVersion) < 0)) {
-            int input = -1;
-            if(showErrorMessage) {
-                input = JOptionPane.showConfirmDialog(null,
-                        "The Connected Database is a lower version than the TIPQA Application. Would you like to Update the Database to " + tipqaVersion,
-                        "Warning!", JOptionPane.OK_CANCEL_OPTION);
+    public String checkVersion(boolean showErrorMessage, boolean showDirectoryWarning) {
+        boolean hasTipQADirectory = DbUpdaterHelper.checkTipQADirectory(this, "versionCheck", showDirectoryWarning);
+        if(hasTipQADirectory) {
+            String databaseVersion = getSQLUpdateVersion();
+            String tipqaVersion = getTipQaVersion();
+            if (tipqaVersion != null && (databaseVersion == null || Utils.compareVersion(databaseVersion, tipqaVersion) < 0)) {
+                int input = -1;
+                if (showErrorMessage) {
+                    input = JOptionPane.showConfirmDialog(null,
+                            "The Connected Database is a lower version than the TIPQA Application. Would you like to Update the Database to " + tipqaVersion,
+                            "Warning!", JOptionPane.OK_CANCEL_OPTION);
+                }
+                updateDatabaseButton.setText("Update to: " + tipqaVersion);
+                updateDatabaseButton.setEnabled(true);
+                if (input == 0) {
+                    updateDatabaseButton.doClick();
+                }
+            } else {
+                updateDatabaseButton.setText("Update");
+                updateDatabaseButton.setEnabled(false);
             }
-            updateDatabaseButton.setText("Update to: "+ tipqaVersion);
-            updateDatabaseButton.setEnabled(true);
-            if(input == 0) {
-                updateDatabaseButton.doClick();
-            }
-        } else {
-            updateDatabaseButton.setText("Update");
-            updateDatabaseButton.setEnabled(false);
+            return tipqaVersion;
         }
-        return tipqaVersion;
+        return null;
     }
 
     private String getSQLUpdateVersion() {
@@ -307,6 +360,13 @@ public class MainMenu extends JFrame {
             Log.appendLog("Error occurred while checking TIPQA version from the application directory", e);
             return  null;
         }
+    }
+
+    private boolean warnUserAboutDirectoryChange() {
+        int userInput =  JOptionPane.showConfirmDialog(this,
+                "Do you want to change your current directory to Default TipQA directory?",
+                "Warning!", JOptionPane.YES_NO_OPTION);
+        return userInput == 0;
     }
 }
 
