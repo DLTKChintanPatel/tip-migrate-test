@@ -1,4 +1,4 @@
-// LINT_TAG 57D9FA516BF1CE6B6C3B421DFE2F2E07C4CA75E69A645AC80D5499E3404B4CBA
+// LINT_TAG 25004873326D436682B7BA0C28A1D1B5A6F09AB489C8F6C31D5177993040009A
 'use strict';
 import $log from 'hlog';
 
@@ -155,9 +155,13 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
     }
 
     openCopyCritResult() {
-        this.validateCritsForTool().then(() => {
-            this.navNextToTab(this.screenNames.result);
-        });
+        if (!this.newHeaderToolNumber) {
+            this.messageDialogBoxService.show(this.vari[0].MISSING_ASSET_NUMBER_IN_HEADER_INFORMARTION, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.validateCritsForTool().then(() => {
+                this.navNextToTab(this.screenNames.result);
+            });
+        }
     }
 
     createCritFromWizard() {
@@ -536,6 +540,14 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
         });
 
         return deferred.promise();
+    }
+
+    confirmCancelWithoutSaving() {
+        this.messageDialogBoxService.show(this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.hideCopyWizardModal();
+            }
+        });
     }
 }
 
