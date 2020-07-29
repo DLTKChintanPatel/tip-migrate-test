@@ -1,4 +1,4 @@
-// LINT_TAG 81D81A059A93360F2F68218A78D69DA53E14B264B25CBA7FF3F48F0CC5C4F4CC
+// LINT_TAG 1B20D91BAA0F7BDF87F3141773C54C66FEEABF31C6D44FFB5CE860343C8BA860
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -313,9 +313,7 @@ public class CustomElementDAO extends BaseDAO {
                         "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
                         "AND A.SNSN        = B.SNSN\n" +
                         "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n" +
-                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n" +
-                        "AND ((A.ELEMENT_SPEC_INPUT_TYPE = B.ELEMENT_SPEC_INPUT_TYPE) OR (A.ELEMENT_SPEC_INPUT_TYPE IS NULL AND B.ELEMENT_SPEC_INPUT_TYPE IS NULL))\n" +
-                        "AND ((A.ELEMENT_SPEC_INPUT_VALUE = B.ELEMENT_SPEC_INPUT_VALUE) OR (A.ELEMENT_SPEC_INPUT_VALUE IS NULL AND B.ELEMENT_SPEC_INPUT_VALUE IS NULL))\n");
+                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
@@ -356,9 +354,7 @@ public class CustomElementDAO extends BaseDAO {
                         "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
                         "AND A.SNSN        = B.SNSN\n" +
                         "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n" +
-                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n" +
-                        "AND ((A.ELEMENT_SPEC_INPUT_TYPE = B.ELEMENT_SPEC_INPUT_TYPE) OR (A.ELEMENT_SPEC_INPUT_TYPE IS NULL AND B.ELEMENT_SPEC_INPUT_TYPE IS NULL))\n" +
-                        "AND ((A.ELEMENT_SPEC_INPUT_VALUE = B.ELEMENT_SPEC_INPUT_VALUE) OR (A.ELEMENT_SPEC_INPUT_VALUE IS NULL AND B.ELEMENT_SPEC_INPUT_VALUE IS NULL))\n");
+                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                        // "AND A.ELEMENT_ID IN (:elementIdList)\n" +
@@ -1412,5 +1408,15 @@ public class CustomElementDAO extends BaseDAO {
     public boolean createOrUpdateGUiAssetSpecData(Session session, GUiAssetSpecData gUiAssetSpecData) {
         session.save(gUiAssetSpecData);
         return true;
+    }
+
+   public List<GUiAssetSpecData> getGUiAssetSpecDataByCustomRecPkAndElementId(long customRecordPk, long gUiElementId, String screenName) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "GUiCustomRecordsPk", customRecordPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "GUiElementsId", gUiElementId));
+        if(screenName != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "screenName", screenName));
+        }
+        return queryList(GUiAssetSpecData.class, conditions);
     }
 }

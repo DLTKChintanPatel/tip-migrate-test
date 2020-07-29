@@ -841,5 +841,6 @@
 	    <mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardConfig.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgAltItem.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GUiAssetSpecData.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnAssetCustomData.hbm.xml"/>
 	</session-factory>
 </hibernate-configuration>

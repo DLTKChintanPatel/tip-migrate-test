@@ -43,6 +43,12 @@
         <drop></drop>
     </database-object>
 
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "G_UI_ASSET_SPEC_DATA001" ON "G_UI_ASSET_SPEC_DATA" ("G_UI_CUSTOM_RECORDS_PK", "G_UI_ELEMENTS_ID", "SCREEN_NAME", "ROW_ID")
+        </create>
+        <drop></drop>
+    </database-object>
 
     <database-object>
         <create>

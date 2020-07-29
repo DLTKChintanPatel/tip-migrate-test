@@ -1,4 +1,4 @@
-// LINT_TAG AE6C019EDF66DA9952636B486EC3C64BA74D21D3D2A461D9BF22DFC0D39EF4C
+// LINT_TAG 4C96A5366BB7B2AC526B41D5338675D78A79D798D05C35EBBD97D459C7C2594C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroupsHist;
+import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -2467,5 +2468,18 @@ public class ShopFloorDAO extends BaseDAO {
             }
             throw e;
         }
+    }
+
+    public List<SnAssetCustomData> getSnAssetCustomDataBySnCustomDataPk(long snCustomDataPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snCustomDataPk", snCustomDataPk));
+        return queryList(SnAssetCustomData.class, conditions);
+    }
+
+    public SnAssetCustomData getSnAssetCustomDataBySnCustomDataPkAndGroupNo(long snCustomDataPk, long groupNo) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snCustomDataPk", snCustomDataPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "groupNo", groupNo));
+        return querySingle(SnAssetCustomData.class, conditions);
     }
 }

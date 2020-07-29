@@ -1,4 +1,4 @@
-// LINT_TAG 9F40611A81D929BDC020D22443B536ED1616EF43088D7B468363CD60EAE4F620
+// LINT_TAG 50345F096084F7F8617944F985CC1750358DC4DF263CAE656D053EF7C1D5658E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.domain.RiCustomData;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
 import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
+import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
@@ -94,6 +95,8 @@ import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteResponseDTO;
@@ -126,6 +129,7 @@ import com.tiptech.tipqaservices.dto.SaveCustomDataCalcRunTimeForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCustomDataCalcRunTimeForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SnAssetCustomDataSaveDTO;
 import com.tiptech.tipqaservices.dto.SnCustDataCalcHistDTO;
 import com.tiptech.tipqaservices.dto.SnCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateRequestDTO;
@@ -550,12 +554,12 @@ public class CustomDataCaptureService {
             tx.setTimeout(1000);
             
             Date currentDate = utilDAO.getDBCurrentDate(session);
-            
+
             GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(session, request.getModuleFk(), request.getModuleRev(), request.getModuleName());
             LOGGER.debug("The last custom record is : "+ customRecord);
             
             GUiCustomRecords originalCustomRecord = new GUiCustomRecords();
-            
+
             boolean canHaveElementInOtherScreen = false;
             long newRev = 0;
             GUiCustomRecords customRecordToSave = new GUiCustomRecords();
@@ -1697,6 +1701,26 @@ public class CustomDataCaptureService {
                     }
                 }
             }
+
+            //Record asset type
+            if(gUiElement != null && "recordAsset".equals(gUiElement.getElementType())
+                    && elementData.getRecordAssetData() != null && elementData.getRecordAssetData().size() > 0) {
+                List<SnAssetCustomData> assetDataToSave = new ArrayList<>();
+                for(SnAssetCustomDataSaveDTO assetSaveDto: elementData.getRecordAssetData()) {
+                    SnAssetCustomData assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPkAndGroupNo(snCustomData.getSnCustomDataPk(), assetSaveDto.getGroupNo());
+                    if(assetCustomData != null) {
+                        assetCustomData.setAssetValue(assetSaveDto.getAssetValue());
+                        assetDataToSave.add(assetCustomData);
+                    } else {
+                        SnAssetCustomData newAssetCustomData = new SnAssetCustomData();
+                        newAssetCustomData.setSnCustomDataPk(snCustomData.getSnCustomDataPk());
+                        newAssetCustomData.setGroupNo(assetSaveDto.getGroupNo());
+                        newAssetCustomData.setAssetValue(assetSaveDto.getAssetValue());
+                        assetDataToSave.add(newAssetCustomData);
+                    }
+                }
+                shopFloorDAO.saveOrUpdateObjects(assetDataToSave);
+            }
         }
         return success;
     }
@@ -2453,6 +2477,16 @@ public class CustomDataCaptureService {
                 }
             }
             response.setStepsCustomElementsData(stepsCustomElementData);
+        }
+        return response;
+    }
+
+    public GetGUiAssetSpecDataResponseDTO getGUiAssetSpecData(GetGUiAssetSpecDataRequestDTO request) {
+        GetGUiAssetSpecDataResponseDTO response = new GetGUiAssetSpecDataResponseDTO();
+        if(request.getGUiCustomRecordsPk() != 0 && request.getGUiElementsId() != 0) {
+            List<GUiAssetSpecData> assetSpecData = customElementDao.getGUiAssetSpecDataByCustomRecPkAndElementId(request.getGUiCustomRecordsPk(), request.getGUiElementsId(),
+                    request.getScreenName());
+            response.setAssetSpecData(assetSpecData);
         }
         return response;
     }
