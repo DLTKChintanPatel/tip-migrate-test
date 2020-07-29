@@ -1,4 +1,4 @@
-// LINT_TAG 9EA4C8D12322639D24BE23E55034F6451E515756FE73D54CED11BD4BA8CF7630
+// LINT_TAG 37881BAFBA40DEE11396D556C60513B76223040ECE2852DDBB7137C40E9FAC53
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
@@ -863,7 +863,7 @@ public class ReceivingInspectionController {
             if(req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getRisn(), "RI", userInfo.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getRisn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("RI" + req.getRisn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new RIIdentificationRecordDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");

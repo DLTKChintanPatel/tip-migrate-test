@@ -1,121 +1,89 @@
 package com.tiptech.dbupdaterapplication;
 
-import javax.swing.ImageIcon;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JOptionPane;
-import javax.swing.JTextField;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import javax.swing.*;
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 
 
 public class ChooseDirectory extends JFrame {
-    private JTextField directory;
-    private EventListener eventListener;
+    private JTextField extractText;
+    static JProgressBar progressBar;
     
     ChooseDirectory that;
 
-    public ChooseDirectory() {
+    public ChooseDirectory() throws IOException {
         
-        that=this;
+        that = this;
 
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setVisible(true);
-        setLayout(null);
-        setResizable(false);
-        setSize(400,120);
-        setTitle("Db Updater");
-        URL iconURL = getClass().getResource("/Images/TIPQA.png");
-        if(iconURL != null) {
-            ImageIcon icon = new ImageIcon(iconURL);
-            setIconImage(icon.getImage());
+        String directory = Utils.getDirectory();
+        if(directory.isEmpty()) {
+            directory = System.getProperty("user.dir") + File.separator + Settings.defaultTipQAWarExtractedFolder;
+        } else {
+            //directory is saved by user then it is
+            Settings.isManualInstall = true;
         }
-
-        eventListener = new EventListener(this);
-        setLayout(null);
-        setTitle("Chose TIPQA Directory");
-        directory = new JTextField("Set Project Directory");
-        directory.setBounds(40,20,300,20);
-        directory.setEditable(false);
-        JButton chooseButton = new JButton("Choose");
-        chooseButton.addActionListener(eventListener);
-        chooseButton.setActionCommand("choose");
-        chooseButton.setBounds(80,50,100,30);
-
-        JButton saveButton = new JButton("Save");
-        saveButton.setBounds(200,50,100,30);
-        saveButton.setActionCommand("save");
-        saveButton.addActionListener(eventListener);
-        add(saveButton);
-
-        add(chooseButton);
-        add(directory);
-        repaint();
-    }
-
-    public JTextField getDirectory() {
-        return directory;
-    }
-
-    class EventListener implements ActionListener {
-        public  ChooseDirectory chooseDirectory;
-        public EventListener(ChooseDirectory chooseDirectory) {
-            this.chooseDirectory = chooseDirectory;
-        }
-
-        @Override
-        public void actionPerformed(ActionEvent e) {
-            switch (e.getActionCommand().toLowerCase()) {
-                case "choose":
-                    getDirectory();
-                    break;
-                case "save":
-                    saveSettings();
-                    break;
-                 default:
-                     break;
-
+        /*if (!checkDirectory(directory)) {
+            setDefaultCloseOperation(EXIT_ON_CLOSE);
+            setVisible(true);
+            setLayout(null);
+            setResizable(false);
+            setSize(400,150);
+            setTitle("Db Updater");
+            setLocationRelativeTo(null);
+            URL iconURL = getClass().getResource("/Images/TIPQA.png");
+            if(iconURL != null) {
+                ImageIcon icon = new ImageIcon(iconURL);
+                setIconImage(icon.getImage());
             }
-        }
 
-        private void getDirectory() {
-            String directory = Utils.selectDirectory(null);
-            
+            setLayout(null);
+            extractText = new JTextField("Extracting TipQAWeb.war");
+            extractText.setBorder(javax.swing.BorderFactory.createEmptyBorder());
+            extractText.setBounds(40,20,320,20);
+            extractText.setEditable(false);
+            extractText.setHorizontalAlignment(JTextField.CENTER);
+            progressBar = new JProgressBar(0, 100);
+            progressBar.setValue(0);
+            progressBar.setBounds(40, 60, 320, 25);
+            progressBar.setIndeterminate(true);
+            progressBar.setVisible(true);
+            add(progressBar);
+            add(extractText);
+            repaint();
+            directory = extractWarFile();
+            if ( !directory.isEmpty() ) {
+                saveSettings(directory);
+            }
+        } */
+        Settings.directory = directory;
+        this.dispose();
+        new MainMenu();
+    }
+
+
+    private String extractWarFile() throws IOException {
+        String tipQAWarLocation = System.getProperty("user.dir") + File.separator + Settings.tipQAWar;
+        String destDir = System.getProperty("user.dir") + File.separator + Settings.defaultTipQAWarExtractedFolder;
+        return Utils.extractWarFile(tipQAWarLocation, destDir) ? destDir : "";
+    }
+
+    private void saveSettings(String directory) {
+        Utils.saveDirectory(directory);
+    }
+
+    private boolean checkDirectory(String directory) {
+
             String dbScripts = directory
                         +File.separator
                         +"WEB-INF"
                         +File.separator
                         +"database_scripts";
-                
+
                 File dbUpdaterFolder = new File(dbScripts);
                 if(!dbUpdaterFolder.exists()) {
-                   System.out.println(dbScripts);
-                   
-                   //@TODO Show an error
-                   chooseDirectory.getDirectory().setText("");
-                   JOptionPane.showMessageDialog(that,
-                                "Please select a valid application directory.",
-                                "Error",
-                                JOptionPane.ERROR_MESSAGE);
+                    return false;
                 }
-                else{
-                    chooseDirectory.getDirectory().setText(directory);
-                }
+                return true;
         }
-
-        private void saveSettings() {
-            if(chooseDirectory.getDirectory().getText().equalsIgnoreCase("Set Project Directory")) {
-                JOptionPane.showMessageDialog(chooseDirectory,
-                        "Please Enter TipQA Directory",
-                        "Warning",
-                        JOptionPane.WARNING_MESSAGE);
-                return;
-            }
-            Utils.saveDirectory(chooseDirectory.getDirectory().getText());
-            chooseDirectory.dispose();
-            new MainMenu();
-        }
-    }
 }
