@@ -284,7 +284,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 try {
                     DatabaseConnection.saveConnection(connectionSettings);
                     mainMenu.checkConnection();
-                    mainMenu.checkVersion(false);
+                    mainMenu.checkVersion(false, false);
                 } catch (Exception e) {
                     Log.appendLog("Error Saving Connection : "+ e.getMessage(), e);
                 }
