@@ -1,4 +1,4 @@
-// LINT_TAG E588A27377FE38DC49D05E9A4C35258B78D805C42278769753FCD08E814A435E
+// LINT_TAG 2EC22A1815C05958044A8492A1D39BE05E0AECAE478346A08530F38F490870B1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -211,7 +211,7 @@ public class IPInspectionListingService {
         }
     }
     
-    private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
+    public void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;
         List<String> criteria = qOptions.getCriteria();

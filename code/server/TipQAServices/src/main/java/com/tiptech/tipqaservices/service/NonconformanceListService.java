@@ -1,4 +1,4 @@
-// LINT_TAG B8930A57FED1A525077529B402EE9D515031BB52DA4313B6FF95E3A57F0A8865
+// LINT_TAG 3F3226D16289243D298F656DE73D5B72B73DED524061B5DB8B36741625F28640
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -792,7 +792,7 @@ public class NonconformanceListService {
         sql.append("(").append("NC_SERIAL_CREATE.NC_SERIAL_CREATE_PK IS NOT NULL").append(")");
     }
     
-    private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
+    public void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;
         List<String> criteria = qOptions.getCriteria();

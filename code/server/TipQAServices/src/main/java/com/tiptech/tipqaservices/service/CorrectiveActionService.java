@@ -1,4 +1,4 @@
-// LINT_TAG 3C5EB5CFD9BA32A70C749D8867DF34C2C460C882E694D00D63DA4B4028B502B7
+// LINT_TAG 106D02C3CE6A704CBE823F0D69E67AA0BC770633E96289FED0B4CD7D32BA6E55
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -586,7 +586,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
     }
 
-    private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
+    public void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;
         List<String> criteria = qOptions.getCriteria();
