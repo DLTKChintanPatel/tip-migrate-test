@@ -1,4 +1,4 @@
-// LINT_TAG 5B9A5BCC62D0ED98293F0C6B912D56F61C1A0834099F7660148EBB8D7EDC74EB
+// LINT_TAG 251C3688A96F24313E5B03C785D84E56374CBB9C80E300903EFBE341F0A3A9E
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -214,15 +214,19 @@ class GtProcessCaliResultsController extends GtResultController {
             if (!this.screenIsReadOnly()) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                 this.checkRecordLockStatus(this.domain.gtSelectRow.gtsn).then( data => {
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        angular.element('#gtCalibResultsWarningModal').modal('show');
-                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                        this.warningMessage = this.generateRecordLockInfoMessage(data);
-                        angular.element('#gtCalibResultsWarningModal').modal('show');
-                        this.setScreenViewOnly();
-                    } else {
-                        this.subscribeRecordLockUpdate(this.domain.gtSelectRow);
+                    if (!this.objectIsEmpty(data)) {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#gtCalibResultsWarningModal').modal('show');
+                        } else if ( data.isLocked && this.domain.lockedByOther) {
+                            this.setScreenViewOnly();
+                            if (data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#gtCalibResultsWarningModal').modal('show');
+                            }
+                        } else {
+                            this.subscribeRecordLockUpdate(this.domain.gtSelectRow);
+                        }
                     }
                 });
             }

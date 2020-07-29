@@ -1,4 +1,4 @@
-// LINT_TAG 4383B14700A2BD9F96538DF3C7B3B2C18FADCDE6A44785172192BCAF9F83B861
+// LINT_TAG F89AF9FDF849FD2875ADF5B119CA142E4619289792AFAF535FF8735E91299D1
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1789,15 +1789,19 @@ class DmParentDocumentController extends dmEvaluationController {
                     if (!this.screenIsViewOnly) {
                         //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                         this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMess').modal('show');
-                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMess').modal('show');
-                                this.setScreenViewOnly();
-                            } else {
-                                this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
+                            if (!this.objectIsEmpty(data)) {
+                                if (data.message) {
+                                    this.warningMessage = this.getVariMessage(data.message);
+                                    angular.element('#warningMess').modal('show');
+                                } else if ( data.isLocked && this.domain.lockedByOther) {
+                                    this.setScreenViewOnly();
+                                    if (data.lockedBy != this.userData.loginId) {
+                                        this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                        angular.element('#warningMess').modal('show');
+                                    }
+                                } else {
+                                    this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
+                                }
                             }
                         });
                     }

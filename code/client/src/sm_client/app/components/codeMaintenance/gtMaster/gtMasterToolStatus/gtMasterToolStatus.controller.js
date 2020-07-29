@@ -1,4 +1,4 @@
-// LINT_TAG 4B83EA8F53CBDA1919917A6CBD24DE6E1A518F696E301BB344085A912D49C5AC
+// LINT_TAG 9958DB2ED952668F39BF34FEB244E1B9D43DDA7D3DAAC39C012844B1A391A1D3
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -403,16 +403,20 @@ class GTMasterToolStatusController extends GTMasterController {
                 if (!this.getIsStatusViewOnly()) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.domain.gtMaster.toolNum).then(data => {
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
-                            angular.element('#warningMessGTMasterIdentification').modal('show');
-                        } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                            angular.element('#warningMessGTMasterIdentification').modal('show');
-                            this.setScreenViewOnly(false);
-                        } else {
-                            if (this.notificationService) {
-                                this.notificationService.subscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessGTMasterIdentification').modal('show');
+                            } else if (data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly(false);
+                                if (data.lockedBy != this.userData.loginId) {
+                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                    angular.element('#warningMessGTMasterIdentification').modal('show');
+                                }
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
+                                }
                             }
                         }
                     });

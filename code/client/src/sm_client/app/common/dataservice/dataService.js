@@ -1,5 +1,5 @@
 
-// LINT_TAG C449F5AD7D7D0BC96CCC268D49A634ECCB64989E2B7F6629597F73C61365D0BB
+// LINT_TAG 3E0B4D5236320155DF4F40C2F1A117900E9B082FFB92F88FF81693CCD7EEBCFE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1012,6 +1012,10 @@ class DataService {
 
     recordLockStatusWithValue(recordLockRequestDto) {
         return this.doPut('recordLockStatusWithValue', recordLockRequestDto);
+    }
+
+    updateRecordLockWithNewSession(params) {
+        return this.doPut("updateRecordLockWithNewSession", params);
     }
 
     //@RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
@@ -8934,6 +8938,14 @@ class DataService {
 
     getDefaultDashboardEmailTemplate(params) {
         return this.doPut('dashboard/getDefaultDashboardEmailTemplate', params);
+    }
+
+    getGUiAssetSpecData(params) {
+        return this.doPut('sn/dataCapture/getGUiAssetSpecData', params);
+    }
+
+    getSnAssetCustomData(params) {
+        return this.doPut("sf/getSnAssetCustomData", params);
     }
 
     static factory($q, $http, restService) {
