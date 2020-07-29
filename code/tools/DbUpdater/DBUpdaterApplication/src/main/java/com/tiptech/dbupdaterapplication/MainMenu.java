@@ -1,6 +1,7 @@
 // LINT_TAG A134861F72526C1C4E14491C1778656944EC3947515B39D29C485C3154C1CA69
 package com.tiptech.dbupdaterapplication;
 
+import javax.swing.AbstractButton;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
@@ -13,8 +14,8 @@ import javax.swing.JTextField;
 import java.awt.Cursor;
 import java.awt.Font;
 import java.awt.TextArea;
-import java.awt.event.ItemEvent;
-import java.awt.event.ItemListener;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
@@ -73,6 +74,7 @@ public class MainMenu extends JFrame {
         JPanel  rightPanel = createRightPanel();
         panel.add(rightPanel);
         add(panel);
+        repaint();
         
     }
 
@@ -102,18 +104,29 @@ public class MainMenu extends JFrame {
 
         manualInstallCheckBox = new JCheckBox("Manual Install");
         manualInstallCheckBox.setBounds(5,90,150,20);
-        manualInstallCheckBox.addItemListener(new ItemListener(){
+        manualInstallCheckBox.setSelected(Settings.isManualInstall);
+
+        manualInstallCheckBox.addActionListener(new ActionListener() {
             @Override
-            public void itemStateChanged(ItemEvent e) {
-                if(e.getStateChange() == ItemEvent.SELECTED){
+            public void actionPerformed(ActionEvent actionEvent) {
+                AbstractButton abstractButton = (AbstractButton) actionEvent
+                        .getSource();
+                boolean isSelected = abstractButton.getModel().isSelected();
+                if(isSelected) {
                     directory.setEnabled(true);
                     directory.setText(Settings.directory);
-                }
-                else if(e.getStateChange() == ItemEvent.DESELECTED){
+                } else {
+                    boolean hasUserAcceptedWarning = warnUserAboutDirectoryChange();
+                    if(!hasUserAcceptedWarning) {
+                        manualInstallCheckBox.setSelected(true);
+                        return;
+                    }
+                    manualInstallCheckBox.setSelected(false);
                     directory.setEnabled(false);
                     directory.setText("");
+                    Utils.saveDirectory("");
+                    Settings.directory = System.getProperty("user.dir") + File.separator + Settings.defaultTipQAWarExtractedFolder;
                 }
-
                 validate();
                 repaint();
             }
@@ -127,6 +140,7 @@ public class MainMenu extends JFrame {
         directory.setEnabled(false);
         if (manualInstallCheckBox.isSelected()) {
             directory.setText(Settings.directory);
+            directory.setEnabled(true);
         }
         directory.addMouseListener(new MouseAdapter() {
             @Override
@@ -344,6 +358,13 @@ public class MainMenu extends JFrame {
             Log.appendLog("Error occurred while checking TIPQA version from the application directory", e);
             return  null;
         }
+    }
+
+    private boolean warnUserAboutDirectoryChange() {
+        int userInput =  JOptionPane.showConfirmDialog(this,
+                "Do you want to change your current directory to Default TipQA directory?",
+                "Warning!", JOptionPane.YES_NO_OPTION);
+        return userInput == 0;
     }
 }
 

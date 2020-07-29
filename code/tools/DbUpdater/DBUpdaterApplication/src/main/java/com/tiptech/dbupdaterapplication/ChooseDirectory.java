@@ -16,8 +16,13 @@ public class ChooseDirectory extends JFrame {
         
         that = this;
 
-        String directory = Utils.getDirectory().isEmpty() ? System.getProperty("user.dir") + File.separator + Settings.defaultTipQAWarExtractedFolder
-                : Utils.getDirectory();
+        String directory = Utils.getDirectory();
+        if(directory.isEmpty()) {
+            directory = System.getProperty("user.dir") + File.separator + Settings.defaultTipQAWarExtractedFolder;
+        } else {
+            //directory is saved by user then it is
+            Settings.isManualInstall = true;
+        }
         /*if (!checkDirectory(directory)) {
             setDefaultCloseOperation(EXIT_ON_CLOSE);
             setVisible(true);
