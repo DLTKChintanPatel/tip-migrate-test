@@ -778,10 +778,10 @@
 	</div>
 </div>
 <div ng-if="vm.element.elementType == 'recordAsset' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
-	<div class="row">
+	<div class="row" ng-repeat="subElement in vm.element.subElements">
 		<div class="col-sm-12">
-			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
-			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.required}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent(vm.element)" ng-readonly="vm.element.isReadOnly" capitalize="true" ng-focus="vm.element.ngFocusEvent(vm.element)"/>
+			<label>{{subElement.label}}</label>
+			<input id="{{subElement.id}}" type="text" maxlength="{{subElement.maxlength}}" ng-model="vm.element.dataSource[subElement.bindValue]" ng-click="subElement.ngClickEvent(subElement)" class="form-control" ng-class="{'required-field': subElement.required}" ng-change="subElement.ngChangeEvent()" ng-blur="subElement.ngBlurEvent(subElement)" ng-readonly="subElement.isReadOnly" capitalize="true" ng-focus="subElement.ngFocusEvent(subElement)"/>
 		</div>
 	</div>
 </div>
