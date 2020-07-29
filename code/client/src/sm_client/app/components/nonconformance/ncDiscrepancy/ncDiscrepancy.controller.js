@@ -1,4 +1,4 @@
-// LINT_TAG 347D97DAAC3187AE26FC3051E73AD6A75F44856D2EC1E12B83ABAE2BF84983EC
+// LINT_TAG 3A87B82844910337D0BF539DA933BA59594271C499E4C2030C0589BC37323D92
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -511,16 +511,17 @@ class ncDiscrepancyController extends NonconformanceController {
             },
 
             {
-                "id":              "lineQty",
-                "elementType":     "number",
-                "displayLabelID":  "QUANTITY",
-                "isVisible":       true,
-                "isReadOnly":      true,
-                "dataSourceName":  "ncLineItem",
-                "bindValue":       "lineQty",
-                "drawRedBorder":   false,
-                "numMinValue":     0,
-                "ngBlurEventName": "limitByNCQty",
+                "id":                "lineQty",
+                "elementType":       "number",
+                "displayLabelID":    "QUANTITY",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "dataSourceName":    "ncLineItem",
+                "bindValue":         "lineQty",
+                "drawRedBorder":     false,
+                "numMinValue":       0,
+                "ngBlurEventName":   "limitByNCQty",
+                "ngChangeEventName": "dataModified"
             },
             {
                 "id":                      "defectQty",
@@ -563,7 +564,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isReadOnly":              false,
                 "dataSourceName":          "ncLineItem",
                 "bindValue":               "defectLocation",
-                "ngChangeEventName":       "loadDefectCodeBasedOnDefLocation",
+                "ngChangeEventName":       "defectLocationChanged",
                 "dropdownselection":       "ncDefectLocations",
                 "drawRedBorder":           false,
                 "isLockIconVisible":       true,
@@ -599,7 +600,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 //"inputBindValue":    "processCodeDescription",
                 "codePropertyName":        "processCode",
                 "descriptionPropertyName": "processDesc",
-                "ngChangeEventName":       "loadDefectCodeBasedOnProc",
+                "ngChangeEventName":       "processCodeChanged",
                 "drawRedBorder":           false
             },
             {
@@ -4803,6 +4804,16 @@ class ncDiscrepancyController extends NonconformanceController {
         }
 
         return false;
+    }
+
+    defectLocationChanged() {
+        this.loadDefectCodeBasedOnDefLocation();
+        this.dataModified();
+    }
+
+    processCodeChanged() {
+        this.loadDefectCodeBasedOnProc();
+        this.dataModified();
     }
 }
 
