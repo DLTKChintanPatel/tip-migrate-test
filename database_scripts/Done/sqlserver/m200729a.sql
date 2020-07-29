@@ -35,19 +35,8 @@ Begin
 	WHERE JOIN_TABLE = 'RI_CUSTOM_DATA' AND Q_TYPE = 'RI' AND JOIN_TEXT = 'JOIN RI_CUSTOM_DATA %1% ON RI_RECORD.RISN = %1%.RISN AND RI_RECORD.BUSINESS_UNIT = %1%.BUSINESS_UNIT AND %1%.ELEMENT_ID = %2% AND %1%.SCREEN_NAME = ''%3%''';
 
 	-- Removing duplicate operations
-	WITH cte AS (
-		SELECT ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED
-		, ROW_NUMBER() OVER (
-				            PARTITION BY 
-				                DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED
-				            ORDER BY 
-				                ID
-				        ) row_num
-	    FROM Q_OPERATION WHERE DISPLAY_KEY='WHICH_IS_BLANK' AND Q_OP_GROUP_NAME='ipType'
-		AND TEMPLATE='(col is null or col = '''')' AND VALUE_TYPE='text'AND VALUE_ALLOWED='F'
-	)
-	DELETE FROM cte
-	WHERE row_num > 1;
+	DELETE FROM Q_OPERATION WHERE ID = 268;
+    
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
