@@ -24,6 +24,19 @@
         </RollingFile>
     </Appenders>
     <Loggers>
+        <Logger name="org.springframework.security.saml" level="DEBUG" additivity="false">
+            <AppenderRef ref="Console" />
+            <AppenderRef ref="RollingFile" />
+        </Logger>
+        <Logger name="org.opensaml" level="DEBUG" additivity="false">
+            <AppenderRef ref="Console" />
+            <AppenderRef ref="RollingFile" />
+        </Logger>
+        <Logger name="PROTOCOL_MESSAGE" level="DEBUG" additivity="false">
+            <AppenderRef ref="Console"/>
+            <AppenderRef ref="RollingFile"/>
+        </Logger>
+
         <Logger name="org.hibernate" level="ERROR" additivity="false">
             <AppenderRef ref="HibernateRollingFile" />
         </Logger>

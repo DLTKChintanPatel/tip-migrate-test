@@ -1,4 +1,4 @@
-// LINT_TAG 2BFFEC1F31C3CFD887A076AD0CBA9D3E59CEC3D51AAA4BB1FF8A952DB275F892
+// LINT_TAG 741B8807F4589E730348FB0F14E0BDB60C3216ECC8428B98060717584485C695
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -722,5 +722,45 @@ public final class EnumTypes {
         public String getValue() {
             return value;
         }
+    }
+
+    public static enum DEFAULT_NOTIFICATION_TEMPLATE {
+        DASHBOARD("Default <Type> Alert Notification");
+        private final String value;
+
+        private DEFAULT_NOTIFICATION_TEMPLATE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum DASHBO_NOTIFICATION_TYPE {
+        HIGH("High"),
+        LOW("Low");
+        private final String value;
+
+        private DASHBO_NOTIFICATION_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum ERROR_CODE {
+        INTERFACE_CHILD_FAILED(9, "One or more child records failed. Please review the child table record for details");
+        private Integer errorCode;
+        private  String errorMsg;
+
+        ERROR_CODE(Integer errorCode, String errorMsg) {
+            this.errorCode = errorCode;
+            this.errorMsg = errorMsg;
+        }
+        public Integer getErrorCode() { return errorCode; }
+        public String getErrorMsg() { return errorMsg; }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 71A65A2C690750DA7D3B30A4B6317A6F4CAC7AD9AB4526679B5CD571E427C09
+// LINT_TAG E686E9C9D3473615FA6823A7ED56C6A845B0BF75AF4F33ABA281017406487C4B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ public class GetSfeBatchRecordsRequestDTO extends BaseRequestDTO {
     private long snsn;
     private String businessUnit;
     private boolean workOrderSerializable;
+    private String groupNumber;
 
     public boolean isWorkOrderSerializable() {
         return workOrderSerializable;
@@ -37,4 +38,14 @@ public class GetSfeBatchRecordsRequestDTO extends BaseRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+
+    public String getGroupNumber() {
+        return groupNumber;
+    }
+
+    public void setGroupNumber(String groupNumber) {
+        this.groupNumber = groupNumber;
+    }
+
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 49C6EF138C964BA1D63D38F00E4D17243DCB8AFCD8F95DA68FA270B8EF97F323
+// LINT_TAG 4A637C9BA2639905DAA6D8016B1223A5CF880ECF007DAAF6F4C59B602B7A22CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
+import com.tiptech.tipqadatamodel.dto.DashboardResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GDashboardConfigListForCreateDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 
@@ -220,6 +221,8 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         gDashboardConfigWeb.setWhoModified(loginId);
         gDashboardConfigWeb.setIsDefined(query.getIsDefined());
         gDashboardConfigWeb.setDrilldownTable(query.getDrillDownTable());
+        gDashboardConfigWeb.setHighAlertNotiTemplatePk(query.getHighAlertNotiTemplatePk());
+        gDashboardConfigWeb.setLowAlertNotiTemplatePk(query.getLowAlertNotiTemplatePk());
 
         setLimitValues(gDashboardConfigWeb, query);
 
@@ -278,6 +281,8 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         gDashboardConfigWeb.setWhoModified(loginId);
         gDashboardConfigWeb.setDateModified(utilDAO.getDBCurrentDate());
         gDashboardConfigWeb.setDrilldownTable(query.getDrillDownTable());
+        gDashboardConfigWeb.setHighAlertNotiTemplatePk(query.getHighAlertNotiTemplatePk());
+        gDashboardConfigWeb.setLowAlertNotiTemplatePk(query.getLowAlertNotiTemplatePk());
 
         setLimitValues(gDashboardConfigWeb, query);
 
@@ -397,5 +402,49 @@ public class GDashboardConfigWebDAO extends BaseDAO {
         orders.add(new OrderCondition(OrderType.ORDER_BY_DESC, "gDashboardValueWebPk"));
         List<GDashboardValueWeb> gDashboardValueWebList = queryList(GDashboardValueWeb.class, conditions, orders, session);
         return gDashboardValueWebList;
+    }
+
+    public DashboardResponseDTO getQueryWithNotificationTemplate(long dashboardConfigWebPk) {
+        DashboardResponseDTO dashboardResponseDTO = new DashboardResponseDTO();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT G_DASHBOARD_CONFIG_WEB.ITEM_ID, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.DESCRIPTION, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.ALERT_HIGH, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.ALERT_LOW, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.ALARM_HIGH, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.ALARM_LOW, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.R_STATUS, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.DRILLDOWN_TABLE, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.G_DASHBOARD_CONFIG_WEB_PK, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.QUERY, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.WHO_MODIFIED, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.DATE_MODIFIED, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.SCHEDULE_TYPE, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.SCHEDULE_INTERVAL, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.SCHEDULE_INTERVAL_TIME, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.TREND_HIGH, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.TREND_LOW, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.POINTS_TO_PLOT, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.POINTS_TO_SAVE, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.IS_DEFINED, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.EXECUTE_BUSINESS_UNIT, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.HIGH_ALERT_NOTI_TEMPLATE_PK, \n" +
+                "   G_DASHBOARD_CONFIG_WEB.LOW_ALERT_NOTI_TEMPLATE_PK, \n" +
+                "   G_NOTIFICATION_TEMPLATE_1.DESCRIPTION DESCRIPTION_1, \n" +
+                "   G_NOTIFICATION_TEMPLATE_2.DESCRIPTION DESCRIPTION_2\n" +
+                " FROM G_DASHBOARD_CONFIG_WEB G_DASHBOARD_CONFIG_WEB\n" +
+                "   LEFT JOIN G_NOTIFICATION_TEMPLATE G_NOTIFICATION_TEMPLATE_1\n" +
+                "       ON G_NOTIFICATION_TEMPLATE_1.G_NOTIFICATION_TEMPLATE_PK = G_DASHBOARD_CONFIG_WEB.HIGH_ALERT_NOTI_TEMPLATE_PK \n" +
+                "   LEFT JOIN G_NOTIFICATION_TEMPLATE G_NOTIFICATION_TEMPLATE_2\n" +
+                "       ON G_NOTIFICATION_TEMPLATE_2.G_NOTIFICATION_TEMPLATE_PK = G_DASHBOARD_CONFIG_WEB.LOW_ALERT_NOTI_TEMPLATE_PK \n" +
+                " WHERE G_DASHBOARD_CONFIG_WEB.G_DASHBOARD_CONFIG_WEB_PK = :dashboardConfigWebPk \n");
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("dashboardConfigWebPk", dashboardConfigWebPk);
+        Object[] queryResult = (Object[]) query.uniqueResult();
+        if (!isNull(queryResult)) {
+            dashboardResponseDTO = new DashboardResponseDTO(queryResult);
+        }
+        return dashboardResponseDTO;
     }
 }

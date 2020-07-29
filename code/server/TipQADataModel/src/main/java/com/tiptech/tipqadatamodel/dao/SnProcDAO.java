@@ -1,4 +1,4 @@
-// LINT_TAG 2860A8F6C8C7BCDFD2D02D7BF2E6D35810D7A4E6EEEF8270FF2EC7D0C0DADA48
+// LINT_TAG 49CD91556DB2E96BC937F16EE1D491BA5B4091DDC70FD819C1CB03D936EC3ACC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2225,7 +2225,7 @@ public class SnProcDAO extends BaseDAO {
         return fields;
     }
 
-    public List<GHostSerialAssignments> getGHostSerialAssignList(String businessUnit, String hostOrganization) {
+    public List<GHostSerialAssignments> getGHostSerialAssignList(String businessUnit, String hostOrganization, String opType) {
         List<String> hostOrganizationList = new ArrayList<>();
         if(hostOrganization != null) {
             hostOrganizationList = Arrays.asList(hostOrganization.split(";"));
@@ -2237,7 +2237,7 @@ public class SnProcDAO extends BaseDAO {
         sql.append("WHERE BUSINESS_UNIT = :businessUnit  \n");
         sql.append("AND TRANSTAT = 'R'  \n");
         sql.append("AND TRANS_TYPE = 'A' \n");
-        sql.append("AND LAST_OPERATION = 'ASSIGN'  \n");
+        sql.append("AND LAST_OPERATION = :opType  \n");
         sql.append("AND HOST_ORGANIZATION in :hostOrganization \n");
         sql.append("ORDER BY WORK_ORDER \n");
 
@@ -2245,6 +2245,7 @@ public class SnProcDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString(), GHostSerialAssignments.class);
         query.setParameter("businessUnit", businessUnit);
         query.setParameterList("hostOrganization", hostOrganizationList);
+        query.setParameter("opType", opType);
         List<GHostSerialAssignments> response = query.list();
         for(GHostSerialAssignments status: response) {
             session.detach(status);

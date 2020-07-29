@@ -1,4 +1,4 @@
-// LINT_TAG D33EC358C94F52377729184D24100E9830EE3EFBD80AA3ED989E52984F0BA7E5
+// LINT_TAG AB76A4B576B880E8DDA3F343647F06D5A3073A5EF7E0B03C4A9AA5A37CE04A4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 
 import java.io.Serializable;
 import java.math.BigDecimal;
@@ -65,6 +68,70 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
     private Long chartPointsToPlot;
     private String isDefined;
     private String freeFormQuery;
+    private Long highAlertNotiTemplatePk;
+    private Long lowAlertNotiTemplatePk;
+    private String highAlertNotiTemplate;
+    private String lowAlertNotiTemplate;
+
+    public DashboardResponseDTO() {
+    }
+
+    public DashboardResponseDTO(Object[] queryResult) {
+        int index = 0;
+        this.setItemId(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0);
+        index++;
+        this.setDescription((String) queryResult[index++]);
+        this.setAlertHigh(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0);
+        index++;
+        this.setAlertLow(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0);
+        index++;
+        this.setAlarmHigh(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0);
+        index++;
+        this.setAlarmLow(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0);
+        index++;
+        this.setrStatus((String) queryResult[index++]);
+        this.setDrillDownTable((String) queryResult[index++]);
+        this.setgDashboardConfigWebPk(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0);
+        index++;
+        String queryString = (String) queryResult[index++];
+        this.setWhoModified((String) queryResult[index++]);
+        this.setDateModified((Date)  queryResult[index++]);
+        this.setScheduleType((String) queryResult[index++]);
+        this.setScheduleInterval((String) queryResult[index++]);
+        this.setScheduleIntervalTime((String) queryResult[index++]);
+        this.setTrendHigh( (BigDecimal) queryResult[index++] );
+        this.setTrendLow( (BigDecimal) queryResult[index++] );
+        this.setPointsToPlot(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0);
+        index++;
+        this.setPointsToSave(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0);
+        index++;
+        this.setIsDefined((String) queryResult[index++]);
+        this.setExecuteBusinessUnit((String) queryResult[index++]);
+        this.setHighAlertNotiTemplatePk(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0);
+        index++;
+        this.setLowAlertNotiTemplatePk(( queryResult[index] != null ) ? ( (BigDecimal) queryResult[index] ).longValue() : 0);
+        index++;
+        this.setHighAlertNotiTemplate((String) queryResult[index++]);
+        this.setLowAlertNotiTemplate((String) queryResult[index++]);
+        if (!StringHelper.isNullorEmpty(queryString)) {
+            try {
+//                    String queryString = queryClob.getSubString(1, (int) queryClob.length());
+                if("T".equals(this.getIsDefined())) {
+                    GDashboardConfigWebQuery queryObj = new ObjectMapper().readValue(queryString, GDashboardConfigWebQuery.class);
+                    this.setQueryType(queryObj.getQueryType());
+                    this.setExecuteBusinessUnit(queryObj.getExecuteBusinessUnit());
+                    this.setColumnList(queryObj.getColumnList());
+                    this.setConditions(queryObj.getConditions());
+                    this.setAggregateColumn(queryObj.getAggregateColumn());
+                    this.setAggregateFunction(queryObj.getAggregateFunction());
+                }else{
+                    this.setFreeFormQuery(queryString);
+                }
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+        }
+    }
 
     public String getQuery() {
         return query;
@@ -400,5 +467,37 @@ public class DashboardResponseDTO extends BaseDTO implements Serializable {
 
     public void setFreeFormQuery(String freeFormQuery) {
         this.freeFormQuery = freeFormQuery;
+    }
+
+    public Long getHighAlertNotiTemplatePk() {
+        return highAlertNotiTemplatePk;
+    }
+
+    public void setHighAlertNotiTemplatePk(Long highAlertNotiTemplatePk) {
+        this.highAlertNotiTemplatePk = highAlertNotiTemplatePk;
+    }
+
+    public Long getLowAlertNotiTemplatePk() {
+        return lowAlertNotiTemplatePk;
+    }
+
+    public void setLowAlertNotiTemplatePk(Long lowAlertNotiTemplatePk) {
+        this.lowAlertNotiTemplatePk = lowAlertNotiTemplatePk;
+    }
+
+    public String getHighAlertNotiTemplate() {
+        return highAlertNotiTemplate;
+    }
+
+    public void setHighAlertNotiTemplate(String highAlertNotiTemplate) {
+        this.highAlertNotiTemplate = highAlertNotiTemplate;
+    }
+
+    public String getLowAlertNotiTemplate() {
+        return lowAlertNotiTemplate;
+    }
+
+    public void setLowAlertNotiTemplate(String lowAlertNotiTemplate) {
+        this.lowAlertNotiTemplate = lowAlertNotiTemplate;
     }
 }

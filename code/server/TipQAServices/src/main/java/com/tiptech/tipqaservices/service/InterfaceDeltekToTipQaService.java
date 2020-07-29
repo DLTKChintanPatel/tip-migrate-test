@@ -1,4 +1,4 @@
-// LINT_TAG 4DC2C13910AC408B0A481CCCB3AB3FFE319A06C19D8705F7C3A16EACDBBF120D
+// LINT_TAG F80CD13B514EDC088A849878E694C7783B16D046CAC65F57B1D05F0EBD51D501
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDeltekToTipQaDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.StgAltItemDAO;
 import com.tiptech.tipqadatamodel.dao.StgAslDAO;
 import com.tiptech.tipqadatamodel.dao.StgBomDAO;
 import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
@@ -43,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
+import com.tiptech.tipqadatamodel.domain.StgAltItem;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
 import com.tiptech.tipqadatamodel.domain.StgBomUpper;
@@ -192,6 +194,9 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 
     @Autowired
     private InterfaceDeltekToTipQaDAO interfaceDeltekToTipQaDAO;
+
+    @Autowired
+    private StgAltItemDAO stgAltItemDAO;
 
     public Boolean processAgentOnce(AgentProcessRequestDTO request) throws Exception {
         interfaceDeltekToTipQaDAO.getEBSConnection();
@@ -490,8 +495,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
 	    stgItemMaster.setTraceByShelfLife(Objects.toString(queryResult[fieldNo], null));
     }
 
-    @Override
-    public Boolean processAgentItemMaster(AgentInfoDTO agentInfo, long logId)
+    public Boolean processItemMaster(AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
@@ -577,8 +581,8 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaService.processAgentItemMaster Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error("InterfaceDeltekToTipQaService.processAgentItemMaster Exception ", e);
+                    "InterfaceDeltekToTipQaService.processItemMaster Exception: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaService.processItemMaster Exception ", e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
@@ -3238,6 +3242,109 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             logger.error("InterfaceDeltekToTipQaService.processAgentPoClause Exception ", e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceDeltekToTipQaService.processAgentPoClause Exception: " + e.getMessage(), stackTrace);
+        }
+        return response;
+    }
+
+    @Override
+    public Boolean processAgentItemMaster(AgentInfoDTO agentInfo, long logId)
+            throws Exception {
+        Boolean response = false;
+        try {
+            response = processItemMaster(agentInfo, logId);
+            response = processSubAgentAltItem(agentInfo, logId) && response;
+        } catch (Exception e) {
+            logger.error("InterfaceDeltekToTipQaService.processAgentItemMaster Exception ", e);
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaService.processAgentItemMaster Exception: " + e.getMessage(), stackTrace);
+        }
+        return response;
+    }
+
+    private Boolean processSubAgentAltItem(AgentInfoDTO agentInfo, long logId) throws Exception {
+        Boolean response = false;
+        List<AgentLogDTO> logs = new ArrayList<>();
+        DeltekToQAOptions agentOptions;
+
+        try {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Alternate Item", logs);
+
+            agentOptions = getDeltekOptions(agentInfo);
+
+            if (agentOptions.companyID == null || agentOptions.companyID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Alternate Item filter 'Company Id' is empty");
+                return false;
+            }
+
+            String altItemViewName = "TIPQA_ALT_ITEM_V";
+            String altItemTableName = "ALT_PART";
+
+            SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+
+            Date hostAltItemRecordDate = null;
+            Date currentDate = null;
+
+            GHostTableDates hostAltItemDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), altItemTableName);
+            Date altItemLastRan = hostAltItemDateObj.getDateModified();
+
+            if (!isNull(sessionFactoryDel)) {
+                try {
+                    Boolean isAltItemViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, altItemViewName, agentInfo);
+
+                    if (!isAltItemViewPresent) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Alternate Item View: " + altItemViewName + " is missing", logs);
+                        return false;
+                    }
+
+                    List<Object[]> hostAltItems = interfaceDeltekToTipQaDAO.getHostAltItems(sessionFactoryDel, agentOptions, altItemViewName,
+                            altItemLastRan, agentInfo);
+
+                    currentDate = altItemLastRan;
+
+                    for (Object[] queryResult : hostAltItems) {
+                        int resultIndex = 0;
+                        hostAltItemRecordDate = (Date) queryResult[resultIndex++];
+                        String partNumber = (String) queryResult[resultIndex++];
+                        long altPartSeqNo = Long.valueOf(String.valueOf(queryResult[resultIndex++]));
+
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Alternate Item record: " + partNumber + " Alternate Part Sequence Number: " + altPartSeqNo, logs);
+
+                        StgAltItem stgAltItem = new StgAltItem();
+                        stgAltItem.setPartNumber(partNumber);
+                        stgAltItem.setAltPartSeqNo(altPartSeqNo);
+                        stgAltItem.setPreferredPart((String) queryResult[resultIndex++]);
+                        stgAltItem.setSupplier((String) queryResult[resultIndex++]);
+                        stgAltItem.setSupplierPartNumber((String) queryResult[resultIndex++]);
+                        stgAltItem.setSupplierPartRev((String) queryResult[resultIndex++]);
+                        stgAltItem.setManufacturer((String) queryResult[resultIndex++]);
+                        stgAltItem.setMfgPartNumber((String) queryResult[resultIndex++]);
+                        stgAltItem.setMfgPartRev((String) queryResult[resultIndex++]);
+                        stgAltItem.setHostOrganization((String) queryResult[resultIndex++]);
+
+                        stgAltItem.generateDefaultValues(agentInfo);
+
+                        stgAltItem.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                        stgAltItem.setHostLastModifiedDate(hostAltItemRecordDate);
+
+                        response = stgAltItemDAO.saveAltItem(stgAltItem, true, logId, agentInfo, logs);
+                        if (canUpdateCurrentDate(hostAltItemRecordDate, currentDate)) {
+                            currentDate = hostAltItemRecordDate;
+                        }
+                    }
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(hostAltItemDateObj, currentDate, altItemLastRan);
+                }
+            }
+        } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaService.processSubagentAltItem: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaService.processSubagentAltItem: ", e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Alternate Item");
         }
         return response;
     }

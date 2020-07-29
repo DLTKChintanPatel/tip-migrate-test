@@ -1,4 +1,4 @@
-// LINT_TAG 852A7EF7428E5C8C57395671F02B0B4FA3B5AD11FAC215EB8243A670E2B300F
+// LINT_TAG F298CA8FD9D99A3D08511B4EB79F73F5A9C3D1E90EB721F487F9C98EB387487F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
+import com.tiptech.tipqadatamodel.domain.GDashboardUserWeb;
 import com.tiptech.tipqadatamodel.domain.GDashboardValueWeb;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
@@ -79,6 +80,9 @@ public class SchedulerService {
 
     @Autowired
     private ConnectionStats connectionStats;
+
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
 
     // ToDo: We'll probably want to make the schedule run time configurable
     //  for customers, and give them a way of disabling it altogether
@@ -163,6 +167,23 @@ private void scheduleOverdueJobs() {
                 value = getValueForFreeformConfig(request, response, columnList);
             }
 
+            if (value >= request.getAlertHigh() || value <= request.getAlertLow()) {
+                List<GDashboardUserWeb> gDashboardUserWebList = gDashboardUserWebDAO.getGDashboardUserWebByItemId(request.getItemId());
+                    for (GDashboardUserWeb gDashboardUserWeb : gDashboardUserWebList) {
+                        if (value >= request.getAlertHigh() && "T".equals(gDashboardUserWeb.getEmailOnAlertHigh())
+                                && !isNull(request.getHighAlertNotiTemplatePk())) {
+                            notificationTemplateService.writeEmailForDashboardTrendWarning(request.getHighAlertNotiTemplatePk(),
+                                    request.getDescription(), value, request.getAlertHigh(), gDashboardUserWeb.getLoginid(),
+                                    gDashboardUserWeb.getBusinessUnit());
+                        } else if (value <= request.getAlertLow() && "T".equals(gDashboardUserWeb.getEmailOnAlertLow())
+                                && !isNull(request.getLowAlertNotiTemplatePk())) {
+                            notificationTemplateService.writeEmailForDashboardTrendWarning(request.getLowAlertNotiTemplatePk(),
+                                    request.getDescription(), value, request.getAlertLow(), gDashboardUserWeb.getLoginid(),
+                                    gDashboardUserWeb.getBusinessUnit());
+                        }
+                    }
+            }
+
             BigDecimal slope;
             Date currDate = utilDAO.getDBCurrentDate();
             List<GDashboardValueWeb> gDashboardValueWebList = gDashboardConfigWebDAO.getAllGDashboardValueRecordForItem(request.getItemId());
@@ -186,6 +207,8 @@ private void scheduleOverdueJobs() {
 
     public String formatValueQuery(GDashboardConfigWebQuery q, QueryOptionsDTO queryOptions) throws JsonProcessingException {
         StringBuilder query = new StringBuilder(2048);
+        StringBuilder conditions = new StringBuilder(2048);
+        StringBuilder joinClauses = new StringBuilder(2048);
         String dbField;
         String tableName = "";
         String column = "";
@@ -264,19 +287,24 @@ private void scheduleOverdueJobs() {
             }
             q.setAggregate(aggregate);
 
+            for (String crit : queryOptions.getCriteria()) {
+//                crit = crit.replace(tableName, "");
+//                crit = crit.replace(".", "");
+                conditions.append(crit).append("\n");
+            }
+
+            for(String joinClause: queryOptions.getJoins()){
+                joinClauses.append(" ").append(joinClause).append("\n");
+            }
+
             query.append(aggregate)
                     .append(" FROM ")
                     .append(tableName)
-                    .append(" WHERE 1=1 ");
-
-            for (String crit : queryOptions.getCriteria()) {
-                crit = crit.replace(tableName, "");
-                crit = crit.replace(".", "");
-                query.append(crit)
-                        .append("\n");
-            }
+                    .append(joinClauses)
+                    .append(" WHERE 1=1 ")
+                    .append(conditions);
             //check for businessUnit
-            query.append(" and BUSINESS_UNIT = '").append(q.getExecuteBusinessUnit()).append("'")
+            query.append(" AND " + tableName + ".BUSINESS_UNIT = '").append(q.getExecuteBusinessUnit()).append("'")
                     .append("\n");
         }
         return query.toString();
@@ -359,13 +387,14 @@ private void scheduleOverdueJobs() {
     }
 
     private Long getValueForDefinedConfig(GDashboardConfigWebQuery q, List<Object[]> response) {
+        Long value = 0L;
         try {
             QueryOptionsDTO qOptions = dashboardService.processQuery(q);
 
             if (!StringHelper.isNullorEmpty(q.getQueryType()) && q.getColumnList().size() > 0 && q.getConditions().size() > 0) {
                 String query = formatValueQuery(q, qOptions);
                 LOGGER.debug("Value Query formed :: \n" + query);
-                Long value = gDashboardConfigWebDAO.getAggregateValue(query, qOptions);
+                value = gDashboardConfigWebDAO.getAggregateValue(query, qOptions);
                 query = formatQuery(q, qOptions);
                 LOGGER.debug("Query formed :: \n" + query);
                 response.addAll(gDashboardConfigWebDAO.executeQuery(query, qOptions));
@@ -374,7 +403,7 @@ private void scheduleOverdueJobs() {
         } catch (Exception e) {
             LOGGER.warn("Exception parsing and executing query", e);
         }
-        return 0L;
+        return value;
     }
 
     private Long getValueForFreeformConfig(GDashboardConfigWeb request, List<Object[]> response, List<Long> columnList) {

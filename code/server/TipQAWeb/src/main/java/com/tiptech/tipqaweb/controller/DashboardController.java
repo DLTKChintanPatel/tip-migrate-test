@@ -1,4 +1,4 @@
-// LINT_TAG 826B7D71C646D2AE18F3024BC5EA4F50C7FDC7F1B899BAA22313CD7EC73920BB
+// LINT_TAG 2F66068E370A0C42A65888AED6BF71963B723FC8C7B49EFEC13230D71F6E55D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaweb.controller;
 
 import com.beust.jcommander.internal.Lists;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardDrillDownDTO;
 import com.tiptech.tipqadatamodel.dto.DashboardQueryDTO;
@@ -16,6 +17,7 @@ import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.DefaultDashboardNotificationTemplateDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.GDashboardConfigWebQuery;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -91,8 +93,15 @@ public class DashboardController {
     @RequestMapping(value = "/dashboard/getQuery", method = RequestMethod.PUT)
     public @ResponseBody
     DashboardResponseDTO getDataset(@RequestBody DashboardQueryDTO query) {
-        return dashboardService.getQuery(userInfo.getLoginId(), userInfo.getBusinessUnit(),
-                query.getgDashboardConfigWebPk());
+        DashboardResponseDTO response = new DashboardResponseDTO();
+        try{
+            response = dashboardService.getQuery(query.getgDashboardConfigWebPk());
+            return response;
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
     }
 
     @RequestMapping(value = "/dashboard/deleteQuery", method = RequestMethod.PUT)
@@ -456,6 +465,20 @@ public class DashboardController {
         TestQueryResponseDTO response = new TestQueryResponseDTO();;
         try{
             response = dashboardService.testDefinedQuery(request);
+            return response;
+        } catch (Throwable e) {
+            LOGGER.error(e.getMessage(), e);
+            response.setMessage(PropertyUtil.getString("SQL_ERROR").replace("%s%", e.getMessage()));
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "dashboard/getDefaultDashboardEmailTemplate", method = RequestMethod.PUT)
+    public @ResponseBody
+    DefaultDashboardNotificationTemplateDTO getDefaultDashboardEmailTemplate(@RequestBody BaseRequestDTO request) {
+        DefaultDashboardNotificationTemplateDTO response = new DefaultDashboardNotificationTemplateDTO();
+        try{
+            response = dashboardService.getDefaultDashboardEmailTemplate(request);
             return response;
         } catch (Throwable e) {
             LOGGER.error(e.getMessage(), e);
