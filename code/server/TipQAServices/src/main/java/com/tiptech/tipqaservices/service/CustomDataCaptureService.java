@@ -1,4 +1,4 @@
-// LINT_TAG 5C2B70D3FA291AD5C6279BC2636545EFD8DB158AA9C25356142C41B6352EEC4F
+// LINT_TAG 50345F096084F7F8617944F985CC1750358DC4DF263CAE656D053EF7C1D5658E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.ChCustomData;
 import com.tiptech.tipqadatamodel.domain.ConditionalFormat;
 import com.tiptech.tipqadatamodel.domain.DmCustomData;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsRevisions;
@@ -47,6 +48,7 @@ import com.tiptech.tipqadatamodel.domain.RiCustomData;
 import com.tiptech.tipqadatamodel.domain.SfeBatchRecords;
 import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
+import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
@@ -93,6 +95,8 @@ import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementsSaveInBatchResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteResponseDTO;
@@ -125,6 +129,7 @@ import com.tiptech.tipqaservices.dto.SaveCustomDataCalcRunTimeForSnRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCustomDataCalcRunTimeForSnResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSpcDataEntryUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.SnAssetCustomDataSaveDTO;
 import com.tiptech.tipqaservices.dto.SnCustDataCalcHistDTO;
 import com.tiptech.tipqaservices.dto.SnCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.SpcSfeCommCritUpdateRequestDTO;
@@ -549,12 +554,12 @@ public class CustomDataCaptureService {
             tx.setTimeout(1000);
             
             Date currentDate = utilDAO.getDBCurrentDate(session);
-            
+
             GUiCustomRecords customRecord = customElementDao.getLatestCustomRecord(session, request.getModuleFk(), request.getModuleRev(), request.getModuleName());
             LOGGER.debug("The last custom record is : "+ customRecord);
             
             GUiCustomRecords originalCustomRecord = new GUiCustomRecords();
-            
+
             boolean canHaveElementInOtherScreen = false;
             long newRev = 0;
             GUiCustomRecords customRecordToSave = new GUiCustomRecords();
@@ -622,9 +627,7 @@ public class CustomDataCaptureService {
                 for(ElementSpecificDataDTO specData : request.getElementSpecData()) {
                     long elmentId = specData.getElementId();
                     Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(elmentId).getRevision() : null;
-                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, specData.getIsRequired(), request.getScreenName(), maxRev,
-                            specData.getElementSpecInputType() != null ? specData.getElementSpecInputType() : "N/A",
-                            specData.getElementSpecInputValue() != null ? specData.getElementSpecInputValue() : "N/A");
+                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), elmentId, specData.getIsRequired(), request.getScreenName(), maxRev);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
 
                     LOGGER.debug("The operation to custom record relation is : "+ operationToCustomRecordRelation);
@@ -633,13 +636,19 @@ public class CustomDataCaptureService {
                         // This call adds the pieces to the query builder tables to make the item searchable
                         this.updateQueryBuilder(session, elmentId, request.getModuleName(), request.getScreenName());
                     }
+
+                    if (specData.getRecordAssetGroupsGrid() != null && !specData.getRecordAssetGroupsGrid().isEmpty()) {
+                        for (int i = 0; i < specData.getRecordAssetGroupsGrid().size(); i++) {
+                            GUiAssetSpecData gUiAssetSpecData = specData.getRecordAssetGroupsGrid().get(i);
+                            gUiAssetSpecData.setGUiCustomRecordsPk(customRecordToSave.getGUiCustomRecordsPk());
+                            customElementDao.createOrUpdateGUiAssetSpecData(session, gUiAssetSpecData);
+                        }
+                    }
                 }
                 //Copy the elements of other screen in relation table with updated GUiRecordsToElements revision
                 for(CustomElementDTO element : elementInOtherScreen) {
                     Long maxRev = Arrays.stream(modulesToSaveRevision).anyMatch(request.getModuleName()::equals) ? customElementDao.getUiElementByElementId(element.getElementId()).getRevision() : null;
-                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getScreenName(),maxRev,
-                            element.getElementSpecInputType() != null ? element.getElementSpecInputType() : "N/A",
-                            element.getElementSpecInputValue() != null ? element.getElementSpecInputValue() : "N/A");
+                    operationToCustomRecordRelation = new GUiRecordsToElements(customRecordToSave.getGUiCustomRecordsPk(), element.getElementId(), element.getIsRequired(), element.getScreenName(),maxRev);
                     LOGGER.debug("The operation to custom record relation copied is : "+ operationToCustomRecordRelation);
                     customElementDao.updateRecordsToElementsRelation(session, operationToCustomRecordRelation);
                 }
@@ -798,8 +807,6 @@ public class CustomDataCaptureService {
                 }
                 customElement.setIsRequired(recordToElementRel.getIsRequired()); 
                 customElement.setScreenName(recordToElementRel.getScreenName());
-                customElement.setElementSpecInputType(recordToElementRel.getElementSpecInputType());
-                customElement.setElementSpecInputValue(recordToElementRel.getElementSpecInputValue());
                 customElementsDto.add(customElement);
             }
         }
@@ -826,13 +833,9 @@ public class CustomDataCaptureService {
                     GUiRecordsToElements elementProp = new GUiRecordsToElements();
                     elementProp.setIsRequired(elementDto.getIsRequired());
                     elementProp.setScreenName(elementDto.getScreenName());
-                    elementProp.setElementSpecInputType(elementDto.getElementSpecInputType());
-                    elementProp.setElementSpecInputValue(elementDto.getElementSpecInputValue());
                     long elmentPk = elementDto.getElementId();
                     long maxRev = customElementDao.getUiElementByElementId(elmentPk).getRevision();
-                    GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(customRecord.getGUiCustomRecordsPk(), elmentPk, elementDto.getIsRequired(), elementDto.getScreenName(), maxRev,
-                            elementDto.getElementSpecInputType() != null ? elementDto.getElementSpecInputType() : "N/A",
-                            elementDto.getElementSpecInputValue() != null ? elementDto.getElementSpecInputValue() : "N/A");
+                    GUiRecordsToElements operationToCustomRecordRelation = new GUiRecordsToElements(customRecord.getGUiCustomRecordsPk(), elmentPk, elementDto.getIsRequired(), elementDto.getScreenName(), maxRev);
                     customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
                 }
             }
@@ -1546,7 +1549,7 @@ public class CustomDataCaptureService {
 
         for(SnCustomElementDataDTO elementData : elementDataList){
             SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), moduleSn,
-                    elementData.getSerialNum(), businessUnit, screenName, batchNumber, elementData.getElementSpecInputType(), elementData.getElementSpecInputValue());
+                    elementData.getSerialNum(), businessUnit, screenName, batchNumber);
             SnCustomData snCustomData = new SnCustomData();
             if(snCustomDataOld != null) {
                 BeanUtils.copyProperties(snCustomDataOld, snCustomData);
@@ -1560,8 +1563,6 @@ public class CustomDataCaptureService {
                 snCustomData.setBusinessUnit(businessUnit);
                 snCustomData.setGUiElementsFk(elementData.getGUiElementsFk());
                 snCustomData.setBatchNumber(batchNumber);
-                snCustomData.setElementSpecInputType(elementData.getElementSpecInputType());
-                snCustomData.setElementSpecInputValue(elementData.getElementSpecInputValue());
             }
             //Starts--------actual data attributes
             if(elementData.isIsMemoTextChanged()) {
@@ -1700,6 +1701,26 @@ public class CustomDataCaptureService {
                     }
                 }
             }
+
+            //Record asset type
+            if(gUiElement != null && "recordAsset".equals(gUiElement.getElementType())
+                    && elementData.getRecordAssetData() != null && elementData.getRecordAssetData().size() > 0) {
+                List<SnAssetCustomData> assetDataToSave = new ArrayList<>();
+                for(SnAssetCustomDataSaveDTO assetSaveDto: elementData.getRecordAssetData()) {
+                    SnAssetCustomData assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPkAndGroupNo(snCustomData.getSnCustomDataPk(), assetSaveDto.getGroupNo());
+                    if(assetCustomData != null) {
+                        assetCustomData.setAssetValue(assetSaveDto.getAssetValue());
+                        assetDataToSave.add(assetCustomData);
+                    } else {
+                        SnAssetCustomData newAssetCustomData = new SnAssetCustomData();
+                        newAssetCustomData.setSnCustomDataPk(snCustomData.getSnCustomDataPk());
+                        newAssetCustomData.setGroupNo(assetSaveDto.getGroupNo());
+                        newAssetCustomData.setAssetValue(assetSaveDto.getAssetValue());
+                        assetDataToSave.add(newAssetCustomData);
+                    }
+                }
+                shopFloorDAO.saveOrUpdateObjects(assetDataToSave);
+            }
         }
         return success;
     }
@@ -1710,7 +1731,7 @@ public class CustomDataCaptureService {
                 if(StringHelper.isNullorEmpty(elementData.getSerialNum()) && Objects.equals(batchNumber, elementData.getBatchNumber())) {
                     SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), 
                             elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName(), 
-                            elementData.getBatchNumber(), elementData.getElementSpecInputType(), elementData.getElementSpecInputValue());
+                            elementData.getBatchNumber());
                     if(snCustomDataOld != null) {
                         //Create transaction record
                         SnCustomData snCustomDataTrans = new SnCustomData();
@@ -2456,6 +2477,16 @@ public class CustomDataCaptureService {
                 }
             }
             response.setStepsCustomElementsData(stepsCustomElementData);
+        }
+        return response;
+    }
+
+    public GetGUiAssetSpecDataResponseDTO getGUiAssetSpecData(GetGUiAssetSpecDataRequestDTO request) {
+        GetGUiAssetSpecDataResponseDTO response = new GetGUiAssetSpecDataResponseDTO();
+        if(request.getGUiCustomRecordsPk() != 0 && request.getGUiElementsId() != 0) {
+            List<GUiAssetSpecData> assetSpecData = customElementDao.getGUiAssetSpecDataByCustomRecPkAndElementId(request.getGUiCustomRecordsPk(), request.getGUiElementsId(),
+                    request.getScreenName());
+            response.setAssetSpecData(assetSpecData);
         }
         return response;
     }

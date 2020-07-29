@@ -1,4 +1,4 @@
-// LINT_TAG D05C3B11AD8663749666201CFF92E5F6DF536EEE53365E85771FC219E58F1637
+// LINT_TAG E42E73453D209827A31B809FC0D27CD0E8B1AB2FBF49A91A3A695BE36BC054A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,8 +17,6 @@ public class GUiRecordsToElements extends DomainBase {
     private String isRequired;
     private String screenName;
     private Long gUiElementsRevision;
-    private String elementSpecInputType;
-    private String elementSpecInputValue;
     
     public GUiRecordsToElements() {
     }
@@ -28,7 +26,6 @@ public class GUiRecordsToElements extends DomainBase {
         this.GUiElementsPk = GUiElementsPk;
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
         this.screenName = screenName;
-        this.setElementSpecificData(null, null);
     }
     
     public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String screenName, Long gUiElementsRevision) {
@@ -37,21 +34,6 @@ public class GUiRecordsToElements extends DomainBase {
         this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
         this.screenName = screenName;
         this.gUiElementsRevision = gUiElementsRevision;
-        this.setElementSpecificData(null, null);
-    }
-
-    public GUiRecordsToElements(long GUiCustomRecordsPk, long GUiElementsPk, String isRequired, String screenName, Long gUiElementsRevision, String elementSpecInputType, String elementSpecInputValue) {
-        this.GUiCustomRecordsPk = GUiCustomRecordsPk;
-        this.GUiElementsPk = GUiElementsPk;
-        this.isRequired = StringHelper.isNullorEmpty(isRequired) ? "F" : isRequired;
-        this.screenName = screenName;
-        this.gUiElementsRevision = gUiElementsRevision;
-        this.setElementSpecificData(elementSpecInputType, elementSpecInputValue);
-    }
-
-    private void setElementSpecificData(String elementSpecInputType, String elementSpecInputValue) {
-        this.elementSpecInputType = elementSpecInputType != null ? elementSpecInputType : "N/A";
-        this.elementSpecInputValue = elementSpecInputValue != null ? elementSpecInputValue : "N/A";
     }
 
     public long getGUiCustomRecordsPk() {
@@ -92,22 +74,6 @@ public class GUiRecordsToElements extends DomainBase {
 
     public void setgUiElementsRevision(Long gUiElementsRevision) {
         this.gUiElementsRevision = gUiElementsRevision;
-    }
-
-    public String getElementSpecInputType() {
-        return elementSpecInputType;
-    }
-
-    public void setElementSpecInputType(String elementSpecInputType) {
-        this.elementSpecInputType = elementSpecInputType;
-    }
-
-    public String getElementSpecInputValue() {
-        return elementSpecInputValue;
-    }
-
-    public void setElementSpecInputValue(String elementSpecInputValue) {
-        this.elementSpecInputValue = elementSpecInputValue;
     }
 
     @Override

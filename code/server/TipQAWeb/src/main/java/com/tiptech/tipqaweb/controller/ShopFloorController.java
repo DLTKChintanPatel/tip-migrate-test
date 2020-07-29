@@ -1,4 +1,4 @@
-// LINT_TAG 60D6E734C3D618756DC48E3B44C2A16AD2591FE24172F560BA02B4027B9F0CDF
+// LINT_TAG C43044BD93187ABA70270777B60206BF0D85C299E8FFEE74A8C4AB43311A6BD8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,8 @@ import com.tiptech.tipqaservices.dto.GetGroupManagementWoListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGroupManagementWoListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsByPksResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSfeBatchesByPksRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSnAssetCustomDataRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSnAssetCustomDataResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordAssetNumberValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
@@ -1300,6 +1302,21 @@ public class ShopFloorController {
             response = new SfeSetWorkingQuantityResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value="sf/getSnAssetCustomData", method = RequestMethod.PUT)
+    public GetSnAssetCustomDataResponseDTO getSnAssetCustomData(@RequestBody GetSnAssetCustomDataRequestDTO request) {
+        GetSnAssetCustomDataResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = shopFloorService.getSnAssetCustomData(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GetSnAssetCustomDataResponseDTO();
+            response.setMessage(e.getMessage());
         }
         return response;
     }
