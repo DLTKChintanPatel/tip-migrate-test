@@ -1,5 +1,5 @@
 
-// LINT_TAG C449F5AD7D7D0BC96CCC268D49A634ECCB64989E2B7F6629597F73C61365D0BB
+// LINT_TAG 810B02994D2143012E90F0891317FCBA3EE4BBAFC9D4E2FE77D6077E7AEE8237
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2493,6 +2493,10 @@ class DataService {
 
     getChRecord(params) {
         return this.doPut('ch/get', params);
+    }
+
+    getChTypeReportLists(params) {
+        return this.doPut('ch/getTypeReportLists', params);
     }
 
     getChActionHistoryList(params) {
@@ -8572,6 +8576,10 @@ class DataService {
 
     getChToNcRelationReport(params) {
         return this.doPut("ch/getNcRelationReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getChProcessReport(params) {
+        return this.doPut("ch/getProcessReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
     printIpLabel(params) {

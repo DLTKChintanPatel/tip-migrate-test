@@ -1,4 +1,4 @@
-// LINT_TAG 72B505EC1CFD96137FDC9E3EA849371ABD02938FCB0D07DE00A7E231C2F07B9E
+// LINT_TAG 3B462CDFE3705130D9AE4F2612758DC78929B6A955D4EF5F2C11414A4719095A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -72,6 +72,8 @@ class ComplaintHandlingController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        this.processParams = {};
 
         this.domain.isShopFloorCh = ($state.current.name.includes('shopfloorexecution'));
         // for standalone this should always be true, from external need to set according to their rules
@@ -401,8 +403,173 @@ class ComplaintHandlingController extends ComponentController {
         return this.dataService.saveAndCleanupCh(request, cleanup);
     }
 
+    changeReportOption() {
+        if (this.processParams.reportOption == 'listOfAllCh') {
+            this.processParams.printAttach = false;
+        }
+    }
+
+    typeGetProcessKey(type) {
+        let key = this.domain.typeMap.get(type);
+        if (!key) {
+            key = "ALL";
+        }
+        return key;
+    }
+
+    checkProcessSelected() {
+        let tkey = null;
+        let invalid = [];
+        if ( this.domain.selectedRows && this.domain.selectedRows.length ) {
+            this.domain.rowCount = this.domain.selectedRows.length;
+            for (let i = 0; i < this.domain.rowCount; i++) {
+                let rowKey = this.typeGetProcessKey(this.domain.selectedRows[i].chType);
+                if (!tkey) {
+                    tkey = rowKey;
+                }
+                if (tkey != rowKey) {
+                    invalid.push(this.domain.selectedRows[i].chType);
+                }
+            }
+        } else {
+            this.domain.rowCount = 0;
+        }
+        return invalid;
+    }
+
     processReport() {
-        angular.element('#processReport').modal('show');
+        this.processParams = {};
+        if ( !this.domain.keyMap || this.domain.keyMap.size == 0 ) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getChTypeReportLists(params).then( result => {
+                $log.info("getChTypeReportLists result: ", result);
+                let data = result.data;
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    $log.info("data: ", data);
+                    let keylist = data.keylist;
+                    this.domain.keyMap = new Map();
+                    for (let i = 0; i < keylist.length; i++) {
+                        this.domain.keyMap.set(keylist[i].left, keylist[i].right);
+                    }
+                    this.domain.keyMap.set("ALL", data.alllist);
+
+                    let typelist = data.typelist;
+                    this.domain.typeMap = new Map();
+                    for (let i = 0; i < typelist.length; i++) {
+                        this.domain.typeMap.set(typelist[i].left, typelist[i].right);
+                    }
+
+                    this.prepProcessDialog();
+                }
+            });
+        } else {
+            this.prepProcessDialog();
+        }
+    }
+
+    prepProcessDialog() {
+        // check selected
+        let invalid = this.checkProcessSelected();
+        if ( invalid.length ) {
+            let message = this.vari[0].CH_TYPE_LIMITS_WHICH_CH_REPORT_TYPES;
+            message = message.replace("%1%", invalid.join(", "));
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            if (this.domain.rowCount == 1) {
+                this.processParams.reportOption = "selectedCh";
+            }
+            if (this.domain.rowCount > 1) {
+                this.processParams.reportOption = "allSelected";
+            }
+            if ( this.domain.selectedRows && this.domain.selectedRows.length ) {
+                this.domain.typeReportList = this.domain.keyMap.get(this.typeGetProcessKey(this.domain.selectedRows[0].chType));
+            } else {
+                this.domain.typeReportList = this.domain.keyMap.get("ALL");
+            }
+            angular.element('#processReport').modal('show');
+        }
+    }
+
+    canPrintProcess() {
+        let retval = false;
+        if (this.processParams.reportOption) {
+            if (this.processParams.reportOption == 'listOfAllCh') {
+                retval = true;
+            }
+            if (this.processParams.reportType) {
+                retval = true;
+            }
+        }
+        return retval;
+    }
+
+    printProcessReport() {
+        //validate
+        let failSet = new Set();
+        this.processParams.chList = [];
+        switch (this.processParams.reportOption) {
+            case "selectedCh":
+                {
+                    let rec = this.domain.selectedRows[0];
+                    this.processParams.chList.push(rec.chsn);
+                }
+                this.getProcessReport();
+                break;
+            case "allSelected":
+                for (let i = 0; i < this.domain.selectedRows.length; i++) {
+                    let rec = this.domain.selectedRows[i];
+                    this.processParams.chList.push(rec.chsn);
+                }
+                this.getProcessReport();
+                break;
+            case "allInQuery":
+                for (let i = 0; i < this.domain.chResults.length; i++) {
+                    let rec = this.domain.chResults[i];
+                    this.processParams.chList.push(rec.chsn);
+
+                    let key = this.typeGetProcessKey(rec.chType);
+                    let list = this.domain.keyMap.get(key);
+                    if (list.indexOf(this.processParams.reportType) < 0) {
+                        failSet.add(rec.chType);
+                    }
+                }
+                if (set.size) {
+                    let seta = failset.keys();
+                    let warningMessage = this.vari[0].this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    warningMessage = warning.Message.replace("%1%", seta.join());
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.getProcessReport();
+                }
+                break;
+            default:
+                for (let i = 0; i < this.domain.chResults.length; i++) {
+                    let rec = this.domain.chResults[i];
+                    this.processParams.chList.push(rec.chsn);
+                }
+                this.getProcessReport();
+                break;
+        }
+        angular.element('#processReport').modal('hide');
+    }
+
+    getProcessReport() {
+        this.processParams.businessUnit = this.userData.businessUnit;
+        this.dataService.getChProcessReport(this.processParams).then( result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+        });
     }
 
     downloadReport() {
@@ -2119,7 +2286,7 @@ class ComplaintHandlingController extends ComponentController {
     /**Load custom element in screen */
     loadCustomElements() {
         let params = {
-            "moduleFk":     this.chType.chTypePk,
+            "moduleFk":     this.chType.chTypeKey,
             "moduleRev":    this.chType.typeRev,
             "moduleSn":     this.chRecord ? this.chRecord.chsn : "",
             "businessUnit": this.chRecord ? this.chRecord.businessUnit : "",
@@ -2248,25 +2415,23 @@ class ComplaintHandlingController extends ComponentController {
 
     /**Save custom element data in DB*/
     saveCustomElementsData(chLetter) {
-        if (chLetter) {
-            let dataToSave = this.createCustomElemenetDataDto();
-            if (this.chRecord.chsn) {
-                let params = {
-                    "customElementsData": dataToSave,
-                    "loginId":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
-                    "chsn":               this.chRecord.chsn,
-                    "screenName":         this.name,
-                    "chLetter":           chLetter
-                };
-                this.complainthandlingservice.saveCustomElementDataForCh(params).then(data => {
-                    let message = data.message;
-                    if (message) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        this.displayErrorMessage(this.warningMessage);
-                    }
-                });
-            }
+        let dataToSave = this.createCustomElemenetDataDto();
+        if (this.chRecord.chsn) {
+            let params = {
+                "customElementsData": dataToSave,
+                "loginId":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "chsn":               this.chRecord.chsn,
+                "screenName":         this.name,
+                "chLetter":           chLetter
+            };
+            this.complainthandlingservice.saveCustomElementDataForCh(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage(this.warningMessage);
+                }
+            });
         }
     }
 
@@ -2343,7 +2508,7 @@ class ComplaintHandlingController extends ComponentController {
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params = {
                 "enableDataCapture": true,
-                "moduleFk":          this.chType.chTypePk,
+                "moduleFk":          this.chType.chTypeKey,
                 "moduleRev":         this.chType.typeRev,
                 "moduleName":        "CH",
                 "loginId":           this.userData.loginId,
