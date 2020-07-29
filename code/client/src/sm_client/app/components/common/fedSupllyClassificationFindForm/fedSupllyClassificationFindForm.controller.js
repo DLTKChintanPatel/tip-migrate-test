@@ -1,4 +1,4 @@
-// LINT_TAG 3C40F2913ACB2F5E543C08EACE35C436D20B9F89663F0C9BC0DA5AAC2FD79A39
+// LINT_TAG EDB587A784F3CADEC28AB723CE448151530FF34028F194A3D4BD3456BDB632B4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,6 +25,13 @@ class FedSupllyClassificationFindFormController {
     }
 
     initialize() {
+        $('#fedSupllyClassificationFindFormQuery').find('.modal-content').resizable({});
+        $('#fedSupllyClassificationFindFormQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#fedSupllyClassificationFindFormQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.fedSupllyClassificationListGridConfig = this.getFedSupllyClassificationListGridConfig();
         this.fedSupllyClassificationListGridData = [];
         this.findForm = {};

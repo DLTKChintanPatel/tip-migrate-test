@@ -19,6 +19,20 @@ class LinkedNcCreationPromptController {
         this.letterDataGridContainer = 'serialListDataGridContainer';
         this.letterDataGridConfig = this.getLetterDataGridConfig();
         componentScope = this;
+        let ids = [
+            '#ncTypeModal',
+            '#warningMessLinedNcCreate',
+            '#letterSelectForNc'
+        ];
+        for (let id of ids) {
+            $(id).find('.modal-content').resizable({});
+            $(id).find('.modal-dialog').draggable({ handle:'.modal-header'});
+            $(id).on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
+        }
     }
 
     setup( params ) {

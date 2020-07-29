@@ -21,6 +21,13 @@ class PersonnelIdFindFormController {
     }
 
     initialize() {
+        $('#personnelIdQuery').find('.modal-content').resizable();
+        $('#personnelIdQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#personnelIdQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.personnelIdListGridConfig = this.getPersonnelIdListGridConfig();
         this.personnelIdListGridData = [];
         this.findForm = {};

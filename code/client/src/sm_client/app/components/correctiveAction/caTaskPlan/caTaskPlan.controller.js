@@ -1,4 +1,4 @@
-// LINT_TAG C8EFEFC0C16A7C6148A3D598518E2C51413F1D57EED2FD63BD3EC0E20467E856
+// LINT_TAG A06668A7BA4E3FC458E96A4C60CACAC04E2EAE33FF12F9DBEE0ACC946DAD88F1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -50,7 +50,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
         this.taskElement = {
             "id":            "taTask",
-            "isReadOnly":    this.caRecord.caStatus !== 'WCA',
+            "isReadOnly":    this.caRecord.caStatus !== 'WCA' || this.screenReadOnly,
             "dataSource":    this,
             "bindValue":     "taskPlanText",
             "ngChangeEvent": this.updateTaskPlanText
@@ -58,7 +58,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
         this.followElement = {
             "id":            "taFollow",
-            "isReadOnly":    this.caRecord.caStatus !== 'WFL' || !this.canAddFollowupComments,
+            "isReadOnly":    this.caRecord.caStatus !== 'WFL' || !this.canAddFollowupComments || this.screenReadOnly,
             "dataSource":    this,
             "bindValue":     "followupText",
             "ngChangeEvent": this.updateFollowupText
@@ -88,7 +88,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
     initAttachmentBars () {
         this.capaAttachSettings = {
-            "isViewOnly":          this.caRecord.caStatus !== 'WCA' ? true : false,
+            "isViewOnly":          (this.screenReadOnly || this.caRecord.caStatus !== 'WCA') ? true : false,
             "moduleType":          "CA",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -99,7 +99,7 @@ class CaTaskPlanController extends CorrectiveActionController {
             "viewingDoc":          false
         };
         this.followUpAttachSettings = {
-            "isViewOnly":          this.caRecord.caStatus !== 'WFL' ? true : false,
+            "isViewOnly":          (this.screenReadOnly || this.caRecord.caStatus !== 'WFL') ? true : false,
             "moduleType":          "CA",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -995,10 +995,10 @@ class CaTaskPlanController extends CorrectiveActionController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.caRecord.caStatus !== "WCA"';
+        editorConfig.readOnly = 'vm.caRecord.caStatus !== "WCA" || vm.screenReadOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.taskPlanText',
-            "readOnly": 'vm.caRecord.caStatus !== "WCA"',
+            "readOnly": 'vm.caRecord.caStatus !== "WCA" || vm.screenReadOnly',
             "disabled": 'false'
         };
         return editorConfig;
@@ -1018,10 +1018,10 @@ class CaTaskPlanController extends CorrectiveActionController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.caRecord.caStatus !== "WFL" || !vm.canAddFollowupComments';
+        editorConfig.readOnly = 'vm.caRecord.caStatus !== "WFL" || !vm.canAddFollowupComments || vm.screenReadOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.followupText',
-            "readOnly": 'vm.caRecord.caStatus !== "WFL" || !vm.canAddFollowupComments',
+            "readOnly": 'vm.caRecord.caStatus !== "WFL" || !vm.canAddFollowupComments || vm.screenReadOnly',
             "disabled": 'false'
         };
         return editorConfig;

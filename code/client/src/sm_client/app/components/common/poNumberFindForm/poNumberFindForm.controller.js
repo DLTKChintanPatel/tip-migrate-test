@@ -20,6 +20,13 @@ class PoNumberFindFormController {
     }
 
     initialize () {
+        $('#poNumberQuery').find('.modal-content').resizable();
+        $('#poNumberQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#poNumberQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.poNumberListGridConfig = this.getPoNumberListGridConfig();
         this.poNumberListGridData = [];
         this.findForm = {};

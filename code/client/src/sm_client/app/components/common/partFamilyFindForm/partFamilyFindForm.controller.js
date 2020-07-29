@@ -28,6 +28,7 @@ class PartFamilyFindFormController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         pfff = this;
         this.initialize();
+        this.initModal();
     }
 
     setup() {
@@ -35,6 +36,16 @@ class PartFamilyFindFormController extends ComponentController {
         this.partFamilyGridData = [];
         this.findForm = {};
         this.isOKDisabled = true;
+    }
+
+    initModal() {
+        $('#partFamilyQuery').find('.modal-content').resizable();
+        $('#partFamilyQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#partFamilyQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
     }
 
     isNullOrEmpty(field) {

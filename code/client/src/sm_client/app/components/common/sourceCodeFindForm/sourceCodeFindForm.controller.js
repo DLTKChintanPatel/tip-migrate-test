@@ -18,6 +18,13 @@ class SourceCodeFindFormController {
     }
 
     initialize() {
+        $('#sourceCodeQuery').find('.modal-content').resizable();
+        $('#sourceCodeQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#sourceCodeQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.sourceCodeListGridConfig = this.getSourceCodeListGridConfig();
         this.sourceCodeListGridData = [];
         this.findForm = {};

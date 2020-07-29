@@ -14,10 +14,20 @@ class ZoomMemoFormController extends ComponentController {
         this.scope = $scope;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.initModal();
         let self = this;
         zmf = self;
     }
 
+    initModal() {
+        $('#zoomMemo').find('.modal-content').resizable();
+        $('#zoomMemo').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#zoomMemo').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
+    }
     setElement ( element, header ) {
         this.zoomElement = element;
         this.header = header;

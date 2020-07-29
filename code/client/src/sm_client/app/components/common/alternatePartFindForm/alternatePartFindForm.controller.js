@@ -1,4 +1,4 @@
-// LINT_TAG 154DC6D2E645A4F8942120B05A8EB60FB7A1C7608360902F186786BE4E05D68B
+// LINT_TAG 3CB7723498E36B4DAC64D532C0A0C44004713D20F3602C93A15732E2CAD780FE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,6 +22,14 @@ class AlternatePartFindFormController {
         this.$scope = $scope;
         this.$compile = $compile;
         ffo = this;
+
+        $('#alternatePartQuery').find('.modal-content').resizable({});
+        $('#alternatePartQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#alternatePartQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
 
         $scope.checkBoxToggled = function (e) {
             $log.info(e);

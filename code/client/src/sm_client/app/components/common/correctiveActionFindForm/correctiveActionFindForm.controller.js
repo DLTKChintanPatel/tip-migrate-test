@@ -32,6 +32,13 @@ class CorrectiveActionFindFormController {
     }
 
     initialize() {
+        $('#correctiveActionQuery').find('.modal-content').resizable({});
+        $('#correctiveActionQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#correctiveActionQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.correctiveActionListGridConfig = this.getCorrectiveActionListGridConfig();
         this.correctiveActionListGridData = [];
         this.findForm = {};

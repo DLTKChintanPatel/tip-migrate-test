@@ -22,8 +22,19 @@ class StandardTextFindFormController extends ComponentController {
         this.stdTextGridContainer = 'stdTextGridContainer';
 
         this.stdTextGridData = [];
+        this.initModal();
 
         fstxtCtx = this;
+    }
+
+    initModal() {
+        $('#standardTextQuery').find('.modal-content').resizable();
+        $('#standardTextQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#standardTextQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
     }
 
     getStdTextGridConfig ( lang ) {

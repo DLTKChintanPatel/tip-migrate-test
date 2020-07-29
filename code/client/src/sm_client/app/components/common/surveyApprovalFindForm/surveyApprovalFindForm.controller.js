@@ -18,6 +18,13 @@ class SurveyApprovalFindFormController {
     }
 
     initialize() {
+        $('#surveyApprovalQuery').find('.modal-content').resizable();
+        $('#surveyApprovalQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#surveyApprovalQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.surveyApprovalListGridConfig = this.getSurveyApprovalListGridConfig();
         this.surveyApprovalListGridData = [];
         this.findForm = {};

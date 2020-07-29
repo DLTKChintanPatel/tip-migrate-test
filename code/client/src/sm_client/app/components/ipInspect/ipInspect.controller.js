@@ -1,4 +1,4 @@
-// LINT_TAG 335E80C3F0457B419DCBD143EBDDA95135F9B340720BCC510BB3104996555EB4
+// LINT_TAG 7CC6D43CE64EB7E280F3A5B3365CC0FCDB40E5E5F5DCDE3CBBF1061C4D15DA16
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3028,6 +3028,7 @@ class IpInspectController extends ComponentController {
         if (this.$state.current.name.includes("shopfloorexecution")) {
             this.$state.go( 'app.shopfloorexecution.sfenonconformance.sfencdiscrepancy', params );
         } else {
+            params.stateToReturn = this.$state.current.name;
             this.$state.go('app.nonconformance.ncdiscrepancy', params);
         }
     }

@@ -44,6 +44,13 @@ class ComplaintFindFormController {
     }
 
     initialize() {
+        $('#complaintFindFormQuery').find('.modal-content').resizable({});
+        $('#complaintFindFormQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#complaintFindFormQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.complaintListGridConfig = this.getComplaintListGridConfig();
         this.complaintListGridData = [];
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");

@@ -21,6 +21,13 @@ class ProductGroupFindFormController {
     }
 
     initialize() {
+        $('#productGroupQuery').find('.modal-content').resizable();
+        $('#productGroupQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#productGroupQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.productGroupListGridConfig = this.getProductGroupListGridConfig();
         this.productGroupListGridData = [];
         this.findForm = {};
