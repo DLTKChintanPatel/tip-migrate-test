@@ -25,6 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------	
+	DELETE FROM G_UI_RECORDS_TO_ELEMENTS where G_UI_ELEMENTS_PK in (select ELEMENT_ID from G_UI_ELEMENTS where ELEMENT_TYPE = 'recordAsset')
+
 	set @ex = dbo.indexExists('G_UI_RECORDS_TO_ELEMENTS', 'G_UI_RECORDS_TO_ELEMENTS001');
 	if @ex > 0
 	begin
