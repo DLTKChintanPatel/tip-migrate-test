@@ -1,4 +1,4 @@
-// LINT_TAG 79385E8A5B8A8C78B8EE0992E09672F56CA15BAB364EFFB7EA97262E63C3B59A
+// LINT_TAG 9F40611A81D929BDC020D22443B536ED1616EF43088D7B468363CD60EAE4F620
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -65,7 +65,6 @@ import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RecordAssetGroupsDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiCustomDataGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SfeBatchRecordsDTO;
@@ -636,16 +635,8 @@ public class CustomDataCaptureService {
 
                     if (specData.getRecordAssetGroupsGrid() != null && !specData.getRecordAssetGroupsGrid().isEmpty()) {
                         for (int i = 0; i < specData.getRecordAssetGroupsGrid().size(); i++) {
-                            RecordAssetGroupsDTO recordAssetGroup = specData.getRecordAssetGroupsGrid().get(i);
-                            GUiAssetSpecData gUiAssetSpecData = new GUiAssetSpecData();
+                            GUiAssetSpecData gUiAssetSpecData = specData.getRecordAssetGroupsGrid().get(i);
                             gUiAssetSpecData.setGUiCustomRecordsPk(customRecordToSave.getGUiCustomRecordsPk());
-                            gUiAssetSpecData.setGUiElementsId(specData.getElementId());
-                            gUiAssetSpecData.setScreenName("shopData");
-                            gUiAssetSpecData.setRowId(recordAssetGroup.getRowId());
-                            gUiAssetSpecData.setAssetValue(recordAssetGroup.getAssetValue());
-                            gUiAssetSpecData.setGroupName(recordAssetGroup.getGroupName());
-                            gUiAssetSpecData.setIsRequired(recordAssetGroup.getIsRequired());
-                            gUiAssetSpecData.setGroupNo(recordAssetGroup.getGroupNo());
                             customElementDao.createOrUpdateGUiAssetSpecData(session, gUiAssetSpecData);
                         }
                     }

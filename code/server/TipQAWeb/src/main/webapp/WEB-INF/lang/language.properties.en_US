@@ -10209,3 +10209,7 @@ HIGH_ALERT_EMAIL = High Alert Email
 LOW_ALERT_EMAIL = Low Alert Email
 ALTERNATE_ITEM = Alternate Item
 PLEASE_ADD_MISSING_ASSET_INFO = Please add missing Asset Family / Number
+PLEASE_ENTER_ASSET_NUMBERS_TO_CAPTURE = Please enter Asset Numbers to Capture
+PLEASE_ENTER_ASSET_FAMILIES_TO_CAPTURE = Please enter Asset Families to Capture
+DUPLICATE_DATA_SEGMENT_IN_SPECIFIC_INSTRUCTION = Selected data segment already exists in Specific Instruction
+DUPLICATE_DATA_SEGMENT_IN_WORK_INSTRUCTION = Selected data segment already exists in Work Instruction

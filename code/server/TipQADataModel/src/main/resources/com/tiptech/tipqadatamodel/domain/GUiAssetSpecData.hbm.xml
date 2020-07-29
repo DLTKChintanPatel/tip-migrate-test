@@ -29,7 +29,7 @@
             <column name="GROUP_NAME" length="80" not-null="true" />
         </property>
         <property name="isRequired" type="string">
-            <column name="IS_REQUIRED" length="1" />
+            <column name="IS_REQUIRED" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="assetValue" type="string">
             <column name="ASSET_VALUE" length="80" />
