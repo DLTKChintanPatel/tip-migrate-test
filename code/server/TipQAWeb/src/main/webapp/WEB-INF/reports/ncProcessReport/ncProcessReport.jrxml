@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.2100000000000006"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="142"/>
 	<property name="net.sf.jasperreports.awt.ignore.missing.font" value="true"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
@@ -40,6 +40,9 @@
 	<parameter name="supplierState" class="java.lang.String"/>
 	<parameter name="showPartStdCost" class="java.lang.Boolean"/>
 	<parameter name="identificationDataSegmentList" class="java.util.List"/>
+	<parameter name="showInvestigationText" class="java.lang.String">
+		<defaultValueExpression><![CDATA["T"]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -185,17 +188,20 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCreatePre}))]]></printWhenExpression>
 				</reportElement>
+				<subreportParameter name="attachmentLabel2">
+					<subreportParameterExpression><![CDATA["Investigation Attachment"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="attachmentLabel1">
+					<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="showInvestigationText">
+					<subreportParameterExpression><![CDATA[$P{showInvestigationText}]]></subreportParameterExpression>
+				</subreportParameter>
 				<subreportParameter name="descriptionLabel1">
 					<subreportParameterExpression><![CDATA["Nonconformance Description"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="descriptionLabel2">
 					<subreportParameterExpression><![CDATA["Investigation"]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="attachmentLabel1">
-					<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="attachmentLabel2">
-					<subreportParameterExpression><![CDATA["Investigation Attachment"]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{ncCreatePredispDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncCreatePredispSubreport.jasper"]]></subreportExpression>
@@ -230,17 +236,17 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showDisposition}) && $P{ncDispositionDataSource} != null)]]></printWhenExpression>
 				</reportElement>
+				<subreportParameter name="attachmentLabel2">
+					<subreportParameterExpression><![CDATA["Investigation Attachment"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="attachmentLabel1">
+					<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
+				</subreportParameter>
 				<subreportParameter name="descriptionLabel1">
 					<subreportParameterExpression><![CDATA["Disposition Instructions"]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="descriptionLabel2">
 					<subreportParameterExpression><![CDATA["Investigation"]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="attachmentLabel1">
-					<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="attachmentLabel2">
-					<subreportParameterExpression><![CDATA["Investigation Attachment"]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{ncDispositionDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncDispositionSubReport.jasper"]]></subreportExpression>

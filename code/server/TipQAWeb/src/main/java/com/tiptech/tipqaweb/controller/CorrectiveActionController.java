@@ -1,4 +1,4 @@
-// LINT_TAG C2A1C44D1177E45F612F454CEA1708B88AA69C4E463F0BA8ADA3E7CD2B538F3D
+// LINT_TAG 1FD1167F27CC2AB526E55F42221EA9E9BE778279601ADED29A056A13483B8BF5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -507,7 +507,7 @@ public class CorrectiveActionController {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getCasn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("CA"+req.getCasn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new CaProcessResponseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");
@@ -1434,7 +1434,7 @@ public class CorrectiveActionController {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getCasn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("CA"+req.getCasn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new BaseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");

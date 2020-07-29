@@ -1,4 +1,4 @@
-// LINT_TAG 2DD4CE46257C4B21888C1A8A7FDA9DE3DD51EB67EF7516A7F03EEB75C55CF96
+// LINT_TAG F99B01ACA0924949FB36FB683EC9B44669583B45D1863C23D380E79150DB67C9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -363,7 +363,7 @@ public class IPInspectionController {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getIpsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("IP" + req.getIpsn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new BaseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");
@@ -956,7 +956,7 @@ public class IPInspectionController {
         try {
             RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit(), false);
             if (lockRes.isSuccess() ) {
-                pushNotificationService.publish(req.getIpsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                pushNotificationService.publish("IP" + req.getIpsn()+req.getBusinessUnit(), lockRes.getLockStatus());
             } else {
                 response = new BaseDTO();
                 response.setMessage("UNABLE_TO_GET_LOCK");
