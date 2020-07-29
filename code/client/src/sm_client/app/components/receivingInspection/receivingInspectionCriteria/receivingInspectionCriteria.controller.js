@@ -1,4 +1,4 @@
-// LINT_TAG 1810CBCA08750D4BF0A09F335EA56431B5E63663F326BE0629ED299D478CDE23
+// LINT_TAG 55D05BBBB59ECD0C56D4EBF1BBDAE4EF95CE98E8A0380237D3BA93463995260C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -334,16 +334,20 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
                             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                             this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
-                                if (data.message) {
-                                    this.ipInspectInspectMessage = this.getVariMessage(data.message);
-                                    angular.element('#riInspectInspectWarn').modal('show');
-                                } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                    this.ipInspectInspectMessage = this.generateRecordLockInfoMessage(data);
-                                    angular.element('#riInspectInspectWarn').modal('show');
-                                    //Only two fields are editable in screen
-                                    this.setScreenViewOnly();
-                                } else {
-                                    this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
+                                if (!this.objectIsEmpty(data)) {
+                                    if (data.message) {
+                                        this.ipInspectInspectMessage = this.getVariMessage(data.message);
+                                        angular.element('#riInspectInspectWarn').modal('show');
+                                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                                        //Only two fields are editable in screen
+                                        this.setScreenViewOnly();
+                                        if (data.lockedBy != this.userData.loginId) {
+                                            this.ipInspectInspectMessage = this.generateRecordLockInfoMessage(data);
+                                            angular.element('#riInspectInspectWarn').modal('show');
+                                        }
+                                    } else {
+                                        this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
+                                    }
                                 }
                             });
                         }

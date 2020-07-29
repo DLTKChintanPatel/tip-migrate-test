@@ -1,4 +1,4 @@
-// LINT_TAG F09064DC15E3586388C002C1AE8B03EFEFF325C5B94E3F2E5A6923CC462A67E8
+// LINT_TAG BB2D52E53A1F36370ABD65386627944F2A900AEA2A803066C5B5F62F0630F8DC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -191,15 +191,19 @@ class RIResultController extends ReceivingInspectionController {
                 if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
-                            angular.element('#riresultwarningmodal').modal('show');
-                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                            angular.element('#riresultwarningmodal').modal('show');
-                            this.setScreenViewOnly();
-                        } else {
-                            this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#riresultwarningmodal').modal('show');
+                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly();
+                                if (data.lockedBy != this.userData.loginId) {
+                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                    angular.element('#riresultwarningmodal').modal('show');
+                                }
+                            } else {
+                                this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
+                            }
                         }
                     });
                 }
