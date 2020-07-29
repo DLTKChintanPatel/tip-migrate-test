@@ -1,4 +1,4 @@
-// LINT_TAG BF07BA11CEFDBE84F83E6383E40992A0BFDFF8B97F2ECE4138629D76F2D0A6B5
+// LINT_TAG 57E9768822DE38B8D6B1318ED0D7D4EF17763E8251D1E326D20310DF3416474C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -188,25 +188,17 @@ public class NcTypeDAO extends BaseDAO {
 
     public List<NcTypeExtDTO> getNcTypeList(List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<NcType> criteria = builder.createQuery(NcType.class);
-        Root<NcType> root = criteria.from(NcType.class);
-        List<Predicate> predicates = new ArrayList<>(1);
+        Criteria cr = session.createCriteria(NcType.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.addOrder(Order.asc("typeOrder").nulls(org.hibernate.NullPrecedence.LAST));
+        cr.addOrder(Order.asc("typeCode"));
 
-        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
-        
-        criteria.select(root).orderBy(
-            builder.asc(root.get("typeCode")),
-            builder.asc(root.get("typeOrder"))    
-        );
-
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<NcType> ncTypeList = session.createQuery(criteria).getResultList();
+        List<NcType> ncTypeList = cr.list();
         List<NcTypeExtDTO> resultList = ncTypeToNcTypeExtList(ncTypeList);
-        
+
         return resultList;
     }
-      
+    
     public NcTypeHistDTO getLatestNcTypeHistForBu(String typeCode, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         return getLatestNcTypeHistForBu(session, typeCode, businessUnit);
@@ -583,7 +575,7 @@ public class NcTypeDAO extends BaseDAO {
                 cr.add(Restrictions.eq("typeSrClass", typeSrClass));
             }
 
-            cr.addOrder(Order.asc("typeOrder"));
+            cr.addOrder(Order.asc("typeOrder").nulls(org.hibernate.NullPrecedence.LAST));
             cr.addOrder(Order.asc("typeCode"));
             NcTypesForNc = cr.list();
         } catch (Exception ex) {

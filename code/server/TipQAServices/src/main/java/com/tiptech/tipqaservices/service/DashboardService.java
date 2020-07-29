@@ -1,4 +1,4 @@
-// LINT_TAG DFC5A495EB8FD91AAAE905F7EE9A44542C6149E3395DB6DA98558112780C0A5E
+// LINT_TAG 919D48175FC9321A881F03C0024048B1C1C59025B43198C091B3A3F857C86A2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,8 @@ import com.tiptech.tipqadatamodel.dto.FieldOperatorDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldWithDBInfo;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqaservices.dto.DefaultDashboardNotificationTemplateDTO;
 import com.tiptech.tipqaservices.dto.ReorderDashboardTrendRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TestQueryRequestDTO;
@@ -169,6 +171,24 @@ public class DashboardService {
 
     @Autowired
     private NotificationTemplateDAO notificationTemplateDAO;
+
+    @Autowired
+    private NonconformanceListService nonconformanceListService;
+
+    @Autowired
+    private ReceivingInspectionService receivingInspectionService;
+
+    @Autowired
+    private CorrectiveActionService correctiveActionService;
+
+    @Autowired
+    IPInspectionListingService inspectionListingService;
+
+    @Autowired
+    private AuditService auditService;
+
+    @Autowired
+    BusinessUnitService businessUnitService;
 
     public List<DashboardResponseDTO> getQueries(String loginId, String businessUnit) throws SQLException {
         return gDashboardConfigWebDAO.getQueries()
@@ -499,6 +519,7 @@ public class DashboardService {
         List<String> criteria = new ArrayList();
         Map<String,List> variables = new HashMap<>();
         Map<String,Date> dates = new HashMap<>();
+        List<QuerySpecificDTO> specialRequests = new ArrayList<>();
 
         int varCnt = 0;
         Set<String> tj = new HashSet();
@@ -514,6 +535,7 @@ public class DashboardService {
                 String template = op.getTemplate();
                 String opGroup = op.getqOpGroupName();
                 List value = null;
+                SelectDTO customSelect = null;
                 if ( op.getId().contains("-") ) {
                     Set<String> opNeeded = new HashSet<>();
                     opNeeded.add(opGroup);
@@ -528,11 +550,37 @@ public class DashboardService {
                 } else {
                     value = crit.getCriteriaValue();
                 }
+
+                if(colName.contains("SHAND_")){
+                    QuerySpecificDTO specialQuery = new QuerySpecificDTO();
+                    specialQuery.setRelation("AND");
+                    specialQuery.setFirst(false);
+                    specialQuery.setOp(op);
+                    specialQuery.setValues(value);
+                    specialQuery.setName(colName);
+                    specialRequests.add(specialQuery);
+                    criteria.add(colName);
+                    continue;
+                }
+
                 // add join if needed
                 String[] parts = colName.split("[.]");
                 List<String> jlist = queryDAO.getJoinText(q.getQueryType(), parts[0]);
                 if ( !jlist.isEmpty() ) {
+                    if(field.getId() >= 100000) {
+                        String jtext = jlist.get(0);
+                        varCnt++;
+                        String tName = "CTAB" + Integer.toString(varCnt);
+                        jtext = jtext.replace("%1%", tName);
+                        jtext = jtext.replace("%2%", parts[2]);
+                        jtext = jtext.replace("%3%", parts[3]);
+                        joins.add(jtext);
+                        customSelect.setDbField(tName + "." + parts[1]);
+                        customSelect.setSelectAs(tName + "_" + parts[1]);
+                    }
+                    else{
                     tj.addAll(jlist);
+                }
                 }
 
                 // add variables
@@ -547,7 +595,12 @@ public class DashboardService {
                 // build criteria string
                 StringBuilder newCrit = new StringBuilder(200);
                 newCrit.append(" AND ");
+                if(customSelect == null){
                 template = template.replace("col", colName);
+                }else{
+                    template = template.replace("col", customSelect.getDbField());
+                }
+
                 String temp = "";
                 String temp2 = "";
                 
@@ -603,6 +656,7 @@ public class DashboardService {
         }
 
         QueryOptionsDTO result = new QueryOptionsDTO(joins, criteria, variables, dates);
+        result.setSpecialRequests(specialRequests);
         return result;
     }
     
@@ -1279,7 +1333,9 @@ public class DashboardService {
         Session session = sessionFactory.getCurrentSession();
         try{
             QueryOptionsDTO qOption = processQuery(request);
+            qOption = processSpecialConditionByModule(request.getQueryType(), qOption);
             String querySql = schedulerService.formatValueQuery(request, qOption);
+            qOption = addNecessaryFilterValues(qOption, request, querySql);
             int res = gDashboardConfigWebDAO.getAggregateValue(querySql, qOption, session).intValue();
             response.setQueryResult(res);
         } catch(NonUniqueResultException e){
@@ -1288,6 +1344,8 @@ public class DashboardService {
             response.setMessage(PropertyUtil.getString("NON_INTEGER_ERROR"));
         } catch(Exception e){
             response.setMessage(PropertyUtil.getString("SQL_ERROR").replace("%s%", e.getMessage()));
+        } catch (Throwable throwable) {
+            throwable.printStackTrace();
         }
         return response;
     }
@@ -1314,5 +1372,35 @@ public class DashboardService {
             }
         }
         return response;
+    }
+
+    public QueryOptionsDTO processSpecialConditionByModule(String module, QueryOptionsDTO source) throws Throwable {
+        switch (module){
+            case "NC":
+                nonconformanceListService.specialHandling(source);
+                break;
+            case "RI":
+                receivingInspectionService.specialHandling(source);
+                break;
+            case "CA":
+                correctiveActionService.specialHandling(source);
+                break;
+            case "IP":
+                inspectionListingService.specialHandling(source);
+                break;
+            case "AM":
+                auditService.specialHandling(source);
+                break;
+            default:
+                break;
+        }
+        return source;
+    }
+
+    public QueryOptionsDTO addNecessaryFilterValues(QueryOptionsDTO source, GDashboardConfigWebQuery request, String sql){
+        if(sql.contains("buList")){
+            source.getLists().put("buList", businessUnitService.getChildParentBusinessUnitList(request.getExecuteBusinessUnit()));
+        }
+        return source;
     }
 }

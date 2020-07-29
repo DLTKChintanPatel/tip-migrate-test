@@ -3,8 +3,11 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.4641000000000008"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="28"/>
 	<parameter name="descriptionLabel" class="java.lang.String"/>
+	<parameter name="showInvestigationText" class="java.lang.String">
+		<defaultValueExpression><![CDATA["T"]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -289,11 +292,12 @@
 			</subreport>
 		</band>
 		<band height="32">
-			<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null && !$F{descriptionText2}.trim().isEmpty())]]></printWhenExpression>
+			<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null && !$F{descriptionText2}.trim().isEmpty()
+&& "T".equals($P{showInvestigationText}))]]></printWhenExpression>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement key="" positionType="Float" x="0" y="15" width="555" height="15" uuid="3118fe32-761a-48d0-87b1-1e15b7793579">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null && "T".equals($P{showInvestigationText}))]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$F{descriptionText2}]]></textFieldExpression>
@@ -301,7 +305,7 @@
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="555" height="15" backcolor="#F0F0F0" uuid="e00db370-015a-455c-8a62-fbb48fe71fe8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($F{descriptionText2} != null && "T".equals($P{showInvestigationText}))]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
