@@ -516,7 +516,7 @@ public class ComplaintHandlingController {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("CH"+req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new BaseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");
@@ -591,7 +591,7 @@ public class ComplaintHandlingController {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("CH"+req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new ChProcessToNextStatusResponseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");
