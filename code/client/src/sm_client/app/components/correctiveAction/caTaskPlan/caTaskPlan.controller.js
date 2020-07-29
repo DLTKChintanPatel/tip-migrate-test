@@ -1,4 +1,4 @@
-// LINT_TAG 9F8D87EC92810B740F35F83C120D9A2AA2379049A90499254D709A300D0CCA72
+// LINT_TAG A06668A7BA4E3FC458E96A4C60CACAC04E2EAE33FF12F9DBEE0ACC946DAD88F1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -22,7 +22,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.caTaskPlanGridGenericName = 'cataskplan';
         this.filter = $filter;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.gridCanEdit = true;
+        this.gridCanEdit = !$stateParams.screenReadOnly;
         this.canCompleteReopen = true;
         this.canAddFollowupComments = true;
         this.currentLetter = $stateParams.currentLetter;
@@ -31,7 +31,7 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.$scope = $scope;
         this.$compile = $compile;
         this.domain.setProcessEnabled( false ); // cannot process from the Taskplan tab
-
+        this.screenReadOnly = $stateParams.screenReadOnly;
         $scope.$on( 'tip:logout', () => {
             $log.info( "caTaskPlan tip:logout" );
             this.removeOrAddListeners( false );
@@ -50,7 +50,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
         this.taskElement = {
             "id":            "taTask",
-            "isReadOnly":    this.caRecord.caStatus !== 'WCA',
+            "isReadOnly":    this.caRecord.caStatus !== 'WCA' || this.screenReadOnly,
             "dataSource":    this,
             "bindValue":     "taskPlanText",
             "ngChangeEvent": this.updateTaskPlanText
@@ -58,7 +58,7 @@ class CaTaskPlanController extends CorrectiveActionController {
 
         this.followElement = {
             "id":            "taFollow",
-            "isReadOnly":    this.caRecord.caStatus !== 'WFL' || !this.canAddFollowupComments,
+            "isReadOnly":    this.caRecord.caStatus !== 'WFL' || !this.canAddFollowupComments || this.screenReadOnly,
             "dataSource":    this,
             "bindValue":     "followupText",
             "ngChangeEvent": this.updateFollowupText
@@ -81,12 +81,14 @@ class CaTaskPlanController extends CorrectiveActionController {
         this.caTaskPlanGridConfig = this.getTaskPlanGridConfig( this );
         this.initAttachmentBars();
         this.loadTaskPlanGrid();
-        this.applyEditCapabilities();
+        if (!this.screenReadOnly) {
+            this.applyEditCapabilities();
+        }
     }
 
     initAttachmentBars () {
         this.capaAttachSettings = {
-            "isViewOnly":          this.caRecord.caStatus !== 'WCA' ? true : false,
+            "isViewOnly":          (this.screenReadOnly || this.caRecord.caStatus !== 'WCA') ? true : false,
             "moduleType":          "CA",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -97,7 +99,7 @@ class CaTaskPlanController extends CorrectiveActionController {
             "viewingDoc":          false
         };
         this.followUpAttachSettings = {
-            "isViewOnly":          this.caRecord.caStatus !== 'WFL' ? true : false,
+            "isViewOnly":          (this.screenReadOnly || this.caRecord.caStatus !== 'WFL') ? true : false,
             "moduleType":          "CA",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -993,10 +995,10 @@ class CaTaskPlanController extends CorrectiveActionController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.caRecord.caStatus !== "WCA"';
+        editorConfig.readOnly = 'vm.caRecord.caStatus !== "WCA" || vm.screenReadOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.taskPlanText',
-            "readOnly": 'vm.caRecord.caStatus !== "WCA"',
+            "readOnly": 'vm.caRecord.caStatus !== "WCA" || vm.screenReadOnly',
             "disabled": 'false'
         };
         return editorConfig;
@@ -1016,10 +1018,10 @@ class CaTaskPlanController extends CorrectiveActionController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.caRecord.caStatus !== "WFL" || !vm.canAddFollowupComments';
+        editorConfig.readOnly = 'vm.caRecord.caStatus !== "WFL" || !vm.canAddFollowupComments || vm.screenReadOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.followupText',
-            "readOnly": 'vm.caRecord.caStatus !== "WFL" || !vm.canAddFollowupComments',
+            "readOnly": 'vm.caRecord.caStatus !== "WFL" || !vm.canAddFollowupComments || vm.screenReadOnly',
             "disabled": 'false'
         };
         return editorConfig;

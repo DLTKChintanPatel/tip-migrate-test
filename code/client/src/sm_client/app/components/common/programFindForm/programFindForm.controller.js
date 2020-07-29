@@ -22,6 +22,13 @@ class ProgramFindFormController {
     }
 
     initialize() {
+        $('#programQuery').find('.modal-content').resizable();
+        $('#programQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#programQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.programListGridData = [];
         this.findForm = {};
         this.findForm.fracas = "F";

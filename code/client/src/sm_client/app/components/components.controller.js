@@ -134,6 +134,34 @@ class ComponentController {
             //     this.logout(true);    //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             // }
         };
+
+        this.initModal();
+    }
+
+    initModal() {
+        $('div.modal').find('.modal-content').resizable();
+        $('div.modal').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('div.modal').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
+
+        $('div.modal2').find('.modal-content').resizable();
+        $('div.modal2').find('.modal-dialog').draggable({ handle:'.modal-header, .modal-footer'});
+        $('div.modal2').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
+
+        $('div.modal3').find('.modal-content').resizable();
+        $('div.modal3').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('div.modal3').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
     }
 
     initLanguage($timeout) {

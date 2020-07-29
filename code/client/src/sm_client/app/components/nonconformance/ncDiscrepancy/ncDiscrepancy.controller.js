@@ -1,4 +1,4 @@
-// LINT_TAG 15BE0029EE4987EC7880B4BA6533459FE96917D0BD8BD208D859F27D08C79C38
+// LINT_TAG 347D97DAAC3187AE26FC3051E73AD6A75F44856D2EC1E12B83ABAE2BF84983EC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -17,6 +17,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.ncScope = $scope;
         this.$compile = $compile;
         this.ncDiscrepancyService = ncDiscrepancyService;
+        this.domain.stateToReturn =  this.domain.stateToReturn ? this.domain.stateToReturn : $stateParams.stateToReturn;
         if ( this.domain.getSiStateData() ) {
             this.siState = this.domain.getSiStateData();
         } else {

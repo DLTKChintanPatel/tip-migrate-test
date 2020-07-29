@@ -1,4 +1,4 @@
-// LINT_TAG 5DCD8424BBDC460346AD4666CA87F35F8DBD31E0B2BA70EFE77B277253D1721B
+// LINT_TAG 5D17AFD7316AEF497CE71CB7759B226562EF8D0E330AFD3646EC66CF415BB6D7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1368,7 +1368,8 @@ class CaFollowUpController extends CorrectiveActionController {
 
     openTaskPlanning () {
         let params = {
-            "fromState": this.$state.current.name
+            "fromState":      this.$state.current.name,
+            "screenReadOnly": !this.domain.userHasEditAccess
         };
         this.$state.go( 'app.correctiveaction.cataskplan', params );
     }

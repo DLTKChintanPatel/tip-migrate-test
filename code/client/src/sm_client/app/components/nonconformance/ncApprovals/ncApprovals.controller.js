@@ -323,7 +323,7 @@ class NcApprovalsController extends NonconformanceController {
 
     saveComments () {
         let coRecordParams = angular.copy( this.ncRecord );
-        // coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? this.dateToFrmtDate( coRecordParams.ncDateCreat ) : null;
+        coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? this.dateToFrmtDateDetailed( coRecordParams.ncDateCreat ) : null;
         // coRecordParams.ncDateReq = coRecordParams.ncDateReq ? this.dateToFrmtDate( coRecordParams.ncDateReq ) : null;
         let descriptionMemoReqDto = {
             "ncsn":                this.ncRecord.ncsn,

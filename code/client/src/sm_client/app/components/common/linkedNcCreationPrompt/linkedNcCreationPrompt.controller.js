@@ -1,4 +1,4 @@
-// LINT_TAG 2C0D0EC0B96541308B58067AB0FD7941A7F86FB7B0A44CDAD453F00C953F8235
+// LINT_TAG B9E7BBF72231BE755503500A526C7BC07DD450C4D3A4699D7AB43C3493C92967
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,6 +19,20 @@ class LinkedNcCreationPromptController {
         this.letterDataGridContainer = 'serialListDataGridContainer';
         this.letterDataGridConfig = this.getLetterDataGridConfig();
         componentScope = this;
+        let ids = [
+            '#ncTypeModal',
+            '#warningMessLinedNcCreate',
+            '#letterSelectForNc'
+        ];
+        for (let id of ids) {
+            $(id).find('.modal-content').resizable({});
+            $(id).find('.modal-dialog').draggable({ handle:'.modal-header'});
+            $(id).on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
+        }
     }
 
     setup( params ) {
@@ -38,6 +52,7 @@ class LinkedNcCreationPromptController {
         this.selectedFailedCriteria = params.selectedFailedCriteria;
         this.transactionList = params.transactionList;
         this.screenName = params.screenName;
+        this.isFromSfe = params.isFromSfe;
     }
 
     isNullOrEmpty(field) {
@@ -140,6 +155,13 @@ class LinkedNcCreationPromptController {
                 angular.element('#warningMessLinedNcCreate').modal('show');
             } else {
                 this.ncTypeListGridData = data.ncTypeList;
+                if (this.parentModule == "SN" && this.isFromSfe) {
+                    this.ncTypeListGridData = data.ncTypeList.filter(function(obj) {
+                        if (obj.appliesToSfeSn == 'T') {
+                            return obj;
+                        }
+                    });
+                }
                 if (this.ncTypeListGridData.length > 1) {
                     angular.element('#ncTypeModal').modal('show');
                 } else if (this.ncTypeListGridData.length == 1) {

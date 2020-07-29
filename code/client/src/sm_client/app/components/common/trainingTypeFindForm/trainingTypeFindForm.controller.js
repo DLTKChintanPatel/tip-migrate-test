@@ -19,6 +19,13 @@ class TrainingTypeFindFormController {
     }
 
     initialize() {
+        $('#trainingTypeQuery').find('.modal-content').resizable();
+        $('#trainingTypeQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#trainingTypeQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.trainingTypeListGridConfig = this.getTrainingTypeListGridConfig();
         this.trainingTypeListGridData = [];
         this.findForm = {};

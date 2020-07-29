@@ -1,4 +1,4 @@
-// LINT_TAG 72ADF7CA9FFB5A5CBA9ACEFD615A5B2C661DF37D6249951EC10DF68C5C3D174A
+// LINT_TAG 568C4E29FF44798D7233360DB6C61E514ACD23EC5CBEDD1C10F1A9FA0B9B2CEB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2189,6 +2189,13 @@ class NcIdentificationController extends NonconformanceController {
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.setAccess();
                 this.enableDisableFields();
+                // TWJ-576
+                for (let i = 0; i < this.criticalView.length; i++) {
+                    if (this.criticalView[i].id == "dueDate") {
+                        this.criticalView[i].isReadOnly = this.isDueDateReadOnly();
+                        break;
+                    }
+                }
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
@@ -5004,6 +5011,7 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.planner = selectedRow.planner;
             this.ncRecord.ncPnDesc = selectedRow.partDesc;
             this.ncRecord.customerNumber = selectedRow.customerNumber;
+            this.updateSiteCode();
             this.loadPartNumberDetails(this.ncRecord.ncPn);
             this.dataModified();
         } else {
@@ -6930,12 +6938,12 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     isDueDateReadOnly() {
-        if (this.domain.ncData && this.ncType) {
-            if (this.ncType.editDateDueWoReverse == "F" && this.domain.ncData.ncStatus != "NEW" && this.domain.ncData.ncStatus != "SPR" && this.domain.ncData.ncStatus != "WPD") {
+        if (this.ncRecord && this.ncType) {
+            if (this.ncType.editDateDueWoReverse == "F" && this.ncRecord.ncStatus != "NEW" && this.ncRecord.ncStatus != "SPR" && this.ncRecord.ncStatus != "WPD") {
                 return true;
-            } else if (this.ncType.editDateDueWoReverse == "T" && this.domain.ncData.ncStatus != "CLS" && this.ncPwAdmin.alwEditWoRev == "F") {
+            } else if (this.ncType.editDateDueWoReverse == "T" && this.ncRecord.ncStatus != "CLS" && this.ncRecord.ncStatus != "NEW" && this.ncPwAdmin.alwEditWoRev == "F") {
                 return true;
-            } else if (this.ncType.editDateDueWoReverse == "T" && this.domain.ncData.ncStatus == "CLS" && this.ncPwAdmin.alwEditWoRevCls == "F") {
+            } else if (this.ncType.editDateDueWoReverse == "T" && this.ncRecord.ncStatus == "CLS" && this.ncPwAdmin.alwEditWoRevCls == "F") {
                 return true;
             } else {
                 return false;

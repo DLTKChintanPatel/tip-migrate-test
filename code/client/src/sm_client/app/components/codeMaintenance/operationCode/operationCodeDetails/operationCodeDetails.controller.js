@@ -1,4 +1,4 @@
-// LINT_TAG FC7B435B0C9A5AAD77552FB1EB720C8A5E320A655203B712DFDD9BC6B441ADBA
+// LINT_TAG D79BEB1CE0DB82849B1D1D96D91377DF05CCDC61623185944CBF9F7F72B72FD8
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -162,6 +162,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                     this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.data.elements && data.data.elements.length > 0) {
                     this.customDataCapture = data.data.elements;
+                    this.operationRecord.allowGroupOpCompletion = "F";
                 }
             });
         }
@@ -248,7 +249,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord) ? this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType : "";
 
-        this.operationRecord.allowBatchOpCompletion = "F";
+        this.operationRecord.allowGroupOpCompletion = "F";
 
         this.dateModified = "";
 
@@ -546,11 +547,13 @@ class OperationCodeDetailsController extends OperationCodeController {
             this.operationRecord.opControlInspection = "F";
             this.operationRecord.opControlOsp = "F";
             this.operationRecord.opControlManufacturing = "T";
+            this.operationRecord.allowGroupOpCompletion = "F";
         } else if ( this.operationRecord.launchExternalType != 'N' ) {
             this.operationRecord.reqSfeWitness == 'N';
             if (this.operationRecord.launchExternalType == 'S' || this.operationRecord.launchExternalType == 'I') {
                 this.operationRecord.opControlInspection = "T";
             }
+            this.operationRecord.allowGroupOpCompletion = "F";
         } else {
             this.operationRecord.opControlManufacturing = "T";
             this.operationRecord.opControlInspection = "F";
@@ -798,13 +801,13 @@ class OperationCodeDetailsController extends OperationCodeController {
         }
     }
 
-    disableBatchOpCompletion() {
+    disableGroupOpCompletion() {
         return this.screenIsViewOnly || this.operationRecord.launchExternalType != 'N'
         || (this.customDataCapture && this.customDataCapture.length > 0 && !this.isNew);
     }
 
-    allowBatchOpCompToggled() {
-        if (this.operationRecord.allowBatchOpCompletion === 'T') {
+    allowGroupOpCompToggled() {
+        if (this.operationRecord.allowGroupOpCompletion === 'T') {
             this.operationRecord.reqSfeWitness = 'N';
         }
     }

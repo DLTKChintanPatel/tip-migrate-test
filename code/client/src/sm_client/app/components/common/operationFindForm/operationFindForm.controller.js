@@ -25,6 +25,17 @@ class OperationFindFormController extends ComponentController {
         this.isOKDisabled = true;
         this.vari = this.dataService.returnLanguage();
         ffo = this;
+        this.initialize();
+    }
+
+    initialize() {
+        $('#OperationFind').find('.modal-content').resizable();
+        $('#OperationFind').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#OperationFind').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
     }
 
     setup () {

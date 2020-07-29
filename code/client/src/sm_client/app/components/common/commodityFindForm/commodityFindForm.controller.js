@@ -1,4 +1,4 @@
-// LINT_TAG 5F3112A8252C93B34E0764CECE55F69417E15093A93D31F302BA6464A9A7FEDD
+// LINT_TAG DBD44E4A4C1B6804929E85514F123AC18687A0CFE7E0447DB3FCA044929C20C6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,6 +21,13 @@ class CommodityFindFormController {
     }
 
     initialize () {
+        $('#commodityQuery').find('.modal-content').resizable({});
+        $('#commodityQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#commodityQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.commodityListGridConfig = this.getCommodityListGridConfig();
         this.commodityListGridData = [];
         this.findForm = {};

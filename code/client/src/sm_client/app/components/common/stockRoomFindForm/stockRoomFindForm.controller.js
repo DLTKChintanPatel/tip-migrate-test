@@ -24,6 +24,13 @@ class StockRoomFindFormController {
     }
 
     initialize() {
+        $('#stockRoomFindFormQuery').find('.modal-content').resizable();
+        $('#stockRoomFindFormQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#stockRoomFindFormQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.stockRoomListGridConfig = this.getStockRoomListGridConfig();
         this.stockRoomListGridData = [];
         this.findForm = {};

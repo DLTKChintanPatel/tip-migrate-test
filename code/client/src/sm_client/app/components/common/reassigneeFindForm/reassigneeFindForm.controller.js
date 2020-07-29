@@ -39,6 +39,13 @@ class ReassigneeFindFormController {
     }
 
     initialize() {
+        $('#reassignModel').find('.modal-content').resizable();
+        $('#reassignModel').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#reassignModel').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.assigneeListGridConfig = this.getAssigneeListGridConfig();
         this.loginIdMRUValues = this.dataService.getMRUList("loginIdMRU");
         this.approvalGroupMRUValues = this.dataService.getMRUList("approvalGroupMRU");
