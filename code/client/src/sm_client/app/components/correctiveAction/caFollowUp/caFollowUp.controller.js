@@ -1,4 +1,4 @@
-// LINT_TAG 5D17AFD7316AEF497CE71CB7759B226562EF8D0E330AFD3646EC66CF415BB6D7
+// LINT_TAG 53817564F024B4E5A7A186BE915B4FFF30A2F30308BF555364190D5BB6278956
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1005,16 +1005,20 @@ class CaFollowUpController extends CorrectiveActionController {
                 if (this.caRecord && this.caRecord.casn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.caRecord.casn).then( data => {
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
-                            angular.element('#warningMessCaFlw').modal('show');
-                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                            angular.element('#warningMessCaFlw').modal('show');
-                            this.setScreenViewOnly(true);
-                        } else {
-                            if (this.notificationService) {
-                                this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessCaFlw').modal('show');
+                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly(true);
+                                if (data.lockedBy != this.userData.loginId) {
+                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                    angular.element('#warningMessCaFlw').modal('show');
+                                }
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                                }
                             }
                         }
                     });

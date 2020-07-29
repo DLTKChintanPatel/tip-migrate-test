@@ -1,4 +1,4 @@
-// LINT_TAG 3016D5F27DFE23EA0369FC22B7CAB798EB01D03F542AEE40053C8E419A8625A9
+// LINT_TAG D9F1397D866A580A25ABC8D1E4431FCB8DBE7E3E3B1869CBD7B73E3987C0261
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -116,16 +116,20 @@ class CaApprovalsController extends CorrectiveActionController {
             this.loadCAApprovalsGrid();
             this.commentsAttachSettings.attachmentGrp = this.caRecord.attachGrpAppr;
             this.checkRecordLockStatus(this.caRecord.casn).then( data => {
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#warningMessCaAppr').modal('show');
-                } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                    this.warningMessage = this.generateRecordLockInfoMessage(data);
-                    angular.element('#warningMessCaAppr').modal('show');
-                    this.setScreenViewOnly(true);
-                } else {
-                    if (this.notificationService) {
-                        this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                if (!this.objectIsEmpty(data)) {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMessCaAppr').modal('show');
+                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                        this.setScreenViewOnly(true);
+                        if (data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessCaAppr').modal('show');
+                        }
+                    } else {
+                        if (this.notificationService) {
+                            this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                        }
                     }
                 }
             });

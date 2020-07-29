@@ -1,5 +1,5 @@
 
-// LINT_TAG 50BA8323DDCB8BB4FA1B26EF1EBA1BFCCD6CB617396DBC628C8B91BB1B433FEB
+// LINT_TAG 5DDA9F68BBFCB2222333C4EAAEF008B2A01DE2530BE6D726876BCB224D6A507E
 'use strict';
 
 class Enums {
@@ -1359,6 +1359,9 @@ class Enums {
         this.SFE_GROUP_LISTING_GRID_CONTAINER = "sfeGroupListingGridContainer";
         this.SFE_GROUP_MANAGEMENT_WO_GRID_GENERIC_NAME = "sfeGroupManagementWoGridGenericName";
         this.SFE_GROUP_MANAGEMENT_WO_GRID_CONTAINER = "sfeGroupManagementWoGridContainer";
+
+        //Record Asset Data Segment
+        this.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER = "dataSegmentRecordAssetGroupsGridContainer";
     }
 }
 

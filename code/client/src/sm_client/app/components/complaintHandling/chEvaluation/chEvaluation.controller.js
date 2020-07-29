@@ -1,4 +1,4 @@
-// LINT_TAG 3D8C8917F89514C10B3106212F9906B621145013D90A5DA49CA33BC689AD8C95
+// LINT_TAG 450091132EA583770FF02AA793897CD737B781F52FED8B95429093997E848CC2
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1605,15 +1605,19 @@ class ChEvaluationController extends ComplaintHandlingController {
                 $('#commentsText').attr('contenteditable', !this.lookUpUIElementById["commentsText"].isReadOnly);
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
-                            angular.element('#warningMessChDiscrep').modal('show');
-                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                            angular.element('#warningMessChDiscrep').modal('show');
-                            this.setScreenViewOnly();
-                        } else {
-                            this.subscribeRecordLockUpdate(this.chRecord);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessChDiscrep').modal('show');
+                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly();
+                                if (data.lockedBy != this.userData.loginId) {
+                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                    angular.element('#warningMessChDiscrep').modal('show');
+                                }
+                            } else {
+                                this.subscribeRecordLockUpdate(this.chRecord);
+                            }
                         }
                     });
                 }

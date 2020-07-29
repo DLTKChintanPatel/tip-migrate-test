@@ -1,4 +1,4 @@
-// LINT_TAG D160390228EF8B14CDB068AB4453820BEE4AA081C16AD9D4F060DEF66835C7DE
+// LINT_TAG 4A8E7D893D3C99C1C9A2D43E9C94778A0BE206B9328391B541A0F366572BC1BA
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -428,17 +428,20 @@ class IpInspectResultController extends IpInspectController {
             if (this.canEditIP()) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                 this.checkRecordLockStatus(this.inspectionData.ipRec.ipsn).then( data => {
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        angular.element('#warningMess').modal('show');
-                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                        this.warningMessage = this.generateRecordLockInfoMessage(data);
-                        angular.element('#warningMess').modal('show');
-                        //Only two fields are editable in screen
-                        this.domain.lockedByOther = true;
-                        this.setScreenViewOnly();
-                    } else {
-                        this.subscribeRecordLockUpdate(this.inspectionData.ipRec);
+                    if (!this.objectIsEmpty(data)) {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMess').modal('show');
+                        } else if ( data.isLocked && this.domain.lockedByOther) {
+                            //Only two fields are editable in screen
+                            this.setScreenViewOnly();
+                            if (data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMess').modal('show');
+                            }
+                        } else {
+                            this.subscribeRecordLockUpdate(this.inspectionData.ipRec);
+                        }
                     }
                 });
             }

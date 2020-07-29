@@ -1,4 +1,4 @@
-// LINT_TAG 528851651E548C901C9CE626B0EAA032943758DF219D8A5DD1CDC8B156A99289
+// LINT_TAG 7C9B199204CD5D8D1D89930F69F5281158DF60E2CE462C1C14F3AB8326E7CBF5
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -656,12 +656,23 @@ class GTMasterController extends CodeMaintenanceController {
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.lockGtMaster(params).then( result => {
-                if ( result.data && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
+                if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
                     this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                    this.domain.lockedByOther = false;
+                    if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("GT", toolNum);
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                        });
+                    } else {
+                        this.updateLockStatus(toolNum, false);
+                    }
+                } else {
+                    this.updateLockStatus(0, true);
                 }
             });
-            this.domain.lockedToolNum = toolNum;
         }
     }
 
@@ -672,7 +683,7 @@ class GTMasterController extends CodeMaintenanceController {
             "businessUnit": this.userData.businessUnit
         };
         this.dataService.unlockGtMaster(params);
-        this.domain.lockedToolNum = 0;
+        this.updateLockStatus(0, false);
     }
 
     checkRecordLockStatus(toolNum) {
@@ -685,14 +696,32 @@ class GTMasterController extends CodeMaintenanceController {
             "moduleCode":   "GT"
         };
         return this.dataService.recordLockStatusWithValue(params).then( result => {
-            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = true;
-            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = false;
+            if (result && result.data) {
+                if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    this.updateLockStatus(0, true);
+                } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    if (result.data.lockedInOtherSession === 'T') {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("GT", toolNum).then(() => {
+                                    return result.data;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                            return result.data;
+                        });
+                    } else {
+                        this.updateLockStatus(toolNum, false);
+                    }
+                } else {
+                    this.updateLockStatus(0, false);
+                }
+                return result.data;
             }
-            return result.data;
+            return null;
         });
     }
 
@@ -727,7 +756,30 @@ class GTMasterController extends CodeMaintenanceController {
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             });
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            this.fetchRecordLockStatusWithValue(data.lockValue, "GT")
+                .then(result => result.data)
+                .then(data => {
+                    if (data.message) {
+                        this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data.isLocked && data.lockedBy == this.userData.loginId && data.lockedInOtherSession === 'T') {
+                            this.messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION"), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                this.resetEditFlags();
+                            });
+                            this.setScreenViewOnly(true);
+                            this.updateLockStatus(0, true);
+                        } else {
+                            this.updateLockStatus(data.lockValue, false);
+                        }
+                    }
+                });
         }
+    }
+
+    resetEditFlags() {
+        this.domain.newRecord = false;
+        this.domain.recordEdited = false;
     }
 
     IsJsonString(str) {
@@ -1360,6 +1412,41 @@ class GTMasterController extends CodeMaintenanceController {
                 }
             }
         }
+    }
+
+    updateLockStatus(lockSn, lockByOther) {
+        this.domain.lockedToolNum = lockSn;
+        this.domain.lockedByOther = lockByOther;
+    }
+
+    updateRecordLockWithNewSession(moduleCode, lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockValue":    lockSn,
+            "moduleCode":   moduleCode
+        };
+
+        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
+            if (data && data.data) {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.recordLock) {
+                    this.updateLockStatus(data.data.recordLock.lockValue, false);
+                }
+            }
+        });
+    }
+
+    fetchRecordLockStatusWithValue(sn, moduleCode) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockValue":    sn,
+            "moduleCode":   moduleCode
+        };
+        return this.dataService.recordLockStatusWithValue(params);
     }
 }
 

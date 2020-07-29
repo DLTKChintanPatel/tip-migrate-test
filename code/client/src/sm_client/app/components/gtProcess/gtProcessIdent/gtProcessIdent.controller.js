@@ -1,4 +1,4 @@
-// LINT_TAG FD66B9270F06452E586503B40057175140958F2DB301FDAF8199C3ECCE312435
+// LINT_TAG 824E9B0BA0F29A92AAE720CD477E54EBF05B4A0DC7C58B17F3E01A4C237FE027
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -487,16 +487,20 @@ class GtProcessIdentController extends GtProcessController {
             if (!this.sro) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                 this.checkRecordLockStatus(this.domain.gtProcessIdent.gtsn).then( data => {
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        angular.element('#warningMessCaIdent').modal('show');
-                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                        this.warningMessage = this.generateRecordLockInfoMessage(data);
-                        angular.element('#warningMessCaIdent').modal('show');
-                        //Only two fields are editable in screen
-                        this.setScreenViewOnly();
-                    } else {
-                        this.subscribeRecordLockUpdate(this.domain.gtProcessIdent);
+                    if (!this.objectIsEmpty(data)) {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMessCaIdent').modal('show');
+                        } else if ( data.isLocked && this.domain.lockedByOther) {
+                            //Only two fields are editable in screen
+                            this.setScreenViewOnly();
+                            if (data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessCaIdent').modal('show');
+                            }
+                        } else {
+                            this.subscribeRecordLockUpdate(this.domain.gtProcessIdent);
+                        }
                     }
                 });
             }

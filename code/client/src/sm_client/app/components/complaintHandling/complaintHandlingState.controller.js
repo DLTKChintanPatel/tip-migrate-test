@@ -1,4 +1,4 @@
-// LINT_TAG 32C871EE57238C84C0BAC9483EBFFDC9FD44A0205247F71566F5CD23DEF2AB64
+// LINT_TAG 123E84B2C15F71FF163AC3FE45DE0011ECB59B59A905C8721A478289D157F014
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from './complainthandling.controller';
@@ -6,8 +6,8 @@ import ComplaintHandlingController from './complainthandling.controller';
 //This controller is used by the correctiveAction directive.  It just passes the name to correctiveActionController
 //Place any required functionality for correctiveAction state in correctiveActionController, not here.
 class ComplaintHandlingStateController extends ComplaintHandlingController {
-    constructor(dataService, complainthandlingdomain, complainthandlingservice, $state, $stateParams, $q, $scope, $compile, $timeout, $location) {
-        super('complainthandling', dataService, complainthandlingdomain, complainthandlingservice, $state, $stateParams, $q, $scope, $compile, $timeout, $location);
+    constructor(dataService, complainthandlingdomain, complainthandlingservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService) {
+        super('complainthandling', dataService, complainthandlingdomain, complainthandlingservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.activate();
         if ( this.userData.moduleId == this.enums.MODULE_NAME.SFE ) {

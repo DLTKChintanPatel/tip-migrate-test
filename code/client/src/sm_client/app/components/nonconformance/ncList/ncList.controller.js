@@ -1,4 +1,4 @@
-// LINT_TAG 9AB2635DC27E18C37B45E99661D08D02FE72A01DE78DAAAF3773A6C6360CCD32
+// LINT_TAG E6F203B02CDB595E61AFD145CA3097FB87E4887E87A0F7CDD3E29034C25B94C6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -714,14 +714,16 @@ class NcListController extends NonconformanceController {
 
     lockStatusCheck(ncsn) {
         this.checkRecordLockStatus(ncsn).then( data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if ( this.domain.lockedByOther ) {
-                let warningMessage = this.generateRecordLockInfoMessage(data);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (this.notificationService) {
-                    this.notificationService.subscribe(ncsn + this.userData.businessUnit, this);
+            if (!this.objectIsEmpty(data)) {
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
+                    let warningMessage = this.generateRecordLockInfoMessage(data);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (this.notificationService) {
+                        this.notificationService.subscribe("NC" + ncsn + this.userData.businessUnit, this);
+                    }
                 }
             }
         });

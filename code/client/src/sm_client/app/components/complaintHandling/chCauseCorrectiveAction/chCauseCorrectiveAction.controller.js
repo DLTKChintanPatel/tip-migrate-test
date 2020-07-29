@@ -1,4 +1,4 @@
-// LINT_TAG C47B225FF645D104B5A34CD512E8D7C714FD6F5A998C842C2F41A6EED11B3668
+// LINT_TAG F4322AEAFCF554567861BA334559704104AB20ABA105E3DE4DBE2D25D78CE72A
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -981,15 +981,19 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
 
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
-                            angular.element('#warningMessChCause').modal('show');
-                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                            angular.element('#warningMessChCause').modal('show');
-                            this.setScreenViewOnly();
-                        } else {
-                            this.subscribeRecordLockUpdate(this.chRecord);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessChCause').modal('show');
+                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly();
+                                if (data.lockedBy != this.userData.loginId) {
+                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                    angular.element('#warningMessChCause').modal('show');
+                                }
+                            } else {
+                                this.subscribeRecordLockUpdate(this.chRecord);
+                            }
                         }
                     });
                 }

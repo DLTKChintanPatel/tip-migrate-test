@@ -1,4 +1,4 @@
-// LINT_TAG 191E879FBFC41083CA4DD1857ABAD6A9C810462FFCD06AA24CA85E7B3982DD44
+// LINT_TAG 7A4E48097541A72B5A03BA3A33CC3C360F2136540DB26AA37A426E56AACB82E0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -413,7 +413,7 @@ class AuditProcessController extends ComponentController {
                 "moduleCode":   "AM"
             };
             this.auditProcessService.unlockAudit(params);
-            this.domain.lockedSn = 0;
+            this.updateLockStatus(0, false);
         }
     }
 
@@ -425,13 +425,32 @@ class AuditProcessController extends ComponentController {
             "moduleCode":   "AM"
         };
         return this.dataService.lockRecord(params).then( result => {
-            if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                this.domain.lockedByOther = false;
-                this.domain.lockedSn = lockSn;
+            if ( result && result.data && result.data.lockStatus) {
+                if (result.data.lockStatus.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                    if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("AM", lockSn).then(() => {
+                                    return result.data.lockStatus;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                            return result.data.lockStatus;
+                        });
+                    } else {
+                        this.updateLockStatus(lockSn, false);
+                    }
+                } else {
+                    this.updateLockStatus(0, true);
+                }
+
+                return result.data.lockStatus;
             }
             // this.domain.setSelectedViewOnlyStatus( false );
             // this.setReassignButton();
+            return null;
         });
     }
 
@@ -445,14 +464,34 @@ class AuditProcessController extends ComponentController {
             "moduleCode":   "AM"
         };
         return this.dataService.recordLockStatus(params).then( result => {
-            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = true;
-            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = false;
+            if (result && result.data) {
+                if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    this.updateLockStatus(0, true);
+                } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    if (result.data.lockedInOtherSession === 'T') {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("AM", lockSn).then(() => {
+                                    return result.data;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                            return result.data;
+                        });
+                    } else {
+                        this.updateLockStatus(lockSn, false);
+                    }
+                } else {
+                    this.updateLockStatus(0, false);
+                }
+
+                return result.data;
             }
-            return result.data;
+
+            return null;
         });
     }
 
@@ -463,6 +502,20 @@ class AuditProcessController extends ComponentController {
             this.domain.recordLockStatusMessage = angular.copy(message);
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "AM", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => {
+                    this.updateLockStatus(data.lockSn, false);
+                },
+                "handleLockInOtherSession": () => {
+                    this.setScreenViewOnly(true);
+                    this.updateLockStatus(0, true);
+                },
+                "onClickOkInPrompt": () => this.clearRecordChanged()
             });
         } else {
             this.domain.lockedByOther = false;
@@ -1217,6 +1270,31 @@ class AuditProcessController extends ComponentController {
             this.$state.go(stateToGo, params);
             this.domain.stateToReturn = null;
         }
+    }
+
+    updateLockStatus(lockSn, lockByOther) {
+        this.domain.lockedSn = lockSn;
+        this.domain.lockedByOther = lockByOther;
+    }
+
+    updateRecordLockWithNewSession(moduleCode, lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+
+        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
+            if (data && data.data) {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.recordLock) {
+                    this.updateLockStatus(data.data.recordLock.lockSn, false);
+                }
+            }
+        });
     }
 }
 

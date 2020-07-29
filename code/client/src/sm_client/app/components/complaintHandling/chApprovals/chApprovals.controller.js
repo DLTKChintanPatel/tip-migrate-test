@@ -1,4 +1,4 @@
-// LINT_TAG 30B08F6DA155C4AA0060554C9EC00D38513AC00ECC830A6F10CDB95F2A06CC92
+// LINT_TAG C9781EFFEAEFAFBBA7A4B7EF9A67440E2291B7EC47616D1DD4DF397AC9C23819
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -102,15 +102,19 @@ class ChApprovalsController extends ComplaintHandlingController {
             this.commentsAttachSettings.attachmentGrp = this.chRecord.attachGrpAppr;
             this.updateWithChRecord(this.chRecord);
             this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#warningMessChAppr').modal('show');
-                } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                    this.warningMessage = this.generateRecordLockInfoMessage(data);
-                    angular.element('#warningMessChAppr').modal('show');
-                    this.setScreenViewOnly();
-                } else {
-                    this.subscribeRecordLockUpdate(this.chRecord);
+                if (!this.objectIsEmpty(data)) {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMessChAppr').modal('show');
+                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                        this.setScreenViewOnly();
+                        if (data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessChAppr').modal('show');
+                        }
+                    } else {
+                        this.subscribeRecordLockUpdate(this.chRecord);
+                    }
                 }
             });
         }

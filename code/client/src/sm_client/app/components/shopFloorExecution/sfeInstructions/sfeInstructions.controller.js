@@ -1,4 +1,4 @@
-// LINT_TAG F92AF4A771936F9D4B9319562E36C27DBF50AE9F61539BA4DFF828344F05319B
+// LINT_TAG 8F95C9B93FDB0B5E2DCFF9A8F590492608D35D45C2DD040EC00AAC6FCA017E3
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -219,6 +219,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 document.getElementById('opInstDiv').appendChild(div);
             }
             this.customDataCaptureInstView = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customElementsData : [];
+            this.customRecordDetail = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customRecordDetail : null;
             //this.buildCustomDataElements();
         } else {
             $("#panelTest").css("height", maxHeight);
@@ -373,28 +374,93 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     this.elementIdtoCustomElement[element.id] = this.customDataCalculationElements.length - 1;
                 }
                 if (element.elementType === 'recordAsset') {
-                    element.ngBlurEventName = 'assetNumberLostFocus';
-                    element.ngfocusEventName = 'assetNumberGotFocus';
-                    element.maxlength = 32;
-                    element.hasValidInput = true;
-                    element.labelOrig = element.label;
-                    let label = "";
-                    let spec = '';
-                    if (element.assetInputType === "assetNumber" ) {
-                        element.assetNumber = element.assetNumber || element.elementSpecInputValue || '';
-                        label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', element.assetNumber || '');
-                        spec = '-an-' + element.assetNumber;
-                    } else if (element.assetInputType === 'assetFamily') {
-                        element.assetFamily = element.assetFamily || element.elementSpecInputValue || '';
-                        label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', element.assetFamily || '');
-                        spec = '-af-' + element.assetFamily;
-                    } else {
-                        label = '""';
-                    }
-                    element.label = label;
-                    if (!isNaN(element.id)) {
-                        element.id = element.id + spec;
-                    }
+                    let getAssetSpecParam = {
+                        "GUiCustomRecordsPk": this.customRecordDetail.guiCustomRecordsPk,
+                        "GUiElementsId":      element.elementId,
+                        "screenName":         "specificInstructions",
+                        "businessUnit":       this.userData.businessUnit
+                    };
+                    this.dataService.getGUiAssetSpecData(getAssetSpecParam).then(data => {
+                        if (data.data.message) {
+                            let message = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                            this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.groupNoToAssetVal = [];
+                            this.groupToRequiredAssetValMap = {};
+                            if (data.data.assetSpecData && data.data.assetSpecData.length > 0) {
+                                this.domain.recordAssetGroupsGridData = data.data.assetSpecData;
+                            } else {
+                                this.domain.recordAssetGroupsGridData = element.recordAssetGroupsGrid ? element.recordAssetGroupsGrid : [];
+                            }
+                            let subElements = [];
+                            if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
+                                let groupNames = [];
+                                let groupsToShow = [];
+                                this.domain.recordAssetGroupsGridData.forEach(record => {
+                                    if (!groupNames.includes(record.groupName)) {
+                                        this.groupToRequiredAssetValMap[record.groupNo] = [];
+                                        this.groupToRequiredAssetValMap[record.groupNo].push(record.assetValue);
+                                        groupNames.push(record.groupName);
+                                        groupsToShow.push(record);
+                                    } else {
+                                        this.groupToRequiredAssetValMap[record.groupNo].push(record.assetValue);
+                                    }
+                                });
+                                for (let j = 0; j < groupsToShow.length; j++) {
+                                    let elem = angular.copy(element);
+                                    elem.required = groupsToShow[j].isRequired == 'T' ? true : false;
+                                    elem.isReadOnly = elem.isReadOnlyOrig;
+                                    element.isRequired = element.isRequired || elem.required;
+                                    elem.drawRedBorder = elem.required;
+                                    let label;
+                                    if (element.assetInputType == 'assetNumber') {
+                                        label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED;
+                                    } else if (element.assetInputType == 'assetFamily') {
+                                        label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED;
+                                    }
+                                    elem.label = label.replace('%1%', groupsToShow[j].groupName ?  groupsToShow[j].groupName : '');
+                                    elem.id = element.id + "-" + j;
+                                    elem.ngBlurEventName = 'assetNumberLostFocus';
+                                    elem.ngfocusEventName = 'assetNumberGotFocus';
+                                    elem.maxlength = 32;
+                                    elem.hasValidInput = true;
+                                    elem.labelOrig = elem.label;
+                                    elem.groupNo = groupsToShow[j].groupNo;
+                                    elem.bindValue = this.formKeyForRecordAssetDataSegment(element.elementId, groupsToShow[j].groupNo);
+                                    subElements.push(elem);
+                                }
+                            } else {
+                                let elem = angular.copy(element);
+                                elem.required = element.required == 'T';
+                                elem.label = '""';
+                                subElements.push(element);
+                            }
+                            this.assignUILayoutDataSources(subElements);
+                            element.subElements = subElements;
+                        }
+                    });
+                    // element.ngBlurEventName = 'assetNumberLostFocus';
+                    // element.ngfocusEventName = 'assetNumberGotFocus';
+                    // element.maxlength = 32;
+                    // element.hasValidInput = true;
+                    // element.labelOrig = element.label;
+                    // let label = "";
+                    // let spec = '';
+                    // if (element.assetInputType === "assetNumber" ) {
+                    //     element.assetNumber = element.assetNumber || element.elementSpecInputValue || '';
+                    //     label = this.vari[0].RECORD_ASSET_NUMBER_WHEN_USED.replace('%1%', element.assetNumber || '');
+                    //     spec = '-an-' + element.assetNumber;
+                    // } else if (element.assetInputType === 'assetFamily') {
+                    //     element.assetFamily = element.assetFamily || element.elementSpecInputValue || '';
+                    //     label = this.vari[0].RECORD_ASSET_FAMILY_WHEN_USED.replace('%1%', element.assetFamily || '');
+                    //     spec = '-af-' + element.assetFamily;
+                    // } else {
+                    //     label = '""';
+                    // }
+                    // element.label = label;
+                    // if (!isNaN(element.id)) {
+                    //     element.id = element.id + spec;
+                    // }
                 }
             });
             //this.assignUILayoutDataSources(this.customDataCaptureInstView);
@@ -414,6 +480,18 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             }
             //this.domain.customElementsUpdated = false;
             this.assignUILayoutDataSources(this.customDataCaptureInstView);
+
+            //Syncing subelements datasource to element dataSource for recordAsset
+            let recordAssetElements = this.customDataCaptureInstView.filter(element => element.elementType == "recordAsset");
+            if (recordAssetElements && recordAssetElements.length > 0) {
+                recordAssetElements.forEach(element => {
+                    if (element.subElements && element.subElements.length > 0) {
+                        element.subElements.forEach(subElement => {
+                            subElement.dataSource = element.dataSource;
+                        });
+                    }
+                });
+            }
         }
     }
 
@@ -952,14 +1030,20 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             for (let key in this.customElementInstData) {
                 if (!key.includes('ev2') && !key.includes('ev3') && !key.includes('oven')) {
                     let data = {};
-                    data.elementId = key;
-                    let element = this.customDataCaptureInstView.find(o => o.elementId == key);
+                    let fullKey = null;
+                    if (key.indexOf("groupNo") !== -1) {
+                        //recordAsset element, custom key
+                        fullKey = JSON.parse(key);
+                        data.elementId = fullKey.elementId;
+                    } else {
+                        data.elementId = key;
+                    }
+                    let element = this.customDataCaptureInstView.find(o => o.elementId == data.elementId);
                     data.guiElementsFk = element.guiElementsPk;
                     switch (element.elementType) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
-                        case 'recordAsset':
                         case 'radiogroup': {
                             data.textValue = this.customElementInstData[key];
                             break;
@@ -1014,13 +1098,37 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             }
                             break;
                         }
+                        case 'recordAsset': {
+                            if (!this.isNullOrEmpty(fullKey)) {
+                                let recordAssetCustData = {
+                                    "groupNo":    fullKey.groupNo,
+                                    "assetValue": this.customElementInstData[key]
+                                };
+                                // this.groupNoToAssetVal.push(recordAssetCustData);
+                                let alreadyAddedToCustomDto = customElementDataDTO.filter(record => record.elementId == fullKey.elementId);
+                                if (!alreadyAddedToCustomDto || alreadyAddedToCustomDto.length == 0) {
+                                    data.screenName = "specificInstructions";
+                                    data.recordAssetData = [];
+                                    data.recordAssetData.push(recordAssetCustData);
+                                    customElementDataDTO.push(data);
+                                } else {
+                                    let correspondingElem = customElementDataDTO.find(record => record.elementId == fullKey.elementId);
+                                    if (correspondingElem) {
+                                        correspondingElem.recordAssetData.push(recordAssetCustData);
+                                    }
+                                }
+                            }
+                            break;
+                        }
                         default: {
                             break;
                         }
                     }
                     if (data) {
                         data.screenName = "specificInstructions";
-                        customElementDataDTO.push(data);
+                        if (element.elementType != "recordAsset") {
+                            customElementDataDTO.push(data);
+                        }
                     }
                 }
             }
@@ -1103,7 +1211,6 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
-                            case 'recordAsset':
                             case 'radiogroup': {
                                 this.customElementInstData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
@@ -1170,6 +1277,25 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                 this.customDataCalculationElements[this.elementIdtoCustomElement[dataFromDb[i].elementId]].gridGenerated = true;
                                 break;
                             }
+                            case 'recordAsset': {
+                                let params = {
+                                    "snCustomDataPk": dataFromDb.snCustomDataPk,
+                                    "businessUnit":   this.userData.businessUnit
+                                };
+                                this.dataService.getSnAssetCustomData(params).then(data => {
+                                    if (data.data.message) {
+                                        let message = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                                        this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                    } else if (data.data.assetCustomData && data.data.assetCustomData.length > 0) {
+                                        let recordAssetSavedData = data.data.assetCustomData;
+                                        recordAssetSavedData.forEach(row => {
+                                            let key = this.formKeyForRecordAssetDataSegment(dataFromDb.elementId, row.groupNo);
+                                            this.customElementInstData[key] = row.assetValue;
+                                        });
+                                    }
+                                });
+                                break;
+                            }
                             default: {
                                 break;
                             }
@@ -1179,6 +1305,19 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             }
         }
         this.assignUILayoutDataSources(this.customDataCaptureInstView);
+
+        //Syncing subelements datasource to element dataSource for recordAsset
+        let recordAssetElements = this.customDataCaptureInstView.filter(element => element.elementType == "recordAsset");
+        if (recordAssetElements && recordAssetElements.length > 0) {
+            recordAssetElements.forEach(element => {
+                if (element.subElements && element.subElements.length > 0) {
+                    element.subElements.forEach(subElement => {
+                        subElement.dataSource = element.dataSource;
+                    });
+                }
+            });
+        }
+
         if (this.domain.currentOperationInfo.isOperationReadOnly) {
             super.setScreenViewOnly([ this.customDataCaptureInstView ]);
         }
@@ -1669,6 +1808,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     createCustomElemenetDataDto() {
         let customElementDataDTO = [];
+        // this.groupNoToAssetVal = [];
         if (this.customElementInstData) {
             for (var key1 in this.customElementInstData) {
                 if (key1.includes('ev2') && !this.customElementInstData[key1.replace('ev2', '')]) {
@@ -1689,7 +1829,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     let data = {};
                     let fullKey = null;
                     let elemSearchId = null;
-                    if (key.indexOf("specData") !== -1) {
+                    if (key.indexOf("groupNo") !== -1) {
                         //This element is duplicable
                         //Element id is not unique for this type
                         fullKey = JSON.parse(key);
@@ -1761,12 +1901,24 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             break;
                         }
                         case 'recordAsset': {
-                            if (!this.isNullOrEmpty(fullKey)) {
-                                data.textValue = this.customElementInstData[key];
-                                let specData = fullKey.specData;
-                                if (!this.isNullOrEmpty(specData)) {
-                                    data.elementSpecInputType = specData.type;
-                                    data.elementSpecInputValue = specData.value;
+                            if (!this.isNullOrEmpty(fullKey) && fullKey.groupNo && this.groupNoToAssetVal) {
+                                let recordAssetCustData = {
+                                    "groupNo":    fullKey.groupNo,
+                                    "assetValue": this.customElementInstData[key]
+                                };
+                                elements[0].addedToCustomDTO = false;
+                                // this.groupNoToAssetVal.push(recordAssetCustData);
+                                let alreadyAddedToCustomDto = customElementDataDTO.filter(record => record.elementId == fullKey.elementId);
+                                if (!alreadyAddedToCustomDto || alreadyAddedToCustomDto.length == 0) {
+                                    data.screenName = "specificInstructions";
+                                    data.recordAssetData = [];
+                                    data.recordAssetData.push(recordAssetCustData);
+                                    customElementDataDTO.push(data);
+                                } else {
+                                    let correspondingElem = customElementDataDTO.find(record => record.elementId == fullKey.elementId);
+                                    if (correspondingElem) {
+                                        correspondingElem.recordAssetData.push(recordAssetCustData);
+                                    }
                                 }
                             }
                             break;
@@ -1777,7 +1929,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     }
                     if (data) {
                         data.screenName = "specificInstructions";
-                        customElementDataDTO.push(data);
+                        if (element.elementType != "recordAsset") {
+                            customElementDataDTO.push(data);
+                        }
                     }
                 }
             }

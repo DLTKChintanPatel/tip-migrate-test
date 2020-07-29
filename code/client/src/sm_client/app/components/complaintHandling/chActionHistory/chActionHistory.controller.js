@@ -1,4 +1,4 @@
-// LINT_TAG D1ABA625C74F6EFB48C3506220C1C5D82B3020C1A9B5883CE5C045EF601F38BD
+// LINT_TAG C2E6A393BD57B6161AAEBFDED5DC9FA15B581304DC611B5FB90CCE1C36441047
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -7,7 +7,7 @@ import { getToolBarConfig, initGridStateStoring, getGridInstance } from '../../g
 
 class ChActionHistoryController extends ComplaintHandlingController {
     constructor ( chActionHistoryService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, notificationService ) {
-        super( 'chActionHistory', dataService, complainthandlingdomain, chActionHistoryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService );
+        super( 'chActionHistory', dataService, complainthandlingdomain, chActionHistoryService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
         super.activate();
         this.stateName = $state.current.name;
         this.domain = complainthandlingdomain;

@@ -1,4 +1,4 @@
-// LINT_TAG 7CC6D43CE64EB7E280F3A5B3365CC0FCDB40E5E5F5DCDE3CBBF1061C4D15DA16
+// LINT_TAG 6DFD14F9D1F464578BF0F36C8E00090271CB66480AF8692A5E0DEFF31AB0ADC4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1490,7 +1490,7 @@ class IpInspectController extends ComponentController {
                 "moduleCode":   "IP"
             };
             this.dataService.unlockIP( params, cleanup );
-            this.domain.lockedSn = 0;
+            this.updateLockStatus(0, false);
         }
     }
 
@@ -1502,11 +1502,29 @@ class IpInspectController extends ComponentController {
             "moduleCode":   "IP"
         };
         return this.dataService.lockRecord(params).then( result => {
-            if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                this.domain.lockedByOther = false;
-                this.domain.lockedSn = lockSn;
+            if (result && result.data && result.data.lockStatus) {
+                if (result.data.lockStatus.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                    if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("IP", lockSn).then(() => {
+                                    return result.data.lockStatus;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                            return result.data.lockStatus;
+                        });
+                    } else {
+                        this.updateLockStatus(lockSn, false);
+                    }
+                } else {
+                    this.updateLockStatus(0, true);
+                }
+                return result.data.lockStatus;
             }
+            return null;
         });
     }
 
@@ -1520,14 +1538,32 @@ class IpInspectController extends ComponentController {
             "moduleCode":   "IP"
         };
         return this.dataService.recordLockStatus(params).then( result => {
-            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = true;
-            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = false;
+            if (result && result.data) {
+                if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    this.updateLockStatus(0, true);
+                } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    if (result.data.lockedInOtherSession === 'T') {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("IP", lockSn).then(() => {
+                                    return result.data;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                            return result.data;
+                        });
+                    } else {
+                        this.updateLockStatus(lockSn, false);
+                    }
+                } else {
+                    this.updateLockStatus(0, false);
+                }
+                return result.data;
             }
-            return result.data;
+            return null;
         });
     }
 
@@ -1539,7 +1575,25 @@ class IpInspectController extends ComponentController {
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             });
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "IP", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => {
+                    this.updateLockStatus(data.lockSn, false);
+                },
+                "handleLockInOtherSession": () => {
+                    this.setScreenViewOnly(true);
+                    this.updateLockStatus(0, true);
+                },
+                "onClickOkInPrompt": () => this.clearRecordChanged()
+            });
         }
+    }
+
+    clearRecordChanged() {
+        this.isInitiating = false;
     }
 
     doTraceableCheckWarn ( field, etype ) {
@@ -4167,7 +4221,7 @@ class IpInspectController extends ComponentController {
         this.firstKeyResultLoad = true;
 
         if ( this.keyDataList && this.keyDataList.length > 0) {
-            this.lockRecord(this.domain.inspectDetails.ipRec.ipsn).then( () => {
+            this.lockRecord(this.domain.inspectDetails.ipRec.ipsn).then(data => {
                 if (this.domain.lockedSn == this.domain.inspectDetails.ipRec.ipsn) {
                     this.keyDataMapSource = new DevExpress.data.DataSource( {
                         "store":    this.keyDataList,
@@ -4175,7 +4229,7 @@ class IpInspectController extends ComponentController {
                     } );
                     this.keyDataGridConfig = this.getKeyDataGridConfig();
                     angular.element( '#modifyKeyDataModal' ).modal( 'show' );
-                } else {
+                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
@@ -4292,6 +4346,31 @@ class IpInspectController extends ComponentController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 return data.operationCodeList;
+            }
+        });
+    }
+
+    updateLockStatus(lockSn, lockByOther) {
+        this.domain.lockedSn = lockSn;
+        this.domain.lockedByOther = lockByOther;
+    }
+
+    updateRecordLockWithNewSession(moduleCode, lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+
+        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
+            if (data && data.data) {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.recordLock) {
+                    this.updateLockStatus(data.data.recordLock.lockSn, false);
+                }
             }
         });
     }

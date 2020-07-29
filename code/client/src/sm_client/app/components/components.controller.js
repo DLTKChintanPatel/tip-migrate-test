@@ -1,4 +1,4 @@
-// LINT_TAG 72625A9C1FEA8DEAD2CB17A9506067D2F9B34490C51EE88190A37B7841E5C697
+// LINT_TAG 8547175BDADE894AACFE6CC3DD7BE17DFD4631F444EE56CD9B201DB82BA57C8E
 /**
  * Base controller class
  */
@@ -140,7 +140,7 @@ class ComponentController {
 
     initModal() {
         $('div.modal').find('.modal-content').resizable();
-        $('div.modal').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('div.modal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('div.modal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
@@ -148,7 +148,7 @@ class ComponentController {
         });
 
         $('div.modal2').find('.modal-content').resizable();
-        $('div.modal2').find('.modal-dialog').draggable({ handle:'.modal-header, .modal-footer'});
+        $('div.modal2').find('.modal-dialog').draggable({ "handle": '.modal-header, .modal-footer' });
         $('div.modal2').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
@@ -156,7 +156,7 @@ class ComponentController {
         });
 
         $('div.modal3').find('.modal-content').resizable();
-        $('div.modal3').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('div.modal3').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('div.modal3').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
@@ -1793,6 +1793,56 @@ class ComponentController {
         message = message.replace('%3%', this.dateToFrmtDateDetailedCorrectHours(this.frmtDateToDate(recordLockInfoObj.dateLocked)));
 
         return message;
+    }
+
+    fetchRecordLockStatus(sn, moduleCode) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       sn,
+            "moduleCode":   moduleCode
+        };
+        return this.dataService.recordLockStatus(params);
+    }
+
+    handleRecordLockForSameUserOnNotificationArrived(data, moduleCode, {
+        showPromptIfLockedInOtherSession,
+        handleLockInOtherSession,
+        onClickOkInPrompt,
+        handleLockInSameSession,
+        messageDialogBoxService
+    } = {
+        "showPromptIfLockedInOtherSession": true
+    }) {
+        return this.fetchRecordLockStatus(data.lockSn, moduleCode)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    if (messageDialogBoxService) {
+                        messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    if (this.isLockedByLoggedInUserButInDifferentSession({
+                        "isLocked":             data.isLocked,
+                        "lockedBy":             data.lockedBy,
+                        "lockedInOtherSession": data.lockedInOtherSession
+                    })) {
+                        if (messageDialogBoxService && showPromptIfLockedInOtherSession) {
+                            messageDialogBoxService.show(this.getVariMessage("LOCKED_BY_SAME_USER_IN_OTHER_SESSION"), this.enums.MESSAGE_DIALOG_BOX.OK)
+                                .then(() => onClickOkInPrompt && onClickOkInPrompt());
+                        }
+                        if (handleLockInOtherSession) {
+                            handleLockInOtherSession();
+                        }
+                    } else if (handleLockInSameSession) {
+                        handleLockInSameSession();
+                    }
+                }
+            });
+    }
+
+    isLockedByLoggedInUserButInDifferentSession({ isLocked, lockedBy, lockedInOtherSession } = {}) {
+        return isLocked && lockedBy == this.userData.loginId && lockedInOtherSession === 'T';
     }
 
     checkStockRoom(userData) {
