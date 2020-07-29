@@ -5,13 +5,13 @@
    date: 07/29/2020
    versions: 10.0.0.14
    issue: TWJ-92
-   desc:  DROP ELEMENT_SPEC_INPUT_TYPE AND ELEMENT_SPEC_INPUT_VALUE COLUMN in G_UI_RECORDS_TO_ELEMENTS AND UPDATE UNIQUE INDEX
+   desc:  DROP ELEMENT_SPEC_INPUT_TYPE AND ELEMENT_SPEC_INPUT_VALUE COLUMN form SN_CUSTOM_DATA 
 */
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm200729a'
+select @filename = 'm200729b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.14';
 if @res = 1
@@ -25,29 +25,17 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------	
-	set @ex = dbo.indexExists('G_UI_RECORDS_TO_ELEMENTS', 'G_UI_RECORDS_TO_ELEMENTS001');
+	set @ex = dbo.columnExists('SN_CUSTOM_DATA', 'ELEMENT_SPEC_INPUT_TYPE');
 	if @ex > 0
 	begin
-	    DROP INDEX G_UI_RECORDS_TO_ELEMENTS.G_UI_RECORDS_TO_ELEMENTS001;
-	end;
-	
-	set @ex = dbo.columnExists('G_UI_RECORDS_TO_ELEMENTS', 'ELEMENT_SPEC_INPUT_TYPE');
-	if @ex > 0
-	begin
-		ALTER TABLE G_UI_RECORDS_TO_ELEMENTS DROP COLUMN  ELEMENT_SPEC_INPUT_TYPE;
+		ALTER TABLE SN_CUSTOM_DATA DROP COLUMN  ELEMENT_SPEC_INPUT_TYPE;
 	end;
 
 		
-	set @ex = dbo.columnExists('G_UI_RECORDS_TO_ELEMENTS', 'ELEMENT_SPEC_INPUT_VALUE');
+	set @ex = dbo.columnExists('SN_CUSTOM_DATA', 'ELEMENT_SPEC_INPUT_VALUE');
 	if @ex > 0
 	begin
-		ALTER TABLE G_UI_RECORDS_TO_ELEMENTS DROP COLUMN  ELEMENT_SPEC_INPUT_VALUE;
-	end;
-	
-	set @ex = dbo.indexExists('G_UI_RECORDS_TO_ELEMENTS', 'G_UI_RECORDS_TO_ELEMENTS001');
-	if @ex < 1
-	begin
-		CREATE UNIQUE INDEX G_UI_RECORDS_TO_ELEMENTS001 ON G_UI_RECORDS_TO_ELEMENTS (G_UI_CUSTOM_RECORDS_PK, G_UI_ELEMENTS_PK, SCREEN_NAME);
+		ALTER TABLE SN_CUSTOM_DATA DROP COLUMN  ELEMENT_SPEC_INPUT_VALUE;
 	end;
 	
 	-- ----------------------------------------------------------------------
@@ -56,3 +44,4 @@ Begin
   execute update_end_step @p_update_filename = @filename;
 end
 go
+

@@ -3,9 +3,9 @@
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
        date: 07/29/2020
-   versions: WEB
+   versions: 10.0.0.14
       issue: TWJ-92
-       desc: New Table SN_ASSET_CUSTOM_DATA
+       desc: DROP ELEMENT_SPEC_INPUT_TYPE AND ELEMENT_SPEC_INPUT_VALUE COLUMN from G_UI_RECORDS_TO_ELEMENTS AND UPDATE UNIQUE INDEX
 */
 
 DECLARE 
@@ -13,8 +13,12 @@ DECLARE
   res NUMBER;
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
+  column_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_exists, -1430);
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o200729c';
+  filename := 'o200729a';
   res := update_begin_step(filename, '10.0.0.14');
   if res = 1 then
     Begin
@@ -23,52 +27,44 @@ BEGIN
     End;
   Else
     Begin
-	  dbms_output.put_line(concat('execute ', filename));
-	  -- ----------------------------------------------------------------------
-	  --			Put all SQL statements here
-	  -- ----------------------------------------------------------------------
+		dbms_output.put_line(concat('execute ', filename));
+		-- ----------------------------------------------------------------------
+		--			Put all SQL statements here
+		-- ----------------------------------------------------------------------
 
-	BEGIN
-	  Execute Immediate
-		'CREATE TABLE SN_ASSET_CUSTOM_DATA (
-			SN_ASSET_CUSTOM_DATA_PK NUMBER(10,0) NOT NULL,
-			SN_CUSTOM_DATA_PK NUMBER(10,0) NOT NULL,
-			GROUP_NO NUMBER(10,0) NOT NULL,
-		    ASSET_VALUE VARCHAR2(80 char),
-			CONSTRAINT SN_ASSET_CUSTOM_DATA_PK PRIMARY KEY(SN_ASSET_CUSTOM_DATA_PK)
-		)';
-	EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
-	END;
-	
-	BEGIN
-	  Execute Immediate 'CREATE UNIQUE INDEX SN_ASSET_CUSTOM_DATA001 ON SN_ASSET_CUSTOM_DATA (SN_CUSTOM_DATA_PK, GROUP_NO)';
-	EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
-	END;
+		BEGIN	
+			Execute Immediate		
+			'DROP INDEX G_UI_RECORDS_TO_ELEMENTS001';
+		END;
+			   
+		BEGIN
+		  Execute Immediate 'ALTER TABLE G_UI_RECORDS_TO_ELEMENTS DROP COLUMN ELEMENT_SPEC_INPUT_TYPE';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 
-	BEGIN
-	  Execute Immediate 'CREATE SEQUENCE SN_ASSET_CUSTOM_DATA_SEQ MINVALUE 0 MAXVALUE 9999999999999999999999999999 START WITH 1 INCREMENT BY 1 CACHE 20';
-	EXCEPTION
-	  WHEN object_exists THEN
-		NULL;
-	END;
-	
-	BEGIN
-	  Execute Immediate
-		'CREATE OR REPLACE TRIGGER SN_ASSET_CUSTOM_DATA_TRG BEFORE INSERT ON SN_ASSET_CUSTOM_DATA FOR EACH ROW 
-		WHEN ((NEW.SN_ASSET_CUSTOM_DATA_PK IS NULL) OR (NEW.SN_ASSET_CUSTOM_DATA_PK < 1)) BEGIN :NEW.SN_ASSET_CUSTOM_DATA_PK := SN_ASSET_CUSTOM_DATA_SEQ.NEXTVAL; END;';
-	END;
+		BEGIN
+		  Execute Immediate 'ALTER TABLE G_UI_RECORDS_TO_ELEMENTS DROP COLUMN ELEMENT_SPEC_INPUT_VALUE';
+		EXCEPTION
+		  WHEN column_not_exists THEN
+			NULL;
+		END;
 
-	  -- ----------------------------------------------------------------------
-	  -- This EXECUTE MUST be here to prevent this batch from running again
-	  -- ----------------------------------------------------------------------
-	  update_end_step(filename);
-      commit;
-
+		BEGIN
+		Execute Immediate 'CREATE UNIQUE INDEX G_UI_RECORDS_TO_ELEMENTS001 ON G_UI_RECORDS_TO_ELEMENTS (G_UI_CUSTOM_RECORDS_PK, G_UI_ELEMENTS_PK, SCREEN_NAME)';
+		EXCEPTION
+		WHEN object_exists THEN
+		  NULL;
+		END;
+	    
+		-- ----------------------------------------------------------------------
+		-- This EXECUTE MUST be here to prevent this batch from running again
+		-- ----------------------------------------------------------------------
+		update_end_step(filename);
+		commit;
+	  
     end;
-  End If;
+  End If;	 
 END;
 /

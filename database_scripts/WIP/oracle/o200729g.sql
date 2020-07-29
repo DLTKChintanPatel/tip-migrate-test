@@ -5,7 +5,7 @@
        date: 07/29/2020
    versions: 10.0.0.14
       issue: TWJ-92
-       desc: DROP ELEMENT_SPEC_INPUT_TYPE AND ELEMENT_SPEC_INPUT_VALUE COLUMN from G_UI_RECORDS_TO_ELEMENTS AND UPDATE UNIQUE INDEX
+       desc: DROP ELEMENT_SPEC_INPUT_TYPE AND ELEMENT_SPEC_INPUT_VALUE COLUMN from SN_CUSTOM_DATA
 */
 
 DECLARE 
@@ -18,7 +18,7 @@ DECLARE
   column_not_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o200729a';
+  filename := 'o200729b';
   res := update_begin_step(filename, '10.0.0.14');
   if res = 1 then
     Begin
@@ -31,33 +31,21 @@ BEGIN
 		-- ----------------------------------------------------------------------
 		--			Put all SQL statements here
 		-- ----------------------------------------------------------------------
-
-		BEGIN	
-			Execute Immediate		
-			'DROP INDEX G_UI_RECORDS_TO_ELEMENTS001';
-		END;
 			   
 		BEGIN
-		  Execute Immediate 'ALTER TABLE G_UI_RECORDS_TO_ELEMENTS DROP COLUMN ELEMENT_SPEC_INPUT_TYPE';
+		  Execute Immediate 'ALTER TABLE SN_CUSTOM_DATA DROP COLUMN ELEMENT_SPEC_INPUT_TYPE';
 		EXCEPTION
 		  WHEN column_not_exists THEN
 			NULL;
 		END;
 
 		BEGIN
-		  Execute Immediate 'ALTER TABLE G_UI_RECORDS_TO_ELEMENTS DROP COLUMN ELEMENT_SPEC_INPUT_VALUE';
+		  Execute Immediate 'ALTER TABLE SN_CUSTOM_DATA DROP COLUMN ELEMENT_SPEC_INPUT_VALUE';
 		EXCEPTION
 		  WHEN column_not_exists THEN
 			NULL;
 		END;
 
-		BEGIN
-		Execute Immediate 'CREATE UNIQUE INDEX G_UI_RECORDS_TO_ELEMENTS001 ON G_UI_RECORDS_TO_ELEMENTS (G_UI_CUSTOM_RECORDS_PK, G_UI_ELEMENTS_PK, SCREEN_NAME)';
-		EXCEPTION
-		WHEN object_exists THEN
-		  NULL;
-		END;
-	    
 		-- ----------------------------------------------------------------------
 		-- This EXECUTE MUST be here to prevent this batch from running again
 		-- ----------------------------------------------------------------------
