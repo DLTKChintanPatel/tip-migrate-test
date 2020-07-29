@@ -1,4 +1,4 @@
-// LINT_TAG ECE2D0EDD883F3580C5EAAC2209B6BA4CF7AA67F1955C44DE1D0ECBD1C36F77B
+// LINT_TAG 31C2D56D1F171EBAA69F680F7A3CEEB592DBF82263F973F724419D75E15BE71B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1112,15 +1112,19 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
-                        if (data.message) {
-                            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else if ( this.domain.lockedByOther ) {
-                            let warningMessage = this.generateRecordLockInfoMessage(data);
-                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            this.setScreenViewOnly(false);
-                        } else {
-                            if (this.notificationService) {
-                                this.notificationService.subscribe("NC"+this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else if (data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly(false);
+                                if (data.lockedBy != this.userData.loginId) {
+                                    let warningMessage = this.generateRecordLockInfoMessage(data);
+                                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                }
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                }
                             }
                         }
                     });
@@ -1317,7 +1321,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             if (this.ncRecord.ncsn) {
                 super.unlockNc(this.ncRecord.ncsn, true);
                 if (this.ncRecord) {
-                    this.notificationService.unsubscribe("NC"+this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                 }
             }
             this.timeout(() => {
@@ -1355,7 +1359,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     }
                     this.domain.lockedByOther = false;
                     if (this.ncRecord) {
-                        this.notificationService.unsubscribe("NC"+this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;
@@ -1373,7 +1377,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         this.saveData( true );
                         super.unlockNc(this.ncRecord.ncsn, true);
                         if (this.ncRecord) {
-                            this.notificationService.unsubscribe("NC"+this.ncRecord.ncsn + this.userData.businessUnit, this);
+                            this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                         }
                     }
                     doLogout = false;

@@ -1,4 +1,4 @@
-// LINT_TAG 77241416DD48F17D69545C515169ADC02B4F4BDFFAEA7453E47DC1A3471C93A5
+// LINT_TAG 44FDC723C6671EA6697DCCFA931FE03F25F94A9826A54276337D45B9AAC84CED
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -163,16 +163,20 @@ class IpInspectInspectController extends IpInspectController {
             if (this.canEditIP()) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                 this.checkRecordLockStatus(this.inspectionData.ipRec.ipsn).then( data => {
-                    if (data.message) {
-                        let warningMessage = this.getVariMessage(data.message);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                        let warningMessage = this.generateRecordLockInfoMessage(data);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        //Only two fields are editable in screen
-                        this.setScreenViewOnly();
-                    } else {
-                        this.subscribeRecordLockUpdate(this.inspectionData.ipRec);
+                    if (!this.objectIsEmpty(data)) {
+                        if (data.message) {
+                            let warningMessage = this.getVariMessage(data.message);
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if ( data.isLocked && this.domain.lockedByOther) {
+                            //Only two fields are editable in screen
+                            this.setScreenViewOnly();
+                            if (data.lockedBy != this.userData.loginId) {
+                                let warningMessage = this.generateRecordLockInfoMessage(data);
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
+                        } else {
+                            this.subscribeRecordLockUpdate(this.inspectionData.ipRec);
+                        }
                     }
                 });
             }

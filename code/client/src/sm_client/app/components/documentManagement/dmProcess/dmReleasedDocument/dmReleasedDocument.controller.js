@@ -1,4 +1,4 @@
-// LINT_TAG DF5A7674EDDF0EADAD51FF164D8C791D60149DFFCEC57376293945453BFECB61
+// LINT_TAG 1936B276D9C863853692316F1DBE07075502504B6C2CD5CF461E746092DDE1C5
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -37,15 +37,19 @@ class DmReleasedDocumentController extends dmProcessController {
         this.downloadOnce =  true;
 
         this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if ( this.domain.lockedByOther ) {
-                let warningMessage = this.generateRecordLockInfoMessage(data);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                this.setScreenViewOnly(true);
-            } else {
-                if (this.notificationService) {
-                    this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+            if (!this.objectIsEmpty(data)) {
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.isLocked && this.domain.lockedByOther ) {
+                    this.setScreenViewOnly(true);
+                    if (data.lockedBy != this.userData.loginId) {
+                        let warningMessage = this.generateRecordLockInfoMessage(data);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    if (this.notificationService) {
+                        this.notificationService.subscribe("DM" + this.domain.dmData.dmRecord.dmsn + this.userData.businessUnit, this);
+                    }
                 }
             }
         });

@@ -1,4 +1,4 @@
-// LINT_TAG 5FA7211094DBCCD1C63607A3813454113CA93C59BDA97BDE678F6E8CDEBF11E8
+// LINT_TAG A5C232CDF5541CE68BB6FC9850E1330D6C5117A61B72B5E7F7F3401AF187F8BD
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -186,7 +186,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openInitiationModal() {
-        this.lockRecord(this.domain.currentSelectedRI.risn).then( () => {
+        this.lockRecord(this.domain.currentSelectedRI.risn).then(data => {
             if (this.domain.lockedSn == this.domain.currentSelectedRI.risn && !this.domain.lockedByOther) {
                 if (this.state.current.name.includes('receivinginspectionlist')) {
                     let params = {};
@@ -234,7 +234,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                         openRIInitiationModal(this);
                     }, 0);
                 }
-            } else {
+            } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -868,7 +868,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     // Modify key Data
     showModifyKeyData() {
-        this.lockRecord(this.domain.currentSelectedRI.risn).then( () => {
+        this.lockRecord(this.domain.currentSelectedRI.risn).then(data => {
             if (this.domain.lockedSn == this.domain.currentSelectedRI.risn && !this.domain.lockedByOther) {
                 this.keyDataGridData = [];
                 this.keyDataModified = false;
@@ -893,7 +893,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                         }
                     });
                 }
-            } else {
+            } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });

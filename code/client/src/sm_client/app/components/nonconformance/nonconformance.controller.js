@@ -1,4 +1,4 @@
-// LINT_TAG C66D836C576DE54CE67FC1A942600819CED77DB92F440F0ED028C1F712C8CB6F
+// LINT_TAG 3F8BDBE30C5BD741007B356970EBE50270ABDF0FD39CFF67273A18924ED13856
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -373,14 +373,31 @@ class NonconformanceController extends ComponentController {
         };
 
         return this.dataService.nonconformanceLock(params).then( result => {
-            if ( result.data && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                this.domain.lockedByOther = false;
-                this.domain.lockedNcsn = ncsn;
-            } else {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                this.domain.lockedByOther = true;
+            if (result.data && result.data && result.data.lockStatus) {
+                if (result.data.lockStatus.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                    if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("NC", ncsn).then(() => {
+                                    return result.data.lockStatus;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                            return result.data.lockStatus;
+                        });
+                    } else {
+                        this.updateLockStatus(ncsn, false);
+                    }
+                } else {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                    this.updateLockStatus(0, true);
+                }
+                return result.data.lockStatus;
             }
+
+            return null;
         });
     }
 
@@ -394,16 +411,33 @@ class NonconformanceController extends ComponentController {
             "moduleCode":   "NC"
         };
         return this.dataService.recordLockStatus(params).then( result => {
-            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = true;
-                this.domain.lockedNcsn = 0;
-            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = false;
-                this.domain.lockedNcsn = ncsn;
+            if (result && result.data) {
+                if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    this.updateLockStatus(0, true);
+                } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    if (result.data.lockedInOtherSession === 'T') {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("NC", ncsn).then(() => {
+                                    return result.data;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                            return result.data;
+                        });
+                    } else {
+                        this.updateLockStatus(ncsn, false);
+                    }
+                } else {
+                    this.updateLockStatus(0, false);
+                }
+                return result.data;
             }
-            return result.data;
+
+            return null;
         });
     }
 
@@ -419,11 +453,12 @@ class NonconformanceController extends ComponentController {
             this.handleRecordLockForSameUserOnNotificationArrived(data, "NC", {
                 "showPromptIfLockedInOtherSession": true,
                 "messageDialogBoxService":          this.messageDialogBoxService,
-                "handleLockInSameSession":          () => this.domain.lockedByOther = false,
-                "handleLockInOtherSession":         () => {
+                "handleLockInSameSession":          () => {
+                    this.updateLockStatus(data.lockSn, false);
+                },
+                "handleLockInOtherSession": () => {
                     this.setScreenViewOnly(true);
-                    this.domain.lockedByOther = true;
-                    this.domain.lockedNcsn = 0;
+                    this.updateLockStatus(0, true);
                 },
                 "onClickOkInPrompt": () => this.resetEditFlags()
             });
@@ -656,7 +691,7 @@ class NonconformanceController extends ComponentController {
                 this.unlockNc(this.domain.ncData.ncsn);
             }
             this.clearSelectedLetterAndLine();
-            this.ncscope.$broadcast('NC_RECORD_CHANGED');
+            // this.ncscope.$broadcast('NC_RECORD_CHANGED');
         } else {
             this.navigateToPage('nclist');
         }
@@ -1100,14 +1135,14 @@ class NonconformanceController extends ComponentController {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMessNc').modal('show');
             } else {
-                this.lockNc(this.domain.ncData.ncsn).then( () => {
+                this.lockNc(this.domain.ncData.ncsn).then( data => {
                     if (this.domain.lockedNcsn == this.ncRecord.ncsn) {
                         this.findFormLoaded.reassign = true;
                         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                             angular.element('#reassignModel').modal('show');
                             openReassignModal(this.ncType, this, "NC", this.domain.getPwadmin().allowReassignEmailCc == 'T');
                         }, 0);
-                    } else {
+                    } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                         this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 });
@@ -1218,7 +1253,7 @@ class NonconformanceController extends ComponentController {
     }
 
     splitNcPrompt() {
-        this.lockNc(this.domain.ncData.ncsn).then( () => {
+        this.lockNc(this.domain.ncData.ncsn).then( data => {
             if (this.domain.lockedNcsn == this.domain.ncData.ncsn) {
                 // starting values
                 this.splitBySerial = false;
@@ -2194,7 +2229,7 @@ class NonconformanceController extends ComponentController {
 
     showModifyKeyData() {
         if (this.keyDataNcsn) {
-            this.lockNc(this.domain.ncData.ncsn).then( () => {
+            this.lockNc(this.domain.ncData.ncsn).then( data => {
                 if (this.domain.lockedNcsn == this.domain.ncData.ncsn) {
                     if (!this.keyDataGridConfig) {
                         this.keyDataGridConfig = this.getKeyDataGridConfig();
@@ -2222,7 +2257,7 @@ class NonconformanceController extends ComponentController {
                             angular.element('#modifyKeyDataModal').modal('show');
                         }
                     });
-                } else {
+                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
@@ -3139,13 +3174,13 @@ class NonconformanceController extends ComponentController {
             params.allowLetterSelect = false;
             params.defaultLine = this.domain.ncData.nclines[0];
         }
-        this.lockNc(this.domain.ncData.ncRecord.ncsn).then( () => {
+        this.lockNc(this.domain.ncData.ncRecord.ncsn).then( data => {
             if (this.domain.lockedNcsn == this.domain.ncData.ncRecord.ncsn && !this.domain.lockedByOther) {
                 this.findFormLoaded.linkedCaCreation = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     openLinkedCaCreationPrompt( this, params);
                 }, 0);
-            } else {
+            } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -4173,6 +4208,31 @@ class NonconformanceController extends ComponentController {
             }
         ];
         return columns;
+    }
+
+    updateLockStatus(lockSn, lockByOther) {
+        this.domain.lockedNcsn = lockSn;
+        this.domain.lockedByOther = lockByOther;
+    }
+
+    updateRecordLockWithNewSession(moduleCode, lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+
+        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
+            if (data && data.data) {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.recordLock) {
+                    this.updateLockStatus(data.data.recordLock.lockSn, false);
+                }
+            }
+        });
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2ACE8184428196D085461E69FEC34754B33EA813AE879DECF435CEFFFCB964C5
+// LINT_TAG B9C4E33F9FF5E61906EF38A5B1055B348AC81CBDCD8B897963979307CEEFBC9B
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -158,16 +158,20 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             if (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn > 0) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                 this.checkRecordLockStatus(this.domain.modifiedRiIdentRec.riRecord.risn).then( data => {
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        angular.element('#warningMessRiIdent').modal('show');
-                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                        this.warningMessage = this.generateRecordLockInfoMessage(data);
-                        angular.element('#warningMessRiIdent').modal('show');
-                        //Only two fields are editable in screen
-                        this.setScreenViewOnly();
-                    } else {
-                        this.subscribeRecordLockUpdate(this.domain.modifiedRiIdentRec.riRecord);
+                    if (!this.objectIsEmpty(data)) {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMessRiIdent').modal('show');
+                        } else if ( data.isLocked && this.domain.lockedByOther) {
+                            //Only two fields are editable in screen
+                            this.setScreenViewOnly();
+                            if (data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessRiIdent').modal('show');
+                            }
+                        } else {
+                            this.subscribeRecordLockUpdate(this.domain.modifiedRiIdentRec.riRecord);
+                        }
                     }
                 });
             }
@@ -1946,14 +1950,14 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             angular.element('#warningMessRiIdent').modal('show');
         } else {
-            this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then( () => {
+            this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then(data => {
                 if (this.domain.lockedSn == this.domain.modifiedRiIdentRec.riRecord.risn && !this.domain.lockedByOther) {
                     this.findFormLoaded.riserialnumbermodal = true;
                     this.timeout(() => {
                         openRISerialNumberModal();
                         this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
                     }, 0);
-                } else {
+                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
@@ -1997,13 +2001,13 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             angular.element('#warningMessRiIdent').modal('show');
         } else {
-            this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then( () => {
+            this.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn).then(data => {
                 if (this.domain.lockedSn == this.domain.modifiedRiIdentRec.riRecord.risn && !this.domain.lockedByOther) {
                     this.findFormLoaded.ritraceabilitymodal = true;
                     this.timeout(() => {
                         openRITraceabilityModal();
                     }, 0);
-                } else {
+                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
