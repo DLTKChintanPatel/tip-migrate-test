@@ -1,4 +1,4 @@
-// LINT_TAG FA574E987FA7270C329836434333936D1533787229799BB749175A8A486C60E2
+// LINT_TAG 1D40A2E132A48898060A6677995F80C5FFC0D30092779EF2E523EDDD1CA215B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
+import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
@@ -363,6 +364,9 @@ public class ComplaintHandlingService {
 
     @Autowired
     private ItemDAO itemDAO;
+
+    @Autowired
+    private ZGlobalIdDAO zGlobalIdDAO;
     
     
     public ChCreateAndUpdateRequestDTO createOrUpdateCh(ChCreateAndUpdateRequestDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception{
@@ -435,7 +439,7 @@ public class ComplaintHandlingService {
                 if(req.isIsChCreating()) {
                     //Lock custom element revisions
                     CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
-                    customElementRequest.setModuleFk(chType.getChTypePk());
+                    customElementRequest.setModuleFk(chType.getChTypeKey());
                     customElementRequest.setModuleRev(chType.getTypeRev());
                     customElementRequest.setModuleName("CH");
                     //Get all elements regardless of screen name
@@ -3595,6 +3599,7 @@ public class ComplaintHandlingService {
             ChType chTypeFromHistory = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "I");
             if(request.isUseDefaultForReactivate()) {
                 chType.setTypeRev(chTypeFromHistory.getTypeRev());
+                chType.setChTypeKey(chTypeFromHistory.getChTypeKey());
             } else {
                 chType = chTypeFromHistory;
             }
@@ -3603,6 +3608,7 @@ public class ComplaintHandlingService {
             if(chType.getChTypePk() != 0) {
                 ChType oldChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "A");
                 oldChType.setRStatus("I");
+                chType.setChTypeKey(oldChType.getChTypeKey());
                 chType.setWhoModified(userInfo.getLoginId());
                 chType.setDateRevised(dateUtils.getCurrentDBDate());
                 chTypeListToSave.add(oldChType);
@@ -3627,6 +3633,10 @@ public class ComplaintHandlingService {
         chTypeExt.setNotiTempltWarnUser(chType.getChTypeExt().getNotiTempltWarnUser());
         chType.setChTypeExt(chTypeExt);
         chTypeExt.setChType(chType);
+        if (chType.getChTypeKey() == null || chType.getChTypeKey() == 0) {
+            long res = zGlobalIdDAO.getNextId("CH_TYPE_KEY");
+            chType.setChTypeKey(res);
+        }
         chTypeListToSave.add(chType);
         complaintHandlingDAO.saveOrUpdateObjects(chTypeListToSave);
         ChType updatedChType = complaintHandlingDAO.getChType(null, chType.getChType(), businessUnit, "A");
