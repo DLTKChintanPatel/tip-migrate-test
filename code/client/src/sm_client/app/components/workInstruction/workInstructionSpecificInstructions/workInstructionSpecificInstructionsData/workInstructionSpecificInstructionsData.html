@@ -41,28 +41,26 @@
 <div class="modal" id="workInstructionAssetTypeDataSegmentModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
+            <div class="modal-header">
+                <div class="text-center">
+                    <h4>{{ vm.assetTypePromtHeader }}</h4>
+                </div>
+            </div>
             <div class="modal-body">
-                <div class="row">
-                    <div class="col-sm-12 col-md-8 col-lg-8">
-                        <h4>{{ vm.assetTypePromtHeader }}</h4>
-                    </div>
-                    <div class="col-sm-4 col-md-2 col-lg-2 pull-right">
-                        <button type="button" class="btn-sm btn-primary" ng-click="vm.assetPromptClickOk()">{{vm.vari[0].OK}}</button>
-                    </div>
+                <div class="col-sm-12">
+                    <tipgrid
+                        gridcontainer="vm.recordAssetGroupsGridContainer"
+                        gridconfig="vm.recordAssetGroupsGridConfig"
+                        results="vm.domain.recordAssetGroupsGridData"
+                        lang= "vm.vari[0]"
+                        pagescope= "vm">
+                    </tipgrid>
                 </div>
-                <div class="has-feedback" ng-hide="vm.segmentRecord.assetInputType != 'assetNumber'">
-                    <label >{{vm.assetTypePromtLabel}}</label>
-                    <input type="text" maxlength="32"  class="form-control input-sm" ng-model="vm.segmentRecord.assetNumber" capitalize="true">
-                    <span ng-click="vm.openAssetNumberFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
-                      <i class="fa fa-ellipsis-v"></i>
-                    </span>
-                </div>
-                <div class="has-feedback" ng-hide="vm.segmentRecord.assetInputType != 'assetFamily'">
-                    <label>{{vm.assetTypePromtLabel}}</label>
-                    <input type="text" maxlength="32" class="form-control input-sm" ng-model="vm.segmentRecord.assetFamily" capitalize="true">
-                    <span ng-click="vm.openAssetFamilyFindForm()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
-                      <i class="fa fa-ellipsis-v"></i>
-                    </span>
+            </div>
+            <div class="modal-footer">
+                <div class="text-center">
+                    <button type="button" class="btn-sm btn-primary" ng-click="vm.assetPromptClickOk()">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 </div>
             </div>
         </div>

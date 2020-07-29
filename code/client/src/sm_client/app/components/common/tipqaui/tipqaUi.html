@@ -1098,13 +1098,18 @@
 	</span>
 </span>
 <span ng-if="vm.element.elementType == 'recordAsset' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<br><br>
 	<span ng-if="vm.element.updateElement" class="req-span">
-		<input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
+		<input type="checkbox" ng-disabled="(vm.element.elementType == 'sectionHeader' && !vm.element.isRequired) || vm.screenIsViewOnly" ng-model="vm.element.isRequired" />
 		<label>{{vm.lang.REQUIRED}}</label>
 	</span>
-	<span ng-class="{'elem-span': vm.element.updateElement }">
-		<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
-		<input id="{{vm.element.id}}" name="{{vm.element.bindValue}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.required}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent(vm.element)" ng-readonly="vm.element.isReadOnly" capitalize="true" ng-focus="vm.element.ngFocusEvent(vm.element)"/>
+	<br>
+	<span ng-repeat="subElement in vm.element.subElements">
+		<span>
+			<label>{{vm.lang[subElement.displayLabelID] || subElement.label}}</label>
+			<input id="{{subElement.id}}" name="{{subElement.bindValue}}" type="text" maxlength="{{subElement.maxlength}}" ng-model="vm.element.dataSource[subElement.bindValue]" ng-click="subElement.ngClickEvent(subElement)" style="width: 200px;" class="customElementInputBox {{subElement.cssClass}}" ng-class="{'required-field': subElement.required}" ng-change="subElement.ngChangeEvent()" ng-blur="subElement.ngBlurEvent(subElement)" ng-readonly="subElement.isReadOnly" capitalize="true" ng-focus="subElement.ngFocusEvent(subElement)"/>
+		</span>
+		<br><br>
 	</span>
 </span>
 <span ng-if="vm.element.elementType == 'spcDataEntry' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
