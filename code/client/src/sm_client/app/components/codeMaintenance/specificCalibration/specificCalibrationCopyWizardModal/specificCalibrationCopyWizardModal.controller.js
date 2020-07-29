@@ -1,4 +1,4 @@
-// LINT_TAG 25004873326D436682B7BA0C28A1D1B5A6F09AB489C8F6C31D5177993040009A
+// LINT_TAG 901B5713545F3010C790A6937BACA0A913D99B99270D976DBCDE626D57BCDBDC
 'use strict';
 import $log from 'hlog';
 
@@ -108,6 +108,10 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
             case this.screenNames.copyFrom:
                 this.visibleTabs.copyTo = false;
                 this.visibleTabs.result = false;
+                this.timeout(() => {
+                    let dataGrid = getGridInstance(this.specCalCopyWizListGridContainer);
+                    dataGrid.selectRows(dataGrid.getSelectedRowKeys(), false);
+                }, 300);
                 break;
             case this.screenNames.copyTo:
                 this.visibleTabs.result = false;
@@ -115,9 +119,9 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
             default:
                 break;
         }
-        if (screenName == this.screenNames.copyFrom) {
-            this.clearSelection();
-        }
+        // if (screenName == this.screenNames.copyFrom) {
+        //     this.clearSelection();
+        // }
         this.triggerTab(screenName);
     }
 
@@ -309,6 +313,10 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
+            if (this.critListGridData && this.critListGridData.length > 0) {
+                e.component.selectRowsByIndexes(0);
+                this.selectedCritFromList = e.component.getSelectedRowsData();
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
