@@ -159,6 +159,8 @@ public class MainMenu extends JFrame {
 
                     File dbUpdaterFolder = new File(dbScripts);
                     if(!dbUpdaterFolder.exists()) {
+                        manualInstallCheckBox.setSelected(false);
+                        directory.setEnabled(false);
                         System.out.println(dbScripts);
 
                         //@TODO Show an error
