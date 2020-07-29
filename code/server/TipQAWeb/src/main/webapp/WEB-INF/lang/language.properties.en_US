@@ -10208,3 +10208,4 @@ EMAIL_NOTIFICATION_OPTION = Email Notification Option
 HIGH_ALERT_EMAIL = High Alert Email
 LOW_ALERT_EMAIL = Low Alert Email
 ALTERNATE_ITEM = Alternate Item
+MISSING_ASSET_NUMBER_IN_HEADER_INFORMARTION = Not Enough header information was specified. You must enter an Asset Number before continuing.
