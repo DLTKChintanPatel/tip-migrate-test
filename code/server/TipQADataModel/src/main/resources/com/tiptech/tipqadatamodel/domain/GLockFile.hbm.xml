@@ -49,6 +49,13 @@
         <comment>An alternate value to lock records, rather than an SN identifier (ex. TOOL_NUM from GT_MASTER).</comment>
       </column>
     </property>
+    <property name="sessionId" type="string">
+      <column name="SESSION_ID" length="100">
+        <comment>
+          Session Id: Used for checking if the same user from different login session id attempt to edit/update a locked record.
+        </comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
