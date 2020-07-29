@@ -43,7 +43,7 @@ public class MainMenuActionListeners implements ActionListener {
     @Override
     public void actionPerformed(ActionEvent e) {
         String actionCommand = e.getActionCommand().toLowerCase();
-        Boolean hasTipQADirectory = checkTipQADirectory(actionCommand);
+        boolean hasTipQADirectory =  DbUpdaterHelper.checkTipQADirectory(mainMenu, actionCommand, true);
         if (hasTipQADirectory) {
             switch (actionCommand) {
                 case "create":
@@ -759,24 +759,4 @@ public class MainMenuActionListeners implements ActionListener {
         return "BEGIN " + sql + " END;";
     }
 
-    private boolean checkTipQADirectory(String action) {
-        if (action.equals("create") || action.equals("update") || action.equals("compare")) {
-            String dbScripts = Settings.directory
-                    + File.separator
-                    + "WEB-INF"
-                    + File.separator
-                    + "database_scripts";
-
-            File dbUpdaterFolder = new File(dbScripts);
-            if(!dbUpdaterFolder.exists()) {
-                JOptionPane.showMessageDialog(mainMenu,
-                        "TipQA directory is not set. Check Manual Install checkbox and choose the TipQAWeb directory.",
-                        "Error",
-                        JOptionPane.ERROR_MESSAGE);
-
-                return false;
-            }
-        }
-        return true;
-    }
 }

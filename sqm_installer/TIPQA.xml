@@ -385,6 +385,22 @@
                         <changePermissions files="${installdir}/domainXmlFiles/*" permissions="0777"/>
                     </actionList>
                 </folder>
+				<folder>
+                    <destination>${installdir}/TipQAWeb/</destination>
+                    <name>TipQAWeb</name>
+                    <platforms>all</platforms>
+                    <actionList>
+                        <clearWindowsACL>
+                            <files>${installdir}/TipQAWeb/*</files>
+                        </clearWindowsACL>
+                        <setWindowsACL>
+                            <action>allow</action>
+                            <files>${installdir}/*;${installdir}/TipQAWeb/*</files>
+                            <permissions>file_read_data file_write_data file_execute</permissions>
+                        </setWindowsACL>
+                        <changePermissions permissions="0777" files="${installdir}/TipQAWeb/*"/>
+                    </actionList>
+                </folder>
             </folderList>
             <startMenuShortcutList>
                 <startMenuShortcut>
@@ -642,6 +658,12 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                     <value2>${autoInstall}</value2>
                 </compareValues>
             </ruleList>
+        </unzip>
+		<unzip>
+            <addToUninstaller>0</addToUninstaller>
+            <destinationDirectory>${installdir}\TipQAWeb/</destinationDirectory>
+            <explanation>Unzipping TipQAWeb</explanation>
+            <zipFile>${installdir}\TipQAWeb.war</zipFile>
         </unzip>
         <createDirectory>
             <path>${securityConfigLocation}</path>
@@ -2141,6 +2163,9 @@ The installer found Java at = ${javaw_executable}</text>
         </deleteFile>
         <deleteFile>
             <path>${tomcatDir}\TipQA\system.properties</path>
+        </deleteFile>
+		<deleteFile>
+            <path>${installDir}\TipQAWeb</path>
         </deleteFile>
         <deleteFile>
             <path>${installDir}</path>

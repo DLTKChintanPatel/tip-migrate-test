@@ -1,7 +1,15 @@
 // LINT_TAG A134861F72526C1C4E14491C1778656944EC3947515B39D29C485C3154C1CA69
 package com.tiptech.dbupdaterapplication;
 
-import javax.swing.*;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JProgressBar;
+import javax.swing.JTextField;
 import java.awt.Cursor;
 import java.awt.Font;
 import java.awt.TextArea;
@@ -39,8 +47,9 @@ public class MainMenu extends JFrame {
         this.createGui();
         repaint();
         Log.log = this.logs;
-        if(checkConnection()) {
-            checkVersion();
+        boolean hasTipQADirectory = DbUpdaterHelper.checkTipQADirectory(this, "versionCheck", true);
+        if(checkConnection() && hasTipQADirectory) {
+            checkVersion(true, false);
         }
     }
 
@@ -255,29 +264,33 @@ public class MainMenu extends JFrame {
     }
 
     public String checkVersion() {
-        return checkVersion(true);
+        return checkVersion(true, true);
     }
 
-    public String checkVersion(boolean showErrorMessage) {
-        String databaseVersion = getSQLUpdateVersion();
-        String tipqaVersion = getTipQaVersion();
-        if( tipqaVersion != null && (databaseVersion == null || Utils.compareVersion(databaseVersion, tipqaVersion) < 0)) {
-            int input = -1;
-            if(showErrorMessage) {
-                input = JOptionPane.showConfirmDialog(null,
-                        "The Connected Database is a lower version than the TIPQA Application. Would you like to Update the Database to " + tipqaVersion,
-                        "Warning!", JOptionPane.OK_CANCEL_OPTION);
+    public String checkVersion(boolean showErrorMessage, boolean showDirectoryWarning) {
+        boolean hasTipQADirectory = DbUpdaterHelper.checkTipQADirectory(this, "versionCheck", showDirectoryWarning);
+        if(hasTipQADirectory) {
+            String databaseVersion = getSQLUpdateVersion();
+            String tipqaVersion = getTipQaVersion();
+            if (tipqaVersion != null && (databaseVersion == null || Utils.compareVersion(databaseVersion, tipqaVersion) < 0)) {
+                int input = -1;
+                if (showErrorMessage) {
+                    input = JOptionPane.showConfirmDialog(null,
+                            "The Connected Database is a lower version than the TIPQA Application. Would you like to Update the Database to " + tipqaVersion,
+                            "Warning!", JOptionPane.OK_CANCEL_OPTION);
+                }
+                updateDatabaseButton.setText("Update to: " + tipqaVersion);
+                updateDatabaseButton.setEnabled(true);
+                if (input == 0) {
+                    updateDatabaseButton.doClick();
+                }
+            } else {
+                updateDatabaseButton.setText("Update");
+                updateDatabaseButton.setEnabled(false);
             }
-            updateDatabaseButton.setText("Update to: "+ tipqaVersion);
-            updateDatabaseButton.setEnabled(true);
-            if(input == 0) {
-                updateDatabaseButton.doClick();
-            }
-        } else {
-            updateDatabaseButton.setText("Update");
-            updateDatabaseButton.setEnabled(false);
+            return tipqaVersion;
         }
-        return tipqaVersion;
+        return null;
     }
 
     private String getSQLUpdateVersion() {

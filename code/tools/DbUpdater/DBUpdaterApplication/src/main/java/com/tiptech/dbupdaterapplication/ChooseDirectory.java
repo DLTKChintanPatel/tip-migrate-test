@@ -18,7 +18,7 @@ public class ChooseDirectory extends JFrame {
 
         String directory = Utils.getDirectory().isEmpty() ? System.getProperty("user.dir") + File.separator + Settings.defaultTipQAWarExtractedFolder
                 : Utils.getDirectory();
-        if (!checkDirectory(directory)) {
+        /*if (!checkDirectory(directory)) {
             setDefaultCloseOperation(EXIT_ON_CLOSE);
             setVisible(true);
             setLayout(null);
@@ -50,7 +50,7 @@ public class ChooseDirectory extends JFrame {
             if ( !directory.isEmpty() ) {
                 saveSettings(directory);
             }
-        }
+        } */
         Settings.directory = directory;
         this.dispose();
         new MainMenu();
