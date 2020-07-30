@@ -1,4 +1,4 @@
-// LINT_TAG 901B5713545F3010C790A6937BACA0A913D99B99270D976DBCDE626D57BCDBDC
+// LINT_TAG 83BFDD946C30406D6734F3FD01243987152571B5CE093A700CBDF2814E1F945D
 'use strict';
 import $log from 'hlog';
 
@@ -157,11 +157,25 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
     openNewHeader() {
         this.navNextToTab(this.screenNames.copyTo);
     }
+    loadExistingCrit() {
+        let params = {
+            "toolNum":      this.newHeaderToolNumber || '',
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.existingCriteriaList(params).then(result => result.data).then(data => {
+            if (data.message) {
+                let message = this.vari[0][data.message] || data.message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
 
+            this.prevCritListGridData = data.criteriaList || [];
+        });
+    }
     openCopyCritResult() {
         if (!this.newHeaderToolNumber) {
             this.messageDialogBoxService.show(this.vari[0].MISSING_ASSET_NUMBER_IN_HEADER_INFORMARTION, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
+            this.loadExistingCrit();
             this.validateCritsForTool().then(() => {
                 this.navNextToTab(this.screenNames.result);
             });
@@ -217,15 +231,14 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
         let deferred = $.Deferred();
         this.messageDialogBoxService.show(this.vari[0].SAVE_CURRENT_SESSION_HIST, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                let items = this.selectedCritFromList.filter(x => x.validCrit == 'T');
-                this.prevCritListGridData.push(...items);
-            }
-
-            this.saveSelectedCritCodes().done(() => {
+                this.saveSelectedCritCodes().done(() => {
+                    deferred.resolve();
+                }).fail(() => {
+                    deferred.reject();
+                });
+            } else {
                 deferred.resolve();
-            }).fail(() => {
-                deferred.reject();
-            });
+            }
         });
 
         return deferred.promise();

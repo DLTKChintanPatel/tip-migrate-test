@@ -1,5 +1,5 @@
 
-// LINT_TAG DDFD5191153803F912BC0F1F95BF57307908576656B8C059E327B3C723FA404B
+// LINT_TAG F821EA5D1B6590D034B2B1D297D1921C27DFE7458A6595F2F1D7E0F1984ABA70
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8882,6 +8882,10 @@ class DataService {
 
     createMultipleGtCriteriaFromCopyWiz(params) {
         return this.doPut('gt/createMultipleGtCriteriaFromCopyWiz', params);
+    }
+
+    existingCriteriaList(params) {
+        return this.doPut('gt/existingCriteriaList', params);
     }
 
     validateGtCritsFromCopyWiz(params) {
