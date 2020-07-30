@@ -1,4 +1,4 @@
-// LINT_TAG 90B62AE79906008AE6A09BB19343022F3ED4E969D410926A6A74BE5CB5FE3C62
+// LINT_TAG C7E4D012958EFEABFA7EBF35F93A148C04F37DD847CDFD91E35FDD5E90EE9F11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,14 +6,16 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import org.apache.commons.lang.StringUtils;
+
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.HashMap;
-import java.util.Map;
+
 import static java.util.Objects.isNull;
-import org.apache.commons.lang.StringUtils;
 
 /**
  *
@@ -252,6 +254,28 @@ public final class StringHelper {
 
     public static String getStringValueFromQueryResult(Object queryResult, String replacedStr) {
         return queryResult == null ? replacedStr : (String) queryResult;
+    }
+
+    public static String filterHtmlAddBodyHtml(String memoHtml) {
+        if (memoHtml == null) {
+            return null;
+        }
+        StringBuilder start = new StringBuilder();
+        StringBuilder end = new StringBuilder();
+        if(!memoHtml.contains("<html")) {
+            start.append("<html>");
+        }
+        if(!memoHtml.contains("<body")) {
+            start.append("<body>");
+        }
+        if (start.indexOf("<body>") > -1) {
+            end.append("</body>");
+        }
+        if (start.indexOf("<html>") > -1) {
+            end.append("</html>");
+        }
+        start.append(memoHtml).append(end);
+        return start.toString();
     }
     
     public static String filterMemoTextForPdf(String memoHtml) {

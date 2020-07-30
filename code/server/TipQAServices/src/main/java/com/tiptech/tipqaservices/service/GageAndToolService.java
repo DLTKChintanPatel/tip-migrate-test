@@ -1,4 +1,4 @@
-// LINT_TAG 3C98B68E53DD1DF206315CDDA8AE3B79A0F6B09B7647F7BC6B6DA286E825D27D
+// LINT_TAG 74B8F75AE9E89CF2B9D6022F695D6D4B8D657646F5B56928EF710E83287CEACE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -143,6 +143,8 @@ import com.tiptech.tipqaservices.dto.CheckOutToolDisplayMessageDTO;
 import com.tiptech.tipqaservices.dto.CopyGtCalCritsRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO;
+import com.tiptech.tipqaservices.dto.ExistingCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.ExistingCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
@@ -4929,6 +4931,13 @@ public class GageAndToolService {
         }
 
         return  response;
+    }
+    public ExistingCriteriaResponseDTO getExistingCriteriaList(ExistingCriteriaRequestDTO request) {
+        ExistingCriteriaResponseDTO responseDTO = new ExistingCriteriaResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GtCalCriteria> toolCriteriaList = gtCalCriteriaSpecificCalibrationDAO.getSpecificCalibrationList(businessUnits, request.getToolNum());
+        responseDTO.setCriteriaList(toolCriteriaList);
+        return responseDTO;
     }
 
     public CopyGtCalCritsRequestDTO validateGtSpecCritList(CopyGtCalCritsRequestDTO request) {

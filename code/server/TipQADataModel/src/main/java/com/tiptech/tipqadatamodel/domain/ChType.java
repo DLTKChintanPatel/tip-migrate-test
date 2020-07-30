@@ -1,4 +1,4 @@
-// LINT_TAG 3CA76E15C3140465D93C62C35B5BA5A304E3F18EF5A53EDA1EDEFC13AB49C64D
+// LINT_TAG F665D859C95EA956BAD9155F9494094C475779E2583AC9BDD7B43809475C056C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -178,6 +178,7 @@ public class ChType  extends DomainBase {
      private BigDecimal dfltChLotQty;
      private BigDecimal dfltChQtyCh;
      private String resetEscIfReassign;
+     private Long chTypeKey;
 
      private ChTypeExt chTypeExt;
 
@@ -1656,8 +1657,13 @@ public class ChType  extends DomainBase {
     }
 
 
+    public Long getChTypeKey() {
+        return chTypeKey;
+    }
 
-
+    public void setChTypeKey(Long chTypeKey) {
+        this.chTypeKey = chTypeKey;
+    }
 }
 
 

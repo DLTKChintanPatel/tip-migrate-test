@@ -1,9 +1,18 @@
-// LINT_TAG 7DAC6600C6A9726582B7A8E1F027E43D1825E95205477B1F9876B3B4F7E4BC1
+// LINT_TAG A161DBC6155B02E37109634617D9DF4037A7AA5812796DADCAB75820EDCF5951
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+import java.util.Date;
 
 public class GUiAssetSpecData extends DomainBase {
     private long GUiAssetSepecDataPk;
     private long GUiCustomRecordsPk;
+    @JsonProperty("GUiElementsId")
     private long GUiElementsId;
     private String screenName;
     private long rowId;
@@ -11,6 +20,10 @@ public class GUiAssetSpecData extends DomainBase {
     private String assetValue;
     private String groupName;
     private String isRequired;
+    private String whoModified;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    private Date dateModified;
 
     public long getGUiAssetSepecDataPk() {
         return GUiAssetSepecDataPk;
@@ -82,5 +95,21 @@ public class GUiAssetSpecData extends DomainBase {
 
     public void setIsRequired(String isRequired) {
         this.isRequired = isRequired;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
     }
 }
