@@ -43,5 +43,3 @@ Begin
   End If;	 
 End;
 /
-
-Exit;
