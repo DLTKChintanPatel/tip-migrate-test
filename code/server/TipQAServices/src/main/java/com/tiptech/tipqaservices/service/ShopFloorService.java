@@ -1,4 +1,4 @@
-// LINT_TAG 180DD60D6CDE31D28D22DBEB74521761C1894979C0D0A909A027DC2C46C51F20
+// LINT_TAG 17B67A3719173FA336F3F4CBEE9F4FE25EE33359D30FDD1E8BAF9E630FD4822
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -174,8 +174,6 @@ import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateResponse
 import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsByPksResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSfeBatchRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSfeBatchesByPksRequestDTO;
-import com.tiptech.tipqaservices.dto.GetSnAssetCustomDataRequestDTO;
-import com.tiptech.tipqaservices.dto.GetSnAssetCustomDataResponseDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetWorkOrderOperationStepsForMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
@@ -4832,15 +4830,6 @@ public class ShopFloorService {
             response.setSfeBatchRecordsList(batchesToSave);
         }
         response.setSfeWorkOrderGroupList(workOrderGroupList);
-        return response;
-    }
-
-    public GetSnAssetCustomDataResponseDTO getSnAssetCustomData(GetSnAssetCustomDataRequestDTO request) {
-        GetSnAssetCustomDataResponseDTO response = new GetSnAssetCustomDataResponseDTO();
-        if(request.getSnCustomDataPk() != 0) {
-            List<SnAssetCustomData> assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(request.getSnCustomDataPk());
-            response.setAssetCustomData(assetCustomData);
-        }
         return response;
     }
 

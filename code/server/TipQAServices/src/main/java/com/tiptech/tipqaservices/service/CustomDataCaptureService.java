@@ -1,4 +1,4 @@
-// LINT_TAG 50345F096084F7F8617944F985CC1750358DC4DF263CAE656D053EF7C1D5658E
+// LINT_TAG 2229108B2E9FA5FD3BDACE448FAA79CA914CD8DF3FCB15C443AE029FD688CDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -160,6 +160,7 @@ import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -940,6 +941,10 @@ public class CustomDataCaptureService {
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
             List<Long> elementIdList = request.getElementId();
             List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), request.getScreenName());
+            List<SnAssetCustomData> availableRecordAssetData = getAssetCustomDataIfAvailable(elementIdList, savedData);
+            if(availableRecordAssetData != null && !availableRecordAssetData.isEmpty()) {
+                response.setAssetCustomData(availableRecordAssetData);
+            }
             response.setCustomElementsData(savedData);
         }
         return response;
@@ -949,8 +954,31 @@ public class CustomDataCaptureService {
         CustomElementGetSaveDataResponseDTO response = new CustomElementGetSaveDataResponseDTO();
         List<Long> elementIdList = request.getElementId();
         List<SnCustomData> savedData = customElementDao.getSnCustomElementsDataAll(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), null);
+        List<SnAssetCustomData> availableRecordAssetData = getAssetCustomDataIfAvailable(elementIdList, savedData);
+        if(availableRecordAssetData != null && !availableRecordAssetData.isEmpty()) {
+            response.setAssetCustomData(availableRecordAssetData);
+        }
         response.setCustomElementsData(savedData);
         return response;
+    }
+
+    private List<SnAssetCustomData> getAssetCustomDataIfAvailable(List<Long> elementIdList, List<SnCustomData> snCustomData) {
+        List<SnAssetCustomData> snAssetCustomData = new ArrayList<>();
+        if(elementIdList != null && !elementIdList.isEmpty() && snCustomData != null && !snCustomData.isEmpty()) {
+            Set<Long> elementIdSet = new HashSet<Long>();
+            for(Long elementId: elementIdList) {
+                elementIdSet.add(elementId);
+            }
+            List<GUiElements> elementsList = customElementDao.getLatestElementsByIds(elementIdSet);
+            List<Long> recordAssetElementIds = elementsList.stream().filter(record -> "recordAsset".equals(record.getElementType())).collect(Collectors.toList())
+                    .stream().map(record -> record.getElementId()).collect(Collectors.toList());
+            if(!recordAssetElementIds.isEmpty()) {
+                List<Long> recordAssetCustomPks = snCustomData.stream().filter(record -> recordAssetElementIds.contains(record.getElementId())).collect(Collectors.toList())
+                        .stream().map(record -> record.getSnCustomDataPk()).collect(Collectors.toList());
+                snAssetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPkList(recordAssetCustomPks);
+            }
+        }
+        return snAssetCustomData;
     }
     
     //For NC
