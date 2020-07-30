@@ -1,11 +1,22 @@
-// LINT_TAG 3178D11C0E3D442EE6E602470BD671298BA7F88AD78D751FC0E8EF0F45A4ABBB
+// LINT_TAG 85935AE21ED0155735D83330B13D73C163F474D8FE5C5F14455486F7EA5CA132
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+import java.util.Date;
 
 public class SnAssetCustomData extends DomainBase {
     private long snAssetCustomDataPk;
     private long snCustomDataPk;
     private long groupNo;
     private String assetValue;
+    private String whoModified;
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    private Date dateModified;
 
     public long getSnAssetCustomDataPk() {
         return snAssetCustomDataPk;
@@ -38,5 +49,22 @@ public class SnAssetCustomData extends DomainBase {
     public void setAssetValue(String assetValue) {
         this.assetValue = assetValue;
     }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
 
 }

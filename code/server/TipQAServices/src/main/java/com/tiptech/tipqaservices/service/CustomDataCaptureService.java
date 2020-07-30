@@ -1,4 +1,4 @@
-// LINT_TAG 2229108B2E9FA5FD3BDACE448FAA79CA914CD8DF3FCB15C443AE029FD688CDD
+// LINT_TAG F19C87BF5602AA1F4579FCCAA0CB6701D918877E503F83252DCD91689ABA5878
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1734,18 +1734,18 @@ public class CustomDataCaptureService {
             if(gUiElement != null && "recordAsset".equals(gUiElement.getElementType())
                     && elementData.getRecordAssetData() != null && elementData.getRecordAssetData().size() > 0) {
                 List<SnAssetCustomData> assetDataToSave = new ArrayList<>();
+                Date now = dateUtils.getCurrentDBDate();
                 for(SnAssetCustomDataSaveDTO assetSaveDto: elementData.getRecordAssetData()) {
                     SnAssetCustomData assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPkAndGroupNo(snCustomData.getSnCustomDataPk(), assetSaveDto.getGroupNo());
-                    if(assetCustomData != null) {
-                        assetCustomData.setAssetValue(assetSaveDto.getAssetValue());
-                        assetDataToSave.add(assetCustomData);
-                    } else {
-                        SnAssetCustomData newAssetCustomData = new SnAssetCustomData();
-                        newAssetCustomData.setSnCustomDataPk(snCustomData.getSnCustomDataPk());
-                        newAssetCustomData.setGroupNo(assetSaveDto.getGroupNo());
-                        newAssetCustomData.setAssetValue(assetSaveDto.getAssetValue());
-                        assetDataToSave.add(newAssetCustomData);
+                    if(assetCustomData == null) {
+                        assetCustomData = new SnAssetCustomData();
+                        assetCustomData.setSnCustomDataPk(snCustomData.getSnCustomDataPk());
+                        assetCustomData.setGroupNo(assetSaveDto.getGroupNo());
                     }
+                    assetCustomData.setAssetValue(assetSaveDto.getAssetValue());
+                    assetCustomData.setDateModified(now);
+                    assetCustomData.setWhoModified(userInfo.getLoginId());
+                    assetDataToSave.add(assetCustomData);
                 }
                 shopFloorDAO.saveOrUpdateObjects(assetDataToSave);
             }
