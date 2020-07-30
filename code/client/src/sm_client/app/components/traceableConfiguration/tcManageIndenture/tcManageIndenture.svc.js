@@ -1,4 +1,4 @@
-// LINT_TAG 1F72780E7B3DDA89F610FF57BC9B3E1EA57960D1618C37A10421C3785C6FD568
+// LINT_TAG CCF4AAB5E1F162EB36B8979AF17F7957FAEA8984640665A180D3B15F18788DA0
 'use strict';
 
 class tcManageIndentureService {
@@ -96,9 +96,12 @@ class tcManageIndentureService {
                 }
             },
             {
-                "alignment": 'center',
-                "dataField": 'workOrder',
-                "caption":   lang.UPPER_LEVEL_WORK_ORDER
+                "alignment":          'center',
+                "dataField":          'workOrder',
+                "caption":            lang.UPPER_LEVEL_WORK_ORDER,
+                "calculateCellValue": function(data) {
+                    return data.ulsn ? data.workOrder : '';
+                }
             },
             {
                 "alignment": 'center',
