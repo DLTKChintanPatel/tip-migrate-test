@@ -1,4 +1,4 @@
-// LINT_TAG 61C7EC678E7152457674C880D01706B509694E19668FD7844F4981DA2097E4C2
+// LINT_TAG A161DBC6155B02E37109634617D9DF4037A7AA5812796DADCAB75820EDCF5951
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -10,9 +10,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 public class GUiAssetSpecData extends DomainBase {
-    @JsonProperty("GUiCustomRecordsPk")
     private long GUiAssetSepecDataPk;
-    @JsonProperty("GUiCustomRecordsPk")
     private long GUiCustomRecordsPk;
     @JsonProperty("GUiElementsId")
     private long GUiElementsId;
