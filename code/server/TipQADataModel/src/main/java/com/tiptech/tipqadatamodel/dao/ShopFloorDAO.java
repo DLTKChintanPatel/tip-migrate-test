@@ -1,4 +1,4 @@
-// LINT_TAG ABB1A8CC9EA79344FFA2206D861C3DFDD1BA9186E2B1948EB5BCA1BA2DB6B4F4
+// LINT_TAG 56DBE3435E4A455BA9EB4C1EAAD1156CF7965469A36DA31656480BFFF575BD43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -131,7 +131,7 @@ public class ShopFloorDAO extends BaseDAO {
         String projectsql = projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
 
         StringBuilder sb = new StringBuilder( 4092 );
-        sb.append( "SELECT G_WORK_ORDERS.WORK_ORDER, \n" );
+        sb.append( "SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER, \n" );
         sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );
         sb.append( "G_WORK_ORDERS.PART_REVISION, \n" );
         sb.append( "G_WORK_ORDERS.WORK_ORDER_STATUS, \n" );
