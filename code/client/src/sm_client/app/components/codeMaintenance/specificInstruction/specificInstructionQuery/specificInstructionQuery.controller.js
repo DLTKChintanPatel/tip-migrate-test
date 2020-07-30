@@ -41,8 +41,6 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
             }
         } );
 
-        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
-
         if (this.isInMfgPlanSpecificInstruction()) {
             if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
                 this.domain.clearDomain();
@@ -58,6 +56,8 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         }
 
         this.setCurrentOpFilter(false);
+
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
 
         $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', function ( event, args ) {
             self.domain.clearDomain();
