@@ -18,7 +18,7 @@ public class ChooseDirectory extends JFrame {
 
         String directory = Utils.getDirectory();
         if(directory.isEmpty()) {
-            directory = System.getProperty("user.dir") + File.separator + Settings.defaultTipQAWarExtractedFolder;
+            directory = Settings.currentDirectory + File.separator + Settings.defaultTipQAWarExtractedFolder;
         } else {
             //directory is saved by user then it is
             Settings.isManualInstall = true;
@@ -63,8 +63,9 @@ public class ChooseDirectory extends JFrame {
 
 
     private String extractWarFile() throws IOException {
-        String tipQAWarLocation = System.getProperty("user.dir") + File.separator + Settings.tipQAWar;
-        String destDir = System.getProperty("user.dir") + File.separator + Settings.defaultTipQAWarExtractedFolder;
+        String tipQAWarLocation = Settings.currentDirectory + File.separator + Settings.tipQAWar;
+
+        String destDir = Settings.currentDirectory + File.separator + Settings.defaultTipQAWarExtractedFolder;
         return Utils.extractWarFile(tipQAWarLocation, destDir) ? destDir : "";
     }
 

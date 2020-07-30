@@ -104,11 +104,7 @@ public class Utils {
       //  System.out.println(System.getProperty("user.home"));
         String os = Settings.os;
         String dbUpdaterFolderPath;
-        if(os.toLowerCase().contains("windows")) {
-            dbUpdaterFolderPath = System.getProperty("user.dir") + "\\dbupdater";
-        } else {
-            dbUpdaterFolderPath = System.getProperty("user.dir") + "/dbupdater";
-        }
+        dbUpdaterFolderPath = Settings.currentDirectory + File.separator + "dbupdater";
         return dbUpdaterFolderPath;
     }
 
@@ -116,8 +112,7 @@ public class Utils {
         try {
             JarFile jarfile = new JarFile(new File( tipQAWarLocation));
             Enumeration<JarEntry> enu = jarfile.entries();
-            destDir = System.getProperty("user.dir") + File.separator + Settings.defaultTipQAWarExtractedFolder;
-            File parent = new File(System.getProperty("user.dir"));
+            File parent = new File(Settings.currentDirectory);
             parent.setWritable(true);
             while (enu.hasMoreElements()) {
                 JarEntry jarEntry = enu.nextElement();

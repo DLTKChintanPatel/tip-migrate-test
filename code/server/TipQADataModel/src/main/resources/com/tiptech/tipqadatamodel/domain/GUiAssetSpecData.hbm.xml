@@ -11,28 +11,54 @@
             </generator>
         </id>
         <property name="GUiCustomRecordsPk" type="long">
-            <column name="G_UI_CUSTOM_RECORDS_PK" precision="10" scale="0" not-null="true" />
+            <column name="G_UI_CUSTOM_RECORDS_PK" precision="10" scale="0" not-null="true">
+                <comment>To relate with corresponding Custom Record row.</comment>
+            </column>
         </property>
         <property name="GUiElementsId" type="long">
-            <column name="G_UI_ELEMENTS_ID" precision="10" scale="0" not-null="true" />
+            <column name="G_UI_ELEMENTS_ID" precision="10" scale="0" not-null="true">
+                <comment>Associated Data Segment Element ID.</comment>
+            </column>
         </property>
         <property name="screenName" type="string">
-            <column name="SCREEN_NAME" length="80" not-null="true" />
+            <column name="SCREEN_NAME" length="80" not-null="true">
+                <comment>Applicable Screen.</comment>
+            </column>
         </property>
         <property name="rowId" type="long">
-            <column name="ROW_ID" precision="10" scale="0" not-null="true" />
+            <column name="ROW_ID" precision="10" scale="0" not-null="true">
+                <comment>To uniquely identify each Asset Group row.</comment>
+            </column>
         </property>
         <property name="groupNo" type="long">
-            <column name="GROUP_NO" precision="10" scale="0" not-null="true" />
+            <column name="GROUP_NO" precision="10" scale="0" not-null="true">
+                <comment>Unique Identifier for each Group.</comment>
+            </column>
         </property>
         <property name="groupName" type="string">
-            <column name="GROUP_NAME" length="80" not-null="true" />
+            <column name="GROUP_NAME" length="80" not-null="true">
+                <comment>Group Name of Asset Capture.</comment>
+            </column>
         </property>
         <property name="isRequired" type="string">
-            <column name="IS_REQUIRED" length="1" not-null="true" default="'F'"/>
+            <column name="IS_REQUIRED" length="1" not-null="true" default="'F'">
+                <comment>Based on this, the input of Asset Capture will be required or not.</comment>
+            </column>
         </property>
         <property name="assetValue" type="string">
-            <column name="ASSET_VALUE" length="80" />
+            <column name="ASSET_VALUE" length="80">
+                <comment>Asset Family / Asset Number.</comment>
+            </column>
+        </property>
+        <property name="whoModified" type="string">
+            <column name="WHO_MODIFIED" length="8">
+                <comment>Login ID of who modified record.</comment>
+            </column>
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column name="DATE_MODIFIED">
+                <comment>Date modified.</comment>
+            </column>
         </property>
     </class>
 

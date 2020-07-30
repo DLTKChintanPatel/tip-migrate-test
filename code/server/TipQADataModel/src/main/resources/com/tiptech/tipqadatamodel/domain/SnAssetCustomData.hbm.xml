@@ -23,6 +23,16 @@
         <comment>Group number</comment>
       </column>
     </property>
+    <property name="whoModified" type="string">
+      <column name="WHO_MODIFIED" length="8" not-null="true" >
+        <comment>To record who modified captured this value</comment>
+      </column>
+    </property>
+    <property name="dateModified" type="timestamp">
+      <column name="DATE_MODIFIED" length="7" not-null="true" >
+        <comment>Record when value was captured</comment>
+      </column>
+    </property>
   </class>
 
 

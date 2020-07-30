@@ -1,4 +1,4 @@
-// LINT_TAG 4C96A5366BB7B2AC526B41D5338675D78A79D798D05C35EBBD97D459C7C2594C
+// LINT_TAG 56DBE3435E4A455BA9EB4C1EAAD1156CF7965469A36DA31656480BFFF575BD43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -131,7 +131,7 @@ public class ShopFloorDAO extends BaseDAO {
         String projectsql = projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
 
         StringBuilder sb = new StringBuilder( 4092 );
-        sb.append( "SELECT G_WORK_ORDERS.WORK_ORDER, \n" );
+        sb.append( "SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER, \n" );
         sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );
         sb.append( "G_WORK_ORDERS.PART_REVISION, \n" );
         sb.append( "G_WORK_ORDERS.WORK_ORDER_STATUS, \n" );
@@ -2481,5 +2481,11 @@ public class ShopFloorDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.EQ, "snCustomDataPk", snCustomDataPk));
         conditions.add(new QueryCondition(ConditionType.EQ, "groupNo", groupNo));
         return querySingle(SnAssetCustomData.class, conditions);
+    }
+
+    public List<SnAssetCustomData> getSnAssetCustomDataBySnCustomDataPkList(List<Long> snCustomDataPkList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "snCustomDataPk", snCustomDataPkList));
+        return queryList(SnAssetCustomData.class, conditions);
     }
 }

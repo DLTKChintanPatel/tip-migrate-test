@@ -263,10 +263,7 @@ public class MainMenuActionListeners implements ActionListener {
             if(file.getName().toLowerCase().contains("tipqadatamodel")) {
                 Log.appendLog("Domain jar is found. \n");
                 Log.appendLog("Processing Domain jar. \n");
-                xmlFolderPath = System.getProperty("user.dir") + "\\domainXmlFiles";
-                if(Settings.os.contains("linux")) {
-                    xmlFolderPath = xmlFolderPath.replaceAll("\\\\","/");
-                } 
+                xmlFolderPath = Settings.currentDirectory + File.separator + "domainXmlFiles";
                 File xmlFolder = new File(xmlFolderPath);
                 if(!xmlFolder.exists()) {
                     showError("Directory Not Found: " + xmlFolder);
