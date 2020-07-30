@@ -1,5 +1,5 @@
 
-// LINT_TAG F728B699B3145375C73A7678AE0E8044E2EC27E47A4984794C49CBFD76E3E7DA
+// LINT_TAG DDFD5191153803F912BC0F1F95BF57307908576656B8C059E327B3C723FA404B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8950,10 +8950,6 @@ class DataService {
 
     getGUiAssetSpecData(params) {
         return this.doPut('sn/dataCapture/getGUiAssetSpecData', params);
-    }
-
-    getSnAssetCustomData(params) {
-        return this.doPut("sf/getSnAssetCustomData", params);
     }
 
     static factory($q, $http, restService) {
