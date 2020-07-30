@@ -1,4 +1,4 @@
-// LINT_TAG CFA38CFFD701BEB4CDFB4F7DFF51A883A9DB417EAB9223562F5F141D58901FF6
+// LINT_TAG 3EF7932889AA3F73DA0E5FD21C1E403858829932584ACAAF6AE4A9D6034A2CAB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3680,11 +3680,14 @@ class IpInspectController extends ComponentController {
                 }
                 let visibleIndex = this.domain.currentIpGridResults.indexOf(this.domain.ipSelectRow);
                 if (visibleIndex >= 0) {
-                    this.domain.currentIpGridResults.splice(index, 1);
+                    this.domain.currentIpGridResults.splice(visibleIndex, 1);
                 }
                 if (this.domain.currentIpGridResults.length) {
-                    this.domain.currentIpRecordIndex = 0;
+                    this.domain.currentIpRecordIndex--;
                     this.doRecordChange();
+                } else {
+                    this.domain.currentIpRecordIndex = 0;
+                    this.$state.go("app.ipinspect.ipinspectlist");
                 }
             }
         });
