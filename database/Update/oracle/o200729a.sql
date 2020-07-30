@@ -35,11 +35,7 @@ BEGIN
 		WHERE JOIN_TABLE = 'RI_CUSTOM_DATA' AND Q_TYPE = 'RI' AND JOIN_TEXT = 'JOIN RI_CUSTOM_DATA %1% ON RI_RECORD.RISN = %1%.RISN AND RI_RECORD.BUSINESS_UNIT = %1%.BUSINESS_UNIT AND %1%.ELEMENT_ID = %2% AND %1%.SCREEN_NAME = ''%3%''';
 	
 		-- Removing duplicate operations
-		DELETE FROM Q_OPERATION A 
-		WHERE A.DISPLAY_KEY='WHICH_IS_BLANK' AND A.Q_OP_GROUP_NAME='ipType'
-	 	AND A.TEMPLATE='(col is null or col = '''')' AND A.VALUE_TYPE='text'AND A.VALUE_ALLOWED='F'
-		AND ROWID > (SELECT MIN(ROWID) FROM Q_OPERATION B WHERE B.DISPLAY_KEY='WHICH_IS_BLANK' AND B.Q_OP_GROUP_NAME='ipType'
- 			   	     AND B.TEMPLATE='(col is null or col = '''')' AND B.VALUE_TYPE='text'AND B.VALUE_ALLOWED='F');
+		DELETE FROM Q_OPERATION WHERE ID = 268;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -51,3 +47,6 @@ BEGIN
   End If;	 
 END;
 /
+
+
+Exit;

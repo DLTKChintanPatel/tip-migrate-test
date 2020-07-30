@@ -1,4 +1,4 @@
-// LINT_TAG E5283895102274759CC1EAD6455C8DDA59A60DBB5AF59FD76A7A26762356AF38
+// LINT_TAG C7BEB432736E60DD09260B8D3C418FBC356CE5F6FF0AD143308AFF06D9A82823
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,8 +47,6 @@ public class CustomElementDTO extends BaseDTO{
     private String machineDataRetrievalMethod;
     private String machineDataDeviceId;
     private String machineDataTestName;
-    private String elementSpecInputType;
-    private String elementSpecInputValue;
     
     public long getElementId() {
         return elementId;
@@ -280,22 +278,6 @@ public class CustomElementDTO extends BaseDTO{
 
     public void setMachineDataTestName(String machineDataTestName) {
         this.machineDataTestName = machineDataTestName;
-    }
-
-    public String getElementSpecInputType() {
-        return elementSpecInputType;
-    }
-
-    public void setElementSpecInputType(String elementSpecInputType) {
-        this.elementSpecInputType = elementSpecInputType;
-    }
-
-    public String getElementSpecInputValue() {
-        return elementSpecInputValue;
-    }
-
-    public void setElementSpecInputValue(String elementSpecInputValue) {
-        this.elementSpecInputValue = elementSpecInputValue;
     }
 
     @Override

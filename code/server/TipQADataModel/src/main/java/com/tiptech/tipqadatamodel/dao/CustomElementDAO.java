@@ -1,4 +1,4 @@
-// LINT_TAG 2E139E2154A7DD6EDBFF4F0D9AB2CB9BD9237C2DFEFD8FA8ED1807CA2C353828
+// LINT_TAG F47E0F7A9548DA3A7B7A9FC245374886A0B4CDA9389CEDD3581AA50C40499B4B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.AmCustomData;
 import com.tiptech.tipqadatamodel.domain.CaCustomData;
 import com.tiptech.tipqadatamodel.domain.ChCustomData;
 import com.tiptech.tipqadatamodel.domain.DmCustomData;
+import com.tiptech.tipqadatamodel.domain.GUiAssetSpecData;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
 import com.tiptech.tipqadatamodel.domain.GUiElementsData;
@@ -73,8 +74,7 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber,
-                                                        String elementSpecInputType, String elementSpecInputValue) {
+    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName, String batchNumber) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnCustomData.class);
         Projection proj = Projections.max("revision");
@@ -90,12 +90,6 @@ public class CustomElementDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(batchNumber)) {
             maxRevisionQuery.add(Restrictions.eq("batchNumber", batchNumber));
-        }
-        if(!StringHelper.isNullorEmpty(elementSpecInputType)) {
-            maxRevisionQuery.add(Restrictions.eq("elementSpecInputType", elementSpecInputType));
-        }
-        if(!StringHelper.isNullorEmpty(elementSpecInputValue)) {
-            maxRevisionQuery.add(Restrictions.eq("elementSpecInputValue", elementSpecInputValue));
         }
         maxRevisionQuery.setProjection(proj);
         Criteria cr = session.createCriteria(SnCustomData.class);
@@ -319,9 +313,7 @@ public class CustomElementDAO extends BaseDAO {
                         "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
                         "AND A.SNSN        = B.SNSN\n" +
                         "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n" +
-                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n" +
-                        "AND ((A.ELEMENT_SPEC_INPUT_TYPE = B.ELEMENT_SPEC_INPUT_TYPE) OR (A.ELEMENT_SPEC_INPUT_TYPE IS NULL AND B.ELEMENT_SPEC_INPUT_TYPE IS NULL))\n" +
-                        "AND ((A.ELEMENT_SPEC_INPUT_VALUE = B.ELEMENT_SPEC_INPUT_VALUE) OR (A.ELEMENT_SPEC_INPUT_VALUE IS NULL AND B.ELEMENT_SPEC_INPUT_VALUE IS NULL))\n");
+                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                         "AND A.ELEMENT_ID IN (:elementIdList)\n" +
@@ -362,9 +354,7 @@ public class CustomElementDAO extends BaseDAO {
                         "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
                         "AND A.SNSN        = B.SNSN\n" +
                         "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n" +
-                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n" +
-                        "AND ((A.ELEMENT_SPEC_INPUT_TYPE = B.ELEMENT_SPEC_INPUT_TYPE) OR (A.ELEMENT_SPEC_INPUT_TYPE IS NULL AND B.ELEMENT_SPEC_INPUT_TYPE IS NULL))\n" +
-                        "AND ((A.ELEMENT_SPEC_INPUT_VALUE = B.ELEMENT_SPEC_INPUT_VALUE) OR (A.ELEMENT_SPEC_INPUT_VALUE IS NULL AND B.ELEMENT_SPEC_INPUT_VALUE IS NULL))\n");
+                        "AND ((A.BATCH_NUMBER = B.BATCH_NUMBER) OR (A.BATCH_NUMBER IS NULL AND B.BATCH_NUMBER IS NULL))\n");
         sql.append("AND A.REVISION    < B.REVISION\n" +
                         "WHERE B.REVISION  IS NULL\n" +
                        // "AND A.ELEMENT_ID IN (:elementIdList)\n" +
@@ -1383,6 +1373,77 @@ public class CustomElementDAO extends BaseDAO {
         sql.append("    WHERE UCR2.MODULE_FK = UCR.MODULE_FK AND UCR2.MODULE_REV = UCR.MODULE_REV \n");
         sql.append("    AND UCR2.MODULE_NAME = UCR.MODULE_NAME) \n");
         sql.append("AND CT.TYPE = :typeCode \n");
+        sql.append("AND CT.TYPE_REV = :typeRev \n");
+        sql.append("ORDER BY URTO.SCREEN_NAME, UE.ELEMENT_ID, UE.REVISION");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("busUnit", businessUnit);
+        query.setParameter("typeCode", typeCode);
+        query.setParameter("typeRev", typeRev);
+
+        List<Object[]> queryResponse = query.list();
+
+        List<UiElemRecDTO> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            UiElemRecDTO dto = new UiElemRecDTO();
+
+            dto.setgUiElementsPk(((BigDecimal)item[0]).longValue());
+            dto.setLabel((String)item[1]);
+            dto.setElementType((String)item[2]);
+            dto.setElementId(((BigDecimal)item[3]).longValue());
+            dto.setRevision(((BigDecimal)item[4]).longValue());
+            dto.setScreenName((String)item[5]);
+            dto.setIsRequired((String)item[6]);
+            dto.setModuleRev(((BigDecimal)item[7]).longValue());
+            dto.setType((String)item[8]);
+            dto.setTypeRev(((BigDecimal)item[9]).longValue());
+            dto.setTypeDesc((String)item[10]);
+
+            response.add(dto);
+        }
+
+        return response;
+    }
+
+    public boolean createOrUpdateGUiAssetSpecData(Session session, GUiAssetSpecData gUiAssetSpecData) {
+        session.save(gUiAssetSpecData);
+        return true;
+    }
+
+    public List<GUiAssetSpecData> getGUiAssetSpecDataByCustomRecPkAndElementId(long customRecordPk, long gUiElementId, String screenName) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.EQ, "GUiCustomRecordsPk", customRecordPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "GUiElementsId", gUiElementId));
+        if(screenName != null) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "screenName", screenName));
+        }
+        return queryList(GUiAssetSpecData.class, conditions);
+    }
+
+    public List<UiElemRecDTO> getChCustomeElementsByType(Session session, String typeCode, long typeRev, String businessUnit) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT UE.G_UI_ELEMENTS_PK, \n");
+        sql.append("UE.LABEL, \n");
+        sql.append("UE.ELEMENT_TYPE, \n");
+        sql.append("UE.ELEMENT_ID, \n");
+        sql.append("UE.REVISION, \n");
+        sql.append("URTO.SCREEN_NAME, \n");
+        sql.append("URTO.IS_REQUIRED, \n");
+        sql.append("UCR.MODULE_REV, \n");
+        sql.append("CT.CH_TYPE, \n");
+        sql.append("CT.TYPE_REV, \n");
+        sql.append("CT.TYPE_DESC \n");
+        sql.append("FROM G_UI_ELEMENTS UE \n");
+        sql.append("INNER JOIN G_UI_RECORDS_TO_ELEMENTS URTO ON URTO.G_UI_ELEMENTS_PK = UE.G_UI_ELEMENTS_PK \n");
+        sql.append("INNER JOIN G_UI_CUSTOM_RECORDS UCR ON UCR.G_UI_CUSTOM_RECORDS_PK = URTO.G_UI_CUSTOM_RECORDS_PK \n");
+        sql.append("    AND UCR.R_STATUS = 'A' AND UCR.ENABLE_CUSTOM_DATA_CAPTURE = 'T' \n");
+        sql.append("INNER JOIN CH_TYPE CT ON CT.CH_TYPE_PK = UCR.MODULE_FK AND CT.TYPE_REV >= UCR.MODULE_REV \n");
+        sql.append("WHERE UE.BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND UCR.MODULE_NAME = 'CH' \n");
+        sql.append("AND UCR.REVISION = (SELECT MAX(REVISION) FROM G_UI_CUSTOM_RECORDS UCR2 \n");
+        sql.append("    WHERE UCR2.MODULE_FK = UCR.MODULE_FK AND UCR2.MODULE_REV = UCR.MODULE_REV \n");
+        sql.append("    AND UCR2.MODULE_NAME = UCR.MODULE_NAME) \n");
+        sql.append("AND CT.CH_TYPE = :typeCode \n");
         sql.append("AND CT.TYPE_REV = :typeRev \n");
         sql.append("ORDER BY URTO.SCREEN_NAME, UE.ELEMENT_ID, UE.REVISION");
 

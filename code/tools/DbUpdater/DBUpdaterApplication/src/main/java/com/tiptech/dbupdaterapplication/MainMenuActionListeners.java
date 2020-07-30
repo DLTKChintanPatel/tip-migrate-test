@@ -42,28 +42,32 @@ public class MainMenuActionListeners implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        switch (e.getActionCommand().toLowerCase()) {
-            case "create":
-                new CreateNewDatabase(mainMenu);
-                break;
-            case "update":
-                processUpdateDatabase();
-                break;
-            case "connect":
-                try {
-                    new ConnectToDatabase(mainMenu);
-                } catch (Throwable ex) {
-                    Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
-                }
-                break;
-            case "license":
-                processApplyLicense();
-                break;
-            case "compare":
-                processCompareDatabase();
-                break;
-            default:
-                break;
+        String actionCommand = e.getActionCommand().toLowerCase();
+        boolean hasTipQADirectory =  DbUpdaterHelper.checkTipQADirectory(mainMenu, actionCommand, true);
+        if (hasTipQADirectory) {
+            switch (actionCommand) {
+                case "create":
+                    new CreateNewDatabase(mainMenu);
+                    break;
+                case "update":
+                    processUpdateDatabase();
+                    break;
+                case "connect":
+                    try {
+                        new ConnectToDatabase(mainMenu);
+                    } catch (Throwable ex) {
+                        Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                    break;
+                case "license":
+                    processApplyLicense();
+                    break;
+                case "compare":
+                    processCompareDatabase();
+                    break;
+                default:
+                    break;
+            }
         }
     }
 
@@ -259,10 +263,7 @@ public class MainMenuActionListeners implements ActionListener {
             if(file.getName().toLowerCase().contains("tipqadatamodel")) {
                 Log.appendLog("Domain jar is found. \n");
                 Log.appendLog("Processing Domain jar. \n");
-                xmlFolderPath = System.getProperty("user.dir") + "\\domainXmlFiles";
-                if(Settings.os.contains("linux")) {
-                    xmlFolderPath = xmlFolderPath.replaceAll("\\\\","/");
-                } 
+                xmlFolderPath = Settings.currentDirectory + File.separator + "domainXmlFiles";
                 File xmlFolder = new File(xmlFolderPath);
                 if(!xmlFolder.exists()) {
                     showError("Directory Not Found: " + xmlFolder);
@@ -754,4 +755,5 @@ public class MainMenuActionListeners implements ActionListener {
     private String updateLicenseContentForOracle(String sql){
         return "BEGIN " + sql + " END;";
     }
+
 }

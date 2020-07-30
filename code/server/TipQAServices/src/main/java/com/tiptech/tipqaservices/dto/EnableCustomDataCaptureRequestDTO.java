@@ -1,4 +1,4 @@
-// LINT_TAG A2F93437659E37420B9EDFF7284A610578B2E090E28527CCD17B840EA3F26EF8
+// LINT_TAG B8C68C6F3A06446B86A3E55F0637C75B95BD9AA249A97D46919A9668B6AC1FF3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,8 +118,7 @@ public class EnableCustomDataCaptureRequestDTO {
         StringBuilder eltIdsInfo = new StringBuilder("");
         if(elementSpecData != null && elementSpecData.size() > 0) {
             for(ElementSpecificDataDTO specData : elementSpecData) {
-                eltIdsInfo.append("[" + specData.getElementId() + ", " + specData.getIsRequired() + ", "
-                        + specData.getElementSpecInputType() + ", " + specData.getElementSpecInputValue() + "]");
+                eltIdsInfo.append("[" + specData.getElementId() + ", " + specData.getIsRequired()  + "]");
             }
         }
         StringBuilder objStrBuilder = new StringBuilder(500)

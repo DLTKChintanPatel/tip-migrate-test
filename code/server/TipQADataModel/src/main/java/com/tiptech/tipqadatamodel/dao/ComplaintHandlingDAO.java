@@ -1,4 +1,4 @@
-// LINT_TAG 23CAA0FC55A4C72FBE84C3D9450FC3B34D737F3BAEC7C75427C1CCE3F45578D4
+// LINT_TAG BB11B5FF8E10B2BEB94DB88AA66250E48A3EE2A46810A9AA3A918BC9EEC5CC57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.ChListingResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChProcessListResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.ChToCAResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChToNcResultDTO;
@@ -71,6 +72,7 @@ import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.Pair;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1472,8 +1474,13 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return dtoList;
     }
 
-    public ChProcessReport getChProcessReport(String chRptType, List<String> businessUnitList) {
+    public ChProcessReport getChProcessReport(String chRptType, List<String> buList) {
         Session session = sessionFactory.getCurrentSession();
+        return getChProcessReport(session, chRptType, buList);
+    }
+
+    public ChProcessReport getChProcessReport(Session session, String chRptType, List<String> buList) {
+
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<ChProcessReport> criteria = builder.createQuery(ChProcessReport.class);
         Root<ChProcessReport> root = criteria.from(ChProcessReport.class);
@@ -1483,7 +1490,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         if (!isNullorEmpty(chRptType)) {
             predicates.add(builder.like(root.get("chRptType"), chRptType));
         }
-        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
         /** Build Predicate List Ends */
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
@@ -1960,6 +1967,28 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
 
         return response;
+    }
+
+    public ChType getChType(Session session, String chType, Long chTypeRev, String businessUnit) {
+        if (session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChType> criteria = builder.createQuery(ChType.class);
+        Root<ChType> root = criteria.from(ChType.class);
+        List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.equal(root.get("chType"), chType));
+        predicates.add(builder.equal(root.get("typeRev"), chTypeRev));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<ChType> chTypeObjects = session.createQuery(criteria).list();
+
+        if (chTypeObjects.isEmpty()) {
+            return null;
+        }
+        return chTypeObjects.get(0);
     }
 
     public ChType getChType(Session session, String chType, String businessUnit, String rStatus) {
@@ -2614,17 +2643,13 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append("CH_IDENTIFICATION.CH_WHO_RESP \n");
         sql.append("FROM  CH_IDENTIFICATION \n");
         sql.append("INNER JOIN CH_PRODUCT ON CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN AND CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT \n");
-        if (StringUtils.isNotEmpty(location)) {
-            sql.append("INNER JOIN CH_EVALUATION_MED ON CH_IDENTIFICATION.CHSN = CH_EVALUATION_MED.CHSN ");
-            sql.append("AND CH_IDENTIFICATION.BUSINESS_UNIT = CH_EVALUATION_MED.BUSINESS_UNIT \n");
-        }
         sql.append("INNER JOIN CORRECT ON CH_PRODUCT.CASN = CORRECT.CASN AND CH_PRODUCT.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
         sql.append("WHERE CH_IDENTIFICATION.BUSINESS_UNIT = :busUnit \n");
         if (chTypeList != null && !chTypeList.isEmpty()) {
             sql.append("AND CH_IDENTIFICATION.CH_TYPE IN (:chTypeList) \n");
         }
         if (StringUtils.isNotEmpty(location)) {
-            sql.append("AND CH_EVALUATION_MED.CH_LOCATION = :location \n");
+            sql.append("AND CH_PRODUCT.LOCATE_CODE = :location \n");
         }
         if (StringUtils.isNotEmpty(chnumber)) {
             sql.append("AND CH_IDENTIFICATION.CHNUMBER = :chnumber \n");
@@ -2686,8 +2711,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
         sql.append("AND (CH_EVALUATION.BUSINESS_UNIT = CH_SERIAL_EVALUATION.BUSINESS_UNIT) \n");
         sql.append("LEFT JOIN NONCONFORM ON (CH_EVALUATION.NCSN = NONCONFORM.NCSN OR CH_SERIAL_EVALUATION.NCSN = NONCONFORM.NCSN) AND NONCONFORM.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT \n");
         if (StringUtils.isNotEmpty(location)) {
-            sql.append("INNER JOIN CH_EVALUATION_MED ON (CH_IDENTIFICATION.CHSN = CH_EVALUATION_MED.CHSN) ");
-            sql.append("AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_EVALUATION_MED.BUSINESS_UNIT) \n");
+            sql.append("INNER JOIN CH_PRODUCT ON (CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN) ");
+            sql.append("AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT) \n");
         }
         sql.append("WHERE CH_IDENTIFICATION.BUSINESS_UNIT = :busUnit \n");
         sql.append("AND (CH_EVALUATION.NCSN IS NOT NULL OR CH_SERIAL_EVALUATION.NCSN IS NOT NULL) \n");
@@ -2698,7 +2723,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             sql.append("AND CH_IDENTIFICATION.CHNUMBER = :chnumber \n");
         }
         if (StringUtils.isNotEmpty(location)) {
-            sql.append("AND CH_EVALUATION_MED.CH_LOCATION = :location \n");
+            sql.append("AND CH_PRODUCT.LOCATE_CODE = :location \n");
         }
         sql.append("ORDER BY CH_IDENTIFICATION.CHSN ASC ");
 
@@ -2732,6 +2757,87 @@ public class ComplaintHandlingDAO extends BaseDAO {
             dto.setDateCreate((Date) item[7]);
 
             response.add(dto);
+        }
+
+        return response;
+    }
+
+    public List<ChProcessListResultDTO> getChProcessListResults(String busUnit, List<Long> chsnList, StringBuilder sb) {
+        Session session = sessionFactory.getCurrentSession();
+        return getChProcessListResults(session, busUnit, chsnList, sb);
+    }
+
+    public List<ChProcessListResultDTO> getChProcessListResults(Session session, String busUnit, List<Long> chsnList, StringBuilder sb) {
+        StringBuilder sql = sb;
+        if (sb == null) {
+            sql = new StringBuilder(512);
+        }
+
+        sql.append("SELECT CH_IDENTIFICATION.CHNUMBER, \n");
+        sql.append("CH_IDENTIFICATION.CH_STATUS, \n");
+        sql.append("CH_IDENTIFICATION.CH_DATE_CREAT, \n");
+        sql.append("CH_IDENTIFICATION.CH_LOT_QTY, \n");
+        sql.append("CH_IDENTIFICATION.CUSTOMER_NUMBER, \n");
+        sql.append("CH_IDENTIFICATION.BUSINESS_UNIT, \n");
+        sql.append("CH_PRODUCT.PART_NUMBER \n");
+        sql.append("FROM CH_IDENTIFICATION \n");
+        sql.append("LEFT JOIN CH_PRODUCT ON CH_PRODUCT.CHSN = CH_IDENTIFICATION.CHSN AND CH_PRODUCT.BUSINESS_UNIT = CH_IDENTIFICATION.BUSINESS_UNIT \n");
+        sql.append("WHERE CH_IDENTIFICATION.BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND CH_IDENTIFICATION.CHSN IN ( :chList ) \n");
+        sql.append("ORDER BY CH_IDENTIFICATION.CHSN ");
+
+        logger.debug(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("busUnit", busUnit);
+        query.setParameterList("chList", chsnList);
+
+
+        List<Object[]> queryResponse = query.list();
+        List<ChProcessListResultDTO> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            ChProcessListResultDTO dto = new ChProcessListResultDTO();
+
+            dto.setChnumber((String) item[0]);
+            dto.setChStatus((String) item[1]);
+            dto.setDateCreate((Date) item[2]);
+            dto.setChLotQty((BigDecimal) item[3]);
+            dto.setCustomerNumber((String) item[4]);
+            dto.setBusinessUnit((String) item[5]);
+            dto.setPartNumber((String) item[6]);
+
+            response.add(dto);
+        }
+        return response;
+    }
+
+    public List<Pair<String,String>> getTypeReportLists(List<String> buList) {
+        StringBuilder sql = new StringBuilder(512);
+
+        sql.append("SELECT T.CH_TYPE, RPT.CH_RPT_TYPE \n");
+        sql.append("FROM CH_TYPE_RPT_TYPE_REL REL \n");
+        sql.append("INNER JOIN CH_TYPE T ON REL.CH_TYPE = T.CH_TYPE AND REL.BUSINESS_UNIT = T.BUSINESS_UNIT ");
+        sql.append("  AND T.TYPE_REV = (SELECT MAX(TYPE_REV) FROM CH_TYPE T2 WHERE T2.CH_TYPE = T.CH_TYPE AND T2.BUSINESS_UNIT = T.BUSINESS_UNIT) \n");
+        sql.append("INNER JOIN CH_PROCESS_REPORT RPT ON RPT.CH_RPT_TYPE = REL.CH_RPT_TYPE AND RPT.BUSINESS_UNIT = REL.BUSINESS_UNIT \n");
+        sql.append("WHERE T.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("ORDER BY T.CH_TYPE, RPT.CH_RPT_TYPE_ORDER, RPT.CH_RPT_TYPE \n");
+
+        logger.debug(sql.toString());
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("buList", buList);
+
+        List<Object[]> queryResponse = query.list();
+
+        List<Pair<String,String>> response = new ArrayList<>();
+        for (Object[] item : queryResponse) {
+            String chType = (String)item[0];
+            String rptType = (String)item[1];
+            Pair<String,String> pair = new Pair<>(chType, rptType);
+            response.add(pair);
         }
 
         return response;

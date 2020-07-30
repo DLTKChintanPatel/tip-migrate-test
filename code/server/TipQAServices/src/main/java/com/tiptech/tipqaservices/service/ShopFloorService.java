@@ -1,4 +1,4 @@
-// LINT_TAG 4CE693B72FEA5D45BFDA1BBA9355B35E5D198BE3B842B5F9C9D14D0215353D1
+// LINT_TAG 17B67A3719173FA336F3F4CBEE9F4FE25EE33359D30FDD1E8BAF9E630FD4822
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,6 +75,7 @@ import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
+import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstReviewHist;
@@ -1173,7 +1174,11 @@ public class ShopFloorService {
             //get custom element data
             //CustomElementGetSaveDataRequestDTO custElementRequest = new CustomElementGetSaveDataRequestDTO();
             CustomElementGetRequestDTO custElementReq = new CustomElementGetRequestDTO(temp.getSnSpecInstructionsPk(), temp.getSpecInstRev(), "SN", null, 0L, temp.getBusinessUnit());
-            inst.setCustomElementsData(customDataCaptureService.getElementsByCustomRecord(custElementReq).getElements());
+            CustomElementGetResponseDTO customElementDetails = customDataCaptureService.getElementsByCustomRecord(custElementReq);
+            if(customElementDetails != null) {
+                inst.setCustomElementsData(customElementDetails.getElements());
+                inst.setCustomRecordDetail(customElementDetails.getCustomRecordDetail());
+            }
             //inst.setCustomElementsData(customDataCaptureService.getSnCustomElementsData(custElementRequest).getCustomElementsData());
 
             response.setInstructionData( inst );
@@ -4021,7 +4026,7 @@ public class ShopFloorService {
     private Date getElementDateValue(String workOrder, String businessUnit, String operationCode, long stepOrder, long subStepOrder, long elementPk, String batchNumber) {
         try{
             long stepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, subStepOrder, businessUnit);
-            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit, null, batchNumber, null, null);
+            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit, null, batchNumber);
             return customData != null ? customData.getDateValue() : null;
         } catch (NullPointerException e){
             return null;
@@ -4484,20 +4489,20 @@ public class ShopFloorService {
 
     public BaseDTO validateRecordAssetInput(RecordAssetNumberValidationRequestDTO request) {
         BaseDTO response = new BaseDTO();
-        List<String> businessUnitList = businessUnitDAO.getBusinessUnitList(request.getBusinessUnit());
         GtMasterRequestDTO gtMasterRequestDTO = new GtMasterRequestDTO();
         gtMasterRequestDTO.setToolNum(request.getAssetNumber());
         gtMasterRequestDTO.setRStatus("A");
-        List<GtMaster> gtMasters = gtMasterDAO.getGtMaster(businessUnitList, gtMasterRequestDTO);
+        List<GtMaster> gtMasters = gtMasterDAO.getGtMasterRecordWithAssocaitedStatusParamPreventModUsedNotCheckedByToolNum(request.getAssetNumber(), request.getBusinessUnit());
         if(gtMasters == null || gtMasters.isEmpty()) {
             response.setMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER");
             return  response;
         }
 
-        if("assetNumber".equals(request.getAssetInputType()) && !Strings.isBlank(request.getRequiredAssetNumOrFamily())) {
-            gtMasters = gtMasters.stream().filter(x -> request.getRequiredAssetNumOrFamily().equals(x.getToolNum())).collect(Collectors.toList());
+        if("assetNumber".equals(request.getAssetInputType()) && request.getAllowedAssetNumberOrFamily() != null
+                && request.getAllowedAssetNumberOrFamily().size() > 0) {
+            gtMasters = gtMasters.stream().filter(x -> request.getAllowedAssetNumberOrFamily().contains(x.getToolNum())).collect(Collectors.toList());
             if(gtMasters.isEmpty()) {
-                response.setMessage("ASSET_NUMBER_DOES_NOT_MATCH_ASSOCIATED_ASSET_NUMBER");
+                response.setMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER_FOR_THE_SPECIFIED_GROUP");
                 return  response;
             }
         }
@@ -4524,10 +4529,11 @@ public class ShopFloorService {
             return  response;
         }
 
-        if("assetFamily".equals(request.getAssetInputType()) && !Strings.isBlank(request.getRequiredAssetNumOrFamily())) {
-            validGtMasters = validGtMasters.stream().filter(x -> request.getRequiredAssetNumOrFamily().equals(x.getToolFamily())).collect(Collectors.toList());
+        if("assetFamily".equals(request.getAssetInputType())  && request.getAllowedAssetNumberOrFamily() != null
+                && request.getAllowedAssetNumberOrFamily().size() > 0) {
+            validGtMasters = validGtMasters.stream().filter(x -> request.getAllowedAssetNumberOrFamily().contains(x.getToolFamily())).collect(Collectors.toList());
             if(validGtMasters.isEmpty()) {
-                response.setMessage("ASSET_NUMBER_DOES_NOT_MATCH_ASSOCIATED_ASSET_FAMILY");
+                response.setMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER_FOR_THE_SPECIFIED_GROUP");
                 return  response;
             }
         }
@@ -4555,16 +4561,24 @@ public class ShopFloorService {
         for (SnCustomData elementData : request.getCustomElementsData()) {
             GUiElements element = customElementDao.getGUiElementOfSpecificRevision(elementData.getElementId(), elementData.getRevision());
             if (element != null && "recordAsset".equals(element.getElementType())) {
-                RecordToolUsageRequestDTO req = new RecordToolUsageRequestDTO();
-                req.setBusinessUnit(elementData.getBusinessUnit());
-                req.setLoginid(userInfo.getLoginId());
-                req.setToolNum(elementData.getTextValue());
-                req.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
-                req.setWorkOrder(request.getCurrentWoOperationStep().getWorkOrder());
-                req.setOperation(request.getCurrentWoOperationStep().getOperationCode());
-                req.setStepOrder(request.getCurrentWoOperationStep().getStepOrder());
-                req.setStepOrderSub(request.getCurrentWoOperationStep().getStepOrderSub());
-                updateToolUsageSN(req);
+                List<SnAssetCustomData> assetCustomData = shopFloorDAO.getSnAssetCustomDataBySnCustomDataPk(elementData.getSnCustomDataPk());
+                if(assetCustomData != null && assetCustomData.size() > 0) {
+                    assetCustomData = assetCustomData.stream().filter(record -> record.getAssetValue() != null).collect(Collectors.toList());
+                    if(assetCustomData.size() > 0) {
+                        for(SnAssetCustomData custData : assetCustomData) {
+                            RecordToolUsageRequestDTO req = new RecordToolUsageRequestDTO();
+                            req.setBusinessUnit(elementData.getBusinessUnit());
+                            req.setLoginid(userInfo.getLoginId());
+                            req.setToolNum(custData.getAssetValue());
+                            req.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
+                            req.setWorkOrder(request.getCurrentWoOperationStep().getWorkOrder());
+                            req.setOperation(request.getCurrentWoOperationStep().getOperationCode());
+                            req.setStepOrder(request.getCurrentWoOperationStep().getStepOrder());
+                            req.setStepOrderSub(request.getCurrentWoOperationStep().getStepOrderSub());
+                            updateToolUsageSN(req);
+                        }
+                    }
+                }
             }
         }
     }

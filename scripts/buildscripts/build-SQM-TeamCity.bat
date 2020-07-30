@@ -59,6 +59,13 @@ xcopy /s .\database_scripts\Done .\product\DBscripts
 cd .\product\DBscripts
 for /d %%a in (*) do (zip -r -p "%%~na.zip" ".\%%a\*")
 RMDIR /S /Q .\oracle .\sqlserver
-cd ..\..
+cd ..
+mkdir domainXmlFiles
+mkdir dbupdater
+icacls domainXmlFiles /grant Everyone:F
+icacls dbupdater /grant Everyone:F 
+zip -r -p TipQAApplication.zip  TipQAWeb.war domainXmlFiles dbupdater DB-Updater.jar
+RMDIR /S /Q  .\dbupdater .\domainXmlFiles
+cd ..
 cd TipQABase
 goto :EOF

@@ -1,4 +1,4 @@
-// LINT_TAG DC8FE70BCCB92FE58D87B85F350C87DB29C434EAB073D654E76CD8A6DBC44A66
+// LINT_TAG FD2BE9E85E2EF7D90808804D0DAB6BADA29928D4E66DFC8D732618B7BDDC0C4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1188,7 +1188,7 @@ public class AuditController {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getAmsn(), "AM", req.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getAmsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("AM" + req.getAmsn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new AmReverseAuditResponseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");

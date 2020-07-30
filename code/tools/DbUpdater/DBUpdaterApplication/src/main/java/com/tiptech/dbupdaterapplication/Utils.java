@@ -1,11 +1,20 @@
 package com.tiptech.dbupdaterapplication;
 
 import javax.swing.JFileChooser;
+import java.io.BufferedInputStream;
+import java.io.BufferedOutputStream;
 import java.io.BufferedWriter;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.FileWriter;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.Enumeration;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 
 public class Utils {
     public static void saveDirectory(String directory) {
@@ -95,11 +104,46 @@ public class Utils {
       //  System.out.println(System.getProperty("user.home"));
         String os = Settings.os;
         String dbUpdaterFolderPath;
-        if(os.toLowerCase().contains("windows")) {
-            dbUpdaterFolderPath = System.getProperty("user.dir") + "\\dbupdater";
-        } else {
-            dbUpdaterFolderPath = System.getProperty("user.dir") + "/dbupdater";
-        }
+        dbUpdaterFolderPath = Settings.currentDirectory + File.separator + "dbupdater";
         return dbUpdaterFolderPath;
+    }
+
+    public static Boolean extractWarFile(String tipQAWarLocation, String destDir) throws IOException {
+        try {
+            JarFile jarfile = new JarFile(new File( tipQAWarLocation));
+            Enumeration<JarEntry> enu = jarfile.entries();
+            File parent = new File(Settings.currentDirectory);
+            parent.setWritable(true);
+            while (enu.hasMoreElements()) {
+                JarEntry jarEntry = enu.nextElement();
+
+                System.out.println(jarEntry.getName());
+
+                File newFile = new File(destDir, jarEntry.getName());
+                if (!newFile.exists()) {
+                    newFile.getParentFile().mkdirs();
+                    newFile = new java.io.File(destDir, jarEntry.getName());
+                }
+                if (jarEntry.isDirectory()) {
+                    continue;
+                }
+                InputStream in = new BufferedInputStream(jarfile.getInputStream(jarEntry));
+                OutputStream out = new BufferedOutputStream(new FileOutputStream(newFile));
+                byte[] buffer = new byte[2048];
+                while (true) {
+                    int nBytes = in.read(buffer);
+                    if (nBytes <= 0) {
+                        break;
+                    }
+                    out.write(buffer, 0, nBytes);
+                }
+                out.flush();
+                out.close();
+                in.close();
+            }
+        } catch (Exception ex) {
+            return false;
+        }
+        return true;
     }
 }

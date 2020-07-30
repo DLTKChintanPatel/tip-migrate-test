@@ -67,16 +67,6 @@
         <property name="batchNumber" type="string">
             <column name="BATCH_NUMBER" length="3"/>
         </property>
-        <property name="elementSpecInputType" type="string">
-            <column length="20" name="ELEMENT_SPEC_INPUT_TYPE">
-                <comment>Record specific Element input Type specification data i.e. "assetNumber"</comment>
-            </column>
-        </property>
-        <property name="elementSpecInputValue" type="string">
-            <column length="20" name="ELEMENT_SPEC_INPUT_VALUE">
-                <comment>Record specific Element input value specification data.</comment>
-            </column>
-        </property>
     </class>
 
   <database-object>
