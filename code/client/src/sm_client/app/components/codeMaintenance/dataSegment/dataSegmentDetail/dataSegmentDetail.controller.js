@@ -1,4 +1,4 @@
-// LINT_TAG D9303EA008C54B8E6C31746DA887F04951AE666ABE41BCD937378189E6E267B
+// LINT_TAG E04117AB6CDBEF9AE1D6CFFE4F14673245AA7977E9BFBF3898B013C954478611
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -1849,7 +1849,7 @@ class DataSegmentDetailController extends DataSegmentController {
                         let idx = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == e.row.data.rowId);
                         let updatedRow = self.domain.recordAssetGroupsGridData[idx];
                         let otherRowsWithSameGroup = self.domain.recordAssetGroupsGridData.filter(row => row.groupNo == updatedRow.groupNo);
-                        if (otherRowsWithSameGroup && otherRowsWithSameGroup.length > 1) {
+                        if (otherRowsWithSameGroup && otherRowsWithSameGroup.length > 1 && args.value) {
                             updatedRow.isRequired = args.previousValue ? "T" : "F";
                         } else {
                             self.domain.recordAssetGroupsGridData[idx].isRequired = args.value ? "T" : "F";
