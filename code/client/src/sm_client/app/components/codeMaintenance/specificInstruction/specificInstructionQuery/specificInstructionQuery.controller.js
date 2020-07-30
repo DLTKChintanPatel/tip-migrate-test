@@ -8,6 +8,7 @@ import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partN
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import lodash from 'lodash';
 
 class SpecificInstructionQueryController extends SpecificInstructionController {
     constructor(specificInstructionQueryService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService) {
@@ -17,7 +18,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         this.dataService = dataService;
         this.domain = specificInstructionDomain;
         this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = true;
+        // this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
         this.domain.isCopyHeaderDisable = true;
         this.domain.reactivateDisable = true;
@@ -39,6 +40,8 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
                 self.springlogout();
             }
         } );
+
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
 
         if (this.isInMfgPlanSpecificInstruction()) {
             if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
@@ -65,6 +68,11 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
             self.broadCastToRefreshSpecList();
         });
 
+        $scope.$on('CREATE_SPECIFIC_INSTRUCTION', () => {
+            self.domain.createNewRecord = true;
+            $state.go(self.urlNavigateToDetails);
+        });
+
         $scope.$on( 'CURRENT_OPERATION_SWITCH_TOGGLED', function ( event, args ) {
             if (self.domain.showCurrentOperationSelected == false) {
                 self.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
@@ -84,6 +92,16 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
 
     operationCodeSet() {
 
+    }
+
+    canCreateSpecificInstruction() {
+        return !(
+            this.domain.accessType != 'E' ||
+            lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
+            (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.latest', false) === false)
+        );
     }
 
     performQuery(fromOperationScreen) {

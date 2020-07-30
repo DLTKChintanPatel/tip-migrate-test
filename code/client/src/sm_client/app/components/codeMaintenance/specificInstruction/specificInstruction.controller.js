@@ -57,6 +57,7 @@ class SpecificInstructionController extends ComponentController {
         } else {
             this.displayDetail = false;
         }
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
 
         this.initStateForManufacturingPlan();
 

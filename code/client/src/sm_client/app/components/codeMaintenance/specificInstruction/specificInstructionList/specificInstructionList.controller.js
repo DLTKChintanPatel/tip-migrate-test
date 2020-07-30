@@ -14,7 +14,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
         this.domain = specificInstructionDomain;
         this.domain.saveDataDisable = true;
         if (!this.isFromMfgPlan) {
-            this.domain.createNewDisable = true;// !this.canCreateSpecificInstruction();
+            this.domain.createNewDisable = !this.canCreateSpecificInstruction();
         }
         this.domain.deleteDisable = true;
         this.domain.isCopyHeaderDisable = true;
@@ -91,7 +91,9 @@ class SpecificInstructionListController extends SpecificInstructionController {
         return !(
             this.domain.accessType != 'E' ||
             lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
-            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW')
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
+            (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.latest', false) === false)
         );
     }
 
