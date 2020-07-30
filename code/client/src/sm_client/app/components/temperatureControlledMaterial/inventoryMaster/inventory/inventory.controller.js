@@ -137,7 +137,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     showToolNumAsterisk() {
-        return this.domain.imSetup && this.domain.imSetup.reqToolNum === 'T' && this.domain.imSetup.toolNumValidate === 'V';
+        return this.domain.imSetup && this.domain.imSetup.reqToolNum === 'T';
     }
 
     allowShelfLifeExpirationDate() {

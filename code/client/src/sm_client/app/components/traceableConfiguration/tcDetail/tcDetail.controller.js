@@ -1,4 +1,4 @@
-// LINT_TAG 74653436CF61BAD7ABABF41AE253F85A4AD6E76F5F4CD4C0C7EA187D37A3FA55
+// LINT_TAG 4869BB10440BB8E7C95FC30C0578E43BC440849C8E7A0228B7934FB68597FAC4
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1126,6 +1126,9 @@ class TcDetailController extends TraceableConfigurationController {
                             template += `</i>`;
                             container.append(self.$compile(template)(self.scope));
                         }
+                        if (options.data.traceByWorkOrder == 'T') {
+                            container.css('background-color', '#4dffff');
+                        }
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
@@ -1133,8 +1136,11 @@ class TcDetailController extends TraceableConfigurationController {
                             .dxTextBox({
                                 "value":          options.data.workOrder,
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value : '');
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.currentLowerRecord.workOrder = (e.value ? e.value : '');
+                                },
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
                                 }
                             });
                         if (self.gridCanEdit) {

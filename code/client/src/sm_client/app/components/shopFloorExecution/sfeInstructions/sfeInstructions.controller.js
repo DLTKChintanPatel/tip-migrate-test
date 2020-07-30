@@ -1,4 +1,4 @@
-// LINT_TAG 8F95C9B93FDB0B5E2DCFF9A8F590492608D35D45C2DD040EC00AAC6FCA017E3
+// LINT_TAG 247C3ED1A1F3141EB55A79A21AA5C70952ADA51BA6830F95160D07787F092479
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -1188,6 +1188,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     if (data.customElementsData) {
                         //this.customDataCaptureInstView = data.customElementsData;
                         this.customInstElementsDataFromDb = data.customElementsData;
+                        if (data.assetCustomData && data.assetCustomData.length > 0) {
+                            this.recordAssetSavedData = data.assetCustomData;
+                        }
                         this.buildCustomDataElements();
                         this.updateInstView(data.customElementsData, snTransHistSn, this.currentSelectedBatch);
                         //this.updateInstView(this.instructionData.instructionData[this.currentIndex].customElementsData);
@@ -1278,22 +1281,15 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                                 break;
                             }
                             case 'recordAsset': {
-                                let params = {
-                                    "snCustomDataPk": dataFromDb.snCustomDataPk,
-                                    "businessUnit":   this.userData.businessUnit
-                                };
-                                this.dataService.getSnAssetCustomData(params).then(data => {
-                                    if (data.data.message) {
-                                        let message = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                                        this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                                    } else if (data.data.assetCustomData && data.data.assetCustomData.length > 0) {
-                                        let recordAssetSavedData = data.data.assetCustomData;
+                                if (this.recordAssetSavedData && this.recordAssetSavedData.length > 0) {
+                                    let recordAssetSavedData = this.recordAssetSavedData.filter(record => record.snCustomDataPk == dataFromDb[i].snCustomDataPk);
+                                    if (recordAssetSavedData) {
                                         recordAssetSavedData.forEach(row => {
-                                            let key = this.formKeyForRecordAssetDataSegment(dataFromDb.elementId, row.groupNo);
+                                            let key = this.formKeyForRecordAssetDataSegment(dataFromDb[i].elementId, row.groupNo);
                                             this.customElementInstData[key] = row.assetValue;
                                         });
                                     }
-                                });
+                                }
                                 break;
                             }
                             default: {

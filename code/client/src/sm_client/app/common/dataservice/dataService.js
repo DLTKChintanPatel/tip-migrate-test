@@ -1,5 +1,5 @@
 
-// LINT_TAG F728B699B3145375C73A7678AE0E8044E2EC27E47A4984794C49CBFD76E3E7DA
+// LINT_TAG F821EA5D1B6590D034B2B1D297D1921C27DFE7458A6595F2F1D7E0F1984ABA70
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8884,6 +8884,10 @@ class DataService {
         return this.doPut('gt/createMultipleGtCriteriaFromCopyWiz', params);
     }
 
+    existingCriteriaList(params) {
+        return this.doPut('gt/existingCriteriaList', params);
+    }
+
     validateGtCritsFromCopyWiz(params) {
         return this.doPut('gt/validateGtCritsFromCopyWiz', params);
     }
@@ -8950,10 +8954,6 @@ class DataService {
 
     getGUiAssetSpecData(params) {
         return this.doPut('sn/dataCapture/getGUiAssetSpecData', params);
-    }
-
-    getSnAssetCustomData(params) {
-        return this.doPut("sf/getSnAssetCustomData", params);
     }
 
     static factory($q, $http, restService) {

@@ -1,4 +1,4 @@
-// LINT_TAG E877AA039C71F2E13CF764D72AD01ABBE5185F7739A92D743BA0FA2336B8CBE7
+// LINT_TAG 82B38B62000E4BFEE86B188F0302456C8309A3E4AD5842FF6445445E485A73BF
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -564,7 +564,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     assetFamilyFindFormGridClickOK(selectedRows) {
         angular.element( '#assetFamilyQuery' ).modal( 'hide' );
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.recordAssetGroupsGridData[this.selectedRecordAssetRowIndex].assetValue = selectedRows[0].toolFamily;
+            this.updateAssetValueInGrid(selectedRows[0].toolFamily);
         }
     }
 
@@ -576,7 +576,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     assetNumberFindFormGridClickOK(rows) {
         angular.element( '#assetNumberQuery' ).modal( 'hide' );
         if (rows && rows.length > 0) {
-            this.domain.recordAssetGroupsGridData[this.selectedRecordAssetRowIndex].assetValue = rows[0].toolNum;
+            this.updateAssetValueInGrid(rows[0].toolNum);
         }
     }
 
@@ -1573,6 +1573,16 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.segmentRecord = JSON.parse(newElementToAdd.attributes);
         this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
         this.domain.recordAssetGroupsGridData = this.segmentRecord.recordAssetGroupsGrid ? this.segmentRecord.recordAssetGroupsGrid : [];
+    }
+
+    updateAssetValueInGrid(value) {
+        let datagrid = getGridInstance(this.recordAssetGroupsGridContainer);
+        let currentSelectedRecordInGrid = datagrid.getSelectedRowsData()[0];
+        let actualIndex = this.domain.recordAssetGroupsGridData.findIndex(item => item.rowId == currentSelectedRecordInGrid.rowId);
+        if (actualIndex != -1) {
+            this.domain.recordAssetGroupsGridData[actualIndex].assetValue = value;
+            datagrid.selectRowsByIndexes(this.selectedRecordAssetRowIndex);
+        }
     }
 }
 
