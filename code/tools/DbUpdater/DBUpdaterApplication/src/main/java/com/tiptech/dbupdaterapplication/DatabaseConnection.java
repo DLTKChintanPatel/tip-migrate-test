@@ -161,15 +161,18 @@ public class DatabaseConnection {
         if("mssql".equalsIgnoreCase(databaseType)) {
             String connectionString = connectionSettings.getConnectionUrl();
             connectionString = connectionString.replace("jdbc:sqlserver://","");
+
             if(connectionString.contains("databaseName")) {
                 connectionString = connectionString.split(";databaseName")[0];
             }
+
             String [] connectionUrl = connectionString.split(";instanceName=");
             serverName = connectionSettings.getConnectionUrl();
             
             if (connectionUrl.length == 2) {
                 serverName = connectionUrl[0] + "\\" + connectionUrl[1];
             }
+
             if(Settings.os.toLowerCase().contains("linux")) {
                 serverName = serverName.replace("\\", "\\\\");
             }

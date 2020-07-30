@@ -5,11 +5,13 @@ public class Settings {
     public static int WINDOW_WIDTH = 500;
     public static int WINDOW_HEIGHT = 500;
     public static String os = System.getProperty("os.name").toLowerCase();
-    public static String directory = (Settings.os.contains("linux") ? "." : System.getProperty("user.dir"));
+    public static String directory = (Settings.os.contains("linux") ? getCurrentDirectoryForLinux() :
+            System.getProperty("user.dir"));
     public static String tipQAWar = "TipQAWeb.war";
     public static String defaultTipQAWarExtractedFolder = "TipQAWeb";
     public static boolean isManualInstall = false;
-    public static String currentDirectory = (Settings.os.contains("linux") ? "." : System.getProperty("user.dir"));
+    public static String currentDirectory = (Settings.os.contains("linux") ? getCurrentDirectoryForLinux() :
+            System.getProperty("user.dir"));
     public static enum InputFieldPlaceHolders {
         DATABASE_NAME("Database Name"),
         SCHEMA_NAME("Schema Name"),
@@ -49,5 +51,12 @@ public class Settings {
         public String getValue() {
             return value;
         }
+    }
+
+    private static String getCurrentDirectoryForLinux(){
+        String absolutePath = Settings.class.getProtectionDomain().getCodeSource().getLocation().getPath();
+        absolutePath = absolutePath.substring(0, absolutePath.lastIndexOf("/"));
+        absolutePath = absolutePath.replaceAll("%20"," ");
+        return absolutePath;
     }
 }
