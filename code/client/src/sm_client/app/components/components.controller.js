@@ -1,4 +1,4 @@
-// LINT_TAG CD3B2D9523E9ACD782C85374E5453FD3E6FCDF8D7533D502AE30AE43460B03F3
+// LINT_TAG 8547175BDADE894AACFE6CC3DD7BE17DFD4631F444EE56CD9B201DB82BA57C8E
 /**
  * Base controller class
  */
@@ -140,7 +140,7 @@ class ComponentController {
 
     initModal() {
         $('div.modal').find('.modal-content').resizable();
-        $('div.modal').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('div.modal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('div.modal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
@@ -148,7 +148,7 @@ class ComponentController {
         });
 
         $('div.modal2').find('.modal-content').resizable();
-        $('div.modal2').find('.modal-dialog').draggable({ handle:'.modal-header, .modal-footer'});
+        $('div.modal2').find('.modal-dialog').draggable({ "handle": '.modal-header, .modal-footer' });
         $('div.modal2').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
@@ -156,7 +156,7 @@ class ComponentController {
         });
 
         $('div.modal3').find('.modal-content').resizable();
-        $('div.modal3').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('div.modal3').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('div.modal3').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

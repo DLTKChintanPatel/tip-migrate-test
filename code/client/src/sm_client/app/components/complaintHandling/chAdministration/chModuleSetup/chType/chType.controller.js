@@ -1,4 +1,4 @@
-// LINT_TAG F102CEEE22FC7E6C24FD08AE31763CF27ADE7D0E6592C0FF67E808DC6F79DF77
+// LINT_TAG 29AAE0BF86BCEF016E58095D1E776C35668C788B4D3FFF9590BF5F54DB7B82C3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -270,6 +270,7 @@ class ChTypeController extends ComponentController {
             "chShowCcDesc":               "F",
             "chType":                     null,
             "chTypePk":                   null,
+            "chTypeKey":                  null,
             "combineWpWcTabs":            "F",
             "commentsMtsn":               0,
             "complaintValidate":          "O",

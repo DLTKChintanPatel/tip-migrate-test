@@ -1,4 +1,4 @@
-// LINT_TAG 8F88A869A84DB85BDDADD425E45BF46AB12F60CF9C0A34236332CB32A12A7BAC
+// LINT_TAG CCE5944BE9AA67C549A0C6D7642822A28088FBFC98C9C28F16B4BFA396E1852F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4838,7 +4838,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     for (let j = 0; j < groupsToShow.length; j++) {
                                         let elem = angular.copy(this.customDataCaptureView[i]);
                                         elem.required = groupsToShow[j].isRequired == 'T' ? true : false;
-                                        this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired || elem.required;
+                                        this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired;
                                         elem.drawRedBorder = elem.required;
                                         let label;
                                         if (this.customDataCaptureView[i].assetInputType == 'assetNumber') {
@@ -5048,6 +5048,9 @@ class ShopFloorExecutionController extends ComponentController {
                     if (data.customElementsData) {
                         this.customElementsDataFromDb = data.customElementsData;
                         this.preventReload = false;
+                        if (data.assetCustomData && data.assetCustomData.length > 0) {
+                            this.recordAssetSavedData = data.assetCustomData;
+                        }
                         if (!this.currentSelectedBatch) {
                             this.currentSelectedBatch = angular.copy(this.batchList[this.currentSelectedBatchIndex]);
                             this.setCurrentBatchSerialNumbers();
@@ -5124,6 +5127,9 @@ class ShopFloorExecutionController extends ComponentController {
                     $log.info('customElementsData', data.customElementsData);
                     if (data.customElementsData) {
                         this.customElementsDataFromDb = data.customElementsData;
+                        if (data.assetCustomData && data.assetCustomData.length > 0) {
+                            this.recordAssetSavedData = data.assetCustomData;
+                        }
                         let batchRecord = this.objectIsEmpty(groupManagementInfo) ? this.currentSelectedBatch : groupManagementInfo;
                         this.updateView(data.customElementsData, snTransHistSn, batchRecord);
                         return this.getSerialsToDisplayPieceLevelData(data.customElementsData);
@@ -5397,22 +5403,15 @@ class ShopFloorExecutionController extends ComponentController {
                     break;
                 }
                 case 'recordAsset': {
-                    let params = {
-                        "snCustomDataPk": dataFromDb.snCustomDataPk,
-                        "businessUnit":   this.userData.businessUnit
-                    };
-                    this.dataService.getSnAssetCustomData(params).then(data => {
-                        if (data.data.message) {
-                            let message = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                            this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else if (data.data.assetCustomData && data.data.assetCustomData.length > 0) {
-                            let recordAssetSavedData = data.data.assetCustomData;
+                    if (this.recordAssetSavedData && this.recordAssetSavedData.length > 0) {
+                        let recordAssetSavedData = this.recordAssetSavedData.filter(record => record.snCustomDataPk == dataFromDb.snCustomDataPk);
+                        if (recordAssetSavedData) {
                             recordAssetSavedData.forEach(row => {
                                 let key = this.formKeyForRecordAssetDataSegment(dataFromDb.elementId, row.groupNo);
                                 this.customElementData[key] = row.assetValue;
                             });
                         }
-                    });
+                    }
                     break;
                 }
                 default: {
@@ -5437,55 +5436,10 @@ class ShopFloorExecutionController extends ComponentController {
         });
     }
 
-    validateRecordAssetData(customElementDataFromDb, batchRecord, customElement, isValid) {
-        let deferred = this.$q.defer();
-        if (customElement.subElements && customElement.subElements.length > 0) {
-            let allSubElemsHaveVal = true;
-            let elementSpecifciDataFromDb = customElementDataFromDb.find(record => record.elementId == customElement.elementId && customElement.dataCaptureLevel == 'O' && record.batchNumber == batchRecord.batchNumber);
-            if (elementSpecifciDataFromDb) {
-                let params = {
-                    "snCustomDataPk": elementSpecifciDataFromDb.snCustomDataPk,
-                    "businessUnit":   this.userData.businessUnit
-                };
-                this.dataService.getSnAssetCustomData(params).then(data => {
-                    if (data.data.message) {
-                        let message = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                        this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        deferred.resolve();
-                    } else if (data.data.assetCustomData && data.data.assetCustomData.length > 0) {
-                        let recordAssetSavedData = data.data.assetCustomData;
-                        recordAssetSavedData.forEach(row => {
-                            let key = this.formKeyForRecordAssetDataSegment(elementSpecifciDataFromDb.elementId, row.groupNo);
-                            this.customElementData[key] = row.assetValue;
-                            if (this.isNullOrEmpty(this.customElementData[key])) {
-                                allSubElemsHaveVal = false;
-                            }
-                        });
-                        if (!allSubElemsHaveVal) {
-                            isValid = false;
-                            this.warningMessage = this.warningMessage.concat("\n" + customElement.label + " in batch " + batchRecord.batchNumber);
-                            deferred.reject();
-                        } else {
-                            deferred.resolve();
-                        }
-                    } else {
-                        deferred.reject();
-                    }
-                });
-            } else {
-                deferred.rejct();
-            }
-        } else {
-            deferred.resolve();
-        }
-        return deferred.promise;
-    }
-
     validateCustomElementData(serialNumberList, qtyCompleting, qtyCompleted, completeAll, groupManagementInfo) {
         let deferred = this.$q.defer();
         serialNumberList = serialNumberList ? serialNumberList : [];
         let isValid = true;
-        let allPromise = [];
         if (this.enableCustomDataCapture || (groupManagementInfo && this.domain.hasCustomDataCapure)) {  //validate required field if completing partially/all
             this.warningMessage = this.vari[0].CUSTOM_FIELDS_ARE_EMPTY;
             let batches =  [];
@@ -5522,7 +5476,19 @@ class ShopFloorExecutionController extends ComponentController {
                         this.updateView(customElementDataFromDb, null, batchRecord, true);
                         if (this.isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue])) {
                             if (this.customDataCaptureView[i].elementType == "recordAsset") {
-                                allPromise.push(this.validateRecordAssetData(customElementDataFromDb, batchRecord, this.customDataCaptureView[i], isValid));
+                                let element = this.customDataCaptureView[i];
+                                let allSubElementsHaveVal = true;
+                                if (element.subElements && element.subElements.length > 0) {
+                                    element.subElements.forEach(subElement => {
+                                        if (this.isNullOrEmpty(this.customElementData[subElement.bindValue])) {
+                                            allSubElementsHaveVal = false;
+                                        }
+                                    });
+                                    if (!allSubElementsHaveVal) {
+                                        this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureView[i].label + " in batch " + batchRecord.batchNumber);
+                                        isValid = false;
+                                    }
+                                }
                             } else {
                                 this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureView[i].label + " in batch " + batchRecord.batchNumber);
                                 isValid = false;
@@ -5561,7 +5527,19 @@ class ShopFloorExecutionController extends ComponentController {
                         this.updateView(this.customElementsDataFromDb, null, batchRecord, true);
                         if (this.isNullOrEmpty(this.customElementData[this.customDataCaptureInstView[i].elementId])) {
                             if (this.customDataCaptureInstView[i].elementType == "recordAsset") {
-                                allPromise.push(this.validateRecordAssetData(this.customElementsDataFromDb, batchRecord, this.customDataCaptureInstView[i], isValid));
+                                let element = this.customDataCaptureInstView[i];
+                                let allSubElementsHaveVal = true;
+                                if (element.subElements && element.subElements.length > 0) {
+                                    element.subElements.forEach(subElement => {
+                                        if (this.isNullOrEmpty(this.customElementData[subElement.bindValue])) {
+                                            allSubElementsHaveVal = false;
+                                        }
+                                    });
+                                    if (!allSubElementsHaveVal) {
+                                        this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureInstView[i].label + " in batch " + batchRecord.batchNumber);
+                                        isValid = false;
+                                    }
+                                }
                             } else {
                                 this.warningMessage = this.warningMessage.concat("\n" + this.customDataCaptureInstView[i].label + " in batch " + batchRecord.batchNumber);
                                 isValid = false;
@@ -5570,37 +5548,16 @@ class ShopFloorExecutionController extends ComponentController {
                     });
                 }
             }
-            if (allPromise.length > 0) {
-                Promise.all(allPromise).then(() => {
-                    if (!isValid) {
-                        if (!this.objectIsEmpty(groupManagementInfo)) {
-                            this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage);
-                        } else {
-                            angular.element('#sfeWarningMess').modal('show');
-                        }
-                        deferred.reject();
-                    } else {
-                        deferred.resolve();
-                    }
-                }, () => {
-                    if (!this.objectIsEmpty(groupManagementInfo)) {
-                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage);
-                    } else {
-                        angular.element('#sfeWarningMess').modal('show');
-                    }
-                    deferred.reject();
-                });
+
+            if (isValid) {
+                deferred.resolve();
             } else {
-                if (isValid) {
-                    deferred.resolve();
+                if (!this.objectIsEmpty(groupManagementInfo)) {
+                    this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage);
                 } else {
-                    if (!this.objectIsEmpty(groupManagementInfo)) {
-                        this.checkForGroupCompletionDeferResolve(groupManagementInfo, "failed", this.warningMessage);
-                    } else {
-                        angular.element('#sfeWarningMess').modal('show');
-                    }
-                    deferred.reject();
+                    angular.element('#sfeWarningMess').modal('show');
                 }
+                deferred.reject();
             }
         } else {
             deferred.resolve();

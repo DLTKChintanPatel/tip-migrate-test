@@ -1,4 +1,4 @@
-// LINT_TAG 7097ACAD3F91A4A7D103503DEC9B96D5DBA81CAAC6B3CE6E1D5189FE2395A406
+// LINT_TAG E04117AB6CDBEF9AE1D6CFFE4F14673245AA7977E9BFBF3898B013C954478611
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -800,6 +800,9 @@ class DataSegmentDetailController extends DataSegmentController {
                         break;
                     }
                 }
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ADD_AT_LEAST_ONE_RECORD_ASSET_GROUP"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                isValid = false;
             }
             if (!isValid) {
                 return;
@@ -1846,7 +1849,7 @@ class DataSegmentDetailController extends DataSegmentController {
                         let idx = this.domain.recordAssetGroupsGridData.findIndex(row => row.rowId == e.row.data.rowId);
                         let updatedRow = self.domain.recordAssetGroupsGridData[idx];
                         let otherRowsWithSameGroup = self.domain.recordAssetGroupsGridData.filter(row => row.groupNo == updatedRow.groupNo);
-                        if (otherRowsWithSameGroup && otherRowsWithSameGroup.length > 1) {
+                        if (otherRowsWithSameGroup && otherRowsWithSameGroup.length > 1 && args.value) {
                             updatedRow.isRequired = args.previousValue ? "T" : "F";
                         } else {
                             self.domain.recordAssetGroupsGridData[idx].isRequired = args.value ? "T" : "F";

@@ -1,5 +1,5 @@
 
-// LINT_TAG 3E0B4D5236320155DF4F40C2F1A117900E9B082FFB92F88FF81693CCD7EEBCFE
+// LINT_TAG F821EA5D1B6590D034B2B1D297D1921C27DFE7458A6595F2F1D7E0F1984ABA70
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2497,6 +2497,10 @@ class DataService {
 
     getChRecord(params) {
         return this.doPut('ch/get', params);
+    }
+
+    getChTypeReportLists(params) {
+        return this.doPut('ch/getTypeReportLists', params);
     }
 
     getChActionHistoryList(params) {
@@ -8578,6 +8582,10 @@ class DataService {
         return this.doPut("ch/getNcRelationReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
+    getChProcessReport(params) {
+        return this.doPut("ch/getProcessReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     printIpLabel(params) {
         return this.doPut("ip/downloadPDFlabel", params, undefined, { "responseType": "arraybuffer" });
     }
@@ -8876,6 +8884,10 @@ class DataService {
         return this.doPut('gt/createMultipleGtCriteriaFromCopyWiz', params);
     }
 
+    existingCriteriaList(params) {
+        return this.doPut('gt/existingCriteriaList', params);
+    }
+
     validateGtCritsFromCopyWiz(params) {
         return this.doPut('gt/validateGtCritsFromCopyWiz', params);
     }
@@ -8942,10 +8954,6 @@ class DataService {
 
     getGUiAssetSpecData(params) {
         return this.doPut('sn/dataCapture/getGUiAssetSpecData', params);
-    }
-
-    getSnAssetCustomData(params) {
-        return this.doPut("sf/getSnAssetCustomData", params);
     }
 
     static factory($q, $http, restService) {
