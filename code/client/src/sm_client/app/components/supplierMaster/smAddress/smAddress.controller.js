@@ -1,4 +1,4 @@
-// LINT_TAG C0C37D385288638C017BFB0CBEA8818184BF787D7BA508956B2F8447923862EF
+// LINT_TAG C37DF7FB6E3BDBDC2D666E92B3A8991B1412B69A0688E506F0B6D7382FFE5F19
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -18,11 +18,11 @@ class SmAddressController extends SupplierMasterController {
         if (this.stateName.includes('suppliercategoryuiconfig')) {
             this.isFromSupplierCategoryUIConfig = true;
             this.domain.clear();
-            this.smRecord = null;
+            this.smRecord = {};
             this.supplierCategoryDomain = suppliercategorydomain;
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
-            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
         }
         if (!this.domain.accessMap.tsAddress7) {
             // should never get here as this tab should have been hidden
@@ -35,8 +35,8 @@ class SmAddressController extends SupplierMasterController {
             this.userCanEdit = false;
         }
         this.isSmAddressViewOnly = (!this.userCanEdit || this.isFromSupplierCategoryUIConfig);  //(this.domain.getSupplierReadOnly() || !this.userCanEdit)
-        this.loadUILayout();
         this.activate();
+        this.loadUILayout();
         this.addressList = [];
         this.initUISortingOptions();
         this.uilayoutPromise.then( () => {
@@ -117,14 +117,14 @@ class SmAddressController extends SupplierMasterController {
             if (categoryInfo) {
                 this.getSrSetupToSaveConfiguration(categoryInfo);
             } else {
-                this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+                this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
                 this.loadUILayout();
             }
         });
 
         $scope.$on('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES', () => {
             this.domain.clear();
-            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.loadUILayout();
         });
 
@@ -729,33 +729,23 @@ class SmAddressController extends SupplierMasterController {
                     }
                 } else {
                     let newrec = data.smRecord;
-                    if (self.smRecord.isSmCreating === "T") {
-                        if (self.activateBySiteCode) {
-                            self.domain.currentSupplier.siteCode = newrec.siteCode;
-                            self.domain.setCurrentSiteCode(newrec.siteCode);
-                            self.addressList[0] = newrec;
+                    let customDataParam = angular.copy(newrec);
+                    customDataParam.supplier = customDataParam.vnumber;
+                    self.saveCustomElementsData(customDataParam).then(() => {
+                        if (self.smRecord.isSmCreating === "T") {
+                            if (self.activateBySiteCode) {
+                                self.domain.currentSupplier.siteCode = newrec.siteCode;
+                                self.domain.setCurrentSiteCode(newrec.siteCode);
+                                self.addressList[0] = newrec;
+                            } else {
+                                self.addressList.push(newrec);
+                                self.addressIdx = self.addressList.length - 1;
+                            }
                         } else {
-                            self.addressList.push(newrec);
-                            self.addressIdx = self.addressList.length - 1;
+                            self.addressList[self.addressIdx] = newrec;
                         }
-                    } else {
-                        self.addressList[self.addressIdx] = newrec;
-                    }
-                    self.gotoAddress();
-                    self.formatDate();
-                    self.eraseRedBorders();
-                    if (self.activateBySiteCode) {
-                        self.lookUpUIElementById["siteCode"].isReadOnly = true;
-                    }
-
-                    if (data.smRecord.useForReports == "T") {
-                        self.addressList.forEach((site) => {
-                            site.useForReports = ((site.gvendorSitesPk == data.smRecord.gvendorSitesPk) ? 'T' : 'F');
-                        });
-                        self.loadUILayout();
-                    }
-                    self.domain.dataEdited = false;
-                    self.addressEdited = false;
+                        self.setValuesAfterSavingData(newrec);
+                    });
                 }
                 //this.domain.siteCodes = null;
                 //super.getSupplierSites();
@@ -775,32 +765,39 @@ class SmAddressController extends SupplierMasterController {
                 };
                 this.dataService.reactivateSmAddress(params).then(result => result.data).then(data => {
                     let newrec = data.smRecord;
-                    if (this.activateBySiteCode) {
-                        this.domain.currentSupplier.siteCode = newrec.siteCode;
-                        this.domain.setCurrentSiteCode(newrec.siteCode);
-                        this.addressList[0] = newrec;
-                    } else {
-                        this.addressList.push(newrec);
-                        this.addressIdx = this.addressList.length - 1;
-                    }
-                    this.gotoAddress();
-                    this.formatDate();
-                    this.eraseRedBorders();
-                    if (this.activateBySiteCode) {
-                        this.lookUpUIElementById["siteCode"].isReadOnly = true;
-                    }
-
-                    if (data.smRecord.useForReports == "T") {
-                        this.addressList.forEach((site) => {
-                            site.useForReports = ((site.gvendorSitesPk == data.smRecord.gvendorSitesPk) ? 'T' : 'F');
-                        });
-                        this.loadUILayout();
-                    }
-                    this.domain.dataEdited = false;
-                    this.addressEdited = false;
+                    let customDataParam = angular.copy(newrec);
+                    customDataParam.supplier = customDataParam.vnumber;
+                    this.saveCustomElementsData(customDataParam).then(() => {
+                        if (this.activateBySiteCode) {
+                            this.domain.currentSupplier.siteCode = newrec.siteCode;
+                            this.domain.setCurrentSiteCode(newrec.siteCode);
+                            this.addressList[0] = newrec;
+                        } else {
+                            this.addressList.push(newrec);
+                            this.addressIdx = this.addressList.length - 1;
+                        }
+                        this.setValuesAfterSavingData(newrec);
+                    });
                 });
             }
         });
+    }
+
+    setValuesAfterSavingData(newrec) {
+        this.gotoAddress();
+        this.formatDate();
+        this.eraseRedBorders();
+        if (this.activateBySiteCode) {
+            this.lookUpUIElementById["siteCode"].isReadOnly = true;
+        }
+        if (newrec.useForReports == "T") {
+            this.addressList.forEach((site) => {
+                site.useForReports = ((site.gvendorSitesPk == newrec.gvendorSitesPk) ? 'T' : 'F');
+            });
+            this.loadUILayout();
+        }
+        this.domain.dataEdited = false;
+        this.addressEdited = false;
     }
 
     validateSiteCode() {
@@ -895,52 +892,59 @@ class SmAddressController extends SupplierMasterController {
             typeRev = 0;
         }
 
-        let params = {
-            "loginId":      this.userData.loginId,
-            "screenName":   'smAddress',
-            "typeCode":     srCategory,
-            "typeRev":      typeRev,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.uilayoutPromise = super.loadUILayout(params).then(result =>{
-            if (result && angular.isString(result.layoutObject)) {
-                this.defaultUiFields();
-                let uiLayoutObj = angular.fromJson(result.layoutObject);
-                if (uiLayoutObj) {
-                    $log.info("Loading custom layout from server");
-                    let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
-                    let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView ]);
-                    if (uiLayoutObj.criticalView) {
-                        this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+        this.defaultUiFields();
+        let loadCustomElementPromise = this.loadCustomElements();
+        this.uilayoutPromise = Promise.all([ loadCustomElementPromise ]).then(() => {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   'smAddress',
+                "typeCode":     srCategory,
+                "typeRev":      typeRev,
+                "businessUnit": this.userData.businessUnit
+            };
+            super.loadUILayout(params).then(result =>{
+                if (result && angular.isString(result.layoutObject)) {
+                    let uiLayoutObj = angular.fromJson(result.layoutObject);
+                    if (uiLayoutObj) {
+                        $log.info("Loading custom layout from server");
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView ]);
+                        if (uiLayoutObj.criticalView) {
+                            this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.adminDrawerView) {
+                            this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                        }
                     }
-                    if (uiLayoutObj.adminDrawerView) {
-                        this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                } else {
+                    $log.info("using default UI Layout for screen:" + params.screenName);
+                    if (result && result.message) {
+                        $log.warn("Error from server on uiLoad: ", result.message);
                     }
                 }
-            } else {
-                this.defaultUiFields();
-                $log.info("using default UI Layout for screen:" + params.screenName);
-                if (result && result.message) {
-                    $log.warn("Error from server on uiLoad: ", result.message);
-                }
-            }
-            this.assignViewDataSources(this.criticalView, this.adminDrawerView);
-            let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
-            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            this.enableDisableField();
-            /*if(this.smRecord){
-                if(this.smRecord.smStatus && this.smRecord.smStatus !== 'NEW'){
+                this.assignViewDataSources(this.criticalView, this.adminDrawerView);
+                let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+                this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                this.enableDisableField();
+                /*if(this.smRecord){
+                    if(this.smRecord.smStatus && this.smRecord.smStatus !== 'NEW'){
+                        this.setScreenViewOnly();
+                    }
+                } */
+                this.drawAsterisks();
+                this.applyMenuItemAccess();
+                if ( this.isSmAddressViewOnly ) {
                     this.setScreenViewOnly();
                 }
-            } */
-            this.drawAsterisks();
-            this.applyMenuItemAccess();
-            if ( this.isSmAddressViewOnly ) {
-                this.setScreenViewOnly();
-            }
-            if (this.isFromSupplierCategoryUIConfig) {
-                this.uiConfigSetup();
-            }
+                if (this.isFromSupplierCategoryUIConfig) {
+                    this.uiConfigSetup();
+                }
+                if (this.smRecord) {
+                    let customDataParam = angular.copy(this.smRecord);
+                    customDataParam.supplier = customDataParam.vnumber;
+                    this.loadCustomElementsData(customDataParam);
+                }
+            });
         });
     }
 
@@ -951,17 +955,16 @@ class SmAddressController extends SupplierMasterController {
     getSrSetupToSaveConfiguration(categoryInfo) {
         this.getSrSetupRecord(categoryInfo).then(data => {
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
-            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.saveConfiguration();
         });
     }
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        let srCategoryFromUIConfig = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
-        let srCategoryRevFromUIConfig = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
-        let srCategory = srCategoryFromUIConfig;
-        let typeRev = srCategoryRevFromUIConfig;
+        this.updateRecordsToElementsRelation();
+        let srCategory = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
+        let typeRev = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
 
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);

@@ -1,5 +1,5 @@
 
-// LINT_TAG A434AC1B20BC8EFBD33EB699E4E20932AED0C5D760222DAF710ED11E7649CE5F
+// LINT_TAG 54AE39C9467B2D46996900E824251A52554023C13E7FC205F0B11366C43951FF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8930,6 +8930,14 @@ class DataService {
 
     deleteSfeWorkOrderGroupRow(params) {
         return this.doPut('sf/deleteSfeWorkOrderGroupRow', params);
+    }
+
+    getSavedCustomElementDataForSr(params) {
+        return this.doPut('sr/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForSr(params) {
+        return this.doPut('sr/dataCapture/saveData', params);
     }
 
     static factory($q, $http, restService) {

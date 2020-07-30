@@ -1,4 +1,4 @@
-// LINT_TAG 41892224432BCBD0DC6FEC976BDC1D38439957DD95093AB0D764A94CF16DD475
+// LINT_TAG 8D146B97928CAB2284447487529ACBA8F0C1FAE74EA90724149E09FA9A94EED1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -535,7 +535,7 @@ class SupplierMasterController extends ComponentController {
             }
         }
 
-        if (!this.isNullOrEmpty(smRecord) && elementIdList.length > 0) {
+        if (!this.isNullOrEmpty(smRecord) && !this.isNullOrEmpty(smRecord.supplier) && elementIdList.length > 0) {
             let params = {
                 "elementId":    elementIdList,
                 "vnumber":      smRecord.supplier,
@@ -623,7 +623,7 @@ class SupplierMasterController extends ComponentController {
     saveCustomElementsData (smRecord) {
         let dataToSave = this.createCustomElemenetDataDto();
         return this.$q((resolve, reject) => {
-            if (smRecord) {
+            if (smRecord && !this.isNullOrEmpty(smRecord.supplier)) {
                 let params = {
                     "customElementsData": dataToSave,
                     "loginId":            this.userData.loginId,
