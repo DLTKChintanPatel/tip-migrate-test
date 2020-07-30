@@ -1,4 +1,4 @@
-// LINT_TAG 2F541DC26B027A729D77D3DF7061ACF10831E1EA64277BF14262A53176E270A4
+// LINT_TAG CCE5944BE9AA67C549A0C6D7642822A28088FBFC98C9C28F16B4BFA396E1852F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4838,7 +4838,7 @@ class ShopFloorExecutionController extends ComponentController {
                                     for (let j = 0; j < groupsToShow.length; j++) {
                                         let elem = angular.copy(this.customDataCaptureView[i]);
                                         elem.required = groupsToShow[j].isRequired == 'T' ? true : false;
-                                        this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired || elem.required;
+                                        this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired;
                                         elem.drawRedBorder = elem.required;
                                         let label;
                                         if (this.customDataCaptureView[i].assetInputType == 'assetNumber') {
