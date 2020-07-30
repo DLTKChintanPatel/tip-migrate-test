@@ -1,4 +1,4 @@
-// LINT_TAG DC8822FCCE1943A3628F6D8A909BC4A8C1F26516585514B7C29C66326E44AD4C
+// LINT_TAG 99E7C4E33178EEA7C1FA8CEEFFD1D09B6943914C48DA0E78E8E7A59DBF1FFB0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1617,10 +1617,10 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("WH", warehouse);
             query.setParameter("RISN", risn);
-            if(StringHelper.isNullorEmpty(lotCode)) {
+            if(!StringHelper.isNullorEmpty(lotCode)) {
                 query.setParameter("LC", lotCode);
             }
-            if(StringHelper.isNullorEmpty(transType)) {
+            if(!StringHelper.isNullorEmpty(transType)) {
                 query.setParameter("transType", transType);
             }
             subKeyRecord = query.list();

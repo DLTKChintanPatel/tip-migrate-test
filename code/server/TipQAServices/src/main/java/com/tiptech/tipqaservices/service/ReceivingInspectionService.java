@@ -6252,6 +6252,9 @@ public class ReceivingInspectionService {
 
         GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
         boolean isDeltekInterface = isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, bu);
+        if(transactList != null) {
+            RiTransactDAO.sortRiTransactForDeltek(transactList); // till now there is no way to relate GhostTransDisp with RiTransact later, Only probable way is to depend on order
+        }
         // Removed this condition, as it conflicts with the inner conditions of 'for' block
 //        if(!(isDeltekInterface &&
 //                "Receipt".equals(bu.getSerialLotAssignmentAt()))) {
