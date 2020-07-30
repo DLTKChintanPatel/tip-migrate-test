@@ -5720,6 +5720,9 @@ public class ReceivingInspectionService {
                 if(sourceInspection == null) {
                     response.setMessage("MATCHING_COMPLETED_SOURCE_INSPECTION_NOT_FOUND");
                     return response;
+                } else {
+                    riRecord.setSrcDateInserted(sourceInspection.getSrcDateInserted());
+                    riRecord.setSrcsn(sourceInspection.getRisn());
                 }
             }
         } else {//Skip using skiplot
