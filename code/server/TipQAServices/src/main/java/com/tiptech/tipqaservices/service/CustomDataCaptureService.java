@@ -1,4 +1,4 @@
-// LINT_TAG F19C87BF5602AA1F4579FCCAA0CB6701D918877E503F83252DCD91689ABA5878
+// LINT_TAG EA39C56D1FC335EB48AEC85F2702A356EDAFA8C0CC848392C21EF967A098410E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -642,6 +642,8 @@ public class CustomDataCaptureService {
                         for (int i = 0; i < specData.getRecordAssetGroupsGrid().size(); i++) {
                             GUiAssetSpecData gUiAssetSpecData = specData.getRecordAssetGroupsGrid().get(i);
                             gUiAssetSpecData.setGUiCustomRecordsPk(customRecordToSave.getGUiCustomRecordsPk());
+                            gUiAssetSpecData.setWhoModified(userInfo.getLoginId());
+                            gUiAssetSpecData.setDateModified(currentDate);
                             customElementDao.createOrUpdateGUiAssetSpecData(session, gUiAssetSpecData);
                         }
                     }
