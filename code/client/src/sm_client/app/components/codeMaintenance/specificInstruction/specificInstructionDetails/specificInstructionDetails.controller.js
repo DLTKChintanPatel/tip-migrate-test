@@ -1,4 +1,4 @@
-// LINT_TAG C1D97812531E36E80EE89D2648B72ED977498C91F286370D6200835E9C197D30
+// LINT_TAG 4C47C534AE8B55F7326AF9CD04D629474CF25BD1FEB01184BBE00DF9D1EC19E2
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -1051,7 +1051,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     assetFamilyFindFormGridClickOK(selectedRows) {
         angular.element( '#assetFamilyQuery' ).modal( 'hide' );
         if (selectedRows && selectedRows.length > 0) {
-            this.domain.recordAssetGroupsGridData[this.selectedRecordAssetRowIndex].assetValue = selectedRows[0].toolFamily;
+            this.updateAssetValueInGrid(selectedRows[0].toolFamily);
         }
     }
 
@@ -1063,7 +1063,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     assetNumberFindFormGridClickOK(rows) {
         angular.element( '#assetNumberQuery' ).modal( 'hide' );
         if (rows && rows.length > 0) {
-            this.domain.recordAssetGroupsGridData[this.selectedRecordAssetRowIndex].assetValue = rows[0].toolNum;
+            this.updateAssetValueInGrid(rows[0].toolNum);
         }
     }
 
@@ -1960,6 +1960,16 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 return false;
             }
         });
+    }
+
+    updateAssetValueInGrid(value) {
+        let datagrid = getGridInstance(this.recordAssetGroupsGridContainer);
+        let currentSelectedRecordInGrid = datagrid.getSelectedRowsData()[0];
+        let actualIndex = this.domain.recordAssetGroupsGridData.findIndex(item => item.rowId == currentSelectedRecordInGrid.rowId);
+        if (actualIndex != -1) {
+            this.domain.recordAssetGroupsGridData[actualIndex].assetValue = value;
+            datagrid.selectRowsByIndexes(this.selectedRecordAssetRowIndex);
+        }
     }
 }
 
