@@ -10226,4 +10226,4 @@ PRINT_LIST_CH_DOCS_IN_QUERY = Print List of All Complaint Handling Documents in 
 PRINT_ALL_CH_DOCS_IN_QUERY = Print All Complaint Handling Documents in Current Query
 PRINT_SELECTED_CH_DOCS = Print Selected Complaint Handling Documents
 CH_TYPE_LIMITS_WHICH_CH_REPORT_TYPES = One or more CH Types (%1%) within your selection limit which CH Process Report Types can be used. Please do not mix CH Types with different report types allowed
-REFRESHER_TRAINING = Refresher Training
+REFRESHER_TRAINING=Refresher Training
