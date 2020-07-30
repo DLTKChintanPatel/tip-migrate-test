@@ -125,7 +125,7 @@ public class MainMenu extends JFrame {
                     directory.setEnabled(false);
                     directory.setText("");
                     Utils.saveDirectory("");
-                    Settings.directory = System.getProperty("user.dir") + File.separator + Settings.defaultTipQAWarExtractedFolder;
+                    Settings.directory = Settings.currentDirectory + File.separator + Settings.defaultTipQAWarExtractedFolder;
                 }
                 validate();
                 repaint();

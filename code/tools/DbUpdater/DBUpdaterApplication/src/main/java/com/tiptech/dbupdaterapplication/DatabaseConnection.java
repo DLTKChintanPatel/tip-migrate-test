@@ -170,6 +170,9 @@ public class DatabaseConnection {
             if (connectionUrl.length == 2) {
                 serverName = connectionUrl[0] + "\\" + connectionUrl[1];
             }
+            if(Settings.os.toLowerCase().contains("linux")) {
+                serverName = serverName.replace("\\", "\\\\");
+            }
         } else {
             String connectionUrl = connectionSettings.getConnectionUrl();
             if(!connectionUrl.contains("jdbc:oracle:thin:@")) {
