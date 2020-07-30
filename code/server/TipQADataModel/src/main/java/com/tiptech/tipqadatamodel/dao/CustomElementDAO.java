@@ -1,4 +1,4 @@
-// LINT_TAG FF8B2F7ACE1FD6AD469C3FB84993DD5D54086EE496F896407B9CCBD8833AD7CC
+// LINT_TAG E5599FF3326FD1FF17F1570B9272128C4F6A7F31CB7197767A88AF0C7EF81789
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
 import com.tiptech.tipqadatamodel.domain.RiCustomData;
 import com.tiptech.tipqadatamodel.domain.SnCustDataCalcHist;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
+import com.tiptech.tipqadatamodel.domain.SrCustomData;
 import com.tiptech.tipqadatamodel.dto.OperationTimeLapseBatchDataDTO;
 import com.tiptech.tipqadatamodel.dto.TimeLapseBatchSelectListRecordDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
@@ -1419,5 +1420,66 @@ public class CustomElementDAO extends BaseDAO {
         }
 
         return response;
+    }
+    public List<SrCustomData> getSrCustomElementsData(String vnumber, String siteCode, String screenName,
+                                    List<Long> elementIdList, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.*\n" +
+                "FROM SR_CUSTOM_DATA A\n" +
+                "LEFT JOIN SR_CUSTOM_DATA B\n" +
+                "ON A.ELEMENT_ID = B.ELEMENT_ID\n" +
+                "AND A.V_NUMBER = B.V_NUMBER\n" );
+        if(!StringHelper.isNullorEmpty(siteCode)) {
+            sql.append("AND A.SITE_CODE = B.SITE_CODE\n ");
+        }
+        sql.append("AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
+                "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
+                "AND A.REVISION < B.REVISION\n" +
+                "WHERE B.REVISION IS NULL\n" +
+                "AND A.ELEMENT_ID IN (:elementIdList)\n" +
+                "AND A.V_NUMBER = :vnumber \n" +
+                "AND A.BUSINESS_UNIT = :businessUnit \n" +
+                "AND (A.SCREEN_NAME = :screenName)\n");
+        if(!StringHelper.isNullorEmpty(siteCode)) {
+            sql.append(" AND A.SITE_CODE = :siteCode \n ");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(SrCustomData.class);
+        query.setParameter("vnumber", vnumber);
+        query.setParameter("screenName", screenName);
+        query.setParameter("businessUnit", businessUnit);
+        if(!StringHelper.isNullorEmpty(siteCode)) {
+            query.setParameter("siteCode", siteCode);
+        }
+        query.setParameterList("elementIdList", elementIdList);
+        List<SrCustomData> result = query.list();
+        return result;
+    }
+
+    public SrCustomData getAlreadySrSavedDataForElement(long elementId, String vnumber, String siteCode, String screenName, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SrCustomData.class);
+        Projection proj = Projections.max("revision");
+        maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
+        maxRevisionQuery.add(Restrictions.eq("vnumber", vnumber));
+        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
+        if(!StringHelper.isNullorEmpty(siteCode)) {
+            maxRevisionQuery.add(Restrictions.eq("siteCode", siteCode));
+        }
+        maxRevisionQuery.setProjection(proj);
+
+        Criteria cr = session.createCriteria(SrCustomData.class);
+        cr.add(Restrictions.eq("elementId", elementId));
+        cr.add(Restrictions.eq("vnumber", vnumber));
+        cr.add(Restrictions.eq("screenName", screenName));
+        if(!StringHelper.isNullorEmpty(siteCode)) {
+            cr.add(Restrictions.eq("siteCode", siteCode));
+        }
+        cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        SrCustomData result = (SrCustomData) cr.uniqueResult();
+        return result;
     }
 }
