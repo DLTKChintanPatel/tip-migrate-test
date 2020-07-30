@@ -1,4 +1,4 @@
-// LINT_TAG C9A8F02CE6727C84F21FD963EC489E8104FF5E475E35F3BE3867C6CF860C8A47
+// LINT_TAG 935555A6063A49CA75513BEEB225F5B6A88FE05E29B4331992B71FE15579A58F
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -121,15 +121,19 @@ class dmReleaseController extends dmProcessController {
         if (this.domain.dmData.dmRecord.dmsn > 0) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
             this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#warningMessNcDiscrep').modal('show');
-                } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                    this.warningMessage = this.generateRecordLockInfoMessage(data);
-                    angular.element('#warningMessNcDiscrep').modal('show');
-                    this.setScreenViewOnly();
-                } else {
-                    this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
+                if (!this.objectIsEmpty(data)) {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMessNcDiscrep').modal('show');
+                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                        this.setScreenViewOnly();
+                        if (data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessNcDiscrep').modal('show');
+                        }
+                    } else {
+                        this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
+                    }
                 }
             });
         }

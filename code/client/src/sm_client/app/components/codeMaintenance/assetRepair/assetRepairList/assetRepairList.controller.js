@@ -1,4 +1,4 @@
-// LINT_TAG 9F56199A9E09B85CEF8D3C15EA4A194FBB27AC751729701DCBD23493F0624148
+// LINT_TAG F124235C1C8BD1946CA7043D2B82B6BF9E784453E4730052D2868E80BA32AA89
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../AssetRepair.controller';
@@ -175,7 +175,7 @@ class AssetRepairListController extends AssetRepairController {
             {
                 "alignment": 'center',
                 "dataField": 'ncRequired',
-                "caption":   lang.NON_CONFERENCE_REQUIRED
+                "caption":   lang.NONCONFORMANCE_REQ
             },
             {
                 "alignment": 'center',

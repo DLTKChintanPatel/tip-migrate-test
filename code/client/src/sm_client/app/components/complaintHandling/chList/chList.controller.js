@@ -1,4 +1,4 @@
-// LINT_TAG 7DA3DDABE4B21D40C9DF480D17AE87BDA312A5CEA4FD72A4996F633AD530A96
+// LINT_TAG ED447D4D17958385E0E86890455D81A8032F23CA2FB5FF0816C91E541D2657B4
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -389,6 +389,8 @@ class ChListController extends ComplaintHandlingController {
             }
             self.domain.clear();
             self.setPhysAcctButtons(e);
+            self.domain.selectedRows = e.selectedRowsData;
+            self.domain.rowCount = (self.domain.selectedRows ? self.domain.selectedRows.length : 0);
         };
         gridConfig.onRowClick = (e) => {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
@@ -641,6 +643,8 @@ class ChListController extends ComplaintHandlingController {
         let dataGrid = getGridInstance(this.chListGridContainer);
         if (dataGrid) {
             dataGrid.selectRows(this.domain.selectedListRow, false);
+            this.domain.selectedRows = dataGrid.getSelectedRowsData();
+            this.domain.rowCount = (this.domain.selectedRows ? this.domain.selectedRows.length : 0);
             this.scrollToSelectedListRow(dataGrid, this.domain.currentChRecordIndex);
         }
     }

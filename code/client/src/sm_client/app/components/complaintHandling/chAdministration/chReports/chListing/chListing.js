@@ -1,4 +1,4 @@
-// LINT_TAG B07B2F9100F36F749A87CFBCA4B807975B3FD08D0DDC3B7AAFB328CACAEFEE41
+// LINT_TAG 266370B5C4F1B09A35159E9DA0839CBAAE222F92A0C069219A85E9CD8958DAC
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,12 +7,18 @@ import 'angular-sanitize';
 import chListingComponent from './chListing.component';
 import chListingService from './chListing.svc';
 
+import partNumberFindForm from '../../../../common/partNumberFindForm/partNumberFindForm';
+import customerFindForm from '../../../../common/customerFindForm/customerFindForm';
 import loginIdFindForm from '../../../../common/loginIdFindForm/loginIdFindForm';
+import departmentFindForm from '../../../../common/departmentFindForm/departmentFindForm';
 
 let chlisting = angular.module( 'chlisting', [
     'ui.router',
     'ui.bootstrap',
-    loginIdFindForm.name
+    partNumberFindForm.name,
+    customerFindForm.name,
+    loginIdFindForm.name,
+    departmentFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

@@ -1,4 +1,4 @@
-// LINT_TAG 528546A08910113444F42D03F5642914C51A7B1A6C343163C86B16B1784289AD
+// LINT_TAG EB4E3CDF019E0E4508C9B530AF2AF1903BFE6DDD8B15A66C1BAC70DC79773154
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,6 +17,13 @@ class WorkShiftFindFormController {
     }
 
     initialize() {
+        $('#workShiftFind').find('.modal-content').resizable();
+        $('#workShiftFind').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#workShiftFind').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.workShiftFindFormGridConfig = this.getWorkShiftFindFormGridConfig();
         this.workShiftFindFormGridData = [];
         this.findForm = {};

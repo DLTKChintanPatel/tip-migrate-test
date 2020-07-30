@@ -1,5 +1,5 @@
 
-// LINT_TAG A434AC1B20BC8EFBD33EB699E4E20932AED0C5D760222DAF710ED11E7649CE5F
+// LINT_TAG BBCCD72AAA7F4DF72AF6EF16586EC050CCE6A85318C5880922779FCF78F25622
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1003,7 +1003,7 @@ class DataService {
     //@RequestMapping(value = "/Nonconformances/Lock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO lockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceLock(nonconformanceGetRequestDto) {
-        return this.doPut('Nonconformances/Lock', nonconformanceGetRequestDto);
+        return this.doPut('Nonconformances/Lock', nonconformanceGetRequestDto, true);
     }
 
     recordLockStatus(recordLockRequestDto) {
@@ -1012,6 +1012,10 @@ class DataService {
 
     recordLockStatusWithValue(recordLockRequestDto) {
         return this.doPut('recordLockStatusWithValue', recordLockRequestDto);
+    }
+
+    updateRecordLockWithNewSession(params) {
+        return this.doPut("updateRecordLockWithNewSession", params);
     }
 
     //@RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
@@ -1406,7 +1410,7 @@ class DataService {
     }
 
     lockRecord(qryParms) {
-        return this.doPut('lockRecord', qryParms);
+        return this.doPut('lockRecord', qryParms, true);
     }
     unLockRecord(qryParms, sync) {
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
@@ -1734,7 +1738,7 @@ class DataService {
     }
 
     lockAudit(params) {
-        return this.doPut('audit/lock', params);
+        return this.doPut('audit/lock', params, true);
     }
 
     unlockAudit(params, cleanup) {
@@ -2450,7 +2454,7 @@ class DataService {
     }
 
     lockCa(params) {
-        return this.doPut('ca/lock', params);
+        return this.doPut('ca/lock', params, true);
     }
 
     saveTaskPlans(params, hideLoadPanel, sync) {
@@ -2495,6 +2499,10 @@ class DataService {
         return this.doPut('ch/get', params);
     }
 
+    getChTypeReportLists(params) {
+        return this.doPut('ch/getTypeReportLists', params);
+    }
+
     getChActionHistoryList(params) {
         return this.doPut('ch/actionHistory', params);
     }
@@ -2524,7 +2532,7 @@ class DataService {
     }
 
     complaintHandlingLock(nonconformanceGetRequestDto) {
-        return this.doPut('ch/Lock', nonconformanceGetRequestDto);
+        return this.doPut('ch/Lock', nonconformanceGetRequestDto, true);
     }
 
     getCHApprovals(params) {
@@ -3254,7 +3262,7 @@ class DataService {
     }
 
     lockSourceInspection(params) {
-        return this.doPut('Si/lock', params);
+        return this.doPut('Si/lock', params, true);
     }
 
     //Receiving Inspection
@@ -7695,7 +7703,7 @@ class DataService {
     }
 
     lockDocument(params) {
-        return this.doPut('dm/lock', params);
+        return this.doPut('dm/lock', params, true);
     }
 
     unlockDocument(params, cleanup) {
@@ -8574,6 +8582,10 @@ class DataService {
         return this.doPut("ch/getNcRelationReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
+    getChProcessReport(params) {
+        return this.doPut("ch/getProcessReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     printIpLabel(params) {
         return this.doPut("ip/downloadPDFlabel", params, undefined, { "responseType": "arraybuffer" });
     }
@@ -8793,7 +8805,7 @@ class DataService {
     }
 
     lockGtMaster(params) {
-        return this.doPut('gt/lockGtMaster', params);
+        return this.doPut('gt/lockGtMaster', params, true);
     }
 
     unlockGtMaster(params) {
@@ -8872,6 +8884,10 @@ class DataService {
         return this.doPut('gt/createMultipleGtCriteriaFromCopyWiz', params);
     }
 
+    existingCriteriaList(params) {
+        return this.doPut('gt/existingCriteriaList', params);
+    }
+
     validateGtCritsFromCopyWiz(params) {
         return this.doPut('gt/validateGtCritsFromCopyWiz', params);
     }
@@ -8930,6 +8946,14 @@ class DataService {
 
     deleteSfeWorkOrderGroupRow(params) {
         return this.doPut('sf/deleteSfeWorkOrderGroupRow', params);
+    }
+
+    getDefaultDashboardEmailTemplate(params) {
+        return this.doPut('dashboard/getDefaultDashboardEmailTemplate', params);
+    }
+
+    getGUiAssetSpecData(params) {
+        return this.doPut('sn/dataCapture/getGUiAssetSpecData', params);
     }
 
     static factory($q, $http, restService) {

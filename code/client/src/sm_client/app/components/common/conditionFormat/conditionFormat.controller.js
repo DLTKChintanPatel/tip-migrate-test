@@ -1,4 +1,4 @@
-// LINT_TAG A12B9A7E31070535F685A2C3497DC7EEF6F5AE0A579DABDBE53439B5CB58926
+// LINT_TAG 351A8B59BA08D7E90B24EF3A5D7EB56CEE664AB051A1F2170A60C032B090200A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -60,6 +60,13 @@ class ConditionFormatController extends ComponentController {
 
     activate() {
         if (this.initialSetup) {
+            $('#conditionFormatModal').find('.modal-content').resizable({});
+            $('#conditionFormatModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+            $('#conditionFormatModal').on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
             this.myScope.$emit("CONDITIONFORMAT_READY", "T");
             this.initialSetup = false;
         }
@@ -307,22 +314,22 @@ class ConditionFormatController extends ComponentController {
                 var displayCondition = this.columns.filter((x) => condDetails.conditions.find((y) => x.id === y.columnValue));
                 let arrayOfConditions = displayCondition.map((x) => x.name);
 
-                if (displayCondition.length>1) {
+                if (displayCondition.length > 1) {
                     conditionValue = arrayOfConditions.join(",");
                 } else {
                     conditionValue = displayCondition[0].name;
                 }
 
                 var newq = {
-                    "formatName": item.formatName,
-                    "enabled":    item.enabled,
-                    "fillColor":  item.fillColor,
-                    "textColor":  item.textColor,
-                    "sendEmail":  item.sendEmail,
-                    "sendSms":    item.sendSms,
-                    "recipients": item.recipients,
-                    "details":    condDetails,
-                    "conditionValue":   conditionValue,
+                    "formatName":     item.formatName,
+                    "enabled":        item.enabled,
+                    "fillColor":      item.fillColor,
+                    "textColor":      item.textColor,
+                    "sendEmail":      item.sendEmail,
+                    "sendSms":        item.sendSms,
+                    "recipients":     item.recipients,
+                    "details":        condDetails,
+                    "conditionValue": conditionValue,
                 };
 
                 newq.recipientList = rlist && rlist[key] ? rlist[key] : [];
@@ -880,18 +887,17 @@ class ConditionFormatController extends ComponentController {
         this.saveCFData(this.currCF);
     }
 
-    enableCF(cf,index) {
+    enableCF(cf, index) {
         this.isNew = false;
         this.saveCFData(cf);
-         // clear other checks
-         if (cf.enabled == 'T') {
-            for (let i=0 ; i<this.savedCF.length; i++) {
+        // clear other checks
+        if (cf.enabled == 'T') {
+            for (let i = 0 ; i < this.savedCF.length; i++) {
                 if (index != i && this.savedCF[i].enabled == 'T') {
                     this.savedCF[i].enabled = 'F';
                 }
             }
         }
-
     }
 
     saveCFData(cf) {

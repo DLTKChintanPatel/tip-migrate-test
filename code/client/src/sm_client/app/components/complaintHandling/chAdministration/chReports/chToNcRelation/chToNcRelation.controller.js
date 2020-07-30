@@ -1,8 +1,8 @@
-// LINT_TAG 2FE159EADCEAC40CC7D57946B525E4EFCD30E9C301D89AF0C0DE99162B89C6C0
+// LINT_TAG 8C6272498933C94AD25BDE111772C7C49C88431B29506C72A316FC6521BFDC51
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
-import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 
 class chToNcRelationController extends chReportsController {
     constructor(chToNcRelationService, dataService, $state, chreportsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -15,47 +15,33 @@ class chToNcRelationController extends chReportsController {
 
     activate() {
         this.chNumberMRUValues = this.dataService.getMRUList('chNumberMRU');
-
         this.setupReport();
     }
 
     setupReport() {
         this.chNumber = null;
-        this.includeGraphic = true;
-        this.showName = true;
-        this.showChNumberRed = false;
-        this.requestedBy = this.userData.loginId;
+        this.location = null;
     }
 
     triggerReport() {
-        if (this.validate()) {
-            this.updateMRUs();
-            this.performDownloadReport();
-        }
-    }
-
-    validate() {
-        if (!chNumber) {
-            this.showChNumberRed = true;
-            return false;
-        }
-        if (this.showName && !this.requestedBy) {
-            return false;
-        }
+        this.updateMRUs();
+        this.doReportDownload();
     }
 
     validateChNumber() {
         let params = {};
-        params.chNumber = this.chNumber;
+        params.chnumber = this.chNumber;
         params.businessUnit = this.userData.businessUnit;
         this.chToNcRelationService.checkChIdentification(params).then( data => {
+            $log.info("validateChNumber data: ", data);
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (!data.success) {
+                    let warn = this.vari[0].CH_NUMBER_NOT_VALID;
+                    warn = warn.replace("%1%", this.chNumber);
+                    this.messageDialogBoxService.show(warn, this.enums.MESSAGE_DIALOG_BOX.OK);
                     this.chNumber = null;
-
-                    $( '#chNumber').focus();
                 }
             }
         });
@@ -63,11 +49,10 @@ class chToNcRelationController extends chReportsController {
 
     doReportDownload() {
         let params = {};
-        params.chNumber = this.chNumber;
+        params.chnumber = this.chNumber;
         params.businessUnit = this.userData.businessUnit;
-        params.includeGraphic = this.includeGraphic;
-        params.requestedBy = this.requestedBy;
-        params.showName = this.showName;
+        params.location = this.location;
+        params.showSql = this.showSql;
         this.dataService.getChToNcRelationReport(params).then( result => {
             var contentDispositionHeader = result.headers('Content-Disposition');
             var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
@@ -87,15 +72,15 @@ class chToNcRelationController extends chReportsController {
         }
     }
 
-    findLogin() {
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this, false, null);
+    findLocation() {
+        angular.element('#locationQuery').modal('show');
+        openLocationFindForm(this, { "moduleType": "CH" }, false);
     }
 
-    loginIdFindFormGridClickOK(rows) {
-        angular.element('#loginIdQuery').modal('hide');
+    locationFindFormGridClickOK(rows) {
+        angular.element('#locationQuery').modal('hide');
         if (rows && rows.length) {
-            this.requestedBy = row[0].loginId;
+            this.location = rows[0].locateCode;
         }
     }
 }

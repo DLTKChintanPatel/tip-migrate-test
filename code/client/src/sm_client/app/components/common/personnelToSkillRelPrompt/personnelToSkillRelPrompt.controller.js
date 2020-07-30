@@ -1,4 +1,4 @@
-// LINT_TAG B94322EC8C2C1E1D00AC7B43E5DB31A4FA07CA17F44F016EECDD43247F42D1B7
+// LINT_TAG D527A756EAE154176423D2A3E9551D7BF683C3F06487D7F49BCEDD61C3628451
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -6,138 +6,142 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 var parentScope = {};
 var currentScope = null;
 
-class PersonnelToSkillRelPrompt{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class PersonnelToSkillRelPrompt {
+    constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'personnelToSkillRelPrompt';
-        this.dataService = dataService
-        this.skillRelationListGridContainer = 'skillRelationListGridContainer'
+        this.dataService = dataService;
+        this.skillRelationListGridContainer = 'skillRelationListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
         currentScope = this;
     }
-    
-    initialize(){
+
+    initialize() {
+        $('#personnelToSkillRelationRelUpdatePrompt').find('.modal-content').resizable();
+        $('#personnelToSkillRelationRelUpdatePrompt').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#personnelToSkillRelationRelUpdatePrompt').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.skillRelationListGridConfig = this.getSkillRelationListGridConfig();
         this.skillRelationListGridData = [];
         this.findForm = {};
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    getSkillRelationListGridConfig(){
+    getSkillRelationListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getSkillRelationListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-        }
-        return gridConfig; 
+        };
+        return gridConfig;
     }
 
-    getSkillRelationListGridColumns(lang){
+    getSkillRelationListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'skillLevel',
-                caption: lang.SKILL_LEVEL,
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption":   lang.SKILL_LEVEL,
             },
             {
-                alignment: 'center',
-                dataField: 'skillReq',
-                caption: lang.SKILL_REQUIRED,
+                "alignment": 'center',
+                "dataField": 'skillReq',
+                "caption":   lang.SKILL_REQUIRED,
             },
             {
-                alignment: 'center',
-                dataField: 'skillDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'skillDesc',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'dateSkillObtained',
-                caption: lang.DATE_SKILL_OBTAINED,
-                dataType: 'date'
+                "alignment": 'center',
+                "dataField": 'dateSkillObtained',
+                "caption":   lang.DATE_SKILL_OBTAINED,
+                "dataType":  'date'
             },
             {
-                alignment: 'center',
-                dataField: 'dateSkillExpires',
-                dataType: 'date',
-                caption: lang.DATE_SKILL_EXPIRES,
+                "alignment": 'center',
+                "dataField": 'dateSkillExpires',
+                "dataType":  'date',
+                "caption":   lang.DATE_SKILL_EXPIRES,
             },
             {
-                alignment: 'center',
-                dataField: 'dateExtended',
-                dataType: 'date',
-                caption: lang.DATE_EXTENDED,
+                "alignment": 'center',
+                "dataField": 'dateExtended',
+                "dataType":  'date',
+                "caption":   lang.DATE_EXTENDED,
             },
             {
-                alignment: 'center',
-                dataField: 'reasonModified',
-                caption: lang.REASON_FOR_REVISION,
+                "alignment": 'center',
+                "dataField": 'reasonModified',
+                "caption":   lang.REASON_FOR_REVISION,
             },
             {
-                alignment: 'center',
-                dataField: 'testScore',
-                caption: lang.TEST_SCORE,
+                "alignment": 'center',
+                "dataField": 'testScore',
+                "caption":   lang.TEST_SCORE,
             },
             {
-                alignment: 'center',
-                dataField: 'dateTested',
-                dataType: 'date',
-                caption: lang.DATE_TESTED,
+                "alignment": 'center',
+                "dataField": 'dateTested',
+                "dataType":  'date',
+                "caption":   lang.DATE_TESTED,
             },
             {
-                alignment: 'center',
-                dataField: 'testResult',
-                caption: lang.TEST_RESULT,
+                "alignment": 'center',
+                "dataField": 'testResult',
+                "caption":   lang.TEST_RESULT,
             }
-        ]
+        ];
 
         return this.columns;
     }
 
-    updateRelation(){
-        if(this.updateType == "U"){
-            let params ={
-                businessUnit: currentScope.businessUnit,
-                pisn: currentScope.pisn,
-                loginid: currentScope.currentLoginId,
-                includeHistory: this.includeHistory,
-                newLoginId: currentScope.updatedLoginId
-            }
+    updateRelation() {
+        if (this.updateType == "U") {
+            let params = {
+                "businessUnit":   currentScope.businessUnit,
+                "pisn":           currentScope.pisn,
+                "loginid":        currentScope.currentLoginId,
+                "includeHistory": this.includeHistory,
+                "newLoginId":     currentScope.updatedLoginId
+            };
             this.dataService.updatePersonnelToSkillRealtionByPrompt(params).then(data =>{
-                if(data.data.message){
-                    this.warningMessageForPrompt = this.vari[0][data.data.message]? this.vari[0][data.data.message]: data.data.message;
+                if (data.data.message) {
+                    this.warningMessageForPrompt = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
                     angular.element("#warningMessageForPromptModal").modal("show");
+                } else {
+                    angular.element("#personnelToSkillRelationRelUpdatePrompt").modal("hide");
                 }
-                else{
-                    angular.element("#personnelToSkillRelationRelUpdatePrompt").modal("hide")
-                }
-            })
+            });
+        } else if (this.updateType == "D") {
+            angular.element("#personnelToSkillRelationRelUpdatePrompt").modal("hide");
         }
-        else if(this.updateType == "D"){
-            angular.element("#personnelToSkillRelationRelUpdatePrompt").modal("hide")
-        }
-
     }
 }
 
-export function showPersonnelToSkillRelPromptModal(pageScope, oldRecord, newRecord){
+export function showPersonnelToSkillRelPromptModal(pageScope, oldRecord, newRecord) {
     parentScope = pageScope;
 
-    if(oldRecord && newRecord){
+    if (oldRecord && newRecord) {
         currentScope.currentLoginId = oldRecord.loginid;
         currentScope.currentPersonnelId = oldRecord.personnelId;
         currentScope.updatedLoginId = newRecord.loginid;
@@ -145,25 +149,24 @@ export function showPersonnelToSkillRelPromptModal(pageScope, oldRecord, newReco
         currentScope.businessUnit = oldRecord.businessUnit;
         currentScope.pisn = oldRecord.pisn;
         currentScope.includeHistory = true;
-        if(oldRecord.loginid && oldRecord.businessUnit && oldRecord.pisn > 0){
+        if (oldRecord.loginid && oldRecord.businessUnit && oldRecord.pisn > 0) {
             let params = {
-                businessUnit: oldRecord.businessUnit,
-                loginId: oldRecord.loginid,
-                pisn: oldRecord.pisn
-            }
+                "businessUnit": oldRecord.businessUnit,
+                "loginId":      oldRecord.loginid,
+                "pisn":         oldRecord.pisn
+            };
             pageScope.dataService.getSkillLevelListByPersonnelAndLoginId(params).then(data =>{
-                if(data.data.message){
-                    currentScope.warningMessageForPrompt = parentScope.vari[0][data.data.message]? parentScope.vari[0][data.data.message]: data.data.message;
+                if (data.data.message) {
+                    currentScope.warningMessageForPrompt = parentScope.vari[0][data.data.message] ? parentScope.vari[0][data.data.message] : data.data.message;
                     angular.element("#warningMessageForPromptModal").modal("show");
-                }
-                else{
+                } else {
                     currentScope.skillRelationListGridData = data.data.skillRealtionList ? data.data.skillRealtionList : [];
-                    if(currentScope.skillRelationListGridData && currentScope.skillRelationListGridData.length > 0){
+                    if (currentScope.skillRelationListGridData && currentScope.skillRelationListGridData.length > 0) {
                         currentScope.updateType = "U";
                         angular.element("#personnelToSkillRelationRelUpdatePrompt").modal("show");
                     }
                 }
-            })
+            });
         }
     }
 }

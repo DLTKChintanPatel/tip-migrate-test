@@ -1,4 +1,4 @@
-// LINT_TAG 7C5C65B2AC51B1D256E0D576D6AABCE5B4123EF57B574D9C9B01902DAA699191
+// LINT_TAG 9CF960720E7F6649898C29E10E2C9E00BFF469C312F208991DA0D9FF601D7088
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -367,7 +367,7 @@ class WorkInstructionController extends ComponentController {
             "partNumber":        angular.copy( this.domain.workInstructions.header.partNumber ),
             "partRevision":      angular.copy( this.domain.workInstructions.header.partRevision ),
             "routingSequenceId": angular.copy( this.domain.workInstructions.header.routingSequenceId ),
-            "routingNumber":     angular.copy( this.domain.workInstructions.header.routingNumber )
+            "routeNumber":       angular.copy( this.domain.workInstructions.header.routingNumber )
         };
         this.queryData = [];
         this.dataObject = [];

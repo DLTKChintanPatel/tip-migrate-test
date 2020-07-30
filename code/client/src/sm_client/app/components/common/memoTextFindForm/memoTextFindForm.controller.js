@@ -1,4 +1,4 @@
-// LINT_TAG 54D932706C1385A08A767AB4AF173BF5FBC28DA1E5E2ECB8858882956FBA0AFA
+// LINT_TAG 42DCB8434EB9FAFA854D5F64277FFE7D932226A91E78B5321B212E7EA929D36F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -49,6 +49,19 @@ class MemoTextFindFormController {
     }
 
     initialize() {
+        let ids = [
+            '#memoTextQuery',
+            '#warningMessMemo'
+        ];
+        for (let id of ids) {
+            $(id).find('.modal-content').resizable({});
+            $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
+            $(id).on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
+        }
         this.memoTextListGridConfig = this.getMemoTextListGridConfig();
         this.memoTextListGridData = [];
         this.findForm = {};

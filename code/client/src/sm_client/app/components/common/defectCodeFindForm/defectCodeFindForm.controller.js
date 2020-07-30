@@ -1,4 +1,4 @@
-// LINT_TAG 7C3019B05AF102A750C26F01C487A40F1E79EF605DC124A28F0B6247E0C7163F
+// LINT_TAG 58291F2C88BE3E2A7FCE5BE1CB23B89E9217C36F13353BFF82192B3BE5F786BB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,6 +22,13 @@ class DefectCodeFindFormController {
     }
 
     initialize() {
+        $('#defectCodeFindForm').find('.modal-content').resizable({});
+        $('#defectCodeFindForm').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#defectCodeFindForm').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.defectCodeListGridData = [];
         this.findForm = {};
         this.isOKDisabled = false;

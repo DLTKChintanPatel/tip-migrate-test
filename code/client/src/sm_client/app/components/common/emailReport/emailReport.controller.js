@@ -1,3 +1,4 @@
+// LINT_TAG 759A2A8DF7299042B54DD5479F94692C37F031D363E4F97CF3420BF5AC671F9C
 'use strict';
 import $log from 'hlog';
 var parentScope = {};
@@ -15,6 +16,13 @@ class EmailReportController {
         this.vari = this.dataService.returnLanguage();
         this.emailData = {};
         controller = this;
+        $('#emailReport').find('.modal-content').resizable({});
+        $('#emailReport').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#emailReport').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
     }
 
     initialize() {
@@ -40,7 +48,7 @@ class EmailReportController {
     }
 
     validateEmails(string) {
-        var regex = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
+        var regex = /^([\w-.]+@([\w-]+\.)+[\w-]{2,4})?$/;
         var result = string.replace(/\s/g, "").split(/,|;/);
         for (var i = 0;i < result.length;i++) {
             if (!regex.test(result[i])) {

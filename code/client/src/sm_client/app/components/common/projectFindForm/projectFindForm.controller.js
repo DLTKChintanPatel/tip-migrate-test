@@ -1,4 +1,4 @@
-// LINT_TAG CD7E2C73C92F78D96430BD442636749BF4EBD34A65F279AAE4D774BCE47C8162
+// LINT_TAG 892EFC55F288659D268EBCB8851DDB7B17B09F5FBD91036F2F3F91530BC0DFD1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,6 +21,13 @@ class ProjectFindFormController {
     }
 
     initialize() {
+        $('#projectQuery').find('.modal-content').resizable();
+        $('#projectQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#projectQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.projectListGridConfig = this.getProjectListGridConfig();
         this.projectListGridData = [];
         this.findForm = {};

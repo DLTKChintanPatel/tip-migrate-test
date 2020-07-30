@@ -1,4 +1,4 @@
-// LINT_TAG C37ECD90DF8A32FCAA5A2A26CCC2C623FBB2A04EB3D47931BC2668BC3031426A
+// LINT_TAG 1CCD1AA2106538E34A69386AC73ADD157229D4EEB2E9AF3E34558D6D43B9B3F4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -65,6 +65,15 @@ class CopyMultiNcFormController {
 
         cmnf = this;
         //this.buildHeight();
+
+        $('#copyMultiNcModal').find('.modal-content').resizable({});
+        $('#copyMultiNcModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#copyMultiNcModal').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
+
         $log.info("CopyMultiNcFormController end of constructor");
     }
 

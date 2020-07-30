@@ -1,4 +1,4 @@
-// LINT_TAG 3CB9B38B41F1998B6B73E41D2613186E8F11D46360EE6FE2EC1964E482077386
+// LINT_TAG 16B4B5F1F1C2D9D2FBAAEA03ACA021FFC667BF99750BE9239B7600FF6644ED79
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -77,7 +77,7 @@ class ChTypeController extends ComponentController {
     }
 
     disableAdd() {
-        return this.domain.recordEdited || this.domain.relationDataEdited || !(this.userData.menuAccessMap.CAfrmCaType416 && this.userData.menuAccessMap.CAfrmCaType416.accessType == 'E') || this.domain.showHistory;
+        return this.domain.recordEdited || this.domain.relationDataEdited || !(this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E') || this.domain.showHistory;
     }
 
     disableDelete() {
@@ -270,6 +270,7 @@ class ChTypeController extends ComponentController {
             "chShowCcDesc":               "F",
             "chType":                     null,
             "chTypePk":                   null,
+            "chTypeKey":                  null,
             "combineWpWcTabs":            "F",
             "commentsMtsn":               0,
             "complaintValidate":          "O",

@@ -1,4 +1,4 @@
-// LINT_TAG 208BCD8F59576EE00B1244FEEC7B0D6D2B0F35A1FFED98A3CD929760A4A84046
+// LINT_TAG 4935B4C5FA9AC08CACD2811E876E104CFC31A616D671FC6830F7479DEEF1913A
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -312,7 +312,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     }
 
     canReProcessForAutomation() {
-        return (this.userData.businessUnitObj && this.userData.businessUnitObj.autoProcessRiSrcClose == 'T');
+        return (this.userData.businessUnitObj && (this.userData.businessUnitObj.autoProcessRiSkipClose == 'T' || this.userData.businessUnitObj.autoProcessRiCertClose == 'T' || this.userData.businessUnitObj.autoProcessRiSrcClose == 'T'));
     }
 
     reprocessForAutomation() {
@@ -341,6 +341,9 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                         for (let receiverNum in automatedReceivers) {
                             if (automatedReceivers[receiverNum] == "SKIP_LOT") {
                                 let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_SKIP_LOT + "\n";
+                                message += tempMsg;
+                            } else if (automatedReceivers[receiverNum] == "CERTIFIED_SUP_PART") {
+                                let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_CERTIFIED_SUP_PART + "\n";
                                 message += tempMsg;
                             } else {
                                 let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_MATCHING_SOURCE_INSPECTION.replace( "%2%", automatedReceivers[receiverNum] ) + "\n";

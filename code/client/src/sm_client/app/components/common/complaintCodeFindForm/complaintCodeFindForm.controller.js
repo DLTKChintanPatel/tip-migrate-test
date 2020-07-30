@@ -1,4 +1,4 @@
-// LINT_TAG 90E44C5D2E68E916F13691A036369079821E906BF3851FB4D8E4EFACF2CF236A
+// LINT_TAG C663904238E359833F86BB49EE0A855F3E38B14E66F1F28741F03616A39CDB3C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -28,6 +28,13 @@ class ComplaintCodeFindFormController {
     }
 
     initialize() {
+        $('#complaintQuery').find('.modal-content').resizable({});
+        $('#complaintQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#complaintQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.complaintListGridConfig = this.getComplaintListGridConfig();
         this.complaintListGridData = [];
         this.findForm = {};

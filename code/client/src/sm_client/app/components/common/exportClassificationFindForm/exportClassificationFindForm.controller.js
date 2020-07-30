@@ -1,4 +1,4 @@
-// LINT_TAG 78464A1763BDA57A8547EFF86171CE0CDA0E2EBF2AF13DF10AF0241894AEA31E
+// LINT_TAG 290CC364E13B3914BFD2BCDA5236A161871E9ACE4252C69AA95493D2AB6C4921
 
 'use strict';
 import $log from 'hlog';
@@ -18,6 +18,13 @@ class ExportClassificationFindFormController {
     }
 
     initialize() {
+        $('#exportClassificationQuery').find('.modal-content').resizable({});
+        $('#exportClassificationQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#exportClassificationQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.exportClassificationListGridData = [];
         this.findForm = {};
     }

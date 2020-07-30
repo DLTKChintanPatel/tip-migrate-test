@@ -1,4 +1,4 @@
-// LINT_TAG FE439BA12E03C494440248D3340FED5456CC8F5EBDD1353B553CE6F8CEE4FEC3
+// LINT_TAG 37529B458DFBCF9DE300965F6D2C8B14EC93D19605EE5D909FFBF4C60938C382
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,6 +24,13 @@ class CaStdTextsFindFormController {
     }
 
     initialize() {
+        $('#caStdTextsQuery').find('.modal-content').resizable({});
+        $('#caStdTextsQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#caStdTextsQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.caStdTextAttachmentSettings = {
             "isViewOnly":          true,
             "moduleType":          "G",

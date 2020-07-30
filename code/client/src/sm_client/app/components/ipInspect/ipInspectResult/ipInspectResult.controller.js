@@ -1,4 +1,4 @@
-// LINT_TAG CF9ED902EE7917FB1E5B000E1C11DA952105E9BB8C9831A1A21E5679B09EC1D9
+// LINT_TAG 9460C065E72425424FADCD78D94B05F9FA556F82880E087900F461B76F45E2AA
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -257,7 +257,7 @@ class IpInspectResultController extends IpInspectController {
             if (gridDoubleClick(e)) {
                 let rowData = e.data;
                 if (rowData && rowData.childNcsn) {
-                    self.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.childNcsn });
+                    self.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.childNcsn, "stateToReturn": this.$state.current.name });
                 }
             } else {
                 if ( e.key ) {
@@ -286,7 +286,7 @@ class IpInspectResultController extends IpInspectController {
             if (gridDoubleClick(e)) {
                 let rowData = e.data;
                 if (rowData && rowData.ncsn) {
-                    this.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn });
+                    this.$state.go("app.nonconformance.ncidentification", { "ncsn": rowData.ncsn, "stateToReturn": this.$state.current.name });
                 }
             }
         };
@@ -428,17 +428,20 @@ class IpInspectResultController extends IpInspectController {
             if (this.canEditIP()) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                 this.checkRecordLockStatus(this.inspectionData.ipRec.ipsn).then( data => {
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        angular.element('#warningMess').modal('show');
-                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                        this.warningMessage = this.generateRecordLockInfoMessage(data);
-                        angular.element('#warningMess').modal('show');
-                        //Only two fields are editable in screen
-                        this.domain.lockedByOther = true;
-                        this.setScreenViewOnly();
-                    } else {
-                        this.subscribeRecordLockUpdate(this.inspectionData.ipRec);
+                    if (!this.objectIsEmpty(data)) {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMess').modal('show');
+                        } else if ( data.isLocked && this.domain.lockedByOther) {
+                            //Only two fields are editable in screen
+                            this.setScreenViewOnly();
+                            if (data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMess').modal('show');
+                            }
+                        } else {
+                            this.subscribeRecordLockUpdate(this.inspectionData.ipRec);
+                        }
                     }
                 });
             }

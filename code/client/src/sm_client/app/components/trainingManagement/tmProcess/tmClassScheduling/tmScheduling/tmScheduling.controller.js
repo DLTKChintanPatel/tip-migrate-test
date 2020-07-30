@@ -1,4 +1,4 @@
-// LINT_TAG 710E922974AEE74BD843998A347D721100018947D9FC6652045995E39CFBFCFB
+// LINT_TAG 69A9623832E5C5E8E3A469A1696F40455485EADD64AF8759D798EBD719860B09
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -18,10 +18,6 @@ class TmSchedulingController extends TmClassSchedulingController {
         this.tmClassSchedulingListGridContainer = this.enums.TM_CLASS_SCHEDULING_LIST_GRID_CONTAINER;
         this.tmClassSchedulingListGenericName = this.enums.TM_SCHEDULING_LIST_GENERIC_NAME;
         this.tmClassSchedulingListData = [];
-        this.domain.deleteDisable = true;
-        this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = true;
-        this.domain.recordEdited = false;
         this.newRelation = false;
         this.selectedRelationKey = null;
         this.clickOkAction = null;
@@ -59,7 +55,7 @@ class TmSchedulingController extends TmClassSchedulingController {
     }
 
     loadData () {
-        this.gridcanedit = this.domain.currentSelectedRecord && !this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
+        this.gridcanedit = this.isClassScheduleEditAllowed();
         this.loadClassSchedulingList();
         this.tmClassSchedulingListGridConfig = this.tmClassSchedulingSetGridConfig( this );
     }
@@ -110,7 +106,9 @@ class TmSchedulingController extends TmClassSchedulingController {
                         } else {
                             container.append(`${""} `);
                         }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited)" ng-click="vm.openPersonnelIdFindFormModal(${options.rowIndex})"></i>`)(self.$scope));
+                        if (self.gridcanedit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited)" ng-click="vm.openPersonnelIdFindFormModal(${options.rowIndex})"></i>`)(self.$scope));
+                        }
                     };
                     col.editCellTemplate = (cellElement, cellInfo) => {
                         $("<div class='cell-findform-editbox'>")
@@ -121,7 +119,9 @@ class TmSchedulingController extends TmClassSchedulingController {
                                 },
                             })
                             .appendTo(cellElement);
-                        cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited )" ng-click="vm.openPersonnelIdFindFormModal(${cellInfo.rowIndex})"></i>`)(self.$scope));
+                        if (self.gridcanedit) {
+                            cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited )" ng-click="vm.openPersonnelIdFindFormModal(${cellInfo.rowIndex})"></i>`)(self.$scope));
+                        }
                     };
                 }
                 if ( col.dataField === 'attendance' ) {
@@ -339,7 +339,7 @@ class TmSchedulingController extends TmClassSchedulingController {
         dataGrid.selectRowsByIndexes( this.tmClassSchedulingListData.length - 1 );
     }
 
-    saveData () {
+    saveData() {
         if ( this.domain.recordEdited ) {
             let dataGrid = getGridInstance(this.tmClassSchedulingListGridContainer);
             dataGrid.byKey(this.selectedRelationKey).then(keyData => {
@@ -622,6 +622,10 @@ class TmSchedulingController extends TmClassSchedulingController {
             this.createNewRelation(selectedListRow[0]);
         }
         angular.element("#expiredSkillSearchQuery").modal("hide");
+    }
+
+    isClassScheduleEditAllowed() {
+        return !this.isScreenReadOnly() && this.userData.menuAccessMap.TMtsScheduling671 && this.userData.menuAccessMap.TMtsScheduling671.accessType === 'E';
     }
 }
 

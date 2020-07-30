@@ -1,4 +1,4 @@
-// LINT_TAG 282800D939361F2C23E8E24B1C1B077CC18CD2437D171B4A20EA997804248F9A
+// LINT_TAG D89AC046B2771775BA18BF26A3552AFC8D9FACC58F977189E035D4397E426252
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -296,16 +296,20 @@ class IpInspectIdentController extends IpInspectController {
                         if (this.canEditIP()) {
                             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                             this.checkRecordLockStatus(this.domain.inspectDetails.ipRec.ipsn).then( data => {
-                                if (data.message) {
-                                    this.warningMessage = this.getVariMessage(data.message);
-                                    angular.element('#warningMess').modal('show');
-                                } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                    angular.element('#warningMess').modal('show');
-                                    //Only two fields are editable in screen
-                                    this.setScreenViewOnly();
-                                } else {
-                                    this.subscribeRecordLockUpdate(this.domain.inspectDetails.ipRec);
+                                if (!this.objectIsEmpty(data)) {
+                                    if (data.message) {
+                                        this.warningMessage = this.getVariMessage(data.message);
+                                        angular.element('#warningMess').modal('show');
+                                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                                        //Only two fields are editable in screen
+                                        this.setScreenViewOnly();
+                                        if (data.lockedBy != this.userData.loginId) {
+                                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                            angular.element('#warningMess').modal('show');
+                                        }
+                                    } else {
+                                        this.subscribeRecordLockUpdate(this.domain.inspectDetails.ipRec);
+                                    }
                                 }
                             });
                         }

@@ -1,4 +1,4 @@
-// LINT_TAG 5ABED82B6C16BD9F343C56CACE73434B7784FABD9792424AA323E5E142F3200B
+// LINT_TAG DD5C9CB5646518E1E570679187E193900E0A80D93E9D40258E6C13234965816F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,6 +18,13 @@ class SourceCodeFindFormController {
     }
 
     initialize() {
+        $('#sourceCodeQuery').find('.modal-content').resizable();
+        $('#sourceCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#sourceCodeQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.sourceCodeListGridConfig = this.getSourceCodeListGridConfig();
         this.sourceCodeListGridData = [];
         this.findForm = {};

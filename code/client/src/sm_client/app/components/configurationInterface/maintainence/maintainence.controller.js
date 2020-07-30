@@ -1,4 +1,4 @@
-// LINT_TAG BAC02F5FDBD7C1847CE99ED530E177D1CBA8FA6BCE254DEEB6FE493FF54E472E
+// LINT_TAG 475FFB64BBE7E686A09E02F101877420F63857D5D178A8CFDB372093413BFC56
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -364,6 +364,17 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].ITEM_MASTER;
+                if (this.queryData.mrpType === "DELTEK" || this.queryData.mrpType === "TIPQA") {
+                    agent = {
+                        "grid": "altItem"
+                    };
+                    this.agentGrids.push(agent);
+                    this.agentParentGrids.push(agent);
+                    this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                    this.arrayOfGridColumns[agent.grid] = [];
+                    this.gridLabel[agent.grid] = this.vari[0].ALTERNATE_ITEM;
+                }
+
                 break;
             case "Inventory":
                 agent = {
@@ -866,6 +877,9 @@ class maintainenceController extends configurationInterface {
                 break;
             case "ItemMaster":
                 saveRequest.stgItemMasterData = toBeSavedOrUpdatedRows[0];
+                if (this.queryData.mrpType === "DELTEK" || this.queryData.mrpType === "TIPQA") {
+                    saveRequest.stgAltItemData = toBeSavedOrUpdatedRows[1];
+                }
                 break;
             case "Inventory":
                 saveRequest.stgSnTransactionsData = toBeSavedOrUpdatedRows[0];
@@ -1351,8 +1365,14 @@ class maintainenceController extends configurationInterface {
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgDepartmentsData ? agentGridData.stgDepartmentsData : [];
                 return this.agentMaintenanceGrid[this.agentGrids[0].grid];
             case "ItemMaster":
-                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgItemMasterData ? agentGridData.stgItemMasterData : [];
-                return this.agentMaintenanceGrid[this.agentGrids[0].grid];
+                if (parentGrid == 'itemMaster') {
+                    this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgItemMasterData || [];
+                    return this.agentMaintenanceGrid[this.agentGrids[0].grid];
+                } else if (parentGrid == 'altItem' && (this.queryData.mrpType === "DELTEK" || this.queryData.mrpType === "TIPQA")) {
+                    this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgAltItemData || [];
+                    return this.agentMaintenanceGrid[this.agentGrids[1].grid];
+                }
+                break;
             case "Personnel":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPersonnelData ? agentGridData.stgPersonnelData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPersonnelBumData ? agentGridData.stgPersonnelBumData : [];

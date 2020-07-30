@@ -1,4 +1,4 @@
-// LINT_TAG CC7E583B66AC8FE4E8618042444927BE8A01A3F4857EE6B148B852367CD5A0B3
+// LINT_TAG 2D7533C654A482C81EE29AE73A4EE5D8C38D5ECEB12BD0AF987E3D859A1F3E49
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -311,9 +311,38 @@ class AppController extends ComponentController {
 
         Layout.init();
 
+        this.modalShowBsHandler = function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        };
+
         this.mutationObserver = new MutationObserver((mutations) => {
             for (let mutation of mutations) {
-                if (mutation.type == 'attributes' && mutation.attributeName == 'class') {
+                if (mutation.type == 'childList') {
+                    for (let node of mutation.addedNodes) {
+                        if ($(node).hasClass('modal-content')) {
+                            console.log('resizable!');
+                            $('.modal-content').resizable({});
+                        }
+                        if ($(node).hasClass('modal-dialog')) {
+                            console.log('draggable!');
+                            $('.modal-dialog').draggable();
+                        }
+                        if ($(node).hasClass('modal') || $(node).hasClass('modal2') || $(node).hasClass('modal3')) {
+                            console.log('+show.bs.modal!');
+                            $('.modal-content').resizable({});
+                            $('.modal-dialog').draggable();
+                            $(node).on('show.bs.modal', this.modalShowBsHandler);
+                        }
+                    }
+                    for (let node of mutation.removedNodes) {
+                        if ($(node).hasClass('modal') || $(node).hasClass('modal2') || $(node).hasClass('modal3')) {
+                            console.log('-show.bs.modal!');
+                            $(node).unbind('show.bs.modal', this.modalShowBsHandler);
+                        }
+                    }
+                } else if (mutation.type == 'attributes' && mutation.attributeName == 'class') {
                     let target = $(mutation.target);
                     if (target.hasClass('invalid-number-format') || target.hasClass('invalid-number-range')) {
                         if (target.hasClass('invalid-number-format')) {
@@ -346,11 +375,47 @@ class AppController extends ComponentController {
             }
         });
 
+        // this.mutationObserver = new MutationObserver((mutations) => {
+        //     for (let mutation of mutations) {
+        //         if (mutation.type == 'attributes' && mutation.attributeName == 'class') {
+        //             let target = $(mutation.target);
+        //             if (target.hasClass('invalid-number-format') || target.hasClass('invalid-number-range')) {
+        //                 if (target.hasClass('invalid-number-format')) {
+        //                     this.warningMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
+        //                 } else {
+        //                     if (target.attr('min') !== undefined && target.attr('min') !== null && target.attr('min') !== '') {
+        //                         if (target.attr('max') !== undefined && target.attr('max') !== null && target.attr('max') !== '') {
+        //                             this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN_MAX.replace('%1%', target.attr('min')).replace('%2%', target.attr('max'));
+        //                         } else {
+        //                             this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN.replace('%1%', target.attr('min'));
+        //                         }
+        //                     } else if (target.attr('max') !== undefined && target.attr('max') !== null && target.attr('max') !== '') {
+        //                         this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MAX.replace('%1%', target.attr('max'));
+        //                     } else {
+        //                         this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE;
+        //                     }
+        //                 }
+        //                 angular.element("#warningMessageNumberValidation").modal("show");
+        //                 target.removeClass('invalid-number-format');
+        //                 target.removeClass('invalid-number-range');
+        //                 this.handleNumberValidation = () => {
+        //                     setTimeout(() => {
+        //                         target.focus();
+        //                     }, 0);
+        //                 };
+
+        //                 $scope.$apply();
+        //             }
+        //         }
+        //     }
+        // });
+
         $scope.$on('$destroy', () => {
             this.mutationObserver.disconnect();
         });
 
         this.mutationObserver.observe(document.documentElement || document.body, {
+            // "childList":             true,
             "childList":             false,
             "attributes":            true,
             "characterData":         false,

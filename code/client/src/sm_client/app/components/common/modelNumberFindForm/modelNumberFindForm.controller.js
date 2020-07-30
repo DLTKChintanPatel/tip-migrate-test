@@ -1,4 +1,4 @@
-// LINT_TAG 6D6A83EE680E88D462DF04192D1252101B7144AC7C2FE534F934F94E5179D6EC
+// LINT_TAG F9EC8023B63450ACB7996983141E1FD96C68A402FB1192E981418FFAA4F3B396
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,6 +17,13 @@ class ModelNumberFindFormController {
     }
 
     initialize() {
+        $('#modelNumberQuery').find('.modal-content').resizable({});
+        $('#modelNumberQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#modelNumberQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.modelNumberListGridConfig = this.getModelNumberListGridConfig();
         this.modelNumberListGridData = [];
         this.findForm = {};

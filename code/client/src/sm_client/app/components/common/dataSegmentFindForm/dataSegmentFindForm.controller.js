@@ -1,4 +1,4 @@
-// LINT_TAG 669CEF4B168E07F101C5BBAA1567F8E2B3EB4123C71D5375DBE65326650169AB
+// LINT_TAG 9CFC7334E0F1F22C419E9392C1502C3322966CBB9FF98EE860F0EE67CACC39E2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -54,6 +54,13 @@ class DataSegmentFindFormController {
     }
 
     setup() {
+        $('#dataSegmentQuery').find('.modal-content').resizable({});
+        $('#dataSegmentQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#dataSegmentQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.dataSegmentListGridData = [];
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.dataCaptureLevel = "";

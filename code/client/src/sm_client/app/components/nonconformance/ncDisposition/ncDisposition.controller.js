@@ -1,4 +1,4 @@
-// LINT_TAG 78C14B18F20D566CCB5B50FF0ABE4EA3961987458FA8EF4395449765A5F26EE
+// LINT_TAG 49671084832347A3FD51361F3737915DA2A68EE9B3B01027CBCA2DC0A47BF919
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3115,16 +3115,20 @@ class ncDispositionController extends NonconformanceController {
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
-                            angular.element('#warningMessNcDisp').modal('show');
-                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                            angular.element('#warningMessNcDisp').modal('show');
-                            this.setScreenViewOnly(false);
-                        } else {
-                            if (this.notificationService) {
-                                this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessNcDisp').modal('show');
+                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly(false);
+                                if (data.lockedBy != this.userData.loginId) {
+                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                    angular.element('#warningMessNcDisp').modal('show');
+                                }
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                }
                             }
                         }
                     });
@@ -4487,7 +4491,7 @@ class ncDispositionController extends NonconformanceController {
             if (this.ncRecord.ncsn) {
                 super.unlockNc(this.ncRecord.ncsn, true);
                 if (this.ncRecord) {
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                 }
             }
             this.timeout(() => {
@@ -4529,7 +4533,7 @@ class ncDispositionController extends NonconformanceController {
                     }
                     this.domain.lockedByOther = false;
                     if (this.ncRecord) {
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;
@@ -4550,7 +4554,7 @@ class ncDispositionController extends NonconformanceController {
                             this.saveData( true );
                             super.unlockNc(this.ncRecord.ncsn, true);
                             if (this.ncRecord) {
-                                this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                             }
                         }
                     }

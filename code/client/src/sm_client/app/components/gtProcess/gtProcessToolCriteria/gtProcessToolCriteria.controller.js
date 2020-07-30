@@ -1,4 +1,4 @@
-// LINT_TAG 217A34F8B4582DFFB81B6ED71FC2C47E16DE3FEB0AFFE42ADFF4FDDB6DE45E9C
+// LINT_TAG C070B4A6A9AC22FE2C398F3770D2E2CFD2D2B74E7EA9F229A6CE40FE6179E6C2
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -134,16 +134,20 @@ class GtProcessToolCriteriaController extends GtProcessController {
             if (!this.screenViewOnly) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                 this.checkRecordLockStatus(this.domain.gtSelectRow.gtsn).then( data => {
-                    if (data.message) {
-                        this.warningMessage = this.getVariMessage(data.message);
-                        angular.element('#gToolCriteriatWarn').modal('show');
-                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                        this.warningMessage = this.generateRecordLockInfoMessage(data);
-                        angular.element('#gToolCriteriatWarn').modal('show');
-                        //Set screen view only
-                        this.setScreenViewOnly();
-                    } else {
-                        this.subscribeRecordLockUpdate(this.domain.gtSelectRow);
+                    if (!this.objectIsEmpty(data)) {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#gToolCriteriatWarn').modal('show');
+                        } else if ( data.isLocked && this.domain.lockedByOther) {
+                            //Set screen view only
+                            this.setScreenViewOnly();
+                            if (data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#gToolCriteriatWarn').modal('show');
+                            }
+                        } else {
+                            this.subscribeRecordLockUpdate(this.domain.gtSelectRow);
+                        }
                     }
                 });
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 633DF7B492DE97C789C3A718A4608BB5EF4F4943915F7449621563D037F830AA
+// LINT_TAG 966E0AB89A64ED02B56B57924D6F6FA83CB5936EFC8E212C8F19A70720132489
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -14,10 +14,20 @@ class ZoomMemoFormController extends ComponentController {
         this.scope = $scope;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.initModal();
         let self = this;
         zmf = self;
     }
 
+    initModal() {
+        $('#zoomMemo').find('.modal-content').resizable();
+        $('#zoomMemo').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#zoomMemo').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
+    }
     setElement ( element, header ) {
         this.zoomElement = element;
         this.header = header;

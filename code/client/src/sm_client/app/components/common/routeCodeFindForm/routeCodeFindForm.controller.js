@@ -1,4 +1,4 @@
-// LINT_TAG 19A93AFDEFEB7C2C32E449487DBB47590D946DAE933F478E43F9EC3C6D17089A
+// LINT_TAG 76752E9031F34BCA4E4440BF535F55EAB30CA339F164D3E81BDE8F8E82D21A25
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,6 +22,13 @@ class RouteCodeFindFormController {
     }
 
     initialize() {
+        $('#routeCodeQuery').find('.modal-content').resizable();
+        $('#routeCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#routeCodeQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.routeCodeListGridConfig = this.getRouteCodeListGridConfig();
         this.routeCodeListGridData = [];
         this.routeCodeStepListGridConfig = this.getRouteCodeStepListGridConfig();

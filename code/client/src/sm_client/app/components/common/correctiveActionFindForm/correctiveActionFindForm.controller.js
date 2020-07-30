@@ -1,4 +1,4 @@
-// LINT_TAG 4A8E869B45683E0F8C4460E8D1B4BA325CCEAC203CFC990221D159720C6DE5BB
+// LINT_TAG FE8CF0135AECF3B2185E8F5888A3865E772EFF1B9A62A3E78B31B4E7958CC4DE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -32,6 +32,13 @@ class CorrectiveActionFindFormController {
     }
 
     initialize() {
+        $('#correctiveActionQuery').find('.modal-content').resizable({});
+        $('#correctiveActionQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#correctiveActionQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.correctiveActionListGridConfig = this.getCorrectiveActionListGridConfig();
         this.correctiveActionListGridData = [];
         this.findForm = {};

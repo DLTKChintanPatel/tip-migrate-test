@@ -1,4 +1,4 @@
-// LINT_TAG 6E513C5190FEE621B1D8500D7F7BC5D00A2EDD1B65439A52660C1E5DCF7B030D
+// LINT_TAG C7AF1DCAA08591E7246B9892470D6D3ED42FC1443E197942F9B9911F403ED667
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -113,6 +113,7 @@ class TmClassSchedulingController extends ComponentController {
     }
 
     createNewSegment() {
+        this.$state.go( "app.trainingmanagement.tmclassscheduling.tmclass", {},  { "reload": 'app.trainingmanagement.tmclassscheduling.tmclass' } );
         this.domain.createRecord();
         let record = {
             "businessUnit":                 this.userData.businessUnit,
@@ -132,7 +133,6 @@ class TmClassSchedulingController extends ComponentController {
             "RStatus":                      'A'
         };
         this.domain.currentSelectedRecord = record;
-        this.$state.go( "app.trainingmanagement.tmclassscheduling.tmclass", {},  { "reload": 'app.trainingmanagement.tmclassscheduling.tmclass' } );
     }
 
     triggerDelete() {

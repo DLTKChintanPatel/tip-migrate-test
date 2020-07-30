@@ -1,4 +1,4 @@
-// LINT_TAG D158ADF15899455B1D31D593EA49203D889EDC7E971C0594D75A433CF001C55E
+// LINT_TAG 1029D2F393977A7FBC2BDBCE10F7E7F87BDBA11E9E28681928256721C36B2FAC
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -9,7 +9,7 @@ import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldo
 
 class GTMasterCalibrationController extends GTMasterController {
     constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
-        super(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $compile, gttypedomain, messageDialogBoxService, notificationService);
+        super(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -332,16 +332,20 @@ class GTMasterCalibrationController extends GTMasterController {
                     if (!this.getIsStatusViewOnly()) {
                         //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                         this.checkRecordLockStatus(this.domain.gtMaster.toolNum).then(data => {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMessGTMasterIdentification').modal('show');
-                            } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
-                                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMessGTMasterIdentification').modal('show');
-                                this.setScreenViewOnly(false);
-                            } else {
-                                if (this.notificationService) {
-                                    this.notificationService.subscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
+                            if (!this.objectIsEmpty(data)) {
+                                if (data.message) {
+                                    this.warningMessage = this.getVariMessage(data.message);
+                                    angular.element('#warningMessGTMasterIdentification').modal('show');
+                                } else if (data.isLocked && this.domain.lockedByOther) {
+                                    this.setScreenViewOnly(false);
+                                    if (data.lockedBy != this.userData.loginId) {
+                                        this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                        angular.element('#warningMessGTMasterIdentification').modal('show');
+                                    }
+                                } else {
+                                    if (this.notificationService) {
+                                        this.notificationService.subscribe("GT" + this.domain.gtMaster.toolNum + this.userData.businessUnit, this);
+                                    }
                                 }
                             }
                         });

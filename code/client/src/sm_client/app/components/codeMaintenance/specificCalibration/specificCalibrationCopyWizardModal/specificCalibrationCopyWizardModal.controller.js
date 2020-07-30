@@ -1,4 +1,4 @@
-// LINT_TAG 57D9FA516BF1CE6B6C3B421DFE2F2E07C4CA75E69A645AC80D5499E3404B4CBA
+// LINT_TAG 70FD3A61B7DDB429E1B8A26BE7011CE8730CE57EB688ACDC58E6455DA1C437C1
 'use strict';
 import $log from 'hlog';
 
@@ -108,6 +108,10 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
             case this.screenNames.copyFrom:
                 this.visibleTabs.copyTo = false;
                 this.visibleTabs.result = false;
+                this.timeout(() => {
+                    let dataGrid = getGridInstance(this.specCalCopyWizListGridContainer);
+                    dataGrid.selectRows(dataGrid.getSelectedRowKeys(), false);
+                }, 300);
                 break;
             case this.screenNames.copyTo:
                 this.visibleTabs.result = false;
@@ -115,9 +119,9 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
             default:
                 break;
         }
-        if (screenName == this.screenNames.copyFrom) {
-            this.clearSelection();
-        }
+        // if (screenName == this.screenNames.copyFrom) {
+        //     this.clearSelection();
+        // }
         this.triggerTab(screenName);
     }
 
@@ -153,11 +157,29 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
     openNewHeader() {
         this.navNextToTab(this.screenNames.copyTo);
     }
+    loadExistingCrit() {
+        let params = {
+            "toolNum":      this.newHeaderToolNumber || '',
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.existingCriteriaList(params).then(result => result.data).then(data => {
+            if (data.message) {
+                let message = this.vari[0][data.message] || data.message;
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
 
-    openCopyCritResult() {
-        this.validateCritsForTool().then(() => {
-            this.navNextToTab(this.screenNames.result);
+            this.prevCritListGridData = data.criteriaList || [];
         });
+    }
+    openCopyCritResult() {
+        if (!this.newHeaderToolNumber) {
+            this.messageDialogBoxService.show(this.vari[0].MISSING_ASSET_NUMBER_IN_HEADER_INFORMARTION, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.loadExistingCrit();
+            this.validateCritsForTool().then(() => {
+                this.navNextToTab(this.screenNames.result);
+            });
+        }
     }
 
     createCritFromWizard() {
@@ -209,15 +231,14 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
         let deferred = $.Deferred();
         this.messageDialogBoxService.show(this.vari[0].SAVE_CURRENT_SESSION_HIST, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                let items = this.selectedCritFromList.filter(x => x.validCrit == 'T');
-                this.prevCritListGridData.push(...items);
-            }
-
-            this.saveSelectedCritCodes().done(() => {
+                this.saveSelectedCritCodes().done(() => {
+                    deferred.resolve();
+                }).fail(() => {
+                    deferred.reject();
+                });
+            } else {
                 deferred.resolve();
-            }).fail(() => {
-                deferred.reject();
-            });
+            }
         });
 
         return deferred.promise();
@@ -305,6 +326,10 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
+            if (this.critListGridData && this.critListGridData.length > 0) {
+                e.component.selectRowsByIndexes(0);
+                this.selectedCritFromList = e.component.getSelectedRowsData();
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -536,6 +561,14 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
         });
 
         return deferred.promise();
+    }
+
+    confirmCancelWithoutSaving() {
+        this.messageDialogBoxService.show(this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.hideCopyWizardModal();
+            }
+        });
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 66C27AE3A36320ECB3F6D1C8CB5BDC6D708385AD291CA87851D68E362CC51FD6
+// LINT_TAG 443120D985E7C6412674AF1799C2C5985C08CB49B95B5F7B17B4DA0C159B0B84
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,6 +17,13 @@ class SecurityGroupFindFormController {
     }
 
     initialize() {
+        $('#securityGroupQuery').find('.modal-content').resizable();
+        $('#securityGroupQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#securityGroupQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.securityGroupFindFormGridConfig = this.getSecurityGroupFindFormGridConfig();
         this.securityGroupFindFormGridData = [];
         this.findForm = {};

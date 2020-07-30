@@ -1,4 +1,4 @@
-// LINT_TAG 751621D50427F4B4FC305E2DB4D78A9A3252F2641F6CB8AAE2901EA508D76757
+// LINT_TAG 215B4439863A1FDEDEAA7451F1D3FECFA650345A84F53084416643EFF35DB042
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -24,8 +24,9 @@ let caTaskPlan = angular.module('caTaskPlan', [
             .state('app.correctiveaction.cataskplan', {
                 "url":    '/cataskplan',
                 "params": {
-                    "currentLetter": null,
-                    "fromState":     null
+                    "currentLetter":  null,
+                    "fromState":      null,
+                    "screenReadOnly": null
                 },
                 "template": '<cataskplan></cataskplan>'
             });

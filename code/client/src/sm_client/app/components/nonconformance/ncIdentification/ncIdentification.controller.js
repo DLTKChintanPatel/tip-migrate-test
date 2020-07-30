@@ -1,4 +1,4 @@
-// LINT_TAG 72ADF7CA9FFB5A5CBA9ACEFD615A5B2C661DF37D6249951EC10DF68C5C3D174A
+// LINT_TAG B245618DA524CD8D6269AD622CD4C0FCA7C2DA30936270BC94DD6DB90AC4BBA8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2189,19 +2189,30 @@ class NcIdentificationController extends NonconformanceController {
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.setAccess();
                 this.enableDisableFields();
+                // TWJ-576
+                for (let i = 0; i < this.criticalView.length; i++) {
+                    if (this.criticalView[i].id == "dueDate") {
+                        this.criticalView[i].isReadOnly = this.isDueDateReadOnly();
+                        break;
+                    }
+                }
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
-                            angular.element('#warningMessNcIdent').modal('show');
-                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                            angular.element('#warningMessNcIdent').modal('show');
-                            this.setScreenViewOnly(false);
-                        } else {
-                            if (this.notificationService) {
-                                this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessNcIdent').modal('show');
+                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly(false);
+                                if (data.lockedBy != this.userData.loginId) {
+                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                    angular.element('#warningMessNcIdent').modal('show');
+                                }
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                }
                             }
                         }
                     });
@@ -2782,6 +2793,7 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncRecNum",
             "ngChangeEventName":       "receiverModified",
+            "ngBlurEventName":         "lookUpReceiver",
             "ngClickEventName":        "openNcReceiverFindForm",
             "ngClickEvent2Name":       "openAssociatedReceiverModal",
             "maxlength":               50,
@@ -4826,7 +4838,7 @@ class NcIdentificationController extends NonconformanceController {
             if (this.ncRecord.ncsn) {
                 super.unlockNc(this.ncRecord.ncsn, true);
                 if (this.ncRecord) {
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                 }
             }
             this.timeout(() => {
@@ -4872,7 +4884,7 @@ class NcIdentificationController extends NonconformanceController {
                     }
                     this.domain.lockedByOther = false;
                     if (this.ncRecord) {
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;
@@ -4887,7 +4899,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.saveNcDataToDb(true);
                         super.unlockNc(this.ncRecord.ncsn, true);
                         if (this.ncRecord) {
-                            this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                            this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                         }
                     }
                     doLogout = false;
@@ -5004,12 +5016,54 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.planner = selectedRow.planner;
             this.ncRecord.ncPnDesc = selectedRow.partDesc;
             this.ncRecord.customerNumber = selectedRow.customerNumber;
+            this.updateSiteCode();
             this.loadPartNumberDetails(this.ncRecord.ncPn);
             this.dataModified();
         } else {
             this.addNewAssociatedReceivers(selectedRow);
         }
     }
+
+    lookUpReceiver () {
+        if (this.ncRecord && this.ncRecord.ncRecNum) {
+            let params = {
+                "receiverNumber":  this.ncRecord.ncRecNum,
+                "businessUnit":    this.ncRecord.businessUnit || this.userData.businessUnit,
+                "isNotTraceble":   false,
+                "isSerialized":    false,
+                "isLotControlled": false
+            };
+
+            this.dataService.findReceiverList( params ).then( data =>{
+                if ( data.data.message ) {
+                    this.warningMessage = data.data.message;
+                    angular.element( '#warningMessNcIdent' ).modal( 'show' );
+                } else {
+                    let receiverData = data.data.receiverList ? data.data.receiverList[0] : {};
+                    this.ncRecord.ncRecNum = receiverData.receiverNum;
+                    this.ncRecord.ncLotQty = receiverData.lotQty;
+                    this.ncRecord.ncPn = receiverData.partNumber;
+                    this.ncRecord.ncPnRev = receiverData.partRevision;
+                    this.ncRecord.ncLn = receiverData.lineNumber;
+                    this.ncRecord.ncPo = receiverData.poNumber ? receiverData.poNumber.toUpperCase() : receiverData.poNumber;
+                    this.ncRecord.releaseNum = receiverData.releaseNum;
+                    this.ncRecord.ncProject = receiverData.wdsProject;
+                    this.ncRecord.ncCommodity = receiverData.commRefNum;
+                    this.ncRecord.ncSupplier = receiverData.supplier;
+                    this.ncRecord.siteCode = receiverData.siteCode;
+                    this.ncRecord.ncModelNumber = receiverData.modelNumber;
+                    this.ncRecord.ncPartCriticality = receiverData.partCriticalityCode;
+                    this.ncRecord.ncBuyer = receiverData.partBuyer;
+                    this.ncRecord.planner = receiverData.planner;
+                    this.ncRecord.ncPnDesc = receiverData.partDesc;
+                    this.ncRecord.customerNumber = receiverData.customerNumber;
+                    this.updateSiteCode();
+                    this.loadPartNumberDetails(this.ncRecord.ncPn);
+                }
+            } );
+        }
+    }
+
     //loginId find form
     //3 separate buttons open the same find form.
     //setting a value to determine which button is pressed
@@ -6930,12 +6984,12 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     isDueDateReadOnly() {
-        if (this.domain.ncData && this.ncType) {
-            if (this.ncType.editDateDueWoReverse == "F" && this.domain.ncData.ncStatus != "NEW" && this.domain.ncData.ncStatus != "SPR" && this.domain.ncData.ncStatus != "WPD") {
+        if (this.ncRecord && this.ncType) {
+            if (this.ncType.editDateDueWoReverse == "F" && this.ncRecord.ncStatus != "NEW" && this.ncRecord.ncStatus != "SPR" && this.ncRecord.ncStatus != "WPD") {
                 return true;
-            } else if (this.ncType.editDateDueWoReverse == "T" && this.domain.ncData.ncStatus != "CLS" && this.ncPwAdmin.alwEditWoRev == "F") {
+            } else if (this.ncType.editDateDueWoReverse == "T" && this.ncRecord.ncStatus != "CLS" && this.ncRecord.ncStatus != "NEW" && this.ncPwAdmin.alwEditWoRev == "F") {
                 return true;
-            } else if (this.ncType.editDateDueWoReverse == "T" && this.domain.ncData.ncStatus == "CLS" && this.ncPwAdmin.alwEditWoRevCls == "F") {
+            } else if (this.ncType.editDateDueWoReverse == "T" && this.ncRecord.ncStatus == "CLS" && this.ncPwAdmin.alwEditWoRevCls == "F") {
                 return true;
             } else {
                 return false;

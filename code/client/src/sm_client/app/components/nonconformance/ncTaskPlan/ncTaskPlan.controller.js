@@ -1,4 +1,4 @@
-// LINT_TAG 11FCDC6C0FB3A54CF2A200ACE95A40CD77E39474EFA76190B1E9A6A632FDD403
+// LINT_TAG F878EB13306DDC7F542D6E675E0C37F04834976C7AD46C75913C2A88BEB63D1E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1393,7 +1393,7 @@ class NcTaskPlanController extends NonconformanceController {
                 }
                 this.domain.lockedByOther = false;
                 if (this.ncRecord) {
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -1410,7 +1410,7 @@ class NcTaskPlanController extends NonconformanceController {
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
                     if (this.ncRecord) {
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     this.saveTaskPlans( true, true );
                 }

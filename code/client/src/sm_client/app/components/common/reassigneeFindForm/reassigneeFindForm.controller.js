@@ -1,4 +1,4 @@
-// LINT_TAG EF14E5403550D5A1EB07B206769FC43E9E085777DCA32AF14E95E70232347573
+// LINT_TAG F74FC82BF5DF00A16948A4A523FF748D620FD84722CC6104476D0076EEE867DB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -39,6 +39,13 @@ class ReassigneeFindFormController {
     }
 
     initialize() {
+        $('#reassignModel').find('.modal-content').resizable();
+        $('#reassignModel').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#reassignModel').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.assigneeListGridConfig = this.getAssigneeListGridConfig();
         this.loginIdMRUValues = this.dataService.getMRUList("loginIdMRU");
         this.approvalGroupMRUValues = this.dataService.getMRUList("approvalGroupMRU");

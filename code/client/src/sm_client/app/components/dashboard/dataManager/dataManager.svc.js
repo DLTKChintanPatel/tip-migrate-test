@@ -1,4 +1,4 @@
-// LINT_TAG 8C3E177BCF61D377E11DFE0A45D64B95695A4A12FCF452FB8FFE1B10A85D1463
+// LINT_TAG 451128DA2865BC488C6E93C816DEC61DE415B803BCD0292EE767EED9094BEB3C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -85,6 +85,10 @@ class DataManagerService {
 
     getColumnListForFreeForm(params) {
         return this.dataservice.getColumnListForFreeForm(params);
+    }
+
+    getDefaultEmailTemplate(params) {
+        return this.dataservice.getDefaultDashboardEmailTemplate(params).then(result => result.data);
     }
 
     static factory(dataService) {

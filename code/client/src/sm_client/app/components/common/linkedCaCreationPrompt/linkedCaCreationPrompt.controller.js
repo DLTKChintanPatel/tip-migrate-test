@@ -1,4 +1,4 @@
-// LINT_TAG B6B02518C2480FBC78D5D360A36E4875BACB2C49B8635B54CC4D4C87A161755B
+// LINT_TAG 4C89D7B6A927FA2A61653C8187DCE5897ECDD237FD3DDD67E2375AF8D2B2BDB7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,6 +19,20 @@ class LinkedCaCreationPromptController {
         this.caTypeGridContainerLinkedCa = 'caTypeGridContainerLinkedCa';
         this.letterDataGridContainer = 'letterDataGridContainer';
         componentScope = this;
+        let ids = [
+            '#caTypeModal',
+            '#warningMessLinedCaCreate',
+            '#letterSelectForCa'
+        ];
+        for (let id of ids) {
+            $(id).find('.modal-content').resizable({});
+            $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
+            $(id).on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
+        }
     }
 
     setup( params ) {

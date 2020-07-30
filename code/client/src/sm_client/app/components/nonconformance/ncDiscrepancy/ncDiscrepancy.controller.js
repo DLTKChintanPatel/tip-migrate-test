@@ -1,4 +1,4 @@
-// LINT_TAG 15BE0029EE4987EC7880B4BA6533459FE96917D0BD8BD208D859F27D08C79C38
+// LINT_TAG F3068D5B8C64680654B4235A90279181C3F89ABE12FBD7C12F4BE8E7DBAE6DFA
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -17,6 +17,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.ncScope = $scope;
         this.$compile = $compile;
         this.ncDiscrepancyService = ncDiscrepancyService;
+        this.domain.stateToReturn =  this.domain.stateToReturn ? this.domain.stateToReturn : $stateParams.stateToReturn;
         if ( this.domain.getSiStateData() ) {
             this.siState = this.domain.getSiStateData();
         } else {
@@ -510,16 +511,17 @@ class ncDiscrepancyController extends NonconformanceController {
             },
 
             {
-                "id":              "lineQty",
-                "elementType":     "number",
-                "displayLabelID":  "QUANTITY",
-                "isVisible":       true,
-                "isReadOnly":      true,
-                "dataSourceName":  "ncLineItem",
-                "bindValue":       "lineQty",
-                "drawRedBorder":   false,
-                "numMinValue":     0,
-                "ngBlurEventName": "limitByNCQty",
+                "id":                "lineQty",
+                "elementType":       "number",
+                "displayLabelID":    "QUANTITY",
+                "isVisible":         true,
+                "isReadOnly":        true,
+                "dataSourceName":    "ncLineItem",
+                "bindValue":         "lineQty",
+                "drawRedBorder":     false,
+                "numMinValue":       0,
+                "ngBlurEventName":   "limitByNCQty",
+                "ngChangeEventName": "dataModified"
             },
             {
                 "id":                      "defectQty",
@@ -562,7 +564,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 "isReadOnly":              false,
                 "dataSourceName":          "ncLineItem",
                 "bindValue":               "defectLocation",
-                "ngChangeEventName":       "loadDefectCodeBasedOnDefLocation",
+                "ngChangeEventName":       "defectLocationChanged",
                 "dropdownselection":       "ncDefectLocations",
                 "drawRedBorder":           false,
                 "isLockIconVisible":       true,
@@ -598,7 +600,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 //"inputBindValue":    "processCodeDescription",
                 "codePropertyName":        "processCode",
                 "descriptionPropertyName": "processDesc",
-                "ngChangeEventName":       "loadDefectCodeBasedOnProc",
+                "ngChangeEventName":       "processCodeChanged",
                 "drawRedBorder":           false
             },
             {
@@ -2734,16 +2736,20 @@ class ncDiscrepancyController extends NonconformanceController {
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
-                            angular.element('#warningMessNcDiscrep').modal('show');
-                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                            angular.element('#warningMessNcDiscrep').modal('show');
-                            this.setScreenViewOnly(false);
-                        } else {
-                            if (this.notificationService) {
-                                this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessNcDiscrep').modal('show');
+                            } else if (data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly(false);
+                                if (data.lockedBy != this.userData.loginId) {
+                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                    angular.element('#warningMessNcDiscrep').modal('show');
+                                }
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                }
                             }
                         }
                     });
@@ -3308,7 +3314,7 @@ class ncDiscrepancyController extends NonconformanceController {
             if (this.ncRecord.ncsn) {
                 super.unlockNc(this.ncRecord.ncsn, true);
                 if (this.ncRecord) {
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                 }
             }
             this.timeout(() => {
@@ -3346,7 +3352,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                     this.domain.lockedByOther = false;
                     if (this.ncRecord) {
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;
@@ -3366,7 +3372,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.saveData( true );
                         super.unlockNc(this.ncRecord.ncsn, true);
                         if (this.ncRecord) {
-                            this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                            this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                         }
                     }
                     doLogout = false;
@@ -4802,6 +4808,16 @@ class ncDiscrepancyController extends NonconformanceController {
         }
 
         return false;
+    }
+
+    defectLocationChanged() {
+        this.loadDefectCodeBasedOnDefLocation();
+        this.dataModified();
+    }
+
+    processCodeChanged() {
+        this.loadDefectCodeBasedOnProc();
+        this.dataModified();
     }
 }
 

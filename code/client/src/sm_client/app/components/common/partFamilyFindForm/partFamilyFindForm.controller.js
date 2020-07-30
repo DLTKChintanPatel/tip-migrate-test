@@ -1,4 +1,4 @@
-// LINT_TAG 21DD69999FBEEFADB6F1B699EB9E6FB46655D136D8F84BDACFD433ABDA8B6BAC
+// LINT_TAG 10DB6A5D401D467462CDDD288749414BF78B884AD236070221C736A066D5BA4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -28,6 +28,7 @@ class PartFamilyFindFormController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         pfff = this;
         this.initialize();
+        this.initModal();
     }
 
     setup() {
@@ -35,6 +36,16 @@ class PartFamilyFindFormController extends ComponentController {
         this.partFamilyGridData = [];
         this.findForm = {};
         this.isOKDisabled = true;
+    }
+
+    initModal() {
+        $('#partFamilyQuery').find('.modal-content').resizable();
+        $('#partFamilyQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#partFamilyQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
     }
 
     isNullOrEmpty(field) {

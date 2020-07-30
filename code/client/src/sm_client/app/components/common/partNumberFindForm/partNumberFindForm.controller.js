@@ -1,4 +1,4 @@
-// LINT_TAG 1526E1B2E8457AEBDDAFAA8EA2EA4068BCCC0BF0723A9199501E388632756F55
+// LINT_TAG AB780C0D18D4F30FCCE8D840AA6AA905921ADA300CD20FFAA7C35A959935E9B0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -60,6 +60,19 @@ class PartNumberFindFormController {
     }
 
     initialize() {
+        let ids = [
+            '#partNumberQuery',
+            '#partNumberQueryPrevent',
+        ];
+        for (let id of ids) {
+            $(id).find('.modal-content').resizable();
+            $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
+            $(id).on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
+        }
         this.partNumberQueryListGridData = [];
         this.findForm = {};
         this.isOKDisabled = false;
@@ -112,7 +125,7 @@ class PartNumberFindFormController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
-        gridConfig.height = 320;
+        //  gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
@@ -138,6 +151,10 @@ class PartNumberFindFormController {
             }
         };
         return gridConfig;
+    }
+
+    onResize(event) {
+        event.target.innerWidth;
     }
 
     getPartNumberListGridColumns ( lang ) {

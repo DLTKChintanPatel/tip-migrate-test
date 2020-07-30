@@ -1,4 +1,4 @@
-// LINT_TAG DF038B05BBF2D5F2A6560506185833B71DCC10BA6E4D0F2F7DE676FA24A4B61D
+// LINT_TAG 1A452ABDAD2AAB3799FE989CF5CF1069927F62CCE71EF250EAEF182728E93389
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -72,6 +72,8 @@ class ComplaintHandlingController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+
+        this.processParams = {};
 
         this.domain.isShopFloorCh = ($state.current.name.includes('shopfloorexecution'));
         // for standalone this should always be true, from external need to set according to their rules
@@ -315,7 +317,7 @@ class ComplaintHandlingController extends ComponentController {
             };
 
             this.dataService.unlockCh(params, cleanup);
-            this.domain.lockedChsn = 0;
+            this.updateLockStatus(0, false);
         }
     }
 
@@ -328,18 +330,34 @@ class ComplaintHandlingController extends ComponentController {
         let self = this;
         return this.dataService.complaintHandlingLock(params).then( result => {
             $log.info("lockCh result: ", result);
-            if ( result.data && result.data && result.data.lockStatus ) {
+            if ( result && result.data && result.data.lockStatus ) {
                 self.domain.recordLockStatusMessage = self.generateRecordLockInfoMessage(result.data.lockStatus);
                 if ( result.data && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == self.userData.loginId) {
-                    self.domain.lockedByOther = false;
-                    self.domain.lockedChsn = chsn;
-                    self.setReassignButton();
+                    if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                        return self.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return self.updateRecordLockWithNewSession("CH", chsn).then(() => {
+                                    self.setReassignButton();
+                                    return result.data.lockStatus;
+                                });
+                            } else {
+                                self.updateLockStatus(0, true);
+                                self.setReassignButton();
+                            }
+                            result.data.lockStatus;
+                        });
+                    } else {
+                        self.updateLockStatus(chsn, false);
+                        self.setReassignButton();
+                    }
                 } else {
-                    self.domain.lockedByOther = true;
+                    self.updateLockStatus(0, true);
                     self.setReassignButton();
                 }
+                return result.data.lockStatus;
             }
-            return self.domain.lockedByOther;
+
+            return null;
         });
     }
 
@@ -353,20 +371,34 @@ class ComplaintHandlingController extends ComponentController {
             "moduleCode":   "CH"
         };
         return this.dataService.recordLockStatus(params).then( result => {
-            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = true;
-            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = false;
-                this.domain.lockedChsn = chsn;
-            } else {
-                this.domain.recordLockStatusMessage = '';
-                this.domain.lockedByOther = false;
-                this.domain.lockedChsn = 0;
+            if (result && result.data) {
+                if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    this.updateLockStatus(0, true);
+                } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    if (result.data.lockedInOtherSession === 'T') {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("CH", chsn).then(() => {
+                                    return result.data;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                            return result.data;
+                        });
+                    } else {
+                        this.updateLockStatus(chsn, false);
+                    }
+                } else {
+                    this.domain.recordLockStatusMessage = '';
+                    this.updateLockStatus(0, false);
+                }
+                this.setReassignButton();
+                return result.data;
             }
-            this.setReassignButton();
-            return result.data;
+            return null;
         });
     }
 
@@ -378,8 +410,19 @@ class ComplaintHandlingController extends ComponentController {
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
-            this.domain.lockedByOther = false;
             this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "CH", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => {
+                    this.updateLockStatus(data.lockSn, false);
+                },
+                "handleLockInOtherSession": () => {
+                    this.setScreenViewOnly(true);
+                    this.updateLockStatus(0, true);
+                },
+                "onClickOkInPrompt": () => this.resetEditFlags()
+            });
         } else {
             this.domain.lockedByOther = false;
         }
@@ -401,8 +444,173 @@ class ComplaintHandlingController extends ComponentController {
         return this.dataService.saveAndCleanupCh(request, cleanup);
     }
 
+    changeReportOption() {
+        if (this.processParams.reportOption == 'listOfAllCh') {
+            this.processParams.printAttach = false;
+        }
+    }
+
+    typeGetProcessKey(type) {
+        let key = this.domain.typeMap.get(type);
+        if (!key) {
+            key = "ALL";
+        }
+        return key;
+    }
+
+    checkProcessSelected() {
+        let tkey = null;
+        let invalid = [];
+        if ( this.domain.selectedRows && this.domain.selectedRows.length ) {
+            this.domain.rowCount = this.domain.selectedRows.length;
+            for (let i = 0; i < this.domain.rowCount; i++) {
+                let rowKey = this.typeGetProcessKey(this.domain.selectedRows[i].chType);
+                if (!tkey) {
+                    tkey = rowKey;
+                }
+                if (tkey != rowKey) {
+                    invalid.push(this.domain.selectedRows[i].chType);
+                }
+            }
+        } else {
+            this.domain.rowCount = 0;
+        }
+        return invalid;
+    }
+
     processReport() {
-        angular.element('#processReport').modal('show');
+        this.processParams = {};
+        if ( !this.domain.keyMap || this.domain.keyMap.size == 0 ) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getChTypeReportLists(params).then( result => {
+                $log.info("getChTypeReportLists result: ", result);
+                let data = result.data;
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    $log.info("data: ", data);
+                    let keylist = data.keylist;
+                    this.domain.keyMap = new Map();
+                    for (let i = 0; i < keylist.length; i++) {
+                        this.domain.keyMap.set(keylist[i].left, keylist[i].right);
+                    }
+                    this.domain.keyMap.set("ALL", data.alllist);
+
+                    let typelist = data.typelist;
+                    this.domain.typeMap = new Map();
+                    for (let i = 0; i < typelist.length; i++) {
+                        this.domain.typeMap.set(typelist[i].left, typelist[i].right);
+                    }
+
+                    this.prepProcessDialog();
+                }
+            });
+        } else {
+            this.prepProcessDialog();
+        }
+    }
+
+    prepProcessDialog() {
+        // check selected
+        let invalid = this.checkProcessSelected();
+        if ( invalid.length ) {
+            let message = this.vari[0].CH_TYPE_LIMITS_WHICH_CH_REPORT_TYPES;
+            message = message.replace("%1%", invalid.join(", "));
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            if (this.domain.rowCount == 1) {
+                this.processParams.reportOption = "selectedCh";
+            }
+            if (this.domain.rowCount > 1) {
+                this.processParams.reportOption = "allSelected";
+            }
+            if ( this.domain.selectedRows && this.domain.selectedRows.length ) {
+                this.domain.typeReportList = this.domain.keyMap.get(this.typeGetProcessKey(this.domain.selectedRows[0].chType));
+            } else {
+                this.domain.typeReportList = this.domain.keyMap.get("ALL");
+            }
+            angular.element('#processReport').modal('show');
+        }
+    }
+
+    canPrintProcess() {
+        let retval = false;
+        if (this.processParams.reportOption) {
+            if (this.processParams.reportOption == 'listOfAllCh') {
+                retval = true;
+            }
+            if (this.processParams.reportType) {
+                retval = true;
+            }
+        }
+        return retval;
+    }
+
+    printProcessReport() {
+        //validate
+        let failSet = new Set();
+        this.processParams.chList = [];
+        switch (this.processParams.reportOption) {
+            case "selectedCh":
+                {
+                    let rec = this.domain.selectedRows[0];
+                    this.processParams.chList.push(rec.chsn);
+                }
+                this.getProcessReport();
+                break;
+            case "allSelected":
+                for (let i = 0; i < this.domain.selectedRows.length; i++) {
+                    let rec = this.domain.selectedRows[i];
+                    this.processParams.chList.push(rec.chsn);
+                }
+                this.getProcessReport();
+                break;
+            case "allInQuery":
+                for (let i = 0; i < this.domain.chResults.length; i++) {
+                    let rec = this.domain.chResults[i];
+                    this.processParams.chList.push(rec.chsn);
+
+                    let key = this.typeGetProcessKey(rec.chType);
+                    let list = this.domain.keyMap.get(key);
+                    if (list.indexOf(this.processParams.reportType) < 0) {
+                        failSet.add(rec.chType);
+                    }
+                }
+                if (set.size) {
+                    let seta = failset.keys();
+                    let warningMessage = this.vari[0].this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    warningMessage = warning.Message.replace("%1%", seta.join());
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.getProcessReport();
+                }
+                break;
+            default:
+                for (let i = 0; i < this.domain.chResults.length; i++) {
+                    let rec = this.domain.chResults[i];
+                    this.processParams.chList.push(rec.chsn);
+                }
+                this.getProcessReport();
+                break;
+        }
+        angular.element('#processReport').modal('hide');
+    }
+
+    getProcessReport() {
+        this.processParams.businessUnit = this.userData.businessUnit;
+        this.dataService.getChProcessReport(this.processParams).then( result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+        });
     }
 
     downloadReport() {
@@ -619,6 +827,11 @@ class ComplaintHandlingController extends ComponentController {
         return this.isEditingRecord();
     }
 
+    resetEditFlags() {
+        this.domain.isChUpdating = false;
+        this.domain.isChCreating = false;
+    }
+
     cancelChanges() {
         if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
             this.domain.isChUpdating = false;
@@ -627,7 +840,6 @@ class ComplaintHandlingController extends ComponentController {
             if (this.domain.chData && this.domain.chData.chRecord && this.domain.chData.chRecord.chsn) {
                 this.unlockCh(this.domain.chData.chRecord.chsn);
             }
-            this.scope.$broadcast('CH_RECORD_CHANGED');
         } else {
             this.domain.clear();
             this.domain.isChUpdating = false;
@@ -1054,14 +1266,14 @@ class ComplaintHandlingController extends ComponentController {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
                 angular.element('#warningMessCh').modal('show');
             } else {
-                this.lockCh(this.chRecord.chsn).then (() =>{
+                this.lockCh(this.chRecord.chsn).then (data =>{
                     if (this.chRecord.chsn == this.domain.lockedChsn && !this.domain.lockedByOther) {
                         this.domain.findFormLoaded.tipreassigneefindform = true;
                         this.timeout(() => {
                             angular.element('#reassignModel').modal('show');
                             openReassignModal(this.chType, this, "CH");
                         }, 0);
-                    } else {
+                    } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                         this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 });
@@ -2120,7 +2332,7 @@ class ComplaintHandlingController extends ComponentController {
     /**Load custom element in screen */
     loadCustomElements() {
         let params = {
-            "moduleFk":     this.chType.chTypePk,
+            "moduleFk":     this.chType.chTypeKey,
             "moduleRev":    this.chType.typeRev,
             "moduleSn":     this.chRecord ? this.chRecord.chsn : "",
             "businessUnit": this.chRecord ? this.chRecord.businessUnit : "",
@@ -2249,25 +2461,23 @@ class ComplaintHandlingController extends ComponentController {
 
     /**Save custom element data in DB*/
     saveCustomElementsData(chLetter) {
-        if (chLetter) {
-            let dataToSave = this.createCustomElemenetDataDto();
-            if (this.chRecord.chsn) {
-                let params = {
-                    "customElementsData": dataToSave,
-                    "loginId":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
-                    "chsn":               this.chRecord.chsn,
-                    "screenName":         this.name,
-                    "chLetter":           chLetter
-                };
-                this.complainthandlingservice.saveCustomElementDataForCh(params).then(data => {
-                    let message = data.message;
-                    if (message) {
-                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                        this.displayErrorMessage(this.warningMessage);
-                    }
-                });
-            }
+        let dataToSave = this.createCustomElemenetDataDto();
+        if (this.chRecord.chsn) {
+            let params = {
+                "customElementsData": dataToSave,
+                "loginId":            this.userData.loginId,
+                "businessUnit":       this.userData.businessUnit,
+                "chsn":               this.chRecord.chsn,
+                "screenName":         this.name,
+                "chLetter":           chLetter
+            };
+            this.complainthandlingservice.saveCustomElementDataForCh(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    this.displayErrorMessage(this.warningMessage);
+                }
+            });
         }
     }
 
@@ -2344,7 +2554,7 @@ class ComplaintHandlingController extends ComponentController {
         if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params = {
                 "enableDataCapture": true,
-                "moduleFk":          this.chType.chTypePk,
+                "moduleFk":          this.chType.chTypeKey,
                 "moduleRev":         this.chType.typeRev,
                 "moduleName":        "CH",
                 "loginId":           this.userData.loginId,
@@ -2441,7 +2651,7 @@ class ComplaintHandlingController extends ComponentController {
 
     caCreateClick() {
         if (this.chRecord && this.chRecord.chsn) {
-            this.lockCh(this.chRecord.chsn).then( () => {
+            this.lockCh(this.chRecord.chsn).then(data => {
                 if (!this.domain.lockedByOther) {
                     this.scope.$broadcast('CREATE_LINKED_CA');
                 }
@@ -2570,7 +2780,7 @@ class ComplaintHandlingController extends ComponentController {
 
     ncCreateClick() {
         if (this.chRecord && this.chRecord.chsn) {
-            this.lockCh(this.chRecord.chsn).then( () => {
+            this.lockCh(this.chRecord.chsn).then(data => {
                 if (!this.domain.lockedByOther) {
                     this.scope.$broadcast('CREATE_LINKED_NC');
                 }
@@ -2679,6 +2889,31 @@ class ComplaintHandlingController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    updateLockStatus(lockSn, lockByOther) {
+        this.domain.lockedChsn = lockSn;
+        this.domain.lockedByOther = lockByOther;
+    }
+
+    updateRecordLockWithNewSession(moduleCode, lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+
+        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
+            if (data && data.data) {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.recordLock) {
+                    this.updateLockStatus(data.data.recordLock.lockSn, false);
+                }
+            }
+        });
     }
 }
 

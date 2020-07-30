@@ -1,4 +1,4 @@
-// LINT_TAG 51E214F63F1F71EEA0FB496F126C8CD8261FAF6A1E6EBC39442795DD2A39837B
+// LINT_TAG 5CA6B4653CEC3575A0D25F810DE396EFCB24C42C0798AD66D05907032D9CF298
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -87,15 +87,19 @@ class NcApprovalsController extends NonconformanceController {
         }
 
         this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                let warningMessage = this.generateRecordLockInfoMessage(data);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                this.setScreenViewOnly(false);
-            } else {
-                if (this.notificationService) {
-                    this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+            if (!this.objectIsEmpty(data)) {
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if ( data.isLocked && this.domain.lockedByOther) {
+                    this.setScreenViewOnly(false);
+                    if (data.lockedBy != this.userData.loginId) {
+                        let warningMessage = this.generateRecordLockInfoMessage(data);
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                } else {
+                    if (this.notificationService) {
+                        this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
                 }
             }
         });
@@ -323,7 +327,7 @@ class NcApprovalsController extends NonconformanceController {
 
     saveComments () {
         let coRecordParams = angular.copy( this.ncRecord );
-        // coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? this.dateToFrmtDate( coRecordParams.ncDateCreat ) : null;
+        coRecordParams.ncDateCreat = coRecordParams.ncDateCreat ? this.dateToFrmtDateDetailed( coRecordParams.ncDateCreat ) : null;
         // coRecordParams.ncDateReq = coRecordParams.ncDateReq ? this.dateToFrmtDate( coRecordParams.ncDateReq ) : null;
         let descriptionMemoReqDto = {
             "ncsn":                this.ncRecord.ncsn,
@@ -1096,7 +1100,7 @@ class NcApprovalsController extends NonconformanceController {
                 }
                 this.domain.lockedByOther = false;
                 if (this.ncRecord) {
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -1113,7 +1117,7 @@ class NcApprovalsController extends NonconformanceController {
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
                     if (this.ncRecord) {
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                 }
                 doLogout = false;

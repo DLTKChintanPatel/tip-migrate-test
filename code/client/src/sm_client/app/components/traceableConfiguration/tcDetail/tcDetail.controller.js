@@ -1,4 +1,4 @@
-// LINT_TAG F5E69B84EFFC856FAF4AB946BE663D63839E0210A6EB4CDF2769E83CB4DD5041
+// LINT_TAG 4869BB10440BB8E7C95FC30C0578E43BC440849C8E7A0228B7934FB68597FAC4
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1126,6 +1126,9 @@ class TcDetailController extends TraceableConfigurationController {
                             template += `</i>`;
                             container.append(self.$compile(template)(self.scope));
                         }
+                        if (options.data.traceByWorkOrder == 'T') {
+                            container.css('background-color', '#4dffff');
+                        }
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
@@ -1133,8 +1136,11 @@ class TcDetailController extends TraceableConfigurationController {
                             .dxTextBox({
                                 "value":          options.data.workOrder,
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value : '');
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.currentLowerRecord.workOrder = (e.value ? e.value : '');
+                                },
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
                                 }
                             });
                         if (self.gridCanEdit) {
@@ -1535,16 +1541,20 @@ class TcDetailController extends TraceableConfigurationController {
                 if (!self.isScreenViewOnly || self.userCanEditLower) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     self.checkRecordLockStatus(self.snUpperLevel.ulsn).then( data => {
-                        if (data.message) {
-                            self.warningMessage = self.getVariMessage(data.message);
-                            angular.element('#warningMessageTcDetail').modal('show');
-                        } else if ( data.isLocked && data.lockedBy != self.userData.loginId) {
-                            self.warningMessage = self.generateRecordLockInfoMessage(data);
-                            angular.element('#warningMessageTcDetail').modal('show');
-                            //Only two fields are editable in screen
-                            self.setScreenViewOnly();
-                        } else {
-                            self.subscribeRecordLockUpdate(self.snUpperLevel);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                self.warningMessage = self.getVariMessage(data.message);
+                                angular.element('#warningMessageTcDetail').modal('show');
+                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                                //Only two fields are editable in screen
+                                self.setScreenViewOnly();
+                                if (data.lockedBy != self.userData.loginId) {
+                                    self.warningMessage = self.generateRecordLockInfoMessage(data);
+                                    angular.element('#warningMessageTcDetail').modal('show');
+                                }
+                            } else {
+                                self.subscribeRecordLockUpdate(self.snUpperLevel);
+                            }
                         }
                     });
                 }
@@ -4168,7 +4178,7 @@ class TcDetailController extends TraceableConfigurationController {
                 "moduleCode":   "SN"
             };
             this.dataService.unLockRecord( params, cleanup, hideLoadPanel );
-            this.domain.lockedSn = 0;
+            this.updateLockStatus(0, false);
         }
     }
 
@@ -4180,12 +4190,25 @@ class TcDetailController extends TraceableConfigurationController {
             "moduleCode":   "SN"
         };
         this.dataService.lockRecord(params).then( result => {
-            if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                this.domain.lockedByOther = false;
+            if (result && result.data && result.data.lockStatus) {
+                if (result.data.lockStatus.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                    if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("SN", lockSn);
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                        });
+                    } else {
+                        this.updateLockStatus(lockSn, false);
+                    }
+                } else {
+                    this.updateLockStatus(0, true);
+                }
             }
         });
-        this.domain.lockedSn = lockSn;
     }
 
     expandIPInspectGrid() {
@@ -4208,14 +4231,33 @@ class TcDetailController extends TraceableConfigurationController {
             "moduleCode":   "SN"
         };
         return this.dataService.recordLockStatus(params).then( result => {
-            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = true;
-            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = false;
+            if (result && result.data) {
+                if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    this.updateLockStatus(0, true);
+                } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    if (result.data.lockedInOtherSession === 'T') {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("SN", lockSn).then(() => {
+                                    return result.data;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                            return result.data;
+                        });
+                    } else {
+                        this.updateLockStatus(lockSn, false);
+                    }
+                } else {
+                    this.updateLockStatus(0, false);
+                }
+                return result.data;
             }
-            return result.data;
+
+            return null;
         });
     }
 
@@ -4227,7 +4269,28 @@ class TcDetailController extends TraceableConfigurationController {
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             });
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "SN", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => {
+                    this.updateLockStatus(data.lockSn, false);
+                },
+                "handleLockInOtherSession": () => {
+                    this.setScreenViewOnly(true);
+                    this.updateLockStatus(0, true);
+                },
+                "onClickOkInPrompt": () => this.clearRecordChanged()
+            });
         }
+    }
+
+    clearRecordChanged() {
+        this.lowerEditingStart = false;
+        this.enableApplyChanges = false;
+        this.haveChangesBeenMade = false;
+        this.isTcDetailFromChange = false;
     }
 
     setScreenViewOnly() {
@@ -4357,6 +4420,31 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             });
         }
+    }
+
+    updateLockStatus(lockSn, lockByOther) {
+        this.domain.lockedSn = lockSn;
+        this.domain.lockedByOther = lockByOther;
+    }
+
+    updateRecordLockWithNewSession(moduleCode, lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+
+        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
+            if (data && data.data) {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.recordLock) {
+                    this.updateLockStatus(data.data.recordLock.lockSn, false);
+                }
+            }
+        });
     }
 }
 
