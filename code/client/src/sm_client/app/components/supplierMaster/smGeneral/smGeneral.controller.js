@@ -1,4 +1,4 @@
-// LINT_TAG D67566D18F223D3D3D6E56FC866AAD227C94D988BF9FE09D1AC8EBECF3E0B2A6
+// LINT_TAG C4EF9DD2A79C801E2F0AF6ED96F7F6EC1F6B1CDCC92EC3E4AA9B64CCA5B35F10
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -30,7 +30,7 @@ class SmGeneralController extends SupplierMasterController {
             this.supplierCategoryDomain = suppliercategorydomain;
             this.domain.setSupplierReadOnly(true);
             this.setScreenViewOnly();
-            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
         }
         $log.info("tsGeneralInfo7: " + this.domain.accessMap.tsGeneralInfo7);
         if (!this.domain.accessMap.tsGeneralInfo7) {
@@ -113,14 +113,14 @@ class SmGeneralController extends SupplierMasterController {
             if (categoryInfo) {
                 this.getSrSetupToSaveConfiguration(categoryInfo);
             } else {
-                this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+                this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
                 this.loadUILayout();
             }
         });
 
         $scope.$on('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES', () => {
             this.domain.clear();
-            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.loadUILayout();
         });
 
@@ -699,20 +699,22 @@ class SmGeneralController extends SupplierMasterController {
                             }
                             angular.element('#warningMess').modal('show');
                         } else {
-                            if (data.defualtSiteCreated) {
-                                this.domain.setCurrentSiteCode(this.userData.businessUnitObj.defaultSiteCode);
-                                this.smRecord.siteCode = this.userData.businessUnitObj.defaultSiteCode;
-                            }
-                            this.domain.setCurrentSupplier(this.smRecord);
-                            this.loadGVendor();
-                            this.formatDate();
-                            this.eraseRedBorders();
-                            this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
-                            this.setHeaderInfo(this.smRecord);
-                            this.domain.dataEdited = false;
-                            this.domain.isCreating = false;
-                            this.domain.setSupplierSelected(true);
-                            this.domain.setSupplierReadOnly(false);
+                            this.saveCustomElementsData(this.smRecord).then(() => {
+                                if (data.defualtSiteCreated) {
+                                    this.domain.setCurrentSiteCode(this.userData.businessUnitObj.defaultSiteCode);
+                                    this.smRecord.siteCode = this.userData.businessUnitObj.defaultSiteCode;
+                                }
+                                this.domain.setCurrentSupplier(this.smRecord);
+                                this.loadGVendor();
+                                this.formatDate();
+                                this.eraseRedBorders();
+                                this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
+                                this.setHeaderInfo(this.smRecord);
+                                this.domain.dataEdited = false;
+                                this.domain.isCreating = false;
+                                this.domain.setSupplierSelected(true);
+                                this.domain.setSupplierReadOnly(false);
+                            });
                         }
                     });
             } else {
@@ -889,9 +891,9 @@ class SmGeneralController extends SupplierMasterController {
                 if (this.isFromSupplierCategoryUIConfig) {
                     this.uiConfigSetup();
                 }
+                this.loadCustomElementsData(this.smRecord);
+                this.updateViews();
             });
-            // this.loadCustomElementsData();
-            this.updateViews();
         });
     }
 
@@ -911,7 +913,7 @@ class SmGeneralController extends SupplierMasterController {
     getSrSetupToSaveConfiguration(categoryInfo) {
         this.getSrSetupRecord(categoryInfo).then(data => {
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
-            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData);
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.saveConfiguration();
         });
     }
