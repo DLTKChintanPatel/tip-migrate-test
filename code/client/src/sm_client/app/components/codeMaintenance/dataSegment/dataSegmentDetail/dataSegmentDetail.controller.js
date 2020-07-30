@@ -1,4 +1,4 @@
-// LINT_TAG F91F97378FEDFFD647C531CEFC5D9B5068F7D6B2E3824452472EFCE834A54AC9
+// LINT_TAG D9303EA008C54B8E6C31746DA887F04951AE666ABE41BCD937378189E6E267B
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -800,6 +800,9 @@ class DataSegmentDetailController extends DataSegmentController {
                         break;
                     }
                 }
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage("PLEASE_ADD_AT_LEAST_ONE_RECORD_ASSET_GROUP"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                isValid = false;
             }
             if (!isValid) {
                 return;
