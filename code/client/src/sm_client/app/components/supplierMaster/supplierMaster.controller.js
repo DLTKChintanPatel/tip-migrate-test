@@ -1,4 +1,4 @@
-// LINT_TAG 364895495258DB26A8D5BA9D66C39C51BDEB2693DB4623E8B91586A374E5FB8E
+// LINT_TAG 7954BCC8E5A3B12541583621AD7C1CADD4C353DD9A8B5428C519A51088E1F515
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -104,7 +104,7 @@ class SupplierMasterController extends ComponentController {
 
     selectSupplierByIndex(index) {
         this.domain.currentRecordIndex = index;
-        let newSup = this.domain.supplierList[index];
+        let newSup = this.domain.currentGridResults[index];
         this.setupDomainValues(newSup);
         this.setHeaderInfo(newSup);
         this.scope.$broadcast('SUPPLIER_CHANGED');
@@ -306,7 +306,7 @@ class SupplierMasterController extends ComponentController {
     }
 
     hasNextSup() {
-        return ( (this.domain.currentRecordIndex < this.domain.supplierList.length - 1) ? true : false );
+        return ( (this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) ? true : false );
     }
 
     moveToFirstSupplier() {
@@ -332,7 +332,7 @@ class SupplierMasterController extends ComponentController {
     moveToNextSupplier() {
         $log.info('clickNextSupplier');
         let index = this.getSupplierCurrentIndex();
-        if (index >= this.domain.supplierList.length - 1) {
+        if (index >= this.domain.currentGridResults.length - 1) {
             return;
         } else {
             this.selectSupplierByIndex(index + 1);
@@ -342,10 +342,10 @@ class SupplierMasterController extends ComponentController {
     moveToLastSupplier() {
         $log.info('clickLastSupplier');
         let index = this.getSupplierCurrentIndex();
-        if (index >= this.domain.supplierList.length - 1) {
+        if (index >= this.domain.currentGridResults.length - 1) {
             return;
         } else {
-            this.selectSupplierByIndex(this.domain.supplierList.length - 1);
+            this.selectSupplierByIndex(this.domain.currentGridResults.length - 1);
         }
     }
 
@@ -371,14 +371,15 @@ class SupplierMasterController extends ComponentController {
                 this.segmentScope.$emit("SET_WARNING_MESS", data.message);
                 angular.element('#warningMess').modal('show');
             } else {
-                this.domain.supplierList.splice(this.domain.currentRecordIndex, 1);
+                this.domain.supplierList.splice(this.domain.supplierList.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]), 1);
+                this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
                 if (this.domain.supplierList.length > 0) {
                     if (this.domain.currentRecordIndex == 0) {
-                        this.domain.currentSupplier = this.domain.supplierList[this.domain.currentRecordIndex];
+                        this.domain.currentSupplier = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         //this.domain.currentSelectedRecord = this.domain.supplierList[this.domain.currentRecordIndex];
                     } else {
                         this.domain.currentRecordIndex--;
-                        this.domain.currentSupplier = this.domain.supplierList[this.domain.currentRecordIndex];
+                        this.domain.currentSupplier = this.domain.currentGridResults[this.domain.currentRecordIndex];
                     }
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('DELETE_DATA');

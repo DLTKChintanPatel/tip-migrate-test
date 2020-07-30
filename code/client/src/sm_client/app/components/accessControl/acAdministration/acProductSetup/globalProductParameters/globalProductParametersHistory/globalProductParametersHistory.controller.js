@@ -1,4 +1,4 @@
-// LINT_TAG 8073C9A18F4D05CE9F03C6EAFDD243F9A52AACAD638C63769151D7E271932A17
+// LINT_TAG E8C013F94D7B8C0D5A9C768C15B4D47DCD8024592DE299A561841159878A32EC
 'use strict';
 import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -113,7 +113,7 @@ class globalProductParametersHistoryController extends globalProductParametersCo
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.currentGridResults = self.domain.mapSource.store()._array;
+                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load()

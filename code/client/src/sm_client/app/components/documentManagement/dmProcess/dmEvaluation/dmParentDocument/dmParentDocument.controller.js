@@ -1,4 +1,4 @@
-// LINT_TAG 4383B14700A2BD9F96538DF3C7B3B2C18FADCDE6A44785172192BCAF9F83B861
+// LINT_TAG 9DC902F00687C6F1A0F6437C777904B155B6EB4CAF7FAFF8C6743227440BB7F6
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -707,7 +707,8 @@ class DmParentDocumentController extends dmEvaluationController {
                         } else if (data.data.dmDocument) {
                             if (!this.domain.dmData.dmRecord.dmsn) {
                                 this.domain.dmResults.push(data.data.dmDocument);
-                                this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
+                                this.domain.getCurrentGridResults().push(data.data.dmDocument);
+                                this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
                                 this.domain.selectedListRow = data.data.dmDocument;
                             }
                             this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord,

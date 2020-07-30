@@ -1,4 +1,4 @@
-// LINT_TAG D38ED2433549E9811132E3B97372B7E396592D12EBAB26296EBA76AD05F63E6D
+// LINT_TAG 7DA3DDABE4B21D40C9DF480D17AE87BDA312A5CEA4FD72A4996F633AD530A96
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -323,8 +323,7 @@ class ChListController extends ComplaintHandlingController {
             e.component.beginUpdate();
             superOnContentReady(e, true);
 
-            if (this.domain.getChList().length > 0 && this.firstLoad) {
-                this.firstLoad = false;
+            if (this.domain.getChList().length > 0) {
                 var dataGrid = getGridInstance(self.chListGridContainer);
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
@@ -349,7 +348,7 @@ class ChListController extends ComplaintHandlingController {
                     self.mapSource.filter(filter ? filter : null);
                     self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                    self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
+                    self.domain.setCurrentGridResults(self.mapSource.store()._array.slice());
 
                     let self_ = this;
                     if (filter || sortOptions) {

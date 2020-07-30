@@ -1,4 +1,4 @@
-// LINT_TAG F1ADFECA285D6F166724A8C5032267A60017F4257AC386EB609F31B1ED2AD586
+// LINT_TAG CFA38CFFD701BEB4CDFB4F7DFF51A883A9DB417EAB9223562F5F141D58901FF6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3673,13 +3673,16 @@ class IpInspectController extends ComponentController {
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let visibleIndex = this.domain.currentIpGridResults.indexOf(this.domain.ipSelectRow);
                 // deal with real result list here
                 let index = this.domain.ipInspectListGridData.indexOf(this.domain.ipSelectRow);
                 if (index >= 0) {
                     this.domain.ipInspectListGridData.splice(index, 1);
                 }
-                if (this.domain.ipInspectListGridData.length) {
+                let visibleIndex = this.domain.currentIpGridResults.indexOf(this.domain.ipSelectRow);
+                if (visibleIndex >= 0) {
+                    this.domain.currentIpGridResults.splice(index, 1);
+                }
+                if (this.domain.currentIpGridResults.length) {
                     this.domain.currentIpRecordIndex = 0;
                     this.doRecordChange();
                 }

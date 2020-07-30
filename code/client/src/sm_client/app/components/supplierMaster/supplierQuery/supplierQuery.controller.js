@@ -1,4 +1,4 @@
-// LINT_TAG A6BB49425C1964CBCE9B1D8C4D1CAB58ED774C63F2704666F616C7C37E3167CE
+// LINT_TAG 28FFCAD0B5A50E76054D2952F48C26CBE28F8C22C56806B5EE77CC9B500485CF
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -86,6 +86,11 @@ class SupplierQueryController extends SupplierMasterController {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
+
+        self.mapSource = new DevExpress.data.DataSource({
+            "store":    this.smListGridData,
+            "paginate": false
+        });
     }
 
     getListGridConfig() {
@@ -127,6 +132,11 @@ class SupplierQueryController extends SupplierMasterController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e, true);
             var dataGrid = getGridInstance(self.smListGridContainer);
+
+            let filter = dataGrid.getCombinedFilter();
+            $log.info('filter', filter);
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0 && self.domain.currentRecordIndex == null) {
                 e.component.selectRowsByIndexes(0);
@@ -145,22 +155,35 @@ class SupplierQueryController extends SupplierMasterController {
                 }
             }
 
-            if ( keys.length == 0 && self.smListGridData && self.domain.currentRecordIndex != null) {
-                self.smRowData = self.smListGridData[self.domain.currentRecordIndex];
-                if (self.smRowData) {
-                    self.domain.setSmRecord(self.smRowData);
-                    this.smRecord = self.smRowData;
-                    super.setHeaderInfo(self.smRowData);
-                    self.domain.setCurrentSupplier(self.smRowData);
-                    self.domain.setCurrentSiteCode(self.smRowData.siteCode);
-                    super.getSupplierSites();
-                    self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
-                    self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
-                    self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
-                    self.changeSelectedRow();
+            // if ( keys.length == 0 && self.smListGridData && self.domain.currentRecordIndex != null) {
+            //     self.smRowData = self.smListGridData[self.domain.currentRecordIndex];
+            //     if (self.smRowData) {
+            //         self.domain.setSmRecord(self.smRowData);
+            //         this.smRecord = self.smRowData;
+            //         super.setHeaderInfo(self.smRowData);
+            //         self.domain.setCurrentSupplier(self.smRowData);
+            //         self.domain.setCurrentSiteCode(self.smRowData.siteCode);
+            //         super.getSupplierSites();
+            //         self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
+            //         self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
+            //         self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
+            //         self.changeSelectedRow();
+            //     }
+            // } else {
+            //     self.firstLoad = false;
+            // }
+
+            if (self.mapSource) {
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.currentGridResults = self.mapSource.store()._array.slice();
+
+                if (filter || sortOptions) {
+                    self.mapSource.load().done(function (items) {
+                        self.domain.currentGridResults = items;
+                    });
                 }
-            } else {
-                self.firstLoad = false;
             }
         };
 
@@ -171,7 +194,7 @@ class SupplierQueryController extends SupplierMasterController {
                 if (gridDoubleClick(e)) {
                     self.navigateToGeneralTab(self.smRowData);
                 } else {
-                    self.domain.currentRecordIndex = self.smListGridData.indexOf(e.data);
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
                     self.domain.setSmRecord(self.smRowData);
                     this.smRecord = self.smRowData;
                     self.domain.setCurrentSupplier(self.smRowData);
@@ -203,8 +226,8 @@ class SupplierQueryController extends SupplierMasterController {
         let dataGrid = getGridInstance( self.smListGridContainer );
 
         let addon;
-        if (self.smListGridData && self.smListGridData[0] && self.smListGridData[0].additionalFields) {
-            addon = self.smListGridData[0].additionalFields;
+        if (self.domain.currentGridResults && self.domain.currentGridResults[0] && self.domain.currentGridResults[0].additionalFields) {
+            addon = self.domain.currentGridResults[0].additionalFields;
         }
         if (!addon) {
             addon = [];
@@ -402,6 +425,10 @@ class SupplierQueryController extends SupplierMasterController {
                         //this.$state.go('error', { data: data.message });
                     } else {
                         self.smListGridData = data.supplierListResponseDTO;
+                        self.mapSource = new DevExpress.data.DataSource({
+                            "store":    this.smListGridData,
+                            "paginate": false
+                        });
                         self.buildAdditionalGridColumns(self);
                         self.pivotGridConfig = updatePivotGridConfig(self.smListGridData);
                         // this.domain.currentRecordIndex = 0;
@@ -472,6 +499,11 @@ class SupplierQueryController extends SupplierMasterController {
             } else {
                 this.smListGridData = [];
             }
+
+            this.mapSource = new DevExpress.data.DataSource({
+                "store":    this.smListGridData,
+                "paginate": false
+            });
 
             if (this.smListGridData) {
                 for (var i = 0; i < this.smListGridData.length; i++) {

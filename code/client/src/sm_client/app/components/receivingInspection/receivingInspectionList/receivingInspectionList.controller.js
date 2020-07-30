@@ -1,4 +1,4 @@
-// LINT_TAG 1341C9BDE39F1699EB98B4B9C6D5F8DBA5135683ED0817B4129B2A79C65357E8
+// LINT_TAG 208BCD8F59576EE00B1244FEEC7B0D6D2B0F35A1FFED98A3CD929760A4A84046
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -230,22 +230,14 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
 
                 self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array;
 
-                if (keys.length == 0 && (lastSelectedRow == null || Object.keys(lastSelectedRow).length === 0)) {
-                    if (filter || sortOptions) {
-                        self.mapSource.load()
-                            .done(function (items) {
-                                $log.info('My filtered datasource', items);
-                                self.domain.currentReceivingInspectionGridResults = items;
-                                if (!self.domain.firstRILoad) {
-                                    self.domain.currentRIIndex = 0;
-                                    self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[self.domain.currentRIIndex];
-                                    self.changeSelectedRow();
-                                    self.initializeRiIdentificationFields();
-                                } else {
-                                    self.domain.firstRILoad = false;
-                                }
-                            });
-                    }
+                if (filter || sortOptions) {
+                    self.mapSource.load().done(function (items) {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentReceivingInspectionGridResults = items;
+                        self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[self.domain.currentRIIndex];
+                        self.changeSelectedRow();
+                        self.initializeRiIdentificationFields();
+                    });
                 }
             }
             e.component.endUpdate();

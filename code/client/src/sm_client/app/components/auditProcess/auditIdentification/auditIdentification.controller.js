@@ -1,4 +1,4 @@
-// LINT_TAG D476730A3286FC0B53C7E170A8637DE89780706357BB396EF7D1257A7DE32AE3
+// LINT_TAG 3E867FAC01F10CE8F735C5D425DF6E226C2D42D2755C50A5C04F3741DB91E6BE
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1569,7 +1569,10 @@ class AuditIdentificationController extends AuditProcessController {
                         let auditList = this.domain.getAuditList();
                         auditList.push(data.auditIdentificationData.amRecord);
                         this.domain.setAuditList(auditList);
-                        this.domain.currentAuditRecordIndex = (this.domain.getCurrentGridResults().length);
+                        let currentGridResults = this.domain.getCurrentGridResults();
+                        currentGridResults.push(data.auditIdentificationData.amRecord);
+                        this.domain.setCurrentGridResults(currentGridResults);
+                        this.domain.currentAuditRecordIndex = this.domain.getCurrentGridResults().length - 1;
                     }
                     this.unlockAudit();
                     this.clearRecordChanged();
