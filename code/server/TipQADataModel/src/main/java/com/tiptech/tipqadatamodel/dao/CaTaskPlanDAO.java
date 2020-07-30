@@ -286,7 +286,12 @@ public class CaTaskPlanDAO extends BaseDAO{
         } 
         return isSuccess;
     }
-  
-    
+
+    public List<CaTaskPlan> getCaTaskPlanList(String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        List<CaTaskPlan> response = queryList(CaTaskPlan.class, conditions);
+        return response;
+    }
          
 }

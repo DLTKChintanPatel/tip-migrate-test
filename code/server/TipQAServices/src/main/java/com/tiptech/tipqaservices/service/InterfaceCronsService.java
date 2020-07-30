@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CaTaskPlanDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
@@ -29,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.AmTypeExt;
+import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.ChTypeExt;
@@ -112,6 +114,9 @@ public class InterfaceCronsService extends InterfaceERPService {
     
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
+
+    @Autowired
+    private CaTaskPlanDAO caTaskPlanDAO;
     
     @Autowired
     private CaTypeDAO caTypeDAO;
@@ -188,6 +193,8 @@ public class InterfaceCronsService extends InterfaceERPService {
             processAgentEscalationForCh(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForCa");
             processAgentEscalationForCa(agentInfo, logId, logs);
+            logger.debug("processAgentEscalationForCaTaskPlanning");
+            processAgentEscalationForCaTaskPlanning(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForDm");
             processAgentEscalationForDm(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForAm");
@@ -1230,7 +1237,136 @@ public class InterfaceCronsService extends InterfaceERPService {
             "Completed Agent EscalationForCa.",
             logs);
     }
-    
+
+    private void processAgentEscalationForCaTaskPlanning (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
+        List<CaTaskPlan> caTaskPlanList = caTaskPlanDAO.getCaTaskPlanList(agentInfo.getBusinessUnit());
+        Date currentDate = dateUtils.getCurrentDBDate();
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Started Agent EscalationForCaTaskPlanning.",
+                logs);
+        List<String> buList = new ArrayList<>();
+        buList.add(agentInfo.getBusinessUnit());
+        if (caTaskPlanList != null && caTaskPlanList.size() > 0) {
+            for (CaTaskPlan record : caTaskPlanList) {
+                Correct caRecord = correctiveActionDAO.getCaRecords(record.getBusinessUnit(), record.getCasn());
+                if ("VD".equals(caRecord.getCaStatus())) {
+                    continue;
+                }
+                CaTypeHistDTO caTypeHist = caTypeDAO.getCaTypeHistDTO(caRecord.getCaType(),
+                        caRecord.getTypeRev(), buList);
+                if (caTypeHist == null) {
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "CA Type not found for EscalationForCaTask.",
+                            logs);
+                    continue;
+                }
+                EmailResponseDTO emailResponse = null;
+                Date dateEscalationDue = null;
+                Integer taskEscOverdue = caTypeHist.getEscNotifyWfl();
+                if ( taskEscOverdue != null && taskEscOverdue != 0 ) {
+                    dateEscalationDue = dateUtils.addDay(currentDate, taskEscOverdue.intValue());
+                }
+                if (record.getNextEscDate() != null && record.getNextEscDate().compareTo(currentDate) < 1 && record.getDateVerified() == null) {
+                    if (!StringHelper.isNullorEmpty(record.getLastEscLoginid())) {
+                        String templateDescription = caTypeHist.getNotiTempltReassigned(); //TODO - change it to correct template
+                        try {
+                            agentLog.addAgentLogDetails(agentInfo, logId,
+                                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                    "Started to send email for CA Task Planning  : " + record.getCasn() + ".",
+                                    logs);
+                            emailResponse = notificationTemplateService.writeEmailRecordForCa(caRecord,
+                                    templateDescription, null, true, true);
+                            if (emailResponse != null && emailResponse.isSentSuccess()) {
+                                if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
+                                    clearEscFieldsforCATaskPlan(record);
+                                } else {
+                                    AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), caRecord.getBusinessUnit());
+                                    if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                        clearEscFieldsforCATaskPlan(record);
+                                    } else {
+                                        record.setNextEscDate(dateEscalationDue);
+                                        record.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                    }
+                                }
+                                record.setRevision(record.getRevision() + 1);
+                                record.setDateModified(currentDate);
+                                record.setWhoModified("system");
+                                caTaskPlanDAO.saveTaskPlan(record);
+                                agentLog.addAgentLogDetails(agentInfo, logId,
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                        "Email sent successfully.",
+                                        logs);
+                            } else if (emailResponse != null && !emailResponse.isSentSuccess()) {
+                                agentLog.addAgentLogDetails(agentInfo, logId,
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                        "Email was not sent.",
+                                        logs);
+                            }
+                        } catch (Exception ex) {
+                            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+                            agentLog.addAgentLogDetails(agentInfo, logId,
+                                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    "InterfaceCronsService.processAgentEscalationForCATask Exception evaluating Email Writing: "
+                                            + ex.getMessage(),
+                                    logs, stackTrace);
+                            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+                        }
+                    } else {
+                        String templateDescription = caTypeHist.getNotiTempltWarnUser();
+                        try {
+                            agentLog.addAgentLogDetails(agentInfo, logId,
+                                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                    "Started to send email for CA Task Planning : " + record.getCasn() + ".",
+                                    logs);
+                            emailResponse = notificationTemplateService.writeEmailRecordForCa(caRecord,
+                                    templateDescription, null, true, false);
+                            if (emailResponse != null && emailResponse.isSentSuccess()) {
+                                if (emailResponse.getLastSuccessfulSentId() != null) {
+                                    AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), caRecord.getBusinessUnit());
+                                    if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                        clearEscFieldsforCATaskPlan(record);
+                                    } else {
+                                        record.setNextEscDate(dateEscalationDue);
+                                        record.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                    }
+                                } else {
+                                    clearEscFieldsforCATaskPlan(record);
+                                }
+                                record.setRevision(record.getRevision() + 1);
+                                record.setDateModified(currentDate);
+                                record.setWhoModified("system");
+                                caTaskPlanDAO.saveTaskPlan(record);
+                                agentLog.addAgentLogDetails(agentInfo, logId,
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                        "Email sent Successfully.",
+                                        logs);
+                            } else if (emailResponse != null && !emailResponse.isSentSuccess()) {
+                                agentLog.addAgentLogDetails(agentInfo, logId,
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                        "Email was not sent.",
+                                        logs);
+                            }
+                        } catch (Exception ex) {
+                            String stackTrace = AgentUtil.getStackTraceMessage(ex);
+                            agentLog.addAgentLogDetails(agentInfo, logId,
+                                    EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    "InterfaceCronsService.processAgentEscalationForCATask Exception evaluating Email Writing: "
+                                            + ex.getMessage(),
+                                    logs, stackTrace);
+                            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+                        }
+                    }
+                }
+            }
+        }
+        agentLog.addAgentLogDetails(agentInfo, logId,
+                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                "Completed Agent EscalationForNcTaskPlanning.",
+                logs);
+    }
+
     private void clearEscFieldsForCA(Correct correctRecord) {
         correctRecord.setNextEscDate(null);
         correctRecord.setLastEscLoginid(null);
@@ -1249,6 +1385,11 @@ public class InterfaceCronsService extends InterfaceERPService {
     private void clearEscFieldsforNCTaskPlan(NcTaskPlan ncTaskPlan) {
         ncTaskPlan.setNextEscDate(null);
         ncTaskPlan.setLastEscLoginid(null);
+    }
+
+    private void clearEscFieldsforCATaskPlan(CaTaskPlan caTaskPlan) {
+        caTaskPlan.setNextEscDate(null);
+        caTaskPlan.setLastEscLoginid(null);
     }
     
     private void processAgentEscalationForCh (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
