@@ -1,4 +1,4 @@
-// LINT_TAG 4618DD4F4171C34CFA83F900D07C119946F1646302A1640A868FFD1D02FE9F46
+// LINT_TAG 87F4BA30F210A67F6924B46CE495113433899AC631166592C15707F4974C2315
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -57,7 +57,8 @@ class IpInspectInspectController extends IpInspectController {
         this.focusId = "";
         this.attachmentBarSetup();
 
-        if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
+        if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn &&
+            this.domain.ipSelectRow && (this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk)) {
             this.inspectionData = this.domain.inspectDetails;
             this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
             this.critRequiredTools = angular.copy(this.domain.inspectDetails.critRequiredTools);
