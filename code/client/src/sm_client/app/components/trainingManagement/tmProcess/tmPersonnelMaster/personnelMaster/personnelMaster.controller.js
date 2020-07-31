@@ -1,4 +1,4 @@
-// LINT_TAG CF3BF442F9DD51D7D7208B361E076B4586760BA94E5142B94FE3B4FA04B535C9
+// LINT_TAG AD2693A61ECEB995711CCA1C3FD95AED36F64C308691FC628B0C2D5DA3DA5ED
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -63,6 +63,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.convertDate(self.record);
+            this.scope.$apply();
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
@@ -77,6 +78,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.convertDate(self.record);
+            this.scope.$apply();
         } );
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
