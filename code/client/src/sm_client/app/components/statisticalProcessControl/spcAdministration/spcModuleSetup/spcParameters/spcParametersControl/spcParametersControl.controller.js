@@ -1,4 +1,4 @@
-// LINT_TAG B45400657B30A8F2C4A0DB15F3B591DE6FEE653730E7A47E3FD4154B8168D0F5
+// LINT_TAG 49208BF285B1BC97950CFA9A28A06D9E286E8DF876C31EE979EAEE3DA0533F80
 'use strict';
 import $log from 'hlog';
 import SpcParametersController from '../spcParameters.controller';
@@ -6,7 +6,7 @@ import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/login
 
 class SpcParametersControlController extends SpcParametersController {
     constructor(spcParametersControlService, dataService, $state, spcParametersDomain, $stateParams, $q, $scope, $location, $timeout, spcParametersService, messageDialogBoxService) {
-        super("spcParametersControl", spcParametersService, dataService, $state, spcParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("spcParametersControl", spcParametersService, dataService, $state, spcParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.spcParametersControlService = spcParametersControlService;
@@ -15,14 +15,16 @@ class SpcParametersControlController extends SpcParametersController {
     }
 
     openLoginIdForm(loginIdFor) {
-        this.loginIdFor = loginIdFor;
-        angular.element("#loginIdQuery").modal("show")
-        openLoginIdFindForm(this);
+        if (this.domain.creatingNewRecord && this.domain.currentSelectedRecord.activateControlRulesValue) {
+            this.loginIdFor = loginIdFor;
+            angular.element("#loginIdQuery").modal("show");
+            openLoginIdFindForm(this);
+        }
     }
 
-    loginIdFindFormGridClickOK(selectedRoW){
+    loginIdFindFormGridClickOK(selectedRoW) {
         angular.element('#loginIdQuery').modal('hide');
-        if(selectedRoW && selectedRoW[0].loginId){
+        if (selectedRoW && selectedRoW[0].loginId) {
             this.domain.currentSelectedRecord[this.loginIdFor] = selectedRoW[0].loginId;
         }
     }

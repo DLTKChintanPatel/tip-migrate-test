@@ -1,4 +1,4 @@
-// LINT_TAG 49671084832347A3FD51361F3737915DA2A68EE9B3B01027CBCA2DC0A47BF919
+// LINT_TAG EF1D45745C62617690708F341D862F400F724A3386E6F43598FC825F032E62AE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -690,6 +690,7 @@ class ncDispositionController extends NonconformanceController {
         if (this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.dispositions != '') {
             this.getDispCodeDesc();
         }
+        this.checkForTaskPlan = true;
     }
 
     drilldownRevisedBy() {
@@ -1647,7 +1648,8 @@ class ncDispositionController extends NonconformanceController {
                 if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
-                    if (data.taskPlanTemplates && data.taskPlanTemplates.length > 0 && data.typeTemplateRel && this.ncLineItem.disposition && this.ncLineItem.disposition != null && this.ncLineItem.detailTaskPlanReq == 'T' && data.typeTemplateRel == true) {
+                    //check greater then 1, if one it auto assigns.
+                    if (data.taskPlanTemplates && data.taskPlanTemplates.length > 1 && data.typeTemplateRel && this.ncLineItem.disposition && this.ncLineItem.disposition != null && this.ncLineItem.detailTaskPlanReq == 'T' && data.typeTemplateRel == true) {
                         this.taskPlanTemplates = data.taskPlanTemplates;
                         this.taskTemplateModalOpened = true;
                         angular.element( '#taskPlanTemplateSelect' ).modal( 'show' );
