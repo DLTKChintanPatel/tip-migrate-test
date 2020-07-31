@@ -1,4 +1,4 @@
-// LINT_TAG 25E0D27535A212836F92216FA1E76B09A5C77A6C5C82BCF6E8E8BDA8E3879F93
+// LINT_TAG 61FA440D5B9CCBFE0FEAD218612992B5B6224251BEA5F2969EB5B1BD7402D388
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -421,11 +421,14 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     createNewCrit () {
-        // this.critCodeScope.$broadcast( 'CREATE_NEW_CRIT' );
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
         this.domain.selectedListRow = null;
         this.domain.recordCreationInProcess = true;
-        this.$state.go("app.specificcriteria.specificcriteriadetail", {}, { "reload": 'app.specificcriteria.specificcriteriadetail' });
+        if (this.domain.fromWorkInstruction) {
+            this.$state.go("app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritdetail", {}, { "reload": 'app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritdetail' });
+        } else {
+            this.$state.go("app.specificcriteria.specificcriteriadetail", {}, { "reload": 'app.specificcriteria.specificcriteriadetail' });
+        }
     }
 
     copyHeader() {

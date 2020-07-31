@@ -1,4 +1,4 @@
-// LINT_TAG 4A85E126E56EF5235DB5051568910474217F01E64C8814E0512689CD2940085F
+// LINT_TAG E7D041C960B10B25FA6409B9BEE8BC27B0E29F5CE40BC8B657148545F640AACB
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -843,6 +843,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.specificcriteriadomain.deleteDisable = true;
         this.specificcriteriadomain.createNewDisable = true;
         this.critRecord = {};
+        this.critRecord.operationCode = null;
         if (this.workinstructiondomain && this.workinstructiondomain.workInstructions) {
             let currentRecord = this.workinstructiondomain.workInstructions.queryType == "routing" ? this.workinstructiondomain.workInstructions.selectedRouting  : this.workinstructiondomain.workInstructions.selectedWo;
             let selectedOperationStep = this.workinstructiondomain.workInstructions.selectedOperationStep;
@@ -862,7 +863,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.critRecord.rework = this.specificcriteriadomain.ipSetup.dfltRework == "T" ? "T" : "F";
         this.critRecord.engineering = this.specificcriteriadomain.ipSetup.dfltEngineering == "T" ? "T" : "F";
         this.critRecord.partNumber = this.getPartNumberBasedOnState();
-        this.critRecord.operationCode = null;
         this.critRecord.processCode = null;
         this.critRecord.customerNumber = this.userData.restrictCustomer ? this.userData.restrictCustomer : null;
         this.critRecord.preloadQtyType = "1";
