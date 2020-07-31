@@ -1,4 +1,4 @@
-// LINT_TAG 121707B109E98630742F6F0FA814F9D9F7658EB8D142205E99886027EFABDF00
+// LINT_TAG 310F4733D6AC19C66BB7259CC85FC5A6F69B9C844321F16C2A5D2E64A0F33BBE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -790,30 +790,29 @@ class ShopFloorExecutionController extends ComponentController {
                 selectedRow = self.domain.currentOperationInfo.woOperationStepRecord;
                 this.changeSelectedOpRow(selectedRow);
             }
-            // let gridContainer = this.domain.opGridController;
-            // var dataGrid = getGridInstance(gridContainer);
-            // if (self.domain.originalOperationGridData.length > 0) {
-            //     let filter = dataGrid.getCombinedFilter();
-            //     $log.info('filter', filter);
-            //     let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+            let gridContainer = this.domain.opGridController;
+            let dataGrid = e.component;
+            if (self.domain.originalOperationGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-            //     self.domain.opMapSource.filter(filter ? filter : null);
-            //     self.domain.opMapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.opMapSource.filter(filter ? filter : null);
+                self.domain.opMapSource.sort(sortOptions ? sortOptions : null);
 
-            //     self.domain.opGridResults = self.domain.opMapSource.store()._array;
+                self.domain.opGridResults = self.domain.opMapSource.store()._array.slice();
 
-            //     if (filter || sortOptions) {
-            //         self.domain.opMapSource.load()
-            //             .done(function (items) {
-            //                 $log.info('My filtered datasource', items);
-            //                 self.domain.setOpCurrentGridResults(items);
-            //                 $log.info("opGridResults: " + self.domain.opGridResults.length);
-            //             });
-            //     }
-            //     self.domain.opResIndex = self.domain.opGridResults.indexOf(selectedRow);
-            //     $log.info("domain.opResIndex: " + self.domain.opResIndex)
-
-            // }
+                if (filter || sortOptions) {
+                    self.domain.opMapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.opGridResults = items;
+                            $log.info("opGridResults: " + self.domain.opGridResults.length);
+                        });
+                }
+                self.domain.opResIndex = self.domain.opGridResults.indexOf(selectedRow);
+                $log.info("domain.opResIndex: " + self.domain.opResIndex);
+            }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -1213,6 +1212,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info("loadWoOperationsList");
         let self = thisScope;
         this.domain.originalOperationGridData = [];
+        this.domain.opGridResults = [];
         this.sfeOperationQuickGridData = [];
         if (selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev) {
             let selectedOperationStepsn = ( self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord && self.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? self.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
@@ -1228,6 +1228,7 @@ class ShopFloorExecutionController extends ComponentController {
             self.opListResPromise = self.dataService.getOperationsList(params).then(data => {
                 $log.info("loadWoOperationsList: ", data);
                 self.domain.originalOperationGridData = [];
+                self.domain.opGridResults = [];
                 if (data.data.message) {
                     self.warningMessage = data.data.message;
                     self.openWarningModel();
@@ -2935,6 +2936,40 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.editing = false;
         gridConfig.onSelectionChanged = false;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady - OperationQuickGetGridConfig', e);
+            superOnContentReady(e);
+            let dataGrid = e.component;
+            let selectedRow;
+            if (self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord) {
+                selectedRow = self.domain.currentOperationInfo.woOperationStepRecord;
+                dataGrid.selectRows(selectedRow, false);
+            }
+            if (self.domain.originalOperationGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+
+                self.domain.opMapSource.filter(filter ? filter : null);
+                self.domain.opMapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.opGridResults = self.domain.opMapSource.store()._array.slice();
+
+                if (filter || sortOptions) {
+                    self.domain.opMapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.opGridResults = items;
+                            $log.info("opGridResults: " + self.domain.opGridResults.length);
+                            self.domain.opResIndex = self.domain.opGridResults.indexOf(selectedRow);
+                            $log.info("domain.opResIndex: " + self.domain.opResIndex);
+                        });
+                }
+                self.domain.opResIndex = self.domain.opGridResults.indexOf(selectedRow);
+                $log.info("domain.opResIndex: " + self.domain.opResIndex);
+            }
+        };
         gridConfig.onRowClick = (e) => {
             if (this.domain.customElementsUpdated) {
                 e.cancel = true;
@@ -2944,7 +2979,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 $log.info('onRowClick', e);
                 let selectedRow = e.data;
-                this.domain.opResIndex = this.domain.originalOperationGridData.indexOf(selectedRow);
+                this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
                 this.setCurrentOperation(selectedRow, this);
                 this.changeSelectedOpRow(selectedRow);
             }
@@ -4218,7 +4253,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     allowNextOp() {
-        return (this.domain.opGridResults && this.domain.opResIndex < (this.domain.opGridResults.length - 1));
+        return (this.domain.opGridResults && this.domain.opResIndex != -1 && this.domain.opResIndex < (this.domain.opGridResults.length - 1));
     }
 
     navigateOperations(indexMove) {
