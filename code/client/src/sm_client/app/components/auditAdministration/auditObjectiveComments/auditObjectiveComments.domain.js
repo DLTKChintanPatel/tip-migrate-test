@@ -1,4 +1,4 @@
-// LINT_TAG 6DFD8052A3024CADAC951DB73D8A4E40DA252477A9A527A2EA8EF3100D97A323
+// LINT_TAG 4F584F1D0FE90F9BED2403D78227A989C7DD89F099D8C06B4008937E598F6E1E
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +7,7 @@ class AuditObjectiveCommentsDomain {
     constructor() {
         AP.set(this, {});
         this.aocListGridData = [];
+        this.aocMapList = [];
         this.currentAOCRecord = {};
         this.origAOCRecord = {};
         this.activeQuery = true;
@@ -50,8 +51,6 @@ class AuditObjectiveCommentsDomain {
             this.currentAOCRecord.commentChanged = true;
         }
     }
-
-
 
     static factory() {
         return new AuditObjectiveCommentsDomain();

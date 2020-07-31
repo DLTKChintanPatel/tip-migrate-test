@@ -1573,7 +1573,10 @@ class AuditIdentificationController extends AuditProcessController {
                         let auditList = this.domain.getAuditList();
                         auditList.push(data.auditIdentificationData.amRecord);
                         this.domain.setAuditList(auditList);
-                        this.domain.currentAuditRecordIndex = (this.domain.getCurrentGridResults().length);
+                        let currentGridResults = this.domain.getCurrentGridResults();
+                        currentGridResults.push(data.auditIdentificationData.amRecord);
+                        this.domain.setCurrentGridResults(currentGridResults);
+                        this.domain.currentAuditRecordIndex = this.domain.getCurrentGridResults().length - 1;
                     }
                     this.unlockAudit();
                     this.clearRecordChanged();

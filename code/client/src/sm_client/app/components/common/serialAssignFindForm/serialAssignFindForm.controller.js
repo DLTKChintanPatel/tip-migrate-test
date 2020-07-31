@@ -1,4 +1,4 @@
-// LINT_TAG 8C6CF7C4E3EFE9CF8859511B46C2A487C0EB8F86E3F71772B332782AE324F3BB
+// LINT_TAG 6555912A3370DF7FC6766AE164FDCFEFFCAA3E633E00AA908A9FF8B049F7EC83
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,7 +22,7 @@ class SerialAssignFindFormController {
 
     initialize () {
         $('#serialAssignQuery').find('.modal-content').resizable();
-        $('#serialAssignQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#serialAssignQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#serialAssignQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

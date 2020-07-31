@@ -1,4 +1,4 @@
-// LINT_TAG 1522256082102F565284079353FDD9F6106B26FAF24B15AF87572E26C1A2E43B
+// LINT_TAG CD609877E37D4D93F2328176EA71129B8E5C9286758598577965664363581247
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -27,7 +27,7 @@ class AssetTypeStockRoomSelectController {
 
     initialize() {
         $('#assetTypeStockRoomSelect').find('.modal-content').resizable({});
-        $('#assetTypeStockRoomSelect').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#assetTypeStockRoomSelect').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetTypeStockRoomSelect').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

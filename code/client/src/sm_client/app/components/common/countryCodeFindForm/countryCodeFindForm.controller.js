@@ -1,4 +1,4 @@
-// LINT_TAG 1C7501EE7C2DF4D1C7BD9E031D543CB4BE4591A6A224E593FC3211AA297DFBA4
+// LINT_TAG A07F57155A57EC15FAB584003D3CF4CB3D46E973FFC400897D4E1B38F9F10EC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,7 +19,7 @@ class CountryCodeFindFormController {
 
     initialize() {
         $('#countryCodeQuery').find('.modal-content').resizable({});
-        $('#countryCodeQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#countryCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#countryCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

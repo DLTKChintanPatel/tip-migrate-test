@@ -1,4 +1,4 @@
-// LINT_TAG 7A2CE9CF2658F1E2E681A4308CDE6BD8EC15712F7371BEBDC77C6F1733AC59FA
+// LINT_TAG 5942BD9E7A18ABEFA2525CDD6E5B3E33C96F4A36E1BDD07D4B98BCA301D2F78F
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -935,12 +935,12 @@ class inventoryController extends InventoryMasterController {
         if (this.record && this.record.toolNum) {
             let self = this;
 
-            if(self.domain.imSetup.toolNumValidate === 'O'){
+            if (self.domain.imSetup.toolNumValidate === 'O') {
                 return;
             }
-            
+
             let params = {
-                "toolNum":   this.record.toolNum,
+                "toolNum":      this.record.toolNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.toolNumLookUp(params).then(data => {

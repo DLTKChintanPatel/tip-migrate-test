@@ -1,4 +1,4 @@
-// LINT_TAG 62D9975AB980AB473FCAA8966D3C530BB3B8A7EE91EE43307A38BBF9F07BFD7C
+// LINT_TAG 2A4704E68BA24E03BF76AA5638FAFEBD6AEFD9E464C36FB7E56D2CCD87E4CB8E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -81,7 +81,7 @@ class GaApprovalsController extends ComponentController {
         ];
         for (let id of ids) {
             $(id).find('.modal-content').resizable({});
-            $(id).find('.modal-dialog').draggable({ handle:'.modal-header'});
+            $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
             $(id).on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'

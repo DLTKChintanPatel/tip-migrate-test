@@ -1,4 +1,4 @@
-// LINT_TAG BCD0E954F6AE888DA32D309E388070266ABEBD109F45B0C502C67FC3B4E01989
+// LINT_TAG ABF7A37EE35AB5E21B1485D4821EE859887D402C8D05EED89B3FB13CBD7083BF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,7 +18,7 @@ class DepartmentFindFormController {
 
     initialize() {
         $('#departmentQuery').find('.modal-content').resizable({});
-        $('#departmentQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#departmentQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#departmentQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

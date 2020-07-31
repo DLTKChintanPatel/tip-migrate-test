@@ -1,4 +1,4 @@
-// LINT_TAG D21C75905226C10023C89575E664A5095E111FDCD09361D1BD80706CC33319C8
+// LINT_TAG 752FF8AAF24771B1BB4012DB3DF911552488C6442FB03AA6C27AACE29E97BE6C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -30,7 +30,7 @@ class OperationFindFormController extends ComponentController {
 
     initialize() {
         $('#OperationFind').find('.modal-content').resizable();
-        $('#OperationFind').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#OperationFind').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#OperationFind').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

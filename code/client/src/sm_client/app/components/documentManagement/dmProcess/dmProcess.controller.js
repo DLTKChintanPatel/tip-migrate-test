@@ -650,8 +650,11 @@ class dmProcessController extends ComponentController {
                             for (var i = 0; i < data.data.documentList.length; i++) {
                                 this.domain.dmResults.push(data.data.documentList[i]);
                             }
-                            this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
-                            this.domain.selectedListRow = this.domain.dmResults[this.domain.currentDmRecordIndex];
+                            for (let i = 0; i < data.data.documentList.length; i++) {
+                                this.domain.getCurrentGridResults().push(data.data.documentList[i]);
+                            }
+                            this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
+                            this.domain.selectedListRow = this.domain.getCurrentGridResults()[this.domain.currentDmRecordIndex];
                             this.domain.dmData.dmRecord = this.domain.selectedListRow;
                             this.domain.dmData.keyword = [];
                             this.domain.createNewDisable = false;
@@ -706,7 +709,8 @@ class dmProcessController extends ComponentController {
                         } else if (data.data.dmDocument) {
                             if (!this.domain.dmData.dmRecord.dmsn) {
                                 this.domain.dmResults.push(data.data.dmDocument);
-                                this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
+                                this.domain.getCurrentGridResults().push(data.data.dmDocument);
+                                this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
                                 this.domain.selectedListRow = data.data.dmDocument;
                             }
                             this.domain.dmData.dmRecord = data.data.dmDocument;
@@ -1181,7 +1185,7 @@ class dmProcessController extends ComponentController {
     }
 
     allowNext () {
-        return ( this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex < ( this.domain.dmResults.length - 1 ) );
+        return ( this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex < ( this.domain.getCurrentGridResults().length - 1 ) );
     }
 
     prevRecord () {
@@ -1206,7 +1210,7 @@ class dmProcessController extends ComponentController {
 
     selectDMGridRow ( index ) {
         this.domain.currentDmRecordIndex = index;
-        this.listGridSelect(this.domain.dmResults[this.domain.currentDmRecordIndex], false);
+        this.listGridSelect(this.domain.getCurrentGridResults()[this.domain.currentDmRecordIndex], false, true);
     }
 
     listGridSelect(rowData, nav, override, ignoreRowDataUse = false) {
@@ -1215,10 +1219,11 @@ class dmProcessController extends ComponentController {
         // let promise = defer.promise();
         if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmsn != this.domain.dmData.dmRecord.dmsn || override)) {
             this.unlockDm();
-            self = this;
+            let self = this;
             if (!ignoreRowDataUse) {
-                this.domain.currentDmRecordIndex = this.domain.dmResults.indexOf(rowData);
-                this.domain.selectedListRow = this.domain.dmResults[this.domain.currentDmRecordIndex];
+                if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
+                    this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().indexOf(rowData);
+                }
                 self.domain.setSelectedListRow(rowData);
             }
             self.domain.clearDmData();

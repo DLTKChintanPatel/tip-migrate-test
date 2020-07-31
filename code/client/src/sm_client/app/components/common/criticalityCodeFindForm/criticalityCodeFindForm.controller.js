@@ -1,4 +1,4 @@
-// LINT_TAG 33018D3BE7E55CD8C9BFA99AC77C556A900A3DB2D14723422C27A7AF8FF7AF34
+// LINT_TAG 66CB9A4378CE40364946C7B5BD03810332B2C3B93BE185E45D92B169117ECA84
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -26,7 +26,7 @@ class CriticalityCodeFindFormController {
 
     initialize() {
         $('#criticalityCodeQuery').find('.modal-content').resizable({});
-        $('#criticalityCodeQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#criticalityCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#criticalityCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

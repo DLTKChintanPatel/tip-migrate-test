@@ -1,4 +1,4 @@
-// LINT_TAG 9A34A5436E89302B6A97373BC232FF710D8A665AD96DC50D26ED4E312A82CE12
+// LINT_TAG 223FBE598D06C38837A635ADDD4CAD4907DFF9382A5D10B2D6E01E9A1E1291E5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,7 +24,7 @@ class CriteriaClassCodeFindFormController {
         this.vari = this.dataService.returnLanguage();
         childScope = this;
         $('#criteriaClassQuery').find('.modal-content').resizable({});
-        $('#criteriaClassQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#criteriaClassQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#criteriaClassQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

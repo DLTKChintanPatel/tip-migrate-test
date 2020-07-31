@@ -707,7 +707,8 @@ class DmParentDocumentController extends dmEvaluationController {
                         } else if (data.data.dmDocument) {
                             if (!this.domain.dmData.dmRecord.dmsn) {
                                 this.domain.dmResults.push(data.data.dmDocument);
-                                this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
+                                this.domain.getCurrentGridResults().push(data.data.dmDocument);
+                                this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
                                 this.domain.selectedListRow = data.data.dmDocument;
                             }
                             this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord,

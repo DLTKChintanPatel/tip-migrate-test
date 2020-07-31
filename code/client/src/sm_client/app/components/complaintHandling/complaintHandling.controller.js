@@ -1122,6 +1122,7 @@ class ComplaintHandlingController extends ComponentController {
             let chList = this.domain.getChList();
             chList.push(row);
             this.domain.setChList(chList);
+            this.domain.currentGridResults.push(row);
             // this.domain.currentGridResults.push(row);    //duplicate CH records are being added after new CH creation
             this.domain.currentChRecordIndex = this.domain.currentGridResults.length - 1;
             this.domain.setSelectedListRow(row);

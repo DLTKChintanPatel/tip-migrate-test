@@ -1,4 +1,4 @@
-// LINT_TAG B20FA905E3F68172968DA21BD2313FC87376EF92D6D57681673333BC4E0E4E2C
+// LINT_TAG F0F97F32EF3BA99F463B15E3431204626422ED944084FE617DB9B421C4AC55A4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,7 +18,7 @@ class PartGroupFindFormController {
 
     initialize() {
         $('#partGroupQuery').find('.modal-content').resizable();
-        $('#partGroupQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#partGroupQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#partGroupQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

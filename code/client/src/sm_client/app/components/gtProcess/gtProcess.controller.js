@@ -517,37 +517,37 @@ class GtProcessController extends ComponentController {
             return false;
         }
         let result = false;
-        if ( this.domain.gtProcessListGridData ) {
-            result = (this.domain.currentGtRecordIndex < (this.domain.gtProcessListGridData.length - 1) ? true : false);
+        if ( this.domain.currentGtGridResults ) {
+            result = (this.domain.currentGtRecordIndex < (this.domain.currentGtGridResults.length - 1) ? true : false);
         }
         return result;
     }
 
     //navigation
     prevGT() {
-        if (this.domain.gtProcessListGridData && this.domain.gtProcessListGridData.length > 1 && this.domain.currentGtRecordIndex > 0) {
+        if (this.domain.currentGtGridResults && this.domain.currentGtGridResults.length > 1 && this.domain.currentGtRecordIndex > 0) {
             this.domain.currentGtRecordIndex--;
             this.changeRecord();
         }
     }
 
     nextGT() {
-        if (this.domain.gtProcessListGridData && this.domain.gtProcessListGridData.length > 1 && this.domain.currentGtRecordIndex < this.domain.gtProcessListGridData.length - 1) {
+        if (this.domain.currentGtGridResults && this.domain.currentGtGridResults.length > 1 && this.domain.currentGtRecordIndex < this.domain.currentGtGridResults.length - 1) {
             this.domain.currentGtRecordIndex++;
             this.changeRecord();
         }
     }
 
     firstGT() {
-        if (this.domain.gtProcessListGridData && this.domain.gtProcessListGridData.length > 1) {
+        if (this.domain.currentGtGridResults && this.domain.currentGtGridResults.length > 1) {
             this.domain.currentGtRecordIndex = 0;
             this.changeRecord();
         }
     }
 
     lastGT() {
-        if (this.domain.gtProcessListGridData && this.domain.gtProcessListGridData.length > 1) {
-            this.domain.currentGtRecordIndex = this.domain.gtProcessListGridData.length - 1;
+        if (this.domain.currentGtGridResults && this.domain.currentGtGridResults.length > 1) {
+            this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.length - 1;
             this.changeRecord();
         }
     }
@@ -741,7 +741,7 @@ class GtProcessController extends ComponentController {
 
     changeRecord() {
         self = this;
-        this.domain.gtSelectRow = this.domain.gtProcessListGridData[this.domain.currentGtRecordIndex];
+        this.domain.gtSelectRow = this.domain.currentGtGridResults[this.domain.currentGtRecordIndex];
 
         let request = {
             "businessUnit": self.userData.businessUnit,

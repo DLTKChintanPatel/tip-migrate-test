@@ -1,4 +1,4 @@
-// LINT_TAG 5CECB9C5E850C796B1EE8312C2EBD914AAB24DB37332D6E1CD7D537C859DC4E0
+// LINT_TAG CEAE7E037C6D75F377A3B5EC65B0ED7BF3D941A9C2E89BA68B640D77A462BBCD
 'use strict';
 import $log from 'hlog';
 import GridController, { gridDoubleClick, getGridInstance } from '../../grid/grid.controller';
@@ -18,7 +18,7 @@ class openDmNumberFindFormController {
 
     initialize() {
         $('#dmNumberQuery').find('.modal-content').resizable({});
-        $('#dmNumberQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#dmNumberQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#dmNumberQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

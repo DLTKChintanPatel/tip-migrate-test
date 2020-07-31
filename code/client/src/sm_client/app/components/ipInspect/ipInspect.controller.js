@@ -3730,15 +3730,21 @@ class IpInspectController extends ComponentController {
             if (data.message) {
                 this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let visibleIndex = this.domain.currentIpGridResults.indexOf(this.domain.ipSelectRow);
                 // deal with real result list here
                 let index = this.domain.ipInspectListGridData.indexOf(this.domain.ipSelectRow);
                 if (index >= 0) {
                     this.domain.ipInspectListGridData.splice(index, 1);
                 }
-                if (this.domain.ipInspectListGridData.length) {
-                    this.domain.currentIpRecordIndex = 0;
+                let visibleIndex = this.domain.currentIpGridResults.indexOf(this.domain.ipSelectRow);
+                if (visibleIndex >= 0) {
+                    this.domain.currentIpGridResults.splice(visibleIndex, 1);
+                }
+                if (this.domain.currentIpGridResults.length) {
+                    this.domain.currentIpRecordIndex--;
                     this.doRecordChange();
+                } else {
+                    this.domain.currentIpRecordIndex = 0;
+                    this.$state.go("app.ipinspect.ipinspectlist");
                 }
             }
         });
