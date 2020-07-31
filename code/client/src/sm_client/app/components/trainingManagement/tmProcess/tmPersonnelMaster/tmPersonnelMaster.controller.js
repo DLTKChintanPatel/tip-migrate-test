@@ -1,4 +1,4 @@
-// LINT_TAG AFFC4707F769E0C79DFFD2AA4CB82761C05FA8E772E979E18BADFE260BEE6365
+// LINT_TAG 5854AFA4FA787045472DFE227CA4D5743EDCF725CA795C828FEEBE16FC3F7321
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -92,12 +92,17 @@ class TmPersonnelMasterController extends ComponentController {
                             let oldRecord = this.domain.currentSelectedRecord;
                             this.showPersonnelToSkillRelPrompt(oldRecord, params.tmPersonnelDTO);
                         }
+                        let oldIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         this.domain.currentSelectedRecord = data.tmPersonnelDTO;
                         if ( this.domain.newRecord == true ) {
                             this.domain.originalGridData.push( data.tmPersonnelDTO );
-                            this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                            this.domain.currentGridResults.push( data.tmPersonnelDTO );
+                            this.domain.currentRecordIndex = ( this.domain.currentGridResults.length - 1 );
                         } else {
-                            this.domain.originalGridData[this.domain.currentRecordIndex] = data.tmPersonnelDTO;
+                            if (oldIndex != -1) {
+                                this.domain.originalGridData[oldIndex] = data.tmPersonnelDTO;
+                            }
+                            this.domain.currentGridResults[this.domain.currentRecordIndex] = data.tmPersonnelDTO;
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('RECORD_CHANGED');
@@ -151,13 +156,17 @@ class TmPersonnelMasterController extends ComponentController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessTmPersonnelMaster').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
+                    let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                    if (index != -1) {
+                        this.domain.originalGridData.splice(index, 1);
+                    }
+                    this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.currentGridResults.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         } else {
                             this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.originacurrentGridResultslGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
@@ -185,13 +194,17 @@ class TmPersonnelMasterController extends ComponentController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessTmPersonnelMaster').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
+                    let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                    if (index != -1) {
+                        this.domain.originalGridData.splice(index, 1);
+                    }
+                    this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.currentGridResults.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         } else {
                             this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.originacurrentGridResultslGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
@@ -205,30 +218,30 @@ class TmPersonnelMasterController extends ComponentController {
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -241,11 +254,11 @@ class TmPersonnelMasterController extends ComponentController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {

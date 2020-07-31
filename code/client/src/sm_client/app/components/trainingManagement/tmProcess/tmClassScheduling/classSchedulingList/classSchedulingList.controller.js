@@ -1,4 +1,4 @@
-// LINT_TAG A9B740F12B7093BDFA67C89D906EB40395EFF968EA8136917C8938BC33530D52
+// LINT_TAG B89C863D8A6555F2641C6CF6850C3D7BB4D3E645CB6E912E183EE6BAD6733999
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -32,6 +32,12 @@ class ClassSchedulingListController extends TmClassSchedulingController {
             "autoLoad":     true,
             "ctx":          this
         };
+
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData,
+            "paginate": false,
+            "pageSize": 8
+        });
 
         this.classSchedulingListGridData = [];
         if (this.domain.originalGridData) {
@@ -73,25 +79,42 @@ class ClassSchedulingListController extends TmClassSchedulingController {
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
+                let filter = e.component.getCombinedFilter();
+                $log.info( 'filter', filter );
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
                 } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                    e.component.selectRows(self.domain.currentSelectedRecord);
                 }
                 this.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
                 self.getClassPurpose(self.domain.currentSelectedRecord);
                 self.getInstructorComments(self.domain.currentSelectedRecord);
+
+                if (self.mapSource) {
+                    self.mapSource.filter(filter ? filter : null);
+                    self.mapSource.sort(sortOptions ? sortOptions : null);
+                    self.domain.currentGridResults = self.mapSource.store()._array.slice();
+
+                    if (filter || sortOptions) {
+                        self.mapSource.load()
+                            .done(function (items) {
+                                $log.info('My filtered datasource', items);
+                                self.domain.currentGridResults = items;
+                                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                            });
+                    }
+                }
             }
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+            self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
             if ( self.domain.currentRecordIndex > -1) {
                 this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
                 this.getClassPurpose(this.domain.currentSelectedRecord);
@@ -107,7 +130,7 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                 self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
                 this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
             }
         };
@@ -145,6 +168,11 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = this.domain.originalGridData[0];
                 this.classSchedulingListGridData = this.domain.originalGridData;
+                this.mapSource = new DevExpress.data.DataSource({
+                    "store":    this.domain.originalGridData,
+                    "paginate": false,
+                    "pageSize": 8
+                });
             }
         } );
     }
