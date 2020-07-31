@@ -1,4 +1,4 @@
-// LINT_TAG 402323F88BA152797CEBB833348D80ACABBF5181FBA74B0487E22F7129D622BA
+// LINT_TAG 292BAB5A97ED8A0414129A948F456C8F0462A217195740A8BCE3AF52716D78F9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5371,6 +5371,11 @@ public class NonconformanceService {
                     }
                 }
 
+            //need to delete task plans if disposition changed
+            if(!isNew && !isNullorEmpty(updatesNclineD.getDisposition()) && !updatesNclineD.getDisposition().equals(fetchedNclineD.getDisposition())) {
+                this.deleteTasksIfDispositionChange(nclineDUpdate);
+            }
+
             if (isNew) {
                 nclineDUpdate.setRevision(1);
                 nclineDUpdate.setBusinessUnit(req.getBusinessUnit());
@@ -5422,7 +5427,7 @@ public class NonconformanceService {
             
             //Delete the task plan if user choose to not to use task planning for the letter
             this.deleteTaskIfNotRequiredInNcLineD(nclineDUpdate);
-            
+
             if(!isNullorEmpty(nclineDUpdate.getDisposition()) && "T".equals(nclineDUpdate.getDetailTaskPlanReq())){
                 checkAutoFillDisposition(nclineDUpdate, ncType, ncRecord, req.getLoginId());
             }
@@ -5459,6 +5464,16 @@ public class NonconformanceService {
                 nonconformanceTaskDAO.deleteNcTaskPlan(taskToDelete);
             }  
             nclineUpdate.setDeleteTaskPlans(false);
+        }
+    }
+
+    private void deleteTasksIfDispositionChange(NclineD nclineDUpdate) throws Exception {
+        List<String> letters = new ArrayList<>();
+        letters.add(nclineDUpdate.getNcLetter());
+        long[] lineNumbers = { nclineDUpdate.getLineNumber() };
+        List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(nclineDUpdate.getBusinessUnit(), nclineDUpdate.getNcsn(), letters, lineNumbers);
+        for(NcTaskPlan taskToDelete : ncTaskPlansFromDb) {
+            nonconformanceTaskDAO.deleteNcTaskPlan(taskToDelete);
         }
     }
 
