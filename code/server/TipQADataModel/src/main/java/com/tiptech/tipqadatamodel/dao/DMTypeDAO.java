@@ -359,7 +359,7 @@ public class DMTypeDAO extends BaseDAO{
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT DMTC.DM_TYPE_TO_CAT_REL_PK,DMTC.DM_TYPE_CODE,DM.DM_CATEGORY,DMTC.BUSINESS_UNIT ,DM.DM_CATEGORY_DESC  FROM DM_TYPE_TO_CAT_REL DMTC,DM_CATEGORY DM WHERE DMTC.DM_CATEGORY=DM.DM_CATEGORY AND DMTC.DM_TYPE_CODE=:DM_TYPE_CODE");
-        sql.append(" AND DMTC.BUSINESS_UNIT = :businessUnit");
+        sql.append(" AND DM.BUSINESS_UNIT = :businessUnit");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
          List<DmTypeToCategoryRelRequestDTO> result = new ArrayList<>();
