@@ -1729,22 +1729,22 @@ public class NotificationTemplateService {
     }
 
     public EmailResponseDTO writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments,
-                                                  boolean escalation, boolean sendToSupervisor) throws Exception {
+                                                  boolean escalation, boolean sendToSupervisor, String taskAssignee, boolean isTaskNotification, String taskCode, String taskCodeDesc) throws Exception {
         Boolean response = false;
         AcIds acIds = null;
         EmailResponseDTO emailResponse = new EmailResponseDTO();
         emailResponse.setSentSuccess(false);
         String toId = "";
         if (sendToSupervisor) {
-            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(caRecord.getLastEscLoginid(), caRecord.getBusinessUnit());
+            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(isTaskNotification ? taskAssignee : caRecord.getLastEscLoginid() , caRecord.getBusinessUnit());
             if (acIdsBums != null) {
                 toId = acIdsBums.getSupervisor();
             }
         } else {
-            toId = caRecord.getCaWhoResp();
+            toId = isTaskNotification ? taskAssignee : caRecord.getCaWhoResp();
         }
         if (!StringHelper.isNullorEmpty(toId)) {
-            response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "", false, false);
+            response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "", isTaskNotification, false, taskCode, taskCodeDesc);
         } else {
             emailResponse.setSupervisorNotFound(
                     true); // 39589: if there is no AC_IDS_BUM.SUPERVISOR then the email and date next escalation

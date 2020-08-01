@@ -1,4 +1,4 @@
-// LINT_TAG E14E0EAC455E91B691085D75AEBCAC58A6EF0F56EB326ED9AC57919F9CAAFD9B
+// LINT_TAG 5FB875BB21B4910F0B29478E7B191CE154E45F0FE3FEF72BC268F9A87CD13279
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5498,6 +5498,7 @@ public class InspectionService {
             
             if (ipResult != null) {
                 BeanUtils.copyProperties(ipCriteriaData, ipResult);
+                ipCriteriaData.setCritSN(ipResult.getCritSn());
             } else {
                 //we need to add the criteria to the inspection
                 specificCriteriaData = specificCriteriaDataMap.get(measurementData.getCritCode());

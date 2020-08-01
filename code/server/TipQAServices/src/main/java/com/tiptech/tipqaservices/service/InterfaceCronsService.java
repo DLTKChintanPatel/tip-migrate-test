@@ -1142,7 +1142,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                         "Started to send email for CaRecord : " + record.getCasn() + ".", logs);
                                 emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord,
-                                        templateDescription, null, true, true);
+                                        templateDescription, null, true, true, "", false, "", "");
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
                                         clearEscFieldsForCA(
@@ -1189,7 +1189,8 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                         "Started to send email for CaRecord :" + record.getCasn() + ".", logs);
                                 emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord,
-                                        templateDescription, null, true, false);
+                                        templateDescription, null, true, false, "", false, "", "");
+
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.getLastSuccessfulSentId() != null) {
                                         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(
@@ -1277,7 +1278,8 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     "Started to send email for CA Task Planning  : " + record.getCasn() + ".",
                                     logs);
                             emailResponse = notificationTemplateService.writeEmailRecordForCa(caRecord,
-                                    templateDescription, null, true, true);
+                                    templateDescription, null, true, true, record.getAssignTo(), true, record.getCorrectCode(), record.getCorrectLongDesc());
+
                             if (emailResponse != null && emailResponse.isSentSuccess()) {
                                 if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
                                     clearEscFieldsforCATaskPlan(record);
@@ -1321,7 +1323,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     "Started to send email for CA Task Planning : " + record.getCasn() + ".",
                                     logs);
                             emailResponse = notificationTemplateService.writeEmailRecordForCa(caRecord,
-                                    templateDescription, null, true, false);
+                                    templateDescription, null, false, false, record.getAssignTo(), true, record.getCorrectCode(), record.getCorrectLongDesc());
                             if (emailResponse != null && emailResponse.isSentSuccess()) {
                                 if (emailResponse.getLastSuccessfulSentId() != null) {
                                     AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), caRecord.getBusinessUnit());
@@ -1363,7 +1365,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         }
         agentLog.addAgentLogDetails(agentInfo, logId,
                 EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                "Completed Agent EscalationForNcTaskPlanning.",
+                "Completed Agent EscalationForCaTaskPlanning.",
                 logs);
     }
 
