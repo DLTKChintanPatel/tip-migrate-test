@@ -1,4 +1,4 @@
-// LINT_TAG 17B67A3719173FA336F3F4CBEE9F4FE25EE33359D30FDD1E8BAF9E630FD4822
+// LINT_TAG 2A764E48B9D7B74F5555B33F03942E46D9596134189EF2B0C809742148BD6FBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -884,11 +884,12 @@ public class ShopFloorService {
                     if(specificInstructionToSave.getSpecInstOrder() == null || specificInstructionToSave.getSpecInstOrder() <= 0L) {
                         specificInstructionToSave.setSpecInstOrder(1L);
                     }
-                    if(oldSpecInstruction.getSpecInstOrder() != null && 
-                            specificInstructionToSave.getSpecInstOrder() != null &&
-                            oldSpecInstruction.getSpecInstOrder() >= specificInstructionToSave.getSpecInstOrder()) {
-                        specificInstructionToSave.setSpecInstOrder(oldSpecInstruction.getSpecInstOrder() + 1L);
-                    }
+                    //display order should not be updating on edit
+//                    if(oldSpecInstruction.getSpecInstOrder() != null &&
+//                            specificInstructionToSave.getSpecInstOrder() != null &&
+//                            oldSpecInstruction.getSpecInstOrder() >= specificInstructionToSave.getSpecInstOrder()) {
+//                        specificInstructionToSave.setSpecInstOrder(oldSpecInstruction.getSpecInstOrder() + 1L);
+//                    }
                 } else {
                     response.setMessage("No SnSpecInstructions found to updateRelation");
                     return response;
