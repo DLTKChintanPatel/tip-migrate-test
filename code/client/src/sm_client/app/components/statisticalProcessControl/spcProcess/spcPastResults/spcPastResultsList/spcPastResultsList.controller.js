@@ -1,4 +1,4 @@
-// LINT_TAG EFAA07F544FAF26B546C67933F13B0BDA799BD9759F56AD28B618E44DAB2ED35
+// LINT_TAG 1707BE95ACE16AABBDC40E6B0D13F4675733BE02E993E8208C2BBDE989788C0D
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller';
@@ -41,12 +41,14 @@ class SpcPastResultsListController extends SpcPastResultsController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'virtual'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
+        gridConfig.keyExpr = [ 'sessionSn', 'businessUnit' ];
+        gridConfig.focusedRowEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -113,7 +115,12 @@ class SpcPastResultsListController extends SpcPastResultsController {
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.spcPastResultsGridContainer);
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        let key = {
+            'sessionSn':    this.domain.currentSelectedRecord.sessionSn,
+            'businessUnit': this.domain.currentSelectedRecord.businessUnit
+        };
+        dataGrid.selectRows(key, false);
+        dataGrid.option('focusedRowIndex', this.domain.currentRecordIndex);
     }
 }
 
