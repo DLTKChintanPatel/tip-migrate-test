@@ -1,4 +1,4 @@
-// LINT_TAG 310F4733D6AC19C66BB7259CC85FC5A6F69B9C844321F16C2A5D2E64A0F33BBE
+// LINT_TAG EC8620FE87B798DB384E6F39690742D73BA6F1945891A75ECF49F2A407D03037
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7740,8 +7740,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     openAssetNumberFindForm() {
-        angular.element('#assetNumberQuery').modal('show');
-        openAssetNumberFindForm(this, null, null, null, true);
+        this.formLoaded.assetnumber = true;
+        this.timeout(() => {
+            angular.element('#assetNumberQuery').modal('show');
+            openAssetNumberFindForm(this, null, null, null, true);
+        }, 0);
     }
 
     assetNumberFindFormGridClickOK(data) {
