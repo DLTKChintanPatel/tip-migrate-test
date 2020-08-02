@@ -10217,6 +10217,7 @@ LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE = This record is lo
 LOCKED_BY_SAME_USER_IN_OTHER_SESSION = This record is locked with the same Login ID as you. Unlocking this record will lose all data from the other locked session.
 MISSING_ASSET_NUMBER_IN_HEADER_INFORMARTION = Not Enough header information was specified. You must enter an Asset Number before continuing.
 GROUP = Group
+SKILL_REACTIVATE_CONFIRM=This Skill Level is currently inactive. Would you like to reactivate?
 ASSET_NUMBER_TO_CAPTURE =  Asset Number to Capture
 ASSET_FAMILY_TO_CAPTURE = Asset Family to Capture
 GROUP_NAME_OR_GROUP_NO_CAN_NOT_BE_EMPTY = Group name or Group Number can not be empty.
