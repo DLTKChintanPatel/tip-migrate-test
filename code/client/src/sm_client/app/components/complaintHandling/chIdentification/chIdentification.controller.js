@@ -149,7 +149,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         });
 
         var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("ChIdentificationParentId", displayAdminPane);
+        this.handleAdminUIPaneOpenClose("CHIdentificationParentId", displayAdminPane);
     }
 
     activate() {
