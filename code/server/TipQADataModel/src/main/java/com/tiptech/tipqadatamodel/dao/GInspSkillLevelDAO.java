@@ -1,4 +1,4 @@
-// LINT_TAG 583DED7FCD81E8AB3BB8F67726F4CD70C0D510F1BA02874CFEF0B964FD6BCD2E
+// LINT_TAG 5E2DA383F25CBE0C628A8051B0214A1FA05A428081B1954480CF10B3E3596279
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -510,8 +510,8 @@ public class GInspSkillLevelDAO {
                     sb.append(" AND G_SKILLS_TO_EMP.LOGINID = :loginId \n");
                 }
                 sb.append("         AND G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit \n" +
-                    "         AND (G_SKILLS_TO_EMP.R_STATUS = 'A')\n" +
-                    "ORDER BY G_SKILLS_TO_EMP.SKILL_REQ DESC, G_SKILLS_TO_EMP.DATE_MODIFIED DESC");
+                    "         AND (G_SKILLS_TO_EMP.R_STATUS = 'A')\n");
+                   // "ORDER BY G_SKILLS_TO_EMP.SKILL_REQ DESC, G_SKILLS_TO_EMP.DATE_MODIFIED DESC");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("masterBusinessUnit", masterBusinessUnit);
