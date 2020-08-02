@@ -1,4 +1,4 @@
-// LINT_TAG 744FE7A99F7EEF57D46EF462EF59FD54C38157A0D05C39FBB5F9BCF20F70F258
+// LINT_TAG 8F313D3B2F46FF3F83DD974FF1979E6EB6714C6C146FC5644BF164CCAC62F37A
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -122,8 +122,18 @@ class TmSkillLevelController extends ComponentController {
         this.softWarningMessageClickYes = this.deleteRecord;
     }
 
+    reactivateWarning() {
+        this.warningYesNoMessage = this.vari[0].SKILL_REACTIVATE_CONFIRM;
+        angular.element( "#tmSkillLevelYesNoParentWarningModal" ).modal( "show" );
+        this.softWarningMessageClickYes = this.reactivateSkillLevel;
+    }
+
     deleteRecord() {
         this.saveDataToDb(true, false);
+    }
+
+    reactivateSkillLevel() {
+        this.saveDataToDb(false, true);
     }
 
     allowPrev () {
