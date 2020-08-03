@@ -1,4 +1,4 @@
-// LINT_TAG D1B5BF6DE4AD8030E6792F184E8466A655EAEC3FAC28EBAD9BB2FE2029469774
+// LINT_TAG 8F313D3B2F46FF3F83DD974FF1979E6EB6714C6C146FC5644BF164CCAC62F37A
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -122,8 +122,18 @@ class TmSkillLevelController extends ComponentController {
         this.softWarningMessageClickYes = this.deleteRecord;
     }
 
+    reactivateWarning() {
+        this.warningYesNoMessage = this.vari[0].SKILL_REACTIVATE_CONFIRM;
+        angular.element( "#tmSkillLevelYesNoParentWarningModal" ).modal( "show" );
+        this.softWarningMessageClickYes = this.reactivateSkillLevel;
+    }
+
     deleteRecord() {
         this.saveDataToDb(true, false);
+    }
+
+    reactivateSkillLevel() {
+        this.saveDataToDb(false, true);
     }
 
     allowPrev () {
@@ -171,8 +181,12 @@ class TmSkillLevelController extends ComponentController {
                     angular.element( "#tmSkillLevelParentWarningModal" ).modal( "show" );
                 } else {
                     if ( params.isUpdating && !params.isReactivating) {
+                        this.domain.tmSkillLevelGridData = this.domain.tmSkillLevelGridData ? this.domain.tmSkillLevelGridData : [];
+                        this.domain.tmSkillLevelGridData[this.domain.tmSkillLevelGridData.indexOf(this.domain.selectedListRow)] = data.data.gInspSkillLevel;
                         this.domain.currentGridResults[this.domain.currentTmSkillLevelRecordIndex] = data.data.gInspSkillLevel;
                     } else if (params.isCreating) {
+                        this.domain.tmSkillLevelGridData = this.domain.tmSkillLevelGridData ? this.domain.tmSkillLevelGridData : [];
+                        this.domain.tmSkillLevelGridData[this.domain.tmSkillLevelGridData.indexOf(this.domain.selectedListRow)].push(data.data.gInspSkillLevel);
                         this.domain.currentGridResults.push( data.data.gInspSkillLevel );
                         this.domain.currentTmSkillLevelRecordIndex = this.domain.currentGridResults.length - 1;
                     } else if (params.isDeleting || params.isReactivating) {

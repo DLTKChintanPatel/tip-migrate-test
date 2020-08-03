@@ -1,4 +1,4 @@
-// LINT_TAG 9CF960720E7F6649898C29E10E2C9E00BFF469C312F208991DA0D9FF601D7088
+// LINT_TAG 55A2039DCC63CBED61663FF8C5AE6808CE35CA18DE88DBEE1429B946F0CBC09F
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -56,6 +56,12 @@ class WorkInstructionController extends ComponentController {
                 //this.domain.screenIsViewOnly = !result;
                 this.domain.moduleSetupCanEdit = result;
             });
+
+        if (this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822 && this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType == 'E') {
+            this.domain.screenIsViewOnly = false;
+        } else {
+            this.domain.screenIsViewOnly = true;
+        }
     }
 
     activate () {

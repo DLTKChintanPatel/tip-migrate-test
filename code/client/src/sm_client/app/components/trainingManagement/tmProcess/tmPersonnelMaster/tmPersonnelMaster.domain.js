@@ -1,4 +1,4 @@
-// LINT_TAG 37F04F1ADECBFE353B17BC22925196B8F79182B916218E30D3BD2349C66F8DD9
+// LINT_TAG FE6A049B8B188D801C079D50B56D4F168E5461824942DCFC99A62ECBA556A1CC
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,7 @@ class tmPersonnelMasterDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentGridResults = [];
     }
 
     createRecord() {

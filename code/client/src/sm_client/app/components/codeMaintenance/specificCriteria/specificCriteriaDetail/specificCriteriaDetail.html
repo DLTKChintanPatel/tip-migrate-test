@@ -233,7 +233,7 @@
                 <div class="tipitem margin-betn-divs">
                     <div class="row">
                         <div class="col-sm-6">
-                            <label><input type="checkbox" ng-disabled="vm.critRecord.measurementReq != 'T'" ng-model="vm.critRecord.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.setDfltMachineDataTestName()"> {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
+                            <label><input type="checkbox" ng-disabled="vm.critRecord.measurementReq != 'T' || vm.isScreenReadOnly" ng-model="vm.critRecord.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.setDfltMachineDataTestName()"> {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
                         </div>
                         <div class="col-sm-6">
                             <label class="wrap-lablel">{{ vm.vari[0].TEST_NAME }}</label>
@@ -244,17 +244,17 @@
                     <div class="tipitem margin-betn-divs">
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-model="vm.critRecord.machineDataRetrievalMethod" value="S" ng-change="vm.dataChanged()"> {{ vm.vari[0].STATIC }}
+                                <input type="radio" ng-disabled="vm.critRecord.machineCapable != 'T' || vm.isScreenReadOnly " ng-model="vm.critRecord.machineDataRetrievalMethod" value="S" ng-change="vm.dataChanged()"> {{ vm.vari[0].STATIC }}
                             </label>                
                         </div>
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-model="vm.critRecord.machineDataRetrievalMethod" value="P" ng-change="vm.dataChanged()"> {{ vm.vari[0].POLLING }}
+                                <input type="radio" ng-disabled="vm.critRecord.machineCapable != 'T' || vm.isScreenReadOnly" ng-model="vm.critRecord.machineDataRetrievalMethod" value="P" ng-change="vm.dataChanged()"> {{ vm.vari[0].POLLING }}
                             </label>                
                         </div>
                         <div class="col-sm-4" >
                             <label class="fixed-length">
-                                <input type="radio" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-model="vm.critRecord.machineDataRetrievalMethod" value="A" ng-change="vm.dataChanged()"> {{ vm.vari[0].AUTO_ACCEPT }}
+                                <input type="radio" ng-disabled="vm.critRecord.machineCapable != 'T' || vm.isScreenReadOnly" ng-model="vm.critRecord.machineDataRetrievalMethod" value="A" ng-change="vm.dataChanged()"> {{ vm.vari[0].AUTO_ACCEPT }}
                             </label>                
                         </div>
                     </div>
@@ -313,7 +313,7 @@
                     <div class="col-sm-6">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.toolNumbersRequired" ></div> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
-                            <label ng-mouseenter="vm.openHelpInfo('Tool_Usage_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-model="vm.critRecord.toolNumbersRequired" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.handleRequiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
+                            <label ng-mouseenter="vm.openHelpInfo('Tool_Usage_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.toolNumbersRequired" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.handleRequiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                         </div>
                         <div class="col-sm-12" >
                             <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}" ng-mouseenter="vm.openHelpInfo('Tool_Usage_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
