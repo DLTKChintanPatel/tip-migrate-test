@@ -1,4 +1,4 @@
-// LINT_TAG 61FA440D5B9CCBFE0FEAD218612992B5B6224251BEA5F2969EB5B1BD7402D388
+// LINT_TAG 776A5013AD19A1CA158162A0F9463B2906A8B5E9646CEB4F23D309838CC958D2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -76,6 +76,7 @@ class SpecificCriteriaController extends ComponentController {
         if (this.userData.restrictCustomer) {
             this.domain.headerData.customerNumber = this.userData.restrictCustomer;
         }
+        this.setReadOnlyFlags();
     }
 
     getRequiredToolsGridList(record) {
@@ -1387,6 +1388,12 @@ class SpecificCriteriaController extends ComponentController {
 
     showWarningMessage(msg, decision) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
+    setReadOnlyFlags() {
+        this.domain.deleteDisable = this.domain.accessType != "E" ? true : false;
+        this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
+        this.domain.headerDisable = this.domain.accessType != "E" ? true : false;
     }
 }
 
