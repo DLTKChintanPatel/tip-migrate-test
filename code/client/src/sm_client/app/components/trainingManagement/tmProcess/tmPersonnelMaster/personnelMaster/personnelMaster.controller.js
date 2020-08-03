@@ -1,4 +1,4 @@
-// LINT_TAG AD2693A61ECEB995711CCA1C3FD95AED36F64C308691FC628B0C2D5DA3DA5ED
+// LINT_TAG 29479E7809B93AA613920E179EF01BA22FEBEF19887CF317112A02767901FDD9
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -96,6 +96,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         this.record.dateHired = this.frmtDateToDate(record.dateHired);
         this.record.nextAssessmentDate = this.frmtDateToDate(record.nextAssessmentDate);
         this.record.dateAssigned = this.frmtDateToDate(record.dateAssigned);
+        this.record.dateModified = this.dateToFrmtDateDetailedCorrectHours( record.dateModified );
     }
 
     valChanged () {

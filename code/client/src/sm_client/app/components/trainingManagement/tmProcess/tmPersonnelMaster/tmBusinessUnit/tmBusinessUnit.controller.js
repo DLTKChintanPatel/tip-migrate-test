@@ -1,4 +1,4 @@
-// LINT_TAG 6BCF41437F8541023C5F5CB3177D637612104F60017AC6F6844D28CC39319971
+// LINT_TAG E9D5E628830A148F4F50EE204260007345E8D0AD0D3B83874A62E140A3BA43FF
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -84,7 +84,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
 
     convertDate(record) {
         if (this.record) {
-            // this.record.dateModified = ((record && record.dateModified) ? this.frmtDateToDate( record.dateModified ) : null);
+            this.record.dateModified = ((record && record.dateModified) ? this.dateToFrmtDateDetailedCorrectHours( record.dateModified ) : null);
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 788B978F5BED0ACE8C945D5D362C730F5072BFBB4670C94181F3A83F6137E10B
+// LINT_TAG 8805DF76EC66D7CF7ED7E8E712C8098EEF1E19CD627D250E29B822D2A2862926
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -158,12 +158,12 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             } else {
                 this.domain.originalGridData = data.tmPersonnelDTO;
                 if (this.domain.originalGridData) {
-                    for (var i = 0; i < this.domain.originalGridData.size; i++) {
+                    for (var i = 0; i < this.domain.originalGridData.length; i++) {
                         this.domain.originalGridData[i].dateHired = this.frmtDateToDate( this.domain.originalGridData[i].dateHired );
                         this.domain.originalGridData[i].plannedEndDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedEndDate );
                         this.domain.originalGridData[i].dateAssessed = this.frmtDateToDate( this.domain.originalGridData[i].dateAssessed );
                         this.domain.originalGridData[i].nextAssessmentDate = this.frmtDateToDate( this.domain.originalGridData[i].nextAssessmentDate );
-                        this.domain.originalGridData[i].dateModified = this.frmtDateToDate( this.domain.originalGridData[i].dateModified );
+                        this.domain.originalGridData[i].dateModified = this.dateToFrmtDateDetailedCorrectHours( this.domain.originalGridData[i].dateModified );
                     }
                 }
                 this.domain.currentRecordIndex = 0;

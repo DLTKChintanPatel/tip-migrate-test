@@ -1,4 +1,4 @@
-// LINT_TAG 5854AFA4FA787045472DFE227CA4D5743EDCF725CA795C828FEEBE16FC3F7321
+// LINT_TAG 9AED4444ED9EC9850A5C5B9732AC419855AD2E152FBA19163E9428D6F6F5EB2A
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -67,6 +67,7 @@ class TmPersonnelMasterController extends ComponentController {
         record.dateHired = this.dateToFrmtDate(record.dateHired);
         record.nextAssessmentDate = this.dateToFrmtDate(record.nextAssessmentDate);
         record.dateAssigned = this.dateToFrmtDate(record.dateAssigned);
+        record.dateModified = this.frmtDateDetailedToDate(record.dateModified);
     }
 
     saveData(record) {
@@ -405,6 +406,8 @@ class TmPersonnelMasterController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
+                "dataType":  'date',
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang.DATE_REVISED
             },
             {
@@ -527,6 +530,8 @@ class TmPersonnelMasterController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
+                "dataType":  'date',
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang.DATE_REVISED
             },
             {
