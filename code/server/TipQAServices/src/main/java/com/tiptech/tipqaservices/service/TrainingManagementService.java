@@ -1,4 +1,4 @@
-// LINT_TAG 81DC6CB7ACAE2FCAB8438A15ABC31838071E92EB68541F8CF219515F37C4A8A4
+// LINT_TAG D3A63D94708F117A728914C34452314785711CC9225B506992D592688BB9EAA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,8 @@ import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
 import com.tiptech.tipqadatamodel.domain.TmSkillToProc;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmParametersRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmParametersResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -1350,6 +1352,12 @@ public class TrainingManagementService {
                 response.setTmPersonnelAuditList(tmPersonnelAuditList);
             }
         }
+        return response;
+    }
+
+    public TmParametersResponseDTO tmParameters(TmParametersRequestDTO req) {
+        TmParametersResponseDTO response = new TmParametersResponseDTO();
+        response.setSetup(trainingManagementDAO.getTmSetup(req.getBusinessUnit()));
         return response;
     }
 }
