@@ -4762,7 +4762,8 @@ class ShopFloorExecutionController extends ComponentController {
                     //
                     this.customDataCaptureView[i].addedToCustomDTO = false; //To support duplicate element saving
                     this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId;
-                    this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
+                    this.customDataCaptureView[i].isRequired = (!this.isNullOrEmpty(this.customDataCaptureView[i].isRequired) && (this.customDataCaptureView[i].isRequired === "T"
+                    || this.customDataCaptureView[i].isRequired == true)) ? true : false;
                     this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
                     if (this.domain.sfeViewOnly || this.recordIsViewOnly) {
                         this.customDataCaptureView[i].isReadOnly = true;
@@ -5131,10 +5132,16 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getSavedElementsDataAll(snTransHistSn, groupManagementInfo) {
-        if (this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
+        let stepSn;
+        if (groupManagementInfo) {
+            stepSn = groupManagementInfo.stepSn;
+        } else {
+            stepSn = this.domain.currentOperationInfo.woOperationStepRecord.stepSn;
+        }
+        if (stepSn) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "stepSn":       !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepSn : this.domain.currentOperationInfo.woOperationStepRecord.stepSn
+                "stepSn":       stepSn
             };
             return this.shopFloorExecutionService.getMinStepSn(params).then(data => {
                 let message = data.message;
@@ -5505,12 +5512,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (this.customDataCaptureView[i].isRequired && this.customDataCaptureView[i].elementType != 'sectionHeader') {
                     batches.forEach(batchRecord => {
                         this.customElementData = {};
-                        let customElementDataFromDb;
-                        if (!this.objectIsEmpty(groupManagementInfo)) {
-                            customElementDataFromDb = this.domain.saveElementDataForGroupManagment[groupManagementInfo.woGridIdx].customElementData;
-                        } else {
-                            customElementDataFromDb = this.customElementsDataFromDb;
-                        }
+                        let customElementDataFromDb = this.customElementsDataFromDb;
                         this.updateView(customElementDataFromDb, null, batchRecord, true);
                         if (this.isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue])) {
                             if (this.customDataCaptureView[i].elementType == "recordAsset") {
@@ -11959,6 +11961,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.customCalcNeedToBeSaved = false;
         this.customDataCaptureView = [];
         this.currentSelectedBatch = {};
+        this.recordIsViewOnly = this.domain.sfeViewOnly;
         //Load custom data capture elements
         let promise1 = this.loadCustomElements(this.domain.selectedGroupManagementWoTabListingRow, this.domain.customElementDtoList[this.domain.groupManagementWoTabListingSelectedIdx]);
         let promise2 = this.loadSnTransHist(this.domain.selectedGroupManagementWoTabListingRow);
@@ -12509,7 +12512,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.domain.groupManagementWoGridData.forEach(row => {
                             let statusObj = {
                                 "stepSn":     row.minStepSn,
-                                "status":     "not started",
+                                "status":     row.groupStatus == "O" && row.operationStatus != "C" ? "not started" : "completed",
                                 "warningMsg": ""
                             };
                             this.domain.groupManagementCompletionStatusAndMsg.push(statusObj);
@@ -12573,7 +12576,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.domain.groupManagementCompleteBatchDeferred.resolve();
             } else {
                 let idx = groupManagementInfo.woGridIdx;
-                for (let i = idx + 1; idx < this.domain.groupManagementWoGridData.length; i++) {
+                for (let i = idx + 1; i < this.domain.groupManagementWoGridData.length; i++) {
                     let groupManagementWoGridRow = this.domain.groupManagementWoGridData[i];
                     groupManagementWoGridRow.woGridIdx = i;
                     if (groupManagementWoGridRow.groupStatus == "O" && groupManagementWoGridRow.operationStatus != "C") {
