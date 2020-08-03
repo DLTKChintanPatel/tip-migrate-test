@@ -1,4 +1,4 @@
-// LINT_TAG 776A5013AD19A1CA158162A0F9463B2906A8B5E9646CEB4F23D309838CC958D2
+// LINT_TAG BD680E252FC751206948A1DC5A0D6F2BA26172AF936710D942CCF6FE41BEB2E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -47,7 +47,7 @@ class SpecificCriteriaController extends ComponentController {
             "processCode":   "PROCESS_CODE"
         };
 
-        if (!this.$state.previousState.name.includes("app.specificcriteria")) {
+        if (!this.$state.previousState.name.includes("app.specificcriteria") && !this.$state.previousState.name.includes("app.workinstruction.workordersteprelation.workorderstepspecificcriteria")) {
             this.domain.ipSetup = null;
         }
         this.getIpPwAdmin();
