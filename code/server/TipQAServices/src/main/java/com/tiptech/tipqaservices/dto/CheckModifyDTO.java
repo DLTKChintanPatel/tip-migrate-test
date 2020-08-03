@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  */
 public class CheckModifyDTO extends BaseDTO {
     private boolean modifiable;
+    private boolean allowDelete;
 
     public boolean isModifiable() {
         return modifiable;
@@ -23,10 +24,19 @@ public class CheckModifyDTO extends BaseDTO {
         this.modifiable = modifiable;
     }
 
+    public boolean isAllowDelete() {
+        return allowDelete;
+    }
+
+    public void setAllowDelete(boolean allowDelete) {
+        this.allowDelete = allowDelete;
+    }
+
     @Override
     public String toString() {
-        return "CheckModifyDTO{" + "modifiable=" + modifiable + '}';
+        return "CheckModifyDTO{" +
+                "modifiable=" + modifiable +
+                ", allowDelete=" + allowDelete +
+                '}';
     }
-    
-    
 }

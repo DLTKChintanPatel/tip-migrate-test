@@ -17,6 +17,7 @@ import java.util.List;
 public class NcSerialMasterListResponseDTO extends BaseDTO{
     private List<NcSerialMaster> ncSerialMasterList;
     private List<NcSerialMaster> ncSerialMasterForUnassigned;
+    private List<NcSerialMaster> ncSerialClsList;
 
     public List<NcSerialMaster> getNcSerialMasterList() {
         return ncSerialMasterList;
@@ -32,6 +33,14 @@ public class NcSerialMasterListResponseDTO extends BaseDTO{
 
     public void setNcSerialMasterForUnassigned(List<NcSerialMaster> ncSerialMasterForUnassigned) {
         this.ncSerialMasterForUnassigned = ncSerialMasterForUnassigned;
+    }
+
+    public List<NcSerialMaster> getNcSerialClsList() {
+        return ncSerialClsList;
+    }
+
+    public void setNcSerialClsList(List<NcSerialMaster> ncSerialClsList) {
+        this.ncSerialClsList = ncSerialClsList;
     }
 
     @Override

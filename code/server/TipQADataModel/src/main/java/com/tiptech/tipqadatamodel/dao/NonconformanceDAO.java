@@ -873,7 +873,37 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
-    
+    public void deleteNcLetterFromNclineCls(NclineCls ncl) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        NclineClsHist nclineClsHist = new NclineClsHist();
+
+        try {
+            //Delete child ncSerialCreate records
+            Query query = session.createQuery("delete NcSerialCls where ncsn = :ncsn and ncLetter = :ncLetter and businessUnit = :businessUnit and lineNumber =:lineNumber");
+            query.setParameter("ncsn", ncl.getNcsn());
+            query.setParameter("ncLetter", ncl.getNcLetter());
+            query.setParameter("businessUnit", ncl.getBusinessUnit());
+            query.setParameter("lineNumber", ncl.getLineNumber());
+            query.executeUpdate();
+
+            //JPC 4/8/16 ID#32239 mark letter as deleted in audit trail.
+            BeanUtils.copyProperties(ncl, nclineClsHist);
+            nclineClsHist.setIsLetterDeleted("T");
+            nclineClsHist.setRevision(ncl.getRevision() + 1);
+            session.save(nclineClsHist);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+
     public NclineCls getNclineCls(long ncsn, String businessUnit, String ncLetter, long lineNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineCls.class);

@@ -3121,6 +3121,11 @@ public class NonconformanceService {
     public CheckModifyDTO checkModifyNclineD(NcLetterAndLineRequestDTO req) throws SQLException {
         CheckModifyDTO response = new CheckModifyDTO();
         boolean found = false;
+        boolean allowDelete = true;
+        List <NcSerialCls> ncSerialCls = nonconformanceDAO.getNcSerialClsListByLetterLine(req.getNcsn(), req.getNcLetter(), req.getLineNumber(), req.getBusinessUnit());
+        if (ncSerialCls.size()>0) {
+            allowDelete = false;
+        }
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(req.getNcsn(), req.getBusinessUnit());
         for (NclineCls nclineCls : nclinesCls) {
             if(nclineCls.getNcLetter().equals(req.getNcLetter())
@@ -3131,6 +3136,7 @@ public class NonconformanceService {
             }
         }
         response.setModifiable(!found);
+        response.setAllowDelete(allowDelete);
         return response;
     }
 
@@ -3639,8 +3645,10 @@ public class NonconformanceService {
         NcSerialMasterListResponseDTO response = new NcSerialMasterListResponseDTO();
         List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialCreateFromNcSerialDisp(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), true, req.getLineNumber());
         List<NcSerialMaster> ncSerialMasterListForUnassigned = nonconformanceDAO.getNcSerialCreateFromNcSerialDisp(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), false, req.getLineNumber());
+        List<NcSerialMaster> ncSerialClsList  = nonconformanceDAO.getNcSerialCreateFromNcSerialCls(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), true, req.getLineNumber());
         response.setNcSerialMasterList(ncSerialMasterList);
         response.setNcSerialMasterForUnassigned(ncSerialMasterListForUnassigned);
+        response.setNcSerialClsList(ncSerialClsList);
         return response;
     }
 
@@ -5108,6 +5116,25 @@ public class NonconformanceService {
         if(nclineClsList == null || nclineClsList.isEmpty()){
             boolean isNonSerialized = "F".equals(aNonconformance.getNcSerials()) && "F".equals(aNonconformance.getNcLotControlled());
             insertIntoNclineClsFromNclineD(nclineDList, insertNcSerialClsIfBlank, aNonconformance.getNcQtyNc(), isNonSerialized);
+        } else {
+            for (NclineD nclineD: nclineDList){
+                NclineCls nclineCls = nonconformanceDAO.getNclineClsByLetterA(nclineD.getNcsn(),nclineD.getBusinessUnit(),nclineD.getNcLetter(),nclineD.getLineNumber());
+                if(isNull(nclineCls)){
+                    nclineCls = new NclineCls();
+                    setFildsInNclineCls(nclineCls, nclineD, BigDecimal.ZERO);
+//                    nclineCls.setNcsn(nclineD.getNcsn());
+//                    nclineCls.setNcLetter(nclineD.getNcLetter());
+//                    nclineCls.setBusinessUnit(nclineD.getBusinessUnit());
+//                    nclineCls.setRevision(1);
+//                    setDefaultValuesNclineCls(nclineCls);
+                    nclineCls.setClsCommentsText(nclineD.getClosureComments());
+                    nclineCls.setIsTextRevised("T");
+                    this.updateNclineClsMemoText(nclineCls);
+                    nclineCls.setIsTextRevised("F");
+                    nclineCls.setAttachmentGrp(nclineD.getClsAttachmentGrp());
+                    nonconformanceDAO.saveNcLineCls(nclineCls);
+                }
+            }
         }
     }
 
@@ -5307,6 +5334,7 @@ public class NonconformanceService {
                         NclineCls nclineCls = nonconformanceDAO.getNclineClsByLetterA(nclineDFromDb.getNcsn(),nclineDFromDb.getBusinessUnit(),nclineDFromDb.getNcLetter(),nclineDFromDb.getLineNumber());
                         if(!isNull(nclineCls)){
                             nonconformanceDAO.deleteObject(nclineCls);
+                            nonconformanceDAO.deleteNcLetterFromNclineCls(nclineCls);
                         }
                     } catch (Exception ex) {
                         java.util.logging.Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
