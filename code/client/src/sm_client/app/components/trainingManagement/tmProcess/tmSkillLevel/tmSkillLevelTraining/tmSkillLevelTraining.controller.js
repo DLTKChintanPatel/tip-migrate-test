@@ -1,4 +1,4 @@
-// LINT_TAG AE018430CE24D592A3056987C15F306D50F480B913E43ADE1919B4D39B3D4994
+// LINT_TAG ACCC191C1D90E39E5BE404542CF8673D2F34AC98E6BCEA8F6B63CBAB77848AE7
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -114,10 +114,65 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
     }
 
     loadData() {
-        this.trainingTypeCodeArray = [ "", "M", "O" ];
-        this.durationTypeArray = [ "", "H", "D", "W", "Y", "M" ];
-        this.requiredArray = [ "", "T", "F" ];
-        this.frequencyTypeArray = [ "", "D", "W", "M", "Y" ];
+        this.trainingTypeCodeArray = [ {
+            "id":   '',
+            "name": ''
+        }, {
+            "id":   'M',
+            "name": this.vari[0].MANDATORY
+        }, {
+            "id":   'O',
+            "name": this.vari[0].OPTIONAL
+        } ];
+
+        this.durationTypeArray = [ {
+            "id":   '',
+            "name": ''
+        }, {
+            "id":   'H',
+            "name": this.vari[0].HOURS
+        }, {
+            "id":   'D',
+            "name": this.vari[0].DAYS
+        }, {
+            "id":   'W',
+            "name": this.vari[0].WEEKS
+        }, {
+            "id":   'M',
+            "name": this.vari[0].MONTHS
+        }, {
+            "id":   'Y',
+            "name": this.vari[0].YEARS
+        } ];
+
+        this.requiredArray = [ {
+            "id":   '',
+            "name": ''
+        }, {
+            "id":   'T',
+            "name": this.vari[0].TRUE
+        }, {
+            "id":   'F',
+            "name": this.vari[0].FALSE
+        } ];
+
+        this.frequencyTypeArray = [ {
+            "id":   '',
+            "name": ''
+        }, {
+            "id":   'D',
+            "name": this.vari[0].DAYS
+        }, {
+            "id":   'W',
+            "name": this.vari[0].WEEKS
+        }, {
+            "id":   'M',
+            "name": this.vari[0].MONTHS
+        }, {
+            "id":   'Y',
+            "name": this.vari[0].YEARS
+        } ];
+
         if (this.domain.selectedListRow) {
             this.dateModified = this.domain.selectedListRow.dateModified ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.dateModified) : null;
         }

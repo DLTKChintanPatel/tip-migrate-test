@@ -2709,6 +2709,16 @@ class ncDispositionController extends NonconformanceController {
         //     return;
         // }
         // // let index = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
+        if(!this.canDelete) {
+            this.warningMessage = this.vari[0].CAN_NOT_DELETE_NC_LETTER;
+            angular.element('#warningMessNcDisp').modal('show');
+        } else {
+            angular.element('#warningMessYesNoNcDispDelete').modal('show');
+        }
+    }
+
+    clickWarningYesDelete() {
+        angular.element( '#warningMessYesNoNcDispDelete' ).modal( 'hide' );
         if ( this.scope.currentNumber > -1 ) {
             let index = this.scope.currentNumber;
             this.ncData.nclinesD.splice( index, 1 );
@@ -2753,6 +2763,7 @@ class ncDispositionController extends NonconformanceController {
             };
             this.ncDispositionService.checkModifyNclineD(params).then(data => {
                 this.hasDependency = !data.modifiable;
+                this.canDelete = data.allowDelete;
                 this.enableDisableFields();
             });
         }
@@ -4133,7 +4144,23 @@ class ncDispositionController extends NonconformanceController {
     }
 
     moveAssignToTrace () {
-        this.deleteNcSerialDisp( this.moveData );
+        this.getTransSn(this.moveData);
+        if (this.ncSerialClsList && this.ncSerialClsList.length > 0 && this.moveData && this.moveData.length > 0) {
+            for (let k = 0; k < this.ncSerialClsList.length; k++) {
+                if ( this.moveDataTransSn.includes(this.ncSerialClsList[k].ncTransactSn)) {
+                    this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL;
+                    angular.element('#warningMessNcDisp').modal('show');
+                    return;
+                }
+            }
+        }
+        this.deleteNcSerialDisp(this.moveData);
+    }
+
+    getTransSn(selectedRowData) {
+        this.moveDataTransSn = selectedRowData ? selectedRowData.map(function (snElement) {
+            return snElement.ncTransactSn;
+        }) : [];
     }
 
     loadAllocateDeallocateTrace ( ncSerialMasterListBasedOnLetterForTrace ) {
@@ -4198,6 +4225,7 @@ class ncDispositionController extends NonconformanceController {
                         if ( data.ncSerialMasterList || data.ncSerialMasterForUnassigned ) {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                             self.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
+                            self.ncSerialClsList = data.ncSerialClsList;
                             this.autoAssignSerial = false;
                             if ( notUpdateViews ) {
                                 self.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session

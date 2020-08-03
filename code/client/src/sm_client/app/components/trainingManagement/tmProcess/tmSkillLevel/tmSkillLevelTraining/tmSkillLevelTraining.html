@@ -46,7 +46,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TRAINING_TYPE_CODE}}" ng-mouseenter="vm.openHelpInfo('Training_Type_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRAINING_TYPE_CODE}} </label>  
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <select ng-model="vm.domain.selectedListRow.trainingTypeCode" class="form-control"  ng-options="temp for temp in vm.trainingTypeCodeArray" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-change="vm.dataModified()"></select>
+                    <select ng-model="vm.domain.selectedListRow.trainingTypeCode" class="form-control"  ng-options="x.id as x.name for x in vm.trainingTypeCodeArray" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-change="vm.dataModified()"></select>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -126,7 +126,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DURATION_TYPE}}" ng-mouseenter="vm.openHelpInfo('Training_Requirements_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DURATION_TYPE}} </label>  
                             </div>
                             <div class="col-md-6">
-                                <select ng-model="vm.domain.selectedListRow.initTrainingFreqType" class="form-control"  ng-options="temp for temp in vm.durationTypeArray" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"></select>
+                                <select ng-model="vm.domain.selectedListRow.initTrainingFreqType" class="form-control"  ng-options="x.id as x.name for x in vm.durationTypeArray" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"></select>
                             </div>
                         </div>
                     </div>
@@ -140,7 +140,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REQUIRED}}" ng-mouseenter="vm.openHelpInfo('Training_Requirements_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRED}} </label>  
                             </div>
                             <div class="col-md-6">
-                                <select ng-model="vm.domain.selectedListRow.refreshReq" class="form-control"  ng-options="temp for temp in vm.requiredArray" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"></select>
+                                <select ng-model="vm.domain.selectedListRow.refreshReq" class="form-control" ng-options="x.id as x.name for x in vm.requiredArray" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"></select>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -164,7 +164,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DURATION_TYPE}}" ng-mouseenter="vm.openHelpInfo('Training_Requirements_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DURATION_TYPE}} </label>  
                             </div>
                             <div class="col-md-6">
-                                <select ng-model="vm.domain.selectedListRow.refreshFreqType" class="form-control"  ng-options="temp for temp in vm.durationTypeArray" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-change="vm.dataModified()"></select>
+                                <select ng-model="vm.domain.selectedListRow.refreshFreqType" class="form-control" ng-options="x.id as x.name for x in vm.durationTypeArray" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-change="vm.dataModified()"></select>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -180,7 +180,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].FREQUENCY_TYPE}}" ng-mouseenter="vm.openHelpInfo('Training_Requirements_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FREQUENCY_TYPE}} </label>  
                             </div>
                             <div class="col-md-6">
-                                <select ng-model="vm.domain.selectedListRow.refreshTrainDurFreqType" class="form-control"  ng-options="temp for temp in vm.frequencyTypeArray" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-change="vm.dataModified()"></select>
+                                <select ng-model="vm.domain.selectedListRow.refreshTrainDurFreqType" class="form-control" ng-options="x.id as x.name for x in vm.frequencyTypeArray" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-change="vm.dataModified()"></select>
                             </div>
                         </div>
                     </div>
