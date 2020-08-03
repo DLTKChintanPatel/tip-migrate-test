@@ -1,4 +1,4 @@
-// LINT_TAG 56DBE3435E4A455BA9EB4C1EAAD1156CF7965469A36DA31656480BFFF575BD43
+// LINT_TAG DE63CF81B9D2C890EC5C841610BC27F1BE2F99B0ECA1B1CD15BA41A4C006688
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -724,6 +724,9 @@ public class ShopFloorDAO extends BaseDAO {
         }
         if (!isNullorEmpty(req.getAlternate())) {
             cr.add(Restrictions.eq("alterNate", req.getAlternate()));
+        }
+        if(!isNullorEmpty(req.getRouteCode())) {
+            cr.add(Restrictions.eq("routeCode", req.getRouteCode()));
         }
     }
     

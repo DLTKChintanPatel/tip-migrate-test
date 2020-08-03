@@ -1,4 +1,4 @@
-// LINT_TAG 1FC3AD23BE7BA5CD5236E4248E17F0E62B63A42B30769A83D6F8485E0715AE8E
+// LINT_TAG 9AE8459BAD10422F5FB0995C65964ABD483C613DD95A36F1A915B1E60E7B6E98
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmParametersRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmParametersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelJobListDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
@@ -534,6 +536,22 @@ public class TrainingManagementController {
             response = new ExpiredSkillPersonnelIdResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/tm/tmParameters", method = RequestMethod.PUT)
+    public TmParametersResponseDTO tmParametersList(@RequestBody TmParametersRequestDTO request) {
+        TmParametersResponseDTO response = null;
+        try {
+            if (request != null) {
+                response = trainingManagementService.tmParameters(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TmParametersResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
         }
         return response;
     }
