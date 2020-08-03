@@ -938,8 +938,10 @@ class ChIdentificationController extends ComplaintHandlingController {
 
     traceBySerialOk() {
         // validation
-        this.domain.isChUpdating = true;
-        this.isChUpdating = true;
+        if (!this.disSerial) { 
+            this.domain.isChUpdating = true;
+            this.isChUpdating = true;
+        }
         $log.info('traceBySerialOk');
         if (this.validateTraceBySerial()) {
             angular.element('#traceBySerial').modal('hide');
@@ -2082,6 +2084,19 @@ class ChIdentificationController extends ComplaintHandlingController {
         }
         this.formatDate();
         this.loadUILayout();
+        this.serialTracebility();
+    }
+
+    serialTracebility() {
+        if (this.domain && this.domain.chData && this.domain.chData.chRecord && this.domain.chData.chRecord.chStatus == "NEW") {
+            if (this.domain.chData.chRecord.chSerials == "T") {
+                this.disSerial = false;
+            } else {
+                this.disSerial = true;
+            }
+        } else {
+            this.disSerial = true;
+        }
     }
 
     /** Convert all string date into javascript object to display in UI*/
