@@ -1,4 +1,4 @@
-// LINT_TAG FCB1D6DA0F33A48D23C400D58515244CF42041A0772DB19E11680A93436B900E
+// LINT_TAG 3DD6DAEF7944A2B8135ED029D1A18C49061D5CA07275547AC0192AE296CE2A75
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
 import com.tiptech.tipqadatamodel.domain.TmClassScheduleHist;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
@@ -47,6 +48,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
@@ -1379,6 +1381,16 @@ public class TrainingManagementDAO extends BaseDAO {
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<TmClassScheduleHist> resultList = session.createQuery(criteria).getResultList();
         return resultList;
+    }
+
+    public TmSetup getTmSetup (String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmSetup.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.desc("tmsetupSn"));
+        cr.setMaxResults(1);
+        TmSetup tmSetup = (TmSetup) cr.uniqueResult();
+        return tmSetup;
     }
     
 }
