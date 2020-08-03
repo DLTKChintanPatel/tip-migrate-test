@@ -10232,3 +10232,6 @@ REFRESHER_TRAINING = Refresher Training
 PLEASE_ADD_AT_LEAST_ONE_RECORD_ASSET_GROUP = Please add at least one Asset Capture group.
 EXISTING_CRITERIA = Existing Criteria
 LOCKED_BY_SAME_USER_IN_OTHER_SESSION = This record is locked with the same Login ID as you. Unlocking this record will lose all data from the other locked session. Record will remain locked.
+NC_LETTER_DELETE_WARN = You are permanently deleting an item from this Nonconformance. All data associated with this item on this or any other tab beyond this one will be deleted. Do you wish to continue?
+TRACEABILITY_ALLOCATED_TO_SERIAL_NC_LETTER = One or more selected Serial Number is physically assigned to NC letters in Closer and cannot be modified.
+CAN_NOT_DELETE_NC_LETTER = This latter has physically assigned Serial Number in Closer and cannot be delete.
