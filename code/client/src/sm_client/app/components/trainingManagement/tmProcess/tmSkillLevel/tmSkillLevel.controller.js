@@ -1,4 +1,4 @@
-// LINT_TAG 8F313D3B2F46FF3F83DD974FF1979E6EB6714C6C146FC5644BF164CCAC62F37A
+// LINT_TAG 4B7A2F980CBF447BA0F62F802657FB2746961F903A3876AD36471CC1B39697E8
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -20,6 +20,9 @@ class TmSkillLevelController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.tmskilllevelservice = tmskilllevelservice;
         this.vari = this.dataService.returnLanguage();
+        if (!this.domain.tmSetup) {
+            this.getSetupParams();
+        }
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -512,6 +515,21 @@ class TmSkillLevelController extends ComponentController {
             }
         ];
         return columns;
+    }
+
+    getSetupParams() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getTmParameters(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element("#tmSkillLevelParentWarningModal").modal("show");
+            } else {
+                this.domain.tmSetup = data.data.setup;
+            }
+        });
     }
 }
 
