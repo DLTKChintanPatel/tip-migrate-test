@@ -1,4 +1,4 @@
-// LINT_TAG DDD15B30ED2DCF4820F30C3CEA6C320EB1D8CD62DDCC3558DA4466F65B345016
+// LINT_TAG 5D44FEF0867A76BB6805834962CB238A33DC2415D5C13BA0C74EC596B44C4D63
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -575,6 +575,11 @@ class SmGeneralController extends SupplierMasterController {
                             if (data.defualtSiteCreated) {
                                 this.domain.setCurrentSiteCode(this.userData.businessUnitObj.defaultSiteCode);
                                 this.smRecord.siteCode = this.userData.businessUnitObj.defaultSiteCode;
+                            }
+                            if (this.domain.isCreating) {
+                                this.domain.supplierList.push(this.smRecord);
+                                this.domain.currentGridResults.push(this.smRecord);
+                                this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                             }
                             this.domain.setCurrentSupplier(this.smRecord);
                             this.loadGVendor();

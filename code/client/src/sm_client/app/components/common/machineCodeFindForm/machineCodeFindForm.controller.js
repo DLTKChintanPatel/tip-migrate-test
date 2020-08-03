@@ -1,4 +1,4 @@
-// LINT_TAG 33FBA826C651E30B19D549119175AFC2B5DD39ABFA42337C59BC521A993C6DE4
+// LINT_TAG 3B6E28578A92AF8427222568EE522FEAB0C9F81B5A66F77DE40B3E352467FFBC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,7 +24,7 @@ class MachineCodeFindFormController {
         this.vari = this.dataService.returnLanguage();
         childScope = this;
         $('#machineQuery').find('.modal-content').resizable({});
-        $('#machineQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#machineQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#machineQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

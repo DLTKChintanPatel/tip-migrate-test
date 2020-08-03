@@ -1,4 +1,4 @@
-// LINT_TAG 2ED533E9BBE5ABFF352D7E2839768BE82AFEEE0DB1622BB560BB6E58727FE0E0
+// LINT_TAG E9D5E628830A148F4F50EE204260007345E8D0AD0D3B83874A62E140A3BA43FF
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -55,6 +55,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
             self.tmBusinessUnitListData = angular.copy(self.record.tmpersonnelJobDTO);
             self.convertDate(self.record);
             self.cancelData();
+            this.scope.$apply();
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
@@ -66,6 +67,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.convertDate(self.record);
+            this.scope.$apply();
         } );
 
         $scope.$on( '$stateChangeStart', function ( event ) {
@@ -82,7 +84,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
 
     convertDate(record) {
         if (this.record) {
-            // this.record.dateModified = ((record && record.dateModified) ? this.frmtDateToDate( record.dateModified ) : null);
+            this.record.dateModified = ((record && record.dateModified) ? this.dateToFrmtDateDetailedCorrectHours( record.dateModified ) : null);
         }
     }
 

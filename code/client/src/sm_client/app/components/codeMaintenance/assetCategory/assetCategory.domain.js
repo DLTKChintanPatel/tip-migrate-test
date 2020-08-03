@@ -1,4 +1,4 @@
-// LINT_TAG 1679B104668B90DCEEAE600260F36F391FCAFE8EBA91FA86873445BB372E1F20
+// LINT_TAG B9929700D310F67F52DB3BCE689F16CAE59D849C8A5D4D6300CC633F29917FA3
 'use strict';
 import $log from 'hlog';
 
@@ -13,22 +13,22 @@ class AssetCategoryDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentGridResults = [];
         this.currentSelectedRecord = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
-        
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -40,7 +40,7 @@ class AssetCategoryDomain {
 
     dumpToLog () {
         $log.info( 'AssetCategoryDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new AssetCategoryDomain();

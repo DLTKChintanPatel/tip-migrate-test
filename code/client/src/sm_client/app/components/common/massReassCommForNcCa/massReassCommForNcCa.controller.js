@@ -1,4 +1,4 @@
-// LINT_TAG 692EB11BCD73DE90F38FADB4777FF2C73B153B242C8A7B42EA20545E6550BF1
+// LINT_TAG C5F3126E097597524120561CBB34A7153A05D78937F2BB7CFB1E002FD6A32E80
 
 'use strict';
 import $log from 'hlog';
@@ -29,7 +29,7 @@ class MassReassCommForNcCaController {
         ];
         for (let id of ids) {
             $(id).find('.modal-content').resizable({});
-            $(id).find('.modal-dialog').draggable({ handle:'.modal-header'});
+            $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
             $(id).on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'

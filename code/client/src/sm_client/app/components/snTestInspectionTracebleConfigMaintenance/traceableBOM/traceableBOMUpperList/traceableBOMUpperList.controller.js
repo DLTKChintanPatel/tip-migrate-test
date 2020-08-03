@@ -1,4 +1,4 @@
-// LINT_TAG 10CDDE543D6D3362CE3870436A22FE59CED6E7EF528DFC9D9A4116F0119F22B2
+// LINT_TAG 3FCAD28B8D860A4DB416894F7F8C53B1935962126E3372BDB865921C546D9C2D
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -93,8 +93,7 @@ class TraceableBOMUpperListController extends TraceableBOMController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.traceableBOMUpperListGridContainer);
 
-            if (this.domain.traceableBOMUpperListGridData.length > 0 && this.firstLoad) {
-                this.firstLoad = false;
+            if (this.domain.traceableBOMUpperListGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -114,22 +113,18 @@ class TraceableBOMUpperListController extends TraceableBOMController {
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.traceableBOMUpperGridResults = self.domain.mapSource.store()._array;
+                self.domain.traceableBOMUpperGridResults = self.domain.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load()
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self.domain.traceableBOMUpperGridResults = items;
-                            if (!self.domain.firstLoad) {
-                                let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-                                if (newCurrentRecordIndex === -1) {
-                                    self.domain.currentRecordIndex = 0;
-                                    self.setRecord(self.domain.traceableBOMUpperGridResults[self.domain.currentRecordIndex]);
-                                    self.changeSelectedRow();
-                                }
-                            } else {
-                                self.domain.firstLoad = false;
+                            let newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                            if (newCurrentRecordIndex === -1) {
+                                self.domain.currentRecordIndex = 0;
+                                self.setRecord(self.domain.traceableBOMUpperGridResults[self.domain.currentRecordIndex]);
+                                self.changeSelectedRow();
                             }
                         });
                 }
@@ -145,7 +140,7 @@ class TraceableBOMUpperListController extends TraceableBOMController {
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                this.domain.currentRecordIndex = this.domain.traceableBOMUpperListGridData.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.indexOf(e.data);
                 this.changeSelectedRow();
                 setTimeout(this.loadTraceableConfiguration.bind(this), 350);
             }

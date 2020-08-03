@@ -230,22 +230,14 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
 
                 self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array;
 
-                if (keys.length == 0 && (lastSelectedRow == null || Object.keys(lastSelectedRow).length === 0)) {
-                    if (filter || sortOptions) {
-                        self.mapSource.load()
-                            .done(function (items) {
-                                $log.info('My filtered datasource', items);
-                                self.domain.currentReceivingInspectionGridResults = items;
-                                if (!self.domain.firstRILoad) {
-                                    self.domain.currentRIIndex = 0;
-                                    self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[self.domain.currentRIIndex];
-                                    self.changeSelectedRow();
-                                    self.initializeRiIdentificationFields();
-                                } else {
-                                    self.domain.firstRILoad = false;
-                                }
-                            });
-                    }
+                if (filter || sortOptions) {
+                    self.mapSource.load().done(function (items) {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentReceivingInspectionGridResults = items;
+                        self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[self.domain.currentRIIndex];
+                        self.changeSelectedRow();
+                        self.initializeRiIdentificationFields();
+                    });
                 }
             }
             e.component.endUpdate();

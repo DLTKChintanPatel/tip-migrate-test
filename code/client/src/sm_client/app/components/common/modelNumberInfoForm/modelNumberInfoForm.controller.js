@@ -1,4 +1,4 @@
-// LINT_TAG F9B1B8F3045F05E2094A7BDE34A76C2449A2B3B80987CAB838C23A0F94127EAE
+// LINT_TAG F4AA30C759D6A74F7DC9138929936FF44C05DFA17291E5408908B430A0C509C9
 'use strict';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
@@ -17,7 +17,7 @@ class ModelNumberInfoFormController {
         this.modelNumberInfo = {};
         globalThis = this;
         $('#modelNumberInfoModal').find('.modal-content').resizable({});
-        $('#modelNumberInfoModal').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#modelNumberInfoModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#modelNumberInfoModal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

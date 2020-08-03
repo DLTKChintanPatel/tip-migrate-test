@@ -1,4 +1,4 @@
-// LINT_TAG 761631B8BF8A3F92E6D45529AD0069C84E77E4823646D334897CC4ECA3FFB192
+// LINT_TAG A3AFCDAD3F332EB6D70EFCE5A4C5F0AB76F37C9097C6944F85B9A7D6B49896E4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,7 +21,7 @@ class SkillLevelFindFormController {
 
     initialize() {
         $('#skillLevelQuery').find('.modal-content').resizable();
-        $('#skillLevelQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#skillLevelQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#skillLevelQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

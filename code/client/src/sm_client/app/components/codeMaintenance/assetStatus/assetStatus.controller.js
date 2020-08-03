@@ -1,4 +1,4 @@
-// LINT_TAG DB5C2925B97680ED982DCC7ECE318B8E2855D983C69EC50A1A45C32627E9065E
+// LINT_TAG 4D0724365C3C0F87CD0578E670D372E46A5C299366E9CEDC28664E576F8069F4
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -73,12 +73,13 @@ class AssetStatusController extends CodeMaintenanceController {
                 } else {
                     if ( self.domain.newRecord == true ) {
                         self.domain.originalGridData.push(params);
-                        self.domain.currentRecordIndex = ( self.domain.originalGridData.length - 1 );
+                        self.domain.currentGridResults.push(params);
+                        self.domain.currentRecordIndex = self.domain.currentGridResults.length - 1;
                         self.domain.currentSelectedRecord = params;
                     } else {
-                        self.domain.originalGridData[self.domain.currentRecordIndex].statusDesc = data.statusDesc;
-                        self.domain.originalGridData[self.domain.currentRecordIndex].revisedBy = data.revisedBy;
-                        self.domain.originalGridData[self.domain.currentRecordIndex].dateRevised = data.dateRevised;
+                        // self.domain.originalGridData[self.domain.currentRecordIndex].statusDesc = data.statusDesc;
+                        // self.domain.originalGridData[self.domain.currentRecordIndex].revisedBy = data.revisedBy;
+                        // self.domain.originalGridData[self.domain.currentRecordIndex].dateRevised = data.dateRevised;
                     }
                     self.domain.currentSelectedRecord.gtStatusCode = data.gtStatusCode;
                     self.domain.currentSelectedRecord.statusDesc = data.statusDesc;
@@ -212,30 +213,30 @@ class AssetStatusController extends CodeMaintenanceController {
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -245,11 +246,11 @@ class AssetStatusController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {

@@ -1,4 +1,4 @@
-// LINT_TAG 92649AA936386EA5C0ACF5BF52127DFE2FBA17442846DC99F5DB5E5AF2C5C250
+// LINT_TAG 5B4316929837E95DEE798F4F246704D2DC37BD536964E00A6287BD925B91E02F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -240,7 +240,7 @@ class IpInspectListController extends IpInspectController {
             this.domain.ipMapSource.filter( filter ? filter : null );
             this.domain.ipMapSource.sort( sortOptions ? sortOptions : null );
 
-            this.domain.currentIpGridResults = this.domain.ipMapSource.store()._array;
+            this.domain.currentIpGridResults = this.domain.ipMapSource.store()._array.splice();
 
             if ( filter || sortOptions ) {
                 this.domain.ipMapSource.load()

@@ -1,4 +1,4 @@
-// LINT_TAG 6E77272CCBF13F823BB733A91A6F5299E820AAB6E07D06A671A518A0C484A92D
+// LINT_TAG 8392E7915C37FC215CD187957D6C4C2BCA665CFEB63D4254D8168891A5B85BAB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,7 +19,7 @@ class ExpiredSkillSearchFormController {
         this.modalHeading = this.vari[0].FIND_PERSONNEL_WITH_EXPIRED_SKILL;
         currentScope = this;
         $('#expiredSkillSearchQuery').find('.modal-content').resizable({});
-        $('#expiredSkillSearchQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#expiredSkillSearchQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#expiredSkillSearchQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

@@ -1,4 +1,4 @@
-// LINT_TAG 84C722F9F98FF8E0115AE5CB905ABDBC78811C3EE9E52DB2C3D8B0214F822F93
+// LINT_TAG FD01C434362B509300B1990C2331FB493DDA5844A841A7B6967A4C89FB325301
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -277,8 +277,11 @@ class InventoryMasterController extends ComponentController {
         self.dataService.saveOrUpdateInventory(params)
             .then((data) => {
                 Object.assign(self.domain.currentSelectedIM, data.data.inventory);
+                let index = self.domain.inventoryMasterListGridData.indexOf(self.domain.inventoryMasterListGridData[self.domain.currentIMIndex]);
+                if (index != -1) {
+                    self.domain.inventoryMasterListGridData[index] = self.domain.currentSelectedIM;
+                }
                 self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
-                self.domain.inventoryMasterListGridData[self.domain.currentIMIndex] = self.domain.currentSelectedIM;
                 this.domain.allInventoryStatusList.forEach(row => {
                     if (row.title == self.domain.currentSelectedIM.inventoryStatus) {
                         self.domain.currentSelectedIM.statusType = row.status;
@@ -584,8 +587,11 @@ class InventoryMasterController extends ComponentController {
 
     updateCurrentImAfterRequalification(key, value) {
         const self = this;
+        let index = self.domain.inventoryMasterListGridData.indexOf(self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex]);
         self.domain.currentSelectedIM[key] = value;
-        self.domain.inventoryMasterListGridData[self.domain.currentIMIndex][key] = value;
+        if (index != -1) {
+            self.domain.inventoryMasterListGridData[index][key] = value;
+        }
         self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex][key] = value;
     }
 

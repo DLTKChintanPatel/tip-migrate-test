@@ -323,8 +323,7 @@ class ChListController extends ComplaintHandlingController {
             e.component.beginUpdate();
             superOnContentReady(e, true);
 
-            if (this.domain.getChList().length > 0 && this.firstLoad) {
-                this.firstLoad = false;
+            if (this.domain.getChList().length > 0) {
                 var dataGrid = getGridInstance(self.chListGridContainer);
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
@@ -349,7 +348,7 @@ class ChListController extends ComplaintHandlingController {
                     self.mapSource.filter(filter ? filter : null);
                     self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                    self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
+                    self.domain.setCurrentGridResults(self.mapSource.store()._array.slice());
 
                     let self_ = this;
                     if (filter || sortOptions) {

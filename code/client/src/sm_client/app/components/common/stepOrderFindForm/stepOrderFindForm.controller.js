@@ -1,4 +1,4 @@
-// LINT_TAG 4B08F85D606665C77E433A66DF802BAE57D7B16695E2B5F48BFA2822D60CDAF2
+// LINT_TAG C4233511BC8A98B32579EFA4398EDAC52B9E7A61882941140347984B2E3BDB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,7 +25,7 @@ class StepOrderFindFormController {
         ];
         for (let id of ids) {
             $(id).find('.modal-content').resizable();
-            $(id).find('.modal-dialog').draggable({ handle:'.modal-header'});
+            $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
             $(id).on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'

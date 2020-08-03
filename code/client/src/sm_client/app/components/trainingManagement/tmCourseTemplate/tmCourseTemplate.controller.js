@@ -1,4 +1,4 @@
-// LINT_TAG B8082E83184BA07748DC5EEC8356F748697BC172A865752DF62B594AEF918E49
+// LINT_TAG 331D93A53BB6F03C3E3DEC8A0752340870FAF7656F36BE8F8D6571B02AE51F5E
 
 'use strict';
 import $log from 'hlog';
@@ -186,7 +186,8 @@ class TmCourseTemplateController extends ComponentController {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
         $("#coursePurposeMemo").html('');
-        this.$state.go('app.tmcoursetemplate.tmcoursetemplatecourse');
+        this.domain.memoText = "";
+        this.$state.go('app.tmcoursetemplate.tmcoursetemplatecourse', {}, { "reload": "app.tmcoursetemplate.tmcoursetemplatecourse" });
     }
 }
 

@@ -1,5 +1,5 @@
 
-// LINT_TAG 4FA7C20C204765F57C30B39DDA9EE914320307B2425BC101196357312267F420
+// LINT_TAG EE021A5F7CAB8850475F77BE18BEA1917E4D26A5CB811D887A9DDA30B863E8AD
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -15,6 +15,7 @@ class SpecificInstructionDomain {
         this.firstLoad = true;
         this.currentRecordIndex = 0;
         this.currentSelectedSpecificInstructionRecord = {};
+        this.currentSelectedSpecificInstructionRecord.RStatus = 'A';
         this.currentSpecificInstructionGridResults = [];
         this.saveDataDisable = true;
         this.isDataModified = false;

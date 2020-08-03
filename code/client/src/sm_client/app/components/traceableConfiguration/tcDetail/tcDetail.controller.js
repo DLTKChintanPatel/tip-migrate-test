@@ -3121,7 +3121,7 @@ class TcDetailController extends TraceableConfigurationController {
     // Navigation
     prevRecord () {
         $log.info( 'prevRecord' );
-        if ( this.domain.tcList && this.domain.tcList.length > 1 && this.domain.currentRecordIndex > 0 ) {
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0 ) {
             this.domain.currentRecordIndex--;
             this.loadChangedTcRecord();
         }
@@ -3129,7 +3129,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     nextRecord () {
         $log.info( 'nextRecord' );
-        if ( this.domain.tcList && this.domain.tcList.length > 1 && this.domain.currentRecordIndex < this.domain.tcList.length - 1 ) {
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1 ) {
             this.domain.currentRecordIndex++;
             this.loadChangedTcRecord();
         }
@@ -3137,7 +3137,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     firstRecord () {
         $log.info( 'firstRecord' );
-        if ( this.domain.tcList && this.domain.tcList.length > 1 ) {
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
             this.domain.currentRecordIndex = 0;
             this.loadChangedTcRecord();
         }
@@ -3145,14 +3145,14 @@ class TcDetailController extends TraceableConfigurationController {
 
     lastRecord () {
         $log.info( 'lastRecord' );
-        if ( this.domain.tcList && this.domain.tcList.length > 1 ) {
-            this.domain.currentRecordIndex = this.domain.tcList.length - 1;
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
             this.loadChangedTcRecord();
         }
     }
 
     loadChangedTcRecord() {
-        this.domain.tcSelectedRow = this.domain.tcList[this.domain.currentRecordIndex];
+        this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
         this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
         this.uidUpperEnabled = this.domain.tcSelectedRow.ulSerialNumber ? true : false;
         this.userCanEditLower = !this.configurationComplete;
@@ -3636,7 +3636,9 @@ class TcDetailController extends TraceableConfigurationController {
                     this.domain.tcSelectedRow = data.snUpperLevelList[0];
                     this.domain.tcList = this.domain.tcList ? this.domain.tcList : [];
                     this.domain.tcList.push(this.domain.tcSelectedRow);
-                    this.domain.currentRecordIndex = this.domain.tcList.length - 1;
+                    this.domain.currentGridResults = this.domain.currentGridResults ? this.domain.currentGridResults : [];
+                    this.domain.currentGridResults.push(this.domain.tcSelectedRow);
+                    this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                     this.domain.partNumberList.push( data.snUpperLevelList[0].ulPartNumber );
                     this.domain.partList.push({
                         "partNo":   data.snUpperLevelList[0].ulPartNumber,
@@ -3915,14 +3917,16 @@ class TcDetailController extends TraceableConfigurationController {
                 } else {
                     this.domain.partNumberList = [];
                     this.domain.partList = [];
-                    let currentIndex = this.domain.tcList.indexOf(this.domain.tcSelectedRow);
-                    if (currentIndex > -1 && this.domain.tcList && this.domain.tcList.length > 0) {
-                        this.domain.tcList.splice(currentIndex, 1);
-                        this.domain.tcSelectedRow = null;
-                        if (this.domain.tcList.length > 0) {
-                            this.domain.currentRecordIndex = 0;
-                        }
+                    let index = this.domain.tcList.indexOf(this.domain.tcSelectedRow);
+                    if (index != -1) {
+                        this.domain.tcList.splice(index, 1);
                     }
+                    index = this.domain.currentGridResults.indexOf(this.domain.tcSelectedRow);
+                    if (index != -1) {
+                        this.domain.currentGridResults.splice(index, 1);
+                    }
+                    this.domain.tcSelectedRow = null;
+                    this.domain.currentRecordIndex = 0;
                     this.$state.go( "app.traceableconfiguration.tclist");
                 }
             });

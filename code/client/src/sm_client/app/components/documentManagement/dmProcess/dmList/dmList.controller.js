@@ -1,4 +1,4 @@
-// LINT_TAG BE0D73DCB0107CCE5045205B593965330CC80D049367E0AF6418589848BF8F72
+// LINT_TAG 1BF971CAA30BB1FFC2338130E408884B61D8C57FFE7FFB5CA602B82C7699C4A1
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -127,8 +127,7 @@ class dmListController extends dmProcessController {
             $log.info('onContentReady', e);
             superOnContentReady(e, true);
 
-            if (this.domain.dmResults.length > 0  && this.firstLoad) {
-                this.firstLoad = false;
+            if (this.domain.dmResults.length > 0) {
                 var dataGrid = getGridInstance(self.dmListGridContainer);
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
@@ -141,7 +140,7 @@ class dmListController extends dmProcessController {
                     self.dmRowData = e.component.getSelectedRowsData(0)[0];
                     self.domain.setSelectedListRow(self.dmRowData);
                     self.domain.currentDmRecordIndex = 0;
-                    self.listGridSelect(self.dmRowData, false);
+                    self.listGridSelect(self.dmRowData, false, true);
                     //self.scope.$emit("DM_Record_Selected", self.dmRowData, false);
                     self.domain.obsoleteDis = (self.dmRowData.dmStatus == 'OBS' ? true : false || self.dmRowData.dmStatus == 'VD' ? true : false);
                     // if (self.chPwAdmin.allowViewWdPriorToWcl == 'F' && self.isLowerThanWCL(self.chRowData)) {
@@ -156,27 +155,18 @@ class dmListController extends dmProcessController {
                 }
 
                 if (self.mapSource) {
-                    // self.mapSource.filter(filter ? filter : null);
-                    // self.mapSource.sort(sortOptions ? sortOptions : null);
+                    self.mapSource.filter(filter ? filter : null);
+                    self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                    // self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
+                    self.domain.setCurrentGridResults(self.mapSource.store()._array.slice());
 
                     let self_ = this;
                     if (filter || sortOptions) {
-                        self_.mapSource.load()
-                            .done(function (items) {
-                                $log.info('My filtered datasource', items);
-                                self_.domain.setCurrentGridResults(items);
-                                if (!self_.firstLoad) {
-                                    self_.domain.currentRecordIndex = 0;
-                                    //self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex]), self.parentScope);
-                                    self_.changeSelectedRow();
-                                    // } else {
-                                    //     self_.firstLoad = false;
-                                }
-                            });
-                        // } else {
-                        //     self_.firstLoad = false;
+                        self_.mapSource.load().done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self_.domain.setCurrentGridResults(items);
+                            self_.domain.currentDmRecordIndex = items.indexOf(self.domain.selectedListRow);
+                        });
                     }
                 }
 

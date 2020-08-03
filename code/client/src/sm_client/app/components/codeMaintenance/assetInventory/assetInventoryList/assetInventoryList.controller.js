@@ -1,4 +1,4 @@
-// LINT_TAG 31F5C6E93DA3656EB0E81CE7D1FDFB386AA32F50546C1F834EAF57CEF6BD8A62
+// LINT_TAG 572D298A979D6CFA123B29EC1AB9D183E9F8EAA24D026F1A3C98F0289F027B23
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -12,6 +12,7 @@ class AssetInventoryListController extends AssetInventoryController {
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.assetInventoryListService = assetInventoryListService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -28,6 +29,11 @@ class AssetInventoryListController extends AssetInventoryController {
         if (this.domain.originalGridData) {
             this.domain.assetListGridData = angular.copy(this.domain.originalGridData);
         }
+
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.assetListGridData,
+            "paginate": false
+        });
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.updateGridRow();
@@ -83,11 +89,13 @@ class AssetInventoryListController extends AssetInventoryController {
     removeNewRow() {
         this.domain.newRecord = false;
         this.domain.assetListGridData.pop();
-        if (this.domain.assetListGridData.length > 0) {
-            this.domain.currentRecordIndex = this.domain.assetListGridData.length - 1;
-            this.domain.currentSelectedRecord = this.domain.assetListGridData[this.domain.currentRecordIndex];
-            this.updateGridRow();
-        }
+        this.timeout(() => {
+            if (this.domain.currentGridResults.length > 0) {
+                this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+                this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                this.updateGridRow();
+            }
+        }, 100);
     }
 
     toggleApply() {
@@ -182,7 +190,7 @@ class AssetInventoryListController extends AssetInventoryController {
                                 }
                             }
                         }
-                        this.domain.currentSelectedRecord = this.domain.assetListGridData[this.domain.currentRecordIndex];
+                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                     }
                 } );
         }
@@ -231,11 +239,16 @@ class AssetInventoryListController extends AssetInventoryController {
             };
         }
         this.domain.assetListGridData.push(row);
-        this.domain.currentRecordIndex = this.domain.assetListGridData.length - 1;
-        this.domain.currentSelectedRecord = this.domain.assetListGridData[this.domain.currentRecordIndex];
-        //this.updateGridRow();
-        let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentRecordIndex);
+        this.domain.currentSelectedRecord = row;
+        this.updateGridRow();
+        this.findCurrentRecordIndex();
+    }
+
+    findCurrentRecordIndex () {
+        this.timeout(() => {
+            let dataGrid = getGridInstance( this.gridListContainer );
+            this.domain.currentRecordIndex = dataGrid.getRowIndexByKey(this.currentSelectedRecord);
+        }, 0);
     }
 
     validateEnteredTool() {
@@ -283,25 +296,23 @@ class AssetInventoryListController extends AssetInventoryController {
     }
 
     updateNewRecord(data) {
-        this.domain.assetListGridData[this.domain.currentRecordIndex].toolNum = data.toolNum;
-        this.domain.assetListGridData[this.domain.currentRecordIndex].toolNumRev = data.toolNumRev;
-        this.domain.assetListGridData[this.domain.currentRecordIndex].gtStatusCode = data.gtStatusCode;
-        this.domain.assetListGridData[this.domain.currentRecordIndex].VNumber = data.VNumber;
-        this.domain.assetListGridData[this.domain.currentRecordIndex].location = data.location;
-        this.domain.assetListGridData[this.domain.currentRecordIndex].invDate = data.invDate;
-        this.domain.assetListGridData[this.domain.currentRecordIndex].invRefDoc = data.invRefDoc;
-        this.domain.assetListGridData[this.domain.currentRecordIndex].invRefDocDate = data.invRefDocDate;
-        this.domain.assetListGridData[this.domain.currentRecordIndex].invPostDate = data.invPostDate;
-        this.domain.assetListGridData[this.domain.currentRecordIndex].testStationNum = data.testStationNum;
-        this.domain.assetListGridData[this.domain.currentRecordIndex].toolNumDesc = data.toolNumDesc;
-        this.domain.assetListGridData[this.domain.currentRecordIndex].locationCode = data.locationCode;
-        this.domain.assetListGridData[this.domain.currentRecordIndex].businessUnit = data.businessUnit;
-        this.domain.assetListGridData[this.domain.currentRecordIndex].stockRoom = data.stockRoom;
-        this.domain.assetListGridData[this.domain.currentRecordIndex].gtype = data.gtype;
-        this.domain.assetListGridData[this.domain.currentRecordIndex].invLastAccounted = data.invLastAccounted;
-        this.domain.currentSelectedRecord = this.domain.assetListGridData[this.domain.currentRecordIndex];
-        let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentRecordIndex);
+        this.domain.currentSelectedRecord.toolNum = data.toolNum;
+        this.domain.currentSelectedRecord.toolNumRev = data.toolNumRev;
+        this.domain.currentSelectedRecord.gtStatusCode = data.gtStatusCode;
+        this.domain.currentSelectedRecord.VNumber = data.VNumber;
+        this.domain.currentSelectedRecord.location = data.location;
+        this.domain.currentSelectedRecord.invDate = data.invDate;
+        this.domain.currentSelectedRecord.invRefDoc = data.invRefDoc;
+        this.domain.currentSelectedRecord.invRefDocDate = data.invRefDocDate;
+        this.domain.currentSelectedRecord.invPostDate = data.invPostDate;
+        this.domain.currentSelectedRecord.testStationNum = data.testStationNum;
+        this.domain.currentSelectedRecord.toolNumDesc = data.toolNumDesc;
+        this.domain.currentSelectedRecord.locationCode = data.locationCode;
+        this.domain.currentSelectedRecord.businessUnit = data.businessUnit;
+        this.domain.currentSelectedRecord.stockRoom = data.stockRoom;
+        this.domain.currentSelectedRecord.gtype = data.gtype;
+        this.domain.currentSelectedRecord.invLastAccounted = data.invLastAccounted;
+        this.updateGridRow();
     }
 
     getListGridConfigs (self) {
@@ -325,22 +336,35 @@ class AssetInventoryListController extends AssetInventoryController {
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.assetListGridData.length > 0) {
+                let filter = e.component.getCombinedFilter();
+                $log.info('filter', e.component);
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
+                    e.component.selectRowsByIndexes(0);
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.assetListGridData && self.domain.assetListGridData.length > 0) ? self.domain.assetListGridData[0] : {};
                 } else {
-                    e.component.selectRowsByIndexes(self.domain.assetListGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.assetListGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.assetListGridData[self.domain.assetListGridData.indexOf(self.domain.currentSelectedRecord)];
+                    e.component.selectRowsByIndexes(self.domain.currentRecordIndex);
+                }
+                self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
+
+                if (filter || sortOptions) {
+                    self.domain.mapSource.load().done(items => {
+                        self.domain.currentGridResults = items;
+                        self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
+                    });
                 }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (e.selectedRowsData && e.selectedRowsData.length > 0 && !this.domain.newRecord) {
-                self.domain.currentRecordIndex = self.domain.assetListGridData.indexOf(e.selectedRowsData[0]);
-                self.domain.currentSelectedRecord = self.domain.assetListGridData[self.domain.assetListGridData.indexOf(e.selectedRowsData[0])];
+                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+                self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
             }
         };
         gridConfig.onRowClick = ( e ) => {
@@ -349,7 +373,7 @@ class AssetInventoryListController extends AssetInventoryController {
                 self.updateGridRow();
             } else {
                 this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.assetListGridData.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
             }
         };
         gridConfig.onEditingStart = ( e ) => {

@@ -1,4 +1,4 @@
-// LINT_TAG 18F4B6B99F9C8E6E77A5A56FAC13AB9B192EED04063DC118CDF328084FFAE762
+// LINT_TAG 8805DF76EC66D7CF7ED7E8E712C8098EEF1E19CD627D250E29B822D2A2862926
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -45,6 +45,12 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             this.queryData(this.domain.lastQuery);
         }
 
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData,
+            "paginate": false,
+            "pageSize": 8
+        });
+
         let self = this;
 
         $scope.$on('SEND_QB_PREP', function () {
@@ -80,6 +86,10 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
+                self.filter = e.component.getCombinedFilter();
+                $log.info('filter', self.filter);
+                self.sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
@@ -88,6 +98,21 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                }
+
+                if (self.mapSource) {
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.currentGridResults = self.mapSource.store()._array.slice();
+
+                    if (self.filter || self.sortOptions) {
+                        self.mapSource.load()
+                            .done(function (items) {
+                                $log.info('My filtered datasource', items);
+                                self.domain.currentGridResults = items;
+                                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                            });
+                    }
                 }
             }
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
@@ -133,17 +158,22 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             } else {
                 this.domain.originalGridData = data.tmPersonnelDTO;
                 if (this.domain.originalGridData) {
-                    for (var i = 0; i < this.domain.originalGridData.size; i++) {
+                    for (var i = 0; i < this.domain.originalGridData.length; i++) {
                         this.domain.originalGridData[i].dateHired = this.frmtDateToDate( this.domain.originalGridData[i].dateHired );
                         this.domain.originalGridData[i].plannedEndDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedEndDate );
                         this.domain.originalGridData[i].dateAssessed = this.frmtDateToDate( this.domain.originalGridData[i].dateAssessed );
                         this.domain.originalGridData[i].nextAssessmentDate = this.frmtDateToDate( this.domain.originalGridData[i].nextAssessmentDate );
-                        this.domain.originalGridData[i].dateModified = this.frmtDateToDate( this.domain.originalGridData[i].dateModified );
+                        this.domain.originalGridData[i].dateModified = this.dateToFrmtDateDetailedCorrectHours( this.domain.originalGridData[i].dateModified );
                     }
                 }
                 this.domain.currentRecordIndex = 0;
                 this.domain.currentSelectedRecord = this.domain.originalGridData[0];
                 this.tmPersonnelMasterListGridData = this.domain.originalGridData;
+                this.mapSource = new DevExpress.data.DataSource({
+                    "store":    this.domain.originalGridData,
+                    "paginate": false,
+                    "pageSize": 8
+                });
             }
         } );
     }

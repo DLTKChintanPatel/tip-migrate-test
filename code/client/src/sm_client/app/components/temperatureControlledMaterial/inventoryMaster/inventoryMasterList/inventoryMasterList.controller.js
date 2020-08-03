@@ -1,4 +1,4 @@
-// LINT_TAG 6DADA9C3AFB8DEA88FE62875C5D639176815F2664DCAFF298405A97C108CA6AB
+// LINT_TAG CC9E5265C3688011005180765178AB125ED426D3EECDD8BB36B7AD68A3F1572B
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -183,8 +183,7 @@ class InventoryMasterListController extends InventoryMasterController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.inventoryMasterListGridContainer);
 
-            if (this.domain.inventoryMasterListGridData.length > 0 && this.firstLoad) {
-                this.firstLoad = false;
+            if (this.domain.inventoryMasterListGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 let sortOptions = dataGrid.getDataSource().sort();
 
@@ -196,6 +195,7 @@ class InventoryMasterListController extends InventoryMasterController {
                     if (inventoryMasterRowData) {
                         this.domain.currentSelectedIM = inventoryMasterRowData;
                     }
+                    this.domain.currentIMIndex = 0;
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
                 }
@@ -203,18 +203,13 @@ class InventoryMasterListController extends InventoryMasterController {
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.currentInventoryMasterListGridResults = self.mapSource.store()._array;
+                self.domain.currentInventoryMasterListGridResults = self.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
                             self.domain.currentInventoryMasterListGridResults = items;
-                            self.domain.currentIMIndex = 0;
-                            if (self.domain.currentInventoryMasterListGridResults.length > 0) {
-                                self.domain.currentSelectedIM =
-                                    self.domain.currentInventoryMasterListGridResults[self.domain.currentIMIndex];
-                            }
-                            self.changeSelectedRow();
+                            self.domain.currentIMIndex = self.domain.currentInventoryMasterListGridResults.indexOOf(this.domain.currentSelectedIM);
                         });
                 }
                 var selectAll = e.element.find(".dx-header-row").find(".dx-select-checkbox");
@@ -275,7 +270,7 @@ class InventoryMasterListController extends InventoryMasterController {
                 self.$state.go('app.inventorymaster.inventory');
             } else {
                 self.domain.currentSelectedIM = e.data;
-                self.domain.currentIMIndex = this.domain.inventoryMasterListGridData.indexOf(e.data);
+                self.domain.currentIMIndex = this.domain.currentInventoryMasterListGridResults.indexOf(e.data);
                 self.changeSelectedRow();
             }
         };

@@ -1,4 +1,4 @@
-// LINT_TAG 19B12CDE1C18FFA45DB1222773731D1F7C7F8D9B480A4F9228F1C7F72598764D
+// LINT_TAG BBAD8D2C4528F02EF2174B4FEB016FE728717123ADD9F29AC3E9A6F4AF397745
 'use strict';
 
 import $log from 'hlog';
@@ -45,13 +45,13 @@ class AssetFamilyController extends ComponentController {
     }
 
     changeMovementFlags() {
-        if (this.domain.originalGridData.length <= 1) {
+        if (this.domain.currentAssetFamilyGridResults.length <= 1) {
             this.domain.canMoveFirst = true;
             this.domain.canMoveLast = true;
         } else if (this.domain.currentRecordIndex == 0) {
             this.domain.canMoveFirst = true;
             this.domain.canMoveLast = false;
-        } else if (this.domain.currentRecordIndex == this.domain.originalGridData.length - 1) {
+        } else if (this.domain.currentRecordIndex == this.domain.currentAssetFamilyGridResults.length - 1) {
             this.domain.canMoveFirst = false;
             this.domain.canMoveLast = true;
         } else {
@@ -62,18 +62,18 @@ class AssetFamilyController extends ComponentController {
 
     prevRecord() {
         if (this.checkNavigationValidity()) return;
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentAssetFamilyGridResults && this.domain.currentAssetFamilyGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentAssetFamilyGridResults[this.domain.currentRecordIndex]);
         }
         this.changeMovementFlags();
     }
 
     nextRecord() {
         if (this.checkNavigationValidity()) return;
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.currentAssetFamilyGridResults && this.domain.currentAssetFamilyGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentAssetFamilyGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentAssetFamilyGridResults[this.domain.currentRecordIndex]);
         }
         console.log("MOVE FRONT!!!");
         this.changeMovementFlags();
@@ -81,18 +81,18 @@ class AssetFamilyController extends ComponentController {
 
     firstRecord() {
         if (this.checkNavigationValidity()) return;
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.currentAssetFamilyGridResults && this.domain.currentAssetFamilyGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentAssetFamilyGridResults[this.domain.currentRecordIndex]);
         }
         this.changeMovementFlags();
     }
 
     lastRecord() {
         if (this.checkNavigationValidity()) return;
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.currentAssetFamilyGridResults && this.domain.currentAssetFamilyGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentAssetFamilyGridResults.length - 1;
+            this.setRecord(this.domain.currentAssetFamilyGridResults[this.domain.currentRecordIndex]);
         }
         this.changeMovementFlags();
     }
@@ -151,14 +151,15 @@ class AssetFamilyController extends ComponentController {
     removeFromGrid() {
         this.domain.currentAssetFamilyGridResults.splice(this.domain.currentRecordIndex, 1);
         this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
-        if (this.domain.originalGridData.length == 0) {
+        this.domain.currentAssetFamilyGridResults = this.domain.currentAssetFamilyGridResults.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
+        if (this.domain.currentAssetFamilyGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
-        } else if (this.domain.currentRecordIndex == this.domain.originalGridData.length) {
+        } else if (this.domain.currentRecordIndex == this.domain.currentAssetFamilyGridResults.length) {
             this.domain.currentRecordIndex--;
         }
         this.changeMovementFlags();
-        this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        this.setRecord(this.domain.currentAssetFamilyGridResults[this.domain.currentRecordIndex]);
     }
 
     createNewAssetFamily() {

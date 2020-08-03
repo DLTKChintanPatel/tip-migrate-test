@@ -1,4 +1,4 @@
-// LINT_TAG 958CF395B170E3F563D352B7695B920B15E056B8BEB8F2A26890C87EEBD85FBA
+// LINT_TAG FAC815DA8AD2D889C4CA4303C31EF4047FEBF06F97A6928EAB6FE827C1677BE5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -19,7 +19,7 @@ class ItemMasterControlFormController extends ComponentController {
         this.initAttachmentBars();
         this.clearData();
         $('#itemMasterControlModal').find('.modal-content').resizable({});
-        $('#itemMasterControlModal').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#itemMasterControlModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#itemMasterControlModal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

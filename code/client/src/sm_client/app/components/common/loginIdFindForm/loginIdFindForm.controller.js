@@ -1,4 +1,4 @@
-// LINT_TAG 14F2C05FEDFEDFF5C9EB455F7759B42E9A8B9C9D4A814AF85AB159F30572F365
+// LINT_TAG 626FB2F791D9DE23B915109C8A5AA39494D4951409BE899B4ED2CBF5C544CB68
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -27,7 +27,7 @@ class LoginIdFindFormController {
 
     initialize() {
         $('#loginIdQuery').find('.modal-content').resizable({});
-        $('#loginIdQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#loginIdQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#loginIdQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

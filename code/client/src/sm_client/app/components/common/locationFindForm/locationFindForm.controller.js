@@ -1,4 +1,4 @@
-// LINT_TAG FF70751CBBE3AACF78D39BA0509D6F09766782138CFE4A67730F3767AB9955D5
+// LINT_TAG 418300A3749008A37E2C7A2792421E5D7F59DD529F038BF4D205D376D631886D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -27,7 +27,7 @@ class LocationFindFormController {
 
     initialize() {
         $('#locationQuery').find('.modal-content').resizable({});
-        $('#locationQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#locationQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#locationQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

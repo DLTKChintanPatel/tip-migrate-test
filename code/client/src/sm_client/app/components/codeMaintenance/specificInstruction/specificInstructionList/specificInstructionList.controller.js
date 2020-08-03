@@ -1,4 +1,4 @@
-// LINT_TAG D7B448EA2D657B6183C84F6C9BFFFC206FE25945979DF4BCE48EEA897B897FE8
+// LINT_TAG 73AC14C114CF7E6AB117EF5564FD5D1B153B3BAAA508547A59D28D94D6894511
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -14,7 +14,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
         this.domain = specificInstructionDomain;
         this.domain.saveDataDisable = true;
         if (!this.isFromMfgPlan) {
-            this.domain.createNewDisable = true;// !this.canCreateSpecificInstruction();
+            this.domain.createNewDisable = !this.canCreateSpecificInstruction();
         }
         this.domain.deleteDisable = true;
         this.domain.isCopyHeaderDisable = true;
@@ -91,7 +91,9 @@ class SpecificInstructionListController extends SpecificInstructionController {
         return !(
             this.domain.accessType != 'E' ||
             lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
-            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW')
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
+            (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.latest', false) === false)
         );
     }
 

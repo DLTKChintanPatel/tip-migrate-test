@@ -1,4 +1,4 @@
-// LINT_TAG 28CF09A6ECBDEC6DE835C8A3BD4C6CF4AA7E2BB0B46BA87F0B7D00BDB23893F7
+// LINT_TAG 578803390436E0E92A650B7660CF12E0F8E1B4AB931E66C039AA6C244915CB96
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -975,7 +975,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     if (element.elementType == "recordAsset") {
                         elementSpecData.recordAssetGroupsGrid = element.recordAssetGroupsGrid;
                         elementSpecData.recordAssetGroupsGrid.forEach(item => {
-                            item.screenName = "shopData";
+                            item.screenName = "specificInstructions";
                             item.GUiElementsId = element.elementId;
                         });
                     }

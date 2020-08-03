@@ -1,4 +1,4 @@
-// LINT_TAG 82B38B62000E4BFEE86B188F0302456C8309A3E4AD5842FF6445445E485A73BF
+// LINT_TAG FF827FFD222F3D5C2C3452ABA4E9A0BF7D2DAEA94926919DE57D9C4CC4413ED0
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -581,10 +581,17 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     }
 
     setAssetSegmentPromptInputLabel() {
+        let dataGrid = getGridInstance(this.recordAssetGroupsGridContainer);
         if (this.segmentRecord.assetInputType === 'assetNumber') {
+            if (dataGrid) {
+                dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_NUMBER_TO_CAPTURE);
+            }
             this.assetTypePromtLabel = this.vari[0].ASSET_NUMBER_TO_CAPTURE;
             this.assetTypePromtHeader = this.vari[0].PLEASE_ENTER_ASSET_NUMBERS_TO_CAPTURE;
         } else if (this.segmentRecord.assetInputType === 'assetFamily') {
+            if (dataGrid) {
+                dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_FAMILY_TO_CAPTURE);
+            }
             this.assetTypePromtLabel = this.vari[0].ASSET_FAMILY_TO_CAPTURE;
             this.assetTypePromtHeader = this.vari[0].PLEASE_ENTER_ASSET_FAMILIES_TO_CAPTURE;
         } else {

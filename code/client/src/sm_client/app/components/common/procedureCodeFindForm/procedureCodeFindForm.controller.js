@@ -1,4 +1,4 @@
-// LINT_TAG 541E11C9AAB8769FE20D997C896329646E4E2F8D30C5BBDFC1829432DCB9EBE4
+// LINT_TAG 68409089D16E032612BD3E5E287FA116304931F0ADF9689D1927994A7111ADA8
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -29,7 +29,7 @@ class ProcedureCodeFindFormController {
 
     initialize() {
         $('#ProcedureCodeQuery').find('.modal-content').resizable();
-        $('#ProcedureCodeQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#ProcedureCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#ProcedureCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

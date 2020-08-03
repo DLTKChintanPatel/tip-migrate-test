@@ -1,4 +1,4 @@
-// LINT_TAG F7F8586C54A074AAC07750CDBA46180EB6595ADDAD6C737C46693AB2A8438824
+// LINT_TAG 3C734E9EAA99CC436A36BB817C9BC64B999B5BE0E47D8AA5FD39D21BA20823C8
 'use strict';
 import $log from 'hlog';
 import AmEscalationController from '../amEscalation.controller';
@@ -67,7 +67,7 @@ class AmEscalationListController extends AmEscalationController {
                 }
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
-                self.domain.amEscMapList = self.mapSource.store()._array;
+                self.domain.amEscMapList = self.mapSource.store()._array.slice();
                 // dataGrid.filter(filter);
                 if (filter || sortOptions) {
                     this.mapSource.load()
@@ -139,6 +139,10 @@ class AmEscalationListController extends AmEscalationController {
                 if (self.domain.amEscalationGridData && self.domain.amEscalationGridData.length) {
                     self.domain.currentRecordIndex = 0;
                     self.domain.setCurrentEsc(self.domain.amEscalationGridData[self.domain.currentRecordIndex]);
+                    self.mapSource = new DevExpress.data.DataSource({
+                        "store":    self.domain.amEscalationGridData,
+                        "paginate": false
+                    });
                 } else {
                     self.domain.currentRecordIndex = -1;
                     self.domain.clearCurrent();

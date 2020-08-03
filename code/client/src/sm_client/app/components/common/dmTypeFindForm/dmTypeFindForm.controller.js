@@ -1,4 +1,4 @@
-// LINT_TAG 3284F827306B3A2F1633C97008F531CCA1842965F2E4E21BEC599D155DE54371
+// LINT_TAG 20AE8C35C3BC1F13426DC4302CE652842B8DD1B50AE0F365F8625A4F65C5E826
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,7 +19,7 @@ class DmTypeFindFormController {
 
     initialize() {
         $('#dmTypeFormQuery').find('.modal-content').resizable({});
-        $('#dmTypeFormQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#dmTypeFormQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#dmTypeFormQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
