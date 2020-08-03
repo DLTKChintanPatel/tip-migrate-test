@@ -1,4 +1,4 @@
-// LINT_TAG 55785B1ED96F24082728B3FBFED19CD243216256AF452F2B918F259E361A70A3
+// LINT_TAG 549A3F93643665CB8782A69957509343645056F829BD0C1E0DCE5DC41F09DAA7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2151,6 +2151,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     shopData() {
         angular.element("#shopDataModal").modal("show");
+        setTimeout(() => {
+            angular.element('#mtffopnote').trigger('click');
+        }, 1);
         this.setFocusToBarcodeInput("barCodeInputShopDataModal");
         this.loadPartNumberRecord();
         this.customCalcNeedToBeSaved = false;
