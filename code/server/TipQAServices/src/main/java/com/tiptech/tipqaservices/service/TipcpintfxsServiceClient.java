@@ -1,4 +1,4 @@
-// LINT_TAG BD2F1BF8E39C674F27C73D5F6B06CA9963A5033C068E6DC97DCB4FEE6776BCC2
+// LINT_TAG 3954E16448D06166E987A64709516EB40E7AB2E0258F137B2F39692D21F05382
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -401,7 +401,7 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
 
     private String processXMLStringForDocumentOfRcvinspdispupdate(RcminspInsphdrQcinspections inspections) {
         String xml = "<?xml version=\"1.0\"?>\n"
-                + "<rcvinspdispupdate xmlns=\"http://www.deltek.com/enterprise/integration/rcvinspdispupdate\">"
+                + "<rcvinspdispupdate xmlns=\"http://www.deltek.com/enterprise/integration/rcvinspdispupdate\">\n"
                 + inspections.getXmlString()
                 + "</rcvinspdispupdate>";
         return xml;

@@ -1,4 +1,4 @@
-// LINT_TAG CCE527C304D40CE65769C3AE4DF8B1E601177E40E81200FB105D0DDEE2482235
+// LINT_TAG B307BCD0AB582FDD6C11A660C728E6D97B334FDACD42614500CD17E3CF991F1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,10 @@ public class ChCustomData extends DomainBase {
     private long GUiElementsFk;
     private long elementId;
     private String businessUnit;
+
+    public long getPk() {
+        return ChCustomDataPk;
+    }
 
     public long getChCustomDataPk() {
         return ChCustomDataPk;

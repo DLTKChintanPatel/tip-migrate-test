@@ -5,7 +5,7 @@
  * and open the template in the editor.
  */
 
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
@@ -57,8 +57,7 @@ public class ChProductDTO {
     private String workOrder;
     private String locateCode;
     private String commentsText;
-    private String partDescription;
-    
+
     //ChProductStd
     private long chProductStdPk;
     private String project;
@@ -70,6 +69,11 @@ public class ChProductDTO {
     private Long quantityShipped;
     private String invoiceDocNumber;
     private String customerQarNumber;
+
+    //Other
+    private String canumber;
+    private String caStatus;
+    private String partDescription;
 
 
     public long getChProductPk() {
@@ -406,5 +410,21 @@ public class ChProductDTO {
 
     public void setPartDescription(String partDescription) {
         this.partDescription = partDescription;
+    }
+
+    public String getCanumber() {
+        return canumber;
+    }
+
+    public void setCanumber(String canumber) {
+        this.canumber = canumber;
+    }
+
+    public String getCaStatus() {
+        return caStatus;
+    }
+
+    public void setCaStatus(String caStatus) {
+        this.caStatus = caStatus;
     }
 }

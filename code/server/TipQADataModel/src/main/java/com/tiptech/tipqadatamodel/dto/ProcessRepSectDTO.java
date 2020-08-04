@@ -3,14 +3,14 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
 
-public class CaProcessRepSectDTO {
+public class ProcessRepSectDTO {
 
     private List<LabelValuePairDTO> contents;
     private String descriptionText;
     private List<String> attachmentNames;
     private List<CustomReportFieldDTO> customData;
 
-    public CaProcessRepSectDTO() {
+    public ProcessRepSectDTO() {
     }
 
     public List<LabelValuePairDTO> getContents() {

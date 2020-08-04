@@ -1,4 +1,4 @@
-// LINT_TAG 68B37A9C75355B4CDA0AD21D31DC58703D1E2BA011F9F982F881B0F9DD0029E9
+// LINT_TAG B4E3857D475EFF4710374A4090316BC3EA39E0AC9E7A3CEB39B2626D1EF9254E
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GHostTransactStatus;
@@ -26,41 +26,41 @@ public class MmmsrltInvttrnlnsrltCommon {
 
     public String getXmlString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("<MMMSRLT_INVTTRNLNSRLT_COMMON keys=\"SUB_KEY\" tranType=\"%transType%\">");
+        sb.append("<MMMSRLT_INVTTRNLNSRLT_COMMON keys=\"SUB_KEY\" tranType=\"%transType%\">\n");
         if(!StringHelper.isNullorEmpty(subKey)){
-            sb.append("                <SUB_KEY>%subKey%</SUB_KEY>");
+            sb.append("                <SUB_KEY>%subKey%</SUB_KEY>\n");
         }
         if(!StringHelper.isNullorEmpty(trnQty)){
-            sb.append("                <TRN_QTY>%trnQty%</TRN_QTY>");
+            sb.append("                <TRN_QTY>%trnQty%</TRN_QTY>\n");
         }
         if((!StringHelper.isNullorEmpty(lotId)) && lotId.trim().length() > 0) {
-            sb.append("                <LOT_ID>%lotId%</LOT_ID>");
+            sb.append("                <LOT_ID>%lotId%</LOT_ID>\n");
         }
         if(!StringHelper.isNullorEmpty(mmmsrltInvttrnlnsrltCommonAccptQty)){
-            sb.append("                <MMMSRLT_INVTTRNLNSRLT_COMMON_ACCPT_QTY>%mmmsrltInvttrnlnsrltCommonAccptQty%</MMMSRLT_INVTTRNLNSRLT_COMMON_ACCPT_QTY>");
+            sb.append("                <MMMSRLT_INVTTRNLNSRLT_COMMON_ACCPT_QTY>%mmmsrltInvttrnlnsrltCommonAccptQty%</MMMSRLT_INVTTRNLNSRLT_COMMON_ACCPT_QTY>\n");
         }
         if(!StringHelper.isNullorEmpty(mmmsrltInvttrnlnsrltCommonMrbQty)){
-            sb.append("                <MMMSRLT_INVTTRNLNSRLT_COMMON_MRB_QTY>%mmmsrltInvttrnlnsrltCommonMrbQty%</MMMSRLT_INVTTRNLNSRLT_COMMON_MRB_QTY>");
+            sb.append("                <MMMSRLT_INVTTRNLNSRLT_COMMON_MRB_QTY>%mmmsrltInvttrnlnsrltCommonMrbQty%</MMMSRLT_INVTTRNLNSRLT_COMMON_MRB_QTY>\n");
         }
         if(!StringHelper.isNullorEmpty(rejectionDisposition)){
-            sb.append("                <REJECTION_DISPOSITION>%rejectionDisposition%</REJECTION_DISPOSITION>");
+            sb.append("                <REJECTION_DISPOSITION>%rejectionDisposition%</REJECTION_DISPOSITION>\n");
         }
         if(!StringHelper.isNullorEmpty(rejectionLocation)){
-            sb.append("                <REJECTION_LOCATION>%rejectionLocation%</REJECTION_LOCATION>");
+            sb.append("                <REJECTION_LOCATION>%rejectionLocation%</REJECTION_LOCATION>\n");
         }
         if(!StringHelper.isNullorEmpty(rejectionQty)){
-            sb.append("                <REJECTION_QTY>%rejectionQty%</REJECTION_QTY>");
+            sb.append("                <REJECTION_QTY>%rejectionQty%</REJECTION_QTY>\n");
         }
         if(!StringHelper.isNullorEmpty(rejectionReason)){
-            sb.append("                <REJECTION_REASON>%rejectionReason%</REJECTION_REASON>");
+            sb.append("                <REJECTION_REASON>%rejectionReason%</REJECTION_REASON>\n");
         }
         if(!StringHelper.isNullorEmpty(serialId)){
-            sb.append("                <SERIAL_ID>%serialId%</SERIAL_ID>");
+            sb.append("                <SERIAL_ID>%serialId%</SERIAL_ID>\n");
         }
         if(!StringHelper.isNullorEmpty(shelfLifeExpDt)){
-            sb.append("                <SHELF_LIFE_EXP_DT>%shelfLifeExpDt%</SHELF_LIFE_EXP_DT>");
+            sb.append("                <SHELF_LIFE_EXP_DT>%shelfLifeExpDt%</SHELF_LIFE_EXP_DT>\n");
         }
-        sb.append("            </MMMSRLT_INVTTRNLNSRLT_COMMON>");
+        sb.append("            </MMMSRLT_INVTTRNLNSRLT_COMMON>\n");
         String xmlString  = sb.toString();
         xmlString = xmlString.replaceAll("%transType%", transType.getValue());
         if(!StringHelper.isNullorEmpty(subKey)) {

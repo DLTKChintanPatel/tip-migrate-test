@@ -1,4 +1,4 @@
-// LINT_TAG 1E7DC8C1B425B47F81F0422186F0C566C3B785D58B4F874C3816936C29FBE5E9
+// LINT_TAG A7637D0E639C801DD3819FAA8F714F92A3ABFE9B3F4C7EF05EA7C1279EFF9396
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2299,13 +2299,11 @@ public class ReceivingInspectionService {
                         //Check for automated completion using matching completed source inspection
                         if("T".equals(gBusinessUnit.getAutoProcessRiSrcClose())) {
                             List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(), riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
-                            if (!matchedSourceInspections.isEmpty()) {
-                                if (matchedSourceInspections.size() > 0) {
+                            if ((!matchedSourceInspections.isEmpty()) && (matchedSourceInspections.size() > 0)) {
                                     RiRecord sourceInspection = matchedSourceInspections.get(0);
                                     response.setSourceInspection(sourceInspection.getReceiverNum());
                                     response.setMessage("MATCHING_SOURCE_INSPECTION_FOUND");
                                     return response;
-                                }
                             }
                         }
                     }
@@ -2313,11 +2311,14 @@ public class ReceivingInspectionService {
             }
 
             if(!isNull(itemMaster)) {
-                if(StringUtils.isEmpty(riRecord.getCommRefNum())) {
+                if(StringUtils.isEmpty(riRecord.getCommRefNum()) || "T".equals(riSetup.getUseItemMasterCommRefNum())) {
                     riRecord.setCommRefNum(itemMaster.getCommRefNum());
                 }
-                if(StringUtils.isEmpty(riRecord.getPartGroup())) {
+                if(StringUtils.isEmpty(riRecord.getPartGroup()) || "T".equals(riSetup.getUseItemMasterPartFamily())) {
                     riRecord.setPartGroup(itemMaster.getPartGroup());
+                }
+                if(StringUtils.isEmpty(riRecord.getPartFamily()) || "T".equals(riSetup.getUseItemMasterPartFamily())) {
+                    riRecord.setPartFamily(itemMaster.getPartFamily());
                 }
             }
 
@@ -4627,8 +4628,8 @@ public class ReceivingInspectionService {
             copyProperties(newSpecCrit, dto, PropertyHelper.getNullPropertyNames(newSpecCrit));
             dto.setCritType("S");
         } else {
-        copyProperties(newCrit, dto, PropertyHelper.getNullPropertyNames(newCrit));
-        dto.setCritType("I");
+            copyProperties(newCrit, dto, PropertyHelper.getNullPropertyNames(newCrit));
+            dto.setCritType("I");
         }
 
         // get riSetup
@@ -4654,10 +4655,10 @@ public class ReceivingInspectionService {
         riResult.setRevision(1L);
         if(!isNull(newSpecCrit)) {
             riResult.setCritType("S");
-            riResult.setCritSn(!isNull(req.getCommonCriteria().getCritSn()) ? req.getCommonCriteria().getCritSn() : 0L);
+            riResult.setCritSn(!isNull(req.getSpecificCriteria().getCritSn()) ? req.getSpecificCriteria().getCritSn() : 0L);
         } else {
-        riResult.setCritType("I");
-        riResult.setCritSn(!isNull(req.getCommonCriteria().getCritSn()) ? req.getCommonCriteria().getCritSn() : 0L);
+            riResult.setCritType("I");
+            riResult.setCritSn(!isNull(req.getCommonCriteria().getCritSn()) ? req.getCommonCriteria().getCritSn() : 0L);
         }
 
         List<RiNumResult> numList = new ArrayList<>();
@@ -5716,7 +5717,7 @@ public class ReceivingInspectionService {
             //nothing to do here
 
         } else if(req.isSkipUsingSourceInspection()) {
-            if(StringHelper.isNullorEmpty(req.getSourceInspectionUsed())) {
+            if(isNullorEmpty(req.getSourceInspectionUsed())) {
                 response.setMessage("MATCHING_COMPLETED_SOURCE_INSPECTION_NOT_FOUND");
                 return response;
             } else {
@@ -7437,6 +7438,7 @@ public class ReceivingInspectionService {
         List<String> leftOverAfterAutomationBasedonCertification = new ArrayList<>();
         List<String> incompleteProcessList = new ArrayList<>();
         buList.add(req.getBusinessUnit());
+        boolean receiverAutomated;
         if (gBusinessUnit.getParentBu() != null) {
             buList.add(gBusinessUnit.getParentBu());
         }
@@ -7478,7 +7480,7 @@ public class ReceivingInspectionService {
                                 leftOverAfterAutomationBasedonCertification.add(riRecord.getReceiverNum());
                             } else {
                                 //Automate
-                                boolean receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "CERTIFIED_SUP_PART", false);
+                                receiverAutomated = this.closeRiByAutomation(riRecord, null, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "CERTIFIED_SUP_PART", false);
                             }
                         } else {
                             //Do not automate and check for another eligibility
@@ -7526,7 +7528,7 @@ public class ReceivingInspectionService {
                                     RiRecord sourceInspection = matchedSourceInspections.get(0);
 
                                     //Close RI after all conditions are met for completion
-                                    boolean receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "SOURCE_INSPECTION", false);
+                                    receiverAutomated = this.closeRiByAutomation(riRecord, sourceInspection, buList, automatedReceivers, notAutomatedReceivers, gBusinessUnit.getAutoProcessSkipTraceable(), "SOURCE_INSPECTION", false);
 
                                     if(receiverAutomated) {
                                         //Update qty in source inspection which are consumed
@@ -7669,7 +7671,8 @@ public class ReceivingInspectionService {
             boolean doReactivate = false;
             boolean reactivateAfterInactivity = true;
             for (RiFirstArticle fai : riFaiList) {
-                if (reactivateDate == null || fai.getDateCompleted().before(reactivateDate)) {
+                if (reactivateDate == null || (
+                        (fai.getDateCompleted() != null) && fai.getDateCompleted().before(reactivateDate))) {
                     reactivateDate = fai.getDateCompleted();
                     doReactivate = "T".equals(fai.getFaiComplete()) && "T".equals(fai.getForceFiOnNextR());
                 }

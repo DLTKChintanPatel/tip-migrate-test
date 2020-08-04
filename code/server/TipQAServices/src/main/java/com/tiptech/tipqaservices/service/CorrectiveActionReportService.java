@@ -1,4 +1,4 @@
-// LINT_TAG 8347D12E31CDBDFB7159F13C2476B1FB30D972466E94C34D3AD1E7460C94E335
+// LINT_TAG 4F9DA52947F7245BAB16F83D79534C3DDD89F15F73A601217869016479801D29
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,9 +54,7 @@ import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CaProcessRepSectDTO;
-import com.tiptech.tipqadatamodel.dto.CaProcessReportDTO;
-import com.tiptech.tipqadatamodel.dto.CaProcessReportExpandDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupRequest;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupResponse;
@@ -69,6 +67,8 @@ import com.tiptech.tipqadatamodel.dto.CustomReportFieldDTO;
 import com.tiptech.tipqadatamodel.dto.CustomResultsDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessRepSectDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
 import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
@@ -153,9 +153,6 @@ public class CorrectiveActionReportService {
     private UserInfo userInfo;
 
     @Autowired
-    private ReportService reportService;
-
-    @Autowired
     private MemoService memoService;
 
     @Autowired
@@ -190,6 +187,9 @@ public class CorrectiveActionReportService {
 
     @Autowired
     private GVendorDAO gVendorDAO;
+
+    @Autowired
+    private ReportService reportService;
 
     @Autowired
     private SupplierMasterDAO supplierMasterDAO;
@@ -588,11 +588,11 @@ public class CorrectiveActionReportService {
             identCustRec.add(copy);
         }
         mergeCustDatatoCustRec(identCustRec, custData);
-        List<CaProcessReportDTO> response = new ArrayList<>();
+        List<ProcessReportDTO> response = new ArrayList<>();
         fillIdentificationData(session, response, caRecord, reportLabels, attachMgr, request, identCustRec);
-        List<CaProcessReportExpandDTO> caIdentData = new ArrayList<>();
-        for (CaProcessReportDTO item : response) {
-            CaProcessReportExpandDTO exp = new CaProcessReportExpandDTO(item);
+        List<ProcessReportExpandDTO> caIdentData = new ArrayList<>();
+        for (ProcessReportDTO item : response) {
+            ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
             caIdentData.add(exp);
         }
         JRBeanCollectionDataSource caIdentDataSource = new JRBeanCollectionDataSource(caIdentData);
@@ -600,7 +600,7 @@ public class CorrectiveActionReportService {
         //CA Discrepancy Data
         JRBeanCollectionDataSource caDiscrepancyDataSource = null;
         if ("T".equals(reportType.getShowDiscrepancy())) {
-            List<CaProcessReportDTO> caDiscrepancyData = new ArrayList<>();
+            List<ProcessReportDTO> caDiscrepancyData = new ArrayList<>();
             List<UiElemRecDTO> discTemp = custRec.stream().filter(item -> "caDiscrepancy".equals(item.getScreenName())).collect(Collectors.toList());
             List<UiElemRecDTO> discrepancyCustRec = new ArrayList<>();
             for (UiElemRecDTO item : discTemp) {
@@ -609,16 +609,16 @@ public class CorrectiveActionReportService {
             }
             fillCaDiscrepancyData(session, caDiscrepancyData, caRecord, reportLabels, attachMgr, request, discrepancyCustRec,
                     custData);
-            List<CaProcessReportExpandDTO> caDiscData = new ArrayList<>();
-            for (CaProcessReportDTO item : caDiscrepancyData) {
-                CaProcessReportExpandDTO exp = new CaProcessReportExpandDTO(item);
+            List<ProcessReportExpandDTO> caDiscData = new ArrayList<>();
+            for (ProcessReportDTO item : caDiscrepancyData) {
+                ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
                 caDiscData.add(exp);
             }
             caDiscrepancyDataSource = new JRBeanCollectionDataSource(caDiscData);
         }
 
         //CA cause/corrective action Data
-        ArrayList<CaProcessReportDTO> caCauseCorrectiveData = new ArrayList<>();
+        ArrayList<ProcessReportDTO> caCauseCorrectiveData = new ArrayList<>();
         List<UiElemRecDTO> causeTemp = custRec.stream().filter(item -> "caCauseCorrectiveAction".equals(item.getScreenName())).collect(Collectors.toList());
         List<UiElemRecDTO> causeCustRec = new ArrayList<>();
         for (UiElemRecDTO item : causeTemp) {
@@ -628,18 +628,18 @@ public class CorrectiveActionReportService {
         fillCaCauseCorrectiveData(session, caCauseCorrectiveData, caRecord, reportLabels, attachMgr, request, causeCustRec, custData);
         if ("T".equals(reportType.getShowBlankWca()) && (isNull(
                 caCauseCorrectiveData) || caCauseCorrectiveData.size() == 0)) {
-            CaProcessReportDTO showBlankWca = new CaProcessReportDTO();
+            ProcessReportDTO showBlankWca = new ProcessReportDTO();
             caCauseCorrectiveData.add(showBlankWca);
         }
-        List<CaProcessReportExpandDTO> caCauseData = new ArrayList<>();
-        for (CaProcessReportDTO item : caCauseCorrectiveData) {
-            CaProcessReportExpandDTO exp = new CaProcessReportExpandDTO(item);
+        List<ProcessReportExpandDTO> caCauseData = new ArrayList<>();
+        for (ProcessReportDTO item : caCauseCorrectiveData) {
+            ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
             caCauseData.add(exp);
         }
         JRBeanCollectionDataSource caCauseCorrectiveDataSource = new JRBeanCollectionDataSource(caCauseData);
 
         //CA Followup data
-        ArrayList<CaProcessReportDTO> ncFollowupData = new ArrayList<>();
+        ArrayList<ProcessReportDTO> ncFollowupData = new ArrayList<>();
         List<UiElemRecDTO> followTemp = custRec.stream().filter(item -> "caFollowUp".equals(item.getScreenName())).collect(Collectors.toList());
         List<UiElemRecDTO> followCustRec = new ArrayList<>();
         for (UiElemRecDTO item : followTemp) {
@@ -647,16 +647,16 @@ public class CorrectiveActionReportService {
             followCustRec.add(copy);
         }
         fillFollowUpDate(session, ncFollowupData, caRecord, reportLabels, attachMgr, request, followCustRec, custData);
-        List<CaProcessReportExpandDTO> caFollowData = new ArrayList<>();
-        for (CaProcessReportDTO item : ncFollowupData) {
-            CaProcessReportExpandDTO exp = new CaProcessReportExpandDTO(item);
+        List<ProcessReportExpandDTO> caFollowData = new ArrayList<>();
+        for (ProcessReportDTO item : ncFollowupData) {
+            ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
             caFollowData.add(exp);
         }
         JRBeanCollectionDataSource caFollowupDataSource = new JRBeanCollectionDataSource(caFollowData);
 
         //CA Approval Data        
         List<CaAppr> approvalRows = new ArrayList<>();
-        CaProcessReportDTO approvalData = fillApprovalData(session, approvalRows, caRecord, attachMgr, request);
+        ProcessReportDTO approvalData = fillApprovalData(session, approvalRows, caRecord, attachMgr, request);
         if ("T".equals(reportType.getShowBlankWa()) && (isNull(approvalRows) || approvalRows.size() == 0)) {
             CaAppr showBlankAppr = new CaAppr();
             approvalRows.add(showBlankAppr);
@@ -666,7 +666,7 @@ public class CorrectiveActionReportService {
 
 
         //CA Closure Data        
-        ArrayList<CaProcessReportDTO> caClosureData = new ArrayList<>();
+        ArrayList<ProcessReportDTO> caClosureData = new ArrayList<>();
         List<UiElemRecDTO> closeTemp = custRec.stream().filter(item -> "caClosure".equals(item.getScreenName())).collect(Collectors.toList());
         List<UiElemRecDTO> closeCustRec = new ArrayList<>();
         for (UiElemRecDTO item : closeTemp) {
@@ -675,12 +675,12 @@ public class CorrectiveActionReportService {
         }
         fillCaClosure(session, caClosureData, caRecord, reportLabels, attachMgr, request, closeCustRec, custData);
         if ("T".equals(reportType.getShowBlankWcl()) && (isNull(caClosureData) || caClosureData.size() == 0)) {
-            CaProcessReportDTO showBlankCls = new CaProcessReportDTO();
+            ProcessReportDTO showBlankCls = new ProcessReportDTO();
             caClosureData.add(showBlankCls);
         }
-        List<CaProcessReportExpandDTO> caCloseData = new ArrayList<>();
-        for (CaProcessReportDTO item : caClosureData) {
-            CaProcessReportExpandDTO exp = new CaProcessReportExpandDTO(item);
+        List<ProcessReportExpandDTO> caCloseData = new ArrayList<>();
+        for (ProcessReportDTO item : caClosureData) {
+            ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
             caCloseData.add(exp);
         }
         JRBeanCollectionDataSource caClosureDataSource = new JRBeanCollectionDataSource(caCloseData);
@@ -835,38 +835,22 @@ public class CorrectiveActionReportService {
         headerContents.add(new LabelValuePairDTO("Initiated By", correct.getCaInspector()));
     }
 
-    private Map<String,String> getLabels(Map<String,String> allProps, String prefix) {
-        String[] keys = new String[allProps.size()];
-        allProps.keySet().toArray(keys);
-        Map<String,String> result = new HashMap<>();
-        for (int i = 0; i < keys.length; i++) {
-            if (keys[i].startsWith(prefix)) {
-                int idx = keys[i].lastIndexOf('.');
-                if (idx >= 0) {
-                    String newKey = keys[i].substring(idx + 1);
-                    result.put(newKey, allProps.get(keys[i]));
-                }
-            }
-        }
-        return result;
-    }
-
-    private void fillIdentificationData(Session session, List<CaProcessReportDTO> response, Correct caRecord,
+    private void fillIdentificationData(Session session, List<ProcessReportDTO> response, Correct caRecord,
                                         Map<String, String> reportLabels, AttachmentManager attachMgr,
                                         CaReportRequestDTO request, List<UiElemRecDTO> custRec) throws IllegalAccessException,
             SQLException {
-        Map<String,String> identMap = getLabels(reportLabels, "identification");
+        Map<String,String> identMap = reportService.getLabels(reportLabels, "identification");
 
-        CaProcessReportDTO dto = new CaProcessReportDTO();
+        ProcessReportDTO dto = new ProcessReportDTO();
         response.add(dto);
-        CaProcessRepSectDTO sect = new CaProcessRepSectDTO();
+        ProcessRepSectDTO sect = new ProcessRepSectDTO();
         dto.setSectContent1(sect);
 
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(session, "caIdentification", caRecord.getCaType(),
                 caRecord.getTypeRev(), caRecord.getBusinessUnit());
         List<LabelValuePairDTO> identificationData = new ArrayList<>();
         if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
-            reportService.createLabelValuePairForReport(identificationData, caRecord, layoutObject, null, identMap);
+            reportService.createLabelValuePairForReport(identificationData, caRecord, layoutObject, null, identMap, "adminDrawerView");
         } else {
             // no layout found, build it from properties
             reportService.createLableValuePairForReport(identificationData, caRecord, reportLabels, "identification");
@@ -879,7 +863,7 @@ public class CorrectiveActionReportService {
         sect.setCustomData(caIdentCustomData);
     }
 
-    private void fillCaDiscrepancyData(Session session, List<CaProcessReportDTO> response, Correct caRecord,
+    private void fillCaDiscrepancyData(Session session, List<ProcessReportDTO> response, Correct caRecord,
                                        Map<String, String> reportLabels, AttachmentManager attachMgr,
                                        CaReportRequestDTO request, List<UiElemRecDTO> custRec,
                                        List<CaCustomData> custData) throws IllegalArgumentException,
@@ -887,7 +871,7 @@ public class CorrectiveActionReportService {
 
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(session, "caDiscrepancy", caRecord.getCaType(),
                 caRecord.getTypeRev(), caRecord.getBusinessUnit());
-        Map<String,String> discrepancyMap = getLabels(reportLabels, "discrepancy");
+        Map<String,String> discrepancyMap = reportService.getLabels(reportLabels, "discrepancy");
 
         /** Section1 - "General"
          *  Section2 - "ERA"
@@ -897,19 +881,19 @@ public class CorrectiveActionReportService {
 
         List<CalineD> calineList = calineDDAO.getCalineDForCa(session, caRecord.getBusinessUnit(), caRecord.getCasn());
         for (CalineD caLetter : calineList) {
-            CaProcessReportDTO letter = new CaProcessReportDTO();
+            ProcessReportDTO letter = new ProcessReportDTO();
             letter.setLetter(caLetter.getCaLetter());
 
             List<CaCustomData> custLetterData = custData.stream().filter(cd -> letter.getLetter().equals(cd.getLetter())).collect(
                     Collectors.toList());
 
             // Section 1 (General)
-            CaProcessRepSectDTO sect = new CaProcessRepSectDTO();
+            ProcessRepSectDTO sect = new ProcessRepSectDTO();
             letter.setSectContent1(sect);
             List<LabelValuePairDTO> letterContent = new ArrayList<>();
 
             if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
-                reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject, "generalView", discrepancyMap);
+                reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject, "generalView", discrepancyMap, null);
                 // custom data
                 List<UiElemRecDTO> viewCustRec = reportService.getCustomDataFieldsForSect(custRec, layoutObject, "generalView");
                 mergeCustDatatoCustRec(viewCustRec, custLetterData);
@@ -933,12 +917,12 @@ public class CorrectiveActionReportService {
 
             // Section 2 (ERA)
             if ("T".equals(caLetter.getEraImplemented())) {
-                sect = new CaProcessRepSectDTO();
+                sect = new ProcessRepSectDTO();
                 letter.setSectContent2(sect);
                 letterContent = new ArrayList<>();
                 if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
                     reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject,
-                            "responseActionView", discrepancyMap);
+                            "responseActionView", discrepancyMap, null);
                     // custom data
                     List<UiElemRecDTO> viewCustRec = reportService.getCustomDataFieldsForSect(custRec, layoutObject,
                             "responseActionView");
@@ -964,12 +948,12 @@ public class CorrectiveActionReportService {
             }
 
             // Section 3 (Containment)
-            sect = new CaProcessRepSectDTO();
+            sect = new ProcessRepSectDTO();
             letter.setSectContent3(sect);
             letterContent = new ArrayList<>();
             if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
                 reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject,
-                        "containmentActionView", discrepancyMap);
+                        "containmentActionView", discrepancyMap, null);
                 // custom data
                 List<UiElemRecDTO> viewCustRec = reportService.getCustomDataFieldsForSect(custRec, layoutObject,
                         "containmentActionView");
@@ -994,12 +978,12 @@ public class CorrectiveActionReportService {
             }
 
             // Section 4 (Risk)
-            sect = new CaProcessRepSectDTO();
+            sect = new ProcessRepSectDTO();
             letter.setSectContent4(sect);
             letterContent = new ArrayList<>();
             if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
                 reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject,
-                        "riskAssessmentView", discrepancyMap);
+                        "riskAssessmentView", discrepancyMap, null);
                 // custom data
                 List<UiElemRecDTO> viewCustRec = reportService.getCustomDataFieldsForSect(custRec, layoutObject,
                         "riskAssessmentView");
@@ -1027,7 +1011,7 @@ public class CorrectiveActionReportService {
         }
     }
 
-    private void fillCaCauseCorrectiveData(Session session, List<CaProcessReportDTO> response, Correct caRecord,
+    private void fillCaCauseCorrectiveData(Session session, List<ProcessReportDTO> response, Correct caRecord,
                                            Map<String, String> reportLabels, AttachmentManager attachMgr,
                                            CaReportRequestDTO request, List<UiElemRecDTO> custRec,
                                            List<CaCustomData> custData) throws IllegalArgumentException,
@@ -1035,7 +1019,7 @@ public class CorrectiveActionReportService {
 
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(session, "caCauseCorrectiveAction", caRecord.getCaType(),
                 caRecord.getTypeRev(), caRecord.getBusinessUnit());
-        Map<String,String> causeMap = getLabels(reportLabels, "cca");
+        Map<String,String> causeMap = reportService.getLabels(reportLabels, "cca");
 
         /** Section1 - "General"
          *  Section2 - "Root cause analysis/cause description"
@@ -1045,19 +1029,19 @@ public class CorrectiveActionReportService {
 
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(session, caRecord.getBusinessUnit(), caRecord.getCasn());
         for (CalineCaCo caLetter : calineCaCo) {
-            CaProcessReportDTO letter = new CaProcessReportDTO();
+            ProcessReportDTO letter = new ProcessReportDTO();
             letter.setLetter(caLetter.getCaLetter());
 
             List<CaCustomData> custLetterData = custData.stream().filter(cd -> letter.getLetter().equals(cd.getLetter())).collect(
                     Collectors.toList());
 
             // Section 1 General
-            CaProcessRepSectDTO sect = new CaProcessRepSectDTO();
+            ProcessRepSectDTO sect = new ProcessRepSectDTO();
             letter.setSectContent1(sect);
             List<LabelValuePairDTO> letterContent = new ArrayList<>();
 
             if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
-                reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject, "generalView", causeMap);
+                reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject, "generalView", causeMap, null);
                 // custom data
                 List<UiElemRecDTO> viewCustRec = reportService.getCustomDataFieldsForSect(custRec, layoutObject, "generalView");
                 mergeCustDatatoCustRec(viewCustRec, custLetterData);
@@ -1080,12 +1064,12 @@ public class CorrectiveActionReportService {
 //            }
 
             // Section 2 - "Root cause analysis/cause description"
-            sect = new CaProcessRepSectDTO();
+            sect = new ProcessRepSectDTO();
             letter.setSectContent2(sect);
             letterContent = new ArrayList<>();
 
             if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
-                reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject, "rootCauseView", causeMap);
+                reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject, "rootCauseView", causeMap, null);
                 // custom data
                 List<UiElemRecDTO> viewCustRec = reportService.getCustomDataFieldsForSect(custRec, layoutObject, "rootCauseView");
                 mergeCustDatatoCustRec(viewCustRec, custLetterData);
@@ -1108,12 +1092,12 @@ public class CorrectiveActionReportService {
             }
 
             // Section 3 - "Corrective Action section and description"
-            sect = new CaProcessRepSectDTO();
+            sect = new ProcessRepSectDTO();
             letter.setSectContent3(sect);
             letterContent = new ArrayList<>();
 
             if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
-                reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject, "permanentView", causeMap);
+                reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject, "permanentView", causeMap, null);
                 // custom data
                 List<UiElemRecDTO> viewCustRec = reportService.getCustomDataFieldsForSect(custRec, layoutObject, "permanentView");
                 mergeCustDatatoCustRec(viewCustRec, custLetterData);
@@ -1136,7 +1120,7 @@ public class CorrectiveActionReportService {
             }
 
             // Section 4 - "Preventive action section description section"
-            sect = new CaProcessRepSectDTO();
+            sect = new ProcessRepSectDTO();
             letter.setSectContent3(sect);
             letterContent = new ArrayList<>();
 
@@ -1167,31 +1151,31 @@ public class CorrectiveActionReportService {
         }
     }
 
-    private void fillFollowUpDate(Session session, List<CaProcessReportDTO> response, Correct caRecord, Map<String, String> reportLabels,
+    private void fillFollowUpDate(Session session, List<ProcessReportDTO> response, Correct caRecord, Map<String, String> reportLabels,
                                   AttachmentManager attachMgr, CaReportRequestDTO request, List<UiElemRecDTO> custRec,
                                   List<CaCustomData> custData) throws IllegalArgumentException,
                                     IllegalAccessException, SQLException {
 
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(session, "caFollowUp", caRecord.getCaType(),
                 caRecord.getTypeRev(), caRecord.getBusinessUnit());
-        Map<String,String> followMap = getLabels(reportLabels, "followup");
+        Map<String,String> followMap = reportService.getLabels(reportLabels, "followup");
 
         /** Section1 - "Follow up + Re-inspection result + Effectivity"
          *  Section2 - "Corrective Action Effectivity"
          *  Section3 - "Effectiveness"
          */
 
-        CaProcessReportDTO followupData = new CaProcessReportDTO();
+        ProcessReportDTO followupData = new ProcessReportDTO();
 
         // Section 1 - "Follow up + Re-inspection result + Effectivity"
-        CaProcessRepSectDTO sect = new CaProcessRepSectDTO();
+        ProcessRepSectDTO sect = new ProcessRepSectDTO();
         followupData.setSectContent1(sect);
         List<LabelValuePairDTO> letterContent = new ArrayList<>();
 
         if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
-            reportService.createLabelValuePairForReport(letterContent, caRecord, layoutObject, "followUpView", followMap);
-            reportService.createLabelValuePairForReport(letterContent, caRecord, layoutObject, "reinspectionResultView", followMap);
-            reportService.createLabelValuePairForReport(letterContent, caRecord, layoutObject, "effectivityView", followMap);
+            reportService.createLabelValuePairForReport(letterContent, caRecord, layoutObject, "followUpView", followMap, null);
+            reportService.createLabelValuePairForReport(letterContent, caRecord, layoutObject, "reinspectionResultView", followMap, null);
+            reportService.createLabelValuePairForReport(letterContent, caRecord, layoutObject, "effectivityView", followMap, null);
             // custom data
             List<UiElemRecDTO> followCustRec = new ArrayList<>();
             List<UiElemRecDTO> viewCustRec = reportService.getCustomDataFieldsForSect(custRec, layoutObject, "followUpView");
@@ -1220,12 +1204,12 @@ public class CorrectiveActionReportService {
         }
 
         // Section 2 - "Corrective Action Effectivity"
-        sect = new CaProcessRepSectDTO();
+        sect = new ProcessRepSectDTO();
         followupData.setSectContent2(sect);
         letterContent = new ArrayList<>();
 
         if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
-            reportService.createLabelValuePairForReport(letterContent, caRecord, layoutObject, "d6PermanentCorrectiveView", followMap);
+            reportService.createLabelValuePairForReport(letterContent, caRecord, layoutObject, "d6PermanentCorrectiveView", followMap, null);
             // custom data
             List<UiElemRecDTO> followCustRec = new ArrayList<>();
             List<UiElemRecDTO> viewCustRec = reportService.getCustomDataFieldsForSect(custRec, layoutObject, "d6PermanentCorrectiveView");
@@ -1250,12 +1234,12 @@ public class CorrectiveActionReportService {
 //        }
 
         // Section 3 - "Effectiveness"
-        sect = new CaProcessRepSectDTO();
+        sect = new ProcessRepSectDTO();
         followupData.setSectContent3(sect);
         letterContent = new ArrayList<>();
 
         if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
-            reportService.createLabelValuePairForReport(letterContent, caRecord, layoutObject, "d7EffectivenessView", followMap);
+            reportService.createLabelValuePairForReport(letterContent, caRecord, layoutObject, "d7EffectivenessView", followMap, null);
             // custom data
             List<UiElemRecDTO> followCustRec = new ArrayList<>();
             List<UiElemRecDTO> viewCustRec = reportService.getCustomDataFieldsForSect(custRec, layoutObject, "d7EffectivenessView");
@@ -1282,31 +1266,31 @@ public class CorrectiveActionReportService {
         response.add(followupData);
     }
 
-    private void fillCaClosure(Session session, List<CaProcessReportDTO> response, Correct caRecord,
+    private void fillCaClosure(Session session, List<ProcessReportDTO> response, Correct caRecord,
                                Map<String, String> reportLabels, AttachmentManager attachMgr,
                                CaReportRequestDTO request, List<UiElemRecDTO> custRec,
                                List<CaCustomData> custData) throws IllegalArgumentException, IllegalAccessException,
                                 SQLException {
         LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject(session, "caClosure", caRecord.getCaType(),
                 caRecord.getTypeRev(), caRecord.getBusinessUnit());
-        Map<String,String> closeMap = getLabels(reportLabels, "closure");
+        Map<String,String> closeMap = reportService.getLabels(reportLabels, "closure");
 
         List<CalineCls> caClosure = calineClsDAO.getCaClosureForCa(session, caRecord.getBusinessUnit(),
                 caRecord.getCasn());
         for (CalineCls caLetter : caClosure) {
-            CaProcessReportDTO letter = new CaProcessReportDTO();
+            ProcessReportDTO letter = new ProcessReportDTO();
             letter.setLetter(caLetter.getCaLetter());
 
             List<CaCustomData> custLetterData = custData.stream().filter(cd -> letter.getLetter().equals(cd.getLetter())).collect(
                     Collectors.toList());
 
             // Section 1  Closure
-            CaProcessRepSectDTO sect = new CaProcessRepSectDTO();
+            ProcessRepSectDTO sect = new ProcessRepSectDTO();
             letter.setSectContent1(sect);
             List<LabelValuePairDTO> letterContent = new ArrayList<>();
 
             if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
-                reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject, "generalView", closeMap);
+                reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject, "generalView", closeMap, null);
                 // custom data
                 List<UiElemRecDTO> viewCustRec = reportService.getCustomDataFieldsForSect(custRec, layoutObject, "generalView");
                 mergeCustDatatoCustRec(viewCustRec, custLetterData);
@@ -1329,12 +1313,12 @@ public class CorrectiveActionReportService {
             }
 
             // Section 2
-            sect = new CaProcessRepSectDTO();
+            sect = new ProcessRepSectDTO();
             letter.setSectContent2(sect);
             letterContent = new ArrayList<>();
 
             if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
-                reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject, "teamRecognitionView", closeMap);
+                reportService.createLabelValuePairForReport(letterContent, caLetter, layoutObject, "teamRecognitionView", closeMap, null);
                 // custom data
                 List<UiElemRecDTO> viewCustRec = reportService.getCustomDataFieldsForSect(custRec, layoutObject, "teamRecognitionView");
                 mergeCustDatatoCustRec(viewCustRec, custLetterData);
@@ -1361,13 +1345,13 @@ public class CorrectiveActionReportService {
     }
 
 
-    private CaProcessReportDTO fillApprovalData(Session session, List<CaAppr> response, Correct caRecord,
-                                  AttachmentManager attachMgr, CaReportRequestDTO request) throws SQLException {
+    private ProcessReportDTO fillApprovalData(Session session, List<CaAppr> response, Correct caRecord,
+                                              AttachmentManager attachMgr, CaReportRequestDTO request) throws SQLException {
         response.addAll(correctiveActionDAO.getCaApprovals(session, caRecord.getCasn(), caRecord.getBusinessUnit()));
 
-        CaProcessReportDTO approvalData = new CaProcessReportDTO();
+        ProcessReportDTO approvalData = new ProcessReportDTO();
 
-        CaProcessRepSectDTO sect = new CaProcessRepSectDTO();
+        ProcessRepSectDTO sect = new ProcessRepSectDTO();
         approvalData.setSectContent1(sect);
         List<LabelValuePairDTO> letterContent = new ArrayList<>();
 

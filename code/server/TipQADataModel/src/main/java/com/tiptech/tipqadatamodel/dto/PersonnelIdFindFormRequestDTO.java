@@ -3,7 +3,7 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqaservices.dto;
+package com.tiptech.tipqadatamodel.dto;
 
 /**
  *
@@ -18,6 +18,7 @@ public class PersonnelIdFindFormRequestDTO {
     private String supervisor;
     private String jobCode;
     private String instructorType;
+    private String instructor;
     private String supplier;
     private String businessUnit;
     private String pIdExist;
@@ -118,6 +119,12 @@ public class PersonnelIdFindFormRequestDTO {
     public void setIgnoreFld(String ignoreFld) {
         this.ignoreFld = ignoreFld;
     }
-    
-    
+
+    public String getInstructor() {
+        return instructor;
+    }
+
+    public void setInstructor(String instructor) {
+        this.instructor = instructor;
+    }
 }
