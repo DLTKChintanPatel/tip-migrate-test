@@ -1,4 +1,4 @@
-// LINT_TAG 2AAC92BBFB8964B0A530B1820FD8740DB8245212A6F931989FAAA8B50667DEAB
+// LINT_TAG 30CF62371BF31EC38329A281A4F1D07979CC7FD2728AA642736FE85B8CCD2ADA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.sql.Clob;
 
@@ -53,10 +54,11 @@ public class UiLayoutService {
      
      }
 
-    public LayoutObjectDTO loadLayoutObject(String screenName, String typeCode, long typeRev, String businessUnit) {
+     @Transactional
+     public LayoutObjectDTO loadLayoutObject(String screenName, String typeCode, long typeRev, String businessUnit) {
          Session session = sessionFactory.getCurrentSession();
          return loadLayoutObject(session, screenName, typeCode, typeRev, businessUnit);
-    }
+     }
 
      public LayoutObjectDTO loadLayoutObject(Session session, String screenName, String typeCode, long typeRev, String businessUnit) {
          LayoutObjectDTO layoutObject = null;
@@ -78,7 +80,7 @@ public class UiLayoutService {
          return layoutObject;
      }
      
-     public SaveLayoutResponseDTO saveUILayout(SaveLayoutRequestDTO request) throws Exception{
+     public SaveLayoutResponseDTO saveUILayout(SaveLayoutRequestDTO request) {
         Boolean isUpdateSuccess = false;
         SaveLayoutResponseDTO  response = new  SaveLayoutResponseDTO();
         String loginId = request.getLoginId();

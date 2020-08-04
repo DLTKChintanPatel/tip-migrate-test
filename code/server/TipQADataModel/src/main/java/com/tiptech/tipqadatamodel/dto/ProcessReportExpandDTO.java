@@ -3,7 +3,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;
 
-public class CaProcessReportExpandDTO {
+public class ProcessReportExpandDTO {
 
     private String letter;
 
@@ -27,13 +27,13 @@ public class CaProcessReportExpandDTO {
     private List<CustomReportFieldDTO> custom3;
     private List<CustomReportFieldDTO> custom4;
 
-    public CaProcessReportExpandDTO() {
+    public ProcessReportExpandDTO() {
     }
 
-    public CaProcessReportExpandDTO(CaProcessReportDTO dto) {
+    public ProcessReportExpandDTO(ProcessReportDTO dto) {
         this.letter = dto.getLetter();
 
-        CaProcessRepSectDTO sect = dto.getSectContent1();
+        ProcessRepSectDTO sect = dto.getSectContent1();
         if (sect != null) {
             this.contents1 = sect.getContents();
             this.descriptionText1 = sect.getDescriptionText();

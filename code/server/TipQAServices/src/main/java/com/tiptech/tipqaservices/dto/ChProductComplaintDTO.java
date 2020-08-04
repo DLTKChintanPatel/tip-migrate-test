@@ -1,4 +1,4 @@
-// LINT_TAG 5AAD6A5F6311C7161FE0C845D9FC95CA9A6D051280EBDA4B051F46BA42678147
+// LINT_TAG DDA094F5F9CFC0BC4BC5DA7979071AAD52F36C852457DA0DE43706D0F3E557BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 
 package com.tiptech.tipqaservices.dto;
+
+import com.tiptech.tipqadatamodel.dto.ChProductDTO;
 
 public class ChProductComplaintDTO {
     
