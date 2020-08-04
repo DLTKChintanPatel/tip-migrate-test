@@ -1,4 +1,4 @@
-// LINT_TAG A906CA519CAF9E8F098472B20F4EE6B1A8B860789B09EA8DABDF94BFF46FE523
+// LINT_TAG 3BD8C4476B39599DA9E327F546D50D513607A37EFBB5CA29A9D791DB4805002F
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1557,7 +1557,11 @@ class dmProcessController extends ComponentController {
             "parentVal":      parentVal
         };
         if (this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS") {
-            params.toState = "WE";
+            if (this.domain.dmData.dmType.resetObsStatusToWe == 'T' || !this.domain.dmData.dmRecord.dateReleased) {
+                params.toState = "WE";
+            } else {
+                params.toState = "REL";
+            }
         } else {
             if (this.$state.current.name.includes("dmevaluation")) {
                 params.toState = "WE";
