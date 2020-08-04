@@ -10235,3 +10235,7 @@ LOCKED_BY_SAME_USER_IN_OTHER_SESSION = This record is locked with the same Login
 NC_LETTER_DELETE_WARN = You are permanently deleting an item from this Nonconformance. All data associated with this item on this or any other tab beyond this one will be deleted. Do you wish to continue?
 TRACEABILITY_ALLOCATED_TO_SERIAL_NC_LETTER = One or more selected Serial Number is physically assigned to NC letters in Closer and cannot be modified.
 CAN_NOT_DELETE_NC_LETTER = This latter has physically assigned Serial Number in Closer and cannot be delete.
+CH_LETTER_REPORT = CH Letter Report
+CH_LISTING_REPORT = CH Listing Report
+CH_TO_CA_RELATION_REPORT = CH to CA Relation Report
+CH_TO_NC_RELATION_REPORT = CH to NC Relation Report
