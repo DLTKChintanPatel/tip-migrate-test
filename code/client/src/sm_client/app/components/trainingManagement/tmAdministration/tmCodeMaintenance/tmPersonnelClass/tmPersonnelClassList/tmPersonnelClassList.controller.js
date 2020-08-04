@@ -1,4 +1,4 @@
-// LINT_TAG B306182E8AE17A20F25A03A26DC345A279C3D36F35CF70B4EE1757E2EA6113F6
+// LINT_TAG EF63E25EA4DB9A08B22B78E2FB66401C8F2AD3606EA6D7436C03FCB360815EC8
 'use strict';
 import $log from 'hlog';
 import TmPersonnelClassController from '../tmPersonnelClass.controller';
@@ -18,7 +18,8 @@ class TmPersonnelClassListController extends TmPersonnelClassController {
         this.tmPersonnelClassService = tmpersonnelclassservice;
         this.domain = tmpersonnelclassdomain;
 
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.TM_PERSONNEL_CLASS_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.TM_PERSONNEL_CLASS_LIST_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -44,12 +45,13 @@ class TmPersonnelClassListController extends TmPersonnelClassController {
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         if (this.domain.currentSelectedRecord) {
-            let key = {
-                'personnelClass': this.domain.currentSelectedRecord.personnelClass,
-                'businessUnit':   this.domain.currentSelectedRecord.businessUnit
-            };
-            dataGrid.selectRows(key, false);
-            dataGrid.option('focusedRowIndex', this.domain.currentRecordIndex);
+            // let key = {
+            //     'personnelClass': this.domain.currentSelectedRecord.personnelClass,
+            //     'businessUnit':   this.domain.currentSelectedRecord.businessUnit
+            // };
+            dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+            // dataGrid.selectRows(key, false);
+            // dataGrid.option('focusedRowIndex', this.domain.currentRecordIndex);
         } else {
             dataGrid.selectRows(null, false);
         }
@@ -66,8 +68,8 @@ class TmPersonnelClassListController extends TmPersonnelClassController {
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.keyExpr = [ 'personnelClass', 'businessUnit' ];
-        gridConfig.focusedRowEnabled = true;
+        // gridConfig.keyExpr = [ 'personnelClass', 'businessUnit' ];
+        // gridConfig.focusedRowEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -83,7 +85,7 @@ class TmPersonnelClassListController extends TmPersonnelClassController {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else {
+                } else if (!filter && !sortOptions) {
                     self.updateGridRow();
                 }
 
@@ -98,17 +100,17 @@ class TmPersonnelClassListController extends TmPersonnelClassController {
                             $log.info('My filtered datasource', items);
                             self.domain.currentGridResults = items;
                             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                            self.updateGridRow();
                         });
                 }
             }
         };
 
-        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
-            superOnRowScroll(e);
+            // e.component.option('focusedRowIndex', self.domain.currentRecordIndex);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -119,6 +121,8 @@ class TmPersonnelClassListController extends TmPersonnelClassController {
                 self.domain.currentSelectedRecord = e.data;
             }
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
         return gridConfig;
     }
 

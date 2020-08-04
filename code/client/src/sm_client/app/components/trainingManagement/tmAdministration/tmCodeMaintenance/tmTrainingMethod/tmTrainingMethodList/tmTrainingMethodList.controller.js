@@ -1,4 +1,4 @@
-// LINT_TAG C9D3BA040A26B456F4F022FA1D314A5E6B1CD7B11BADC2FACF830FA51ACC7221
+// LINT_TAG B340C51C180FAB1359C00B8FA97EE4BA7540F363FC9A93C170EAE97953F9122
 'use strict';
 import $log from 'hlog';
 import TmTrainingMethodController from '../tmTrainingMethod.controller';
@@ -18,7 +18,8 @@ class TmTrainingMethodListController extends TmTrainingMethodController {
         this.tmTrainingMethodService = tmtrainingmethodservice;
         this.domain = tmtrainingmethoddomain;
 
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.TM_TRAINING_METHOD_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.TM_TRAINING_METHOD_LIST_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -44,12 +45,13 @@ class TmTrainingMethodListController extends TmTrainingMethodController {
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         if (this.domain.currentSelectedRecord) {
-            let key = {
-                'trainingMethod': this.domain.currentSelectedRecord.trainingMethod,
-                'businessUnit':   this.domain.currentSelectedRecord.businessUnit
-            };
-            dataGrid.selectRows(key, false);
-            dataGrid.option('focusedRowIndex', this.domain.currentRecordIndex);
+            // let key = {
+            //     'trainingMethod': this.domain.currentSelectedRecord.trainingMethod,
+            //     'businessUnit':   this.domain.currentSelectedRecord.businessUnit
+            // };
+            dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+            // dataGrid.selectRows(key, false);
+            // dataGrid.option('focusedRowIndex', this.domain.currentRecordIndex);
         } else {
             dataGrid.selectRows(null, false);
         }
@@ -66,8 +68,8 @@ class TmTrainingMethodListController extends TmTrainingMethodController {
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.keyExpr = [ 'trainingMethod', 'businessUnit' ];
-        gridConfig.focusedRowEnabled = true;
+        // gridConfig.keyExpr = [ 'trainingMethod', 'businessUnit' ];
+        // gridConfig.focusedRowEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info('onContentReady', e);
@@ -82,7 +84,7 @@ class TmTrainingMethodListController extends TmTrainingMethodController {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else {
+                } else if (!filter && !sortOptions) {
                     self.updateGridRow();
                 }
 
@@ -97,6 +99,7 @@ class TmTrainingMethodListController extends TmTrainingMethodController {
                             $log.info('My filtered datasource', items);
                             self.domain.currentGridResults = items;
                             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                            self.updateGridRow();
                         });
                 }
             }
@@ -105,6 +108,7 @@ class TmTrainingMethodListController extends TmTrainingMethodController {
             $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
+            // e.component.option('focusedRowIndex', self.domain.currentRecordIndex);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -115,6 +119,8 @@ class TmTrainingMethodListController extends TmTrainingMethodController {
                 self.domain.currentSelectedRecord = e.data;
             }
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
         return gridConfig;
     }
 
