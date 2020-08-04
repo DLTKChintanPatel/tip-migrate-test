@@ -1,4 +1,4 @@
-// LINT_TAG 4E479903E50E8FCA74CD4F932D04773C758237E813AA880F75A55F8FF838AAD9
+// LINT_TAG 6061576C2818F8F4CEB29A99927A5FAD339193482C2CF817367F30CAFCF0918F
 'use strict';
 import $log from 'hlog';
 import TmSetupController from '../tmSetup.controller';
@@ -151,10 +151,10 @@ class TmSetupCommentsController extends TmSetupController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.setScreenAccess()';
+        editorConfig.readOnly = '!vm.domain.setScreenAccess()';
         editorConfig.bindingOptions = {
             "value":    'vm.tmComments',
-            "readOnly": 'vm.domain.setScreenAccess()',
+            "readOnly": '!vm.domain.setScreenAccess()',
             "disabled": 'false'
         };
         return editorConfig;
