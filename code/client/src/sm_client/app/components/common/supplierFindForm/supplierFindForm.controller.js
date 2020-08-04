@@ -1,4 +1,4 @@
-// LINT_TAG AF0F50FE725ECB1147A76B1C0CED882AC54E895F57EFD8AEC478A1B9BC0F011C
+// LINT_TAG 37D9DF59E980CEBDA9D1E84CF0D9C2A3C1DC3B729F79B745E6276CB66402B7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,7 +22,7 @@ class SupplierFindFormController extends ComponentController {
 
     initializeForm() {
         $('.modal2').find('.modal-content').resizable();
-        $('.modal2').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('.modal2').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('.modal2').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

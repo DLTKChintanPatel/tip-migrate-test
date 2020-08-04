@@ -1,4 +1,4 @@
-// LINT_TAG 60CE23294B45F70209358A44006B5AF2BEC88DDF2B2B24353A533D51699AAE3F
+// LINT_TAG EFCA88FA356A479A7F9D728DDA51BA8B7E2DB75AD2461574E7AB9B978E528458
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,7 @@ class AssetRepairDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentGridResults = [];
         this.repairCodeListFormatted = {};
         this.viewOnly = true;
     }

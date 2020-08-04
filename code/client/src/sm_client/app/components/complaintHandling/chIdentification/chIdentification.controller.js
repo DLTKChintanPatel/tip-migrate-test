@@ -1,4 +1,4 @@
-// LINT_TAG 3456E3BB4F78C97DC8623CC0B98BF72DF2C78BB45EF2D0D4EE4E9D519ACBA5C
+// LINT_TAG 8DCF3A3194EF68C9452C4771351EB531561355D4A1A3B3DA1CD7CE1BBE656A13
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -149,7 +149,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         });
 
         var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("ChIdentificationParentId", displayAdminPane);
+        this.handleAdminUIPaneOpenClose("CHIdentificationParentId", displayAdminPane);
     }
 
     activate() {
@@ -938,8 +938,10 @@ class ChIdentificationController extends ComplaintHandlingController {
 
     traceBySerialOk() {
         // validation
-        this.domain.isChUpdating = true;
-        this.isChUpdating = true;
+        if (!this.disSerial) { 
+            this.domain.isChUpdating = true;
+            this.isChUpdating = true;
+        }
         $log.info('traceBySerialOk');
         if (this.validateTraceBySerial()) {
             angular.element('#traceBySerial').modal('hide');
@@ -2082,6 +2084,19 @@ class ChIdentificationController extends ComplaintHandlingController {
         }
         this.formatDate();
         this.loadUILayout();
+        this.serialTracebility();
+    }
+
+    serialTracebility() {
+        if (this.domain && this.domain.chData && this.domain.chData.chRecord && this.domain.chData.chRecord.chStatus == "NEW") {
+            if (this.domain.chData.chRecord.chSerials == "T") {
+                this.disSerial = false;
+            } else {
+                this.disSerial = true;
+            }
+        } else {
+            this.disSerial = true;
+        }
     }
 
     /** Convert all string date into javascript object to display in UI*/

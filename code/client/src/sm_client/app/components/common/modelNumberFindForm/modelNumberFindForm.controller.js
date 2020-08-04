@@ -1,4 +1,4 @@
-// LINT_TAG AD084F943073113689FF4C0F05895D4BF7C5A1AE862EC64DF704B7E11D51A861
+// LINT_TAG F9EC8023B63450ACB7996983141E1FD96C68A402FB1192E981418FFAA4F3B396
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,7 +18,7 @@ class ModelNumberFindFormController {
 
     initialize() {
         $('#modelNumberQuery').find('.modal-content').resizable({});
-        $('#modelNumberQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#modelNumberQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#modelNumberQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

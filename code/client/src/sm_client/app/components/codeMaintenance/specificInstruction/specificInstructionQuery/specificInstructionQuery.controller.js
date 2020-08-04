@@ -1,4 +1,4 @@
-// LINT_TAG B7F8E40A76705ACFF6D2AE3533D98422E6D81F5411824AC47335DF8E27D79433
+// LINT_TAG DDF1EF8030FFC28758B358C56618541DE5B4AB836255B37F6DE55BE3F0BE4B5D
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -8,6 +8,7 @@ import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partN
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import lodash from 'lodash';
 
 class SpecificInstructionQueryController extends SpecificInstructionController {
     constructor(specificInstructionQueryService, dataService, $state, specificInstructionDomain, $stateParams, $q, $scope, $location, $timeout, mdManufacturingPlanDomain, messageDialogBoxService) {
@@ -17,7 +18,7 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         this.dataService = dataService;
         this.domain = specificInstructionDomain;
         this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = true;
+        // this.domain.createNewDisable = true;
         this.domain.deleteDisable = true;
         this.domain.isCopyHeaderDisable = true;
         this.domain.reactivateDisable = true;
@@ -56,6 +57,8 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
 
         this.setCurrentOpFilter(false);
 
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+
         $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', function ( event, args ) {
             self.domain.clearDomain();
             self.getOperationStepsOfRoutingUnderMFGPlan();
@@ -63,6 +66,11 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
 
         $scope.$on( 'OPERATION_STEP_SELECTION_CHANGED', function ( event, args ) {
             self.broadCastToRefreshSpecList();
+        });
+
+        $scope.$on('CREATE_SPECIFIC_INSTRUCTION', () => {
+            self.domain.createNewRecord = true;
+            $state.go(self.urlNavigateToDetails);
         });
 
         $scope.$on( 'CURRENT_OPERATION_SWITCH_TOGGLED', function ( event, args ) {
@@ -84,6 +92,16 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
 
     operationCodeSet() {
 
+    }
+
+    canCreateSpecificInstruction() {
+        return !(
+            this.domain.accessType != 'E' ||
+            lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
+            (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')) ||
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.latest', false) === false)
+        );
     }
 
     performQuery(fromOperationScreen) {

@@ -1,4 +1,4 @@
-// LINT_TAG 996D3654CA54F6CDB0CDF1B54386338A059CC67763C3DABC61A9CE88B5264C9A
+// LINT_TAG 34932DC6AFED5757444A5CD8AF03B88A6E4121E7445208A61030B20D4BA5ACE1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -33,7 +33,7 @@ class NonconformanceFindFormController {
 
     initialize() {
         $('#nonconformanceQuery').find('.modal-content').resizable();
-        $('#nonconformanceQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#nonconformanceQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#nonconformanceQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

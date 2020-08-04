@@ -172,7 +172,7 @@
                 </div>
                 <div>
                     <label ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
-                    <input type="text" validate-number class="form-control" ng-model="vm.operationRecord.operationOrder" ng-disabled="vm.screenIsViewOnly|| vm.isPlanApproved" ng-change="vm.dataModified()"/>
+                    <input type="text" validate-number class="form-control" ng-model="vm.operationRecord.operationOrder" ng-disabled="vm.screenIsViewOnly|| vm.isPlanApproved" ng-change="vm.dataModified()" min="-9999999999" max="9999999999"/>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.passFail" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Pass_Fail_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PASS_OR_FAILED_STATUS_USED}}</label>

@@ -1,4 +1,4 @@
-// LINT_TAG 37D6C101BB50DCE78F2B2DA257A726819407F817DBCB319DDC64CC8A1B7F3A47
+// LINT_TAG 97C0D1578DD42A38DE996381255DBCA662267F09AF63185C062665B1D4081484
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -23,7 +23,7 @@ class AssetCategoryFindFormController {
 
     initialize() {
         $('#assetCategoryQuery').find('.modal-content').resizable({});
-        $('#assetCategoryQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#assetCategoryQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetCategoryQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

@@ -1,4 +1,4 @@
-// LINT_TAG 121C4DA3613BAAFFA15B8ADE8017BBC82D1AAD7DAB2F69C8148862212481393C
+// LINT_TAG 287CA69384F117576EBB742AFDF953AC925D411D03FDEB1D478EEDF2F1173807
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,7 +22,7 @@ class CauseCodeFindFormController {
 
     initialize() {
         $('#causeCodeQuery').find('.modal-content').resizable({});
-        $('#causeCodeQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#causeCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#causeCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

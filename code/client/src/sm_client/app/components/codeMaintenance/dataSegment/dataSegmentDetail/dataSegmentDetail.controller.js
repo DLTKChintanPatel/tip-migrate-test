@@ -1,4 +1,4 @@
-// LINT_TAG E04117AB6CDBEF9AE1D6CFFE4F14673245AA7977E9BFBF3898B013C954478611
+// LINT_TAG 53DE727296D28AEB4DD1FBF6D56EF83133D64A871ED5CF1584119545CEC2BC9
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -230,18 +230,16 @@ class DataSegmentDetailController extends DataSegmentController {
                     //TODO: Need to check after remove
                     this.recordAssetGroupsGridConfig = this.getRecordAssetGroupsGridConfig(this);
                     this.domain.recordAssetGroupsGridData = this.segmentRecord.recordAssetGroupsGrid ? this.segmentRecord.recordAssetGroupsGrid : [];
+                    if (this.segmentRecord.assetInputType === "assetNumber") {
+                        this.assetNumberGroupGrid = this.domain.recordAssetGroupsGridData;
+                        this.assetFamilyGroupGrid = [];
+                    } else if (this.segmentRecord.assetInputType === "assetFamily") {
+                        this.assetFamilyGroupGrid = this.domain.recordAssetGroupsGridData;
+                        this.assetNumberGroupGrid = [];
+                    }
+                    this.previousAssetInputType = this.segmentRecord.assetInputType;
                     if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
-                        let gridData = angular.copy(this.domain.recordAssetGroupsGridData);
-                        gridData.sort((a, b) => {
-                            if (Number(a.rowId) < Number(b.rowId)) {
-                                return -1;
-                            } else if (Number(a.rowId) > Number(b.rowId)) {
-                                return 1;
-                            } else {
-                                return 0;
-                            }
-                        });
-                        this.newRecordAssetGroupsGridRowId = Number(gridData[gridData.length - 1].rowId) + 1;
+                        this.findNewRecordAssetGroupRowId();
                     } else {
                         this.newRecordAssetGroupsGridRowId = 1;
                     }
@@ -253,6 +251,20 @@ class DataSegmentDetailController extends DataSegmentController {
             this.segmentRecord = {};
         }
         this.setUserAccess();
+    }
+
+    findNewRecordAssetGroupRowId() {
+        let gridData = angular.copy(this.domain.recordAssetGroupsGridData);
+        gridData.sort((a, b) => {
+            if (Number(a.rowId) < Number(b.rowId)) {
+                return -1;
+            } else if (Number(a.rowId) > Number(b.rowId)) {
+                return 1;
+            } else {
+                return 0;
+            }
+        });
+        this.newRecordAssetGroupsGridRowId = Number(gridData[gridData.length - 1].rowId) + 1;
     }
 
     updatePreviewElement() {
@@ -833,6 +845,7 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.segmentRecord.whoModified = data.element.whoModified;
                     this.segmentRecord.revision = data.element.revision;
                     this.segmentRecord.elementType = data.element.elementType;
+                    this.segmentRecord.attributes = data.element.attributes;
                     this.domain.currentSelectedDataSegment = angular.copy(this.segmentRecord);
                     let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
                     let segmentType = segmentTypeList.find( x => x.id === this.segmentRecord.elementType );
@@ -1667,13 +1680,24 @@ class DataSegmentDetailController extends DataSegmentController {
         if (dataGrid) {
             if (this.segmentRecord.assetInputType == 'assetNumber') {
                 dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_NUMBER_TO_CAPTURE);
+                this.domain.recordAssetGroupsGridData = this.assetNumberGroupGrid ? this.assetNumberGroupGrid : [];
             } else if (this.segmentRecord.assetInputType == 'assetFamily') {
                 dataGrid.columnOption("assetValue", "caption", this.vari[0].ASSET_FAMILY_TO_CAPTURE);
+                this.domain.recordAssetGroupsGridData = this.assetFamilyGroupGrid ? this.assetFamilyGroupGrid : [];
+            }
+            if (this.domain.recordAssetGroupsGridData && this.domain.recordAssetGroupsGridData.length > 0) {
+                this.findNewRecordAssetGroupRowId();
             }
         }
     }
 
     clearAssetInputs() {
+        if (this.previousAssetInputType === "assetNumber") {
+            this.assetNumberGroupGrid = this.newRecord ? [] : this.domain.recordAssetGroupsGridData;
+        } else if (this.previousAssetInputType === "assetFamily") {
+            this.assetFamilyGroupGrid = this.newRecord ? [] : this.domain.recordAssetGroupsGridData;
+        }
+        this.previousAssetInputType = this.segmentRecord.assetInputType;
         this.domain.recordAssetGroupsGridData = [];
         this.updatedRecordAssetRowIndex = -1;
         this.newRecordAssetGroupsGridRowId = 1;

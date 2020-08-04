@@ -1,4 +1,4 @@
-// LINT_TAG 206250E5A97981D7F4B1CEED38B31A9152AC0D084A30FC75CE2EAAA549A29424
+// LINT_TAG B12DADAF853B1EECD216BCF08C6177DE3F2FBAB6D215395D487B6B1B61D2DDE5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,7 +24,7 @@ class CaTaskPlanTemplateFindFormController {
 
     initialize() {
         $('#caTaskPlanTemplateQuery').find('.modal-content').resizable({});
-        $('#caTaskPlanTemplateQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#caTaskPlanTemplateQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#caTaskPlanTemplateQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

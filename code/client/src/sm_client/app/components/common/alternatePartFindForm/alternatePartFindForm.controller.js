@@ -1,4 +1,4 @@
-// LINT_TAG 3CB7723498E36B4DAC64D532C0A0C44004713D20F3602C93A15732E2CAD780FE
+// LINT_TAG 64196457236F9DBC5266DABB62B766E4304E75731684E1ADF72140675288A0AC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,7 +24,7 @@ class AlternatePartFindFormController {
         ffo = this;
 
         $('#alternatePartQuery').find('.modal-content').resizable({});
-        $('#alternatePartQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#alternatePartQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#alternatePartQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

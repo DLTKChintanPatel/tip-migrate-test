@@ -1,4 +1,4 @@
-// LINT_TAG 634D5C271488C10D5F13FEDC0608E5ECDB74178D23D810EDAD9237C2C0E7A4B6
+// LINT_TAG 5E10BA16481CDF05CC0C16834A4822B84970AE895782994E992D9038019735E6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,7 +19,7 @@ class SurveyApprovalFindFormController {
 
     initialize() {
         $('#surveyApprovalQuery').find('.modal-content').resizable();
-        $('#surveyApprovalQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#surveyApprovalQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#surveyApprovalQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

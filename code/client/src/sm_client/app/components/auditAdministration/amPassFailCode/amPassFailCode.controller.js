@@ -1,4 +1,4 @@
-// LINT_TAG 7CA5AFC8414E941F970E0AB83C2C11E60899A2A11E0CE29FBAF27E0C13DEF870
+// LINT_TAG 6F3E04F37A2B09880670F20AE16E1135FBBE0CFB4DA0FF19E32235487AB83E61
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -62,16 +62,16 @@ class AmPassFailCodeController extends ComponentController {
 
     // Navigation
     prevRecord() {
-        if (this.domain.amPfListGridData && this.domain.amPfListGridData.length && this.domain.currentRecordIndex > 0) {
+        if (this.domain.amPfMapList && this.domain.amPfMapList.length && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.amPfListGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.amPfMapList[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.amPfListGridData && this.domain.amPfListGridData.length && this.domain.currentRecordIndex < this.domain.amPfListGridData.length - 1) {
+        if (this.domain.amPfMapList && this.domain.amPfMapList.length && this.domain.currentRecordIndex < this.domain.amPfMapList.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.amPfListGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.amPfMapList[this.domain.currentRecordIndex]);
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CF953FC75EF67359F151BDE535699492A9EE1F5B04D500742F8B46FDAB1E7D45
+// LINT_TAG 16764FF65014CE9E86E86EA76993E33499B9915544F2EF9E9AD53A823BE1CC53
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,7 +25,7 @@ class CommonCriteriaFindFormController {
 
     initialize () {
         $('#commonCriteriaQuery').find('.modal-content').resizable({});
-        $('#commonCriteriaQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#commonCriteriaQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#commonCriteriaQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

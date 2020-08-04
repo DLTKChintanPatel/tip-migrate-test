@@ -1,5 +1,5 @@
 
-// LINT_TAG F821EA5D1B6590D034B2B1D297D1921C27DFE7458A6595F2F1D7E0F1984ABA70
+// LINT_TAG CCC0EE46DE16F5BD3C1A228EB83AE2E319B1E70AE8D3C09D4FA59145C4BAF66E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6885,6 +6885,10 @@ class DataService {
 
     getTmParametersList(params) {
         return this.doPut('cm/tmParametersList', params);
+    }
+
+    getTmParameters(params) {
+        return this.doPut('tm/tmParameters', params);
     }
 
     updateTmSetup(params) {

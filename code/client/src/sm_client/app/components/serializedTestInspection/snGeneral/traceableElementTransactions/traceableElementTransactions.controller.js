@@ -1,4 +1,4 @@
-// LINT_TAG D0C554F368BB6105C0ACE07E6BA4E68919A23E6DB0B2A1E4E0D4E55F6A1BB9FC
+// LINT_TAG C70F31BB21DD79FC062C7D9E08EF8AD4954E43E44C2446C025E2E068EE42E16E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -271,7 +271,7 @@ class TraceableElementTransactionsController extends ComponentController {
         this.domain.selectedGridRow.designate = "";
         this.domain.selectedGridRow.operresp = "";
         this.domain.selectedGridRow.genNcNumber = "";
-        this.domain.selectedGridRow.transHistMtsn = 0;  
+        this.domain.selectedGridRow.transHistMtsn = 0;
         this.domain.selectedGridRow.attachmentGrp = 0;
         this.domain.selectedGridRow.uidConfirmed = "F";
         this.domain.selectedGridRow.whoUidConfirmed = "";
@@ -283,7 +283,7 @@ class TraceableElementTransactionsController extends ComponentController {
         this.domain.selectedGridRow.isCommentRevised = "F";
         this.domain.selectedGridRow.isAttachmentRevised = "F";
         this.domain.selectedGridRow.fromHost = "F";
-        this.domain.selectedGridRow.reworkStep = "F"
+        this.domain.selectedGridRow.reworkStep = "F";
         // this.domain.selectedGridRow.isCustSnTextRevised = "F";
         this.$state.go( "app.traceableelementtransactions.traceableelementtransactionsformview", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionsformview' } );
         this.domain.dataChanged = true;
@@ -299,7 +299,7 @@ class TraceableElementTransactionsController extends ComponentController {
                 "businessUnit":      this.domain.selectedGridRow.businessUnit,
                 "isReactivating":    isReactivating ? true : false,
                 "isUpdating":        !isDeleting && this.domain.selectedGridRow.snTransHistPk > 0 ? true : false,
-                "isCreating":          ( this.domain.selectedGridRow.snTransHistPk != 0 && this.domain.selectedGridRow.snTransHistPk > 0 ) ? false : true,
+                "isCreating":        ( this.domain.selectedGridRow.snTransHistPk != 0 && this.domain.selectedGridRow.snTransHistPk > 0 ) ? false : true,
                 "isDeleting":        isDeleting ? true : false,
             };
             // if((params.isUpdating) && !this.validateData()){

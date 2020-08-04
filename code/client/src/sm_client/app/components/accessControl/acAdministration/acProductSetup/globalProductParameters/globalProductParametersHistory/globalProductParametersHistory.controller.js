@@ -1,4 +1,4 @@
-// LINT_TAG 99D374515477ED4FB17BA379DE4DD4D256D5611E938DA545BF522359B7A58364
+// LINT_TAG E8C013F94D7B8C0D5A9C768C15B4D47DCD8024592DE299A561841159878A32EC
 'use strict';
 import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -58,6 +58,10 @@ class globalProductParametersHistoryController extends globalProductParametersCo
                     this.domain.historyGridData = [];
                 }
                 this.domain.currentSelectedRecordOriginal = angular.copy(this.domain.currentSelectedRecord);
+                this.domain.mapSource = new DevExpress.data.DataSource({
+                    "store":    this.domain.historyGridData,
+                    "paginate": false
+                });
             }
         });
     }
@@ -84,6 +88,10 @@ class globalProductParametersHistoryController extends globalProductParametersCo
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.historyGridContainer);
 
+            let filter = dataGrid.getCombinedFilter();
+            $log.info( 'filter', filter );
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+
             //this.domain.historyGridData
             if (this.domain.historyGridData.length > 0) {
                 let lastSelectedRow = self.domain.currentSelectedRecord;
@@ -100,6 +108,31 @@ class globalProductParametersHistoryController extends globalProductParametersCo
                     if (this.domain.currentRecordIndex < 0) {
                         this.domain.currentRecordIndex = 0;
                     }
+                }
+
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
+
+                if (filter || sortOptions) {
+                    self.domain.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentGridResults = items;
+                            if (!self.domain.firstLoad) {
+                                const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
+                                if (newCurrentRecordIndex === -1) {
+                                    self.domain.currentRecordIndex = 0;
+                                } else {
+                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
+                                }
+                                self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
+                                self.changeSelectedRow();
+                            } else {
+                                self.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
         };

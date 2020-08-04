@@ -1,4 +1,4 @@
-// LINT_TAG 4481EC69A7D4E512835DB823FD32ECA2B1E683246918E9B45E56DAAE87539A1B
+// LINT_TAG 89FA0C0CCFA42B857734673E544135C2F38EB9079935829F6E3C8AEF08F1044E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -449,6 +449,8 @@ class GridController {
                 }
                 //Change the color of filtered row
                 var filteredIcons = e.element.find('.dx-header-row .dx-header-filter:not(.dx-header-filter-empty)');
+                let sortOptions = gridInstance.getDataSource() ? gridInstance.getDataSource().sort() : null;
+                let filterOptions = e.component.getCombinedFilter();
                 $.each(filteredIcons, function(ind, item) {
                     //$(item).closest('td').addClass('.filterApplied');
                     $(item).closest('td').css('background-color', '#FAD6D3');   //Change to same color as filter-row
@@ -457,7 +459,7 @@ class GridController {
                 var notFilteredIcons = e.element.find('.dx-header-row .dx-header-filter.dx-header-filter-empty');
                 $.each(notFilteredIcons, function(ind, item) {
                     //$(item).closest('td').removeClass('.filterApplied');
-                    if (filteredIcons && filteredIcons.length > 0) {
+                    if ((filteredIcons && filteredIcons.length > 0) || sortOptions || filterOptions) {
                         $(item).closest('td').css('background-color', '#FAD6D3');   //Change to same color as filter-row
                         $(item).closest('td').css('color', '#000000');  //tipweb-hex-dark-clr
                     } else {

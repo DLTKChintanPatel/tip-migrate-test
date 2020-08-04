@@ -1,4 +1,4 @@
-// LINT_TAG 8C4C8756EEF093A50C9EF58FFA0A7F909FCA66987E2757337B61C4081E80AF3B
+// LINT_TAG AC6C2792DBBD98CE34DF8A6C70FBE1A623E8B37CC85CF7F9CA8A6210C71D4B27
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1066,7 +1066,7 @@ class DataManagerController extends ComponentController {
         let selectedVal = this.lookUpUIElementById[id + 2];
         selectedOp.dataSource[selectedOp.bindValue] = "";
         selectedVal.dataSource[selectedVal.bindValue] = "";
-        selectedVal.elementType = "QBinput"
+        selectedVal.elementType = "QBinput";
     }
 
     onOperationChange(bindValue, id) {

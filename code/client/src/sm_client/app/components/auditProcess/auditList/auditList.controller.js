@@ -1,4 +1,4 @@
-// LINT_TAG 54A75B5CDDB208BCD9DCDAB5C7131A85198E7B0EA2C9B0E9E9A9C50496DA33A7
+// LINT_TAG D810FE5CB5624CB8D7B15BFD0DA9A16A60FA4BFCE230F6930F294A6A56A87BFF
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -270,7 +270,7 @@ class AuditListController extends AuditProcessController {
             if (this.mapSource) {
                 this.mapSource.filter(filter ? filter : null);
                 this.mapSource.sort(sortOptions ? sortOptions : null);
-                this.domain.setCurrentGridResults(this.mapSource.store()._array);
+                this.domain.setCurrentGridResults(this.mapSource.store()._array.slice());
             }
 
             let self_ = this;

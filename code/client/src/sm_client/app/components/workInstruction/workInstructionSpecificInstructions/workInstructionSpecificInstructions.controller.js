@@ -1,4 +1,4 @@
-// LINT_TAG D504DED497D968A59B6FFFB81B674BD33A3FA969FE2FA3C09FBFB7C1BA800EE
+// LINT_TAG 2E13BE8734A419C7D0C017563A238790A48D3920EE7E6CAF8CF53AF131E5512C
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -363,7 +363,10 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
 
     updateHtml5ToSave() {
         let saveHtml = "";
-        saveHtml = angular.copy(this.domain.workInstructions.specificInstructionsHeaderText);
+        saveHtml = $('#summernote').summernote('code');
+        if (saveHtml == null || saveHtml == "") {
+            saveHtml = angular.copy(this.domain.workInstructions.specificInstructionsHeaderText);
+        }
         var elements = document.getElementsByClassName("customElement");
         for (var i = 0; i < elements.length; i++) {
             if (elements[i].id != 0) {

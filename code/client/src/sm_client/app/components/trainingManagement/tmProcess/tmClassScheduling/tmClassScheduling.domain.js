@@ -1,4 +1,4 @@
-// LINT_TAG F6ECA7D37E2D6E43BD4226EFCAA59C3CCE0CEED93E1F92DA612379FCC55F866
+// LINT_TAG 7D2DCC9FE1E5F406E984A8F9485F03FCF25763DA1B3655322713FD4EA91026CA
 'use strict';
 import $log from 'hlog';
 
@@ -14,25 +14,27 @@ class tmClassSchedulingDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.originalRecord = {};
+        this.currentGridResults = [];
+        this.deselectAll = false;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
     }
-    
+
     setCurrentModified () {
         $log.info( "setCurrentModified" );
         this.currentModified = true;

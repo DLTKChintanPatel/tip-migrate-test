@@ -1,4 +1,4 @@
-// LINT_TAG 525F594DD63D689848924F60A57048E03E67BA1E71917F70B7DD2011D304D81A
+// LINT_TAG 351A8B59BA08D7E90B24EF3A5D7EB56CEE664AB051A1F2170A60C032B090200A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -61,7 +61,7 @@ class ConditionFormatController extends ComponentController {
     activate() {
         if (this.initialSetup) {
             $('#conditionFormatModal').find('.modal-content').resizable({});
-            $('#conditionFormatModal').find('.modal-dialog').draggable({ handle:'.modal-header'});
+            $('#conditionFormatModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
             $('#conditionFormatModal').on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({
                     'max-height': '100%'

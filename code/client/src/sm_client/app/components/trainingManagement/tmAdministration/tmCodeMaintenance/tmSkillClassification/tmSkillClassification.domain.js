@@ -1,4 +1,4 @@
-// LINT_TAG 520469E19166C20389837232098512BDF3E745CCD23599196A65340E8129FADC
+// LINT_TAG 1FA0438FA89928A453671E3B43AB719CAE758001A09245B49D0372161E810EE5
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,21 @@ class TmSkillClassificationDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentGridResults = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +39,7 @@ class TmSkillClassificationDomain {
 
     dumpToLog () {
         $log.info( 'TmSkillClassificationDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new TmSkillClassificationDomain();

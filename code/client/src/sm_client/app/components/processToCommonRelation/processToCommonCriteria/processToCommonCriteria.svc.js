@@ -1,4 +1,4 @@
-// LINT_TAG A251D10C2D1269DCBBDC299BA2D4EC0BF0C2DE0B89BDB09CB7F8B5EE021D2FD9
+// LINT_TAG 1FE8D924CDBBCDDAD2CFB260FB8D77801414BBBB675B314EECD5F01DE2EA596C
 'use strict';
 import $log from 'hlog';
 
@@ -27,7 +27,7 @@ class ProcessToCommonCriteriaService {
         return this.dataService.deleteIpProcessToCommonCriteria( params ).then ( result => result.data );
     }
 
-    getCriteriaGridColumns ( lang, $scope, $compile ) {
+    getCriteriaGridColumns (lang, isReadOnly) {
         let columns = [
             {
                 "alignment":    'center',
@@ -49,9 +49,10 @@ class ProcessToCommonCriteriaService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'critCodeOrder',
-                "caption":   lang.DISPLAY_ORDER
+                "alignment":    'center',
+                "dataField":    'critCodeOrder',
+                "caption":      lang.DISPLAY_ORDER,
+                "allowEditing": isReadOnly ? false : true
             },
             {
                 "alignment": 'center',

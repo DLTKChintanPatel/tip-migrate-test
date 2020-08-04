@@ -1,4 +1,4 @@
-// LINT_TAG 8FD9057365CD4B0F9701D811E2D197460E374F2981A3F002545462CFE86BA4D1
+// LINT_TAG 40EE959F73DB2D1ED8E169DF7137CA1B4A0C084668950D8CCE62414B7FC62654
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -18,6 +18,9 @@ import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSe
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
 import { openPartCriticalityFindForm } from '../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
 import { openFracasIdentifierFindForm } from '../../common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
 import GridController from '../../grid/grid.controller';
 
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../../grid/grid.controller';
@@ -506,7 +509,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                      "location",
-                "elementType":             "input",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "LOCATION_CODE",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -514,6 +517,7 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.inspectDetails.ipRec",
                 "bindValue":               "location",
+                "ngClickEventName":        "openLocationCodeFindForm",
                 "ngChangeEventName":       "valChanged",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -523,7 +527,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                      "factoryCode",
-                "elementType":             "input",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "FACTORY_CODE",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -531,6 +535,7 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.inspectDetails.ipRec",
                 "bindValue":               "factoryCode",
+                "ngClickEventName":        "openFactoryCodeFindForm",
                 "ngChangeEventName":       "valChanged",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -540,7 +545,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                      "warehouse",
-                "elementType":             "input",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "WAREHOUSE",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -548,6 +553,7 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.inspectDetails.ipRec",
                 "bindValue":               "warehouse",
+                "ngClickEventName":        "openWarehouseFindForm",
                 "ngChangeEventName":       "valChanged",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1584,6 +1590,47 @@ class IpInspectIdentController extends IpInspectController {
         angular.element('#fracasIdentifierQuery').modal('hide');
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].fracasIdentifier) {
             this.domain.inspectDetails.ipRec.fracasIdentifier = selectedRows[0].fracasIdentifier;
+            this.valChanged();
+        }
+    }
+
+    openLocationCodeFindForm() {
+        angular.element('#locationQuery').modal('show');
+        let findFormParams = {};
+        findFormParams.moduleType = "IP";
+        openLocationFindForm(this, findFormParams, false);
+    }
+
+    locationFindFormGridClickOK(selectedRows) {
+        angular.element('#locationQuery').modal('hide');
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].locateCode) {
+            this.domain.inspectDetails.ipRec.location = selectedRows[0].locateCode;
+            this.valChanged();
+        }
+    }
+
+    openFactoryCodeFindForm () {
+        angular.element( '#factoryQuery' ).modal( 'show' );
+        openFactoryFindForm( this );
+    }
+
+    factoryFindFormGridClickOK (selectedRows) {
+        angular.element( '#factoryQuery' ).modal( 'hide' );
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].factoryCode) {
+            this.domain.inspectDetails.ipRec.factoryCode = selectedRows[0].factoryCode;
+            this.valChanged();
+        }
+    }
+
+    openWarehouseFindForm () {
+        angular.element('#warehouseQuery').modal('show');
+        openWarehouseFindForm(this);
+    }
+
+    warehouseFindFormGridClickOK (rowData) {
+        angular.element('#warehouseQuery').modal('hide');
+        if (rowData && rowData.warehouse) {
+            this.domain.inspectDetails.ipRec.warehouse = rowData.warehouse;
             this.valChanged();
         }
     }

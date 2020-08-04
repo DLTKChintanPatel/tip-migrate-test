@@ -93,7 +93,7 @@
                                     <label>{{vm.vari[0].ESCALATION_LEVEL_LIMIT}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="text" validate-number min="0" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.escLevelLimit"/>
+                                    <input type="text" validate-number min="0" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.escLevelLimitBlurred()" ng-model="vm.domain.currentBuRecord.escLevelLimit"/>
                                 </div>
                             </div>
                         </div>
@@ -105,7 +105,7 @@
                                     <label>{{vm.vari[0].ESCALATION_LIMIT_EXCEEDED_CONTACTS}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6 has-feedback">
-                                    <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.escLimitExcContact"/><span ng-click="!vm.screenIsViewOnly && vm.openApprovalGroupFindForm('ESC_LIMIT_EXC_CONTACT')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.escLimitExcContact" ng-blur="vm.dataModified()"/><span ng-click="!vm.screenIsViewOnly && vm.openApprovalGroupFindForm('ESC_LIMIT_EXC_CONTACT')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>

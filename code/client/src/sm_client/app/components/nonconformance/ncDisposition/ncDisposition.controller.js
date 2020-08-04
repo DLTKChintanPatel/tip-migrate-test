@@ -1,4 +1,4 @@
-// LINT_TAG D5B5A6A1B5B2FC49A91D67B994F13F1CF34E89369ADF09AA74A51A26E4DA9C19
+// LINT_TAG EF1D45745C62617690708F341D862F400F724A3386E6F43598FC825F032E62AE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -690,6 +690,7 @@ class ncDispositionController extends NonconformanceController {
         if (this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.dispositions != '') {
             this.getDispCodeDesc();
         }
+        this.checkForTaskPlan = true;
     }
 
     drilldownRevisedBy() {
@@ -1647,7 +1648,8 @@ class ncDispositionController extends NonconformanceController {
                 if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
-                    if (data.taskPlanTemplates && data.taskPlanTemplates.length > 0 && data.typeTemplateRel && this.ncLineItem.disposition && this.ncLineItem.disposition != null && this.ncLineItem.detailTaskPlanReq == 'T' && data.typeTemplateRel == true) {
+                    //check greater then 1, if one it auto assigns.
+                    if (data.taskPlanTemplates && data.taskPlanTemplates.length > 1 && data.typeTemplateRel && this.ncLineItem.disposition && this.ncLineItem.disposition != null && this.ncLineItem.detailTaskPlanReq == 'T' && data.typeTemplateRel == true) {
                         this.taskPlanTemplates = data.taskPlanTemplates;
                         this.taskTemplateModalOpened = true;
                         angular.element( '#taskPlanTemplateSelect' ).modal( 'show' );
@@ -2707,6 +2709,16 @@ class ncDispositionController extends NonconformanceController {
         //     return;
         // }
         // // let index = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
+        if(!this.canDelete) {
+            this.warningMessage = this.vari[0].CAN_NOT_DELETE_NC_LETTER;
+            angular.element('#warningMessNcDisp').modal('show');
+        } else {
+            angular.element('#warningMessYesNoNcDispDelete').modal('show');
+        }
+    }
+
+    clickWarningYesDelete() {
+        angular.element( '#warningMessYesNoNcDispDelete' ).modal( 'hide' );
         if ( this.scope.currentNumber > -1 ) {
             let index = this.scope.currentNumber;
             this.ncData.nclinesD.splice( index, 1 );
@@ -2751,6 +2763,7 @@ class ncDispositionController extends NonconformanceController {
             };
             this.ncDispositionService.checkModifyNclineD(params).then(data => {
                 this.hasDependency = !data.modifiable;
+                this.canDelete = data.allowDelete;
                 this.enableDisableFields();
             });
         }
@@ -4131,7 +4144,23 @@ class ncDispositionController extends NonconformanceController {
     }
 
     moveAssignToTrace () {
-        this.deleteNcSerialDisp( this.moveData );
+        this.getTransSn(this.moveData);
+        if (this.ncSerialClsList && this.ncSerialClsList.length > 0 && this.moveData && this.moveData.length > 0) {
+            for (let k = 0; k < this.ncSerialClsList.length; k++) {
+                if ( this.moveDataTransSn.includes(this.ncSerialClsList[k].ncTransactSn)) {
+                    this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL;
+                    angular.element('#warningMessNcDisp').modal('show');
+                    return;
+                }
+            }
+        }
+        this.deleteNcSerialDisp(this.moveData);
+    }
+
+    getTransSn(selectedRowData) {
+        this.moveDataTransSn = selectedRowData ? selectedRowData.map(function (snElement) {
+            return snElement.ncTransactSn;
+        }) : [];
     }
 
     loadAllocateDeallocateTrace ( ncSerialMasterListBasedOnLetterForTrace ) {
@@ -4196,6 +4225,7 @@ class ncDispositionController extends NonconformanceController {
                         if ( data.ncSerialMasterList || data.ncSerialMasterForUnassigned ) {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                             self.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
+                            self.ncSerialClsList = data.ncSerialClsList;
                             this.autoAssignSerial = false;
                             if ( notUpdateViews ) {
                                 self.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session

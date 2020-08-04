@@ -1,4 +1,4 @@
-// LINT_TAG 58466B36249360BF522C35349FF21CD4D44C8069C79B3597CE7E1F92CB039164
+// LINT_TAG 6A0B94342F4C3955B8469643E760850E3AF119A672BBD1353147DD555FACF367
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,7 +22,7 @@ class CustomerFindFormController {
 
     initialize () {
         $('#customerQuery').find('.modal-content').resizable({});
-        $('#customerQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#customerQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#customerQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'

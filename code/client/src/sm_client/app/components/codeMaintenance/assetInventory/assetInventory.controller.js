@@ -1,4 +1,4 @@
-// LINT_TAG 10D3C4D714FFF60DDDA1AE4A9F1AA111D2C085DA06CC4EFB1CC0721F97E42CB5
+// LINT_TAG 39319EB4EB2D7C0E70DB0EED8251AC2946AD78FCA9C94B1295F9C73985520AE1
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -67,30 +67,30 @@ class AssetInventoryController extends CodeMaintenanceController {
     }
 
     prevRecord() {
-        if (this.domain.assetListGridData && this.domain.assetListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.assetListGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.assetListGridData && this.domain.assetListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.assetListGridData.length - 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.assetListGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.assetListGridData && this.domain.assetListGridData.length > 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.assetListGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.assetListGridData && this.domain.assetListGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.assetListGridData.length - 1;
-            this.setRecord(this.domain.assetListGridData[this.domain.currentRecordIndex]);
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -100,11 +100,11 @@ class AssetInventoryController extends CodeMaintenanceController {
     }
 
     allowPrev () {
-        return ( this.domain.assetListGridData && !this.domain.newRecord && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentGridResults && !this.domain.newRecord && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.assetListGridData && !this.domain.newRecord && this.domain.currentRecordIndex < ( this.domain.assetListGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.currentGridResults && !this.domain.newRecord && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {

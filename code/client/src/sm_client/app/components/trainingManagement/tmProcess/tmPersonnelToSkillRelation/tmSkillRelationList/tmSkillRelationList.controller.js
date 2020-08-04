@@ -1,4 +1,4 @@
-// LINT_TAG D14A96D840E03AAB7B46FB2393ED5459D3DB629E33D0A819CD7F1795BB106A85
+// LINT_TAG A19FAC0E3A00DB4D3B6642251780D4BC6F3C78CC5C3672BD37C49B502374B2CE
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -108,11 +108,11 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         this.setupAttachBars( this.commentAttachmentAuditSetting );
     }
 
-    loadListData() {
+    loadListData(selectedRelationIndex, newRecIndex) {
         if ( this.domain.selectedListRow && this.domain.selectedListRow.pisn > 0) {
             this.tmSkillRelationListGridData = [];
-            this.selectedRelationIndex = 0;
-            this.newRecIndex = 0;
+            this.selectedRelationIndex = selectedRelationIndex ? selectedRelationIndex : 0;
+            this.newRecIndex = newRecIndex ? newRecIndex : 0;
             this.isGridDataModified = false;
             let params = {
                 "pisn":         this.domain.selectedListRow.pisn,
@@ -470,7 +470,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                         }
                         angular.element("#tmSkillRelationWarningModal").modal("show");
                     } else {
-                        this.loadListData();
+                        this.loadListData(this.selectedRelationIndex, this.newRecIndex);
                     }
                 });
             });

@@ -1,4 +1,4 @@
-// LINT_TAG CCE5944BE9AA67C549A0C6D7642822A28088FBFC98C9C28F16B4BFA396E1852F
+// LINT_TAG 549A3F93643665CB8782A69957509343645056F829BD0C1E0DCE5DC41F09DAA7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -790,30 +790,29 @@ class ShopFloorExecutionController extends ComponentController {
                 selectedRow = self.domain.currentOperationInfo.woOperationStepRecord;
                 this.changeSelectedOpRow(selectedRow);
             }
-            // let gridContainer = this.domain.opGridController;
-            // var dataGrid = getGridInstance(gridContainer);
-            // if (self.domain.originalOperationGridData.length > 0) {
-            //     let filter = dataGrid.getCombinedFilter();
-            //     $log.info('filter', filter);
-            //     let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+            let gridContainer = this.domain.opGridController;
+            let dataGrid = e.component;
+            if (self.domain.originalOperationGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-            //     self.domain.opMapSource.filter(filter ? filter : null);
-            //     self.domain.opMapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.opMapSource.filter(filter ? filter : null);
+                self.domain.opMapSource.sort(sortOptions ? sortOptions : null);
 
-            //     self.domain.opGridResults = self.domain.opMapSource.store()._array;
+                self.domain.opGridResults = self.domain.opMapSource.store()._array.slice();
 
-            //     if (filter || sortOptions) {
-            //         self.domain.opMapSource.load()
-            //             .done(function (items) {
-            //                 $log.info('My filtered datasource', items);
-            //                 self.domain.setOpCurrentGridResults(items);
-            //                 $log.info("opGridResults: " + self.domain.opGridResults.length);
-            //             });
-            //     }
-            //     self.domain.opResIndex = self.domain.opGridResults.indexOf(selectedRow);
-            //     $log.info("domain.opResIndex: " + self.domain.opResIndex)
-
-            // }
+                if (filter || sortOptions) {
+                    self.domain.opMapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.opGridResults = items;
+                            $log.info("opGridResults: " + self.domain.opGridResults.length);
+                        });
+                }
+                self.domain.opResIndex = self.domain.opGridResults.indexOf(selectedRow);
+                $log.info("domain.opResIndex: " + self.domain.opResIndex);
+            }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -1213,6 +1212,7 @@ class ShopFloorExecutionController extends ComponentController {
         $log.info("loadWoOperationsList");
         let self = thisScope;
         this.domain.originalOperationGridData = [];
+        this.domain.opGridResults = [];
         this.sfeOperationQuickGridData = [];
         if (selectedWorkOrderData && selectedWorkOrderData.workOrder && selectedWorkOrderData.routeRev) {
             let selectedOperationStepsn = ( self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord && self.domain.currentOperationInfo.woOperationStepRecord.stepSn ) ? self.domain.currentOperationInfo.woOperationStepRecord.stepSn : null;
@@ -1228,6 +1228,7 @@ class ShopFloorExecutionController extends ComponentController {
             self.opListResPromise = self.dataService.getOperationsList(params).then(data => {
                 $log.info("loadWoOperationsList: ", data);
                 self.domain.originalOperationGridData = [];
+                self.domain.opGridResults = [];
                 if (data.data.message) {
                     self.warningMessage = data.data.message;
                     self.openWarningModel();
@@ -2150,6 +2151,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     shopData() {
         angular.element("#shopDataModal").modal("show");
+        setTimeout(() => {
+            angular.element('#mtffopnote').trigger('click');
+        }, 1);
         this.setFocusToBarcodeInput("barCodeInputShopDataModal");
         this.loadPartNumberRecord();
         this.customCalcNeedToBeSaved = false;
@@ -2935,6 +2939,40 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.editing = false;
         gridConfig.onSelectionChanged = false;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady - OperationQuickGetGridConfig', e);
+            superOnContentReady(e);
+            let dataGrid = e.component;
+            let selectedRow;
+            if (self.domain.currentOperationInfo && self.domain.currentOperationInfo.woOperationStepRecord) {
+                selectedRow = self.domain.currentOperationInfo.woOperationStepRecord;
+                dataGrid.selectRows(selectedRow, false);
+            }
+            if (self.domain.originalOperationGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+
+                self.domain.opMapSource.filter(filter ? filter : null);
+                self.domain.opMapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.opGridResults = self.domain.opMapSource.store()._array.slice();
+
+                if (filter || sortOptions) {
+                    self.domain.opMapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.opGridResults = items;
+                            $log.info("opGridResults: " + self.domain.opGridResults.length);
+                            self.domain.opResIndex = self.domain.opGridResults.indexOf(selectedRow);
+                            $log.info("domain.opResIndex: " + self.domain.opResIndex);
+                        });
+                }
+                self.domain.opResIndex = self.domain.opGridResults.indexOf(selectedRow);
+                $log.info("domain.opResIndex: " + self.domain.opResIndex);
+            }
+        };
         gridConfig.onRowClick = (e) => {
             if (this.domain.customElementsUpdated) {
                 e.cancel = true;
@@ -2944,7 +2982,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 $log.info('onRowClick', e);
                 let selectedRow = e.data;
-                this.domain.opResIndex = this.domain.originalOperationGridData.indexOf(selectedRow);
+                this.domain.opResIndex = this.domain.opGridResults.indexOf(selectedRow);
                 this.setCurrentOperation(selectedRow, this);
                 this.changeSelectedOpRow(selectedRow);
             }
@@ -4218,7 +4256,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     allowNextOp() {
-        return (this.domain.opGridResults && this.domain.opResIndex < (this.domain.opGridResults.length - 1));
+        return (this.domain.opGridResults && this.domain.opResIndex != -1 && this.domain.opResIndex < (this.domain.opGridResults.length - 1));
     }
 
     navigateOperations(indexMove) {
@@ -4724,7 +4762,8 @@ class ShopFloorExecutionController extends ComponentController {
                     //
                     this.customDataCaptureView[i].addedToCustomDTO = false; //To support duplicate element saving
                     this.customDataCaptureView[i].id = this.customDataCaptureView[i].elementId;
-                    this.customDataCaptureView[i].isRequired = this.customDataCaptureView[i].isRequired === "T" ? true : false;
+                    this.customDataCaptureView[i].isRequired = (!this.isNullOrEmpty(this.customDataCaptureView[i].isRequired) && (this.customDataCaptureView[i].isRequired === "T"
+                    || this.customDataCaptureView[i].isRequired == true)) ? true : false;
                     this.customDataCaptureView[i].mruCapable = this.customDataCaptureView[i].mruCapable === "T" ? true : false;
                     if (this.domain.sfeViewOnly || this.recordIsViewOnly) {
                         this.customDataCaptureView[i].isReadOnly = true;
@@ -5093,10 +5132,16 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getSavedElementsDataAll(snTransHistSn, groupManagementInfo) {
-        if (this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
+        let stepSn;
+        if (groupManagementInfo) {
+            stepSn = groupManagementInfo.stepSn;
+        } else {
+            stepSn = this.domain.currentOperationInfo.woOperationStepRecord.stepSn;
+        }
+        if (stepSn) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
-                "stepSn":       !this.objectIsEmpty(groupManagementInfo) ? groupManagementInfo.stepSn : this.domain.currentOperationInfo.woOperationStepRecord.stepSn
+                "stepSn":       stepSn
             };
             return this.shopFloorExecutionService.getMinStepSn(params).then(data => {
                 let message = data.message;
@@ -5467,12 +5512,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (this.customDataCaptureView[i].isRequired && this.customDataCaptureView[i].elementType != 'sectionHeader') {
                     batches.forEach(batchRecord => {
                         this.customElementData = {};
-                        let customElementDataFromDb;
-                        if (!this.objectIsEmpty(groupManagementInfo)) {
-                            customElementDataFromDb = this.domain.saveElementDataForGroupManagment[groupManagementInfo.woGridIdx].customElementData;
-                        } else {
-                            customElementDataFromDb = this.customElementsDataFromDb;
-                        }
+                        let customElementDataFromDb = this.customElementsDataFromDb;
                         this.updateView(customElementDataFromDb, null, batchRecord, true);
                         if (this.isNullOrEmpty(this.customElementData[this.customDataCaptureView[i].bindValue])) {
                             if (this.customDataCaptureView[i].elementType == "recordAsset") {
@@ -7705,8 +7745,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     openAssetNumberFindForm() {
-        angular.element('#assetNumberQuery').modal('show');
-        openAssetNumberFindForm(this, null, null, null, true);
+        this.formLoaded.assetnumber = true;
+        this.timeout(() => {
+            angular.element('#assetNumberQuery').modal('show');
+            openAssetNumberFindForm(this, null, null, null, true);
+        }, 0);
     }
 
     assetNumberFindFormGridClickOK(data) {
@@ -11918,6 +11961,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.customCalcNeedToBeSaved = false;
         this.customDataCaptureView = [];
         this.currentSelectedBatch = {};
+        this.recordIsViewOnly = this.domain.sfeViewOnly;
         //Load custom data capture elements
         let promise1 = this.loadCustomElements(this.domain.selectedGroupManagementWoTabListingRow, this.domain.customElementDtoList[this.domain.groupManagementWoTabListingSelectedIdx]);
         let promise2 = this.loadSnTransHist(this.domain.selectedGroupManagementWoTabListingRow);
@@ -12468,7 +12512,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.domain.groupManagementWoGridData.forEach(row => {
                             let statusObj = {
                                 "stepSn":     row.minStepSn,
-                                "status":     "not started",
+                                "status":     row.groupStatus == "O" && row.operationStatus != "C" ? "not started" : "completed",
                                 "warningMsg": ""
                             };
                             this.domain.groupManagementCompletionStatusAndMsg.push(statusObj);
@@ -12532,7 +12576,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.domain.groupManagementCompleteBatchDeferred.resolve();
             } else {
                 let idx = groupManagementInfo.woGridIdx;
-                for (let i = idx + 1; idx < this.domain.groupManagementWoGridData.length; i++) {
+                for (let i = idx + 1; i < this.domain.groupManagementWoGridData.length; i++) {
                     let groupManagementWoGridRow = this.domain.groupManagementWoGridData[i];
                     groupManagementWoGridRow.woGridIdx = i;
                     if (groupManagementWoGridRow.groupStatus == "O" && groupManagementWoGridRow.operationStatus != "C") {

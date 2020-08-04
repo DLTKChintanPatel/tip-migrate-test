@@ -1,4 +1,4 @@
-// LINT_TAG B41FAD5D24E13BAB7F1E790692A04957A1A4A53710437D2BD40E9D99B2690384
+// LINT_TAG 699147734FB7571CE234BB07A215F8D6A7CC3ACCD93D516DAB2B554A21E8D9A8
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1016,7 +1016,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "drawRedBorder":           false,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caExtension",
-                "ngChangeEventName":       "extensionDateModified",
+                "ngBlurEventName":         "extensionDateModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2892,7 +2892,7 @@ class CaIdentificationController extends CorrectiveActionController {
     extensionDateModified() {
         this.dataModified();
         this.dateExtendedComments = "";
-        if (this.caType.promptDateExtendedComment == "T") {
+        if (this.caType.promptDateExtendedComment == "T" && !this.isNullOrUndefined(this.caRecord.caExtension)) {
             angular.element('#addCommentsCaIdent').modal('show');
         }
     }

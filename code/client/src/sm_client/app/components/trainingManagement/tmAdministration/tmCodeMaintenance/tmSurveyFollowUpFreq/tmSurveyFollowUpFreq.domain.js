@@ -1,4 +1,4 @@
-// LINT_TAG B296519D118C5A107CDB41842D48785A9D9721819CC2F112A8AD46C569D6EA10
+// LINT_TAG FA5809FE162A09AB058DDFE187CF29C0CC1CAED628FE7D3A1E0D4E023152441D
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,21 @@ class TmSurveyFollowUpFreqDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentGridResults = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +39,7 @@ class TmSurveyFollowUpFreqDomain {
 
     dumpToLog () {
         $log.info( 'TmSurveyFollowUpFreqDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new TmSurveyFollowUpFreqDomain();

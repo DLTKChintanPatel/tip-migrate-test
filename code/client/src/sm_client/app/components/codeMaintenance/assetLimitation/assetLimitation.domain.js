@@ -1,4 +1,4 @@
-// LINT_TAG CB3D9463FA17C374B64B7886DE6E3998FC691F112083E80F2F5A5ADE48C4F340
+// LINT_TAG 94A7A6A702AC4AC1733E0085EE6BD016C9E5B2D893058BB2CEA8E3CA5D549E48
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,7 @@ class AssetLimitationDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentGridResults = [];
         this.currentSelectedRecord = [];
     }
 
@@ -22,6 +23,9 @@ class AssetLimitationDomain {
         this.saveDataDisable = false;
         if (!this.originalGridData) {
             this.originalGridData = [];
+        }
+        if (!this.currentGridResults) {
+            this.currentGridResults = [];
         }
     }
 
