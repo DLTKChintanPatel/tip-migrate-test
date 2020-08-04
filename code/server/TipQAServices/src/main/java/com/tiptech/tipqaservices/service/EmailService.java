@@ -1,4 +1,4 @@
-// LINT_TAG 65A5E9D9C8A77504E34CE240C9AF3260C3BC997641DF768F063ABAEB1437CDE
+// LINT_TAG 7C46C51FC1898403121E73B93D7D5A2E3AE7ADFB60DBDF2A6D6DA1E1457BA880
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -503,7 +503,7 @@ public class EmailService {
             emailText = emailText + value;
         }
         
-        emailText = emailText + " Complaint Qty " + qtyCh.toString();
+        emailText = emailText + " Complaint Qty " + (isNull(qtyCh) ? "0" : qtyCh.toString());
         
         emailText = emailText + " at Status " + status +
           " in Business Unit " +  businessUnit +
