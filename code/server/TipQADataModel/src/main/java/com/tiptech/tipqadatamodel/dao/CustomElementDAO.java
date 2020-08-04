@@ -1,4 +1,4 @@
-// LINT_TAG F47E0F7A9548DA3A7B7A9FC245374886A0B4CDA9389CEDD3581AA50C40499B4B
+// LINT_TAG E48DCB1A478034F45A7C98E9183D038661C4ACC421FD5517854547F225F598A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -429,30 +429,34 @@ public class CustomElementDAO extends BaseDAO {
         List<NcCustomData> result = query.list();
         return result;
     }
-    
+
     public List<ChCustomData> getChCustomElementsData(long chSn, String chLetter, String screenName, List<Long> elementIdList, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getChCustomElementsData(session, chSn, chLetter, screenName, elementIdList, businessUnit);
+    }
+    
+    public List<ChCustomData> getChCustomElementsData(Session session, long chSn, String chLetter, String screenName, List<Long> elementIdList, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT A.*\n" +
-                        "FROM CH_CUSTOM_DATA A\n" +
-                        "LEFT JOIN CH_CUSTOM_DATA B\n" +
-                        "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
-                        "AND A.CHSN        = B.CHSN\n" );
+        sql.append("SELECT A.* \n");
+        sql.append("FROM CH_CUSTOM_DATA A \n");
+        sql.append("LEFT JOIN CH_CUSTOM_DATA B \n");
+        sql.append("ON A.ELEMENT_ID   = B.ELEMENT_ID \n");
+        sql.append("AND A.CHSN        = B.CHSN \n" );
         if(!StringHelper.isNullorEmpty(chLetter)) {
-            sql.append("AND A.CH_LETTER   = B.CH_LETTER\n ");
+            sql.append("AND A.CH_LETTER   = B.CH_LETTER \n ");
         }
-        sql.append("AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
-                        "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
-                        "AND A.REVISION    < B.REVISION\n" +
-                        "WHERE B.REVISION  IS NULL\n" +
-                        "AND A.ELEMENT_ID IN (:elementIdList)\n" +
-                        "AND A.CHSN = :chSn \n" +
-                        "AND A.BUSINESS_UNIT = :businessUnit \n" +
-                        "AND A.SCREEN_NAME = :screenName \n");
+        sql.append("AND A.SCREEN_NAME = B.SCREEN_NAME \n");
+        sql.append("AND A.BUSINESS_UNIT = B.BUSINESS_UNIT \n");
+        sql.append("AND A.REVISION    < B.REVISION \n");
+        sql.append("WHERE B.REVISION  IS NULL \n");
+        sql.append("AND A.ELEMENT_ID IN (:elementIdList) \n");
+        sql.append("AND A.CHSN = :chSn \n");
+        sql.append("AND A.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("AND A.SCREEN_NAME = :screenName \n");
         if(!StringHelper.isNullorEmpty(chLetter)) {
             sql.append(" AND A.CH_LETTER = :chLetter \n ");
         }
             
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(ChCustomData.class);
         query.setParameter("chSn", chSn);
@@ -1420,7 +1424,12 @@ public class CustomElementDAO extends BaseDAO {
         return queryList(GUiAssetSpecData.class, conditions);
     }
 
-    public List<UiElemRecDTO> getChCustomeElementsByType(Session session, String typeCode, long typeRev, String businessUnit) {
+    public List<UiElemRecDTO> getChCustomElementsByType(String typeCode, long typeRev, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getChCustomElementsByType(session, typeCode, typeRev, businessUnit);
+    }
+
+    public List<UiElemRecDTO> getChCustomElementsByType(Session session, String typeCode, long typeRev, String businessUnit) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT UE.G_UI_ELEMENTS_PK, \n");
         sql.append("UE.LABEL, \n");
@@ -1437,7 +1446,7 @@ public class CustomElementDAO extends BaseDAO {
         sql.append("INNER JOIN G_UI_RECORDS_TO_ELEMENTS URTO ON URTO.G_UI_ELEMENTS_PK = UE.G_UI_ELEMENTS_PK \n");
         sql.append("INNER JOIN G_UI_CUSTOM_RECORDS UCR ON UCR.G_UI_CUSTOM_RECORDS_PK = URTO.G_UI_CUSTOM_RECORDS_PK \n");
         sql.append("    AND UCR.R_STATUS = 'A' AND UCR.ENABLE_CUSTOM_DATA_CAPTURE = 'T' \n");
-        sql.append("INNER JOIN CH_TYPE CT ON CT.CH_TYPE_PK = UCR.MODULE_FK AND CT.TYPE_REV >= UCR.MODULE_REV \n");
+        sql.append("INNER JOIN CH_TYPE CT ON CT.CH_TYPE_KEY = UCR.MODULE_FK AND CT.TYPE_REV >= UCR.MODULE_REV \n");
         sql.append("WHERE UE.BUSINESS_UNIT = :busUnit \n");
         sql.append("AND UCR.MODULE_NAME = 'CH' \n");
         sql.append("AND UCR.REVISION = (SELECT MAX(REVISION) FROM G_UI_CUSTOM_RECORDS UCR2 \n");

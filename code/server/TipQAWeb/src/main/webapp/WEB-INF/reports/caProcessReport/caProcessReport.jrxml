@@ -51,7 +51,7 @@
 	<parameter name="supplierState" class="java.lang.String">
 		<parameterDescription><![CDATA[]]></parameterDescription>
 	</parameter>
-	<parameter name="caApprovalData" class="com.tiptech.tipqadatamodel.dto.CaProcessReportDTO" isForPrompting="false"/>
+	<parameter name="caApprovalData" class="com.tiptech.tipqadatamodel.dto.ProcessReportDTO" isForPrompting="false"/>
 	<parameter name="printUseRiskAssessment" class="java.lang.Boolean"/>
 	<parameter name="printContainment" class="java.lang.Boolean"/>
 	<parameter name="printEmergencyResponse" class="java.lang.Boolean"/>
