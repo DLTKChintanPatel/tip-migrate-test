@@ -1,4 +1,4 @@
-// LINT_TAG 9460C065E72425424FADCD78D94B05F9FA556F82880E087900F461B76F45E2AA
+// LINT_TAG 297B46F85BE213F8AB9D82130D388E0891EE271D49B107268D71079C1BF3C022
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -912,7 +912,8 @@ class IpInspectResultController extends IpInspectController {
     completionsClick (ignoreRequiredToolValidation) {
         $log.info( "completionsClick openQuantity: ", this.quantities.openQuantity );
         if ( this.quantities.openQuantity < 1 ) {
-            if (ignoreRequiredToolValidation || this.validateRequiredTools()) {
+            if (ignoreRequiredToolValidation || this.domain.ipSetup.toolNumbersEntered === 'N'
+                    || this.validateRequiredTools()) {
                 if ( this.completionValidations() == true ) {
                     //check Open nc's then save
                     this.checkOpenNc();

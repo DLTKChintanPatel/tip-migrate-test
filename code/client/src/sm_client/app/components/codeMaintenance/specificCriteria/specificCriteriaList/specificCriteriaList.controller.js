@@ -1,4 +1,4 @@
-// LINT_TAG D9E247A1299D7F3642BC1A057C0E0245F34CDE3077209802FD25178FE10DC589
+// LINT_TAG C4505851ED4A3DBD1B7CF9EACF1853CD2F27093564A7D99B4E8E229E4A978759
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -77,6 +77,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             if ($stateParams && $stateParams.accessType) {
                 this.specificcriteriadomain.accessType = $stateParams.accessType;
             }
+            this.setReadOnlyFlags();
             this.specificcriteriadomain.fromWorkInstruction = true;
             if (!this.$state.previousState.name.includes("workinstructionspecificcriteria")) {
                 self.specificcriteriadomain.selectedListRow = {};

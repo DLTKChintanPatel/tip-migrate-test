@@ -1,4 +1,4 @@
-// LINT_TAG 331D93A53BB6F03C3E3DEC8A0752340870FAF7656F36BE8F8D6571B02AE51F5E
+// LINT_TAG C815E203CE9E2456FA3EAB8EE5D5D288C7F9834DEEA23D04B27365B671D4F376
 
 'use strict';
 import $log from 'hlog';
@@ -147,6 +147,16 @@ class TmCourseTemplateController extends ComponentController {
                     });
                 }
             });
+    }
+
+    reactiveCourseTemplateRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].COURSE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.reactivateData();
+            }
+        });
     }
 
     reactivateData() {

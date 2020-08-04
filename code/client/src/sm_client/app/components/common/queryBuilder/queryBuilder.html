@@ -70,7 +70,7 @@
                             <label for="cb3">{{vm.lang[vm.qbContext.addCol.limitToLevelOne.display]}}</label>
                         </div>
                     </div>
-                    <div class="col-xs-4" ng-if="vm.qbContext.addCol.gtTypeStockroom.display || vm.qbContext.addCol.active.display">
+                    <div class="col-xs-4" ng-if="!vm.qbContext.addCol.activeOnly && (vm.qbContext.addCol.gtTypeStockroom.display || vm.qbContext.addCol.active.display)">
                         <div class="row">
                             <div class="col-xs-5" ng-if="vm.qbContext.addCol.gtTypeStockroom.display">
                                 <div class="row">
@@ -99,6 +99,17 @@
                             </div>
                         </div>
                     </div>
+                    <div class="col-xs-4" ng-if="vm.qbContext.addCol.activeOnly">
+                        <div class="row">
+                            <div class="col-xs-3">
+                                <div dx-check-box='{value: true}' ng-model="vm.qbContext.addCol.active.val"></div><label> {{vm.lang[vm.qbContext.addCol.active.display]}}</label>
+                            </div>
+                            <div class="col-xs-6">
+                                <button id="queryBuilderQuickFind" class="btn btn-md btn-primary" type="button" ng-click="vm.quickFind()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.FIND}}</button>
+                                <button class="btn btn-md btn-primary" type="button" ng-click="vm.clearQuickFind()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.CLEAR}}</button>
+                            </div>
+                        </div>
+                    </div>
                     <div class="col-xs-2" ng-if="!vm.qbContext.addCol.gtTypeStockroom.display && !vm.qbContext.addCol.active.display">
                         <button id="queryBuilderQuickFind" class="btn btn-md btn-primary" type="button" ng-click="vm.quickFind()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.FIND}}</button>
                         <button class="btn btn-md btn-primary" type="button" ng-click="vm.clearQuickFind()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.CLEAR}}</button>
@@ -107,7 +118,7 @@
             </div>
             <!-- Query Builder Panel-->
             <div id="queryBuilder" class="querytabcontent white-bk" style="display: block;">
-                <div>
+                 <div>
                     <div class="row">
                         <div class="col-sm-4">
                             <button class="btn btn-md" type="button" ng-click="vm.addQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="vm.showList">{{vm.lang.ADD_QUERY}}</button>
