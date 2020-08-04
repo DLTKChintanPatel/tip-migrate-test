@@ -1400,6 +1400,16 @@ public class NonconformanceDAO extends BaseDAO {
         return record;
     }
 
+    public List<NcSerialDisp> getNcSerialDispListByLetter(long ncsn, String aLetter, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialDisp.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", aLetter));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        List<NcSerialDisp> record = cr.list();
+        return record;
+    }
+
     public NcSerialDisp getNcSerialDisp(Session session, long ncsn, String letter, long transSn, String busUnit, long lineNum) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<NcSerialDisp> criteria = builder.createQuery(NcSerialDisp.class);
