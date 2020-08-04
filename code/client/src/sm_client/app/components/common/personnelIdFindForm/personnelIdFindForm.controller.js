@@ -1,4 +1,4 @@
-// LINT_TAG 81DD34FE04CB983654970B79527328AE2D427C23DB0550BABFDF32E9168F1674
+// LINT_TAG C081007D2A706D38855BA2145802CB16FF6F8F7E7B0F5410868B00FB27DD74E5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,7 +22,7 @@ class PersonnelIdFindFormController {
 
     initialize() {
         $('#personnelIdQuery').find('.modal-content').resizable();
-        $('#personnelIdQuery').find('.modal-dialog').draggable({ handle:'.modal-header'});
+        $('#personnelIdQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#personnelIdQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
                 'max-height': '100%'
@@ -56,6 +56,7 @@ class PersonnelIdFindFormController {
             "deptNum":        this.findForm.deptNumber,
             "supervisor":     this.findForm.supervisor,
             "jobCode":        this.findForm.jobCode,
+            "instructor":     currentScope && currentScope.isInstructor === true ? "T" : undefined,
             "instructorType": this.findForm.instructorType,
             "supplier":       this.findForm.supplier,
             "pIdExist":       this.findForm.pIdExist == true ? "T" : this.findForm.pIdExist == false ? "F" : undefined,

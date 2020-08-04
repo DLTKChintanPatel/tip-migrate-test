@@ -1,4 +1,4 @@
-// LINT_TAG 53038973BA643BE03A20D8C78190B285B768D66CAA39222CF380021C3B33BCEF
+// LINT_TAG A911E02BFAEC0FE6FDF096AB1181B10724DCE0DD763B940CD2B5A95DF39F403
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -1059,7 +1059,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 if (this.opRecordedEdited || this.domain.applyOrCancelShow) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
-                    angular.element('#warningMess').modal('show');
+                    angular.element('#generalRoutingOpWarningModal').modal('show');
                 }
                 doLogout = false;
 
