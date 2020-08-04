@@ -86,7 +86,7 @@ class chListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'chDateCreated',
+                "dataField": 'chDateCreat',
                 "dataType":  "date",
                 "caption":   lang.DATE_CREATED
             },
