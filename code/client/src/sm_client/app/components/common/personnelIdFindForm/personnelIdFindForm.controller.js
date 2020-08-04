@@ -1,4 +1,4 @@
-// LINT_TAG C1BE5166208FCF4B95AD4DF97D1960AD6A0947B148399531C565E6DA1E599EEE
+// LINT_TAG C081007D2A706D38855BA2145802CB16FF6F8F7E7B0F5410868B00FB27DD74E5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -56,6 +56,7 @@ class PersonnelIdFindFormController {
             "deptNum":        this.findForm.deptNumber,
             "supervisor":     this.findForm.supervisor,
             "jobCode":        this.findForm.jobCode,
+            "instructor":     currentScope && currentScope.isInstructor === true ? "T" : undefined,
             "instructorType": this.findForm.instructorType,
             "supplier":       this.findForm.supplier,
             "pIdExist":       this.findForm.pIdExist == true ? "T" : this.findForm.pIdExist == false ? "F" : undefined,
