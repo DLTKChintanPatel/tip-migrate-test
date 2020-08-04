@@ -47,7 +47,7 @@ class SpecificCriteriaController extends ComponentController {
             "processCode":   "PROCESS_CODE"
         };
 
-        if (!this.$state.previousState.name.includes("app.specificcriteria") && !this.$state.previousState.name.includes("app.workinstruction.workordersteprelation.workorderstepspecificcriteria")) {
+        if (!this.$state.previousState.name.includes("app.specificcriteria") && !this.$state.previousState.name.includes("app.workinstruction")) {
             this.domain.ipSetup = null;
         }
         this.getIpPwAdmin();
