@@ -1,4 +1,4 @@
-// LINT_TAG 4EAAA0CBB848AC4808C573E13EAD54BE02CC83B653A6D47E1EF0DBCC7D2856AD
+// LINT_TAG FA1E253850F2590600AF81F01E43F821A8438745C5478643F88692C27415AD81
 
 'use strict';
 
@@ -53,7 +53,8 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
             "useDefault":   false,
             "loadFunction": this.loadTmCtpListGrid,
             "autoLoad":     true,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.domain.activeRecords
         };
 
         $scope.$on('SEND_QB_PREP', function (event, arg) {
@@ -75,7 +76,7 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
             this.domain.qfQuery = angular.copy(params);
         }
         let self = this;
-        params.rStatus = self.domain.activeRecords ? 'A' : 'I';
+        params.rStatus = self.domain.activeRecords.active.val ? 'A' : 'I';
 
         this.tmCourseTemplateListService.queryTmCourseTemplate(params).then( data => {
             $log.info("queryRIList result: ", data);
