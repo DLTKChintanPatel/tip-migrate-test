@@ -1,4 +1,4 @@
-// LINT_TAG B89C863D8A6555F2641C6CF6850C3D7BB4D3E645CB6E912E183EE6BAD6733999
+// LINT_TAG 9764265320B29683634733E130F31D8EBAAC4A6769FD49AD289E37FA0077D896
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -24,13 +24,24 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         this.gridListGenericName = 'tmClassSchedulingGridList';
         this.gridListConfig = this.getListGridConfigs(this);
 
+        this.addCol = {};
+        this.addCol.activeOnly = true;
+        this.addCol.active = {
+            "display": 'ACTIVE',
+            "val":     this.domain.active
+        };
+
+        this.firstLoad = true;
+
         this.queryArg = {
             "queryType":    'TM_CLS',
             "accessName":   '',
             "useDefault":   true,
             "loadFunction": this.queryData,
             "autoLoad":     true,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.addCol
+
         };
 
         this.mapSource = new DevExpress.data.DataSource({
@@ -46,6 +57,13 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         } else if (this.domain.lastQuery) {
             this.queryData(this.domain.lastQuery);
         }
+
+        this.domain.deselectAll = false;
+
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
+        });
 
         let self = this;
 
@@ -74,21 +92,24 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e);
             $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             $log.info( 'onContentReady', e );
-            var keys = e.component.getSelectedRowKeys();
+            let dataGrid = e.component;
+            var keys = dataGrid.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
-                let filter = e.component.getCombinedFilter();
+                let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
-                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
+                    dataGrid.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                    self.domain.currentSelectedRecord = dataGrid.getSelectedRowsData()[0];
                 } else {
-                    e.component.selectRows(self.domain.currentSelectedRecord);
+                    dataGrid.selectRows(self.domain.currentSelectedRecord);
                 }
                 this.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
                 self.getClassPurpose(self.domain.currentSelectedRecord);
@@ -98,31 +119,51 @@ class ClassSchedulingListController extends TmClassSchedulingController {
                     self.mapSource.filter(filter ? filter : null);
                     self.mapSource.sort(sortOptions ? sortOptions : null);
                     self.domain.currentGridResults = self.mapSource.store()._array.slice();
-
                     if (filter || sortOptions) {
                         self.mapSource.load()
                             .done(function (items) {
                                 $log.info('My filtered datasource', items);
+                                self.domain.deselectAll = true;
+                                dataGrid.deselectAll();
                                 self.domain.currentGridResults = items;
+
                                 self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                                if (self.domain.currentRecordIndex < 0) {
+                                    self.domain.currentRecordIndex = 0;
+                                }
+                                self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
+                                self.updateGridRow();
+                                self.domain.deselectAll = false;
                             });
                     }
                 }
             }
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 16
+        };
+        gridConfig.scrolling = {
+            "mode": 'standard'
+        };
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
-            if ( self.domain.currentRecordIndex > -1) {
-                this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
-                this.getClassPurpose(this.domain.currentSelectedRecord);
-                this.getInstructorComments(this.domain.currentSelectedRecord);
-            } else {
-                this.domain.currentSelectedRecord = {};
-                this.domain.originalRecord = {};
+            if (!this.domain.deselectAll) {
+                superOnRowScroll(e);
+                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+                self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
+                if ( self.domain.currentRecordIndex > -1) {
+                    this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+                    this.getClassPurpose(this.domain.currentSelectedRecord);
+                    this.getInstructorComments(this.domain.currentSelectedRecord);
+                } else {
+                    this.domain.currentSelectedRecord = {};
+                    this.domain.originalRecord = {};
+                }
             }
+            this.domain.deselectAll = false;
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -145,6 +186,7 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         if (qsource == 'QF') {
             this.domain.qfQuery = angular.copy(params);
         }
+        this.domain.active = this.addCol.active.val;
         params.rStatus =  this.domain.active == true ? "A" : "I";
         $log.info( 'queryData: ', params );
         //let params = angular.copy(this.domain.queryData);
@@ -560,6 +602,13 @@ class ClassSchedulingListController extends TmClassSchedulingController {
             }
         ];
         return columns;
+    }
+
+    changeSelectedRow () {
+        let dataGrid = getGridInstance( this.gridListContainer );
+        dataGrid.selectRows( this.domain.selectedListRow, false );
+        this.scrollToSelectedListRow( dataGrid, this.domain.currentTmSkillLevelRecordIndex );
+        // this.updateHeaderInfo(this.domain.selectedListRow);
     }
 }
 

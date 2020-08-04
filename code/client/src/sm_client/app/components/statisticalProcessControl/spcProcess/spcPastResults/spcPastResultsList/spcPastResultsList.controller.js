@@ -1,4 +1,4 @@
-// LINT_TAG 1707BE95ACE16AABBDC40E6B0D13F4675733BE02E993E8208C2BBDE989788C0D
+// LINT_TAG 293ECC8CE66314C4B608098D8A53BB3C3DE7A476D3DBFF53D9537E1E22D21673
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller';
@@ -83,13 +83,7 @@ class SpcPastResultsListController extends SpcPastResultsController {
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self.domain.gridDataResults = items;
-                            if (!self.domain.firstLoad) {
-                                self.domain.currentRecordIndex = 0;
-                                self.setRecord(self.domain.gridDataResults[self.domain.currentRecordIndex]);
-                                self.changeSelectedRow();
-                            } else {
-                                self.domain.firstLoad = false;
-                            }
+                            self.domain.currentRecordIndex = self.domain.gridDataResults.indexOf(this.domain.currentSelectedRecord);
                         });
                 }
             }

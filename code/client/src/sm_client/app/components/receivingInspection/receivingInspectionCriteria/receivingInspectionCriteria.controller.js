@@ -1,4 +1,4 @@
-// LINT_TAG 1DD8EBD4A9EC75FD7493187CD759F76187097683F6742550A590D70DD1BC24F0
+// LINT_TAG 8898874A277427C692EB1C581A2ABFBE307E7D7A9F41C5D4125324DCABFE69DE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1937,24 +1937,32 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         if (this.domain.currentSelectedRICriteria && !this.domain.currentSelectedRICriteria.isTextRevised) {
             this.getMemoText(this.domain.currentSelectedRICriteria.resultMtsn).then(data => {
                 this.timeout(() => {
-                    this.domain.currentSelectedRICriteria.resultText = data;
-                    $('#resultRemarks').html(this.domain.currentSelectedRICriteria.resultText);
+                    if (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.resultText) {
+                        this.domain.currentSelectedRICriteria.resultText = data;
+                        $('#resultRemarks').html(this.domain.currentSelectedRICriteria.resultText);
+                    }
                 }, 0);
             }).catch(err => {
                 this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
             this.getInstructionMemoText(this.domain.currentSelectedRICriteria.instMtsn, this.domain.currentSelectedRICriteria.critCode, this.domain.currentSelectedRICriteria.critRev, this.domain.currentSelectedRICriteria.critType, this.domain.currentSelectedRICriteria.critSn).then(data => {
                 this.timeout(() => {
-                    this.domain.currentSelectedRICriteria.instructionsText = data;
-                    $('#instructions').html(this.domain.currentSelectedRICriteria.instructionsText);
-                    this.tryAutoExpandInstructions();
+                    if (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.instructionsText) {
+                        this.domain.currentSelectedRICriteria.instructionsText = data;
+                        $('#instructions').html(this.domain.currentSelectedRICriteria.instructionsText);
+                        this.tryAutoExpandInstructions();
+                    }
                 }, 0);
             }).catch(err => {
                 this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
         } else if (this.domain.currentSelectedRICriteria) {
-            $('#resultRemarks').html(this.domain.currentSelectedRICriteria.resultText);
-            $('#instructions').html(this.domain.currentSelectedRICriteria.instructionsText);
+            if (this.domain.currentSelectedRICriteria.resultText) {
+                $('#resultRemarks').html(this.domain.currentSelectedRICriteria.resultText);
+            }
+            if (this.domain.currentSelectedRICriteria.instructionsText) {
+                $('#instructions').html(this.domain.currentSelectedRICriteria.instructionsText);
+            }
         }
     }
 
