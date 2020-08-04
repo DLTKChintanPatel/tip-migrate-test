@@ -1,4 +1,4 @@
-// LINT_TAG 1A99FACD0B270C20B17570E1269DBA2CDAED74F49AAC730A2A384C943C33AB9F
+// LINT_TAG AA45DE6515ACBB9FBA5D429745A2680B764B51929E0E201CA4D57CE46396FAC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -62,6 +62,7 @@ public class ReceiverResult extends DomainBase {
      private BigDecimal fValue;
      private BigDecimal kQualityIndex;
      private BigDecimal fCriterion;
+     private long riResultPk;
 
     public ReceiverResult() {
         super();
@@ -402,6 +403,14 @@ public class ReceiverResult extends DomainBase {
 
     public void setfCriterion(BigDecimal fCriterion) {
         this.fCriterion = fCriterion;
+    }
+
+    public long getRiResultPk() {
+        return riResultPk;
+    }
+
+    public void setRiResultPk(long riResultPk) {
+        this.riResultPk = riResultPk;
     }
 
     @Override
