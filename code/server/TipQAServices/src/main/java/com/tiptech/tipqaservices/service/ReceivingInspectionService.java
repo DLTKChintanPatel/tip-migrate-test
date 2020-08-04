@@ -1,4 +1,4 @@
-// LINT_TAG 2199E242E22EC24B101DD39C8D28959392A1389E09DD94BB855421D45DE70BAF
+// LINT_TAG 3CAA24A338B868457B7C83275E14B2DCABBE1864FBA36E92B0788587BBC0CB9E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7671,7 +7671,8 @@ public class ReceivingInspectionService {
             boolean doReactivate = false;
             boolean reactivateAfterInactivity = true;
             for (RiFirstArticle fai : riFaiList) {
-                if (reactivateDate == null || fai.getDateCompleted().before(reactivateDate)) {
+                if (reactivateDate == null || (
+                        (fai.getDateCompleted() != null) && fai.getDateCompleted().before(reactivateDate))) {
                     reactivateDate = fai.getDateCompleted();
                     doReactivate = "T".equals(fai.getFaiComplete()) && "T".equals(fai.getForceFiOnNextR());
                 }

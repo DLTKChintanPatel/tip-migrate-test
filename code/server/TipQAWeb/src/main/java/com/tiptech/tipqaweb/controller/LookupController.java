@@ -1,4 +1,4 @@
-// LINT_TAG 36F5123575C2FC6EAE6C26AC981F8E651AD2DC82AC8E1DE63CDC16D93BACEA58
+// LINT_TAG 4E3CAC7E3C42CDEA74B15E6F8876018CF98AAFB3D77A1C2E0DB774E5224D4D5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,7 +120,7 @@ import com.tiptech.tipqaservices.dto.FindFormDmNumberResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.FindFormDmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
-import com.tiptech.tipqaservices.dto.PersonnelIdFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelIdRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.SecurityGroupFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeFindFormRequestDTO;

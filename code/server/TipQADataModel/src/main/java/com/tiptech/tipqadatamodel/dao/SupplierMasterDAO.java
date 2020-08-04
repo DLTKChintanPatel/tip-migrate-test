@@ -1,4 +1,4 @@
-// LINT_TAG EC5BF8A373C36B352044B356374BBA9D0A7C6CE8C6F3206F405159500D0FE532
+// LINT_TAG 824EA4655AE54B857A8F4B8448598AE4CA3F25512EEEA8A12F5300663AB39BA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -132,8 +132,13 @@ public class SupplierMasterDAO {
         sql.append("       vr.q_overall,  \n");
         sql.append("       vr.q_3_month,  \n");
         sql.append("       vr.q_6_month,  \n");
-        sql.append("       vr.q_12_month  \n");
+        sql.append("       vr.q_12_month,  \n");
+        sql.append("       vrqm.delivery_1_month,  \n");
+        sql.append("       vrqm.delivery_3_month,  \n");
+        sql.append("       vrqm.delivery_6_month,  \n");
+        sql.append("       vrqm.delivery_12_month  \n");
         sql.append("from sr_vendor_rate vr  \n");
+        sql.append(" LEFT JOIN SR_VENDOR_RATE_QM vrqm on vrqm.RATE_FK = vr.SR_VENDOR_RATE_PK  \n");
         sql.append("where vr.v_number = :supplier \n");
         sql.append("and vr.business_unit = :bu \n");
         if ( "T".equals(buInfo.getActivateSupplierBySiteCode()) ) {
@@ -159,6 +164,10 @@ public class SupplierMasterDAO {
             supplier.setQuality3Month((item[5] != null)?((BigDecimal)item[5]) : null);
             supplier.setQuality6Month((item[6] != null)?((BigDecimal)item[6]) : null);
             supplier.setQuality12Month((item[7] != null)?((BigDecimal)item[7]) : null);
+            supplier.setDelivery1Month((item[8] != null)?((BigDecimal)item[8]) : null);
+            supplier.setDelivery3Month((item[9] != null)?((BigDecimal)item[9]) : null);
+            supplier.setDelivery6Month((item[10] != null)?((BigDecimal)item[10]) : null);
+            supplier.setDelivery12Month((item[11] != null)?((BigDecimal)item[11]) : null);
         }
         
     }

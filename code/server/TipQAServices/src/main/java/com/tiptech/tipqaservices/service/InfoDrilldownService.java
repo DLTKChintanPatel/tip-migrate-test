@@ -1,4 +1,4 @@
-// LINT_TAG 24FBD35FFDA54F7B814513D863144C70B48227938F52628AC421E67B9025C399
+// LINT_TAG E985CD1022BF1CE57ED00CE85171B9F30B29648BB58FDFD869F87473594DBB0F
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -284,7 +284,8 @@ public class InfoDrilldownService {
     private Map<String, String> getPersonalAndResponse(String personalId, String businessUnit) {
         Map<String,String> response = new LinkedHashMap();
         List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
-        PersonnelIdFindFormResponseListDTO tempList = tmPersonnelDAO.getTmPersonnelRecordList(buList, "A", null, personalId, null, null, null, null, null, null, null, null);
+        PersonnelIdFindFormResponseListDTO tempList = tmPersonnelDAO.getTmPersonnelRecordList(
+                buList, "A", null, personalId, null, null, null, null, null, null, null, null, null);
         if(tempList.getPersonnelIdList().size() == 0){
             response.put("RECORD_NOT_FOUND", "");
         } else {

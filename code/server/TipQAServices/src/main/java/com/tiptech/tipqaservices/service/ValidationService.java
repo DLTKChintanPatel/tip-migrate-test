@@ -1,4 +1,4 @@
-// LINT_TAG 341D16C84DDE7DE828D660F69FA8F7F62F14CCD3D8CE0CA9335C4D42BA117EC2
+// LINT_TAG BBD4257379E7F8C0BC352AA25DAB79D75EFD3FF89B952F2936F42F49B3E0A0E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,7 +115,7 @@ import com.tiptech.tipqaservices.dto.GtCheckoutPreventValidInfo;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
-import com.tiptech.tipqaservices.dto.PersonnelIdFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelIdRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateResponseDTO;
@@ -2787,7 +2787,8 @@ public class ValidationService {
     public PersonnelIdRecordResponseDTO validatePersonnelId(PersonnelIdFindFormRequestDTO request) {
         PersonnelIdRecordResponseDTO response = new PersonnelIdRecordResponseDTO();
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        PersonnelIdFindFormResponseListDTO responseList = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitsWithMBU, null, null, request.getPersonnelId(), null, null, null, null, null, null, null, null);
+        PersonnelIdFindFormResponseListDTO responseList = tmPersonnelDAO.getTmPersonnelRecordList(
+                businessUnitsWithMBU, null, null, request.getPersonnelId(), null, null, null, null, null, null, null, null, null);
         if(isNull(responseList) || isNull(responseList.getPersonnelIdList()) || responseList.getPersonnelIdList().isEmpty()) {
             response.setMessage("PLEASE_ENTER_A_VALID_PERSONNEL_ID");
         } else if(responseList.getPersonnelIdList().size() > 0) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3D4E8A9561F232365C613E82283A1804EE20B1A9A05BCFBA2F7D1ABA9E53FD7A
+// LINT_TAG 306666E1E775A5BA5D6273331277754A96AD0206FF512840F4401E6157EF9CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2771,6 +2771,10 @@ public class DMDocumentService {
                 dmDocument.setNextEscDate(setDmEscDate("WR",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 dmReleasedToDelete = dmDocumentDAO.getDmReleased(dmDocument.getBusinessUnit(), dmDocument.getDmsn(),
                         dmDocument.getDocRev());
+                break;
+            case "REL":
+                dmDocument.setDmStatus("REL");
+                dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 break;
             case "OBS":
                 dmDocument.setDmStatus("WE");

@@ -1,4 +1,4 @@
-// LINT_TAG 4B681ECC1CEBA80A2A4C6C371AA26114A3820440F9E83BC8897ECDB388ACFB5B
+// LINT_TAG ADD711D921E931438260E4B4BA1EB82E8475A2BC8082C71118DB3136172D7C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1395,6 +1395,16 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("ncLetter", aLetter));
         cr.add(Restrictions.eq("lineNumber", lineNumber));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        List<NcSerialDisp> record = cr.list();
+        return record;
+    }
+
+    public List<NcSerialDisp> getNcSerialDispListByLetter(long ncsn, String aLetter, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialDisp.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", aLetter));
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
         List<NcSerialDisp> record = cr.list();
         return record;
