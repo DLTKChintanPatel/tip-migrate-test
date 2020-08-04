@@ -1,4 +1,4 @@
-// LINT_TAG 284FBCF18C85E60B248AA60F3DD5A596D49E3F5FD393ACEF54F52716A29B3E7F
+// LINT_TAG 2199E242E22EC24B101DD39C8D28959392A1389E09DD94BB855421D45DE70BAF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2311,11 +2311,14 @@ public class ReceivingInspectionService {
             }
 
             if(!isNull(itemMaster)) {
-                if(StringUtils.isEmpty(riRecord.getCommRefNum())) {
+                if(StringUtils.isEmpty(riRecord.getCommRefNum()) || "T".equals(riSetup.getUseItemMasterCommRefNum())) {
                     riRecord.setCommRefNum(itemMaster.getCommRefNum());
                 }
-                if(StringUtils.isEmpty(riRecord.getPartGroup())) {
+                if(StringUtils.isEmpty(riRecord.getPartGroup()) || "T".equals(riSetup.getUseItemMasterPartFamily())) {
                     riRecord.setPartGroup(itemMaster.getPartGroup());
+                }
+                if(StringUtils.isEmpty(riRecord.getPartFamily()) || "T".equals(riSetup.getUseItemMasterPartFamily())) {
+                    riRecord.setPartFamily(itemMaster.getPartFamily());
                 }
             }
 
