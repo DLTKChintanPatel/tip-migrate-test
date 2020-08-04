@@ -1,4 +1,4 @@
-// LINT_TAG 1D40A2E132A48898060A6677995F80C5FFC0D30092779EF2E523EDDD1CA215B9
+// LINT_TAG 7C16CB3B67F30F41028BAE79210372D8444F67087A5E2D33DD7395B0DBE3F940
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ChCostWorkTypeDAO;
@@ -26,9 +27,11 @@ import com.tiptech.tipqadatamodel.dao.GComplaintCodeDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.ProductGroupDAO;
+import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.ChAging;
 import com.tiptech.tipqadatamodel.domain.ChAppr;
@@ -83,6 +86,7 @@ import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
+import com.tiptech.tipqadatamodel.dto.ChProductDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductListResponseDTO;
@@ -142,7 +146,6 @@ import com.tiptech.tipqaservices.dto.ChProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.ChProcessToNextStatusResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintListDTO;
-import com.tiptech.tipqaservices.dto.ChProductDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ChReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSerialEvaluationListResponseDTO;
@@ -200,6 +203,8 @@ import com.tiptech.tipqaservices.dto.FindFormProductGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormProductSubGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.GetChLetterTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.GetChVoidComplaintResponsetDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ProductGroupListResponseDTO;
 import com.tiptech.tipqaservices.dto.ProductGroupUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProductGroupUpdateResponseDTO;
@@ -217,6 +222,7 @@ import com.tiptech.tipqaservices.enums.ComplaintHandlingStatus;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.NextDateInRange;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.ArrayUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -251,7 +257,10 @@ import static java.util.Objects.isNull;
 public class ComplaintHandlingService {
     
     final static Logger logger = LogManager.getLogger(ComplaintHandlingService.class);
-    
+
+    @Autowired
+    private AccessControlDAO accessControlDAO;
+
     @Autowired
     private SessionFactory sessionFactory;
     
@@ -364,6 +373,9 @@ public class ComplaintHandlingService {
 
     @Autowired
     private ItemDAO itemDAO;
+
+    @Autowired
+    private ProgramDAO programDAO;
 
     @Autowired
     private ZGlobalIdDAO zGlobalIdDAO;
@@ -732,21 +744,35 @@ public class ComplaintHandlingService {
             chRecord = complaintHandlingDAO.getChRecord(aRequest.getChsn(), aRequest.getBusinessUnit());
         }
         chResponse.setChRecord(chRecord);
+        if (aRequest.isForReport() && chRecord.getApprovalMtsn() != null && chRecord.getApprovalMtsn() > 0) {
+            MemoRequestDTO mreq = new MemoRequestDTO("CH", null, chRecord.getApprovalMtsn());
+            MemoResponseDTO memo = memoService.getMemoText(mreq, chRecord.getBusinessUnit());
+            if (memo != null) {
+                chRecord.setApprovalText(memo.getMemoHtml());
+            }
+        }
               
-        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit());
-        List<ChEvaluationDTO> chEvaluations = this.getChEvaluationList(chRecord.getChsn(), chRecord.getBusinessUnit());
-        List<ChCca> chCca = complaintHandlingDAO.getChCauseCorrectiveActions(chRecord.getChsn(), chRecord.getBusinessUnit());
+        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit(), aRequest.isForReport());
+        List<ChEvaluationDTO> chEvaluations = this.getChEvaluationList(chRecord.getChsn(), chRecord.getBusinessUnit(), aRequest.isForReport());
+        List<ChCca> chCcaList = getChCcaList(chRecord.getChsn(), chRecord.getBusinessUnit(), aRequest.isForReport());
         List<ChAppr> chApprovals = complaintHandlingDAO.getChApprovals(chRecord.getChsn(), chRecord.getBusinessUnit());
-        List<ChClosure> chClosures = complaintHandlingDAO.getChClosures(chRecord.getChsn(), chRecord.getBusinessUnit());
+        List<ChClosure> chClosures = getChClosures(chRecord.getChsn(), chRecord.getBusinessUnit(), aRequest.isForReport());
         List<ChSerialMaster> serialMaster = complaintHandlingDAO.getChSerialMaster(chRecord.getChsn(), chRecord.getBusinessUnit());
         chResponse.setChProductComplaint(chProductComplaintList);
         chResponse.setChEvaluation(chEvaluations);
-        chResponse.setCauseCorrectiveActions(chCca);
+        chResponse.setCauseCorrectiveActions(chCcaList);
         chResponse.setChApprovals(chApprovals);
         chResponse.setChClosures(chClosures);
         chResponse.setSerialMaster(serialMaster);
         chResponse.setSerialized(!serialMaster.isEmpty());
-        
+        if (aRequest.isForReport()) {
+            List<ChSerialProduct> serialProduct = complaintHandlingDAO.getChSerialProduct(chRecord.getChsn(),chRecord.getBusinessUnit());
+            chResponse.setSerialProduct(serialProduct);
+            List<ChSerialEvaluation> serialEvaluations = complaintHandlingDAO.getChSerialEvaluation(chRecord.getChsn(),
+                    chRecord.getBusinessUnit());
+            chResponse.setSerialEvaluations(serialEvaluations);
+        }
+
         ChType chType = chTypeDAO.getChType(chResponse.getChRecord().getChType(), chResponse.getChRecord().getChTypeRev(), businessUnits);
         chResponse.setChTypeObject(chType);
         
@@ -810,9 +836,11 @@ public class ComplaintHandlingService {
         return chResponse;
     }
     
-    private List<ChProductComplaintDTO> getChProductComplaintList(long chsn, String businessUnit) {
+    private List<ChProductComplaintDTO> getChProductComplaintList(long chsn, String businessUnit, boolean forReport) {
         List<ChProductComplaintDTO> chProductComplaintList = new ArrayList<>();
-        
+
+        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
+
         List<ChProduct> chProducts = complaintHandlingDAO.getChProducts(chsn, businessUnit);
         Map<String, ChProduct> chProductMap = chProducts.stream().collect(Collectors.toMap(ChProduct::getChLetter, Function.identity()));
         List<ChProductStd> chProductsStd = complaintHandlingDAO.getChProductsStandard(chsn, businessUnit);
@@ -824,24 +852,42 @@ public class ComplaintHandlingService {
         Map<String, ChComplaintStd> chComplaintStdMap = chComplaintsStd.stream().collect(Collectors.toMap(ChComplaintStd::getChLetter, Function.identity()));
      
         for (String key : chProductMap.keySet()) {
-            ChProduct chProduct = chProductMap.get(key);
             ChProductDTO chProductDto = new ChProductDTO();
+
+            ChProductStd chProductStd = chProductStdMap.get(key);
+            BeanUtils.copyProperties(chProductStd, chProductDto);
+
+            ChProduct chProduct = chProductMap.get(key);
             BeanUtils.copyProperties(chProduct, chProductDto);
 
-            if(!isNullorEmpty(chProductDto.getPartNumber())) {
-                List<String> buList = new ArrayList<>();
-                buList.add(businessUnit);
+            if (!isNullorEmpty(chProductDto.getPartNumber())) {
                 GItemMaster gItemMaster = itemDAO.getItemMaster(chProductDto.getPartNumber(), buList);
                 if(gItemMaster != null && !isNullorEmpty(gItemMaster.getPartDesc())){
                     chProductDto.setPartDescription(gItemMaster.getPartDesc());
                 }
             }
 
-            ChProductStd chProductStd = chProductStdMap.get(key);
-            BeanUtils.copyProperties(chProductStd, chProductDto);
+            if (forReport) {
+                if (chProductDto.getCasn() != null && chProductDto.getCasn() > 0) {
+                    Correct caRecord = correctiveActionDAO.getCaRecords(chProductDto.getBusinessUnit(), chProductDto.getCasn());
+                    if (caRecord != null) {
+                        chProductDto.setCanumber(caRecord.getCanumber());
+                        chProductDto.setCaStatus(caRecord.getCaStatus());
+                    }
+                }
+
+                if (chProductDto.getProductMtsn() != null && chProductDto.getProductMtsn() > 0) {
+                    MemoRequestDTO mreq = new MemoRequestDTO("CH", null, chProductDto.getProductMtsn());
+                    MemoResponseDTO memo = memoService.getMemoText(mreq, chProductDto.getBusinessUnit());
+                    if (memo != null) {
+                        chProductDto.setCommentsText(memo.getMemoHtml());
+                    }
+                }
+            }
             
             ChProductComplaintDTO chProductComplaintDto = new ChProductComplaintDTO();
             chProductComplaintDto.setProduct(chProductDto);
+
             if(chComplaintMap.get(key) != null) {
                 ChComplaint chComplaint = chComplaintMap.get(key);
                 ChComplaintDTO chComplaintDto = new ChComplaintDTO();
@@ -849,14 +895,131 @@ public class ComplaintHandlingService {
 
                 ChComplaintStd chComplaintStd = chComplaintStdMap.get(key);
                 BeanUtils.copyProperties(chComplaintStd, chComplaintDto);
+
+                if (forReport) {
+                    if (chComplaintDto.getEventProbMtsn() != null && chComplaintDto.getEventProbMtsn() > 0) {
+                        MemoRequestDTO mreq = new MemoRequestDTO("CH", null, chComplaintDto.getEventProbMtsn());
+                        MemoResponseDTO memo = memoService.getMemoText(mreq, chProductDto.getBusinessUnit());
+                        if (memo != null) {
+                            chComplaintDto.setEventProblemDescription(memo.getMemoHtml());
+                        }
+                    }
+
+                    AcIds user = accessControlDAO.getLoginId(chComplaintDto.getWhoModified());
+                    chComplaintDto.setWhoModified(chComplaintDto.getWhoModified() + "   " + StringHelper.getConcatenatedString(user.getFirstname(), user.getLastname()));
+
+                    if (StringUtils.isNotEmpty(chComplaintDto.getComplaintCode())) {
+                        GComplaintCode cc = complaintCodeDao.getComplaintCode(chComplaintDto.getComplaintCode(), buList);
+                        if (cc != null) {
+                            chComplaintDto.setComplaintCode(chComplaintDto.getComplaintCode() + "   " + cc.getComplaintDesc());
+                        }
+                    }
+
+                    if (StringUtils.isNotEmpty(chComplaintDto.getProgramCode())) {
+                        GProgramCode pc = programDAO.getProgram(chComplaintDto.getProgramCode(), buList);
+                        if (pc != null) {
+                            chComplaintDto.setProgramCode(chComplaintDto.getProgramCode() + "   " + pc.getProgramDesc());
+                        }
+                    }
+
+                    if (StringUtils.isNotEmpty(chComplaintDto.getProductGroup())) {
+                        ChProductGroup pg = productGroupDAO.getProductGroup(chComplaintDto.getProductGroup(), buList);
+                        if (pg != null) {
+                            chComplaintDto.setProductGroup(chComplaintDto.getProductGroup() + "   " + pg.getProductGroupDesc());
+                        }
+                    }
+
+                    if (StringUtils.isNotEmpty(chComplaintDto.getProductSubGroup())) {
+                        ChProductSubgroup pg = productGroupDAO.getProductSubgroup(chComplaintDto.getProductSubGroup(),
+                                buList);
+                        if (pg != null) {
+                            chComplaintDto.setProductSubGroup(chComplaintDto.getProductSubGroup() + "   " + pg.getProductSubgroupDesc());
+                        }
+                    }
+                }
+
                 chProductComplaintDto.setComplaint(chComplaintDto);
             }
             chProductComplaintList.add(chProductComplaintDto);
         }
         return chProductComplaintList;
     }
+
+    private List<ChClosure> getChClosures(long chsn, String businessUnit, boolean forReport) {
+        List<ChClosure> closureList = complaintHandlingDAO.getChClosures(chsn, businessUnit);
+
+        if ( forReport ) {
+            for (ChClosure cc : closureList) {
+                AcIds user = accessControlDAO.getLoginId(cc.getWhoModified());
+                cc.setWhoModified(cc.getWhoModified() + "   " + StringHelper.getConcatenatedString(user.getFirstname(), user.getLastname()));
+
+                if (cc.getCloseMtsn() != null && cc.getCloseMtsn() > 0) {
+                    MemoRequestDTO mreq = new MemoRequestDTO("CH", null, cc.getCloseMtsn());
+                    MemoResponseDTO memo = memoService.getMemoText(mreq, cc.getBusinessUnit());
+                    if (memo != null) {
+                        cc.setClsCommentsText(memo.getMemoHtml());
+                    }
+                }
+            }
+        }
+
+        return closureList;
+    }
+
+    private List<ChCca> getChCcaList(long chsn, String businessUnit, boolean forReport) {
+        List<ChCca> chCcaList = complaintHandlingDAO.getChCauseCorrectiveActions(chsn, businessUnit);
+
+        if (forReport) {
+            List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
+
+            for (ChCca cca : chCcaList) {
+                AcIds user = accessControlDAO.getLoginId(cca.getWhoModified());
+                cca.setWhoModified(cca.getWhoModified() + "   " + StringHelper.getConcatenatedString(user.getFirstname(), user.getLastname()));
+
+                if (StringUtils.isNotEmpty(cca.getCauseCode())) {
+                    GCauseCodes cc = gCauseCodesDAO.getCauseCode(cca.getCauseCode(), buList);
+                    if (cc != null) {
+                        cca.setCauseCode(cca.getCauseCode() + "   " + cc.getCauseLongDesc());
+                    }
+                }
+
+                if (StringUtils.isNotEmpty(cca.getCorrectCode())) {
+                    GCaCode cc = correctiveActionDAO.getCaCodeData(cca.getCorrectCode(), buList);
+                    if (cc != null) {
+                        cca.setCorrectCode(cca.getCorrectCode() + "   " + cc.getCorrectLongDesc());
+                    }
+                }
+
+                if (cca.getCauseMtsn() != null && cca.getCauseMtsn() > 0) {
+                    MemoRequestDTO mreq = new MemoRequestDTO("CH", null, cca.getCauseMtsn());
+                    MemoResponseDTO memo = memoService.getMemoText(mreq, cca.getBusinessUnit());
+                    if (memo != null) {
+                        cca.setCauseDescription(memo.getMemoHtml());
+                    }
+                }
+
+                if (cca.getCorrectMtsn() != null && cca.getCorrectMtsn() > 0) {
+                    MemoRequestDTO mreq = new MemoRequestDTO("CH", null, cca.getCorrectMtsn());
+                    MemoResponseDTO memo = memoService.getMemoText(mreq, cca.getBusinessUnit());
+                    if (memo != null) {
+                        cca.setCorrectiveActionDescription(memo.getMemoHtml());
+                    }
+                }
+
+                if (cca.getPreventMtsn() != null && cca.getPreventMtsn() > 0) {
+                    MemoRequestDTO mreq = new MemoRequestDTO("CH", null, cca.getPreventMtsn());
+                    MemoResponseDTO memo = memoService.getMemoText(mreq, cca.getBusinessUnit());
+                    if (memo != null) {
+                        cca.setPreventiveActionDescription(memo.getMemoHtml());
+                    }
+                }
+            }
+        }
+
+        return chCcaList;
+    }
     
-    private List<ChEvaluationDTO> getChEvaluationList(long chsn, String businessUnit) {//NOPMD
+    private List<ChEvaluationDTO> getChEvaluationList(long chsn, String businessUnit, boolean forReport) {//NOPMD
         List<ChEvaluationDTO> chChEvaluationList = new ArrayList<>();
         List<ChEvaluation> chEvaluations = complaintHandlingDAO.getChEvaluations(chsn, businessUnit);
         Map<String, ChEvaluation> chEvaluationMap = chEvaluations.stream().collect(Collectors.toMap(ChEvaluation::getChLetter, Function.identity()));
@@ -870,12 +1033,43 @@ public class ComplaintHandlingService {
             ChEvaluationStd chEvaluationStd = chEvaluationsStdMap.get(key);
             BeanUtils.copyProperties(chEvaluationStd, chEvaluationDto);
             chChEvaluationList.add(chEvaluationDto);
-        }
-        
-        for (ChEvaluationDTO chEvaluation : chChEvaluationList) {
+
             if(chEvaluation.getNcsn() != null && chEvaluation.getNcsn() != 0) {
                 Nonconform ncRecord = nonconformanceDAO.getNonconformance(chEvaluation.getNcsn(), businessUnit);
-                chEvaluation.setNcStatus(ncRecord.getNcStatus());
+                chEvaluationDto.setNcStatus(ncRecord.getNcStatus());
+
+                if (forReport) {
+                    chEvaluationDto.setNcnumber(ncRecord.getNcnumber());
+                }
+            }
+
+            if (forReport) {
+                List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
+
+                AcIds user = accessControlDAO.getLoginId(chEvaluation.getWhoModified());
+                chEvaluationDto.setWhoModified(chEvaluationDto.getWhoModified() + "   " + StringHelper.getConcatenatedString(user.getFirstname(), user.getLastname()));
+
+                if (StringUtils.isNotEmpty(chEvaluationDto.getComplaintCode())) {
+                    GComplaintCode cc = complaintCodeDao.getComplaintCode(chEvaluationDto.getComplaintCode(), buList);
+                    if (cc != null) {
+                        chEvaluationDto.setComplaintCode(chEvaluationDto.getComplaintCode() + "   " + cc.getComplaintDesc());
+                    }
+                }
+
+                if (StringUtils.isNotEmpty((chEvaluationDto.getCostWorkType()))) {
+                    ChCostWorkType cwt = chCostWorkTypeDAO.getCostWorkType(chEvaluationDto.getCostWorkType(), buList);
+                    if (cwt != null) {
+                        chEvaluationDto.setCostWorkType(chEvaluationDto.getCostWorkType() + "   " + cwt.getCostWorkTypeDesc());
+                    }
+                }
+
+                if (chEvaluationDto.getEvaluationMtsn() != null && chEvaluationDto.getEvaluationMtsn() > 0) {
+                    MemoRequestDTO mreq = new MemoRequestDTO("CH", null, chEvaluationDto.getEvaluationMtsn());
+                    MemoResponseDTO memo = memoService.getMemoText(mreq, chEvaluationDto.getBusinessUnit());
+                    if (memo != null) {
+                        chEvaluationDto.setCommentsText(memo.getMemoHtml());
+                    }
+                }
             }
         }
         
@@ -974,7 +1168,7 @@ public class ComplaintHandlingService {
         }
         this.saveUpdateChProducts(chProductComplaintList, chProductListFromDb, chProductStdListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit());
         this.saveUpdateChComplaints(chProductComplaintList, chComplaintListFromDb, chComplaintStdListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit());
-        List<ChProductComplaintDTO> chProductComplaintResponse = getChProductComplaintList(req.getChsn(), req.getBusinessUnit());
+        List<ChProductComplaintDTO> chProductComplaintResponse = getChProductComplaintList(req.getChsn(), req.getBusinessUnit(), false);
         response.setChProductComplaint(chProductComplaintResponse);
         return response;
     }
@@ -1237,7 +1431,7 @@ public class ComplaintHandlingService {
 //            });
 //        }
         this.saveEvaluation(chEvaluationList, chEvaluationListFromDb, chEvaluationStdListFromDb, req.getChsn(), now, req.getLoginId(), req.getBusinessUnit());
-        List<ChEvaluationDTO> chEvaluationResponse = this.getChEvaluationList(req.getChsn(), req.getBusinessUnit());
+        List<ChEvaluationDTO> chEvaluationResponse = this.getChEvaluationList(req.getChsn(), req.getBusinessUnit(), false);
         response.setChEvaluation(chEvaluationResponse);
         return response;
     }
@@ -2686,7 +2880,7 @@ public class ComplaintHandlingService {
     }
     
     private ChIdentification processChToWE(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, boolean userAcceptedAllWarnings) throws Exception {
-        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit());
+        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit(), false);
         if(chProductComplaintList == null || chProductComplaintList.isEmpty()){
             response.setMessage("PRODUCT_COMPLAINT_LETTER_NOT_FOUND");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -2719,7 +2913,7 @@ public class ComplaintHandlingService {
     
     private ChIdentification processChToWCA(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj) throws Exception {
         if(hasRequiredNc(chRecord, chTypeObj)){
-            List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit());
+            List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit(), false);
             if(chProductComplaintList == null || chProductComplaintList.isEmpty()){
                 response.setMessage("PRODUCT_COMPLAINT_LETTER_NOT_FOUND");
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -2893,7 +3087,7 @@ public class ComplaintHandlingService {
     }
     
     private ChIdentification processNcToWCL(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj) throws SQLException, IllegalAccessException, InvocationTargetException{
-        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit());
+        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit(), false);
         if(chProductComplaintList == null || chProductComplaintList.isEmpty()){
             response.setMessage("PRODUCT_COMPLAINT_LETTER_NOT_FOUND");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
@@ -2937,7 +3131,7 @@ public class ComplaintHandlingService {
     private ChIdentification processChToCLS(ChIdentification chRecord, ChProcessToNextStatusResponseDTO response, ChType chTypeObj, ChProcessToNextStatusRequestDTO req) throws Exception { //NOPMD
         // rjw 5/2/18: Changes here need to be reviewed for changes also in
         //  nonconformanceTaskService.performActionBasedOnSetup
-        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit());
+        List<ChProductComplaintDTO> chProductComplaintList = this.getChProductComplaintList(chRecord.getChsn(), chRecord.getBusinessUnit(), false);
         if(chProductComplaintList == null || chProductComplaintList.isEmpty()){
             response.setMessage("PRODUCT_COMPLAINT_LETTER_NOT_FOUND");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);

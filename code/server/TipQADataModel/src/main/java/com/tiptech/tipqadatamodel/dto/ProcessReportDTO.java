@@ -7,15 +7,15 @@
 
 package com.tiptech.tipqadatamodel.dto;
 
-public class CaProcessReportDTO {
+public class ProcessReportDTO {
 
     private String letter;
-    private CaProcessRepSectDTO sectContent1;
-    private CaProcessRepSectDTO sectContent2;
-    private CaProcessRepSectDTO sectContent3;
-    private CaProcessRepSectDTO sectContent4;
+    private ProcessRepSectDTO sectContent1;
+    private ProcessRepSectDTO sectContent2;
+    private ProcessRepSectDTO sectContent3;
+    private ProcessRepSectDTO sectContent4;
 
-    public CaProcessReportDTO() {
+    public ProcessReportDTO() {
     }
 
     public String getLetter() {
@@ -26,36 +26,35 @@ public class CaProcessReportDTO {
         this.letter = letter;
     }
 
-
-    public CaProcessRepSectDTO getSectContent1() {
+    public ProcessRepSectDTO getSectContent1() {
         return sectContent1;
     }
 
-    public void setSectContent1(CaProcessRepSectDTO sectContent1) {
+    public void setSectContent1(ProcessRepSectDTO sectContent1) {
         this.sectContent1 = sectContent1;
     }
 
-    public CaProcessRepSectDTO getSectContent2() {
+    public ProcessRepSectDTO getSectContent2() {
         return sectContent2;
     }
 
-    public void setSectContent2(CaProcessRepSectDTO sectContent2) {
+    public void setSectContent2(ProcessRepSectDTO sectContent2) {
         this.sectContent2 = sectContent2;
     }
 
-    public CaProcessRepSectDTO getSectContent3() {
+    public ProcessRepSectDTO getSectContent3() {
         return sectContent3;
     }
 
-    public void setSectContent3(CaProcessRepSectDTO sectContent3) {
+    public void setSectContent3(ProcessRepSectDTO sectContent3) {
         this.sectContent3 = sectContent3;
     }
 
-    public CaProcessRepSectDTO getSectContent4() {
+    public ProcessRepSectDTO getSectContent4() {
         return sectContent4;
     }
 
-    public void setSectContent4(CaProcessRepSectDTO sectContent4) {
+    public void setSectContent4(ProcessRepSectDTO sectContent4) {
         this.sectContent4 = sectContent4;
     }
 }
