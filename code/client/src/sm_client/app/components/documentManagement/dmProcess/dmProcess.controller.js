@@ -1,4 +1,4 @@
-// LINT_TAG 3BD8C4476B39599DA9E327F546D50D513607A37EFBB5CA29A9D791DB4805002F
+// LINT_TAG B42746DB30977B275E24476D9F4BC780A0AEDC75C673EF45E16A5025DD3C0D78
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1117,6 +1117,8 @@ class dmProcessController extends ComponentController {
             disable = true;
         } else if (this.domain.sName.indexOf('.dmlist') > -1) {
             disable = true;
+        } else if (this.$state.current.name.includes("dmreleaseddocument")) {
+            disable = true;
         } else if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess())  {
             if (this.domain.dmData.dmRecord.dmStatus == "WE") {
                 if (!this.$state.current.name.includes("dmevaluation") || this.domain.dmData.dmRecord.dateCheckedout) { //Disable process when document is checked out
@@ -1149,7 +1151,9 @@ class dmProcessController extends ComponentController {
 
     updateDisable() {
         let disable = false;
-        if (this.domain.lockedByOther) {
+        if (this.$state.current.name.includes("dmreleaseddocument")) {
+            disable = true;
+        } else if (this.domain.lockedByOther) {
             disable = true;
         } else if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess()) {
             if (!this.$state.current.name.includes("dmrelease")) {
@@ -1450,6 +1454,9 @@ class dmProcessController extends ComponentController {
         if (!this.domain.dmData.dmType || !this.hasTypeEditAccess()) {
             return true;
         }
+        if (this.$state.current.name.includes("dmreleaseddocument")) {
+            return true;
+        }
         //reverse document from status other (WR & WA)
         if (this.pwAdmin.alwRvrsRvsOther == "T") {
             if (this.$state.current.name.includes("dmevaluation") && (this.domain.dmData.dmRecord.dmStatus === "WA" || this.domain.dmData.dmRecord.dmStatus === "WR")) {
@@ -1625,6 +1632,9 @@ class dmProcessController extends ComponentController {
         if (this.domain.sName.indexOf('.dmlist') > -1) {
             return true;
         }
+        if (this.$state.current.name.includes("dmreleaseddocument")) {
+            return true;
+        }
         if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly) {
             return true;
         }
@@ -1725,9 +1735,13 @@ class dmProcessController extends ComponentController {
         if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly || !this.hasTypeEditAccess()) {
             return true;
         }
+        if (this.$state.current.name.includes("dmreleaseddocument")) {
+            return true;
+        }
         if (this.pwAdmin.allowSubscribeOwnLogin === "T" || this.pwAdmin.allowSubscribeAllLogin === "T") {
             return false;
         }
+
         return true;
     }
 
