@@ -1,4 +1,4 @@
-// LINT_TAG 4ED11A1A16DFCC9576C33C748C595789C646E4C64FC1F5673F664CA4470CFEDB
+// LINT_TAG 165F28E0B1F2381D72B7B40E76185371EA1FBC8537E2E034530C91D14D9A6102
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ public class ChRecordGetRequestDTO extends BaseDTO {
     private boolean isChViewOnly;
     private String customerNumber;
     private List<String> securityGroups;
+    private boolean forReport;
 
     public long getChsn() {
         return chsn;
@@ -63,11 +64,11 @@ public class ChRecordGetRequestDTO extends BaseDTO {
     }
 
     public boolean isIsChViewOnly() {
-        return isChViewOnly;
+        return isChViewOnly();
     }
 
     public void setIsChViewOnly(boolean isChViewOnly) {
-        this.isChViewOnly = isChViewOnly;
+        this.setChViewOnly(isChViewOnly);
     }
 
     public String getCustomerNumber() {
@@ -85,5 +86,20 @@ public class ChRecordGetRequestDTO extends BaseDTO {
     public void setSecurityGroups(List<String> securityGroups) {
         this.securityGroups = securityGroups;
     }
-    
+
+    public boolean isChViewOnly() {
+        return isChViewOnly;
+    }
+
+    public void setChViewOnly(boolean chViewOnly) {
+        isChViewOnly = chViewOnly;
+    }
+
+    public boolean isForReport() {
+        return forReport;
+    }
+
+    public void setForReport(boolean forReport) {
+        this.forReport = forReport;
+    }
 }

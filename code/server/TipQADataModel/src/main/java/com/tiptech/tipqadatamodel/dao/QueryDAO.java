@@ -1,4 +1,4 @@
-// LINT_TAG 681F3CF6E6B8367A03495488CCFF7D0D82DA27AB38DEF63E31A23F92AECEA793
+// LINT_TAG 573D9C28DDFF1DE71C02C811E5DA6B5253F6C79E6F3144FD2CFCBDEE06625687
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -333,8 +333,10 @@ public class QueryDAO extends BaseDAO {
             String sql = grp.getQuery();
             List<QueryChoiceDTO> choices = null;
             if ( !isNullorEmpty(sql)) {
-                NativeQuery query = session.createNativeQuery( sql )
-                        .addScalar( "VAL", StandardBasicTypes.STRING );
+                NativeQuery query = session.createNativeQuery( sql );
+                if(!sql.contains( "NAME" )) {
+                    query.addScalar( "VAL", StandardBasicTypes.STRING );
+                }
                 if ( sql.contains( ":businessUnit" ) ) {
                     query.setParameter( "businessUnit", buList.get( 0 ) );
                 }
@@ -344,13 +346,28 @@ public class QueryDAO extends BaseDAO {
                 if ( sql.contains( ":securityGroups" ) ) {
                     query.setParameter( "securityGroups", securityGroups );
                 }
-                List<String> queryResponse = query.list();
-                choices = new ArrayList<>();
-                for ( String line : queryResponse ) {
-                    QueryChoiceDTO tmp = new QueryChoiceDTO();
-                    tmp.setId( line );
-                    tmp.setName( "" );
-                    choices.add( tmp );
+                if ( sql.contains( "NAME" ) ) {
+                    List<Object[]> queryResponse = query.list();
+                    choices = new ArrayList<>();
+                    for ( Object[] line : queryResponse ) {
+                        QueryChoiceDTO tmp = new QueryChoiceDTO();
+                        tmp.setId( (String) line[0] );
+                        if((line[1] != null)) {
+                            tmp.setName( (String) line[0] + " - " +  (String) line[1]);
+                        } else {
+                            tmp.setName( "" );
+                        }
+                        choices.add( tmp );
+                    }
+                } else {
+                    List<String> queryResponse = query.list();
+                    choices = new ArrayList<>();
+                    for (String line : queryResponse) {
+                        QueryChoiceDTO tmp = new QueryChoiceDTO();
+                        tmp.setId(line);
+                        tmp.setName("");
+                        choices.add(tmp);
+                    }
                 }
             } else {
                 sql = "SELECT Q_VALUE, DISPLAY_KEY FROM Q_CHOICE WHERE OP_ID = :opid ORDER BY Q_ORDER";
