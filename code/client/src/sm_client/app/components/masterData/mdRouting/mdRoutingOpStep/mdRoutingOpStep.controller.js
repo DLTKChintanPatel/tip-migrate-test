@@ -1,4 +1,4 @@
-// LINT_TAG 53038973BA643BE03A20D8C78190B285B768D66CAA39222CF380021C3B33BCEF
+// LINT_TAG D44E99C64F3B406A0D4729AD74E5A44F6D3BFAEC5972EFB3CC03094F14761823
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -433,7 +433,9 @@ class mdRoutingOpStepController extends mdRoutingController {
                 if ( col.dataField === 'operationCode' ) {
                     col.cellTemplate = (container, options) => {
                         container.append(`${options.data.operationCode}`);
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.$scope));
+                        if (!this.domain.screenIsViewOnly && !this.domain.isRouteReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.$scope));
+                        }
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
@@ -454,9 +456,11 @@ class mdRoutingOpStepController extends mdRoutingController {
                                 }
                             });
                         let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
-                        template += `</i>`;
+                        if (!this.domain.screenIsViewOnly && !this.domain.isRouteReadOnly) {
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                                style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                        }
                         cellElement.append(self.$compile(template)(self.$scope));
                     };
                 }
@@ -467,7 +471,9 @@ class mdRoutingOpStepController extends mdRoutingController {
                         } else {
                             container.append(`${""} `);
                         }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDepartmentFind(${options.rowIndex})"></i>`)(self.$scope));
+                        if (!this.domain.screenIsViewOnly && !this.domain.isRouteReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDepartmentFind(${options.rowIndex})"></i>`)(self.$scope));
+                        }
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
@@ -487,9 +493,11 @@ class mdRoutingOpStepController extends mdRoutingController {
                                 }
                             });
                         let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDepartmentFind(${options.rowIndex})">`;
-                        template += `</i>`;
+                        if (!this.domain.screenIsViewOnly && !this.domain.isRouteReadOnly) {
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+                                style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDepartmentFind(${options.rowIndex})">`;
+                            template += `</i>`;
+                        }
                         cellElement.append(self.$compile(template)(self.$scope));
                     };
                 }
@@ -500,7 +508,9 @@ class mdRoutingOpStepController extends mdRoutingController {
                         } else {
                             container.append(`${""} `);
                         }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.workCenterFind(${options.rowIndex})"></i>`)(self.$scope));
+                        if (!this.domain.screenIsViewOnly && !this.domain.isRouteReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.workCenterFind(${options.rowIndex})"></i>`)(self.$scope));
+                        }
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
@@ -520,9 +530,11 @@ class mdRoutingOpStepController extends mdRoutingController {
                                 }
                             });
                         let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.rowIndex})">`;
-                        template += `</i>`;
+                        if (!this.domain.screenIsViewOnly && !this.domain.isRouteReadOnly) {
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                                style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.rowIndex})">`;
+                            template += `</i>`;
+                        }
                         cellElement.append(self.$compile(template)(self.$scope));
                     };
                 }
