@@ -1,4 +1,4 @@
-// LINT_TAG 34527619FB4B13650A2782E0FA566A6A3ECEFE0539AF29FD0D344C2319E48F12
+// LINT_TAG A2D93EF9369E1B426DC5AE514D7E66568DC7587C5FAA81A4CE89E4A295495CD5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -373,6 +373,7 @@ class TransferController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
     }
 
+    // Finding the first accessible shop floor menu item to redirect
     findAndSetSFELoadURL(list) {
         if (list) {
             list.forEach(item => {

@@ -1,4 +1,4 @@
-// LINT_TAG E8723086461F969DC6C8E6E76AFFF3909C59D6C6C31DEBE9C5A64980FF54671C
+// LINT_TAG 8AB247A60C493B626E0AB9EB3BAFE386ECFF11A3844881AE7645823D6B33769A
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5519,6 +5519,8 @@ class AppController extends ComponentController {
 
 export default AppController;
 
+// We are exporting this method to use it from transfer.controller.js
+// to get Shop Floor Menu Item list in transfer
 export function getSFEMenuList(parentScope) {
     context.userData = parentScope.userData;
     return context.getShopFloorExecution(parentScope.vari[0]);
