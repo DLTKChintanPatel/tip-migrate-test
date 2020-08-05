@@ -1,4 +1,4 @@
-// LINT_TAG 92698F19E6E2DF85A46AE43288802993C21FD712F37D49F0F913EBB9882F00ED
+// LINT_TAG 905A37BB1013A5CAD92535419F1D7A63F6A0B3DE5581A233E330C37B6EF2C44A
 'use strict';
 import $log from 'hlog';
 
@@ -193,9 +193,6 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
             });
         }
     }
-    //, () => {
-
-    //}
 
     createCritFromWizard() {
         getGridInstance(this.specCalCopyWizCurrSelectGridContainer).saveEditData().then(() => {
