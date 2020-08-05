@@ -1,5 +1,5 @@
 
-// LINT_TAG 65E50DBBD2DC54D5CEE44F2D9DB125BF47D5B6C18811815022C9D9868FC78AE5
+// LINT_TAG 53274934030E9A748A6A3BD5776BB489116159168E8AB9B07542162B2F68E34C
 'use strict';
 
 class Enums {
@@ -1362,6 +1362,21 @@ class Enums {
 
         //Record Asset Data Segment
         this.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER = "dataSegmentRecordAssetGroupsGridContainer";
+
+        this.TM_JOB_TYPE_LIST_GRID_CONTAINER = "tmJobTypeListGridContainer";
+        this.TM_JOB_TYPE_LIST_GRID_GENERIC_NAME = "tmJobTypeListGridGenericName";
+        this.TM_PERSONNEL_CLASS_LIST_GRID_CONTAINER = "tmPersonnelClassListGridContainer";
+        this.TM_PERSONNEL_CLASS_LIST_GRID_GENERIC_NAME = "tmPersonnelClassListGridGenericName";
+        this.TM_PERSONNEL_TYPE_LIST_GRID_CONTAINER = "tmPersonnelTypeListGridContainer";
+        this.TM_PERSONNEL_TYPE_LIST_GRID_GENERIC_NAME = "tmPersonnelTypeListGridContainerName";
+        this.TM_SKILL_CLASSIFICATION_LIST_GRID_CONTAINER = "tmSkillClassificationListGridContainer";
+        this.TM_SKILL_CLASSIFICATION_LIST_GRID_GENERIC_NAME = "tmSkillClassificationListGridGenericName";
+        this.TM_SURVEY_FOLLOW_UP_FREQ_LIST_GRID_CONTAINER = "tmSurveyFollowUpFreqListGridContainer";
+        this.TM_SURVEY_FOLLOW_UP_FREQ_LIST_GRID_GENERIC_NAME = "tmSurveyFollowFreqListGridGenericName";
+        this.TM_TRAINING_METHOD_LIST_GRID_CONTAINER = "tmTrainingMethodListGridContainer";
+        this.TM_TRAINING_METHOD_LIST_GRID_GENERIC_NAME = "tmTrainingMethodListGridGenericName";
+        this.TM_ROOM_SETUP_LIST_GRID_CONTAINER = "tmRoomSetupListGridContainer";
+        this.TM_ROOM_SETUP_LIST_GRID_GENERIC_NAME = "tmRoomSetupListGridGenericName";
     }
 }
 

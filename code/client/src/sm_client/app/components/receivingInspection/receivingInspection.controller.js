@@ -1,4 +1,4 @@
-// LINT_TAG 60DE177CAE0259E44D03D3B7E57B7D2D4C7CDCA34A09FB40F71E151F49029970
+// LINT_TAG D90831A830D8A008A5E895F2A10E9864EDAE217276B4FD3585F43D1FBA64F2FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -523,39 +523,41 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     lockRecord ( lockSn ) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   "RI"
-        };
-        return this.dataService.lockRecord(params).then( result => {
-            if (result && result.data && result.data.lockStatus) {
-                if ( result.data.lockStatus.lockedBy == this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                    if (result.data.lockStatus.lockedInOtherSession === 'T') {
-                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                return this.updateRecordLockWithNewSession("RI", lockSn).then(() => {
-                                    return result.data.lockStatus;
-                                });
-                            } else {
-                                this.updateLockStatus(0, true);
-                            }
-                            return result.data.lockStatus;
-                        });
+        if (lockSn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       lockSn,
+                "moduleCode":   "RI"
+            };
+            return this.dataService.lockRecord(params).then( result => {
+                if (result && result.data && result.data.lockStatus) {
+                    if ( result.data.lockStatus.lockedBy == this.userData.loginId) {
+                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                        if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                            return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    return this.updateRecordLockWithNewSession("RI", lockSn).then(() => {
+                                        return result.data.lockStatus;
+                                    });
+                                } else {
+                                    this.updateLockStatus(0, true);
+                                }
+                                return result.data.lockStatus;
+                            });
+                        } else {
+                            this.updateLockStatus(lockSn, false);
+                        }
                     } else {
-                        this.updateLockStatus(lockSn, false);
+                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                        this.updateLockStatus(0, true);
                     }
-                } else {
-                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                    this.updateLockStatus(0, true);
+                    return result.data.lockStatus;
                 }
-                return result.data.lockStatus;
-            }
 
-            return null;
-        });
+                return null;
+            });
+        }
     }
 
     checkRecordLockStatus(lockSn) {

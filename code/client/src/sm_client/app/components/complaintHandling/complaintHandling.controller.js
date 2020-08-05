@@ -1,4 +1,4 @@
-// LINT_TAG 1A452ABDAD2AAB3799FE989CF5CF1069927F62CCE71EF250EAEF182728E93389
+// LINT_TAG FD30C2A1CC35B6AB3EC00B6266412A52D863F0A407CC2E4A5F216CFDAA170EC6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -322,43 +322,45 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     lockCh(chsn) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "chsn":         chsn,
-        };
-        let self = this;
-        return this.dataService.complaintHandlingLock(params).then( result => {
-            $log.info("lockCh result: ", result);
-            if ( result && result.data && result.data.lockStatus ) {
-                self.domain.recordLockStatusMessage = self.generateRecordLockInfoMessage(result.data.lockStatus);
-                if ( result.data && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == self.userData.loginId) {
-                    if (result.data.lockStatus.lockedInOtherSession === 'T') {
-                        return self.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                                return self.updateRecordLockWithNewSession("CH", chsn).then(() => {
+        if (chsn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "chsn":         chsn,
+            };
+            let self = this;
+            return this.dataService.complaintHandlingLock(params).then( result => {
+                $log.info("lockCh result: ", result);
+                if ( result && result.data && result.data.lockStatus ) {
+                    self.domain.recordLockStatusMessage = self.generateRecordLockInfoMessage(result.data.lockStatus);
+                    if ( result.data && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == self.userData.loginId) {
+                        if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                            return self.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    return self.updateRecordLockWithNewSession("CH", chsn).then(() => {
+                                        self.setReassignButton();
+                                        return result.data.lockStatus;
+                                    });
+                                } else {
+                                    self.updateLockStatus(0, true);
                                     self.setReassignButton();
-                                    return result.data.lockStatus;
-                                });
-                            } else {
-                                self.updateLockStatus(0, true);
-                                self.setReassignButton();
-                            }
-                            result.data.lockStatus;
-                        });
+                                }
+                                result.data.lockStatus;
+                            });
+                        } else {
+                            self.updateLockStatus(chsn, false);
+                            self.setReassignButton();
+                        }
                     } else {
-                        self.updateLockStatus(chsn, false);
+                        self.updateLockStatus(0, true);
                         self.setReassignButton();
                     }
-                } else {
-                    self.updateLockStatus(0, true);
-                    self.setReassignButton();
+                    return result.data.lockStatus;
                 }
-                return result.data.lockStatus;
-            }
 
-            return null;
-        });
+                return null;
+            });
+        }
     }
 
     checkRecordLockStatus(chsn) {

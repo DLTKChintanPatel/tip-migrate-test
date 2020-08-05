@@ -1,4 +1,4 @@
-// LINT_TAG 53DE727296D28AEB4DD1FBF6D56EF83133D64A871ED5CF1584119545CEC2BC9
+// LINT_TAG 9024BBBCEF79D737808679983078971AA3CD57C1F64D2465E3D03764838166C9
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -1693,9 +1693,9 @@ class DataSegmentDetailController extends DataSegmentController {
 
     clearAssetInputs() {
         if (this.previousAssetInputType === "assetNumber") {
-            this.assetNumberGroupGrid = this.newRecord ? [] : this.domain.recordAssetGroupsGridData;
+            this.assetNumberGroupGrid = this.domain.recordAssetGroupsGridData;
         } else if (this.previousAssetInputType === "assetFamily") {
-            this.assetFamilyGroupGrid = this.newRecord ? [] : this.domain.recordAssetGroupsGridData;
+            this.assetFamilyGroupGrid = this.domain.recordAssetGroupsGridData;
         }
         this.previousAssetInputType = this.segmentRecord.assetInputType;
         this.domain.recordAssetGroupsGridData = [];
@@ -1745,6 +1745,9 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     setDefaultForRecordAsset() {
+        this.domain.recordAssetGroupsGridData = [];
+        this.assetFamilyGroupGrid = [];
+        this.assetNumberGroupGrid = [];
         this.segmentRecord.assetInputType = 'assetNumber';
         let dataGrid = getGridInstance(this.recordAssetGroupsGridContainer);
         if (dataGrid) {

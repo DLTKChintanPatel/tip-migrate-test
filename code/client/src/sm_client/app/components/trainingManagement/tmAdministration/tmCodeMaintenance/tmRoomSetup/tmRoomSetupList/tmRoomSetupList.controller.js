@@ -1,4 +1,4 @@
-// LINT_TAG 2F976E6E3078FBE3B5D412F34F14D9C09F57D6E00589C44610C1ECDD62DD225
+// LINT_TAG 5ABB113AA3EE4DB0FAB68A5D06DE36384A20158FF031DB17D5BBDE7A811BDFBF
 'use strict';
 import $log from 'hlog';
 import TmRoomSetupController from '../tmRoomSetup.controller';
@@ -18,7 +18,8 @@ class TmRoomSetupListController extends TmRoomSetupController {
         this.tmRoomSetupService = tmroomsetupservice;
         this.domain = tmroomsetupdomain;
 
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.TM_ROOM_SETUP_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.TM_ROOM_SETUP_LIST_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -44,12 +45,13 @@ class TmRoomSetupListController extends TmRoomSetupController {
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         if (this.domain.currentSelectedRecord) {
-            let key = {
-                'roomSetup':    this.domain.currentSelectedRecord.roomSetup,
-                'businessUnit': this.domain.currentSelectedRecord.businessUnit
-            };
-            dataGrid.selectRows(key, false);
-            dataGrid.option('focusedRowIndex', this.domain.currentRecordIndex);
+            // let key = {
+            //     'roomSetup':    this.domain.currentSelectedRecord.roomSetup,
+            //     'businessUnit': this.domain.currentSelectedRecord.businessUnit
+            // };
+            dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+            // dataGrid.selectRows(key, false);
+            // dataGrid.option('focusedRowIndex', this.domain.currentRecordIndex);
         } else {
             dataGrid.selectRows(null, false);
         }
@@ -66,8 +68,8 @@ class TmRoomSetupListController extends TmRoomSetupController {
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.keyExpr = [ 'roomSetup', 'businessUnit' ];
-        gridConfig.focusedRowEnabled = true;
+        // gridConfig.keyExpr = [ 'roomSetup', 'businessUnit' ];
+        // gridConfig.focusedRowEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info('onContentReady', e);
@@ -82,7 +84,7 @@ class TmRoomSetupListController extends TmRoomSetupController {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else {
+                } else if (!filter && !sortOptions) {
                     self.updateGridRow();
                 }
 
@@ -97,6 +99,7 @@ class TmRoomSetupListController extends TmRoomSetupController {
                             $log.info('My filtered datasource', items);
                             self.domain.currentGridResults = items;
                             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                            self.updateGridRow();
                         });
                 }
             }
@@ -105,6 +108,7 @@ class TmRoomSetupListController extends TmRoomSetupController {
             $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
+            // e.component.option('focusedRowIndex', self.domain.currentRecordIndex);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -115,6 +119,8 @@ class TmRoomSetupListController extends TmRoomSetupController {
                 self.domain.currentSelectedRecord = e.data;
             }
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
         return gridConfig;
     }
 
@@ -144,7 +150,7 @@ class TmRoomSetupListController extends TmRoomSetupController {
                 "alignment": 'center',
                 "dataType":  'date',
                 "dataField": 'dateRevised',
-                "format":    'MM/dd/yyyy HH:mm:ss',
+                // "format":    'MM/dd/yyyy HH:mm:ss',
                 "caption":   lang.DATE_REVISED
             }
         ];

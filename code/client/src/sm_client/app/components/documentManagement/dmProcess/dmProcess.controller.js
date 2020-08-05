@@ -1,4 +1,4 @@
-// LINT_TAG 3BD8C4476B39599DA9E327F546D50D513607A37EFBB5CA29A9D791DB4805002F
+// LINT_TAG 4C887BAA5B60392303A968F93ABD8C7CD6A67635FFE36646F039B7FD9F8F8DC3
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1117,6 +1117,8 @@ class dmProcessController extends ComponentController {
             disable = true;
         } else if (this.domain.sName.indexOf('.dmlist') > -1) {
             disable = true;
+        } else if (this.$state.current.name.includes("dmreleaseddocument")) {
+            disable = true;
         } else if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess())  {
             if (this.domain.dmData.dmRecord.dmStatus == "WE") {
                 if (!this.$state.current.name.includes("dmevaluation") || this.domain.dmData.dmRecord.dateCheckedout) { //Disable process when document is checked out
@@ -1149,7 +1151,9 @@ class dmProcessController extends ComponentController {
 
     updateDisable() {
         let disable = false;
-        if (this.domain.lockedByOther) {
+        if (this.$state.current.name.includes("dmreleaseddocument")) {
+            disable = true;
+        } else if (this.domain.lockedByOther) {
             disable = true;
         } else if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess()) {
             if (!this.$state.current.name.includes("dmrelease")) {
@@ -1320,39 +1324,41 @@ class dmProcessController extends ComponentController {
     }
 
     lockDm(lockSn) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   "DM"
-        };
-        return this.dataService.lockRecord(params).then( result => {
-            if (result && result.data && result.data.lockStatus) {
-                if (result.data.lockStatus.lockedBy == this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                    if (result.data.lockStatus.lockedInOtherSession === 'T') {
-                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                return this.updateRecordLockWithNewSession("DM", lockSn).then(() => {
-                                    return result.data.lockStatus;
-                                });
-                            } else {
-                                this.updateLockStatus(0, true);
-                            }
-                            return result.data.lockStatus;
-                        });
+        if (lockSn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       lockSn,
+                "moduleCode":   "DM"
+            };
+            return this.dataService.lockRecord(params).then( result => {
+                if (result && result.data && result.data.lockStatus) {
+                    if (result.data.lockStatus.lockedBy == this.userData.loginId) {
+                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                        if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                            return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    return this.updateRecordLockWithNewSession("DM", lockSn).then(() => {
+                                        return result.data.lockStatus;
+                                    });
+                                } else {
+                                    this.updateLockStatus(0, true);
+                                }
+                                return result.data.lockStatus;
+                            });
+                        } else {
+                            this.updateLockStatus(lockSn, false);
+                        }
                     } else {
-                        this.updateLockStatus(lockSn, false);
+                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                        this.updateLockStatus(0, true);
                     }
-                } else {
-                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                    this.updateLockStatus(0, true);
+                    return result.data.lockStatus;
                 }
-                return result.data.lockStatus;
-            }
 
-            return null;
-        });
+                return null;
+            });
+        }
     }
 
     checkRecordLockStatus(dmsn) {
@@ -1448,6 +1454,9 @@ class dmProcessController extends ComponentController {
             return true;
         }
         if (!this.domain.dmData.dmType || !this.hasTypeEditAccess()) {
+            return true;
+        }
+        if (this.$state.current.name.includes("dmreleaseddocument")) {
             return true;
         }
         //reverse document from status other (WR & WA)
@@ -1625,6 +1634,9 @@ class dmProcessController extends ComponentController {
         if (this.domain.sName.indexOf('.dmlist') > -1) {
             return true;
         }
+        if (this.$state.current.name.includes("dmreleaseddocument")) {
+            return true;
+        }
         if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly) {
             return true;
         }
@@ -1725,9 +1737,13 @@ class dmProcessController extends ComponentController {
         if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly || !this.hasTypeEditAccess()) {
             return true;
         }
+        if (this.$state.current.name.includes("dmreleaseddocument")) {
+            return true;
+        }
         if (this.pwAdmin.allowSubscribeOwnLogin === "T" || this.pwAdmin.allowSubscribeAllLogin === "T") {
             return false;
         }
+
         return true;
     }
 

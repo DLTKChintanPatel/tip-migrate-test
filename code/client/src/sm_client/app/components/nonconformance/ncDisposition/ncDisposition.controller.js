@@ -4148,7 +4148,7 @@ class ncDispositionController extends NonconformanceController {
         if (this.ncSerialClsList && this.ncSerialClsList.length > 0 && this.moveData && this.moveData.length > 0) {
             for (let k = 0; k < this.ncSerialClsList.length; k++) {
                 if ( this.moveDataTransSn.includes(this.ncSerialClsList[k].ncTransactSn)) {
-                    this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL;
+                    this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL_NC_LETTER_CLOUSER;
                     angular.element('#warningMessNcDisp').modal('show');
                     return;
                 }
