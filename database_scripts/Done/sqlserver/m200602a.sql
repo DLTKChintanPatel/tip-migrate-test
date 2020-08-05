@@ -69,9 +69,6 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	UPDATE G_UI_RECORDS_TO_ELEMENTS SET ELEMENT_SPEC_INPUT_TYPE = 'N/A' WHERE ELEMENT_SPEC_INPUT_TYPE IS NULL;
-	UPDATE G_UI_RECORDS_TO_ELEMENTS SET ELEMENT_SPEC_INPUT_VALUE = 'N/A' WHERE ELEMENT_SPEC_INPUT_VALUE IS NULL;
-	
 	set @ex = dbo.columnExists('G_UI_RECORDS_TO_ELEMENTS', 'ELEMENT_SPEC_INPUT_TYPE');
 	if @ex > 0
 	begin
