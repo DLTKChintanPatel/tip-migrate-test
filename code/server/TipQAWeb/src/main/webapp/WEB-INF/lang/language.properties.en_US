@@ -1869,7 +1869,7 @@ AGENT_STATUS=Agent Status
 TIME_CONTROLLED=Time Duration
 WC_OC_DEATH=WC - Attributed Outcome - Death
 SECURITY_ACCESS_TO_GT=Security Access To GT
-FIRST_RECEIPT__FIRST_ARTICLE_RELATION__FROM_SKIP_LOT=First Receipt / First Article Relation \=> from skip lot
+FIRST_RECEIPT__FIRST_ARTICLE_RELATION__FROM_SKIP_LOT=First Receipt / First Article Relation
 RTV_DISPOSITION_QUANTITY=RTV Disposition Quantity
 UNILATERAL_MIN_MAX=Unilateral Min/Max
 SM_SUPPLIER_NAME=Supplier Name

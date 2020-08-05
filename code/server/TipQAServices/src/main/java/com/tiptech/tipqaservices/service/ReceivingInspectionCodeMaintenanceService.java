@@ -298,6 +298,9 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
+
+    @Autowired
+    private RiSetupDAO riSetupDAO;
     
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
@@ -914,7 +917,8 @@ public class ReceivingInspectionCodeMaintenanceService {
             businessUnit = userInfo.getBusinessUnit();
         }
         List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
-        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(req, buList);
+        RiSetup riSetup = riSetupDAO.getSiConfig(req.getBusinessUnit());
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(req, riSetup, buList);
         response.setRiFaiList(riFaiList);
         return response;
     }
