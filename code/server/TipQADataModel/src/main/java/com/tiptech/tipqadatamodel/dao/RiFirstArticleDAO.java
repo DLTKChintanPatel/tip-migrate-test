@@ -182,7 +182,7 @@ public class RiFirstArticleDAO extends BaseDAO {
         return getRiFaiQueryResult(session, req, riSetup, buList);
     }
     
-    public List<RiFirstArticle> getRiFaiQueryResult (Session session, RiFaiRequestDTO req,  RiSetup riSetup, List<String> buList) throws Exception {
+    private List<RiFirstArticle> getRiFaiQueryResult (Session session, RiFaiRequestDTO req,  RiSetup riSetup, List<String> buList) throws Exception {
         Criteria cr = session.createCriteria( RiFirstArticle.class );
         if (req.isIncludeMbu()) {
             cr.add( Restrictions.in( "businessUnit", buList ) );
