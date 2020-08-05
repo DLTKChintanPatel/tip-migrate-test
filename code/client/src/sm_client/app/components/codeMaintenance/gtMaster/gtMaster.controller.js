@@ -1,4 +1,4 @@
-// LINT_TAG 7C9B199204CD5D8D1D89930F69F5281158DF60E2CE462C1C14F3AB8326E7CBF5
+// LINT_TAG C4E1E2CE6217EFD8B0978EC9A2B89BB8C8B05CB4A4BFB537D126705B08D639AA
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -662,30 +662,32 @@ class GTMasterController extends CodeMaintenanceController {
     }
 
     lockGtMaster(toolNum) {
-        if (this.domain.lockedToolNum != toolNum || this.domain.lockedByOther) {
-            let params = {
-                "loginId":      this.userData.loginId,
-                "lockValue":    toolNum,
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.lockGtMaster(params).then( result => {
-                if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
-                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                    if (result.data.lockStatus.lockedInOtherSession === 'T') {
-                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                return this.updateRecordLockWithNewSession("GT", toolNum);
-                            } else {
-                                this.updateLockStatus(0, true);
-                            }
-                        });
+        if (toolNum) {
+            if (this.domain.lockedToolNum != toolNum || this.domain.lockedByOther) {
+                let params = {
+                    "loginId":      this.userData.loginId,
+                    "lockValue":    toolNum,
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.dataService.lockGtMaster(params).then( result => {
+                    if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
+                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                        if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                            return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    return this.updateRecordLockWithNewSession("GT", toolNum);
+                                } else {
+                                    this.updateLockStatus(0, true);
+                                }
+                            });
+                        } else {
+                            this.updateLockStatus(toolNum, false);
+                        }
                     } else {
-                        this.updateLockStatus(toolNum, false);
+                        this.updateLockStatus(0, true);
                     }
-                } else {
-                    this.updateLockStatus(0, true);
-                }
-            });
+                });
+            }
         }
     }
 
