@@ -3482,10 +3482,12 @@ public class ReceivingInspectionService {
         }
 
         String message = "";
-        Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false);
-        if(fails.size() > 0) {
-            String tempMessage = new ObjectMapper().writeValueAsString(fails);
-            message = tempMessage.trim();
+        if (!dto.isValidationNotRequired()) {
+            Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false);
+            if(fails.size() > 0) {
+                String tempMessage = new ObjectMapper().writeValueAsString(fails);
+                message = tempMessage.trim();
+            }
         }
 
         if(message.length() == 0) {
