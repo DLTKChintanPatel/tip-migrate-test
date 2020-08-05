@@ -1,4 +1,4 @@
-// LINT_TAG 387EA89AFB62D81C1C30F1A7C39C135562719E076CD6CCF7C3251A836EFBCCF9
+// LINT_TAG 3CAB0F7AE3B902FBB08BDE9FDC12056D59815B2C87E0D4D4E344C98227B7D0BB
 'use strict';
 import $log from 'hlog';
 import TmSurveyFollowUpFreqController from '../tmSurveyFollowUpFreq.controller';
@@ -18,7 +18,8 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
         this.tmSurveyFollowUpFreqService = tmsurveyfollowupfreqservice;
         this.domain = tmsurveyfollowupfreqdomain;
 
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.TM_SURVEY_FOLLOW_UP_FREQ_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.TM_SURVEY_FOLLOW_UP_FREQ_LIST_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -44,12 +45,13 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         if (this.domain.currentSelectedRecord) {
-            let key = {
-                'surveyFreq':   this.domain.currentSelectedRecord.surveyFreq,
-                'businessUnit': this.domain.currentSelectedRecord.businessUnit
-            };
-            dataGrid.selectRows(key, false);
-            dataGrid.option('focusedRowIndex', this.domain.currentRecordIndex);
+            // let key = {
+            //     'surveyFreq':   this.domain.currentSelectedRecord.surveyFreq,
+            //     'businessUnit': this.domain.currentSelectedRecord.businessUnit
+            // };
+            dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+            // dataGrid.selectRows(key, false);
+            // dataGrid.option('focusedRowIndex', this.domain.currentRecordIndex);
         } else {
             dataGrid.selectRows(null, false);
         }
@@ -66,8 +68,8 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.keyExpr = [ 'surveyFreq', 'businessUnit' ];
-        gridConfig.focusedRowEnabled = true;
+        // gridConfig.keyExpr = [ 'surveyFreq', 'businessUnit' ];
+        // gridConfig.focusedRowEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info('onContentReady', e);
@@ -82,7 +84,7 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else {
+                } else if (!filter && !sortOptions) {
                     self.updateGridRow();
                 }
 
@@ -97,6 +99,7 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
                             $log.info('My filtered datasource', items);
                             self.domain.currentGridResults = items;
                             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                            self.updateGridRow();
                         });
                 }
             }
@@ -105,6 +108,7 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
             $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
+            // e.component.option('focusedRowIndex', self.domain.currentRecordIndex);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -115,6 +119,8 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
                 self.domain.currentSelectedRecord = e.data;
             }
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
         return gridConfig;
     }
 

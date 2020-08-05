@@ -1,4 +1,9 @@
 <div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{ vm.vari[0].CH_LISTING_REPORT}}</h4>
+        </div>
+    </div>
     <div class="row pull-right">
         <button class="btn" title="{{vm.vari[0].CLEAR}}" ng-click="vm.setupReport()">{{vm.vari[0].CLEAR}}</button>
         <button class="btn" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
@@ -17,7 +22,13 @@
         <div class="col-md-4 col-sm-6 col-xs-12 form-group has-feedback">
             <div class="col-md-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_CREATED}}</label>
-                <input id="from" type="date" class="form-control" ng-model="vm.fromDate" name="none" autocomplete="off"><span>&nbsp;&nbsp;&mdash;&mdash;&nbsp;&nbsp;</span>
+            </div>
+            <div class="col-md-6">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_FROM}}">{{vm.vari[0].DATE_FROM}}</label>
+                <input id="from" type="date" class="form-control" ng-model="vm.fromDate" name="none" autocomplete="off">
+            </div>
+            <div class="col-md-6">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_TO}}">{{vm.vari[0].DATE_TO}}</label>
                 <input id="to" type="date" class="form-control" ng-model="vm.toDate" name="none" autocomplete="off">
             </div>
         </div>

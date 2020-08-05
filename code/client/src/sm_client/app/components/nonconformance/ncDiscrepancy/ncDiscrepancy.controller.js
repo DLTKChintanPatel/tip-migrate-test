@@ -2192,7 +2192,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     canDeleteLetter () {
-        return this.canEditThisStatus && this.scope.currentNumber > -1 && !this.hasDependency;
+        return this.canEditThisStatus && this.scope.currentNumber > -1;
     }
 
     addLine () {
@@ -2980,7 +2980,23 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     moveAssignToTrace () {
+        this.getTransSn(this.moveData);
+        if (this.ncSerialDispList && this.ncSerialDispList.length > 0 && this.moveData && this.moveData.length > 0) {
+            for (let k = 0; k < this.ncSerialDispList.length; k++) {
+                if ( this.moveDataTransSn.includes(this.ncSerialDispList[k].ncTransactSn)) {
+                    this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL_NC_LETTER;
+                    angular.element('#warningMessNcDiscrep').modal('show');
+                    return;
+                }
+            }
+        }
         this.deleteNcSerialCreate( this.moveData );
+    }
+
+    getTransSn(selectedRowData) {
+        this.moveDataTransSn = selectedRowData ? selectedRowData.map(function (snElement) {
+            return snElement.ncTransactSn;
+        }) : [];
     }
 
     loadAllocateDeallocateTrace ( ncSerialMasterListBasedOnLetterForTrace ) {
@@ -3041,6 +3057,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         if ( data.ncSerialMasterList || data.ncSerialMasterForUnassigned ) {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                             self.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
+                            self.ncSerialDispList = data.ncSerialDispList;
                             this.autoAssignSerial = false;
                             if ( notUpdateViews ) {
                                 self.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session
