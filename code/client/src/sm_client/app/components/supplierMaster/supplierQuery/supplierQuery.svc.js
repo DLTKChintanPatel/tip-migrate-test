@@ -1,4 +1,4 @@
-// LINT_TAG 136B03B85DEEA4B994070C559331D6BDCC1F3B4C3497A9F5068F59AE8C338D67
+// LINT_TAG F5EFB7555600B96C6CC2585AD25EC3E1B83E13ED4EB99332C6CFCC244130B9F9
 'use strict';
 import $log from 'hlog';
 
@@ -103,6 +103,26 @@ class supplierQueryService {
                 "alignment": 'center',
                 "dataField": 'quality12Month',
                 "caption":   lang.QUALITY_12_MONTH
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'delivery1Month',
+                "caption":   lang.DELIVERY_1_MONTH
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'delivery3Month',
+                "caption":   lang.DELIVERY_3_MONTH
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'delivery6Month',
+                "caption":   lang.DELIVERY_6_MONTH
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'delivery12Month',
+                "caption":   lang.DELIVERY_12_MONTH
             },
             {
                 "alignment": 'center',
