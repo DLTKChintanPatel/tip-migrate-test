@@ -10242,4 +10242,4 @@ CH_LETTER_REPORT = CH Letter Report
 CH_LISTING_REPORT = CH Listing Report
 CH_TO_CA_RELATION_REPORT = CH to CA Relation Report
 CH_TO_NC_RELATION_REPORT = CH to NC Relation Report
-
+REVIEW_CORRECT_COMPLAINT_QUANTITY_DISCREPANCIES = Please review and correct quantity discrepancies. The total Complaint Quantity must be used on at least one Complaint Letter or across multiple Complaint Letters.
