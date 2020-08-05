@@ -1,4 +1,4 @@
-// LINT_TAG 19B3AAA66CD74640229724EE052BDEC3688E1180C46E5D7C52612E92D91E7223
+// LINT_TAG F8BF9BFE6ACF5EBCD32859436919AE317462AD88BD6B20AB7D65AA5AE16DF8A7
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1946,7 +1946,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     // Other modals
 
     openAddOrRemoveSerialModal() {
-        if (this.isTraceable() && this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
+        if (this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
             this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             angular.element('#warningMessRiIdent').modal('show');
         } else {
@@ -1997,7 +1997,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     openRITraceabilityModal() {
-        if (this.isTraceable() && this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
+        if (this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
             this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             angular.element('#warningMessRiIdent').modal('show');
         } else {

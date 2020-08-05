@@ -1,4 +1,4 @@
-// LINT_TAG 4322D95743016C465C677E6B707BA3C3999428F844EFB7DA4A4D70A99A931A02
+// LINT_TAG 5066202CFAB7B5FD88E6AC24370FFB41492BEBE851E2B77802F77F01063F75A2
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -490,7 +490,7 @@ class TraceableResultController extends RIResultController {
             totQty += rows[i].qtySn;
         }
         let qtyStocked = (this.domain.modifiedRiIdentRec.riRecord.qtyStocked == null) ? 0 : this.domain.modifiedRiIdentRec.riRecord.qtyStocked;
-        if ((this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - totQty) < qtyStocked) {
+        if (qtyStocked > 0 && (this.domain.modifiedRiIdentRec.riRecord.qtyAccepted - totQty) < qtyStocked) {
             this.showWarningMessages("QUNATITY_ACCEPTED_MUST_BE_GREATER_THEN_OR_EQUAL_TO_STOCKED_QUANTITIES");
             return false;
         }
