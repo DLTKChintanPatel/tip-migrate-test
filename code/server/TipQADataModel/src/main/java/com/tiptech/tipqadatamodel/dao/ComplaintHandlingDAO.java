@@ -1,4 +1,4 @@
-// LINT_TAG BB11B5FF8E10B2BEB94DB88AA66250E48A3EE2A46810A9AA3A918BC9EEC5CC57
+// LINT_TAG D306386C5AF4878A499A9FEF21018B366742322E6B16FDF0BFB46291FD835048
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.dto.ChListingResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessListResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
+import com.tiptech.tipqadatamodel.dto.ChProductDTO;
 import com.tiptech.tipqadatamodel.dto.ChToCAResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChToNcResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeToApprovalGroupDTO;
@@ -163,7 +164,6 @@ public class ComplaintHandlingDAO extends BaseDAO {
         List<ChProduct> chProducts = session.createQuery(criteria).getResultList();
         return chProducts;
     }
-
 
     public List<ChProductStd> getChProductsStandard(long chsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
@@ -365,6 +365,34 @@ public class ComplaintHandlingDAO extends BaseDAO {
             session.close();
             throw e;
         }
+    }
+
+    public List<ChAging> reportActionHistory(long chsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChAging> criteria = builder.createQuery(ChAging.class);
+        Root<ChAging> root = criteria.from(ChAging.class);
+        criteria.select(root).where(builder.equal(root.get("chsn"), chsn),
+                builder.equal(root.get("businessUnit"), businessUnit));
+        criteria.orderBy(builder.asc(root.get("actionDate")));
+        List<ChAging> actionHistory = session.createQuery(criteria).getResultList();
+
+        for (ChAging rec : actionHistory) {
+            if (rec.getDelayMin() != null) {
+                long hours = rec.getDelayMin() / 60;
+                long min = rec.getDelayMin() % 60;
+                StringBuilder delay = new StringBuilder();
+                delay.append(Long.toString(hours));
+                delay.append(" Hrs, ");
+                delay.append(Long.toString(min));
+                delay.append(" Mins");
+                rec.setDelayText(delay.toString());
+            } else {
+                rec.setDelayText("0 Hrs, 0 Mins");
+            }
+        }
+
+        return actionHistory;
     }
 
     public List<ChAging> getActionHistory(long chsn, String businessUnit) {
@@ -919,13 +947,27 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return record;
     }
 
-    public List<ChSerialProduct> getChSerialProduct(long chsn, String aBusinessUnit) {
+    public List<ChSerialProduct> getChSerialProduct(long chsn, String busUnit) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(ChSerialProduct.class);
-        cr.add(Restrictions.eq("chsn", chsn));
-        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
-        List<ChSerialProduct> records = cr.list();
-        return records;
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChSerialProduct> criteria = builder.createQuery(ChSerialProduct.class);
+        Root<ChSerialProduct> root = criteria.from(ChSerialProduct.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("chsn"), chsn));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.select(root).orderBy(
+                builder.asc(root.get("chLetter")),
+                builder.asc(root.get("sn"))
+        );
+
+        List<ChSerialProduct> rlist = session.createQuery(criteria).getResultList();
+
+        return rlist;
     }
 
     public List<ChSerialMaster> getChSerialMasterFromChSerialProduct(long chsn, String aLetter, String businessUnit,
@@ -960,6 +1002,29 @@ public class ComplaintHandlingDAO extends BaseDAO {
         }
         List<ChSerialEvaluation> chSerialEvaluationList = cr.list();
         return chSerialEvaluationList;
+    }
+
+    public List<ChSerialEvaluation> getChSerialEvaluation(long chsn, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<ChSerialEvaluation> criteria = builder.createQuery(ChSerialEvaluation.class);
+        Root<ChSerialEvaluation> root = criteria.from(ChSerialEvaluation.class);
+
+        final List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        predicates.add(builder.equal(root.get("chsn"), chsn));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        criteria.select(root).orderBy(
+                builder.asc(root.get("chLetter")),
+                builder.asc(root.get("sn"))
+        );
+
+        List<ChSerialEvaluation> rlist = session.createQuery(criteria).getResultList();
+
+        return rlist;
     }
 
     public void saveChSerialProduct(ChSerialProduct traceableElement) throws IllegalAccessException, InvocationTargetException {
@@ -2839,6 +2904,132 @@ public class ComplaintHandlingDAO extends BaseDAO {
             Pair<String,String> pair = new Pair<>(chType, rptType);
             response.add(pair);
         }
+
+        return response;
+    }
+
+    private List<ChProductDTO> convertToChProductDTO(List<Object[]> queryResponse) {
+
+        List<ChProductDTO> response = new ArrayList<>();
+
+        if (queryResponse != null && !queryResponse.isEmpty()) {
+            for (Object[] item : queryResponse) {
+                ChProductDTO dto = new ChProductDTO();
+                int i = 0;
+
+                dto.setChProductPk(((BigDecimal) item[i++]).longValue());
+                dto.setChsn(((BigDecimal) item[i++]).longValue());
+                dto.setChLetter((String) item[i++]);
+                dto.setLineQty((BigDecimal) item[i++]);
+                dto.setWorkOrder((String) item[i++]);
+                dto.setPartNumber((String) item[i++]);
+                dto.setPartDescription((String) item[i++]);
+                dto.setDeviceType((String) item[i++]);
+                if (item[i] != null) {
+                    dto.setCasn(((BigDecimal) item[i]).longValue());
+                }
+                i++;
+                dto.setCanumber((String) item[i++]);
+                dto.setCaStatus((String) item[i++]);
+                dto.setManufactureSite((String) item[i++]);
+                dto.setLocateCode((String) item[i++]);
+                dto.setWorkSupervisor((String) item[i++]);
+                dto.setProductModelNum((String) item[i++]);
+                dto.setLotNumber((String) item[i++]);
+                dto.setSerialNum((String) item[i++]);
+                dto.setOther((String) item[i++]);
+                dto.setSupplierPartNumber((String) item[i++]);
+                dto.setMfgPartNumber((String) item[i++]);
+                dto.setContract((String) item[i++]);
+                dto.setProject((String) item[i++]);
+                dto.setReturnAuthNumber((String) item[i++]);
+                dto.setToBeReturned((String) item[i++]);
+                dto.setDateExpectReturn((Date) item[i++]);
+                dto.setDateActualReturn((Date) item[i++]);
+                dto.setOrgSalesOrderNumber((String) item[i++]);
+                dto.setOrgSalesLineItemNumber((String) item[i++]);
+                dto.setInvoiceDocNumber((String) item[i++]);
+                dto.setCustomerQarNumber((String) item[i++]);
+                if (item[i] != null) {
+                    dto.setValue(((BigDecimal) item[i]).longValue());
+                }
+                i++;
+                if (item[i] != null) {
+                    dto.setQuantityShipped(((BigDecimal) item[i]).longValue());
+                }
+                i++;
+                dto.setRevision(((BigDecimal) item[i++]).longValue());
+                dto.setWhoModified((String) item[i++]);
+                dto.setDateModified((Date) item[i++]);
+                if (item[i] != null) {
+                    dto.setProductMtsn(((BigDecimal) item[i]).longValue());
+                }
+                i++;
+
+                response.add(dto);
+            }
+        }
+        return response;
+    }
+
+    public List<ChProductDTO> getChProductReportData(Session session, long chsn, String busUnit, List<String> buList) {
+        StringBuilder sql = new StringBuilder(256);
+        sql.append("SELECT CH_PRODUCT.CH_PRODUCT_PK, \n");
+        sql.append("CH_PRODUCT.CHSN, \n");
+        sql.append("CH_PRODUCT.CH_LETTER, \n");
+        sql.append("CH_PRODUCT.LINE_QTY, \n");
+        sql.append("CH_PRODUCT.WORK_ORDER, \n");
+        sql.append("CH_PRODUCT.PART_NUMBER, \n");
+        sql.append("ITEM_MASTER.PART_DESC, \n");
+        sql.append("CH_PRODUCT.DEVICE_TYPE, \n");
+        sql.append("CH_PRODUCT.CASN, \n");
+        sql.append("CORRECT.CANUMBER, \n");
+        sql.append("CORRECT.CA_STATUS, \n");
+        sql.append("CH_PRODUCT.MANUFACTURE_SITE, \n");
+        sql.append("CH_PRODUCT.LOCATE_CODE, \n");
+        sql.append("CH_PRODUCT.WORK_SUPERVISOR, \n");
+        sql.append("CH_PRODUCT.PRODUCT_MODEL_NUM, \n");
+        sql.append("CH_PRODUCT.LOT_NUMBER, \n");
+        sql.append("CH_PRODUCT.SERIAL_NUMBER, \n");
+        sql.append("CH_PRODUCT.OTHER, \n");
+        sql.append("CH_PRODUCT.SUPPLIER_PART_NUMBER, \n");
+        sql.append("CH_PRODUCT.MFG_PART_NUMBER, \n");
+        sql.append("CH_PRODUCT_STD.CONTRACT, \n");
+        sql.append("CH_PRODUCT_STD.PROJECT, \n");
+        sql.append("CH_PRODUCT_STD.RETURN_AUTH_NUMBER, \n");
+        sql.append("CH_PRODUCT.TO_BE_RETURNED, \n");
+        sql.append("CH_PRODUCT.DATE_EXPECT_RETURN, \n");
+        sql.append("CH_PRODUCT.DATE_ACTUAL_RETURN, \n");
+        sql.append("CH_PRODUCT_STD.ORG_SALES_ORDER_NUMBER, \n");
+        sql.append("CH_PRODUCT_STD.ORG_SALES_LINE_ITEM_NUMBER, \n");
+        sql.append("CH_PRODUCT_STD.INVOICE_DOC_NUMBER, \n");
+        sql.append("CH_PRODUCT_STD.CUSTOMER_QAR_NUMBER, \n");
+        sql.append("CH_PRODUCT_STD.VALUE, \n");
+        sql.append("CH_PRODUCT_STD.QUANTITY_SHIPPED, \n");
+        sql.append("CH_PRODUCT.REVISION, \n");
+        sql.append("CH_PRODUCT.WHO_MODIFIED, \n");
+        sql.append("CH_PRODUCT.DATE_MODIFIED, \n");
+        sql.append("CH_PRODUCT.PRODUCT_MTSN \n");
+        sql.append("FROM CH_PRODUCT \n");
+        sql.append("LEFT JOIN CH_PRODUCT_STD ON CH_PRODUCT_STD.CHSN = CH_PRODUCT.CHSN AND CH_PRODUCT_STD.CH_LETTER = CH_PRODUCT.CH_LETTER ");
+        sql.append(" AND CH_PRODUCT_STD.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = CH_PRODUCT.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("LEFT JOIN CORRECT ON CORRECT.CASN = CH_PRODUCT.CASN AND CORRECT.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT \n");
+        sql.append("WHERE CH_PRODUCT.BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND CH_PRODUCT.CHSN = :chsn \n");
+        sql.append("ORDER BY CH_LETTER_ORD, CH_LETTER \n");
+
+        logger.debug(sql.toString());
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("chsn", chsn);
+        query.setParameter("busUnit", busUnit);
+        query.setParameterList("buList", buList);
+
+        List<Object[]> queryResponse = query.list();
+
+        List<ChProductDTO> response = convertToChProductDTO(queryResponse);
 
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 6292D0DBF91318E3088D2284561505E58A509F5346FF193C996578D74C9BC65E
+// LINT_TAG 7EA215C22716AD526C410CB2DF9CFB79512A9EB7381D833A5BA45639C0FAD894
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1163,7 +1163,9 @@ public class GtMasterDAO extends BaseDAO {
         if(!assetFamilyList.isEmpty() && assetFamilyList.size() > 1) {
             conditions.add(new QueryCondition(ConditionType.IN, "toolFamily", assetFamilyList));
         }
-        conditions.add(new QueryCondition(ConditionType.IN, "gtStatusCode", req.getStatusList()));
+        if(req.getStatusList() != null && req.getStatusList().size() > 0) {
+            conditions.add(new QueryCondition(ConditionType.IN, "gtStatusCode", req.getStatusList()));
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "toolNum"));

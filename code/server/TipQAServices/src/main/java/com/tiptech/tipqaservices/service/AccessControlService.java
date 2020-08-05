@@ -1,4 +1,4 @@
-// LINT_TAG 328DD13FB756B3CFC953CDA6A3BDDBB179819A36C5C942013670D99A90391212
+// LINT_TAG 602880978B72585EFD468B1093CB115592B9555BD3BE345DA31C5B1A64CE0D02
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -452,9 +452,11 @@ public class AccessControlService {
             
             if(isValid && !isNull(acIdsDTO)){
                 if(!isNullorEmpty(acIdsDTO.getPersonnelId()) && ((!isNull(acIdsDTO) && acIdsDTO.getAcIdsPk() == 0) || !acIdsDTO.getPersonnelId().equals(existingAcIds.getPersonnelId()))){  //NOPMD
-                    PersonnelIdFindFormResponseListDTO personnelListValid = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitList, null, null, acIdsDTO.getPersonnelId(), null, null, null, null, null, null, null, null);
+                    PersonnelIdFindFormResponseListDTO personnelListValid = tmPersonnelDAO.getTmPersonnelRecordList(
+                            businessUnitList, null, null, acIdsDTO.getPersonnelId(), null, null, null, null, null, null, null, null, null);
                     if(!isNull(personnelListValid.getPersonnelIdList()) && personnelListValid.getPersonnelIdList().size() > 0){
-                        personnelListWithLoginId = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitList, "DO_NOT_CARE", acIdsDTO.getLoginid(), null, null, null, null, null, null, null, null, null);
+                        personnelListWithLoginId = tmPersonnelDAO.getTmPersonnelRecordList(
+                                businessUnitList, "DO_NOT_CARE", acIdsDTO.getLoginid(), null, null, null, null, null, null, null, null, null, null);
                         if(isNull(request.getIsPersonnelIdRecordModified()) || !request.getIsPersonnelIdRecordModified()){
                             if(!isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0 && ( isNullorEmpty(personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId()) || !personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId().equals(acIdsDTO.getPersonnelId()))){  //NOPMD
                                 isValid = false;

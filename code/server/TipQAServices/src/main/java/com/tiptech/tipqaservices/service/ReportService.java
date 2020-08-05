@@ -1,4 +1,4 @@
-// LINT_TAG A0172F0ACCA412FBD3F51B8F26FC927C93DB6D2763406A695503984E9C6ED6C5
+// LINT_TAG BF240CBDE9446FF90751BFDEC2EF6013C06619A3664CE66AD81EF3C6338EC6CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,6 +39,7 @@ import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
 import net.sf.jasperreports.export.SimplePdfExporterConfiguration;
 import net.sf.jasperreports.export.SimpleXlsReportConfiguration;
 import org.apache.commons.io.FileUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -58,6 +59,8 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -66,11 +69,12 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
-import java.util.Enumeration;
-import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Properties;
+import java.util.Set;
+import java.util.function.BiConsumer;
 import java.util.stream.Collectors;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -179,7 +183,7 @@ public class ReportService {
             for (LayoutItemDTO item : itemList) {
                 String fkey = item.getValueByKey("id");
                 try {
-                    long fkeyVal = Long.valueOf(fkey);
+                    long fkeyVal = Long.parseLong(fkey);
                     for ( UiElemRecDTO cust : custRec) {
                         if (cust.getElementId() == fkeyVal) {
                             UiElemRecDTO newRec = (UiElemRecDTO) deepCopy.deepCopy(cust, UiElemRecDTO.class);
@@ -195,7 +199,55 @@ public class ReportService {
         return result;
     }
 
-    public void createLabelValuePairForReport(List<LabelValuePairDTO> objectToFill, Object objectToPrint, LayoutObjectDTO layoutObject, String viewName, Map<String,String> identMap) throws IllegalAccessException {
+    public void createLabelValuePairForReport(List<LabelValuePairDTO> objectToFill, Object objectToPrint, LayoutObjectDTO layoutObject, Map<String,String> identMap, String excludeView) {
+        DateFormat dateFormat = new SimpleDateFormat("M/d/yyyy h:mm:ss a");
+
+        List<Field> allFields = getAllFields(new ArrayList<>(), objectToPrint.getClass());
+
+        List<String> excludeKey = null;
+        if (layoutObject != null && StringUtils.isNotEmpty(excludeView)) {
+            LayoutViewDTO exView = layoutObject.getLayoutViewByName(excludeView);
+            if (exView != null) {
+                excludeKey = getLayoutViewId(exView);
+            }
+        }
+        if (excludeKey == null) {
+            excludeKey = new ArrayList<>();
+        }
+
+        List<String> finalExcludeKey = excludeKey;
+        BiConsumer<String,String> fillItems = (key, label) -> {
+            if ( !finalExcludeKey.contains(key) ) {
+                List<Field> fields = allFields.stream().filter(f -> f.getName().equals(key)).collect(Collectors.toList());
+                if (!fields.isEmpty()) {
+                    Field field = fields.get(0);
+                    field.setAccessible(true);
+
+                    Object fieldValueObject = null;
+                    try {
+                        fieldValueObject = field.get(objectToPrint);
+                    } catch (IllegalAccessException e) {
+                        System.err.println("Failed on " + field.getName());
+                        e.printStackTrace();
+                    }
+                    String value = null;
+                    if (fieldValueObject != null) {
+                        if(fieldValueObject instanceof Date){
+                            value = dateFormat.format(fieldValueObject);
+                        } else {
+                            value = fieldValueObject.toString();
+                        }
+                    }
+                    objectToFill.add(new LabelValuePairDTO(label, value));
+                    field.setAccessible(false);
+                }
+            }
+        };
+
+        identMap.forEach(fillItems);
+    }
+
+    public void createLabelValuePairForReport(List<LabelValuePairDTO> objectToFill, Object objectToPrint, LayoutObjectDTO layoutObject, String viewName, Map<String,String> identMap, String excludeView) throws IllegalAccessException {
         Object fieldValueObject;
 
         DateFormat dateFormat = new SimpleDateFormat("M/d/yyyy");
@@ -205,6 +257,10 @@ public class ReportService {
         for (LayoutViewDTO view : layoutObject.getViews()) {
             if (viewName != null && !view.getName().equals(viewName)) {
                 // getting only a particular view, and this view wasn't it.
+                continue;
+            }
+            if (excludeView != null && view.getName().equals(excludeView)) {
+                // this would be the admin drawer, so we don't want these items
                 continue;
             }
             List<LayoutItemDTO> itemList = view.getItems();
@@ -257,26 +313,53 @@ public class ReportService {
         return fields;
     }
     
-     public Map<String, String> getLabelsForReport(String filePath) throws FileNotFoundException, IOException{ 
-        File file = new File(filePath);
-        Properties properties;
-        FileInputStream fileInput = new FileInputStream(file);
-        properties = new Properties();
-        properties.load(fileInput);
-        HashMap<String, String> propertyHasMap = new HashMap<String, String>();
-        try {    
-            Enumeration enuKeys = properties.keys();
-            while (enuKeys.hasMoreElements()) {
-                 String key = (String) enuKeys.nextElement();
-                 String value = properties.getProperty(key);
-                 propertyHasMap.put(key, value);
-            }                
-            return propertyHasMap;
-        } catch (Throwable e) {
-            System.out.println(e.getMessage());
-            return propertyHasMap;
+    public Map<String,String> getLabelsForReport(String filePath) throws FileNotFoundException, IOException {
+        Path path = Paths.get(filePath);
+        List<String> lines = Files.readAllLines(path);
+
+        Map<String,String> propertyMap = new LinkedHashMap<>();
+
+        for (String line : lines) {
+            if (line.trim().length() == 0) {
+                continue;
+            }
+            // strip comments
+            int hsh = line.indexOf('#');
+            if (hsh > -1) {
+                line = line.substring(0, hsh).trim();
+            }
+            // content?
+            int eq = line.indexOf('=');
+            if (eq < 0) {
+                continue;
+            }
+
+            String key = line.substring(0, eq).trim();
+            String val = line.substring(eq + 1).trim();
+            if (key.length() > 0) {
+                propertyMap.put(key, val);
+            }
         }
-   }
+
+        return propertyMap;
+    }
+
+    public Map<String,String> getLabels(Map<String,String> allProps, String prefix) {
+        Map<String,String> result = new LinkedHashMap<>();
+
+        BiConsumer<String, String> biConsumer = (x, y) -> {
+            if (x.startsWith(prefix)) {
+                int idx = x.lastIndexOf('.');
+                if (idx >= 0) {
+                    String newKey = x.substring(idx + 1);
+                    result.put(newKey, y);
+                }
+            }
+        };
+
+        allProps.forEach(biConsumer);
+        return result;
+    }
      
     public List<String> getAttachmentFileNameList(long attachmentGrp, String businessUnit, String rStatus, String moduleType) throws SQLException{
         List<String> attachmentFileNameList = new ArrayList<>();
@@ -613,5 +696,49 @@ public class ReportService {
 
             }
         }
+    }
+
+    public List<String> getLayoutViewId(LayoutViewDTO viewDto) {
+        List<String> idList = new ArrayList<>();
+        if (viewDto != null) {
+            for (LayoutItemDTO item : viewDto.getItems()) {
+                String fkey = item.getValueByKey("id");
+                idList.add(fkey);
+            }
+        }
+        return idList;
+    }
+
+    public List<Long> getCustomId(LayoutViewDTO viewDto) {
+        List<Long> idList = new ArrayList<>();
+        if (viewDto != null) {
+            for (LayoutItemDTO item : viewDto.getItems()) {
+                String fkey = item.getValueByKey("id");
+                try {
+                    long fkeyVal = Long.valueOf(fkey);
+                    idList.add(fkeyVal);
+                } catch (NumberFormatException e) {
+                    // not a custom field, we ignore
+                }
+            }
+        }
+        return idList;
+    }
+
+    public List<Long> getCustomId(LayoutObjectDTO lay, String excludeView) {
+        Set<Long> set = new HashSet<>();
+
+        for (LayoutViewDTO view : lay.getViews()) {
+            if (StringUtils.isNotEmpty(excludeView) && excludeView.equals(view.getName()) ) {
+                continue;
+            }
+            List<Long> l = getCustomId(view);
+            set.addAll(l);
+        }
+
+        List<Long> response = new ArrayList<>();
+        response.addAll(set);
+
+        return response;
     }
 }

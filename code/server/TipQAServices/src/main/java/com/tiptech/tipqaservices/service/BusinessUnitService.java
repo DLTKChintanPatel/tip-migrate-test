@@ -1,4 +1,4 @@
-// LINT_TAG 8FC037E8C8581152513D1E3975ABD8486B44BD693B65B15E4D7F4927E6E83B68
+// LINT_TAG D331F550E68F3371E7AD622510D398ACD6244219452E26A79B48085AB540B504
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -163,7 +163,9 @@ public class BusinessUnitService {
         }
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(childBusinessUnit);
-        businessUnitList.add(gBusinessUnit.getParentBu());
+        if (gBusinessUnit.getParentBu() != null) {
+            businessUnitList.add(gBusinessUnit.getParentBu());
+        }
         return businessUnitList;
     }
     

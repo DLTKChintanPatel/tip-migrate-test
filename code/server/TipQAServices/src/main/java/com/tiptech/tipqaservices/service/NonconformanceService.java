@@ -1,4 +1,4 @@
-// LINT_TAG 292BAB5A97ED8A0414129A948F456C8F0462A217195740A8BCE3AF52716D78F9
+// LINT_TAG 6FBD5E88791FE0B7BBF58D55C2F5B9F94BAB88FE28EE9E31203AC0C249E04F81
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3636,8 +3636,10 @@ public class NonconformanceService {
         NcSerialMasterListResponseDTO response = new NcSerialMasterListResponseDTO();
         List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialMasterFromNcSerialCreate(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), true);
         List<NcSerialMaster> ncSerialMasterListForUnassigned = nonconformanceDAO.getNcSerialMasterFromNcSerialCreate(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), false);
+        List<NcSerialDisp>  ncSerialDispList = nonconformanceDAO.getNcSerialDispListByLetter(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit());
         response.setNcSerialMasterList(ncSerialMasterList);
         response.setNcSerialMasterForUnassigned(ncSerialMasterListForUnassigned);
+        response.setNcSerialDispList(ncSerialDispList);
         return response;
     }
 
@@ -3645,7 +3647,7 @@ public class NonconformanceService {
         NcSerialMasterListResponseDTO response = new NcSerialMasterListResponseDTO();
         List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialCreateFromNcSerialDisp(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), true, req.getLineNumber());
         List<NcSerialMaster> ncSerialMasterListForUnassigned = nonconformanceDAO.getNcSerialCreateFromNcSerialDisp(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), false, req.getLineNumber());
-        List<NcSerialMaster> ncSerialClsList  = nonconformanceDAO.getNcSerialCreateFromNcSerialCls(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), true, req.getLineNumber());
+        List<NcSerialCls> ncSerialClsList  = nonconformanceDAO.getNcSerialClsListByLetterLine(req.getNcsn(), req.getNcLetter(), req.getLineNumber(), req.getBusinessUnit());
         response.setNcSerialMasterList(ncSerialMasterList);
         response.setNcSerialMasterForUnassigned(ncSerialMasterListForUnassigned);
         response.setNcSerialClsList(ncSerialClsList);

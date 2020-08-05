@@ -1,4 +1,4 @@
-// LINT_TAG E2FA87B399953BF6C7530F16AABC5BBA71B009D165C50D54BC74A3945AF061D
+// LINT_TAG BCFE010D8E6A2614CB1FC71F5487C7C5B86E520B0B8E4489EAB420DFFEA904A3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -42,6 +42,7 @@ public class ChCca  extends DomainBase {
      private String chLetter;
      private Long chLetterOrd;
      private String isLetterDeleted;
+     //
      private String causeDescription;
      private String correctiveActionDescription;
      private String preventiveActionDescription;

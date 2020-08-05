@@ -1,4 +1,4 @@
-// LINT_TAG BCEBC6B533C4803EF5EE1C895442FE1A6AD3303CB5183F4783912D20DE277532
+// LINT_TAG 75A7CE4004F405C5E93EDC53F2989FFB3F7060946654136B982C62D4CBE68833
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.NcSerialCls;
+import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
@@ -17,7 +19,8 @@ import java.util.List;
 public class NcSerialMasterListResponseDTO extends BaseDTO{
     private List<NcSerialMaster> ncSerialMasterList;
     private List<NcSerialMaster> ncSerialMasterForUnassigned;
-    private List<NcSerialMaster> ncSerialClsList;
+    private List<NcSerialCls> ncSerialClsList;
+    private List<NcSerialDisp> ncSerialDispList;
 
     public List<NcSerialMaster> getNcSerialMasterList() {
         return ncSerialMasterList;
@@ -35,19 +38,30 @@ public class NcSerialMasterListResponseDTO extends BaseDTO{
         this.ncSerialMasterForUnassigned = ncSerialMasterForUnassigned;
     }
 
-    public List<NcSerialMaster> getNcSerialClsList() {
+    public List<NcSerialCls> getNcSerialClsList() {
         return ncSerialClsList;
     }
 
-    public void setNcSerialClsList(List<NcSerialMaster> ncSerialClsList) {
+    public void setNcSerialClsList(List<NcSerialCls> ncSerialClsList) {
         this.ncSerialClsList = ncSerialClsList;
+    }
+
+    public List<NcSerialDisp> getNcSerialDispList() {
+        return ncSerialDispList;
+    }
+
+    public void setNcSerialDispList(List<NcSerialDisp> ncSerialDispList) {
+        this.ncSerialDispList = ncSerialDispList;
     }
 
     @Override
     public String toString() {
-        return "NcSerialMasterListResponseDTO{" + "ncSerialMasterList=" + ncSerialMasterList + ", ncSerialMasterForUnassigned=" + ncSerialMasterForUnassigned + '}';
+        return "NcSerialMasterListResponseDTO{" +
+                "ncSerialMasterList=" + ncSerialMasterList +
+                ", ncSerialMasterForUnassigned=" + ncSerialMasterForUnassigned +
+                ", ncSerialClsList=" + ncSerialClsList +
+                ", ncSerialDispList=" + ncSerialDispList +
+                '}';
     }
-    
-    
 
 }
