@@ -1,4 +1,4 @@
-// LINT_TAG 1CB09DDC1C41C42CD6AF9BBDECF19C7872F17A25630496BFFEBCE9000029C16D
+// LINT_TAG A1C9057C5E3C615816D8C4A235117BF7C314CF9C4FB450CAEED7B615B459D8BA
 
 'use strict';
 import $log from 'hlog';
@@ -2140,8 +2140,10 @@ class caDiscrepancyController extends CorrectiveActionController {
                 } else {
                     this.updateMemosTextForLetter();
                 }
-                this.domain.setCaReturnState(null);
-                this.domain.clearPreviousStateData();
+                if ( !super.getGoingToState().includes( "app.correctiveaction" ) ) {
+                    this.domain.setCaReturnState(null);
+                    this.domain.clearPreviousStateData();
+                }
                 this.domain.lockedByOther = false;
                 if (this.caRecord) {
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);

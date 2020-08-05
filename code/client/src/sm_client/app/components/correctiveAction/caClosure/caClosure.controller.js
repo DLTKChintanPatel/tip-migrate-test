@@ -1,4 +1,4 @@
-// LINT_TAG 549F7F5176FE9BF73F428F277489EC940747CC32323304D9E1CCCF4056D91D4F
+// LINT_TAG 60E7F71B91C6B112A295A79067444FA65B562D2A967E663BD46D78BFEB5FCCA3
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -926,8 +926,10 @@ class CaClosureController extends CorrectiveActionController {
                 } else {
                     this.updateMemosTextForLetter();
                 }
-                this.domain.setCaReturnState(null);
-                this.domain.clearPreviousStateData();
+                if ( !super.getGoingToState().includes( "app.correctiveaction" ) ) {
+                    this.domain.setCaReturnState(null);
+                    this.domain.clearPreviousStateData();
+                }
                 this.domain.lockedByOther = false;
                 if (this.caRecord) {
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
