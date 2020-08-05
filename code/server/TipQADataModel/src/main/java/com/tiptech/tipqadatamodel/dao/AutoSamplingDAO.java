@@ -23,6 +23,8 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -1291,7 +1293,7 @@ public class AutoSamplingDAO extends BaseDAO {
                         UpdateProcessRI(TDirection.diTighten,
                                 CurrentLevel,
                                 tmpPartNum,
-                                setupParameters.riSubstPartRev,
+                                ("T".equals(setupParameters.riIgnorePartRev) ? setupParameters.riSubstPartRev : null),
                                 tmpSupplier,
                                 tmpSiteCode,
                                 tmpMan,
@@ -1336,7 +1338,7 @@ public class AutoSamplingDAO extends BaseDAO {
                                     UpdateProcessRI(TDirection.diRelax,
                                             CurrentLevel,
                                             tmpPartNum,
-                                            setupParameters.riSubstPartRev,
+                                            ("T".equals(setupParameters.riIgnorePartRev) ? setupParameters.riSubstPartRev : null),
                                             tmpSupplier,
                                             tmpSiteCode,
                                             tmpMan,
@@ -1369,7 +1371,7 @@ public class AutoSamplingDAO extends BaseDAO {
                                 UpdateProcessRI(TDirection.diTighten,
                                         CurrentLevel,
                                         tmpPartNum,
-                                        setupParameters.riSubstPartRev,
+                                        ("T".equals(setupParameters.riIgnorePartRev) ? setupParameters.riSubstPartRev : null),
                                         tmpSupplier,
                                         tmpSiteCode,
                                         tmpMan,
@@ -1402,7 +1404,7 @@ public class AutoSamplingDAO extends BaseDAO {
                             UpdateProcessRI(TDirection.diRelax,
                                 CurrentLevel,
                                 tmpPartNum,
-                                setupParameters.riSubstPartRev,
+                                    ("T".equals(setupParameters.riIgnorePartRev) ? setupParameters.riSubstPartRev : null),
                                 tmpSupplier,
                                 tmpSiteCode,
                                 tmpMan,
@@ -1427,7 +1429,7 @@ public class AutoSamplingDAO extends BaseDAO {
                                 UpdateProcessRI(TDirection.diTighten,
                                     CurrentLevel,
                                     tmpPartNum,
-                                    setupParameters.riSubstPartRev,
+                                    ("T".equals(setupParameters.riIgnorePartRev) ? setupParameters.riSubstPartRev : null),
                                     tmpSupplier,
                                     tmpSiteCode,
                                     tmpMan,
@@ -1582,7 +1584,7 @@ public class AutoSamplingDAO extends BaseDAO {
                         UpdateProcessRI(TDirection.diTighten,
                                 CurrentLevel,
                                 tmpPartNum,
-                                setupParameters.riSubstPartRev,
+                                ("T".equals(setupParameters.riIgnorePartRev) ? setupParameters.riSubstPartRev : null),
                                 tmpSupplier,
                                 tmpSiteCode,
                                 tmpMan,
@@ -1609,7 +1611,7 @@ public class AutoSamplingDAO extends BaseDAO {
                             UpdateProcessRI(TDirection.diRelax,
                                 CurrentLevel,
                                 tmpPartNum,
-                                setupParameters.riSubstPartRev,
+                                ("T".equals(setupParameters.riIgnorePartRev) ? setupParameters.riSubstPartRev : null),
                                 tmpSupplier,
                                 tmpSiteCode,
                                 tmpMan,
@@ -1656,7 +1658,7 @@ public class AutoSamplingDAO extends BaseDAO {
                                 UpdateProcessRI(TDirection.diRelax,
                                         CurrentLevel,
                                         tmpPartNum,
-                                        setupParameters.riSubstPartRev,
+                                        ("T".equals(setupParameters.riIgnorePartRev) ? setupParameters.riSubstPartRev : null),
                                         tmpSupplier,
                                         tmpSiteCode,
                                         tmpMan,
@@ -1688,7 +1690,7 @@ public class AutoSamplingDAO extends BaseDAO {
                                 UpdateProcessRI(TDirection.diTighten,
                                         CurrentLevel,
                                         tmpPartNum,
-                                        setupParameters.riSubstPartRev,
+                                        ("T".equals(setupParameters.riIgnorePartRev) ? setupParameters.riSubstPartRev : null),
                                         tmpSupplier,
                                         tmpSiteCode,
                                         tmpMan,
@@ -3154,7 +3156,7 @@ public class AutoSamplingDAO extends BaseDAO {
         StringBuilder recDetailStrBuild = new StringBuilder(500);
         recDetailStrBuild.append("Changing Current Level for Part Number = ");
         recDetailStrBuild.append(partNumber);
-        if("T".equals(setupParameters.riIgnorePartRev)) {
+        if(!StringHelper.isNullorEmpty(partRev)) {
             recDetailStrBuild.append(" Part Revision = " + partRev);
         }
         recDetailStrBuild.append(" Supplier = " + supplier);
@@ -3394,20 +3396,25 @@ public class AutoSamplingDAO extends BaseDAO {
         setParamter(sqlQuery, sqlText, "PLAN_CODE", planCode);
         setParamter(sqlQuery, sqlText, "BU", businessUnit);
         List<RiSampLevel> riSampLevelList = sqlQuery.list();
-        
-        String recDetailStr = " Part Number = " + partNumber
-                + " Part Revision = " + partRev
-                + " Supplier = " + supplier
-                + " Site Code = " + siteCode
-                + " Manufacturer = " + manufacturer
-                + " Part Family = " + partFamily
-                + " BusinessUnit = " + businessUnit;
+
+        StringBuilder recDetailStrBuild = new StringBuilder(500);
+        recDetailStrBuild.append("Part Number = ");
+        recDetailStrBuild.append(partNumber);
+        if(!StringHelper.isNullorEmpty(partRev)) {
+            recDetailStrBuild.append(" Part Revision = " + partRev);
+        }
+        recDetailStrBuild.append(" Supplier = " + supplier);
+        recDetailStrBuild.append(" Site Code = " + siteCode);
+        recDetailStrBuild.append(" Manufacturer = " + manufacturer);
+        recDetailStrBuild.append(" Part Family = " + partFamily);
+        recDetailStrBuild.append(" BusinessUnit = " + businessUnit);
+
         
         if (riSampLevelList.isEmpty()) {
             addAgentLogDetails(logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, 
                     "Fail, UpdateRI(): Selecting Current Level RI_SAMP_LEVEL at -- " 
-                            + recDetailStr,
+                            + recDetailStrBuild.toString(),
                     logs, saveLog);
             return;
         }
@@ -3428,7 +3435,7 @@ public class AutoSamplingDAO extends BaseDAO {
                     addAgentLogDetails(logId,
                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, 
                             "Error : CURRENT LEVEL in RI_SAMP_LEVEL Is Null for -- " 
-                                    + recDetailStr,
+                                    + recDetailStrBuild.toString(),
                             logs, saveLog);
                     continue;
                 }
@@ -3437,7 +3444,7 @@ public class AutoSamplingDAO extends BaseDAO {
                     addAgentLogDetails(logId,
                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, 
                             "Error : CURRENT LEVEL Information not found in Table G_AUTO_LEVEL -- " 
-                                    + recDetailStr,
+                                    + recDetailStrBuild.toString(),
                             logs, saveLog);
                     continue;
                 }
