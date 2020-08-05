@@ -7662,7 +7662,7 @@ public class ReceivingInspectionService {
         faiReq.setManufacturer(riRecord.getManufacturer());
         faiReq.setIncludeMbu(false);
 
-        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(faiReq, buList);
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(faiReq, riSetup, buList);
 
         if((riFaiList == null || riFaiList.isEmpty()) && "T".equals(riSetup.getActivateFirstArticle())) {
             isFaiRequired = true;

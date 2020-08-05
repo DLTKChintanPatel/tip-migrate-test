@@ -4,6 +4,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticleAudit;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticleTransact;
+import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.RiFaiRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -176,12 +177,12 @@ public class RiFirstArticleDAO extends BaseDAO {
         }
     }
 
-    public List<RiFirstArticle> getRiFaiQueryResult (RiFaiRequestDTO req, List<String> buList) throws Exception {
+    public List<RiFirstArticle> getRiFaiQueryResult (RiFaiRequestDTO req, RiSetup riSetup, List<String> buList) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        return getRiFaiQueryResult(session, req, buList);
+        return getRiFaiQueryResult(session, req, riSetup, buList);
     }
     
-    public List<RiFirstArticle> getRiFaiQueryResult (Session session, RiFaiRequestDTO req, List<String> buList) throws Exception {
+    private List<RiFirstArticle> getRiFaiQueryResult (Session session, RiFaiRequestDTO req,  RiSetup riSetup, List<String> buList) throws Exception {
         Criteria cr = session.createCriteria( RiFirstArticle.class );
         if (req.isIncludeMbu()) {
             cr.add( Restrictions.in( "businessUnit", buList ) );
@@ -202,25 +203,30 @@ public class RiFirstArticleDAO extends BaseDAO {
                 cr.add( Restrictions.eq( "partRevision", req.getPartRevision() ) );
             }
         }
-        if (!isNullorEmpty(req.getManufacturer())) {
-            if (req.getManufacturer().contains("%") || req.getManufacturer().contains("_")) {
-                cr.add( Restrictions.like("manufacturer", req.getManufacturer() ) );
-            } else {
-                cr.add( Restrictions.eq( "manufacturer", req.getManufacturer() ) );
+        if("M".equals(riSetup.getFirstRcptKeyRel()) || "B".equals(riSetup.getFirstRcptKeyRel())) {
+            if (!isNullorEmpty(req.getManufacturer())) {
+                if (req.getManufacturer().contains("%") || req.getManufacturer().contains("_")) {
+                    cr.add(Restrictions.like("manufacturer", req.getManufacturer()));
+                } else {
+                    cr.add(Restrictions.eq("manufacturer", req.getManufacturer()));
+                }
             }
         }
-        if (!isNullorEmpty(req.getVNumber())) {
-            if (req.getVNumber().contains("%") || req.getVNumber().contains("_")) {
-                cr.add( Restrictions.like("VNumber", req.getVNumber() ) );
-            } else {
-                cr.add( Restrictions.eq( "VNumber", req.getVNumber() ) );
+
+        if("S".equals(riSetup.getFirstRcptKeyRel()) || "B".equals(riSetup.getFirstRcptKeyRel())) {
+            if (!isNullorEmpty(req.getVNumber())) {
+                if (req.getVNumber().contains("%") || req.getVNumber().contains("_")) {
+                    cr.add(Restrictions.like("VNumber", req.getVNumber()));
+                } else {
+                    cr.add(Restrictions.eq("VNumber", req.getVNumber()));
+                }
             }
-        }
-        if (!isNullorEmpty(req.getSiteCode())) {
-            if (req.getSiteCode().contains("%") || req.getSiteCode().contains("_")) {
-                cr.add( Restrictions.like("siteCode", req.getSiteCode() ) );
-            } else {
-                cr.add( Restrictions.eq( "siteCode", req.getSiteCode() ) );
+            if (!isNullorEmpty(req.getSiteCode())) {
+                if (req.getSiteCode().contains("%") || req.getSiteCode().contains("_")) {
+                    cr.add(Restrictions.like("siteCode", req.getSiteCode()));
+                } else {
+                    cr.add(Restrictions.eq("siteCode", req.getSiteCode()));
+                }
             }
         }
         if(req.getFirstDate() != null){
