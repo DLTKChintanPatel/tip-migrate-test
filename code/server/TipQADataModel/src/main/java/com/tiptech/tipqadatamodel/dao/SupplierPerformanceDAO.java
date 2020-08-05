@@ -146,6 +146,59 @@ public class SupplierPerformanceDAO {
         BaseVendorRate queryResult = (BaseVendorRate) cr.uniqueResult();
         return queryResult;
     }
+
+    public SrVendorRate getSrVendorRate(BaseVendorRate baseVendorRate) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrVendorRate.class);
+        cr.add(Restrictions.eq("VNumber", baseVendorRate.getVNumber()));
+        if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
+            cr.add(Restrictions.eq("siteCode", baseVendorRate.getSiteCode()));
+        }
+        else {
+            cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
+        }
+        cr.add(Restrictions.eq("RMnt", baseVendorRate.getRMnt()));
+        cr.add(Restrictions.eq("RYr", baseVendorRate.getRYr()));
+        cr.add(Restrictions.eq("businessUnit", baseVendorRate.getBusinessUnit()));
+        SrVendorRate queryResult = (SrVendorRate) cr.uniqueResult();
+        return queryResult;
+    }
+
+    public SrVendorRateCc getSrVendorRateCc(BaseVendorRate baseVendorRate, String commodity) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrVendorRateCc.class);
+        cr.add(Restrictions.eq("VNumber", baseVendorRate.getVNumber()));
+        if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
+            cr.add(Restrictions.eq("siteCode", baseVendorRate.getSiteCode()));
+        }
+        else {
+            cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
+        }
+        cr.add(Restrictions.eq("RMnt", baseVendorRate.getRMnt()));
+        cr.add(Restrictions.eq("RYr", baseVendorRate.getRYr()));
+        cr.add(Restrictions.eq("commRef", commodity));
+        cr.add(Restrictions.eq("businessUnit", baseVendorRate.getBusinessUnit()));
+        SrVendorRateCc queryResult = (SrVendorRateCc) cr.uniqueResult();
+        return queryResult;
+    }
+
+    public SrVendorRatePn getSrVendorRatePn(BaseVendorRate baseVendorRate, String partNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrVendorRatePn.class);
+        cr.add(Restrictions.eq("VNumber", baseVendorRate.getVNumber()));
+        if (!StringHelper.isNullorEmpty(baseVendorRate.getSiteCode())) {
+            cr.add(Restrictions.eq("siteCode", baseVendorRate.getSiteCode()));
+        }
+        else {
+            cr.add(Restrictions.or(Restrictions.isNull("siteCode"), Restrictions.eq("siteCode", "")));
+        }
+        cr.add(Restrictions.eq("RMnt", baseVendorRate.getRMnt()));
+        cr.add(Restrictions.eq("RYr", baseVendorRate.getRYr()));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+        cr.add(Restrictions.eq("businessUnit", baseVendorRate.getBusinessUnit()));
+        SrVendorRatePn queryResult = (SrVendorRatePn) cr.uniqueResult();
+        return queryResult;
+    }
     
     public SrVendorRateActivity getSupplierRatingActivity(BaseVendorRate baseVendorRate, 
             SpSupplierSearch spSupplierSearch) {
@@ -219,18 +272,21 @@ public class SupplierPerformanceDAO {
     
     public void saveVendorRating(SpSupplierSearch spSupplierSearch, 
             SpRatingResult spRatingResult) throws Exception {
-        
+
+        boolean srVendorRateExist = false;
+        boolean srVendorRateQmExist = false;
+        boolean srVendorRateActivityExist = false;
         if (spSupplierSearch.isRatingExists()) {
-            updateVendorRate(spSupplierSearch, spRatingResult);
+            updateVendorRate(spSupplierSearch, spRatingResult, srVendorRateExist, srVendorRateQmExist, srVendorRateActivityExist);
         }
-        else {
-            insertVendorRate(spSupplierSearch, spRatingResult);
+        if(!srVendorRateExist || !srVendorRateQmExist || !srVendorRateActivityExist) {
+            insertVendorRate(spSupplierSearch, spRatingResult, srVendorRateExist, srVendorRateQmExist, srVendorRateActivityExist);
         }
-        
+
     }
     
     public long insertVendorRate(SpSupplierSearch spSupplierSearch, 
-            SpRatingResult spRatingResult) throws Exception {
+            SpRatingResult spRatingResult, boolean srVendorRateExist, boolean srVendorRateQmExist, boolean srVendorRateActivityExist) throws Exception {
 
         BaseVendorRate baseVendorRate = spRatingResult.getBaseVendorRate();
         SrVendorRateActivity srVendorRateActivity = spRatingResult.getSrVendorRateActivity();
@@ -244,37 +300,60 @@ public class SupplierPerformanceDAO {
             tx.setTimeout(1000);
             switch (spSupplierSearch.getCalcType()) {
                 case PART_NUMBER:
-                    SrVendorRatePn vrPn = new SrVendorRatePn();
-                    BeanUtils.copyProperties(baseVendorRate, vrPn);
-                    vrPn.setPartNumber(spSupplierSearch.getPartNumber());
-                    session.save(vrPn);
-                    rateFk = vrPn.getSrVendorRatePnPk();
+                    if(!srVendorRateExist) {
+                        SrVendorRatePn vrPn = new SrVendorRatePn();
+                        BeanUtils.copyProperties(baseVendorRate, vrPn);
+                        vrPn.setPartNumber(spSupplierSearch.getPartNumber());
+                        session.save(vrPn);
+                        rateFk = vrPn.getSrVendorRatePnPk();
+                    } else {
+                        //At this point we already have ratings saved
+                        SrVendorRatePn vrPn = getSrVendorRatePn(baseVendorRate, spSupplierSearch.getPartNumber());
+                        if(vrPn != null) {
+                            rateFk = vrPn.getSrVendorRatePnPk();
+                        }
+                    }
                     break;
                 case COMMODITY:
-                    SrVendorRateCc vrCc = new SrVendorRateCc();
-                    BeanUtils.copyProperties(baseVendorRate, vrCc);
-                    vrCc.setCommRef(spSupplierSearch.getCommodity());
-                    session.save(vrCc);
-                    rateFk = vrCc.getSrVendorRateCcPk();
+                    if(!srVendorRateExist) {
+                        SrVendorRateCc vrCc = new SrVendorRateCc();
+                        BeanUtils.copyProperties(baseVendorRate, vrCc);
+                        vrCc.setCommRef(spSupplierSearch.getCommodity());
+                        session.save(vrCc);
+                        rateFk = vrCc.getSrVendorRateCcPk();
+                    } else {
+                        //At this point we already have ratings saved
+                        SrVendorRateCc vrCc = getSrVendorRateCc(baseVendorRate, spSupplierSearch.getCommodity());
+                        if(vrCc != null) {
+                            rateFk = vrCc.getSrVendorRateCcPk();
+                        }
+                    }
                     break;
                 default :   //SUPPLIER
-                    SrVendorRate vr = new SrVendorRate();
-                    BeanUtils.copyProperties(baseVendorRate, vr);
-                    session.save(vr);
-                    rateFk = vr.getSrVendorRatePk();
-//                    session.save((SrVendorRate)baseVendorRate);
-//                    rateFk = ((SrVendorRate)baseVendorRate).getSrVendorRatePk()+1;
+                    if(!srVendorRateExist) {
+                        SrVendorRate vr = new SrVendorRate();
+                        BeanUtils.copyProperties(baseVendorRate, vr);
+                        session.save(vr);
+                        rateFk = vr.getSrVendorRatePk();
+                    } else {
+                        //At this point we already have ratings saved
+                        SrVendorRate vr = getSrVendorRate(baseVendorRate);
+                        if(vr != null) {
+                            rateFk = vr.getSrVendorRatePk();
+                        }
+                    }
                     break;
             }
-            
-            /* hibernate returns the actual pk minus one for Oracle, so added 1 here to sync up... */
-            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                rateFk++;
+
+            if(!srVendorRateActivityExist) {
+                srVendorRateActivity.setRateFk(rateFk);
+                session.save(srVendorRateActivity);
             }
-            srVendorRateActivity.setRateFk(rateFk);
-            session.save(srVendorRateActivity);
-            srVendorRateQm.setRateFk(rateFk);
-            session.save(srVendorRateQm);
+            if(!srVendorRateQmExist) {
+                srVendorRateQm.setRateFk(rateFk);
+                session.save(srVendorRateQm);
+            }
+
             tx.commit();
             session.close();
             
@@ -290,18 +369,18 @@ public class SupplierPerformanceDAO {
     } 
     
     public void updateVendorRate(SpSupplierSearch spSupplierSearch, 
-            SpRatingResult spRatingResult) throws Exception {
+            SpRatingResult spRatingResult, boolean srVendorRateExist, boolean srVendorRateQmExist, boolean srVendorRateActivityExist) throws Exception {
 
         BaseVendorRate baseVendorRate = spRatingResult.getBaseVendorRate();
         SrVendorRateActivity srVendorRateActivity = spRatingResult.getSrVendorRateActivity();
         SrVendorRateQm srVendorRateQm = spRatingResult.getSrVendorRateQm();
 
-        updateSrVendorRate(spSupplierSearch, baseVendorRate);
-        updateSrVendorRateActivity(spSupplierSearch, srVendorRateActivity);
-        updateSrVendorRateQm(spSupplierSearch, srVendorRateQm);
+        srVendorRateExist = updateSrVendorRate(spSupplierSearch, baseVendorRate) > 0;
+        srVendorRateActivityExist = updateSrVendorRateActivity(spSupplierSearch, srVendorRateActivity) > 0;
+        srVendorRateQmExist = updateSrVendorRateQm(spSupplierSearch, srVendorRateQm) > 0;
     }
     
-    public void updateSrVendorRate(SpSupplierSearch spSupplierSearch, 
+    public int updateSrVendorRate(SpSupplierSearch spSupplierSearch,
             BaseVendorRate baseVendorRate) throws Exception {
             
         String tableName;
@@ -411,10 +490,11 @@ public class SupplierPerformanceDAO {
         query.setParameter("o6Month", baseVendorRate.getO6Month());
         query.setParameter("o12Month", baseVendorRate.getO12Month());
 
-        query.executeUpdate();
+        int rowCount = query.executeUpdate();
+        return rowCount;
     }
     
-    public void updateSrVendorRateActivity(SpSupplierSearch spSupplierSearch, 
+    public int updateSrVendorRateActivity(SpSupplierSearch spSupplierSearch,
             SrVendorRateActivity vendorRateActivity) throws Exception {
             
         StringBuilder sql = new StringBuilder(2048);
@@ -459,10 +539,11 @@ public class SupplierPerformanceDAO {
         query.setParameter("poActivity", vendorRateActivity.getPoActivity());
         query.setParameter("ncActivity", vendorRateActivity.getNcActivity());
 
-        query.executeUpdate();
+        int rowCount = query.executeUpdate();
+        return rowCount;
     }
     
-    public void updateSrVendorRateQm(SpSupplierSearch spSupplierSearch, 
+    public int updateSrVendorRateQm(SpSupplierSearch spSupplierSearch,
             SrVendorRateQm vendorRateQm) throws Exception {
             
         StringBuilder sql = new StringBuilder(2048);
@@ -549,7 +630,8 @@ public class SupplierPerformanceDAO {
         query.setParameter("delivery6Month", vendorRateQm.getDelivery6Month());
         query.setParameter("delivery12Month", vendorRateQm.getDelivery12Month());
 
-        query.executeUpdate();
+        int rowCount = query.executeUpdate();
+        return rowCount;
     }
     
     public void saveSrVendorRateQic(SrVendorRateQic srVendorRateQic) throws Exception {
