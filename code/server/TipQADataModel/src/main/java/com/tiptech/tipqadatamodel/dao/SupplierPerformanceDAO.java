@@ -273,15 +273,11 @@ public class SupplierPerformanceDAO {
     public void saveVendorRating(SpSupplierSearch spSupplierSearch, 
             SpRatingResult spRatingResult) throws Exception {
 
-        boolean srVendorRateExist = false;
+        boolean srVendorRateExist = spSupplierSearch.isRatingExists();
         boolean srVendorRateQmExist = false;
         boolean srVendorRateActivityExist = false;
-        if (spSupplierSearch.isRatingExists()) {
-            updateVendorRate(spSupplierSearch, spRatingResult, srVendorRateExist, srVendorRateQmExist, srVendorRateActivityExist);
-        }
-        if(!srVendorRateExist || !srVendorRateQmExist || !srVendorRateActivityExist) {
-            insertVendorRate(spSupplierSearch, spRatingResult, srVendorRateExist, srVendorRateQmExist, srVendorRateActivityExist);
-        }
+
+        updateVendorRate(spSupplierSearch, spRatingResult, srVendorRateExist, srVendorRateQmExist, srVendorRateActivityExist);
 
     }
     
@@ -371,13 +367,19 @@ public class SupplierPerformanceDAO {
     public void updateVendorRate(SpSupplierSearch spSupplierSearch, 
             SpRatingResult spRatingResult, boolean srVendorRateExist, boolean srVendorRateQmExist, boolean srVendorRateActivityExist) throws Exception {
 
-        BaseVendorRate baseVendorRate = spRatingResult.getBaseVendorRate();
-        SrVendorRateActivity srVendorRateActivity = spRatingResult.getSrVendorRateActivity();
-        SrVendorRateQm srVendorRateQm = spRatingResult.getSrVendorRateQm();
+        if (spSupplierSearch.isRatingExists()) {
+            BaseVendorRate baseVendorRate = spRatingResult.getBaseVendorRate();
+            SrVendorRateActivity srVendorRateActivity = spRatingResult.getSrVendorRateActivity();
+            SrVendorRateQm srVendorRateQm = spRatingResult.getSrVendorRateQm();
 
-        srVendorRateExist = updateSrVendorRate(spSupplierSearch, baseVendorRate) > 0;
-        srVendorRateActivityExist = updateSrVendorRateActivity(spSupplierSearch, srVendorRateActivity) > 0;
-        srVendorRateQmExist = updateSrVendorRateQm(spSupplierSearch, srVendorRateQm) > 0;
+            srVendorRateExist = updateSrVendorRate(spSupplierSearch, baseVendorRate) > 0;
+            srVendorRateActivityExist = updateSrVendorRateActivity(spSupplierSearch, srVendorRateActivity) > 0;
+            srVendorRateQmExist = updateSrVendorRateQm(spSupplierSearch, srVendorRateQm) > 0;
+        }
+
+        if(!srVendorRateExist || !srVendorRateQmExist || !srVendorRateActivityExist) {
+            insertVendorRate(spSupplierSearch, spRatingResult, srVendorRateExist, srVendorRateQmExist, srVendorRateActivityExist);
+        }
     }
     
     public int updateSrVendorRate(SpSupplierSearch spSupplierSearch,
@@ -512,6 +514,7 @@ public class SupplierPerformanceDAO {
         else {
             sql.append("  and (SITE_CODE is null or SITE_CODE = '') ");
         }
+        sql.append("  and (RATING_TYPE = :ratingType) ");
         if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType())) {
             sql.append("  and (PART_NUMBER = :partNumber) ");
         }
@@ -527,11 +530,16 @@ public class SupplierPerformanceDAO {
         if (!StringHelper.isNullorEmpty(vendorRateActivity.getSiteCode())) {
             query.setParameter("siteCode", vendorRateActivity.getSiteCode());
         }
+        if (SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER.equals(spSupplierSearch.getCalcType())) {
+            query.setParameter("ratingType", "S");
+        }
         if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType())) {
             query.setParameter("partNumber", spSupplierSearch.getPartNumber());
+            query.setParameter("ratingType", "P");
         }
         if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType())) {
             query.setParameter("commRef", spSupplierSearch.getCommodity());
+            query.setParameter("ratingType", "C");
         }
         query.setParameter("ratingMonth", vendorRateActivity.getRMnt());
         query.setParameter("ratingYear", vendorRateActivity.getRYr());
@@ -582,6 +590,7 @@ public class SupplierPerformanceDAO {
         else {
             sql.append("  and (SITE_CODE is null or SITE_CODE = '') ");
         }
+        sql.append("  and (RATING_TYPE = :ratingType) ");
         if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType())) {
             sql.append("  and (PART_NUMBER = :partNumber) ");
         }
@@ -597,11 +606,16 @@ public class SupplierPerformanceDAO {
         if (!StringHelper.isNullorEmpty(vendorRateQm.getSiteCode())) {
             query.setParameter("siteCode", vendorRateQm.getSiteCode());
         }
+        if (SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER.equals(spSupplierSearch.getCalcType())) {
+            query.setParameter("ratingType", "S");
+        }
         if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.PART_NUMBER.equals(spSupplierSearch.getCalcType())) {
             query.setParameter("partNumber", spSupplierSearch.getPartNumber());
+            query.setParameter("ratingType", "P");
         }
         if (EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.COMMODITY.equals(spSupplierSearch.getCalcType())) {
             query.setParameter("commRef", spSupplierSearch.getCommodity());
+            query.setParameter("ratingType", "C");
         }
         query.setParameter("ratingMonth", vendorRateQm.getRMnt());
         query.setParameter("ratingYear", vendorRateQm.getRYr());
