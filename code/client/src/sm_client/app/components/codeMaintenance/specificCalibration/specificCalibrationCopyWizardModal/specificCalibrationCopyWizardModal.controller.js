@@ -1,4 +1,4 @@
-// LINT_TAG 70FD3A61B7DDB429E1B8A26BE7011CE8730CE57EB688ACDC58E6455DA1C437C1
+// LINT_TAG 905A37BB1013A5CAD92535419F1D7A63F6A0B3DE5581A233E330C37B6EF2C44A
 'use strict';
 import $log from 'hlog';
 
@@ -157,6 +157,7 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
     openNewHeader() {
         this.navNextToTab(this.screenNames.copyTo);
     }
+
     loadExistingCrit() {
         let params = {
             "toolNum":      this.newHeaderToolNumber || '',
@@ -171,10 +172,21 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
             this.prevCritListGridData = data.criteriaList || [];
         });
     }
+
+    populateNewlyCreatedCriteriaData() {
+        this.selectedCritFromList = this.selectedCritFromList.map((data) => {
+            data.toolNum = this.newHeaderToolNumber;
+            data.critRev = 1;
+            data.whoModified = this.userData.loginId;
+            return data;
+        });
+    }
+
     openCopyCritResult() {
         if (!this.newHeaderToolNumber) {
             this.messageDialogBoxService.show(this.vari[0].MISSING_ASSET_NUMBER_IN_HEADER_INFORMARTION, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
+            this.populateNewlyCreatedCriteriaData();
             this.loadExistingCrit();
             this.validateCritsForTool().then(() => {
                 this.navNextToTab(this.screenNames.result);
@@ -229,7 +241,7 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
 
     showSaveHistPrompt() {
         let deferred = $.Deferred();
-        this.messageDialogBoxService.show(this.vari[0].SAVE_CURRENT_SESSION_HIST, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show(this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_OF_CRITERIA_RECORDS, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.saveSelectedCritCodes().done(() => {
                     deferred.resolve();
@@ -288,19 +300,30 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
     // }
 
     validateCritsForTool() {
+        let deferred = $.Deferred();
         let params = {
             "toolNum":      this.newHeaderToolNumber || '',
             "criteriaList": this.selectedCritFromList || [],
             "businessUnit": this.userData.businessUnit
         };
-        return this.dataService.validateGtCritsFromCopyWiz(params).then(result => result.data).then(data => {
+        this.dataService.validateGtCritsFromCopyWiz(params).then(result => result.data).then(data => {
             if (data.message) {
-                let message = this.vari[0][data.message] || data.message;
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.selectedCritFromList = data.criteriaList || [];
+                if (data.message != "INVALID_TOOL_NUMBER") {
+                    let message = this.vari[0][data.message] || data.message;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    deferred.resolve();
+                } else {
+                    let message = this.vari[0][data.message] || data.message;
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    deferred.reject();
+                }
+            } else {
+                this.selectedCritFromList = data.criteriaList || [];
+                deferred.resolve();
             }
-
-            this.selectedCritFromList = data.criteriaList || [];
         });
+        return deferred.promise();
     }
 
     getSpecCalCopyWizListGridConfig() {

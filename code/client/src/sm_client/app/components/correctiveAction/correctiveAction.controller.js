@@ -1,4 +1,4 @@
-// LINT_TAG D00C6DA0D1A69ABF6066910F2FAB1BF5769382D133C587A87F477071A3A08F59
+// LINT_TAG 56AD9C23FB3C2EC2783AFF412DB5A6FE4EE6F384034A5DD6B3D6A3FC9B4B84A1
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -422,39 +422,41 @@ class CorrectiveActionController extends ComponentController {
     }
 
     lockCa ( casn ) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       casn,
-        };
+        if (casn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       casn,
+            };
 
-        return this.dataService.lockCa(params).then( result => {
-            if ( result && result.data && result.data.lockStatus) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                if (result.data.lockStatus.lockedBy == this.userData.loginId) {
-                    this.domain.setSelectedViewOnlyStatus( false );
-                    if (result.data.lockStatus.lockedInOtherSession === 'T') {
-                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                return this.updateRecordLockWithNewSession("CA", casn).then(() => {
-                                    return result.data.lockStatus;
-                                });
-                            } else {
-                                this.updateLockStatus(0, true);
-                            }
-                            return result.data.lockStatus;
-                        });
+            return this.dataService.lockCa(params).then( result => {
+                if ( result && result.data && result.data.lockStatus) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                    if (result.data.lockStatus.lockedBy == this.userData.loginId) {
+                        this.domain.setSelectedViewOnlyStatus( false );
+                        if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                            return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    return this.updateRecordLockWithNewSession("CA", casn).then(() => {
+                                        return result.data.lockStatus;
+                                    });
+                                } else {
+                                    this.updateLockStatus(0, true);
+                                }
+                                return result.data.lockStatus;
+                            });
+                        } else {
+                            this.updateLockStatus(casn, false);
+                        }
                     } else {
-                        this.updateLockStatus(casn, false);
+                        this.updateLockStatus(0, true);
+                        this.domain.setSelectedViewOnlyStatus( true );
                     }
-                } else {
-                    this.updateLockStatus(0, true);
-                    this.domain.setSelectedViewOnlyStatus( true );
+                    return result.data.lockStatus;
                 }
-                return result.data.lockStatus;
-            }
-            return null;
-        });
+                return null;
+            });
+        }
     }
 
     checkRecordLockStatus(lockSn) {
