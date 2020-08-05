@@ -2219,7 +2219,7 @@ public class AutoSamplingDAO extends BaseDAO {
     
     public void RIMovement(SetupParameters setupParameters) throws SQLException {
         String PN = "";
-        String PR = setupParameters.riSubstPartRev;
+        String PR = ("T".equals(setupParameters.riIgnorePartRev) ? setupParameters.riSubstPartRev: "");
         String SN = "";
         String SC = "";
         String MAN = "";
@@ -2229,6 +2229,7 @@ public class AutoSamplingDAO extends BaseDAO {
         Date GoodDate;
         Date BadDate;
         Date ChangeEvent;
+
         String stmp = " RIM.RI_MASTER_PK, RIS.USE_AS_SAMP, RIS.PLAN_CODE,"
                 + " RIS.CHANGE_DATE, RIS.CHANGE_DIRECTION"
                 + " FROM RI_RECORD RIR INNER JOIN RI_MASTER RIM ON ";
@@ -3150,20 +3151,24 @@ public class AutoSamplingDAO extends BaseDAO {
         setParamter(sqlQuery, sqlText, "PLAN_CODE", planCode);
         setParamter(sqlQuery, sqlText, "BU", businessUnit);
         List<RiSampLevel> riSampLevelList = sqlQuery.list();
-        String recDetailStr = "Changing Current Level for Part Number = " + partNumber
-                + " Part Revision = " + partRev
-                + " Supplier = " + supplier
-                + " Site Code = " + siteCode
-                + " Manufacturer = " + manufacturer
-                + " Part Family = " + partFamily
-                + " BusinessUnit = " + businessUnit
-                + " to " + currentLevel;
-        
+        StringBuilder recDetailStrBuild = new StringBuilder(500);
+        recDetailStrBuild.append("Changing Current Level for Part Number = ");
+        recDetailStrBuild.append(partNumber);
+        if("T".equals(setupParameters.riIgnorePartRev)) {
+            recDetailStrBuild.append(" Part Revision = " + partRev);
+        }
+        recDetailStrBuild.append(" Supplier = " + supplier);
+        recDetailStrBuild.append(" Site Code = " + siteCode);
+        recDetailStrBuild.append(" Manufacturer = " + manufacturer);
+        recDetailStrBuild.append(" Part Family = " + partFamily);
+        recDetailStrBuild.append(" BusinessUnit = " + businessUnit);
+        recDetailStrBuild.append(" to " + currentLevel);
+
         if (riSampLevelList.isEmpty()) {
             addAgentLogDetails(logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, 
                     "Fail, UpdateProcessRI(): Selecting Current Level RI_SAMP_LEVEL at -- " 
-                            + recDetailStr,
+                            + recDetailStrBuild.toString(),
                     logs, saveLog);
             return;
         }
@@ -3186,7 +3191,7 @@ public class AutoSamplingDAO extends BaseDAO {
                     addAgentLogDetails(logId,
                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, 
                             "Error : CURRENT LEVEL in RI_SAMP_LEVEL Is Null for -- " 
-                                    + recDetailStr,
+                                    + recDetailStrBuild.toString(),
                             logs, saveLog);
                     continue;
                 }
