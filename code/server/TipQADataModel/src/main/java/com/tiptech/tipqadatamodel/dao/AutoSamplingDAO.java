@@ -1,4 +1,4 @@
-// LINT_TAG 5701C626E3716064DE958A64320F4B4017F8562755A8511C192972F40BC9433A
+// LINT_TAG 3368ADAAE004C81ED75A383148C75DF0CC28BA3D4DDE71032CD7E7FA1B89B1D2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -300,6 +300,7 @@ public class AutoSamplingDAO extends BaseDAO {
     public class SetupParameters {
         public String riDfltKeyRelVal;
         public String riSubstPartRev;
+        private String riIgnorePartRev;
         public Long riRiGoodDays;
         public Long riNcBadDays;
         public String srNcStatusRate;
@@ -538,6 +539,7 @@ public class AutoSamplingDAO extends BaseDAO {
             setupParameters.riZ14NumStopSamp = convertToLong(riSetup.getZ14NumStopSamp(), 0L);
             setupParameters.riAutoSampExcludePn = riSetup.getExcludePn();
             setupParameters.riSubstPartRev = riSetup.getSubstPartRev();
+            setupParameters.riIgnorePartRev = riSetup.getIgnorePartRev();
             setupParameters.riDfltKeyRelVal = riSetup.getDfltKeyRelVal();
             setupParameters.riAllowAllNcSamp = "T".equals(riSetup.getAllowAllNcSamp());
             
@@ -1201,8 +1203,10 @@ public class AutoSamplingDAO extends BaseDAO {
                 setupParameters.riAutoSampExcludePn,
                 setupParameters.siteIsManaged,
                 setupParameters);
-        
-        qTemp.addParameter("DFLT_PR", setupParameters.riSubstPartRev);
+        if("T".equals(setupParameters.riIgnorePartRev)) {
+            qTemp.addParameter("DFLT_PR", setupParameters.riSubstPartRev);
+        }
+
         qTemp.addParameter("BU", setupParameters.businessUnit);
         qTemp.addParameter("MBU", setupParameters.mbu);
         
@@ -1488,8 +1492,12 @@ public class AutoSamplingDAO extends BaseDAO {
                 setupParameters.riAutoSampExcludePn,
                 setupParameters.siteIsManaged,
                 setupParameters);
+
+        if("T".equals(setupParameters.riIgnorePartRev)) {
+            qTemp.addParameter("DFLT_PR", setupParameters.riSubstPartRev);
+        }
         
-        qTemp.addParameter("DFLT_PR", setupParameters.riSubstPartRev);
+
         qTemp.addParameter("BU", setupParameters.businessUnit);
         qTemp.addParameter("MBU", setupParameters.mbu);
         
@@ -2282,7 +2290,10 @@ public class AutoSamplingDAO extends BaseDAO {
             default:
                 break;
         }
-        qTempl.append(" AND (RIM.PART_REVISION = :DFLT_PR) ");
+        if("T".equals(setupParameters.riIgnorePartRev)) {
+            qTempl.append(" AND (RIM.PART_REVISION = :DFLT_PR) ");
+        }
+
         qTempl.append(" AND (RIR.DATE_COMPLETED > :RunRange) ");
         qTempl.append(" WHERE (RIM.r_status = 'A') ");
         qTempl.append(" AND (RIS.r_status = 'A') ");
@@ -2304,8 +2315,10 @@ public class AutoSamplingDAO extends BaseDAO {
         } else {
             qTempl.append(" AND (rir.BUSINESS_UNIT = rim.BUSINESS_UNIT) ");
         }
-        
-        qTempl.addParameter("DFLT_PR", PR);
+        if("T".equals(setupParameters.riIgnorePartRev)) {
+            qTempl.addParameter("DFLT_PR", PR);
+        }
+
         qTempl.addDateParameter("RunRange", 
                 dateUtils.addDay(now, 0 - ((Long)Long.max(
                         setupParameters.riRiGoodDays,
@@ -2965,7 +2978,11 @@ public class AutoSamplingDAO extends BaseDAO {
             boolean siteIsManaged,
             SetupParameters setupParameters
     ) {
-        String templCommon = " AND (RM.PART_REVISION = :DFLT_PR) AND (RM.R_STATUS = 'A') AND (RM.BUSINESS_UNIT =:BU) ";
+        String templCommon = "";
+        if("T".equals(setupParameters.riIgnorePartRev)) {
+            templCommon = " AND (RM.PART_REVISION = :DFLT_PR) ";
+        }
+        templCommon += " AND (RM.R_STATUS = 'A') AND (RM.BUSINESS_UNIT =:BU) ";
         qTemp.append(" SELECT MOD_LINK_SN AS SN, NC.NC_PN AS PART_NUMBER, NC.NC_SUPPLIER AS SUPPLIER, NC.SITE_CODE, NC.MANUFACTURER, NC.PART_FAMILY, ")
                 .append(NCDateFld(srNcStatusRate) + " AS SOURCE_DATE,'N' AS ID, NC.BUSINESS_UNIT , " )
                 .append(" RIS.DISCONTINUE, RIS.USE_AS_SAMP, RIS.CHANGE_EVENT, RIS.CURR_LEVEL, RIS.PLAN_CODE , RM.RI_MASTER_PK ")
