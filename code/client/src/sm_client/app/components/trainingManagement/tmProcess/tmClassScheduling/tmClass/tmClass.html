@@ -297,7 +297,8 @@
                         <input type="checkbox" ng-model="vm.record.updatePersonnelToSkillRel" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
                     </div>
                     <div class="col-md-3 col-sm-4">
-            
+                        <button class="btn btn-primary form-control" ng-click="vm.applyClicked()" 
+                            ng-disabled="vm.isApplyButtonDisable()">{{vm.vari[0].APPLY}}</button>
                     </div>
                 </div>
             </fieldset>
@@ -332,6 +333,19 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="warningMessOkClick()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal" id="reasonForRevisionId" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <label>vm.vari[0].REASON_FOR_REVISION</label>
+                <input type="text" class="form-control" maxlength="48" ng-model="vm.reasonModified">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.reasonForRevisionOkClick()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

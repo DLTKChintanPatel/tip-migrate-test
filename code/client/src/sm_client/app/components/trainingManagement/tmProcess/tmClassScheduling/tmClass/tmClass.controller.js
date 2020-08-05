@@ -1,4 +1,4 @@
-// LINT_TAG CEF19EBC2D9CD75D12F55E40690C0673D9C27D643421C4E0207B20E523CDD587
+// LINT_TAG E04246BE1BDF88396A88171CC86E5573B8464DA1E2DE1D02563C4E635EAB604D
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -514,6 +514,60 @@ class TmClassController extends TmClassSchedulingController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    showApplyWarnMessage() {
+        let warningMessage = this.vari[0].APPLY_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_WARN_MESSAGE;
+        return this.messageDialogBoxService.show(warningMessage, this.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            return (res == this.MESSAGE_DIALOG_BOX.YES);
+        });
+    }
+
+    showReasonForRevision() {
+        this.reasonModified = this.vari[0].SYSTEM_UPDATED_FROM_CLASS_SCHEDULING_SCREEN;
+        angular.element('#reasonForRevisionId').modal('show');
+    }
+
+    reasonForRevisionOkClick() {
+        return new Promise((res, rej) => res());
+    }
+
+    applyClicked() {
+        if (this.showApplyWarnMessage()) {
+            this.showReasonForRevision().then(() => {
+                // this.applyUpdatePersonnelToSkillRelationRecords(this.domain.currentSelectedRecord);
+            });
+        }
+    }
+
+    applyUpdatePersonnelToSkillRelationRecords(record) {
+        let params = {
+            "tmClassScheduleDTO": record,
+            "businessUnit":       this.record.businessUnit,
+            "reasonModified":     this.reasonModified
+        };
+
+        this.tmClassService.applyUpdatePersonnelToSkillRelationRecords(params).then(data => {
+            if (data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.failedToUpdatePersonnelIdList && data.failedToUpdatePersonnelIdList.length > 0) {
+                let message = this.vari[0].FOLLOWING_PERSONNEL_IDS_NOT_UPDATED;
+                message = message.replace('%1%', this.getFailedPersonnelIds(data.failedToUpdatePersonnelIdList));
+                this.messageDialogBoxService.show(message, this.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    getFailedPersonnelIds(personnelIdList) {
+        let failedPersonnelIds  = '' + personnelIdList[0];
+        for (let i = 1; i < personnelIdList.length; i++) {
+            failedPersonnelIds += (', ' + personnelIdList[i]);
+        }
+        return failedPersonnelIds;
+    }
+
+    isApplyButtonDisable() {
+        return (this.isScreenReadOnly() || this.record.updatePersonnelToSkillRel == 'F');
     }
 }
 
