@@ -1,4 +1,4 @@
-// LINT_TAG E04246BE1BDF88396A88171CC86E5573B8464DA1E2DE1D02563C4E635EAB604D
+// LINT_TAG A1CF082EFFF6171BF12804AE22E5E350175D788D2DAD2FDF1B44FEC57D39A06
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -518,8 +518,8 @@ class TmClassController extends TmClassSchedulingController {
 
     showApplyWarnMessage() {
         let warningMessage = this.vari[0].APPLY_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_WARN_MESSAGE;
-        return this.messageDialogBoxService.show(warningMessage, this.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            return (res == this.MESSAGE_DIALOG_BOX.YES);
+        return this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            return (res == this.enums.MESSAGE_DIALOG_BOX.YES);
         });
     }
 
@@ -549,11 +549,11 @@ class TmClassController extends TmClassSchedulingController {
 
         this.tmClassService.applyUpdatePersonnelToSkillRelationRecords(params).then(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.failedToUpdatePersonnelIdList && data.failedToUpdatePersonnelIdList.length > 0) {
                 let message = this.vari[0].FOLLOWING_PERSONNEL_IDS_NOT_UPDATED;
                 message = message.replace('%1%', this.getFailedPersonnelIds(data.failedToUpdatePersonnelIdList));
-                this.messageDialogBoxService.show(message, this.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
     }
