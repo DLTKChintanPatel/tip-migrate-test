@@ -1,4 +1,4 @@
-// LINT_TAG A911E02BFAEC0FE6FDF096AB1181B10724DCE0DD763B940CD2B5A95DF39F403
+// LINT_TAG DA8766B679E6F9053ADB727E2FEA923F6B33353B984F44362D5F87F08C9CF1AE
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -433,7 +433,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 if ( col.dataField === 'operationCode' ) {
                     col.cellTemplate = (container, options) => {
                         container.append(`${options.data.operationCode}`);
-                        if (!this.domain.screenIsViewOnly && !this.domain.isRouteReadOnly) {
+                        if (!self.domain.screenIsViewOnly && !self.domain.isRouteReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };
@@ -456,7 +456,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                                 }
                             });
                         let template = "";
-                        if (!this.domain.screenIsViewOnly && !this.domain.isRouteReadOnly) {
+                        if (!self.domain.screenIsViewOnly && !self.domain.isRouteReadOnly) {
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
                             template += `</i>`;
@@ -471,7 +471,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (!this.domain.screenIsViewOnly && !this.domain.isRouteReadOnly) {
+                        if (!self.domain.screenIsViewOnly && !self.domain.isRouteReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDepartmentFind(${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };
@@ -493,7 +493,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                                 }
                             });
                         let template = "";
-                        if (!this.domain.screenIsViewOnly && !this.domain.isRouteReadOnly) {
+                        if (!self.domain.screenIsViewOnly && !self.domain.isRouteReadOnly) {
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDepartmentFind(${options.rowIndex})">`;
                             template += `</i>`;
@@ -508,7 +508,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (!this.domain.screenIsViewOnly && !this.domain.isRouteReadOnly) {
+                        if (!self.domain.screenIsViewOnly && !self.domain.isRouteReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.workCenterFind(${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };
@@ -530,7 +530,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                                 }
                             });
                         let template = "";
-                        if (!this.domain.screenIsViewOnly && !this.domain.isRouteReadOnly) {
+                        if (!self.domain.screenIsViewOnly && !self.domain.isRouteReadOnly) {
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                                 style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.rowIndex})">`;
                             template += `</i>`;

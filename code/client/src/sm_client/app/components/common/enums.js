@@ -1,5 +1,5 @@
 
-// LINT_TAG 53274934030E9A748A6A3BD5776BB489116159168E8AB9B07542162B2F68E34C
+// LINT_TAG 92E00BB0834AA1EF6A7B61C97D5DE327E759D9D9BB52F2BB68DD67D8429ED109
 'use strict';
 
 class Enums {
@@ -1377,6 +1377,11 @@ class Enums {
         this.TM_TRAINING_METHOD_LIST_GRID_GENERIC_NAME = "tmTrainingMethodListGridGenericName";
         this.TM_ROOM_SETUP_LIST_GRID_CONTAINER = "tmRoomSetupListGridContainer";
         this.TM_ROOM_SETUP_LIST_GRID_GENERIC_NAME = "tmRoomSetupListGridGenericName";
+
+        this.HISTORY_ROUTE_CODE_GRID_CONTAINER = "historyRouteCodeGridContainer";
+        this.HISTORY_ROUTE_CODE_GENERIC_NAME = "historyRouteCodeGenericName";
+        this.HISTORY_OP_STEPS_GRID_CONTAINER = "historyOpStepsGridContainer";
+        this.HISTORY_OP_STEPS_GENERIC_NAME = "historyOpStepsGenericName";
     }
 }
 
