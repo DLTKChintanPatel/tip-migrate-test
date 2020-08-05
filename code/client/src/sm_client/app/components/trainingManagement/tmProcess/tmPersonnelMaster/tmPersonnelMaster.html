@@ -109,7 +109,7 @@
             </div>
             <div class="modal-body" >
                 <div class="row margin-btn-rows">   
-                    <div class="col-md-12 col-sm-12 col-xs-12">
+                    <div class="col-md-12 col-sm-12 col-xs-12" ng-if="vm.showTmPmAuditModal">
                         <tipgrid 
                             gridcontainer="vm.tmPmHistoryListGridContainer" 
                             gridconfig="vm.tmPmHistoryListGridConfig" 
@@ -127,7 +127,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.tmPmAuditOkClicked()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
