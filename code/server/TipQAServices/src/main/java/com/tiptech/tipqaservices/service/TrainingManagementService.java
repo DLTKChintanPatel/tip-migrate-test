@@ -1,4 +1,4 @@
-// LINT_TAG 3EBB191B54DAC2840D8735D37A7C7A0C5416A157F2CB8E46CEFF42A5914D3FA3
+// LINT_TAG 211DC241C8B94EE2CB2046949003651D43B912B83A6738D56E29A9C3AFDB71B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -108,6 +108,7 @@ import static java.util.Objects.isNull;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.rtf.RTFEditorKit;
+import javax.sql.rowset.serial.SerialClob;
 import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1153,6 +1154,9 @@ public class TrainingManagementService {
         
         TmPersonnel tmPersonnel = new TmPersonnel();
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnel);
+        if (!isNullorEmpty(tmPersonnelDTO.getCommentsText())) {
+            tmPersonnel.setCommentsText(new SerialClob(tmPersonnelDTO.getCommentsText().toCharArray()));
+        }
         if(tmPersonnel.getPisn() == 0) {
             long pisn = trainingManagementDAO.getNextPisn();
             tmPersonnel.setPisn(pisn);
