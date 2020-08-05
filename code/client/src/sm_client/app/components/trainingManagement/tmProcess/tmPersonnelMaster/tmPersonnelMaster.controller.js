@@ -1,4 +1,4 @@
-// LINT_TAG 9AED4444ED9EC9850A5C5B9732AC419855AD2E152FBA19163E9428D6F6F5EB2A
+// LINT_TAG 6E410040D6E6FA4FC31DFDB185BDEED2EE56D85886934D59BE965464D28BB8D9
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -334,6 +334,7 @@ class TmPersonnelMasterController extends ComponentController {
     openTmPmHistoryModal(fromScreen, gridData) {
         this.commentSectionShow = true;
         this.tmPmModalHeaderLable = "";
+        this.showTmPmAuditModal = true;
         $("#commentAudit").html("");
         angular.element("#tmPmHistoryModal").modal("show");
         this.tmPmHistoryListGridConfig = this.getTmPmHistoryGridConfig(fromScreen);
@@ -626,6 +627,10 @@ class TmPersonnelMasterController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    tmPmAuditOkClicked() {
+        this.showTmPmAuditModal = false;
     }
 }
 
