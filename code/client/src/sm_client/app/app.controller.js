@@ -1,4 +1,4 @@
-// LINT_TAG 2D7533C654A482C81EE29AE73A4EE5D8C38D5ECEB12BD0AF987E3D859A1F3E49
+// LINT_TAG E8723086461F969DC6C8E6E76AFFF3909C59D6C6C31DEBE9C5A64980FF54671C
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -10,6 +10,7 @@ import { popTheMotdPopUp } from './components/accessControl/acAdministration/acG
 import lodash from 'lodash';
 import { gridDoubleClick, gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
+var context = {};
 
 class AppController extends ComponentController {
     constructor($scope, $state, userService, dataService, $stateParams, $q, domain, $timeout, $element, $rootScope) {
@@ -34,6 +35,7 @@ class AppController extends ComponentController {
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
 
+        context = this;
         this.module = [ "AC", "AM", "CA", "CH", "DM", "GT", "IP", "MD", "NC", "RI", "SN", "SPC", "SM", "TM", "TCM" ];
         this.selectedModule = this.module[0];
 
@@ -5516,3 +5518,8 @@ class AppController extends ComponentController {
 }
 
 export default AppController;
+
+export function getSFEMenuList(parentScope) {
+    context.userData = parentScope.userData;
+    return context.getShopFloorExecution(parentScope.vari[0]);
+}
