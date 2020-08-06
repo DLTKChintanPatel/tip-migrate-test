@@ -1,4 +1,4 @@
-// LINT_TAG 66F3F452A5AF3A1214171A4D08CBF2290DCBBA17CC6000363FA3A3FBA4A22E7D
+// LINT_TAG DF3A74527E95AC4B882E34039D784BE241D2BF825B106571B9A93DEC5A648D46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
@@ -1053,15 +1054,16 @@ public class ValidationService {
 
     public ResultAndMessage validateSupplierSite(Session session, String value, String aBusinessUnit, ValidationType aValidationType, String supplierNumber) {
         ResultAndMessage resultPair = new ResultAndMessage();
-
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(aBusinessUnit);
+            String masterBusinessUnit = gBusinessUnit.getParentBu() == null ? "" : gBusinessUnit.getParentBu();
             List<String> siteCodes;
             if(session == null) {
-                siteCodes = supplierDAO.getSupplierSiteCodes(supplierNumber, aBusinessUnit, userInfo.getMasterBusinessUnit());
+                siteCodes = supplierDAO.getSupplierSiteCodes(supplierNumber, aBusinessUnit, masterBusinessUnit);
             } else {
-                siteCodes = supplierDAO.getSupplierSiteCodes(session, supplierNumber, aBusinessUnit, userInfo.getMasterBusinessUnit());
+                siteCodes = supplierDAO.getSupplierSiteCodes(session, supplierNumber, aBusinessUnit, masterBusinessUnit);
             }
             resultPair.isSuccessful = (!siteCodes.isEmpty() && siteCodes.contains(value));
             if(!resultPair.isSuccessful) {

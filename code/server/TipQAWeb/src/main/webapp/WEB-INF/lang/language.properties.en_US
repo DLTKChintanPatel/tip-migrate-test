@@ -10252,3 +10252,6 @@ RECEIVER_LABEL_VERSION_2_2_3125_X_4 = Receiver Label - Version 2: 2.3125" (2 5/1
 LIMITED_SHELF_LIFE_VERSION_3_1_X_2_125 = Limited Shelf Life - Version 3: 1" x 2.125" (2 1/8)
 RECEIVER_LABEL_VERSION_4_4_X_5 = Receiver Label - Version 4: 4" x 5"
 LIMITED_SHELF_LIFE_VERSION_5_2_X_1 = Limited Shelf Life - Version 5: 2" x 1"
+TRACEABILITY_ALLOCATED_TO_SERIAL_NC_LETTER = One or more selected Serial Number is physically assigned to NC letters in Closer and cannot be modified.
+CAN_NOT_DELETE_NC_LETTER = This latter has physically assigned Serial Number in Closer and cannot be delete.
+CLEAR_OVERWRITE_TASK_PLANS = Clear or Overwrite task plans for letter?

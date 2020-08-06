@@ -5402,7 +5402,7 @@ public class NonconformanceService {
                 }
 
             //need to delete task plans if disposition changed
-            if(!isNew && !isNullorEmpty(updatesNclineD.getDisposition()) && !updatesNclineD.getDisposition().equals(fetchedNclineD.getDisposition())) {
+            if(!isNew && req.isOverWriteTaskPlan() && !isNullorEmpty(updatesNclineD.getDisposition()) && !updatesNclineD.getDisposition().equals(fetchedNclineD.getDisposition())) {
                 this.deleteTasksIfDispositionChange(nclineDUpdate);
             }
 
