@@ -1,4 +1,4 @@
-// LINT_TAG 397AD1457F4DB607B093BC295F0B5D8675A515AEB6C5565C568DDF9108541050
+// LINT_TAG 1592E3F8BFA0F5468483A7B78C5B258E3BD56E5712542F966791396C85FF18F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2221,18 +2221,22 @@ public class InterfaceService {
                     }
                     break;
                 case "ItemMaster":
-                    List<StgItemMaster> stgItemMasterData;
-                    AgentMaintenanceGridDataQueryDTO<StgItemMaster> itemMasterGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgItemMaster.class, request, true);
-                    stgItemMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(itemMasterGridDataQueryDTO);
-                    if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(itemMasterGridDataQueryDTO));
-                    }
-                    gridResults.setStgItemMasterData(stgItemMasterData);
-
-                    if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)){
+                    if(!StringHelper.isNullorEmpty(request.getParentTable()) && "itemMaster".equals(request.getParentTable()) ) {
+                        List<StgItemMaster> stgItemMasterData;
+                        AgentMaintenanceGridDataQueryDTO<StgItemMaster> itemMasterGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgItemMaster.class, request, true);
+                        stgItemMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(itemMasterGridDataQueryDTO);
+                        if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(itemMasterGridDataQueryDTO));
+                        }
+                        gridResults.setStgItemMasterData(stgItemMasterData);
+                    } else if( !StringHelper.isNullorEmpty(request.getParentTable()) && "altItem".equals(request.getParentTable()) &&
+                            (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType))){
                         List<StgAltItem> stgAltItemData;
                         AgentMaintenanceGridDataQueryDTO<StgAltItem> altItemGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgAltItem.class, request, false);
                         stgAltItemData = interfaceDAO.getStgGridDataByBuAndHostMrpType(altItemGridDataQueryDTO);
+                        if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(altItemGridDataQueryDTO));
+                        }
                         gridResults.setStgAltItemData(stgAltItemData);
                     }
                     break;
