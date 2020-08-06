@@ -1,4 +1,4 @@
-// LINT_TAG 8898874A277427C692EB1C581A2ABFBE307E7D7A9F41C5D4125324DCABFE69DE
+// LINT_TAG 33770C8C7253E101F0E60E9757CB77FDA1DDB09E09B46F5FAC54BAD9979E7A20
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3213,7 +3213,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             };
             this.dataService.uploadRiCriteriaResults(params).then( data => {
                 if ( data.data.message ) {
-                    this.showWarningMessages(data.data.message);
+                    let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    warningMessage = warningMessage.replace("%1%", file.name);
+                    this.showWarningMessages(warningMessage);
                 } else {
                     this.loadData();
                 }

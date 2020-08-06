@@ -1,4 +1,4 @@
-// LINT_TAG 90F8E00B666C3945D1F5B0395D9AD14E7DBB3CF0343A533C27A862D6EC1BF2FB
+// LINT_TAG 1BC9DE7173D35E4316AB4848BE84D96C86A7C47292932E5C0FD732E2038C05F0
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1401,7 +1401,8 @@ class RiSpecificCriteriaController extends ComponentController {
             };
             this.dataService.uploadRiCriteria(params).then( data => {
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", file.name);
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
                 } else {
                     data.data.savedCriteriaRecords = data.data.riCriteriaList ? data.data.riCriteriaList : [];
