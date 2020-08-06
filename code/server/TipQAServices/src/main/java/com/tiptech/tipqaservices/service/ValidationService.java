@@ -477,8 +477,6 @@ public class ValidationService {
                 }
             } else if(StringUtils.equals(aPartRev, aRecord.getPartRevision())) {
                 resultPair.setIsSuccessful(true);
-            } else if(aRecord.getPartRevision().equals(aPartRev)) {
-                resultPair.setIsSuccessful(true);
             } else {
                 resultPair.setIsSuccessful(false);
                 if(aValidationType == ValidationType.Lookup) {
