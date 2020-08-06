@@ -1,4 +1,4 @@
-// LINT_TAG ACCC191C1D90E39E5BE404542CF8673D2F34AC98E6BCEA8F6B63CBAB77848AE7
+// LINT_TAG C80250C21045066CD8F9492601281ABE3C4AAFE5F69AE3E72BDF84625A063395
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -272,7 +272,6 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
             if ( e.dataField == 'appProcedure' ) {
-                e.editorElement.addClass( "uppercase" );
                 e.editorOptions.maxLength = 40;
                 self.columnValueChangedForApplicableProc(e, "appProcedure");
             }

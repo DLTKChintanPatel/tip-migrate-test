@@ -1,4 +1,4 @@
-// LINT_TAG 87F4BA30F210A67F6924B46CE495113433899AC631166592C15707F4974C2315
+// LINT_TAG 822DB1B745F42B2CA60930BC7A084581F069B7A384A27B44DC5C40D2B26AD9ED
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2500,6 +2500,7 @@ class IpInspectInspectController extends IpInspectController {
             this.dataService.uploadIpCriteriaResults(params).then( data => {
                 if ( data.data.message ) {
                     let warningMessage = self.getVariMessage(data.data.message);
+                    warningMessage = warningMessage.replace("%1%", file.name);
                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.getData();

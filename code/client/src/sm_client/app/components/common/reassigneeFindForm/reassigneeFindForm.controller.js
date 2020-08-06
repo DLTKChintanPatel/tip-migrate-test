@@ -760,11 +760,13 @@ class ReassigneeFindFormController {
             //check for mixed case, which is instant fail without the need for a server call.
             let msg = this.isSingleCase(this.newWhoResp);
             if (msg) {
-                parentScope.warningMessage = msg;
+                // parentScope.warningMessage = msg;
                 $("#newAssigneeId").css("border-color", "red");
                 this.isNewAssigneeValid = false;
                 this.errorShow = true;
-                this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage = msg;
+                angular.element('#warningMess').modal('show');
+                // this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 return this.dataService.validateAssignToData(params, true).then(data => {
                     if (data.data.message) {
@@ -795,11 +797,13 @@ class ReassigneeFindFormController {
         //check for mixed case, which is instant fail without the need for a server call.
         let msg = this.isSingleCase(this.ccLoginId);
         if (msg) {
-            parentScope.warningMessage = msg;
+            // parentScope.warningMessage = msg;
             $("#ccLoginId").css("border-color", "red");
             this.isNewAssigneeValid = false;
             this.errorShow2 = true;
-            this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.warningMessage = msg;
+            angular.element('#warningMess').modal('show');
+            // this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             return this.dataService.validateAssignToData(params, true).then(data => {
                 if (data.data.message) {
