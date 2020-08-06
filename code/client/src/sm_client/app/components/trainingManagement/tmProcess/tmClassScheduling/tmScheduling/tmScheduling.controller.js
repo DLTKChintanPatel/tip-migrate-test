@@ -1,4 +1,4 @@
-// LINT_TAG 69A9623832E5C5E8E3A469A1696F40455485EADD64AF8759D798EBD719860B09
+// LINT_TAG FF3AB3C9DC4F0B1385AC8FCD39C932E2D56A5AFF5359D56CDBB41A5BC3794415
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -72,8 +72,12 @@ class TmSchedulingController extends TmClassSchedulingController {
         gridConfig.export = {
             "enabled": true
         };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 16
+        };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'standard'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
@@ -82,6 +86,7 @@ class TmSchedulingController extends TmClassSchedulingController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e);
             $log.info( 'onContentReady' );
             let dataGrid = getGridInstance( self.tmClassSchedulingListGridContainer );
             let selectedRows = dataGrid.getSelectedRowsData();
@@ -177,43 +182,47 @@ class TmSchedulingController extends TmClassSchedulingController {
         // };
 
         gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
-            var index = self.tmClassSchedulingListData.indexOf( e.data );
-            if (self.domain.recordEdited == false) {
-                self.selectedRelationOriginalData = angular.copy(self.tmClassSchedulingListData.indexOf( self.selectedRelationKey ));
-            }
-            if (self.domain.recordEdited == true && index != self.tmClassSchedulingListData.indexOf( self.selectedRelationKey )) {
-                e.cancel = true;
+            if ( e.parentType == 'dataRow' ) {
+                $log.info( 'onEditingStart', e );
+                var index = self.tmClassSchedulingListData.indexOf( e.data );
+                if (self.domain.recordEdited == false) {
+                    self.selectedRelationOriginalData = angular.copy(self.tmClassSchedulingListData.indexOf( self.selectedRelationKey ));
+                }
+                if (self.domain.recordEdited == true && index != self.tmClassSchedulingListData.indexOf( self.selectedRelationKey )) {
+                    e.cancel = true;
+                }
             }
         };
 
         gridConfig.onCellClick = ( e ) => {
-            if (self.domain.recordEdited == false) {
-                if (e.data) {
-                    self.selectedRelationKey = e.data;
+            if ( e.parentType == 'dataRow' ) {
+                if (self.domain.recordEdited == false) {
+                    if (e.data) {
+                        self.selectedRelationKey = e.data;
+                    }
                 }
-            }
-            e.component.selectRows(self.selectedRelationKey, false);
-            if (self.gridcanedit == true) {
-                self.disableDeleteButton = false;
-                e.component.columnOption("personnelId", "allowEditing", true);
-                e.component.columnOption("scheduled", "allowEditing", true);
-                e.component.columnOption("confirmed", "allowEditing", true);
-                e.component.columnOption("attendance", "allowEditing", true);
-                e.component.columnOption("testResults", "allowEditing", true);
-                e.component.columnOption("dateClassTaken", "allowEditing", true);
-                e.component.columnOption("testScore", "allowEditing", true);
-                e.component.columnOption("dateTested", "allowEditing", true);
-            } else {
-                self.disableDeleteButton = true;
-                e.component.columnOption("personnelId", "allowEditing", false);
-                e.component.columnOption("scheduled", "allowEditing", false);
-                e.component.columnOption("confirmed", "allowEditing", false);
-                e.component.columnOption("attendance", "allowEditing", false);
-                e.component.columnOption("testResults", "allowEditing", false);
-                e.component.columnOption("dateClassTaken", "allowEditing", false);
-                e.component.columnOption("testScore", "allowEditing", false);
-                e.component.columnOption("dateTested", "allowEditing", false);
+                e.component.selectRows(self.selectedRelationKey, false);
+                if (self.gridcanedit == true) {
+                    self.disableDeleteButton = false;
+                    e.component.columnOption("personnelId", "allowEditing", true);
+                    e.component.columnOption("scheduled", "allowEditing", true);
+                    e.component.columnOption("confirmed", "allowEditing", true);
+                    e.component.columnOption("attendance", "allowEditing", true);
+                    e.component.columnOption("testResults", "allowEditing", true);
+                    e.component.columnOption("dateClassTaken", "allowEditing", true);
+                    e.component.columnOption("testScore", "allowEditing", true);
+                    e.component.columnOption("dateTested", "allowEditing", true);
+                } else {
+                    self.disableDeleteButton = true;
+                    e.component.columnOption("personnelId", "allowEditing", false);
+                    e.component.columnOption("scheduled", "allowEditing", false);
+                    e.component.columnOption("confirmed", "allowEditing", false);
+                    e.component.columnOption("attendance", "allowEditing", false);
+                    e.component.columnOption("testResults", "allowEditing", false);
+                    e.component.columnOption("dateClassTaken", "allowEditing", false);
+                    e.component.columnOption("testScore", "allowEditing", false);
+                    e.component.columnOption("dateTested", "allowEditing", false);
+                }
             }
         };
 
@@ -235,30 +244,34 @@ class TmSchedulingController extends TmClassSchedulingController {
             }
 
             e.editorOptions.onValueChanged = function ( args ) {
-                $log.info('onValueChanged', args);
-                if (e.dataField == "personnelId") {
-                    e.row.data.personnelId = args.value;
-                } else if (e.dataField == 'scheduled') {
-                    e.row.data.scheduled = args.value;
-                } else if (e.dataField == 'confirmed') {
-                    e.row.data.confirmed = args.value;
-                } else if (e.dataField == "attendance") {
-                    e.row.data.attendance = args.value;
-                } else if (e.dataField == 'dateClassTaken') {
-                    e.row.data.dateClassTaken = args.value;
-                } else if (e.dataField == 'testScore') {
-                    e.row.data.testScore = args.value;
-                } else if (e.dataField == "dateTested") {
-                    e.row.data.dateTested = args.value;
-                } else if (e.dataField == 'testResults') {
-                    e.row.data.testResults = args.value;
+                if ( e.parentType == 'dataRow' ) {
+                    $log.info('onValueChanged', args);
+                    if (e.dataField == "personnelId") {
+                        e.row.data.personnelId = args.value;
+                    } else if (e.dataField == 'scheduled') {
+                        e.row.data.scheduled = args.value;
+                    } else if (e.dataField == 'confirmed') {
+                        e.row.data.confirmed = args.value;
+                    } else if (e.dataField == "attendance") {
+                        e.row.data.attendance = args.value;
+                    } else if (e.dataField == 'dateClassTaken') {
+                        e.row.data.dateClassTaken = args.value;
+                    } else if (e.dataField == 'testScore') {
+                        e.row.data.testScore = args.value;
+                    } else if (e.dataField == "dateTested") {
+                        e.row.data.dateTested = args.value;
+                    } else if (e.dataField == 'testResults') {
+                        e.row.data.testResults = args.value;
+                    }
+                    self.domain.recordEdited = true;
+                    self.domain.saveDataDisable = false;
                 }
-                self.domain.recordEdited = true;
-                self.domain.saveDataDisable = false;
             };
         };
 
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
             $log.info( 'onSelectionChanged', e );
             if (!self.domain.recordEdited) {
                 let key = e.selectedRowKeys.length > 0 ? e.selectedRowKeys[0] : null;

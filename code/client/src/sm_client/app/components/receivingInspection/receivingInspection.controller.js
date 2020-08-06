@@ -1091,6 +1091,7 @@ class ReceivingInspectionController extends ComponentController {
         let params = angular.copy(this.domain.modifiedRiIdentRec);
         params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
         params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
+        params.validationNotRequired = true;
         return this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
             if (data.message) {
                 return this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);

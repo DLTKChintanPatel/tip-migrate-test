@@ -1,4 +1,4 @@
-// LINT_TAG 966E0AB89A64ED02B56B57924D6F6FA83CB5936EFC8E212C8F19A70720132489
+// LINT_TAG D58804061D7866F4D81A096C9CCEDBF8C60488752B237090A4623BACBA8BF331
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -46,6 +46,7 @@ class ZoomMemoFormController extends ComponentController {
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
+                    self.zoomElement.textValue = angular.copy(self.zoomMemoTextValue);
                     self.zoomElement.ngChangeEvent(self.zoomElement.dataSource);
                 }
             });

@@ -1,4 +1,4 @@
-// LINT_TAG F878EB13306DDC7F542D6E675E0C37F04834976C7AD46C75913C2A88BEB63D1E
+// LINT_TAG 3AF764FCCBCE695CF602202793942D24966023B3CA2ABC0CB6F7A2C4988930DA
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -938,32 +938,38 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     updateTaskPlanText (scope) {
-        if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
-            super.lockNc(this.ncRecord.ncsn);
-        }
         if (!scope) {
             scope = this;
+        }
+        if (scope.domain.lockedNcsn != scope.ncRecord.ncsn) {
+            scope.lockNc(scope.ncRecord.ncsn);
         }
         $log.info( 'updateTaskPlanText ' );
         let row = scope.getSelectedRow();
         if ( row != null ) {
             row.isTaskPlanTextRevised = 'T';
             row.taskPlanText = angular.copy(scope.taskPlanText);
+            if (this.bindValue && this.bindValue == "taskPlanText") {
+                row.taskPlanText = angular.copy(this.textValue);
+            }
         }
     }
 
     updateResultText (scope) {
-        if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
-            super.lockNc(this.ncRecord.ncsn);
-        }
         if (!scope) {
             scope = this;
+        }
+        if (scope.domain.lockedNcsn != scope.ncRecord.ncsn) {
+            scope.lockNc(scope.ncRecord.ncsn);
         }
         $log.info( 'updateResultText ' );
         let row = scope.getSelectedRow();
         if ( row != null ) {
             row.isResultTextRevised = 'T';
             row.resultsText = angular.copy(scope.resultsText);
+            if (this.bindValue && this.bindValue == "resultsText") {
+                row.taskPlanText = angular.copy(this.textValue);
+            }
         }
     }
 

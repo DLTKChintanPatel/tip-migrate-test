@@ -1,4 +1,4 @@
-// LINT_TAG AC92FB889F29825C06881BF374B1E732BF8E40524D05EDE34912993969E84F61
+// LINT_TAG F2D5C057BCE8D761A04003B7484A15424C71610C74F35DCD36A434F7B80D7C9F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1588,8 +1588,10 @@ class CaFollowUpController extends CorrectiveActionController {
                 } else {
                     this.updateMemosTextForLetter();
                 }
-                this.domain.setCaReturnState(null);
-                this.domain.clearPreviousStateData();
+                if ( !super.getGoingToState().includes( "app.correctiveaction" ) ) {
+                    this.domain.setCaReturnState(null);
+                    this.domain.clearPreviousStateData();
+                }
                 this.domain.lockedByOther = false;
                 if (this.caRecord) {
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);

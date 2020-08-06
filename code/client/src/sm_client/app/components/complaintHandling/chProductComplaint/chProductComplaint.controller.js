@@ -1,4 +1,4 @@
-// LINT_TAG DCC97F20752BC65E7A17021073AAA2A7910279C7D78F8D8EBEA44873AB471B4B
+// LINT_TAG 85CA1079AF8E31DA0C76F46687FEDFBFF7504CD7192EF0BE92BFA12DFDF7AC5F
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -899,7 +899,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               10
             },
             {
                 "id":                      "quantityShipped",
@@ -1778,7 +1779,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 chlinesQtyTotal = chlinesQtyTotal + this.chData.chProductComplaint[i].product.lineQty;
             }
             if ( chlinesQtyTotal < this.chRecord.chQtyCh ) {
-                this.warningMessage = this.vari[0].QTY_DO_NOT_MATCH;
+                this.warningMessage = this.vari[0].REVIEW_CORRECT_COMPLAINT_QUANTITY_DISCREPANCIES;
                 angular.element( '#warningMessChDiscrep' ).modal( 'show' );
                 deferred.reject( "qty not valid" );
             } else {
