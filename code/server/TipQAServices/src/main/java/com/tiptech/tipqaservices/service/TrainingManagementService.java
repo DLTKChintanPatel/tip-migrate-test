@@ -1,4 +1,4 @@
-// LINT_TAG D3A63D94708F117A728914C34452314785711CC9225B506992D592688BB9EAA2
+// LINT_TAG 9E1F218AA47499E2EA02ADE04DB211257F68F7059796A1414666349435182F07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -108,6 +108,7 @@ import static java.util.Objects.isNull;
 import javax.swing.text.BadLocationException;
 import javax.swing.text.Document;
 import javax.swing.text.rtf.RTFEditorKit;
+import javax.sql.rowset.serial.SerialClob;
 import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1153,6 +1154,9 @@ public class TrainingManagementService {
         
         TmPersonnel tmPersonnel = new TmPersonnel();
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnel);
+        if (!isNullorEmpty(tmPersonnelDTO.getCommentsText())) {
+            tmPersonnel.setCommentsText(new SerialClob(tmPersonnelDTO.getCommentsText().toCharArray()));
+        }
         if(tmPersonnel.getPisn() == 0) {
             long pisn = trainingManagementDAO.getNextPisn();
             tmPersonnel.setPisn(pisn);
@@ -1171,7 +1175,7 @@ public class TrainingManagementService {
             tmPersonnelBum.setInstructor("F"); 
         }
         BeanUtils.copyProperties(tmPersonnel , tmPersonnelDTO);
-        String[] ignorProps = {"allowBuAccess", "instructor", "tmPersonnelBumPk"};
+        String[] ignorProps = {"allowBuAccess", "tmPersonnelBumPk"};
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelBum, ignorProps);
         TmPersonnelBumAudit tmPersonnelBumAudit =  new TmPersonnelBumAudit();
         trainingManagementDAO.saveUpdateObject(tmPersonnelBum);

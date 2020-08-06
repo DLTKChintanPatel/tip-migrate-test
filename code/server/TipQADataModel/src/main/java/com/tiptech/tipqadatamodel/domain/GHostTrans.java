@@ -1,4 +1,4 @@
-// LINT_TAG D69C74DA50AE792DF7943E5BB32ECE64290C020D38A48C807FA3CBEF5E15923D
+// LINT_TAG BB4A72A955F0F4BDA58C2DFA540683A449338EB734D3CF7256EC85EBFC39ECE9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -236,8 +236,8 @@ public class GHostTrans extends DomainBase {
     }
 
     public void setErrorMsg(String errorMsg) {
-        if (errorMsg != null && errorMsg.length() > 100) {
-            errorMsg = errorMsg.substring(0, 100);
+        if (errorMsg != null && errorMsg.length() > 4000) {
+            errorMsg = errorMsg.substring(0, 4000);
         }
         this.errorMsg = errorMsg;
     }

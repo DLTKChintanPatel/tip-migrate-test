@@ -1,4 +1,4 @@
-// LINT_TAG 9DDF7AD6276A8F2AF8CE14BC59A82A34AC7C9EBEF56B588B2B9E04702E319CCE
+// LINT_TAG 25D04DCE6061588F2470BE4C0B0CBA74D83C0C788F2551F9D98B8C5798962E45
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
@@ -698,34 +698,33 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
             TipcpintfxsServiceClientBaseResponseDTO soapResponse = tipcpintfxsServiceClient.updateReceiverOut(receiverOutSoapRequestDTO, hostTrans.getHostOrganization(), agentInfo);
             logger.debug("InterfaceTIipQaToDeltekService.processSingleReceiverOutHostTrans wsRequest: " + soapResponse.getSoapMethodRequest());
-            agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "wsRequest: " + soapResponse.getSoapMethodRequest(), logs);
+            boolean hasWarning = false;
             switch(soapResponse.getSeverity()) {
                 case WARNING:
-                    hostTrans.setErrorMsg(soapResponse.getMessage());
-                    logger.error(soapResponse.getMessage());
-                    agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Info/Warning message: " + soapResponse.getMessage(), logs);
+                    logger.warn(soapResponse.getMessage());
+                    hasWarning = true;
                 case SUCCESS:
                     hostTrans.setTranstat("C");
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Successfully saved in DELTEK Interface", logs);
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            hasWarning ? EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING : EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Successfully saved in DELTEK Interface" + (hasWarning ? " with Warning": ""),
+                            logs);
                     processReceiverOutRecordAfterSuccessfulResponse(hostTrans, hostTransDispList, receiverOutSoapRequestDTO, ghrStatus, agentInfo, logId, logs, currentDate);
                     break;
                 case ERROR:
                     hostTrans.setTranstat("E");
-                    hostTrans.setErrorMsg(soapResponse.getMessage());
+//                    hostTrans.setErrorMsg(soapResponse.getMessage());
                     logger.error(soapResponse.getMessage());
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Error occurred while saving in DELTEK Interface", logs);
                     if(hostTransDispList != null) {
                         for(GHostTransDisp hostTransDisp: hostTransDispList) {
-                            hostTransDisp.setHostSerialLotSubKey(oldSubkeyForGHostTransDisp.get(hostTransDisp.getGHostTransDispPk())); // reverting back the changes
+                            hostTransDisp.setHostSerialLotSubKey(oldSubkeyForGHostTransDisp.get(hostTransDisp.getGHostTransDispPk()));
                         }
                     }
-                    if("Errors".equals(agentInfo.getAgentOptions().interfaceAgentOptions.errorLoggingName)) {
-                        agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Errored WsRequest: " + soapResponse.getSoapMethodRequest(), logs);
-                    }
-                    agentLog.addAgentLogDetailsSplittingLogTrace(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Deltek server throws Error message: " + soapResponse.getMessage(), logs);
-                    break;
                 default:
                     break;
             }
+            setGHostTransErrorMsgFromDeltekResponseForReceiver(soapResponse, hostTrans, agentInfo);
             gHostTransDAO.updateGHostTrans(hostTrans);
             for(GHostTransDisp transDisp:hostTransDispList) {
                 if((!StringHelper.isNullorEmpty(transDisp.getDisposition())) && "ANRSD".contains(transDisp.getDisposition())) {
@@ -746,6 +745,35 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             }
             gHostTransDAO.saveOrUpdateGHostTrans(hostTrans, false);
         }
+    }
+
+    private void setGHostTransErrorMsgFromDeltekResponseForReceiver(TipcpintfxsServiceClientBaseResponseDTO soapResponse,
+                                                                    GHostTrans hostTrans,
+                                                                    AgentInfoDTO agentInfo) {
+
+        StringBuilder errorMsgBuilder = new StringBuilder();
+        if("Debugging".equals(agentInfo.getAgentOptions().interfaceAgentOptions.errorLoggingName)) {
+            errorMsgBuilder.append("WebService Request: ")
+                    .append(soapResponse.getSoapMethodRequest());
+        }
+        switch(soapResponse.getSeverity()) {
+            case WARNING:
+                if(!"Errors".equals(agentInfo.getAgentOptions().interfaceAgentOptions.errorLoggingName)) {
+                    errorMsgBuilder.insert(0, soapResponse.getMessage() +"\n");
+                }
+                break;
+            case ERROR:
+                errorMsgBuilder.insert(0, soapResponse.getMessage() +"\n");
+                if("Detailed".equals(agentInfo.getAgentOptions().interfaceAgentOptions.errorLoggingName)) {
+                    logger.info("WebService Request: " + soapResponse.getSoapMethodRequest());
+                    errorMsgBuilder.append("WebService Request: ")
+                            .append(soapResponse.getSoapMethodRequest());
+                }
+                break;
+            default:
+                break;
+        }
+        hostTrans.setErrorMsg(errorMsgBuilder.toString());
     }
 
     private void updateHostTransRecordForReceiverOut(GHostTrans hostTrans, String transtat, String errorMsg){
@@ -933,9 +961,11 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             String paymentDisp,
             boolean ghrStatusExist) {
         RcminspInsplnrejRejectioninf rejectionRecord = new RcminspInsplnrejRejectioninf();
-        rejectionRecord.setTransType(ghrStatusExist
-                ? EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.UPDATE
-                : EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT);
+//        rejectionRecord.setTransType(ghrStatusExist
+//                ? EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.UPDATE
+//                : EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT);
+        rejectionRecord.setTransType(ghrStatusExist ? EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT : EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE.INSERT);
+        // As per the new requirement, always transType will be INSERT
         rejectionRecord.setRcminspInsplnrejRejectioninfRejQty(objectToString(quantity));
         rejectionRecord.setsOpRejDispnCd(paymentDisp);
         rejectionRecord.setsRejDispnCd(type);
@@ -945,6 +975,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             rejectionRecord.setScrpRsnCd(objectToString(hostTrans.getReasonCdScrap()));
         }
         rejectionRecord.setQuantity(quantity);
+		
         return rejectionRecord;
     }
 

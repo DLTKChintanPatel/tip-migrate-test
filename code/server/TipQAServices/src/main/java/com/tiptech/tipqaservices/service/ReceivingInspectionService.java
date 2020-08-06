@@ -1,4 +1,4 @@
-// LINT_TAG 2199E242E22EC24B101DD39C8D28959392A1389E09DD94BB855421D45DE70BAF
+// LINT_TAG 234FE1402CD32C0E19E4C45709BF515832AA56DE46D3A54388F31A9A8E8A3C51
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1261,7 +1261,7 @@ public class ReceivingInspectionService {
         req.setSiteCode(riRecord.getSiteCode());
         req.setManufacturer(riRecord.getManufacturer());
         req.setIncludeMbu(false);
-        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(session, req, buList);
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(session, req, riSetup, buList);
         if (!riFaiList.isEmpty()) {
             return receivingDAO.getFaiIncompleteCritCodes(session, riRecord.getBusinessUnit(), riFaiList.get(0).getRisn());
         } else {
@@ -3482,10 +3482,12 @@ public class ReceivingInspectionService {
         }
 
         String message = "";
-        Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false);
-        if(fails.size() > 0) {
-            String tempMessage = new ObjectMapper().writeValueAsString(fails);
-            message = tempMessage.trim();
+        if (!dto.isValidationNotRequired()) {
+            Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false);
+            if(fails.size() > 0) {
+                String tempMessage = new ObjectMapper().writeValueAsString(fails);
+                message = tempMessage.trim();
+            }
         }
 
         if(message.length() == 0) {
@@ -7662,7 +7664,7 @@ public class ReceivingInspectionService {
         faiReq.setManufacturer(riRecord.getManufacturer());
         faiReq.setIncludeMbu(false);
 
-        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(faiReq, buList);
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(faiReq, riSetup, buList);
 
         if((riFaiList == null || riFaiList.isEmpty()) && "T".equals(riSetup.getActivateFirstArticle())) {
             isFaiRequired = true;
@@ -7671,7 +7673,8 @@ public class ReceivingInspectionService {
             boolean doReactivate = false;
             boolean reactivateAfterInactivity = true;
             for (RiFirstArticle fai : riFaiList) {
-                if (reactivateDate == null || fai.getDateCompleted().before(reactivateDate)) {
+                if (reactivateDate == null || (
+                        (fai.getDateCompleted() != null) && fai.getDateCompleted().before(reactivateDate))) {
                     reactivateDate = fai.getDateCompleted();
                     doReactivate = "T".equals(fai.getFaiComplete()) && "T".equals(fai.getForceFiOnNextR());
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG AB0919E7584B5F498430C7D196FD88BB20D7A6C55ECA0318E29FF60566ACA8CD
+// LINT_TAG 47B9235A187DF4C765626881F6660A76EA85E6098DD9F3E0C6E1EBA247FD2A13
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -14,23 +14,23 @@ public class RcminspInsphdrQcinspections {
 
     public String getXmlString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("<RCMINSP_INSPHDR_QCINSPECTIONS keys=\"INSP_ID\" tranType=\"%transType%\">\n");
+        sb.append(" <RCMINSP_INSPHDR_QCINSPECTIONS keys=\"INSP_ID\" tranType=\"%transType%\">\n");
         if(!StringHelper.isNullorEmpty(inspId)) {
-            sb.append("        <INSP_ID>%inspId%</INSP_ID>\n");
+            sb.append(" <INSP_ID>%inspId%</INSP_ID>\n");
         }
         if(!StringHelper.isNullorEmpty(inspDate)) {
-            sb.append("        <INSP_DT>%inspDate%</INSP_DT>\n");
+            sb.append(" <INSP_DT>%inspDate%</INSP_DT>\n");
         }
         if(!StringHelper.isNullorEmpty(recptId)) {
-            sb.append("        <RECPT_ID>%recptId%</RECPT_ID>\n");
+            sb.append(" <RECPT_ID>%recptId%</RECPT_ID>\n");
         }
         if(!StringHelper.isNullorEmpty(whseId)) {
-            sb.append("        <WHSE_ID>%whseId%</WHSE_ID>\n");
+            sb.append(" <WHSE_ID>%whseId%</WHSE_ID>\n");
         }
         if(rcminspInsplnInspdetails != null) {
             sb.append(rcminspInsplnInspdetails.getXmlString());
         }
-        sb.append("</RCMINSP_INSPHDR_QCINSPECTIONS>\n");
+        sb.append(" </RCMINSP_INSPHDR_QCINSPECTIONS>\n");
 
         String xmlString  = sb.toString();
         xmlString = xmlString.replaceAll("%transType%", transType.getValue());

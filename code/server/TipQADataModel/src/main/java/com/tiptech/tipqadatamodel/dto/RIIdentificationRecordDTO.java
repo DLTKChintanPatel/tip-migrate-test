@@ -31,6 +31,7 @@ public class RIIdentificationRecordDTO extends BaseDTO {
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date calculatedShelfLifeExpirationDate;
+    private boolean validationNotRequired = false;
 
 
     private List<String> userAcceptedWarnings;
@@ -174,6 +175,14 @@ public class RIIdentificationRecordDTO extends BaseDTO {
         this.projectDesc = projectDesc;
     }
 
+    public boolean isValidationNotRequired() {
+        return validationNotRequired;
+    }
+
+    public void setValidationNotRequired(boolean validationNotRequired) {
+        this.validationNotRequired = validationNotRequired;
+    }
+
     @Override
     public String toString() {
         return "RIIdentificationRecordDTO{" +
@@ -193,6 +202,7 @@ public class RIIdentificationRecordDTO extends BaseDTO {
                 ", modelNumber='" + modelNumber + '\'' +
                 ", projectDesc='" + projectDesc + '\'' +
                 ", calculatedShelfLifeExpirationDate=" + calculatedShelfLifeExpirationDate +
+                ", validationNotRequired=" + validationNotRequired +
                 ", userAcceptedWarnings=" + userAcceptedWarnings +
                 '}';
     }

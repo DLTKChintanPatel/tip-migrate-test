@@ -1,4 +1,4 @@
-// LINT_TAG DEEDC89B39BC112CB9A370AE45F30A1F0B36C89BABDB0FA827E0B85E7D08222A
+// LINT_TAG 36C3CBBF454EAB7141992FBF37F204788822E6A1B1DF295F2AFAA83132B73CD5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2615,6 +2615,7 @@ public class InterfaceToTipQaDataService {
 
     public void populateGWorkOrderFromStage(GWorkOrders workOrder, StgWorkOrder stgWorkOrder, Boolean newRecord,
                                             long logId, AgentInfoDTO agentInfo) throws Exception {
+        boolean isOracleERP = agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue());
         if (newRecord) {
             workOrder.setRoutingFromHost("F");
             workOrder.setWorkOrderType("P");
@@ -2630,7 +2631,7 @@ public class InterfaceToTipQaDataService {
 
         applyOverwriteSettings(logId, agentInfo, stgWorkOrder, workOrder, newRecord, new HashMap<>(), null);
         workOrder.setJobdate(stgWorkOrder.getJobDate());
-        workOrder.setHostOrganization(stgWorkOrder.getWarehouse());
+        workOrder.setHostOrganization(isOracleERP ? stgWorkOrder.getWarehouse() : stgWorkOrder.getHostOrganization());
         workOrder.setMrpRouteRev(stgWorkOrder.getMrpRouteRev());
         workOrder.setAlternate(stgWorkOrder.getAlternate());
     }
@@ -9150,7 +9151,8 @@ stgSpecificCriteria.getSiteCode() : null,
             for (StgAltItem stgAltItem : stgAltItemList) {
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Alternate Item record: " + stgAltItem.getPartNumber() + " Alternate Part Sequence Number: " + stgAltItem.getAltPartSeqNo(), logs);
+                        "Alternate Item: Part Number: " + stgAltItem.getPartNumber() + "; Sequence: " + stgAltItem.getAltPartSeqNo()
+                                + "; Mfg. PN: " + stgAltItem.getMfgPartNumber() + "; Supplier PN: " + stgAltItem.getSupplierPartNumber(), logs);
 
                 Boolean saveResult = true;
                 String[] propertiesToSkip = null;
