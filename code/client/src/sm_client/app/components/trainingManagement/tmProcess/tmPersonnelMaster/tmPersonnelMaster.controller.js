@@ -143,9 +143,12 @@ class TmPersonnelMasterController extends ComponentController {
     }
 
     deleteSegment() {
+        let recordToDelete = angular.copy(this.domain.currentSelectedRecord);
+        this.convertDateBack(recordToDelete);
+
         let params = {
             "isNew":          false,
-            "tmPersonnelDTO": this.domain.currentSelectedRecord,
+            "tmPersonnelDTO": recordToDelete,
             "businessUnit":   this.userData.businessUnit
         };
         params.tmPersonnelDTO.RStatus = "I";
@@ -181,9 +184,12 @@ class TmPersonnelMasterController extends ComponentController {
     }
 
     reactivateSegment() {
+        let recordToReactivate = angular.copy(this.domain.currentSelectedRecord);
+        this.convertDateBack(recordToReactivate);
+
         let params = {
             "isNew":          false,
-            "tmPersonnelDTO": this.domain.currentSelectedRecord,
+            "tmPersonnelDTO": recordToReactivate,
             "businessUnit":   this.userData.businessUnit
         };
         params.tmPersonnelDTO.RStatus = "A";
