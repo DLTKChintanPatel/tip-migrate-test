@@ -1,4 +1,4 @@
-// LINT_TAG 3CAA24A338B868457B7C83275E14B2DCABBE1864FBA36E92B0788587BBC0CB9E
+// LINT_TAG 3A9C4DAFC2FE46BD679B2E7C8C1BE3C93C08347404B140576334127030D36E61
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1261,7 +1261,7 @@ public class ReceivingInspectionService {
         req.setSiteCode(riRecord.getSiteCode());
         req.setManufacturer(riRecord.getManufacturer());
         req.setIncludeMbu(false);
-        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(session, req, buList);
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(session, req, riSetup, buList);
         if (!riFaiList.isEmpty()) {
             return receivingDAO.getFaiIncompleteCritCodes(session, riRecord.getBusinessUnit(), riFaiList.get(0).getRisn());
         } else {
@@ -3482,10 +3482,12 @@ public class ReceivingInspectionService {
         }
 
         String message = "";
-        Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false);
-        if(fails.size() > 0) {
-            String tempMessage = new ObjectMapper().writeValueAsString(fails);
-            message = tempMessage.trim();
+        if (!dto.isValidationNotRequired()) {
+            Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, dto.getUserAcceptedWarnings(), false);
+            if(fails.size() > 0) {
+                String tempMessage = new ObjectMapper().writeValueAsString(fails);
+                message = tempMessage.trim();
+            }
         }
 
         if(message.length() == 0) {
@@ -7662,7 +7664,7 @@ public class ReceivingInspectionService {
         faiReq.setManufacturer(riRecord.getManufacturer());
         faiReq.setIncludeMbu(false);
 
-        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(faiReq, buList);
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(faiReq, riSetup, buList);
 
         if((riFaiList == null || riFaiList.isEmpty()) && "T".equals(riSetup.getActivateFirstArticle())) {
             isFaiRequired = true;

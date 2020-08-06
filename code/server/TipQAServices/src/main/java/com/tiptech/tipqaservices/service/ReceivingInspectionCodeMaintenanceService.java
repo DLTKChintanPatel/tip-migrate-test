@@ -1,4 +1,4 @@
-// LINT_TAG 1A3EEC259FD7AF1D564C950012772657B9FD01AF88D634D345E1C2E012D83B2E
+// LINT_TAG 9C13602CDE824BC7A3546C48C2B06F207EFDDA43F508B9795B78F158A5B985E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -298,6 +298,9 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     @Autowired
     private ReceivingInspectionService receivingInspectionService;
+
+    @Autowired
+    private RiSetupDAO riSetupDAO;
     
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
@@ -914,7 +917,8 @@ public class ReceivingInspectionCodeMaintenanceService {
             businessUnit = userInfo.getBusinessUnit();
         }
         List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
-        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(req, buList);
+        RiSetup riSetup = riSetupDAO.getSiConfig(req.getBusinessUnit());
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(req, riSetup, buList);
         response.setRiFaiList(riFaiList);
         return response;
     }

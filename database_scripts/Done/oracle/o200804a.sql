@@ -25,7 +25,7 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 		execute immediate 
-		UPDATE Q_OP_GROUP SET QUERY = 'select gt_status_code as "VAL", status_desc as "NAME" from gt_status where business_unit in ( :buList ) and r_status = ''A''' WHERE NAME = 'gtStatCode';
+		'UPDATE Q_OP_GROUP SET QUERY = ''select gt_status_code as "VAL", status_desc as "NAME" from gt_status where business_unit in ( :buList ) and r_status = ''''A'''''' WHERE NAME = ''gtStatCode''';
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
