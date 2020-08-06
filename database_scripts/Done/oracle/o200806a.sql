@@ -17,7 +17,7 @@ DECLARE
   AgentOptionPk NUMBER(10,0);
   AgentServersPk NUMBER(10,0);
   InterfaceOptionsPk NUMBER(10,0);
-  ServiceTye VARCHAR2(25 CHAR) := 'NEWERP';
+  ServiceTye VARCHAR2(25 CHAR) := 'DELTEK';
   InterfaceType VARCHAR2(25 CHAR) := 'DELTEKTOQA';
   AgentOption CLOB := '{"TInterfaceAgentOptions.Data":{"OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}';
   InterfaceOption CLOB := '{"TDeltekToQAOptions.Data":{"StartDate":"","RevisionControl":false,"UnitOfMeasureControl":false,"SiteCodeUFR":"","SubstitutePartNumber":"","POLineTypes":"","ActivateWorkOrderPickList":false,"Organizations":[],"NLCharsForOrgFilter":0,"Warehouses":[],"ActivateLoginCP":false,"ActivateCPADMIN":false,"ActivateSecurityGroup":false,"LoginIDLength":0,"HostProfileName":"","CompanyID":"","OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}';
