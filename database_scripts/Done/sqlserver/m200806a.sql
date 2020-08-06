@@ -5,7 +5,7 @@
        date: 08/06/2020
    versions: 10.0.0.14
       issue: TWJ-791
-       desc: Add ASL,BOM, Operation, Personnel, POLine, Routing, WorkCenter agents for DELTEK ERP
+       desc: Add all missing inbound agent for DELTEK ERP
 */
 
 DECLARE @filename varchar(10)
@@ -22,7 +22,9 @@ DECLARE @AgentNameTable TABLE(AGENT_NAME NVARCHAR(25));
 DECLARE @AgentNameCursor CURSOR;
 DECLARE @AgentType NVARCHAR(25);
 -- add or remove agent
-INSERT INTO @AgentNameTable VALUES ('ASL'), ('BOM'), ('Operation'), ('Personnel'), ('POLine'),('Routing'),('WorkCenter');
+INSERT INTO @AgentNameTable VALUES ('ASL'),( 'BOM'),( 'Commodity'),( 'Project'),( 'Customer'),( 'Department'),( 'ItemMaster'),( 'Operation'),( 'Personnel'),( 'POClause'),( 'POLine'),( 'Receiver'),( 'Routing'),( 'SNAssign'),( 'Vendor'),( 'WorkCenter'),('WorkOrder');
+
+
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.14';
 if @res = 1
@@ -65,15 +67,15 @@ Begin
 			  
 			  
 
-			   IF NOT EXISTS (SELECT * FROM G_AGENTS
-								  WHERE BUSINESS_UNIT = @BusinessUnit AND SERVICE_TYPE = @ServiceType AND AGENT_TYPE = @AgentType)
+			   IF NOT EXISTS (SELECT * FROM G_AGENTS WHERE BUSINESS_UNIT = @BusinessUnit 
+						AND SERVICE_TYPE = @ServiceType AND AGENT_TYPE = @AgentType AND INTERFACE_TYPE = @InterfaceType)
 				BEGIN
 
 				  INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE)
 				  VALUES (@BusinessUnit, @ServiceType, @InterfaceType, @AgentType);
 			  
 			
-				  SELECT @AGENT_PK = AGENT_PK from G_AGENTS WHERE BUSINESS_UNIT = @BusinessUnit AND SERVICE_TYPE = @ServiceType AND AGENT_TYPE = @AgentType;
+				  SELECT @AGENT_PK = AGENT_PK from G_AGENTS WHERE BUSINESS_UNIT = @BusinessUnit AND SERVICE_TYPE = @ServiceType AND AGENT_TYPE = @AgentType AND INTERFACE_TYPE = @InterfaceType;
 				  
 				  --AGENT OPTIONS
 				  INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED)

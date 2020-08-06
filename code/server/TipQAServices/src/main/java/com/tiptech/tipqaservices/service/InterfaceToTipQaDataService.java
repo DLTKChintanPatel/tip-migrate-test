@@ -52,6 +52,7 @@ import com.tiptech.tipqadatamodel.dao.RiPoLineItemClauseDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.RiPoLineShipmentDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
+import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
 import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
@@ -181,6 +182,7 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineShipment;
 import com.tiptech.tipqadatamodel.domain.RiPriority;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
+import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomLowerExt;
@@ -511,6 +513,9 @@ public class InterfaceToTipQaDataService {
 
     @Autowired
     private ReceivingDAO receivingDAO;
+
+    @Autowired
+    private RiSetupDAO riSetupDAO;
 
     @Autowired
     private StgSerialNumDAO stgSerialNumDAO;
@@ -6255,6 +6260,11 @@ public class InterfaceToTipQaDataService {
                 riRecord.setIsLotControlled("F");
                 riRecord.setIsSerialized("F");
                 riRecord.setUsedIn1916Samp("F");
+                riRecord.setSupplier(stgReceiver.getSupplier());
+                riRecord.setSiteCode(stgReceiver.getSiteCode());
+                riRecord.setManufacturer(stgReceiver.getManufacturer());
+                riRecord.setPartNumber(stgReceiver.getPartNumber());
+                riRecord.setPartRevision(stgReceiver.getPartRevision());
 
             } else {
                 BigDecimal lotQty = stgReceiver.getLotQty();
@@ -6398,7 +6408,9 @@ public class InterfaceToTipQaDataService {
                     riRecord.setDueDate(riPoLineShipment.getDateMrpNeeded());
                 }
             }
-
+            if(newRecord) {
+                updateRiRecordDefaults(riRecord);
+            }
             srReceiver.setHostOrderNumber(stgReceiver.getHostOrderNumber());
             srReceiver.setShipmentNum(stgReceiver.getShipmentNum());
             srReceiver.setLotQty(stgReceiver.getLotQty());
@@ -6444,6 +6456,32 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
+    private void updateRiRecordDefaults(RiRecord riRecord) {
+        RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
+        String dfltKeyValue = riSetup.getDfltKeyRelVal();
+        if(!isNullorEmpty(dfltKeyValue)) {
+            if (isNullorEmpty(riRecord.getSupplier())) {
+                riRecord.setSupplier(dfltKeyValue);
+            }
+
+            if (isNullorEmpty(riRecord.getManufacturer())) {
+                riRecord.setManufacturer(dfltKeyValue);
+            }
+
+            if (isNullorEmpty(riRecord.getPartNumber())) {
+                riRecord.setPartNumber(dfltKeyValue);
+            }
+
+            if (isNullorEmpty(riRecord.getPartFamily())) {
+                riRecord.setPartFamily(dfltKeyValue);
+            }
+        }
+        if("T".equals(riSetup.getIgnorePartRev())) {
+            if (isNullorEmpty(riRecord.getPartRevision())) {
+                riRecord.setPartRevision(riSetup.getSubstPartRev() != null ? riSetup.getSubstPartRev() :"N/A");
+            }
+        }
+    }
     private void populateReceiverPriority(RiRecord riRecord, List<String> businessUnits) throws Exception {
         List<RiPriority> priorityList = receivingDAO.getRiPriorityList(riRecord.getPoNumber(), riRecord.getLineNumber(),
                 riRecord.getWdsProject(), riRecord.getPartNumber(), businessUnits);

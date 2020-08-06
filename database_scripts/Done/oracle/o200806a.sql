@@ -5,7 +5,7 @@
        date: 08/06/2020
    versions: 10.0.0.14
       issue: TWJ-791
-       desc: Add ASL,BOM, Operation, Personnel, POLine, Routing, WorkCenter agents for DELTEK ERP
+       desc: Add all missing inbound agents for DELTEK ERP
 */
 
 DECLARE 
@@ -25,8 +25,8 @@ DECLARE
   CURSOR business_unit_cursor is 
     SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT;
 	
-  type AgentNameArray IS VARRAY(7) of VARCHAR2(25 char);
-  ARRAY AgentNameArray := AgentNameArray('ASL', 'BOM', 'Operation', 'Personnel','POLine', 'Routing', 'WorkCenter');
+  type AgentNameArray IS VARRAY(17) of VARCHAR2(25 char);
+  ARRAY AgentNameArray := AgentNameArray('ASL', 'BOM', 'Commodity', 'Project', 'Customer', 'Department', 'ItemMaster', 'Operation', 'Personnel', 'POClause', 'POLine', 'Receiver', 'Routing', 'SNAssign', 'Vendor', 'WorkCenter','WorkOrder');
   
   
 BEGIN
@@ -51,18 +51,17 @@ BEGIN
 		FOR i in 1..ARRAY.count 
 		LOOP
 			AgentType := ARRAY(i);
-		
+			
 			DECLARE agent_exists number := 0;
 			BEGIN
-			   SELECT COUNT(*) INTO agent_exists FROM G_AGENTS WHERE BUSINESS_UNIT = BusinessUnit AND SERVICE_TYPE = ServiceTye AND AGENT_TYPE = AgentType;
-			   
+			   SELECT COUNT(*) INTO agent_exists FROM G_AGENTS WHERE BUSINESS_UNIT = BusinessUnit AND SERVICE_TYPE = ServiceTye AND AGENT_TYPE = AgentType AND INTERFACE_TYPE = InterfaceType;
 			IF (agent_exists = 0) THEN
-			 
+		
 			  INSERT INTO G_AGENTS (BUSINESS_UNIT, SERVICE_TYPE, INTERFACE_TYPE, AGENT_TYPE) VALUES (BusinessUnit, ServiceTye, InterfaceType, AgentType);
 					
 			  INSERT INTO G_AGENT_OPTIONS (AGENT_OPTIONS, REVISED_BY, DATE_REVISED) VALUES(AgentOption, 'system', sysdate);
 					
-			  SELECT AGENT_PK INTO AgentPk FROM G_AGENTS WHERE BUSINESS_UNIT = BusinessUnit AND SERVICE_TYPE = ServiceTye AND AGENT_TYPE = AgentType; 
+			  SELECT AGENT_PK INTO AgentPk FROM G_AGENTS WHERE BUSINESS_UNIT = BusinessUnit AND SERVICE_TYPE = ServiceTye AND AGENT_TYPE = AgentType AND INTERFACE_TYPE = InterfaceType; 
 			
 			  SELECT  MAX(AGENT_OPTIONS_PK) INTO AgentOptionPk FROM G_AGENT_OPTIONS ;
 				
