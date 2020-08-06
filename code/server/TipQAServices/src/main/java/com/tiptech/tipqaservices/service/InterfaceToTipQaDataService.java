@@ -1,4 +1,4 @@
-// LINT_TAG 98ECAB92F3E1AC614A0C4CEF2AE2D7CBACA020A69B56E2039CF1B91BB8C268C
+// LINT_TAG 36C3CBBF454EAB7141992FBF37F204788822E6A1B1DF295F2AFAA83132B73CD5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2615,6 +2615,7 @@ public class InterfaceToTipQaDataService {
 
     public void populateGWorkOrderFromStage(GWorkOrders workOrder, StgWorkOrder stgWorkOrder, Boolean newRecord,
                                             long logId, AgentInfoDTO agentInfo) throws Exception {
+        boolean isOracleERP = agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue());
         if (newRecord) {
             workOrder.setRoutingFromHost("F");
             workOrder.setWorkOrderType("P");
@@ -2630,7 +2631,7 @@ public class InterfaceToTipQaDataService {
 
         applyOverwriteSettings(logId, agentInfo, stgWorkOrder, workOrder, newRecord, new HashMap<>(), null);
         workOrder.setJobdate(stgWorkOrder.getJobDate());
-        workOrder.setHostOrganization(stgWorkOrder.getWarehouse());
+        workOrder.setHostOrganization(isOracleERP ? stgWorkOrder.getWarehouse() : stgWorkOrder.getHostOrganization());
         workOrder.setMrpRouteRev(stgWorkOrder.getMrpRouteRev());
         workOrder.setAlternate(stgWorkOrder.getAlternate());
     }
