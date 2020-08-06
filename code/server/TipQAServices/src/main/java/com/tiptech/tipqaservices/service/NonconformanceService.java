@@ -1,4 +1,4 @@
-// LINT_TAG 292BAB5A97ED8A0414129A948F456C8F0462A217195740A8BCE3AF52716D78F9
+// LINT_TAG 876E9A9CCF229E39373537B69B862477F69647B698BA2DA5DA97DF497F33B92E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5400,7 +5400,7 @@ public class NonconformanceService {
                 }
 
             //need to delete task plans if disposition changed
-            if(!isNew && !isNullorEmpty(updatesNclineD.getDisposition()) && !updatesNclineD.getDisposition().equals(fetchedNclineD.getDisposition())) {
+            if(!isNew && req.isOverWriteTaskPlan() && !isNullorEmpty(updatesNclineD.getDisposition()) && !updatesNclineD.getDisposition().equals(fetchedNclineD.getDisposition())) {
                 this.deleteTasksIfDispositionChange(nclineDUpdate);
             }
 
