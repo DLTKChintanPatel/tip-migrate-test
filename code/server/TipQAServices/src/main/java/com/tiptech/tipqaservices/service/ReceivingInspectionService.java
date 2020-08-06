@@ -1,4 +1,4 @@
-// LINT_TAG CF7EB9724B5A8A96E35DEAB2357C6FE61D1ACAB1F9F6DB1C0CC88CC99492FAB9
+// LINT_TAG 1655600104A4D20297BEBEA5D005012C069BEEA72D654788058A5F5DD8226A6B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -170,6 +170,7 @@ import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+import com.tiptech.tipqadatamodel.util.QIFValidator;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
@@ -262,8 +263,10 @@ import org.springframework.transaction.annotation.Transactional;
 import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
+import javax.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import java.io.File;
 import java.io.Reader;
 import java.io.StringReader;
 import java.lang.reflect.InvocationTargetException;
@@ -486,6 +489,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private GHostTransDAO gHostTransDAO;
+
+    @Autowired
+    private ServletContext context;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -7147,14 +7153,21 @@ public class ReceivingInspectionService {
         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
 
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
-        //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
-        //String schemaPath = "src//main//java//com//mycompany//qiftest//QIFApplications//QIFDocument.xsd"; 
-        //Source schemaFile = new StreamSource(new File(schemaPath));
-        //Schema schema = sf.newSchema(schemaFile);
-        //dbf.setSchema(schema);
         dbf.setNamespaceAware(true);
         DocumentBuilder db = dbf.newDocumentBuilder();
         Document doc = db.parse(new InputSource(new StringReader(request.getXmlString())));
+
+        String webAppContextPath = context.getRealPath("");
+        String schemaPath = webAppContextPath + File.separator + "WEB-INF" + File.separator +
+                "QIF" + File.separator + "QIFApplications" + File.separator + "QIFDocument.xsd";
+        QIFValidator qifValidator = new QIFValidator();
+        Boolean isValidQIFFile = qifValidator.validateQIFFile(doc, schemaPath);
+
+        if (!isValidQIFFile) {
+            response.setMessage("INVALID_QIF_RESULT_FILE");
+            return response;
+        }
+
         doc.getDocumentElement().normalize();
 
         RIInspectSaveRequestDTO criteriaSaveRequest = new RIInspectSaveRequestDTO();
