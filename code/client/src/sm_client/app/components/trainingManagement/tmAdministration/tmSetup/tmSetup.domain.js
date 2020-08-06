@@ -1,4 +1,4 @@
-// LINT_TAG 27AB5A3C9E441715245DFDA774FE40AE78397F82C277D16BCBBC98FCF736723D
+// LINT_TAG 19E5865C408D491F07C405DF0EB8AB22805343ED6EB7AF5F4C26394B3F02D11E
 'use strict';
 import $log from 'hlog';
 
@@ -12,51 +12,47 @@ class TmSetupDomain {
         // this.isAqlListDataLoaded = false
         // this.showSnHistory = false;
 
-        this.mapSource = [];  
-        this.tmParamsGridData = [];
         this.currentSelectedRecord = null;
         this.originalRecord = null;
         this.currentRecordIndex = 0;
         this.recordNotEditing = true;
+        this.firstLoad = true;
     }
 
     clear () {
-        this.mapSource = [];  
-        this.tmParamsGridData = []
         this.currentSelectedRecord = null;
         this.originalRecord = null;
-        this.currentRecordIndex = 0
+        this.currentRecordIndex = 0;
     }
 
-    getSelectedListRow(){
+    getSelectedListRow() {
         return this.currentSelectedRecord;
     }
 
-    setSelectedListRow(currentSelectedRecord){
+    setSelectedListRow(currentSelectedRecord) {
         this.originalRecord = angular.copy(currentSelectedRecord);
-        this.currentSelectedRecord = currentSelectedRecord
+        this.currentSelectedRecord = currentSelectedRecord;
     }
 
-    getCurrentGridResults(){
+    getCurrentGridResults() {
         return this.currentGridResults;
     }
 
-    setCurrentGridResults(data){
-        this.currentGridResults = data
+    setCurrentGridResults(data) {
+        this.currentGridResults = data;
     }
 
     dumpToLog () {
         $log.info( 'ipTypeParamsDomain ', SC.get( this ) );
     }
 
-    setScreenAccess(){
+    setScreenAccess() {
         let isEditable = true;
-        if(!this.currentSelectedRecord || this.accessType != 'E' || this.recordNotEditing){
+        if (!this.currentSelectedRecord || this.accessType != 'E' || this.recordNotEditing) {
             isEditable = false;
         }
         return isEditable;
     }
- 
 
     static factory () {
         return new TmSetupDomain();

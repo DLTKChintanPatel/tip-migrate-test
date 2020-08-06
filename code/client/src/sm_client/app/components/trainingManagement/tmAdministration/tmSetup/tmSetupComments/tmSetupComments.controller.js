@@ -1,4 +1,4 @@
-// LINT_TAG 6061576C2818F8F4CEB29A99927A5FAD339193482C2CF817367F30CAFCF0918F
+// LINT_TAG A031DD418EF0E468A8B12ABDDA637EEC318023B65E7CB710E8880E973BAE467A
 'use strict';
 import $log from 'hlog';
 import TmSetupController from '../tmSetup.controller';
@@ -43,7 +43,7 @@ class TmSetupCommentsController extends TmSetupController {
         });
 
         $scope.$on('RECORD_EDITABLE', function(event, arg) {
-            $('#setupMemo').attr('contenteditable', true);
+            //$('#setupMemo').attr('contenteditable', true);
             self.setupAttachSettings.isViewOnly = !self.domain.setScreenAccess();
         });
 
@@ -116,7 +116,7 @@ class TmSetupCommentsController extends TmSetupController {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 if (this.domain.currentSelectedRecord) {
-                    if (this.domain.dataChanged ) {
+                    if (this.domain.dataChanged && (!super.getGoingToState().includes("tmsetup") || super.getGoingToState().includes("tmsetuplist"))) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#tmParamsCommentsWarningModal' ).modal( 'show' );

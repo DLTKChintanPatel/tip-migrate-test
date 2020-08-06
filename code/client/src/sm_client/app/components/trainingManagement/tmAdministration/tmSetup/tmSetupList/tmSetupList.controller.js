@@ -1,4 +1,4 @@
-// LINT_TAG C7CCEA2BDF351034C6DEABA6C252266DA240EFD89B2265BB7E7A672B4694124B
+// LINT_TAG 2B84DB27A05136CEF5CBD0386919F2A10CF809E2639A121687A731D2C8D6AEEF
 'use strict';
 import $log from 'hlog';
 import TmSetupController from '../tmSetup.controller';
@@ -30,9 +30,13 @@ class TmSetupListController extends TmSetupController {
 
         let self = this;
 
-        this.routingListGridData = [];
+        this.listGridData = [];
         if (this.domain.originalGridData && this.domain.originalGridData.length > 0 && this.$state.previousState.name.includes("tmsetup")) {
             this.listGridData = this.domain.originalGridData;
+            this.mapSource = new DevExpress.data.DataSource({
+                "store":    this.domain.originalGridData,
+                "paginate": false
+            });
             this.gridListConfig = this.getListGridConfigs(this);
         } else {
             this.getSetupList();
@@ -55,11 +59,10 @@ class TmSetupListController extends TmSetupController {
         if ( !this.vari ) {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
-                self.gridListConfig = self.getListGridConfigs(self);
             } );
         }
 
-        $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
+        $scope.$on( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED', function () {
             self.updateGridRow();
         } );
     }
@@ -78,6 +81,12 @@ class TmSetupListController extends TmSetupController {
                 } else {
                     this.listGridData = data.data.setupList;
                     this.domain.originalGridData = data.data.setupList;
+                    this.mapSource = new DevExpress.data.DataSource({
+                        "store":    this.domain.originalGridData,
+                        "paginate": false
+                    });
+                    this.domain.mappedGridData = data.data.setupList;
+                    this.domain.firstLoad = true;
                     this.gridListConfig = this.getListGridConfigs(this);
                 }
             } );
@@ -85,7 +94,9 @@ class TmSetupListController extends TmSetupController {
 
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+        let key = { "tmsetupSn": this.domain.originalSelectedRecord.tmsetupSn, "businessUnit": this.domain.originalSelectedRecord.businessUnit };
+        dataGrid.selectRows([ key ], false);
+        dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex);
     }
 
     getListGridConfigs (self) {
@@ -93,50 +104,101 @@ class TmSetupListController extends TmSetupController {
         gridConfig.columns = this.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.editing = {
-            "mode": 'row'
+        gridConfig.scrolling = {
+            "mode": 'virtual'
         };
-        gridConfig.headerFilter = { "visible": false };
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            var keys = e.component.getSelectedRowKeys();
-            if (self.domain.originalGridData.length > 0) {
-                if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+        gridConfig.keyExpr = [ 'tmsetupSn', 'businessUnit' ];
+        gridConfig.focusedRowEnabled = true;
+        gridConfig.editing = {
+            "allowAdding":   false,
+            "allowDeleting": false,
+            "allowUpdating": false,
+            "mode":          'row'
+        };
+        gridConfig.headerFilter = { "visible": true };
+        gridConfig.allowColumnReordering = true;
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            let dataGrid = e.component;
+
+            if (self.domain.mappedGridData.length > 0) {
+                let filter = dataGrid.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.mappedGridData = self.mapSource.store()._array;
+                $log.info("mappedGridData: ", self.domain.mappedGridData);
+
+                if (filter || sortOptions) {
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.mappedGridData = items;
+                            let idx = 0;
+                            if (self.domain.firstLoad) {
+                                self.domain.firstLoad = false;
+                            } else {
+                                if (self.domain.currentSelectedRecord) {
+                                    idx = self.domain.mappedGridData.findIndex( (rec => {
+                                        return rec.tmsetupSn == self.domain.currentSelectedRecord.tmsetupSn;
+                                    }));
+                                    if (idx < 0) {
+                                        idx = 0;
+                                    }
+                                }
+                            }
+                            dataGrid.selectRowsByIndexes(idx);
+                            self.domain.originalSelectedRecord = self.domain.mappedGridData[idx];
+                            self.domain.currentRecordIndex = idx;
+                            self.domain.currentSelectedRecord = angular.copy(self.domain.originalSelectedRecord);
+                            dataGrid.option("focusedRowIndex", self.domain.currentRecordIndex);
+                            self.detailedRevisionDate();
+                        });
                 } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                    let idx = 0;
+                    if (self.domain.currentSelectedRecord) {
+                        idx = self.domain.mappedGridData.findIndex( (rec => {
+                            return rec.tmsetupSn == self.domain.currentSelectedRecord.tmsetupSn;
+                        }));
+                        if (idx < 0) {
+                            idx = 0;
+                        }
+                    }
+                    dataGrid.selectRowsByIndexes(idx);
+                    self.domain.originalSelectedRecord = self.domain.mappedGridData[idx];
+                    self.domain.currentRecordIndex = idx;
+                    self.domain.currentSelectedRecord = angular.copy(self.domain.originalSelectedRecord);
+                    dataGrid.option("focusedRowIndex", self.domain.currentRecordIndex);
+                    self.detailedRevisionDate();
                 }
-                if (self.domain.currentRecordIndex > -1) {
-                    self.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
-                } else {
-                    self.domain.originalRecord = null;
-                }
-                this.detailedRevisionDate();
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            self.domain.currentRecordIndex = self.domain.mappedGridData.indexOf(e.selectedRowsData[0]);
+            self.domain.originalSelectedRecord = e.selectedRowsData[0];
+            self.domain.currentSelectedRecord = angular.copy(self.domain.originalSelectedRecord);
+            e.component.option("focusedRowIndex", self.domain.currentRecordIndex);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
                 self.navToValidationTab();
-                this.detailedRevisionDate();
+                self.detailedRevisionDate();
             } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                self.domain.currentRecordIndex = self.domain.mappedGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
                 if (self.domain.currentRecordIndex > -1) {
                     self.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
                 } else {
                     self.domain.originalRecord = null;
                 }
-                this.detailedRevisionDate();
+                self.detailedRevisionDate();
             }
         };
         return gridConfig;
@@ -196,6 +258,13 @@ class TmSetupListController extends TmSetupController {
                 break;
         }
         return doLogout;
+    }
+
+    changeSelectedRow() {
+        let dataGrid = getGridInstance(this.gridListContainer);
+        let key = { "tmsetupSn": this.domain.originalSelectedRecord.tmsetupSn, "businessUnit": this.domain.originalSelectedRecord.businessUnit };
+        dataGrid.selectRows([ key ], false);
+        dataGrid.option("focusedRowIndex", this.domain.currentRecordIndex);
     }
 }
 
