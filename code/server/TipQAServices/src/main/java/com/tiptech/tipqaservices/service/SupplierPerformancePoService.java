@@ -1,4 +1,4 @@
-// LINT_TAG 6BDB572C2CD2580A5CD88F2CE250A009C6EFEC0870680200F04990BB030CC209
+// LINT_TAG 2393FD71773ACAE8E1AC9A045EDD0C87223BF7B23DBD8A7FC219210E9D139DCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,8 @@ import java.util.function.Supplier;
 import java.util.stream.Collector;
 import static java.util.stream.Collector.Characteristics.IDENTITY_FINISH;
 import java.util.stream.Collectors;
+
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -319,7 +321,7 @@ public class SupplierPerformancePoService {
         List<SupplierPORecord> poRecords = getSupplierPORecords(spSupplierSearch, srSetup,
                 childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth, whichDueDate);
         
-//        if (!isNull(poRecords) && !poRecords.isEmpty()) {
+        if (!StringHelper.isNullorEmpty(srSetup.getPoRateMethod()) && (srSetup.getPoEarlyShipDays() != null || srSetup.getPoLateShipDays() != null)) {
 
             for (SupplierPORecord po : poRecords) {
                 
@@ -409,7 +411,7 @@ public class SupplierPerformancePoService {
             logger.debug("PERCENT_QtyOutstanding: " + deliveryPieces.getResultOutstanding());
             
             logger.debug("FinalRating>PO_DELIVERY: " + poDeliveryRating.getResult());
-//        }
+        }
 
         if (poRecords.size() > 0) {
             poDeliveryRating.setActivity(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.PO);
