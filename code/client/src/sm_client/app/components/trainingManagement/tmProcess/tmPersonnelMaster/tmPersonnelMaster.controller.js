@@ -1,4 +1,4 @@
-// LINT_TAG 6E410040D6E6FA4FC31DFDB185BDEED2EE56D85886934D59BE965464D28BB8D9
+// LINT_TAG 89CBA46F42F31633E953EDE1C2A2FE62B23A5A7E315150E6CA87082E95B2BA58
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -8,7 +8,7 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 
 class TmPersonnelMasterController extends ComponentController {
-    constructor ( name, dataService, tmpersonnelmasterdomain, tmpersonnelmasterservice, $state, $stateParams, $q, $scope, $compile, $timeout ) {
+    constructor ( name, dataService, tmpersonnelmasterdomain, tmpersonnelmasterservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope, $compile );
         this.domain = tmpersonnelmasterdomain;
         if (!this.domain.startMs) {
@@ -26,6 +26,7 @@ class TmPersonnelMasterController extends ComponentController {
         this.tmPmHistoryListGenericName = "tmPmHistoryListGenericName";
         this.commentSectionShow = true;
         this.tmPmModalHeaderLable = "";
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -170,7 +171,7 @@ class TmPersonnelMasterController extends ComponentController {
                             this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         } else {
                             this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originacurrentGridResultslGridData[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
@@ -184,42 +185,49 @@ class TmPersonnelMasterController extends ComponentController {
     }
 
     reactivateSegment() {
-        let recordToReactivate = angular.copy(this.domain.currentSelectedRecord);
-        this.convertDateBack(recordToReactivate);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PERSONNEL_MASTER);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let recordToReactivate = angular.copy(this.domain.currentSelectedRecord);
+                    this.convertDateBack(recordToReactivate);
 
-        let params = {
-            "isNew":          false,
-            "tmPersonnelDTO": recordToReactivate,
-            "businessUnit":   this.userData.businessUnit
-        };
-        params.tmPersonnelDTO.RStatus = "A";
+                    let params = {
+                        "isNew":          false,
+                        "tmPersonnelDTO": recordToReactivate,
+                        "businessUnit":   this.userData.businessUnit
+                    };
+                    params.tmPersonnelDTO.RStatus = "A";
 
-        this.saveOrUpdatePersonnelMaster( params )
-            .then( data => {
-                $log.info( 'saveOrUpdatePersonnelMaster: ', data );
-                if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessTmPersonnelMaster').modal('show');
-                } else {
-                    let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
-                    if (index != -1) {
-                        this.domain.originalGridData.splice(index, 1);
-                    }
-                    this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.currentGridResults.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originacurrentGridResultslGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.saveOrUpdatePersonnelMaster( params )
+                        .then( data => {
+                            $log.info( 'saveOrUpdatePersonnelMaster: ', data );
+                            if ( data.message ) {
+                                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                angular.element('#warningMessTmPersonnelMaster').modal('show');
+                            } else {
+                                let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                                if (index != -1) {
+                                    this.domain.originalGridData.splice(index, 1);
+                                }
+                                this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                                if (this.domain.currentGridResults.length > 0) {
+                                    if (this.domain.currentRecordIndex == 0) {
+                                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                                    } else {
+                                        this.domain.currentRecordIndex--;
+                                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                                    }
+                                    this.domain.saveCancel();
+                                    this.segmentScope.$broadcast('DELETE_DATA');
+                                } else {
+                                    this.domain.currentSelectedRecord = null;
+                                    this.domain.saveCancel();
+                                    this.navToQueryTab();
+                                }
+                            }
+                        } );
                 }
             } );
     }
