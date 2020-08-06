@@ -1,4 +1,4 @@
-// LINT_TAG 234FE1402CD32C0E19E4C45709BF515832AA56DE46D3A54388F31A9A8E8A3C51
+// LINT_TAG CF7EB9724B5A8A96E35DEAB2357C6FE61D1ACAB1F9F6DB1C0CC88CC99492FAB9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7953,29 +7953,29 @@ public class ReceivingInspectionService {
             ) {
                 return false;
             }
-            return true;
-        }
-        for(RiTransact riTransact : riTransactList) {
-            if ("T".equals(itemMaster.getTraceByLotCode()) && isNullorEmpty(riTransact.getLotCode())) {
-                return false;
-            }
-            if ("T".equals(itemMaster.getTraceByDateCode()) && isNullorEmpty(riTransact.getDateCode())) {
-                return false;
-            }
-            if ("T".equals(itemMaster.getTraceByReceiverNumber()) && isNullorEmpty(riTransact.getReceiverNum())) {
-                return false;
-            }
-            if ("T".equals(itemMaster.getTraceByHeatCode()) && isNullorEmpty(riTransact.getHeatCode())) {
-                return false;
-            }
-            if ("T".equals(itemMaster.getTraceByTraceCode()) && isNullorEmpty(riTransact.getTraceCode())) {
-                return false;
-            }
-            if ("T".equals(itemMaster.getTraceByUid()) && isNullorEmpty(riTransact.getRawUid())) {
-                return false;
-            }
-            if ("T".equals(itemMaster.getTraceByShelfLife()) && isNull(riTransact.getShelfLifeExpire())) {
-                return false;
+        } else {
+            for (RiTransact riTransact : riTransactList) {
+                if ("T".equals(itemMaster.getTraceByLotCode()) && isNullorEmpty(riTransact.getLotCode())) {
+                    return false;
+                }
+                if ("T".equals(itemMaster.getTraceByDateCode()) && isNullorEmpty(riTransact.getDateCode())) {
+                    return false;
+                }
+                if ("T".equals(itemMaster.getTraceByReceiverNumber()) && isNullorEmpty(riTransact.getReceiverNum())) {
+                    return false;
+                }
+                if ("T".equals(itemMaster.getTraceByHeatCode()) && isNullorEmpty(riTransact.getHeatCode())) {
+                    return false;
+                }
+                if ("T".equals(itemMaster.getTraceByTraceCode()) && isNullorEmpty(riTransact.getTraceCode())) {
+                    return false;
+                }
+                if ("T".equals(itemMaster.getTraceByUid()) && isNullorEmpty(riTransact.getRawUid())) {
+                    return false;
+                }
+                if ("T".equals(itemMaster.getTraceByShelfLife()) && isNull(riTransact.getShelfLifeExpire())) {
+                    return false;
+                }
             }
         }
         if(!("T".equals(riRecord.getIsSerialized()) || "T".equals(riRecord.getIsLotControlled()))) {
@@ -8121,7 +8121,7 @@ public class ReceivingInspectionService {
                     riMaster.setLotsSkipped((riMaster.getLotsSkipped() != null) ? (riMaster.getLotsSkipped() + 1L) : 1L);
                     riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
                     riMaster.setLastSkipSn(riRecord.getRisn());
-                    riMasterDAO.saveRiMaster(riMaster, userInfo.getLoginId());
+                    riMasterDAO.saveRiMaster(riMaster, isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
                 }
             } else {
                 notAutomatedReceivers.put(riRecord.getReceiverNum(), "SKIP_LOT_NOT_ELIGIBLE");
@@ -8193,10 +8193,9 @@ public class ReceivingInspectionService {
             if(!"T".equals(gWarehouse.getReqBaanAutomation())) {
                 return false;
             }
+            boolean shouldBypassValidationCheck = "T".equals(gWarehouse.getAutoCompleteReceiver());
+            return completeAndCloseReceiver(riRecord, gBusinessUnit, automationLogs, isFromInterface, shouldBypassValidationCheck);
 
-            if("T".equals(gWarehouse.getAutoCompleteReceiver())) {
-                return completeAndCloseReceiver(riRecord, gBusinessUnit, automationLogs, isFromInterface);
-            }
         }
         return false;
     }
@@ -8237,7 +8236,7 @@ public class ReceivingInspectionService {
             if (matchedSourceInspections.size() > 0) {
                 RiRecord sourceInspection = matchedSourceInspections.get(0);
                 //Close RI after all conditions are met for completion
-                receiverAutomated = completeAndCloseReceiver(riRecord, gBusinessUnit, automationLogs, isFromInterface);
+                receiverAutomated = completeAndCloseReceiver(riRecord, gBusinessUnit, automationLogs, isFromInterface, false);
                 if(receiverAutomated) {
                     //Update qty in source inspection which are consumed
                     BigDecimal srcRemainQty = sourceInspection.getSrcRmainQtyAcpt().subtract(riRecord.getLotQty());
@@ -8304,19 +8303,21 @@ public class ReceivingInspectionService {
         }
 
         if(shouldProcessAutomation) {
-            return completeAndCloseReceiver(riRecord, gBusinessUnit, automationLogs, isFromInterface);
+            return completeAndCloseReceiver(riRecord, gBusinessUnit, automationLogs, isFromInterface, false);
         }
         return false;
     }
 
     @Transactional
     public boolean completeAndCloseReceiver(RiRecord riRecord, GBusinessUnit gBusinessUnit,
-                                            List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs, boolean isFromInterface) throws Exception {
+                                            List<Pair<EnumTypes.BACKGROUND_AGENT_LOG_LEVEL, String> > automationLogs, boolean isFromInterface, boolean bypassValidationCheck) throws Exception {
 
         RiSetup riSetup = riSetupDAO.getSiConfig(gBusinessUnit.getBusinessUnit());
-        boolean receiverValidated = validateReceiverForAutomation(riRecord, riSetup, gBusinessUnit);
-        if(!receiverValidated) {
-            return false;
+        if(!bypassValidationCheck) {
+            boolean receiverValidated = validateReceiverForAutomation(riRecord, riSetup, gBusinessUnit);
+            if (!receiverValidated) {
+                return false;
+            }
         }
         Session session = sessionFactory.getCurrentSession();
         List<RiTransact> tlist = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), gBusinessUnit.getBusinessUnit());
