@@ -1,4 +1,4 @@
-// LINT_TAG 8A79BFA30179F15262AE462D1587A66F9B117AE1AFC04C5FDEDD46B9D6782E77
+// LINT_TAG 85CA1079AF8E31DA0C76F46687FEDFBFF7504CD7192EF0BE92BFA12DFDF7AC5F
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -899,7 +899,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               10
             },
             {
                 "id":                      "quantityShipped",

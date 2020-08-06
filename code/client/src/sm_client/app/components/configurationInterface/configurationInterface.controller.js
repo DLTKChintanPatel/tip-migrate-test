@@ -1,4 +1,4 @@
-// LINT_TAG 71E569122D6529CD2CDCCB41460A661B4B2368190F0E77DF16CC05AE6531ABD8
+// LINT_TAG FA313EFCD4D3A294B3D61C8190D78375F296348BE41C4088ABA016CA69DB97E6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -211,6 +211,12 @@ class configurationInterfaceController extends ComponentController {
                 }
             }
         }
+    }
+
+    isInboundAgent() {
+        return this.domain.currentSelectedAgent &&
+             this.domain.currentSelectedAgent.interfaceType &&
+             this.domain.currentSelectedAgent.interfaceType.includes('TOQA');
     }
 }
 export default configurationInterfaceController;

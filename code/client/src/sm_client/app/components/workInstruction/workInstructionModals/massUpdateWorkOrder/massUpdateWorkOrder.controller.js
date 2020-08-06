@@ -1,4 +1,4 @@
-// LINT_TAG 47A2C947648C9DB37706C719B86BB18531115748A36F826DF892E93D86C0A259
+// LINT_TAG 6CE332277DF51926A17E89E41BFADC6F325906CE2AFAB3C329964AE5F345922
 'use strict';
 import GridController from '../../../grid/grid.controller';
 import {
@@ -22,18 +22,20 @@ class MassUpdateWorkOrderController {
         this.specificInstruction = {};
     }
 
-    getSpecificInstructions() {
-        let request = {
-            "operationCode": this.currentStep.operationCode,
-            "partNumber":    this.currentWorkOrder.partNumber,
-            "partRevision":  this.currentWorkOrder.partRevision,
-            "workOrder":     this.currentStep.workOrder,
-            "stepOrder":     this.currentStep.stepOrder,
-            "subStepOrder":  this.currentStep.stepOrderSub,
-            "routeCode":     this.currentWorkOrder.templateRouteCodeUsed,
-            "routeNumber":   this.currentWorkOrder.templateRouteNumberUsed,
-            "businessUnit":  this.userData.businessUnit
-        };
+    getSpecificInstructions(request, initializing) {
+        if (!request) {
+            request = {
+                "operationCode": this.currentStep.operationCode,
+                "partNumber":    this.currentWorkOrder.partNumber,
+                "partRevision":  this.currentWorkOrder.partRevision,
+                "workOrder":     this.currentStep.workOrder,
+                "stepOrder":     this.currentStep.stepOrder,
+                "subStepOrder":  this.currentStep.stepOrderSub,
+                "routeCode":     this.currentWorkOrder.templateRouteCodeUsed,
+                "routeNumber":   this.currentWorkOrder.templateRouteNumberUsed,
+                "businessUnit":  this.userData.businessUnit
+            };
+        }
 
         this.dataService.getSFEInstructionData(request).then(result => result.data)
             .then(data => {
@@ -43,7 +45,14 @@ class MassUpdateWorkOrderController {
                     this.instructionData = data;
                     this.setAttachment();
                     this.timeout(() => {
-                        this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
+                        if (initializing) {
+                            this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
+                            this.instructionToUpdate = this.instructionData.instructionConcatenated.memoText;
+                        } else {
+                            let instruction = this.instructionData.instructionConcatenated.memoText;
+                            instruction += "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>";
+                            this.specificInstructionText = instruction + this.instructionToUpdate;
+                        }
                     }, 0);
                     this.attachmentSettings.attachmentGrp = 0;
                     this.attachmentSettings.businessUnit = this.userData.businessUnit;
@@ -56,7 +65,7 @@ class MassUpdateWorkOrderController {
                 } else {
                     this.setAttachment();
                     this.timeout(() => {
-                        this.specificInstructionText = "";
+                        this.specificInstructionText = this.instructionToUpdate;
                     }, 0);
                 }
             });
@@ -100,6 +109,9 @@ class MassUpdateWorkOrderController {
         this.upperToLowerMap = {};
         this.mtsnToHtmlMap = {};
         this.specificInstructionText = "";
+        this.instructionToUpdate = "";
+        this.workOrder = this.specificInstruction.workOrder;
+        this.getSpecificInstructions(this.specificInstruction, true);
         this.loadWorkOrder();
         this.setAttachment(0, this.userData.businessUnit);
     }
@@ -154,11 +166,16 @@ class MassUpdateWorkOrderController {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.workOrderList) {
-                    this.upperGridData = data.workOrderList.map(row => {
-                        row.selected = false;
-                        row.updated = false;
-                        return row;
-                    }).sort((a, b) => a.workOrder < b.workOrder ? -1 : 1);
+                    this.upperGridData = [];
+                    data.workOrderList.forEach(record => {
+                        if (record.workOrder !== this.workOrder) {
+                            let row = record;
+                            row.selected = false;
+                            row.updated = false;
+                            this.upperGridData.push(row);
+                        }
+                    });
+                    this.upperGridData.sort((a, b) => a.workOrder < b.workOrder ? -1 : 1);
                     this.lowerGridData = [];
                     this.upperToLowerMap = {};
                 }
@@ -553,7 +570,6 @@ class MassUpdateWorkOrderController {
         };
         return editorConfig;
     }
-
 }
 
 export function openMassUpdateWorkOrder(pageScope, specificInstruction) {

@@ -1,4 +1,4 @@
-// LINT_TAG 76752E9031F34BCA4E4440BF535F55EAB30CA339F164D3E81BDE8F8E82D21A25
+// LINT_TAG A98BC83684DCF252A2745C5EEC4134332A60CA038F4E3D1128CA306D86CD75FF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -440,7 +440,7 @@ export function openRouteCodeFindForm(pageScope, multipleSelect, currentBusiness
     currentScope.multipleSelect = multipleSelect;
     currentScope.currentBusinessUnitOnly = currentBusinessUnitOnly;
 
-    if (!parentPlanNumber) {
+    if (parentPlanNumber == null) {
         parentPlanNumber = -1;
     }
 

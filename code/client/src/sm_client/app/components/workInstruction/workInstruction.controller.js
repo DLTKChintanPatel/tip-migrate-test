@@ -1,4 +1,4 @@
-// LINT_TAG 55A2039DCC63CBED61663FF8C5AE6808CE35CA18DE88DBEE1429B946F0CBC09F
+// LINT_TAG F254E06BE98EDB5042DF591AD2A63DD1DA3A129447905D271A9B2C07D5DF37DA
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -423,7 +423,7 @@ class WorkInstructionController extends ComponentController {
         if (this.domain.workInstructions.queryType == 'workOrder') {
             openMassUpdateWorkOrder(this, this.domain.workInstructions.specificInstructionsHeader);
         } else if (this.domain.workInstructions.queryType == 'routing') {
-            openRouteCodeFindForm(this, true, true);
+            openRouteCodeFindForm(this, true, true, 0);
             angular.element('#routeCodeQuery').modal('show');
         }
     }
@@ -439,7 +439,7 @@ class WorkInstructionController extends ComponentController {
 
     massUpdateAllowed() {
         let flag = false;
-        if (this.$state.current.name.includes('app.workinstruction.workinstructionspecificinstructions') || this.$state.current.name.includes('app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions' )) {
+        if (this.$state.current.name.includes('app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions') || this.$state.current.name.includes('app.workinstruction.workordersteprelation.workorderstepspecificinstructions' )) {
             if (!this.objectIsEmpty(this.domain.workInstructions.specificInstructionsHeader) &&
                 !this.domain.workInstructions.recordEdited &&
                 this.domain.accessType == 'E'

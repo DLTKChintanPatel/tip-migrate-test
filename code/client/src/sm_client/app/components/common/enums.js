@@ -1,5 +1,5 @@
 
-// LINT_TAG 92E00BB0834AA1EF6A7B61C97D5DE327E759D9D9BB52F2BB68DD67D8429ED109
+// LINT_TAG 750F8C8144BBDBD3645B3CACB34D02B9A5BFDD6CA6426F901865D3142AA55BCE
 'use strict';
 
 class Enums {
@@ -347,9 +347,7 @@ class Enums {
             'L',
             'F',
             'R',
-            'E',
-            'S',
-            'D'
+            'E'
         ];
 
         /**Module Names*/
