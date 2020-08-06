@@ -1,4 +1,4 @@
-// LINT_TAG F8D44A20CBE404F8607EA2FD42B9F5CA3722363E4E23E0CDA03AA886599E291E
+// LINT_TAG 790CC4E25880E3ECE529A6EC5C2BFD2EC7965242F6B89382E60D6DFC7DDD51A6
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -357,7 +357,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     }
                     this.domain.workInstructions.recordEdited = false;
                     this.domain.workInstructions.textEdited = false;
-                    this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
+                    //this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
                 }
             });
     }
