@@ -1,4 +1,4 @@
-// LINT_TAG 55551E1C339519F5ABA9B342B4C918241CC00F614E34BA65D9A9412161FD4941
+// LINT_TAG 5522EBDADEF1C88D458341C96A63E811F970D74AFF83DCF5B00BF2F98BBBD92F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2951,14 +2951,14 @@ public class ComplaintHandlingService {
                 boolean found = false;
                 long lastAsmntOrder = 1;
                 if(!isNullorEmpty(req.getChWhoResp()) && !isNullorEmpty(req.getApprGroup())) {
-                    reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getChWhoResp());
+                    reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getChWhoResp(), "");
                     found = true;
                 }
                 if (!isNull(approvalGroups)) {
                     for (int i = 0; i < approvalGroups.size(); i++) {
                         //Reassign to fist approval group in list
                         if (!found) {
-                            reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, approvalGroups.get(i).getGroupId());
+                            reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, approvalGroups.get(i).getGroupId(), "");
                             found = true;
                         }
                         ChAppr chAppr = new ChAppr();
@@ -2990,13 +2990,13 @@ public class ComplaintHandlingService {
                 String autoAssignTo = getConditionalAssignTo(chRecord, chTypeObj.getAutoAssignAuthorWa(), "");
                 if (!isNullorEmpty(autoAssignTo)) {
                     //reasign to auto assign loginId
-                    reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, autoAssignTo);
+                    reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, autoAssignTo, "");
                 } else {
                     //If no auto assign is enabled then reassign NC to first row of approval list
                     if (req.isIsCreateApprovalGroup()) {
-                        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getGroupId());
+                        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getGroupId(), "");
                     } else {
-                        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, chRecord.getChAuthor());
+                        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, chRecord.getChAuthor(), "");
                     }
                 }
             }
@@ -3018,7 +3018,7 @@ public class ComplaintHandlingService {
         return chRecord;
     }
 
-    public void reassignCh(Session session, ChIdentification chRecord, String businessUnit, ChType chTypeObj, String assignedTo) throws SQLException, Exception{        
+    public void reassignCh(Session session, ChIdentification chRecord, String businessUnit, ChType chTypeObj, String assignedTo, String comments) throws SQLException, Exception{
         if(isNullorEmpty(assignedTo)){
             //Do Nothing
         }else{
@@ -3027,11 +3027,18 @@ public class ComplaintHandlingService {
         if("T".equals(chTypeObj.getResetEscIfReassign())){
             setCHEscalationInfo(session, chTypeObj, chRecord);
         }
-        emailService.createEmailRecord(session, chRecord.getChnumber(), "CH", chRecord.getChWhoResp(), chRecord.getChStatus(),
-                                  userInfo.getLoginId(), businessUnit, null, null,
-                                  null, chRecord.getChsn(), 0, chRecord.getChQtyCh(),  null,
-                                  null, null,  false,
-                                  false,"", "", "", chRecord.getChSummary(), null, "REASSIGN");
+        ChTypeExt chTypeExtObj = chTypeObj.getChTypeExt();
+        if(chTypeExtObj != null && !isNullorEmpty(chTypeExtObj.getNotiTempltReassigned())) {
+            notificationTemplateService.writeEmailRecordForCh(chRecord, chTypeExtObj.getNotiTempltReassigned(),
+                    comments,true, false);
+        }
+
+//        notificationTemplateService.writeEmailRecordForCh(chRecord, "", );
+//        emailService.createEmailRecord(session, chRecord.getChnumber(), "CH", chRecord.getChWhoResp(), chRecord.getChStatus(),
+//                                  userInfo.getLoginId(), businessUnit, null, null,
+//                                  null, chRecord.getChsn(), 0, chRecord.getChQtyCh(),  null,
+//                                  null, null,  false,
+//                                  false,"", "", "", chRecord.getChSummary(), null, "REASSIGN");
     }
     
     public void setCHEscalationInfo(Session session, ChType chType, ChIdentification chRecord) throws SQLException {
@@ -3553,7 +3560,7 @@ public class ComplaintHandlingService {
         ChIdentification chRecord = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
         List<String> businessUnitList = businessUnitService.getChildBusinessUnits(req.getBusinessUnit());
         ChType chTypeObj = chTypeDAO.getChType(chRecord.getChType(), chRecord.getChTypeRev(), businessUnitList);
-        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getNewChWhoResp());
+        reassignCh(null, chRecord, chRecord.getBusinessUnit(), chTypeObj, req.getNewChWhoResp(), req.getReassignComntText());
         updateCh(chRecord, req.getReassignComntText(), true, "REASSIGN");
         
         ChIdentification chRecordResp = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
@@ -4414,7 +4421,7 @@ public class ComplaintHandlingService {
         ChType chTypeObj = chTypeDAO.getChType(chRecord.getChType(), chRecord.getChTypeRev(), businessUnitList);
         for(ChAppr apprList : approvalGroups){
             if(apprList.getDatetimeAppr() == null){
-                reassignCh(null, chRecord, request.getBusinessUnit(), chTypeObj, apprList.getPresp());
+                reassignCh(null, chRecord, request.getBusinessUnit(), chTypeObj, apprList.getPresp(), "");
                 break;
             }
         }
