@@ -1,4 +1,4 @@
-// LINT_TAG F80CD13B514EDC088A849878E694C7783B16D046CAC65F57B1D05F0EBD51D501
+// LINT_TAG A5961DE765727C7EEBA3EBD862C98C63FA25E79D17BE9B2A78FE25CBFC0C0D17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3307,19 +3307,24 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         hostAltItemRecordDate = (Date) queryResult[resultIndex++];
                         String partNumber = (String) queryResult[resultIndex++];
                         long altPartSeqNo = Long.valueOf(String.valueOf(queryResult[resultIndex++]));
+                        String supplierPartNumber = (String) queryResult[5];
+                        String mfgPartNumber = (String) queryResult[8];
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Alternate Item record: " + partNumber + " Alternate Part Sequence Number: " + altPartSeqNo, logs);
+                                "Alternate Item: Part Number: " + partNumber + "; Sequence: " + altPartSeqNo +
+                                        "; Mfg. PN: " + mfgPartNumber + "; Supplier PN: " + supplierPartNumber, logs);
 
                         StgAltItem stgAltItem = new StgAltItem();
                         stgAltItem.setPartNumber(partNumber);
                         stgAltItem.setAltPartSeqNo(altPartSeqNo);
                         stgAltItem.setPreferredPart((String) queryResult[resultIndex++]);
                         stgAltItem.setSupplier((String) queryResult[resultIndex++]);
-                        stgAltItem.setSupplierPartNumber((String) queryResult[resultIndex++]);
+                        stgAltItem.setSupplierPartNumber(supplierPartNumber);
+                        resultIndex++;
                         stgAltItem.setSupplierPartRev((String) queryResult[resultIndex++]);
                         stgAltItem.setManufacturer((String) queryResult[resultIndex++]);
-                        stgAltItem.setMfgPartNumber((String) queryResult[resultIndex++]);
+                        stgAltItem.setMfgPartNumber(mfgPartNumber);
+                        resultIndex++;
                         stgAltItem.setMfgPartRev((String) queryResult[resultIndex++]);
                         stgAltItem.setHostOrganization((String) queryResult[resultIndex++]);
 

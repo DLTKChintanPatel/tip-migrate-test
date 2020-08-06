@@ -1,4 +1,4 @@
-// LINT_TAG DEEDC89B39BC112CB9A370AE45F30A1F0B36C89BABDB0FA827E0B85E7D08222A
+// LINT_TAG 98ECAB92F3E1AC614A0C4CEF2AE2D7CBACA020A69B56E2039CF1B91BB8C268C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9150,7 +9150,8 @@ stgSpecificCriteria.getSiteCode() : null,
             for (StgAltItem stgAltItem : stgAltItemList) {
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Alternate Item record: " + stgAltItem.getPartNumber() + " Alternate Part Sequence Number: " + stgAltItem.getAltPartSeqNo(), logs);
+                        "Alternate Item: Part Number: " + stgAltItem.getPartNumber() + "; Sequence: " + stgAltItem.getAltPartSeqNo()
+                                + "; Mfg. PN: " + stgAltItem.getMfgPartNumber() + "; Supplier PN: " + stgAltItem.getSupplierPartNumber(), logs);
 
                 Boolean saveResult = true;
                 String[] propertiesToSkip = null;
