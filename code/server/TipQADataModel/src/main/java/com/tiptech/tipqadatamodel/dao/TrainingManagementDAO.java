@@ -1,4 +1,4 @@
-// LINT_TAG 6998653A3CEC73C82BEF2CCB876FC5588766F2124A33C1565D4FDF3F12F03DE9
+// LINT_TAG 2BFD2CBC3D9C12CE21978020B7A06AA24885958720CB4336F1C2FA5103A33C7E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -525,8 +525,8 @@ public class TrainingManagementDAO extends BaseDAO {
             record.setTestResults((String) element[18]);
             record.setTmClassSchedulePk(element[19] != null ? ((Number) element[19]).longValue() : 0);
             record.setLoginid((String) element[20]);
-            record.setFirstname((String) element[21]);
-            record.setLastname((String) element[22]);
+            record.setLastname((String) element[21]);
+            record.setFirstname((String) element[22]);
             record.setSupervisor((String) element[24]);
             record.setDateSkillObtained((Date) element[25]);
             record.setDateSkillExpires((Date) element[26]);
