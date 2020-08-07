@@ -10260,3 +10260,5 @@ INVALID_QIF_RESULT_FILE=Unable to Import Criteria Results. The file (%1%) is not
 INVALID_QIF_INSPECTION_FILE=Unable to Import Inspection. The file (%1%) is not a valid QIF or XML file.
 APPLIES_TO_SERIALIZED_TEST_INSPECTION = Applies to Serialized Test/Inspection
 PERSONNEL_ID_CAN_NOT_BE_BLANK = Personnel Id can not be blank
+CONCLUSION_CODE = Conclusion Code
+RESULT_CODE = Result Code
