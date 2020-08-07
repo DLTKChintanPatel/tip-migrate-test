@@ -1,4 +1,4 @@
-// LINT_TAG 2BFD2CBC3D9C12CE21978020B7A06AA24885958720CB4336F1C2FA5103A33C7E
+// LINT_TAG D06AF01B31FB3EDBC95077A9A89030C1CF9C724A960220E75C7EF54DCDD38F12
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -467,6 +467,20 @@ public class TrainingManagementDAO extends BaseDAO {
         return response;
     }
 
+    public boolean checkDuplicateForClassSchedule(String personnelId, long trainingClassSn) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmClassSchedule> criteria = builder.createQuery(TmClassSchedule.class);
+        Root<TmClassSchedule> root = criteria.from(TmClassSchedule.class);
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("personnelId"), personnelId));
+        predicates.add(builder.equal(root.get("trainingClassSn"), trainingClassSn));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TmClassSchedule> classSchedules = session.createQuery(criteria).getResultList();
+
+        return !(classSchedules.size() > 0);
+    }
+
     public List<TmSchedulingDTO> getTrainingScheduleQueryResult(long trainingClassSn, String skillLevel, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT TM_CLASS_SCHEDULE.*, TM_PERSONNEL.LOGINID, TM_PERSONNEL.LASTNAME, TM_PERSONNEL.FIRSTNAME, TM_MEMO_TEXT.MEMO_TEXT ");
@@ -474,18 +488,19 @@ public class TrainingManagementDAO extends BaseDAO {
         sb.append("  FROM TM_CLASS_SCHEDULE \n");
         sb.append(" LEFT JOIN TM_PERSONNEL \n"
                 + "  ON (TM_CLASS_SCHEDULE.PERSONNEL_ID = TM_PERSONNEL.PERSONNEL_ID) \n"
+                + " AND TM_PERSONNEL.R_STATUS = 'A' \n"
                 + "  LEFT JOIN TM_MEMO_TEXT \n"
                 + "  ON     (TM_CLASS_SCHEDULE.CS_MTSN = TM_MEMO_TEXT.MTSN) \n"
                 + " AND (TM_CLASS_SCHEDULE.BUSINESS_UNIT = TM_MEMO_TEXT.BUSINESS_UNIT)\n"
                 + " LEFT JOIN TM_PERSONNEL_BUM \n"
                 + " ON     (TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN) \n"
-                + " AND (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit)\n"
                 + " LEFT JOIN G_SKILLS_TO_EMP \n"
                 + " ON     (TM_PERSONNEL.PISN = G_SKILLS_TO_EMP.PISN) \n"
                 + " AND (G_SKILLS_TO_EMP.SKILL_LEVEL = :skillLevel)\n"
                 + " AND (G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit)\n");
         // }
         sb.append(" WHERE (TRAINING_CLASS_SN = :trainingClassSn) AND (TM_CLASS_SCHEDULE.BUSINESS_UNIT = :businessUnit)");
+        sb.append(" AND (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit)");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
