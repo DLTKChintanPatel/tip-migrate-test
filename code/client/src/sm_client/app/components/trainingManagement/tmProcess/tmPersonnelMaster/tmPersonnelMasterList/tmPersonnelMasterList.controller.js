@@ -80,8 +80,9 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady(e);
@@ -118,7 +119,9 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             }
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
             $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
             self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
