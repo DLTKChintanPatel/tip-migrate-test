@@ -1,4 +1,4 @@
-// LINT_TAG E73191FEE1D481E34EC346C36BD2B8CDDE4CB2F83A922FF026DC8C9476035087
+// LINT_TAG B26DAB00AF236818B01F67FA64370C6CEB9CC52387666C797400944E3DE8080B
 'use strict';
 import $log from 'hlog';
 import TmPersonnelClassController from '../tmPersonnelClass.controller';
@@ -44,6 +44,9 @@ class TmPersonnelClassQueryController extends TmPersonnelClassController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.personnelClassList;
+                    for (let item of this.domain.originalGridData) {
+                        item.dateRevised = new Date(item.dateRevised);
+                    }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

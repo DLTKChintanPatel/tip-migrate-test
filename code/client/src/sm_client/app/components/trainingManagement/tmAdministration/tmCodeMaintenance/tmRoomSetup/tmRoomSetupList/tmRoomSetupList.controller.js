@@ -1,4 +1,4 @@
-// LINT_TAG 5ABB113AA3EE4DB0FAB68A5D06DE36384A20158FF031DB17D5BBDE7A811BDFBF
+// LINT_TAG 1E13FF2C6E3ACDB2F74C63F23AFDBD8613ECDA38511AB58B1E15FF1A6143206E
 'use strict';
 import $log from 'hlog';
 import TmRoomSetupController from '../tmRoomSetup.controller';
@@ -84,8 +84,6 @@ class TmRoomSetupListController extends TmRoomSetupController {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else if (!filter && !sortOptions) {
-                    self.updateGridRow();
                 }
 
                 self.mapSource.filter(filter ? filter : null);
@@ -101,6 +99,9 @@ class TmRoomSetupListController extends TmRoomSetupController {
                             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
                             self.updateGridRow();
                         });
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.updateGridRow();
                 }
             }
         };
@@ -150,7 +151,7 @@ class TmRoomSetupListController extends TmRoomSetupController {
                 "alignment": 'center',
                 "dataType":  'date',
                 "dataField": 'dateRevised',
-                // "format":    'MM/dd/yyyy HH:mm:ss',
+                "format":    'MM/dd/yyyy HH:mm:ss',
                 "caption":   lang.DATE_REVISED
             }
         ];
