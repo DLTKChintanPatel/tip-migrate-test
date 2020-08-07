@@ -1,4 +1,4 @@
-// LINT_TAG D06AF01B31FB3EDBC95077A9A89030C1CF9C724A960220E75C7EF54DCDD38F12
+// LINT_TAG EF94C81EF80E32F4F23A56F2ED554554ED6FBBE34F5294848B4A296579C1F4C4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -7,6 +7,7 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
 import com.tiptech.tipqadatamodel.domain.TmClassScheduleHist;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
@@ -1376,7 +1377,7 @@ public class TrainingManagementDAO extends BaseDAO {
         List<TmPersonnelBumAudit> response = (List<TmPersonnelBumAudit>) cr.list();
         return response;
     }
-    
+
     public List<TmPersonnelAudit> getTmPersonnelAuditList(long pisn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmPersonnelAudit.class);
@@ -1409,6 +1410,18 @@ public class TrainingManagementDAO extends BaseDAO {
         cr.setMaxResults(1);
         TmSetup tmSetup = (TmSetup) cr.uniqueResult();
         return tmSetup;
+    }
+
+    public List<TmPersonnel> getTmPersonnelByPersonnelId(String personnelId) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
+        return queryList(TmPersonnel.class, conditions);
+    }
+
+    public GSkillsToEmp getGSkillsToEmpByPk(long gSkillsToEmpPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "GSkillsToEmpPk", gSkillsToEmpPk));
+        return querySingle(GSkillsToEmp.class, conditions);
     }
     
 }

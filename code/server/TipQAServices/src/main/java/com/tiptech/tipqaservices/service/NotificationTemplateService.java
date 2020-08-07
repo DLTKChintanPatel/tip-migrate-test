@@ -1,4 +1,4 @@
-// LINT_TAG 97B152F8A68CB80676B70F7E4FDEBFA710391D45F60121ECEB9CFE685E87B4C6
+// LINT_TAG 39AC4C1264FE52BAE3DEFB25CBFB2B8B5D40A572B08126B397066E788B8BFA0B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -54,6 +54,7 @@ import com.tiptech.tipqaservices.dto.GetNotificationTemplateResponseDTO;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.SNLowerLevelUpdateEmailDTO;
 import com.tiptech.tipqaservices.dto.SaveNotificationTemplateDTO;
+import com.tiptech.tipqaservices.dto.TmNotificationTemplateFieldsDTO;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -886,6 +887,24 @@ public class NotificationTemplateService {
     }
 
     @Transactional
+    public boolean writeEmailRecordForTm(TmNotificationTemplateFieldsDTO tmNotificationTemplateFieldsDTO, String templateDescription,
+                                         List<String> toIds, String subject, boolean escalation) throws Exception {
+        boolean res = false;
+        Transaction tx = null;
+        try (org.hibernate.Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            res = writeEmailRecordForTm(session, tmNotificationTemplateFieldsDTO, templateDescription, toIds, subject, escalation);
+
+            tx.commit();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return res;
+    }
+
+    @Transactional
     public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments,
                                          boolean escalation, String toId, String ccLoginId, boolean taskAssignee, boolean isProcessing, String taskCode, String taskDescription) throws Exception {
         boolean res = false;
@@ -1049,6 +1068,52 @@ public class NotificationTemplateService {
         return result;
     }
 
+    public boolean writeEmailRecordForTm(org.hibernate.Session session, TmNotificationTemplateFieldsDTO templateFieldsDTO, String templateDescription, List<String> toIds, String subject, boolean escalation) throws Exception {
+        boolean result = false;
+        if (templateFieldsDTO != null) {
+            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, templateFieldsDTO.getBusinessUnit(), "CRONS", "EMAIL",
+                    "CRONS");
+            TEmailOptions emailOptions = new TEmailOptions();
+            if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+            }
+            GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+            notificationTemplate.setBusinessUnit(templateFieldsDTO.getBusinessUnit());
+            notificationTemplate.setContent("");
+            notificationTemplate.setContentText(templateDescription);
+            notificationTemplate.setFromEmail("SMTP_USERNAME");
+            notificationTemplate.setModuleType("TM");
+            notificationTemplate.setSubject(subject);
+
+            Map<String, String> emailByLogin = new HashMap<>();
+            Map<String, String> nameByLogin = new HashMap<>();
+            Set<String> primaryLogins = new HashSet<>();
+            Set<String> ccLogins = new HashSet<>();
+            String rtype = "U";
+            for(String toId : toIds) {
+                if (TipUtils.isApprovalGroup(toId)) {
+                    approvalGroupLogins(session, toId, templateFieldsDTO.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin,
+                            nameByLogin, 0, false, MODULE_NAME.TM);
+                    rtype = "G";
+                } else {
+                    primaryLogins.add(toId);
+                    AcIds acIds = businessUnitDAO.getAcIds(session, toId);
+                    if (acIds != null && StringUtils.isNotEmpty(acIds.getEmail())) {
+                        emailByLogin.put(toId, acIds.getEmail());
+                        String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
+                        nameByLogin.put(toId, fullName);
+                    }
+                }
+            }
+
+            ccLogins.removeAll(primaryLogins);
+
+            result = sendTmEmail(notificationTemplate, templateDescription, escalation, templateFieldsDTO, emailOptions, rtype, primaryLogins, ccLogins, emailByLogin);
+        }
+        session.flush();
+        return result;
+    }
+
     public boolean writeEmailRecordForCa(org.hibernate.Session session, Correct caRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
                                          String ccLoginId, boolean taskAssignee, boolean isProcessing, String taskCode, String taskDescription) throws Exception {
@@ -1195,6 +1260,57 @@ public class NotificationTemplateService {
 
     }
 
+    private boolean sendTmEmail(GNotificationTemplate notificationTemplate, String templateDescription,
+                                boolean escalation, TmNotificationTemplateFieldsDTO templateFieldsDTO, TEmailOptions emailOptions, String rtype,
+                                Set<String> primaryLogins, Set<String> ccLogins,
+                                Map<String, String> emailByLogin) throws SQLException {
+        if (!primaryLogins.isEmpty()) {
+            String sep = System.lineSeparator();
+            populateTemplateFieldsForTm(notificationTemplate, templateFieldsDTO, emailOptions);
+            String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
+            if (primlog.length() > 200) {
+                primlog = primlog.substring(0, 197) + "...";
+            }
+            String cclog = StringHelper.getConcatenatedString(new ArrayList<String>(ccLogins), sep);
+            if (cclog.length() > 1000) {
+                cclog = cclog.substring(0, 997) + "...";
+            }
+
+            List<String> toEmails = primaryLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
+            List<String> ccEmails = ccLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
+            final int limit = 255;
+            StringBuilder sb1 = new StringBuilder(limit);
+            StringBuilder sb2 = new StringBuilder(limit);
+            boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+
+            String toEmails1 = sb1.toString();
+            String toEmails2 = sb2.toString();
+
+            sb1.setLength(0);
+            sb2.setLength(0);
+            boolean allFitCc = buildEmailStrings(ccEmails, sb1, sb1, limit);
+
+            String ccEmails1 = sb1.toString();
+            String ccEmails2 = sb2.toString();
+
+            Date today = dateUtils.getCurrentDBDate();
+
+            //TODO: What should be the recipient code
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, "", rtype, primlog,
+                    cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
+
+            sendEmailAndInsertLogEmail(emailMsg, today,
+                    getEmailErrorTextHeader(templateDescription, "Training Management", "",
+                            ""),
+                    getEmailSuccessfulMessage(templateDescription, "Training Management", "",
+                            ""), emailOptions);
+
+            return allFit && allFitCc;
+        } else {
+            return true;
+        }
+    }
+
     private boolean sendCaEmail(GNotificationTemplate notificationTemplate, String templateDescription,
                                 boolean escalation, Correct caRecord, TEmailOptions emailOptions, String rtype,
                                 String comments, Set<String> primaryLogins, Set<String> ccLogins,
@@ -1330,6 +1446,31 @@ public class NotificationTemplateService {
             template.setFromEmail(emailOptions.smtpUserName);
         }
     }
+
+    public void populateTemplateFieldsForTm(GNotificationTemplate template, TmNotificationTemplateFieldsDTO templateFieldsDTO,
+                                            TEmailOptions emailOptions) {
+        String text = template.getContentText();
+
+        //Class Scheduling fields
+        text = text.replace("<CLASS ID>", String.valueOf(templateFieldsDTO.getTrainingClassSn()));
+        text = text.replace("<NUMBER REGISTERED>", String.valueOf(templateFieldsDTO.getNumRegistered()));
+        text = text.replace("<MIN ATTENDEES>", String.valueOf(templateFieldsDTO.getMinAttendees()));
+        text = text.replace(" <INSTRUCTOR ID>", templateFieldsDTO.getInstructorId());
+        text = text.replace("<SKILL LEVEL>", templateFieldsDTO.getSkillLevel());
+        text = text.replace("<FISRT NAME>", templateFieldsDTO.getPersonnelFirstName());
+        text = text.replace("<LAST NAME>", templateFieldsDTO.getPersonnelLastName());
+        text = text.replace("<DATE COMPLETED>", String.valueOf(templateFieldsDTO.getDateCompleted()));
+
+        //Personnel to skill relation fields
+
+
+        template.setContentText(text);
+        // to handle default notifications
+        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+            template.setFromEmail(emailOptions.smtpUserName);
+        }
+    }
+
 
     public String populateFieldsForCA(String text, Correct caRecord, boolean forSubject, String comments,
                                       TEmailOptions emailOptions, String formattedWhoResp, String taskCode, String taskDescription) {
