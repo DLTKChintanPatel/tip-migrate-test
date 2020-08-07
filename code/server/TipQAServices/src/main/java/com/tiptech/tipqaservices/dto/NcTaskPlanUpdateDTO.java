@@ -20,6 +20,7 @@ import java.util.List;
     private List<NcTaskPlanDTO> ncTaskPlans;
     private List<String> letters;
     private long[] lineNumbers;
+    private boolean performActionBasedOnSetup = false;
 
     public NcTaskPlanUpdateDTO(String businessUnit, long ncsn, String loginId, List<String> letters, long[] lineNumbers) {
         this.businessUnit = businessUnit;
@@ -98,7 +99,15 @@ import java.util.List;
     public void setLineNumbers(long[] lineNumbers) {
         this.lineNumbers = lineNumbers;
     }
-    
+
+    public boolean isPerformActionBasedOnSetup() {
+        return performActionBasedOnSetup;
+    }
+
+    public void setPerformActionBasedOnSetup(boolean performActionBasedOnSetup) {
+        this.performActionBasedOnSetup = performActionBasedOnSetup;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) { //|| this.getNcsn() == 0 || isNull(this.getNcsn()) || this.getLetters() == null || this.getLineNumbers() == null) {
