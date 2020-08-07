@@ -1,4 +1,4 @@
-// LINT_TAG CEF19EBC2D9CD75D12F55E40690C0673D9C27D643421C4E0207B20E523CDD587
+// LINT_TAG B0DA03192F4C327F6E2610EEE4848601DF5BDB4AB24698A9DDCF85B89E8C9D52
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -6,6 +6,7 @@ import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdF
 import { openSkillLevelFindForm } from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { openCourseTemplateFindForm } from '../../../../common/courseTemplateFindForm/courseTemplateFindForm.controller';
 import { openPersonnelIdFindForm } from '../../../../common/personnelIdFindForm/personnelIdFindForm.controller';
+import { showInfoDrilldown } from '../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class TmClassController extends TmClassSchedulingController {
     constructor ( tmClassService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
@@ -514,6 +515,25 @@ class TmClassController extends TmClassSchedulingController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    drilldownInstructorId() {
+        this.showInfoDrilldownFrom(this.record.instructorId, this.vari[0].INSTRUCTOR_ID, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  "",
+                "drilldownValue2": fieldData,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
     }
 }
 
