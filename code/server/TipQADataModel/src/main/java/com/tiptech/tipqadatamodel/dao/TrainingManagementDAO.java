@@ -1,4 +1,4 @@
-// LINT_TAG 3DD6DAEF7944A2B8135ED029D1A18C49061D5CA07275547AC0192AE296CE2A75
+// LINT_TAG 6998653A3CEC73C82BEF2CCB876FC5588766F2124A33C1565D4FDF3F12F03DE9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -928,6 +928,7 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append("TM_PERSONNEL.VALID_DL, \n");
         sql.append("TM_PERSONNEL.WHO_MODIFIED, \n");
         sql.append("TM_PERSONNEL.WORK_CENTER, \n");
+        sql.append("TM_PERSONNEL.COMMENTS_TEXT, \n");
         sql.append("TM_PERSONNEL_BUM.BUSINESS_UNIT, \n");
         sql.append("TM_PERSONNEL_BUM.ALLOW_BU_ACCESS, \n");
         sql.append("TM_PERSONNEL_BUM.SUPERVISOR, \n");
@@ -1055,6 +1056,8 @@ public class TrainingManagementDAO extends BaseDAO {
             dto.setWhoModified((String) item[idx]);
             idx++;
             dto.setWorkCenter((String) item[idx]);
+            idx++;
+            dto.setCommentsText((String) item[idx]);
             idx++;
             dto.setBusinessUnit((String) item[idx]);
             idx++;
