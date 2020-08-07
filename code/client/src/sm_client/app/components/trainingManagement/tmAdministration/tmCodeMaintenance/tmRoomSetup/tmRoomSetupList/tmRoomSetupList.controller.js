@@ -1,4 +1,4 @@
-// LINT_TAG 5ABB113AA3EE4DB0FAB68A5D06DE36384A20158FF031DB17D5BBDE7A811BDFBF
+// LINT_TAG 36337330CB87B3E86BCCCC675827CC44A8E286729E760EA16E448D566F35B547
 'use strict';
 import $log from 'hlog';
 import TmRoomSetupController from '../tmRoomSetup.controller';
@@ -84,8 +84,6 @@ class TmRoomSetupListController extends TmRoomSetupController {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else if (!filter && !sortOptions) {
-                    self.updateGridRow();
                 }
 
                 self.mapSource.filter(filter ? filter : null);
@@ -101,6 +99,9 @@ class TmRoomSetupListController extends TmRoomSetupController {
                             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
                             self.updateGridRow();
                         });
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.updateGridRow();
                 }
             }
         };
