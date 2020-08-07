@@ -1,4 +1,4 @@
-// LINT_TAG C35F52C88CEF5AD97D4F78446827DADF53A57C03402B9EBA59C4BCD5AC067BE2
+// LINT_TAG 43CDA306B85E78CB062E480268B6869D5D55B2F1F7465F657EF870DBC9367D76
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1013,6 +1013,15 @@ public class OperationDAO extends BaseDAO {
             if(OldExtProperties != null){
                 extensionProperties.setOperationExtId(OldExtProperties.getOperationExtId());
             }
+
+            if (StringHelper.isNullorEmpty(extensionProperties.getAppliesToTc())) {
+                extensionProperties.setAppliesToTc("F");
+            }
+
+            if (StringHelper.isNullorEmpty(extensionProperties.getAppliesToMfgPlan())) {
+                extensionProperties.setAppliesToMfgPlan("F");
+            }
+
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
             session.save(gOperationHist);
             if(requiredToolList != null && requiredToolList.size() > 0) {

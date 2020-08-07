@@ -10258,3 +10258,4 @@ CLEAR_OVERWRITE_TASK_PLANS = Clear or Overwrite task plans for letter?
 INVALID_QIF_CRITERIA_FILE=Unable to Import Specific Criteria. The file (%1%) is not a valid QIF or XML file.
 INVALID_QIF_RESULT_FILE=Unable to Import Criteria Results. The file (%1%) is not a valid QIF or XML file.
 INVALID_QIF_INSPECTION_FILE=Unable to Import Inspection. The file (%1%) is not a valid QIF or XML file.
+APPLIES_TO_SERIALIZED_TEST_INSPECTION = Applies to Serialized Test/Inspection

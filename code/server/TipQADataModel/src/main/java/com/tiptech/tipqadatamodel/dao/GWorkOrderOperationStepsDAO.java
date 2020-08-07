@@ -1,4 +1,4 @@
-// LINT_TAG DA34020CAA5DCEE8ABD206D3625EF0D39519D757D3562A4D41D4B51B9FD705C6
+// LINT_TAG F77916B772F27907A928E952B2A451704162F58D86899DBDAC7D0A95A9807072
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -56,7 +56,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         }
 
         if (!isNullorEmpty(appliesToSn) && "T".equals(appliesToSn)) {
-            sql.append(" AND G_OPERATION.APPLIES_TO_SN = 'T' ");
+            sql.append(" AND G_OPERATION.APPLIES_TO_ROUTING = 'T' ");
         }
 
         if(!isNullorEmpty(workOrder)){
