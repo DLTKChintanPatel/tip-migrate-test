@@ -50,7 +50,7 @@
     </div>
     <div class="row" style="margin-top:5px; margin-bottom:5px;">
         <div class="col-md-6">
-            <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F' || vm.domain.riSetup.labelSn == 0  || vm.userData.businessUnitObj.printCsvLblFile !='T'"><div class="fixed-length">{{vm.vari[0].PRINT_LABEL}}</div></button>
+            <button type="button" class="btn btn-primary " ng-attr-title="{{vm.vari[0].PRINT_LABEL}}" ng-click="vm.printLabel()" ng-disabled="vm.getInspStatus() != 'C' && vm.domain.riSetup.allowLblPrintingStarted != 'T'" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcLabelPrint === 'F' || vm.domain.riSetup.labelSn == 0">{{vm.vari[0].PRINT_LABEL}}</button>
             <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="!vm.allowGenerateNc() || vm.fieldReadOnly" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
             <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="(vm.getInspStatus() != 'S' && !(vm.getInspStatus() == 'C' && vm.domain.riPwAdmin.editClosedInsp == 'T')) || this.fieldReadOnly || !vm.canCreateConfig || vm.domain.lockedByOther" ng-click="vm.clickConfiguration()">{{vm.vari[0].CONFIGURATION}}</button>
             <button type="button" class="btn btn-primary" style="margin: 1px; width: 15em" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly || vm.domain.lotQty" ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
@@ -389,6 +389,7 @@
 <ritraceabilitymodal parentscope="vm" saveevent="updateTransactList" ng-if="vm.findFormLoaded.ritraceabilitymodal"></ritraceabilitymodal>
 <riaudittrailmodal lang="vm.vari[0]" parentscope="vm" ng-if="vm.findFormLoaded.riaudittrailmodal"></riaudittrailmodal>
 <tipuidform lang="vm.vari[0]" parentscope="vm" ng-if="vm.findFormLoaded.tipuidform"></tipuidform>
+<rilabelmodal lang="vm.vari[0]" parentscope="vm" ng-if="vm.findFormLoaded.rilabelmodal"></rilabelmodal>
 
 <div class="modal" id="failedInventory" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
