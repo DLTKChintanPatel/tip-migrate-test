@@ -1,4 +1,4 @@
-// LINT_TAG BD680E252FC751206948A1DC5A0D6F2BA26172AF936710D942CCF6FE41BEB2E
+// LINT_TAG 9287AB476351376B6E3F621C596ACD2FC64DFA28D6EC29946EED4BB841CD21D2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1057,7 +1057,8 @@ class SpecificCriteriaController extends ComponentController {
             };
             this.dataService.uploadIpCriteria(params).then( data => {
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", file.name);
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
                 } else {
                     data.data.savedCriteriaRecords = data.data.ipCriteriaList ? data.data.ipCriteriaList : [];
