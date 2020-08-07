@@ -1,4 +1,4 @@
-// LINT_TAG 6118BF93DA5FAA08888ACE41D3F8F300F09911E3F1359E0D039DA0F006586105
+// LINT_TAG F4FCA45528A718A50F1A5A50799972B80B71AF1E22B29C4F4F637277B50660B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -633,6 +633,7 @@ public class TrainingManagementService {
                       templateFieldsDTO.setTrainingClassSn(req.getTmClassScheduleDTO().getTrainingClassSn());
                       templateFieldsDTO.setSkillLevel(req.getTmClassScheduleDTO().getSkillLevel());
                       templateFieldsDTO.setInstructorId(req.getTmClassScheduleDTO().getInstructorId());
+                      templateFieldsDTO.setBusinessUnit(req.getTmClassScheduleDTO().getBusinessUnit());
                       String templateDescription = "";
                       List<String> toIds = new ArrayList<>();
                       String subject = "";
