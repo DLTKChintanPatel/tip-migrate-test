@@ -1,4 +1,4 @@
-// LINT_TAG 309749BB653CC079A7380C07AD59AF34CFF2EDD616A7C0D7347862F890D59C5B
+// LINT_TAG 76DA738A1843325BE21C53BFE102B0D05C5C41D9BABFAA0B0C1CE480E2455667
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -576,6 +576,8 @@ class TmClassController extends TmClassSchedulingController {
         return (this.isScreenReadOnly()
             || this.record.updatePersonnelToSkillRel == 'F'
             || !this.domain.saveDataDisable
+            || this.record.testingReq == 'F'
+            || this.record.classesReq == 'F'
         );
     }
 
@@ -584,6 +586,8 @@ class TmClassController extends TmClassSchedulingController {
         return (this.isScreenReadOnly()
             || this.isNullOrEmpty(personnelToSkillRelScreenAccess)
             || personnelToSkillRelScreenAccess.accessType != 'E'
+            || this.record.testingReq == 'F'
+            || this.record.classesReq == 'F'
         );
     }
 
