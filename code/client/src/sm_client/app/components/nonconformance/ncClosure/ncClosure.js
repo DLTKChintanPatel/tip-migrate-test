@@ -20,9 +20,10 @@ let ncClosure = angular.module('ncclosure', [
             .state('app.nonconformance.ncclosure', {
                 "url":      '/ncclosure',
                 "template": '<ncclosure></ncclosure>',
-                "params":   {
-                    "reverse":       false,
-                    "currentNumber": null
+                "params": {
+                    "reverse": false,
+                    "currentNumber": null,
+                    "validationMessage": null
                 },
             });
     })
