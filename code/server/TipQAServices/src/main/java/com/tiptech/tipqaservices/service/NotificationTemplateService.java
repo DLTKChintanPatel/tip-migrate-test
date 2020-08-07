@@ -1,4 +1,4 @@
-// LINT_TAG 39AC4C1264FE52BAE3DEFB25CBFB2B8B5D40A572B08126B397066E788B8BFA0B
+// LINT_TAG B31AA9EA4BE6CDC5E35F0EDE6B3C3B3F9D7F9ECD6B55F93556AAE13C881B628D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1453,16 +1453,16 @@ public class NotificationTemplateService {
 
         //Class Scheduling fields
         text = text.replace("<CLASS ID>", String.valueOf(templateFieldsDTO.getTrainingClassSn()));
-        text = text.replace("<NUMBER REGISTERED>", String.valueOf(templateFieldsDTO.getNumRegistered()));
-        text = text.replace("<MIN ATTENDEES>", String.valueOf(templateFieldsDTO.getMinAttendees()));
-        text = text.replace(" <INSTRUCTOR ID>", templateFieldsDTO.getInstructorId());
-        text = text.replace("<SKILL LEVEL>", templateFieldsDTO.getSkillLevel());
-        text = text.replace("<FISRT NAME>", templateFieldsDTO.getPersonnelFirstName());
-        text = text.replace("<LAST NAME>", templateFieldsDTO.getPersonnelLastName());
-        text = text.replace("<DATE COMPLETED>", String.valueOf(templateFieldsDTO.getDateCompleted()));
+        text = text.replace("<NUMBER REGISTERED>", templateFieldsDTO.getNumRegistered() != null ? String.valueOf(templateFieldsDTO.getNumRegistered()) : "");
+        text = text.replace("<MIN ATTENDEES>", templateFieldsDTO.getMinAttendees() != null ? String.valueOf(templateFieldsDTO.getMinAttendees()) : "");
+        text = text.replace(" <INSTRUCTOR ID>", templateFieldsDTO.getInstructorId() != null ? templateFieldsDTO.getInstructorId() : "");
+        text = text.replace("<SKILL LEVEL>", templateFieldsDTO.getSkillLevel() != null ? templateFieldsDTO.getSkillLevel() : "");
+        text = text.replace("<FISRT NAME>", templateFieldsDTO.getPersonnelFirstName() != null ? templateFieldsDTO.getPersonnelFirstName() : "");
+        text = text.replace("<LAST NAME>", templateFieldsDTO.getPersonnelLastName() != null ? templateFieldsDTO.getPersonnelLastName() : "");
+        text = text.replace("<DATE COMPLETED>", templateFieldsDTO.getDateCompleted() != null ? String.valueOf(templateFieldsDTO.getDateCompleted()) : "");
 
         //Personnel to skill relation fields
-
+        text = text.replace("<DATE SKILL EXPIRES>", templateFieldsDTO.getDateSkillExpires() != null ? String.valueOf(templateFieldsDTO.getDateSkillExpires()) : "");
 
         template.setContentText(text);
         // to handle default notifications
