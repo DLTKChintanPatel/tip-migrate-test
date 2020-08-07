@@ -1,6 +1,7 @@
-// LINT_TAG A1CF082EFFF6171BF12804AE22E5E350175D788D2DAD2FDF1B44FEC57D39A06
+// LINT_TAG 309749BB653CC079A7380C07AD59AF34CFF2EDD616A7C0D7347862F890D59C5B
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openSkillLevelFindForm } from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
@@ -278,6 +279,11 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     valChanged () {
+        if (!this.isNullOrEmpty(this.record.dateCompleted)
+            && this.record.updatePersonnelToSkillRel == 'T'
+            && this.domain.saveDataDisable) {
+            this.uncheckAndShowWarningForUpdatePersonnelToSkillRel();
+        }
         this.domain.recordIsEdited();
     }
 
@@ -518,9 +524,9 @@ class TmClassController extends TmClassSchedulingController {
 
     showApplyWarnMessage() {
         let warningMessage = this.vari[0].APPLY_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_WARN_MESSAGE;
-        return this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            return (res == this.enums.MESSAGE_DIALOG_BOX.YES);
-        });
+        return this.messageDialogBoxService
+            .show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
     }
 
     showReasonForRevision() {
@@ -529,15 +535,15 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     reasonForRevisionOkClick() {
-        return new Promise((res, rej) => res());
+        this.applyUpdatePersonnelToSkillRelationRecords(this.domain.currentSelectedRecord);
     }
 
     applyClicked() {
-        if (this.showApplyWarnMessage()) {
-            this.showReasonForRevision().then(() => {
-                // this.applyUpdatePersonnelToSkillRelationRecords(this.domain.currentSelectedRecord);
-            });
-        }
+        this.showApplyWarnMessage().then(res => {
+            if (res == true) {
+                this.showReasonForRevision();
+            }
+        });
     }
 
     applyUpdatePersonnelToSkillRelationRecords(record) {
@@ -567,7 +573,24 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     isApplyButtonDisable() {
-        return (this.isScreenReadOnly() || this.record.updatePersonnelToSkillRel == 'F');
+        return (this.isScreenReadOnly()
+            || this.record.updatePersonnelToSkillRel == 'F'
+            || !this.domain.saveDataDisable
+        );
+    }
+
+    isUpdatePersonnelToSkillRelDisable() {
+        let personnelToSkillRelScreenAccess = lodash.get(this.userData, 'menuAccessMap.TMfrmGEmpToInspSkills571');
+        return (this.isScreenReadOnly()
+            || this.isNullOrEmpty(personnelToSkillRelScreenAccess)
+            || personnelToSkillRelScreenAccess.accessType != 'E'
+        );
+    }
+
+    uncheckAndShowWarningForUpdatePersonnelToSkillRel() {
+        this.record.updatePersonnelToSkillRel = 'F';
+        let warnMessage = this.vari[0].MAKING_CHANGES_TO_A_CLASS_WHICH_HAS_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_APPLIED;
+        this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 
