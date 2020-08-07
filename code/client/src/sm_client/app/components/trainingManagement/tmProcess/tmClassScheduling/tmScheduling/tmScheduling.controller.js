@@ -1,4 +1,4 @@
-// LINT_TAG 793E513EFE9BEE59BF80BEC698FFC887DE54DD2F76F4801467DD5FC8D352F288
+// LINT_TAG E6990B99165AC67AA311559EFA260210B67284ED80305FDA3805B6EBE0899E4F
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -370,7 +370,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                 let repeatCount = 0;
                 for (var i = 0; i < this.tmClassSchedulingListData.length; i++) {
                     if (this.tmClassSchedulingListData[i].personnelId == keyData.personnelId) {
-                        repeatCount = 0;
+                        repeatCount++;
                     }
                 }
                 if (repeatCount <= 1 && keyData.personnelId && keyData.personnelId != "") {
