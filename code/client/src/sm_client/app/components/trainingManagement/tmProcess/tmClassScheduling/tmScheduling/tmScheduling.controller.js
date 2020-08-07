@@ -1,4 +1,4 @@
-// LINT_TAG FF3AB3C9DC4F0B1385AC8FCD39C932E2D56A5AFF5359D56CDBB41A5BC3794415
+// LINT_TAG 793E513EFE9BEE59BF80BEC698FFC887DE54DD2F76F4801467DD5FC8D352F288
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -370,16 +370,18 @@ class TmSchedulingController extends TmClassSchedulingController {
                 let repeatCount = 0;
                 for (var i = 0; i < this.tmClassSchedulingListData.length; i++) {
                     if (this.tmClassSchedulingListData[i].personnelId == keyData.personnelId) {
-                        repeatCount++;
+                        repeatCount = 0;
                     }
                 }
-                if (repeatCount <= 1) {
+                if (repeatCount <= 1 && keyData.personnelId && keyData.personnelId != "") {
                     this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
                     this.saveUpdateClassScheduling(params).then(data => {
                         if (data.message) {
                             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             angular.element("#tmClassSchedulingWarningModal").modal("show");
                             this.tmClassSchedulingListData = this.originalClassSchedulingData;
+                            this.domain.recordEdited = false;
+                            this.domain.saveDataDisable = true;
                         } else {
                             if (this.newRelation) {
                                 this.tmClassSchedulingListData = data.tmClassScheduleDTO[0].tmSchedulingDTO;
@@ -392,8 +394,11 @@ class TmSchedulingController extends TmClassSchedulingController {
                             this.updateHeaderData();
                         }
                     });
-                } else {
+                } else if (repeatCount > 1) {
                     this.warningMessage = this.vari[0].DUPLICATE_PERSONNEL_ID_EXIST;
+                    angular.element("#tmClassSchedulingWarningModal").modal("show");
+                } else if (!keyData.personnelId || keyData.personnelId == "") {
+                    this.warningMessage = this.vari[0].PERSONNEL_ID_CAN_NOT_BE_BLANK;
                     angular.element("#tmClassSchedulingWarningModal").modal("show");
                 }
             });
