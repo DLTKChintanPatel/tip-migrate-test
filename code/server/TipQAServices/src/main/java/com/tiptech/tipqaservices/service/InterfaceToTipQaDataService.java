@@ -331,6 +331,7 @@ import java.util.stream.Stream;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqadatamodel.util.StringHelper.nullSafeTrim;
 import static java.util.Objects.isNull;
 
 
@@ -6514,6 +6515,7 @@ public class InterfaceToTipQaDataService {
 
     private void updateTraceableTransactions(String businessUnit, AgentInfoDTO agentInfo, long logId,
                                              StgReceiver receiver, List<AgentLogDTO> logs) throws Exception {
+        GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(businessUnit);
         List<StgSerialNum> stgSerialNums = stgSerialNumDAO.getSerialNumList(receiver.getReceiverNum(), businessUnit);
         for (StgSerialNum stgSerialNum : stgSerialNums) {
             RiSerial riSerial = stgSerialNumDAO.getRiSerial(stgSerialNum.getReceiverNum(),
@@ -6560,7 +6562,7 @@ public class InterfaceToTipQaDataService {
                 isNewRecord = true;
                 riTransact.setRStatus("A");
             }
-            StringBuilder traceFromHost = new StringBuilder(1024);
+            String traceFromHost = null;
             if ("A".equals(riTransact.getRStatus())) {
                 riTransact.setReceiverNum(stgSerialNum.getReceiverNum());
 
@@ -6570,30 +6572,9 @@ public class InterfaceToTipQaDataService {
                 if (isNewRecord || !isNull(stgSerialNum.getQuantity())) {
                     riTransact.setQtySn(stgSerialNum.getQuantity());
                 }
-                if (isNewRecord || !isNull(stgSerialNum.getSerialNumber())) {
-                    riTransact.setBeginningSn(stgSerialNum.getSerialNumber());
-                    riTransact.setEndingSn(stgSerialNum.getSerialNumber());
-                }
-                if (isNewRecord || !isNull(stgSerialNum.getLotCode())) {
-                    riTransact.setLotCode(stgSerialNum.getLotCode());
-                    if (!isNull(stgSerialNum.getLotCode())) {
-                        traceFromHost.append("LOT,");
-                    }
-                }
-                if (isNewRecord || !isNull(stgSerialNum.getDateCode())) {
-                    riTransact.setDateCode(stgSerialNum.getDateCode());
-                    if (!isNull(stgSerialNum.getDateCode())) {
-                        traceFromHost.append("DATE,");
-                    }
-                }
-                if (isNewRecord || !isNull(stgSerialNum.getHeatCode())) {
-                    riTransact.setHeatCode(stgSerialNum.getHeatCode());
-                    if (!isNull(stgSerialNum.getHeatCode())) {
-                        traceFromHost.append("HEAT,");
-                    }
-                }
-                if (isNewRecord || !isNull(stgSerialNum.getSystemLot())) {
-                    riTransact.setSystemLot(stgSerialNum.getSystemLot());
+                if(isEligibleToAssignLotSerialToReceiver(agentInfo, businessUnitObj)) {
+                    traceFromHost = populateRiTransactSerialAndCodeAndGetTraceFromHost(stgSerialNum, riTransact, isNewRecord);
+
                 }
                 if (isNewRecord || !isNull(receiver.getPartNumber())) {
                     riTransact.setPartNumber(receiver.getPartNumber());
@@ -6642,18 +6623,95 @@ public class InterfaceToTipQaDataService {
             }
 
             RiRecord riRecord = riRecordDAO.getRiRecordByReceiver(stgSerialNum.getReceiverNum(), businessUnit);
-            if (!isNull(stgSerialNum.getLotCode())) {
-                riRecord.setIsLotControlled("T");
+
+            if(isEligibleToAssignLotSerialToReceiver(agentInfo, businessUnitObj)) {
+                populateRiRecordLotSerialControlledFlag(stgSerialNum, riRecord);
+                Set<String> traceFromHostSet = new HashSet<>();
+                String existingTraceFromHost = riRecord.getTraceFromHost();
+                if(!isNullorEmpty(existingTraceFromHost)) {
+                    traceFromHostSet.addAll(
+                            Arrays.asList(existingTraceFromHost.trim().split(","))
+                    );
+                }
+                if(!isNullorEmpty(traceFromHost)) {
+                    traceFromHostSet.addAll(
+                            Arrays.asList(traceFromHost.trim().split(","))
+                    );
+                }
+                if(!traceFromHostSet.isEmpty()) {
+                    traceFromHost = String.join(",", new ArrayList<>(traceFromHostSet));
+                    riRecord.setTraceFromHost(traceFromHost);
+                }
             }
-            if (!isNull(stgSerialNum.getSerialNumber())) {
-                riRecord.setIsSerialized("T");
-            }
-            if (traceFromHost.length() > 0) {
-                traceFromHost.setLength(traceFromHost.length() - 1);
-            }
-            riRecord.setTraceFromHost(traceFromHost.toString());
+
             receivingDAO.saveRiRecord(riRecord);
         }
+    }
+
+    private void populateRiRecordLotSerialControlledFlag(StgSerialNum stgSerialNum, RiRecord riRecord) {
+        String trimmedLotCode = nullSafeTrim(stgSerialNum.getLotCode());
+        if (!isNullorEmpty(trimmedLotCode)) {
+            riRecord.setIsLotControlled("T");
+        }
+        String trimmedSerial = nullSafeTrim(stgSerialNum.getSerialNumber());
+        if (!isNullorEmpty(trimmedSerial)) {
+            riRecord.setIsSerialized("T");
+        }
+    }
+
+    private String populateRiTransactSerialAndCodeAndGetTraceFromHost(StgSerialNum stgSerialNum,
+                                                                         RiTransact riTransact,
+                                                                         boolean isNewRecord) {
+        StringBuilder traceFromHost = new StringBuilder();
+        String trimmedSerial = nullSafeTrim(stgSerialNum.getSerialNumber());
+        if (isNewRecord || !isNullorEmpty(trimmedSerial)) {
+            riTransact.setBeginningSn(trimmedSerial);
+            riTransact.setEndingSn(trimmedSerial);
+            if(!isNullorEmpty(trimmedSerial)) {
+                traceFromHost.append("SERIAL,");
+            }
+        }
+        String trimmedLotCode = nullSafeTrim(stgSerialNum.getLotCode());
+        if (isNewRecord || !isNullorEmpty(trimmedLotCode)) {
+            riTransact.setLotCode(trimmedLotCode);
+            if (!isNullorEmpty(trimmedLotCode)) {
+                traceFromHost.append("LOT,");
+            }
+        }
+
+        String trimmedDateCode = nullSafeTrim(stgSerialNum.getDateCode());
+        if (isNewRecord || !isNullorEmpty(trimmedDateCode)) {
+            riTransact.setDateCode(trimmedDateCode);
+            if (!isNullorEmpty(trimmedDateCode)) {
+                traceFromHost.append("DATE,");
+            }
+        }
+
+        String trimmedHeatCode = nullSafeTrim(stgSerialNum.getHeatCode());
+        if (isNewRecord || !isNullorEmpty(trimmedHeatCode)) {
+            riTransact.setHeatCode(trimmedHeatCode);
+            if (!isNullorEmpty(trimmedHeatCode)) {
+                traceFromHost.append("HEAT,");
+            }
+        }
+
+        String trimmedSystemLotCode = nullSafeTrim(stgSerialNum.getSystemLot());
+        if (isNewRecord || !isNullorEmpty(trimmedSystemLotCode)) {
+            riTransact.setSystemLot(trimmedSystemLotCode);
+        }
+        if (traceFromHost.length() > 0) {
+            traceFromHost.setLength(traceFromHost.length() - 1); // removing the last comma
+        }
+        return traceFromHost.toString();
+    }
+
+    private boolean isEligibleToAssignLotSerialToReceiver(AgentInfoDTO agentInfo, GBusinessUnit businessUnit) {
+        boolean eligible = true;
+        if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(agentInfo.getMrpType())) {
+            eligible = businessUnit != null
+                    && EnumTypes.DELTEK_SERIAL_LOT_ASSIGNMENT_AT_OPTIONS.RECEIPT.getValue().equals(businessUnit.getSerialLotAssignmentAt());
+        }
+        return eligible;
     }
 
     private void processSubAgentPoDistribution(String businessUnit, AgentInfoDTO agentInfo, long logId,
