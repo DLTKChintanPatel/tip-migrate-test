@@ -871,6 +871,7 @@ public class CustomDataCaptureService {
                     null, 
                     null,
                     false,
+                    null,
                     null);
             
             if(!customElements.isEmpty()) {
