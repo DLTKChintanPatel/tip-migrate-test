@@ -1,4 +1,4 @@
-// LINT_TAG AD567EBFC46D865D22F347FFEE7ED915B10E244DD726C4F17BBE28F4BFF40444
+// LINT_TAG 6118BF93DA5FAA08888ACE41D3F8F300F09911E3F1359E0D039DA0F006586105
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -614,13 +614,13 @@ public class TrainingManagementService {
                   if(!isValidClassSchedule(tmClassSchedule, response)) {
                         return response;
                     }
-                  if(!req.isIsNew() && "A".equals(tmClassSchedule.getAttendance())) {
+                  if("A".equals(tmClassSchedule.getAttendance())) {
                       TmClassSchedule prevTmClassSchedule = trainingManagementDAO.getTmClassSchedule(tmClassSchedule.getClassScheduleSn(), tmClassSchedule.getTrainingClassSn(),
                               tmClassSchedule.getPersonnelId(), tmClassSchedule.getBusinessUnit());
                       if(prevTmClassSchedule != null && !"A".equals(prevTmClassSchedule.getAttendance())) {
                           sendAbsenceMail = true;
                       }
-                  } else if(req.isIsNew() && req.getTmClassScheduleDTO().getNumRegistered() == req.getTmClassScheduleDTO().getMinAttendees().longValue()
+                  } else if(req.getTmClassScheduleDTO().isNewRelationInserted() && req.getTmClassScheduleDTO().getNumRegistered() == req.getTmClassScheduleDTO().getMinAttendees().longValue()
                           && tmSetup.getTrainingCoordinatorId() != null) {
                       sendMinAttnedanceMail = true;
                   }

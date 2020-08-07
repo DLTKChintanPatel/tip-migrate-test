@@ -1,4 +1,4 @@
-// LINT_TAG 6B191A5F808D4CFC2F46268BA11B743940019CF7DA176E60CD8F601D0886B4F8
+// LINT_TAG F837D6EB3ADA1FAE9A0F6D72890BC0F81B489C3163870700DEB509B9A40EC528
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -75,6 +75,7 @@ public class TmClassScheduleDTO {
     private List<TmSchedulingDTO> tmSchedulingDTO;
     List<CustomDataDTO> additionalFields;
     private Long numRegistered;
+    private boolean newRelationInserted;
 
     public long getTmTrainingClassPk() {
         return tmTrainingClassPk;
@@ -451,8 +452,11 @@ public class TmClassScheduleDTO {
     public void setNumRegistered(Long numRegistered) {
         this.numRegistered = numRegistered;
     }
+    public boolean isNewRelationInserted() {
+        return newRelationInserted;
+    }
 
-
-
-
+    public void setNewRelationInserted(boolean newRelationInserted) {
+        this.newRelationInserted = newRelationInserted;
+    }
 }
