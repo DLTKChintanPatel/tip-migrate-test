@@ -1,4 +1,4 @@
-// LINT_TAG FC215EB2228473BECCEDE41A6E2E512EEA19B4B9DDA12D291113ADD9727846A0
+// LINT_TAG 34D67F540F37CE080F875BD79FF6244D0AE98251AA41A5AEAAB0C7FB47C0816F
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -134,6 +134,10 @@ class SfeListController extends ShopFloorExecutionController {
 
         $scope.$on('SFE_RECORD_CHANGED', function () {
             self.changeSelectedRow();
+        });
+
+        $scope.$on('GROUP_MANAGEMENT_MODAL_CLOSED', function () {
+            self.refreshData();
         });
 
         $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
