@@ -1,4 +1,4 @@
-// LINT_TAG DB425FA81AB7CF8AB389F2CD7F656666E45076EFF1C192341845C59D4FA8BAD0
+// LINT_TAG E87871305E67DAE6BEE60A3854A337DDA46C14A50C26A3DE2EF51C4FC4B0CE9F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -149,7 +149,7 @@ public class ApprovalGroupController {
         ApprovalGroupResponseDTO response = null;
         try {
             if(req != null) {
-                response = approvalGroupService.checkApprForceLoginId(req);
+                response = approvalGroupService.checkApprForceLoginId(req, false);
             }
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
