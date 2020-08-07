@@ -153,10 +153,8 @@ class ncClosureController extends NonconformanceController {
         }
 
         if (this.validationMessageFromTaskPlan != null) {
-            if (this.validationMessageFromTaskPlan == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
-                this.warningMessage = this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL;
-                angular.element('#warningMessNcClose').modal('show');
-            }
+            this.warningMessage = this.getVariMessage(this.validationMessageFromTaskPlan);
+            angular.element('#warningMessNcClose').modal('show');
         }
     }
 
