@@ -1,4 +1,4 @@
-// LINT_TAG EAA98268C7A9EFBB07785DFB6301E67D93B600FCAF31D953E3AEDA99D4DB25DC
+// LINT_TAG 449A36A77E8E0715D05181231FAC6537207DC7E9C99903971FB3383F5E847E92
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12652,9 +12652,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.clearGroupManagementInfo();
-            if (!this.$state.current.name.includes("app.shopfloorexecution.sfelist")) {
-                this.$state.go("app.shopfloorexecution.sfelist");
-            }
+            this.$state.go("app.shopfloorexecution.sfelist");
+            this.scope.$broadcast('GROUP_MANAGEMENT_MODAL_CLOSED');
         }
     }
 
