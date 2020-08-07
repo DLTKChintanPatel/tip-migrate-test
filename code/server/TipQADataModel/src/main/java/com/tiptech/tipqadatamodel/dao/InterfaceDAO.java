@@ -1,4 +1,4 @@
-// LINT_TAG 10894A05B5343898693E3049A3737CD06F1576FE29955C792A62C3887B2ADA69
+// LINT_TAG 7380AE07CEFD012B3D4DAE4E011BE758166B015E247A1A8792BCF02B0907FA9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -883,6 +883,9 @@ public class InterfaceDAO {
                 break;
             case "POLine":
                 tableName = "PO_LINE_ITEM_TABLE" + "," + "PO_LINE_HARD_NOTE_TABLE" + "," + "PO_LINE_LN_NOTE_TABLE";
+                break;
+            case "POClause":
+                tableName = "PO_Clause_CLAUSE_TABLE" + "," + "PO_Clause_STD_TXT_TABLE";
                 break;
             default:
                 break;

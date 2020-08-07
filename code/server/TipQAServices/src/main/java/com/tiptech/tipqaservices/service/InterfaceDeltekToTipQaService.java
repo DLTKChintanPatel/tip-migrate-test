@@ -1,4 +1,4 @@
-// LINT_TAG A5961DE765727C7EEBA3EBD862C98C63FA25E79D17BE9B2A78FE25CBFC0C0D17
+// LINT_TAG 1271D5157F558C33145BD389153237F15DDA90C550632AEE3FA52571BF99E8DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2313,46 +2313,48 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         stgClauseCode.setHostMrpType(agentInfo.getMrpType());
         return stgClauseCode;
     }
-    private Boolean processSubTaskPoLineClause(AgentInfoDTO agentInfo, long logId, String viewName, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDel, List<AgentLogDTO> logs) throws Exception{
+    private Boolean processSubTaskPoClause(AgentInfoDTO agentInfo, long logId, String viewName, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDel, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         try {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Clause");
 
             if (!isNull(sessionFactoryDel)) {
 
-                Date poLineClauseTimeStamp = null;
+                Date poClauseTimeStamp = null;
                 Date stdTxtTimeStamp = null;
 
-                String poLineClauseTable = "PO_LINE_CLAUSE_TABLE";
-                String poLineStdTxtTimeStampTable = "PO_LINE_STD_TXT_TABLE";
+                String poClauseTable = "PO_Clause_CLAUSE_TABLE";
+                String poLineStdTxtTimeStampTable = "PO_Clause_STD_TXT_TABLE";
 
-                GHostTableDates poLineClauseObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), poLineClauseTable);
-                poLineClauseTimeStamp = poLineClauseObj.getDateModified();
+                GHostTableDates poLineClauseObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), poClauseTable);
+                poClauseTimeStamp = poLineClauseObj.getDateModified();
 
                 GHostTableDates stdTxtTimeStampObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), poLineStdTxtTimeStampTable);
                 stdTxtTimeStamp = stdTxtTimeStampObj.getDateModified();
 
-                Date hostPoLineClauseTimeStamp = null;
+                Date hostPoClauseTimeStamp = null;
                 Date hostStdTxtTimeStamp = null;
 
-                Date currentPoLineClauseTimeStamp = null;
+                Date currentPoClauseTimeStamp = null;
                 Date currentStdTxtTimeStamp = null;
                 try {
 
-                    List<Object[]> hostQualityClause = interfaceDeltekToTipQaDAO.getPOLineClauseData(viewName, poLineClauseTimeStamp,
+                    List<Object[]> hostQualityClause = interfaceDeltekToTipQaDAO.getPOLineClauseData(viewName, poClauseTimeStamp,
                             stdTxtTimeStamp, agentOptions, sessionFactoryDel, agentInfo);
-                    if(isNull(poLineClauseTimeStamp)) {
-                        poLineClauseTimeStamp = dateUtils.getDateForMissingGHostTableDate();
+                    if(isNull(poClauseTimeStamp)) {
+                        poClauseTimeStamp = dateUtils.getDateForMissingGHostTableDate();
                     }
 
                     if(isNull(stdTxtTimeStamp)) {
                         stdTxtTimeStamp = dateUtils.getDateForMissingGHostTableDate();
                     }
 
-                    currentPoLineClauseTimeStamp = poLineClauseTimeStamp;
+                    currentPoClauseTimeStamp = poClauseTimeStamp;
                     currentStdTxtTimeStamp = stdTxtTimeStamp;
 
                     for (Object[] queryResults : hostQualityClause) {
+                        hostPoClauseTimeStamp = (Date) queryResults[0];
+                        hostStdTxtTimeStamp = (Date) queryResults[1];
                         String clauseCode = Objects.toString(queryResults[4], null);
 
                         GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(agentInfo.getBusinessUnit(), clauseCode);
@@ -2365,22 +2367,16 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Po Clause record: " + clauseCode, logs);
 
-                        StgPoLineItemClause stgPoLineItemClause = getStgPoLineItemClauseObject(queryResults, agentInfo);
-                        hostPoLineClauseTimeStamp = (Date) queryResults[0];
-                        hostStdTxtTimeStamp = (Date) queryResults[1];
-
-                        response = stgPoLineDAO.savePoLineItemClasue(stgPoLineItemClause, true, logId, agentInfo, logs);
-                        if (!isNull(hostPoLineClauseTimeStamp) && canUpdateCurrentDate(hostPoLineClauseTimeStamp, currentPoLineClauseTimeStamp)) {
-                            currentPoLineClauseTimeStamp = hostPoLineClauseTimeStamp;
-                        }
-
-
                         StgClauseCode stgClauseCode = getStgClauseCodeObject(queryResults, agentInfo);
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Clause Code record: " + stgClauseCode.getClauseCode(),logs);
 
                         response = stgPoLineDAO.saveClauseCode(stgClauseCode, true, logId, agentInfo, logs);
+
+                        if (!isNull(hostPoClauseTimeStamp) && canUpdateCurrentDate(hostPoClauseTimeStamp, currentPoClauseTimeStamp)) {
+                            currentPoClauseTimeStamp = hostPoClauseTimeStamp;
+                        }
 
                         if (!isNull(hostStdTxtTimeStamp) && canUpdateCurrentDate(hostStdTxtTimeStamp, currentStdTxtTimeStamp)) {
                             currentStdTxtTimeStamp = hostStdTxtTimeStamp;
@@ -2389,7 +2385,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                     }
   
                 } finally {
-                    interfaceDAO.setAgentHostTableDate(poLineClauseObj, currentPoLineClauseTimeStamp, poLineClauseTimeStamp);
+                    interfaceDAO.setAgentHostTableDate(poLineClauseObj, currentPoClauseTimeStamp, poClauseTimeStamp);
                     interfaceDAO.setAgentHostTableDate(stdTxtTimeStampObj, currentStdTxtTimeStamp, stdTxtTimeStamp);
                     agentLog.pushAgentLog(logs, true);
                 }
@@ -2419,6 +2415,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             SessionFactory sessionFactoryDel = HostConnectionUtils.getHostConnectionFactory(agentInfo);
     
             String viewName = "TIPQA_PO_LINE_ITEM_V";
+            String viewNameForClause = "TIPQA_PO_LINE_CLAUSE_V";
             Boolean isMainViewPresent = interfaceDeltekToTipQaDAO.isViewPresent(sessionFactoryDel, viewName, agentInfo);
 
             if (!isMainViewPresent) {
@@ -2427,6 +2424,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
             }
             
             response = processSubTaskPoLineItem(agentInfo, logId, viewName, agentOptions, sessionFactoryDel,  logs);
+            response &= insertItemClauseRelatedToQualityClause(agentInfo, logId, viewNameForClause, agentOptions, sessionFactoryDel,  logs);
 
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -3235,7 +3233,7 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
                 return false;
             }
 
-            response = processSubTaskPoLineClause(agentInfo, logId, viewNameForClause, agentOptions, sessionFactoryDel,  logs);
+            response = processSubTaskPoClause(agentInfo, logId, viewNameForClause, agentOptions, sessionFactoryDel,  logs);
 
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -3350,6 +3348,79 @@ public class InterfaceDeltekToTipQaService extends InterfaceDeltekService {
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Alternate Item");
+        }
+        return response;
+    }
+
+
+    private Boolean insertItemClauseRelatedToQualityClause(AgentInfoDTO agentInfo, long logId, String viewName, DeltekToQAOptions agentOptions, SessionFactory sessionFactoryDel, List<AgentLogDTO> logs) throws Exception{
+        Boolean response = false;
+        try {
+
+            if (!isNull(sessionFactoryDel)) {
+
+                Date poLineClauseTimeStamp = null;
+                Date stdTxtTimeStamp = null;
+
+                String poLineClauseTable = "PO_LINE_CLAUSE_TABLE";
+                String poLineStdTxtTimeStampTable = "PO_LINE_STD_TXT_TABLE";
+
+                GHostTableDates poLineClauseObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), poLineClauseTable);
+                poLineClauseTimeStamp = poLineClauseObj.getDateModified();
+
+                GHostTableDates stdTxtTimeStampObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), poLineStdTxtTimeStampTable);
+                stdTxtTimeStamp = stdTxtTimeStampObj.getDateModified();
+
+                Date hostPoLineClauseTimeStamp = null;
+                Date hostStdTxtTimeStamp = null;
+
+                Date currentPoLineClauseTimeStamp = null;
+                Date currentStdTxtTimeStamp = null;
+                try {
+
+                    List<Object[]> hostQualityClause = interfaceDeltekToTipQaDAO.getPOLineClauseData(viewName, poLineClauseTimeStamp,
+                            stdTxtTimeStamp, agentOptions, sessionFactoryDel, agentInfo);
+                    if(isNull(poLineClauseTimeStamp)) {
+                        poLineClauseTimeStamp = dateUtils.getDateForMissingGHostTableDate();
+                    }
+
+                    if(isNull(stdTxtTimeStamp)) {
+                        stdTxtTimeStamp = dateUtils.getDateForMissingGHostTableDate();
+                    }
+
+                    currentPoLineClauseTimeStamp = poLineClauseTimeStamp;
+                    currentStdTxtTimeStamp = stdTxtTimeStamp;
+
+                    for (Object[] queryResults : hostQualityClause) {
+
+                        StgPoLineItemClause stgPoLineItemClause = getStgPoLineItemClauseObject(queryResults, agentInfo);
+                        hostPoLineClauseTimeStamp = (Date) queryResults[0];
+                        hostStdTxtTimeStamp = (Date) queryResults[1];
+
+                        response = stgPoLineDAO.savePoLineItemClasue(stgPoLineItemClause, true, logId, agentInfo, logs);
+                        if (!isNull(hostPoLineClauseTimeStamp) && canUpdateCurrentDate(hostPoLineClauseTimeStamp, currentPoLineClauseTimeStamp)) {
+                            currentPoLineClauseTimeStamp = hostPoLineClauseTimeStamp;
+                        }
+
+                        if (!isNull(hostStdTxtTimeStamp) && canUpdateCurrentDate(hostStdTxtTimeStamp, currentStdTxtTimeStamp)) {
+                            currentStdTxtTimeStamp = hostStdTxtTimeStamp;
+                        }
+
+                    }
+
+                } finally {
+                    interfaceDAO.setAgentHostTableDate(poLineClauseObj, currentPoLineClauseTimeStamp, poLineClauseTimeStamp);
+                    interfaceDAO.setAgentHostTableDate(stdTxtTimeStampObj, currentStdTxtTimeStamp, stdTxtTimeStamp);
+                }
+            }
+        } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceDeltekToTipQaService.insertItemClauseRelatedToQualityClause: " + e.getMessage(), logs, stackTrace);
+            logger.error("InterfaceDeltekToTipQaService.insertItemClauseRelatedToQualityClause: ", e);
+        }
+        finally {
+            agentLog.pushAgentLog(logs, true);
         }
         return response;
     }
