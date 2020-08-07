@@ -1,4 +1,4 @@
-// LINT_TAG 9C13602CDE824BC7A3546C48C2B06F207EFDDA43F508B9795B78F158A5B985E8
+// LINT_TAG B810A474FF63E9D919475E1772AF7A21A8B4803E66E6AC674603F14BB59534F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,6 +100,7 @@ import com.tiptech.tipqadatamodel.util.ListPartition;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.QIFValidator;
 import com.tiptech.tipqaservices.dto.CriteriaBaseRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
@@ -302,6 +303,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     @Autowired
     private RiSetupDAO riSetupDAO;
     
+
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
         List<String> businessUnitList;
@@ -2117,14 +2119,21 @@ public class ReceivingInspectionCodeMaintenanceService {
         SaveDeleteRiSpecCritRequestDTO saveCriteriaResult = new SaveDeleteRiSpecCritRequestDTO();
         
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
-        //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
-        //String schemaPath = "src//main//java//com//mycompany//qiftest//QIFApplications//QIFDocument.xsd"; 
-        //Source schemaFile = new StreamSource(new File(schemaPath));
-        //Schema schema = sf.newSchema(schemaFile);
-        //dbf.setSchema(schema);
         dbf.setNamespaceAware(true);
-        DocumentBuilder db = dbf.newDocumentBuilder(); 
+        DocumentBuilder db = dbf.newDocumentBuilder();
         Document doc = db.parse(new InputSource(new StringReader(request.getXmlString())));
+
+        String webAppContextPath = context.getRealPath("");
+        String schemaPath = webAppContextPath + File.separator + "WEB-INF" + File.separator +
+                "QIF" + File.separator + "QIFApplications" + File.separator + "QIFDocument.xsd";
+        QIFValidator qifValidator = new QIFValidator();
+        Boolean isValidQIFFile = qifValidator.validateQIFFile(doc, schemaPath);
+
+        if (!isValidQIFFile) {
+            response.setMessage("INVALID_QIF_CRITERIA_FILE");
+            return response;
+        }
+
         doc.getDocumentElement().normalize();
         
         Date now = dateUtils.getCurrentDBDate();

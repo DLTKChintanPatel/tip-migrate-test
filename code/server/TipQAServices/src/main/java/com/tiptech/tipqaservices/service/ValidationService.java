@@ -1,4 +1,4 @@
-// LINT_TAG C4AD90742F80B0D05FC152750DE9873BBAA21E8E8A81E9D79EE3CA71C2D693AA
+// LINT_TAG 1C50894896DCA1341742FB46F4FDEF6F652D4DC0A873F0279D069EE7D0E3E000
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
@@ -475,8 +476,6 @@ public class ValidationService {
                     resultPair.setMessage("NO_CURRENT_PART_REVISION_IS_AVAILABLE");
                 }
             } else if(StringUtils.equals(aPartRev, aRecord.getPartRevision())) {
-                resultPair.setIsSuccessful(true);
-            } else if(aRecord.getPartRevision().equals(aPartRev)) {
                 resultPair.setIsSuccessful(true);
             } else {
                 resultPair.setIsSuccessful(false);
@@ -1053,15 +1052,16 @@ public class ValidationService {
 
     public ResultAndMessage validateSupplierSite(Session session, String value, String aBusinessUnit, ValidationType aValidationType, String supplierNumber) {
         ResultAndMessage resultPair = new ResultAndMessage();
-
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(aBusinessUnit);
+            String masterBusinessUnit = gBusinessUnit.getParentBu() == null ? "" : gBusinessUnit.getParentBu();
             List<String> siteCodes;
             if(session == null) {
-                siteCodes = supplierDAO.getSupplierSiteCodes(supplierNumber, aBusinessUnit, userInfo.getMasterBusinessUnit());
+                siteCodes = supplierDAO.getSupplierSiteCodes(supplierNumber, aBusinessUnit, masterBusinessUnit);
             } else {
-                siteCodes = supplierDAO.getSupplierSiteCodes(session, supplierNumber, aBusinessUnit, userInfo.getMasterBusinessUnit());
+                siteCodes = supplierDAO.getSupplierSiteCodes(session, supplierNumber, aBusinessUnit, masterBusinessUnit);
             }
             resultPair.isSuccessful = (!siteCodes.isEmpty() && siteCodes.contains(value));
             if(!resultPair.isSuccessful) {

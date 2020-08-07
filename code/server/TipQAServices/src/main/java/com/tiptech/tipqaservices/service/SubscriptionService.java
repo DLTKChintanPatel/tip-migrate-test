@@ -1,4 +1,4 @@
-// LINT_TAG A100D57594CD215D2059A6B4D5BABBB537339499B01312F65B7AE1135B7E054
+// LINT_TAG 191A22E706D477B53769EEF1CAEF47EE495A85A562956B00165F8857376870E3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
@@ -49,7 +49,7 @@ public class SubscriptionService {
     
     public NcSubscriptionListResponseDTO getNcSubscriptionList(NcSubscriptionListRequestDTO req){
         NcSubscriptionListResponseDTO response = new NcSubscriptionListResponseDTO();
-        response.setSubscriptions(subscriptionDAO.getNcSubscriptionList(null, req));
+        response.setSubscriptions(subscriptionDAO.getNcSubscriptionList(null, req, false));
         return response;
     }
     
@@ -88,7 +88,7 @@ public class SubscriptionService {
     
     public CaSubscriptionListResponseDTO getCaSubscriptionList(CaSubscriptionListRequestDTO req){
         CaSubscriptionListResponseDTO response = new CaSubscriptionListResponseDTO();
-        response.setSubscriptions(subscriptionDAO.getCaSubscriptionList(null, req));
+        response.setSubscriptions(subscriptionDAO.getCaSubscriptionList(null, req, false));
         return response;
     }
     
@@ -127,7 +127,7 @@ public class SubscriptionService {
     
     public ChSubscriptionListResponseDTO getChSubscriptionList(ChSubscriptionListRequestDTO req){
         ChSubscriptionListResponseDTO response = new ChSubscriptionListResponseDTO();
-        response.setSubscriptions(subscriptionDAO.getChSubscriptionList(null, req));
+        response.setSubscriptions(subscriptionDAO.getChSubscriptionList(null, req, false));
         return response;
     }
     

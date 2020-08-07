@@ -87,7 +87,7 @@ Contributor(s):
             <column name="DISCONTINUE" not-null="true" length="1" />
         </property>
         <property name="prevLevel" type="string">
-            <column name="PREV_LEVEL" length="8" />
+            <column name="PREV_LEVEL" length="20" />
         </property>
         <property name="rStatus" type="string">
             <column name="R_STATUS" not-null="true" length="1" />

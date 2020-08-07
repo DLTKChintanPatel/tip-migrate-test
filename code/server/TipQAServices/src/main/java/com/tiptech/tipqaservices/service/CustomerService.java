@@ -1,4 +1,4 @@
-// LINT_TAG 39B094C7C346DFD7F8883D31E0DC9EE82E24E2AB5CFFEE39E31128A9810BDCD3
+// LINT_TAG FF228924F3DF6A1A1AA89C5DFB806F77CADAFBC0795AAC0E0AA98F24F58B1D9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,8 +83,11 @@ public class CustomerService {
        List<String> buList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
        
        GCustomer cust = customerDAO.getCustomerRecord( req.getCustomerNumber(), buList );
+
+       GCustomerSites custSite = customerDAO.getDefaultCustomerSite(req.getCustomerNumber(), buList );
        
        response.setCustomer( cust );
+       response.setCustomerSite(custSite);
        
        return response;
    }
@@ -163,6 +166,18 @@ public class CustomerService {
         if(StringHelper.isNullorEmpty(request.getgCustomerSites().getBusinessUnit())){
             request.getgCustomerSites().setBusinessUnit(userInfo.getBusinessUnit());
         }
+
+        //check for complaint report duplicate
+        if("T".equals(request.getgCustomerSites().getUseForComplaintReport())) {
+            List<GCustomerSites> customerList = customerDAO.getCustomerSites(request.getgCustomerSites().getCustomerNumber(), request.getgCustomerSites().getRStatus(), businessUnitList);
+            for(GCustomerSites site : customerList) {
+                if("T".equals(site.getUseForComplaintReport())) {
+                    site.setUseForComplaintReport("F");
+                    customerDAO.saveAddressCustomerData(site);
+                }
+            }
+        }
+
         customerDAO.saveAddressCustomerData(request.getgCustomerSites());
         List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request.getgCustomerSites().getCustomerNumber(), request.getgCustomerSites().getRStatus(), businessUnitList);
         response.setgCustomerSites(customerSitesList);

@@ -1,4 +1,4 @@
-// LINT_TAG E1E4B2A729D362A80CBFE20298AD32D1EBEA26D78518F17D583006A417DA6EF5
+// LINT_TAG F3623C8D0CDA05DD8C7970675DFC5EDC9175A363961EF587D73EBD4D570253FF
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -18,25 +18,25 @@ public class RcminspInsplnrejRejectioninf {
 
     public String getXmlString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("<RCMINSP_INSPLNREJ_REJECTIONINF keys=\"REJ_LOC_ID REJ_RSN_CD S_REJ_DISPN_CD\" tranType=\"%transType%\">\n");
-        sb.append("    <RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY>%rcminspInsplnrejRejectioninfRejQty%</RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY>\n");
+        sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF keys=\"REJ_LOC_ID REJ_RSN_CD S_REJ_DISPN_CD\" tranType=\"%transType%\">\n");
+        sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY>%rcminspInsplnrejRejectioninfRejQty%</RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY>\n");
 
         if(!StringHelper.isNullorEmpty(sOpRejDispnCd)){
-            sb.append("    <S_OP_REJ_DISPN_CD>%sOpRejDispnCd%</S_OP_REJ_DISPN_CD>\n");
+            sb.append(" <S_OP_REJ_DISPN_CD>%sOpRejDispnCd%</S_OP_REJ_DISPN_CD>\n");
         }
         if(!StringHelper.isNullorEmpty(sRejDispnCd)){
-            sb.append("    <S_REJ_DISPN_CD>%sRejDispnCd%</S_REJ_DISPN_CD>\n");
+            sb.append(" <S_REJ_DISPN_CD>%sRejDispnCd%</S_REJ_DISPN_CD>\n");
         }
         if(!StringHelper.isNullorEmpty(rejLocId)){
-            sb.append("    <REJ_LOC_ID>%rejLocId%</REJ_LOC_ID>\n");
+            sb.append(" <REJ_LOC_ID>%rejLocId%</REJ_LOC_ID>\n");
         }
         if(!StringHelper.isNullorEmpty(rejRsnCd)){
-            sb.append("    <REJ_RSN_CD>%rejRsnCd%</REJ_RSN_CD>\n");
+            sb.append(" <REJ_RSN_CD>%rejRsnCd%</REJ_RSN_CD>\n");
         }
         if(!StringHelper.isNullorEmpty(scrpRsnCd)){
-            sb.append("    <SCRP_RSN_CD>%scrpRsnCd%</SCRP_RSN_CD>\n");
+            sb.append(" <SCRP_RSN_CD>%scrpRsnCd%</SCRP_RSN_CD>\n");
         }
-        sb.append("</RCMINSP_INSPLNREJ_REJECTIONINF>\n");
+        sb.append(" </RCMINSP_INSPLNREJ_REJECTIONINF>\n");
         String xmlString  = sb.toString();
         xmlString = xmlString.replaceAll("%transType%", transType.getValue());
         if(!StringHelper.isNullorEmpty(rcminspInsplnrejRejectioninfRejQty)) {

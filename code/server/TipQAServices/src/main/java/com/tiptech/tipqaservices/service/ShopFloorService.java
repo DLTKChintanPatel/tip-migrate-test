@@ -1,4 +1,4 @@
-// LINT_TAG 2A764E48B9D7B74F5555B33F03942E46D9596134189EF2B0C809742148BD6FBB
+// LINT_TAG E45ECFE17D17134E44754BE8B264F2A1795B0054EAC81E3E73F72600D39849C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1107,7 +1107,7 @@ public class ShopFloorService {
         if (!instructions.isEmpty() && !isNull(gWorkOrders)) {
             List<Long> specInstSnList = instructions.stream().map(SnSpecInstructions::getSpecInstSn).collect(Collectors.toList());
             final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecInstructionExtByInstSnAndPlan(gWorkOrders.getPlanNumber(), gWorkOrders.getPlanRevision(), specInstSnList, buList);
-            if (instructionsExt != null) {
+            if (instructionsExt != null && !instructionsExt.isEmpty()) {
                 instructions = instructions.stream()
                         .filter(inst -> instructionsExt.stream().filter(ext -> (ext.getSpecInstSn() == inst.getSpecInstSn() && ext.getSpecInstRev() == inst.getSpecInstRev())).findFirst().isPresent())
                         .collect(Collectors.toList());
@@ -3790,6 +3790,8 @@ public class ShopFloorService {
         List<GWorkOrders> workOrderList = request.getWorkOrderList();
         SnSpecInstructions specificInstruction = request.getSpecificInstruction();
         List<SnSpecInstructions> saveObjectList = new ArrayList<>();
+        HashMap <String, List<SnTransSpecInstRel>> SnTransSpecListToUpdate = new HashMap<>();
+
         for (GWorkOrders workOrder : workOrderList) {
             SnSpecInstructions cloneSpecificInstruction = new SnSpecInstructions();
             BeanUtils.copyProperties(specificInstruction, cloneSpecificInstruction);
@@ -3800,10 +3802,26 @@ public class ShopFloorService {
             cloneSpecificInstruction.setSpecInstRev(1L);
             cloneSpecificInstruction.setWhoModified(userInfo.getLoginId());
             cloneSpecificInstruction.setDateModified(dateUtils.getCurrentDBDate());
+            cloneSpecificInstruction.setPartNumber(workOrder.getPartNumber());
+            cloneSpecificInstruction.setPartRevision(workOrder.getPartRevision());
             // TODO: Update SnTransHist WR-REDLINE-JMW-0018.11 WR-REDLINE-JMW-0018.12
+            GWorkOrderOperationSteps operationStep = workOrderDAO.getGWorkOrderOperationStep(workOrder.getWorkOrder(),
+                    specificInstruction.getOperationCode(), Long.toString(specificInstruction.getStepOrder()),
+                    Long.toString(specificInstruction.getStepOrderSub()), specificInstruction.getBusinessUnit(), "");
+
+            if (!"W".equals(operationStep.getOperationStatus())) {
+                List<SnTransSpecInstRel> snTransSpecInstRelList = shopFloorDAO.getSnTransSpecInstRelForOpStep(workOrder.getWorkOrder(),
+                        specificInstruction.getOperationCode(), specificInstruction.getStepOrder(),
+                        specificInstruction.getStepOrderSub(), specificInstruction.getBusinessUnit());
+
+                if (!isNull(snTransSpecInstRelList) && !snTransSpecInstRelList.isEmpty()) {
+                    SnTransSpecListToUpdate.put(workOrder.getWorkOrder(), snTransSpecInstRelList);
+                }
+            }
+
             saveObjectList.add(cloneSpecificInstruction);
         }
-        shopFloorDAO.saveOrUpdateObjects(saveObjectList);
+        shopFloorDAO.saveOrUpdateSpecificInstructionList(saveObjectList, SnTransSpecListToUpdate);
         return response;
     }
    

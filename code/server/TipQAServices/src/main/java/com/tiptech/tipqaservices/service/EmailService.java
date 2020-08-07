@@ -1,4 +1,4 @@
-// LINT_TAG 7C46C51FC1898403121E73B93D7D5A2E3AE7ADFB60DBDF2A6D6DA1E1457BA880
+// LINT_TAG 5A2E4634668845E72F4FB8282152B28828E82E3642ED970731FADD277988BF24
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -198,7 +198,7 @@ public class EmailService {
             NcSubscriptionListRequestDTO req = new NcSubscriptionListRequestDTO();
             req.setNcsn(docSn);
             req.setBusinessUnit(businessUnit);
-            List<NcSubscriptionInfoDTO> subscriptions = subscriptionDAO.getNcSubscriptionList(session, req);
+            List<NcSubscriptionInfoDTO> subscriptions = subscriptionDAO.getNcSubscriptionList(session, req, true);
             for(NcSubscriptionInfoDTO subscription : subscriptions) {
                 extraRecipients.add(subscription.getLoginId());
             }
@@ -214,7 +214,7 @@ public class EmailService {
             ChSubscriptionListRequestDTO req = new ChSubscriptionListRequestDTO();
             req.setChsn(docSn);
             req.setBusinessUnit(businessUnit);
-            List<ChSubscriptionInfoDTO> subscriptions = subscriptionDAO.getChSubscriptionList(session, req);
+            List<ChSubscriptionInfoDTO> subscriptions = subscriptionDAO.getChSubscriptionList(session, req, true);
             for(ChSubscriptionInfoDTO subscription : subscriptions) {
                 extraRecipients.add(subscription.getLoginId());
             }
@@ -225,7 +225,7 @@ public class EmailService {
             CaSubscriptionListRequestDTO req = new CaSubscriptionListRequestDTO();
             req.setCasn(docSn);
             req.setBusinessUnit(businessUnit);
-            List<CaSubscriptionInfoDTO> subscriptions = subscriptionDAO.getCaSubscriptionList(session, req);
+            List<CaSubscriptionInfoDTO> subscriptions = subscriptionDAO.getCaSubscriptionList(session, req, true);
             for(CaSubscriptionInfoDTO subscription : subscriptions) {
                 extraRecipients.add(subscription.getLoginId());
             }

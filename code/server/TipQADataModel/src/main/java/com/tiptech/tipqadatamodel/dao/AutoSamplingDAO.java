@@ -1,4 +1,4 @@
-// LINT_TAG D7CA37D51122178EC80B24B47160C59212E70249FCDE550EEFF6B01047F09B7
+// LINT_TAG D7D6C577464538092FBEC0F2C737A7214F8C3ACA6985B111B5E882A3B0922CA6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -383,8 +383,10 @@ public class AutoSamplingDAO extends BaseDAO {
     }
     
     public void ExecuteSamplingProcess(SetupParameters setupParameters) {
+        IpSetup ipSetup = new IpSetup();
+        RiSetup riSetup = new RiSetup();
         try {
-            GetSetUpParametersIP(setupParameters);
+            ipSetup = GetSetUpParametersIP(setupParameters);
         } catch (Exception ex) {
             addAgentLogDetails(setupParameters.logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -393,7 +395,7 @@ public class AutoSamplingDAO extends BaseDAO {
             throw ex;
         }
         try {
-            GetSetUpParametersRI(setupParameters);
+            riSetup = GetSetUpParametersRI(setupParameters);
         } catch (Exception ex) {
             addAgentLogDetails(setupParameters.logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -428,6 +430,13 @@ public class AutoSamplingDAO extends BaseDAO {
         ExecuteAutoSamp(setupParameters);
         ExecuteZ14Samp(setupParameters);
         Execute1916Samp(setupParameters);
+
+        Date currentDate = dateUtils.getCurrentDBDate();
+        riSetup.setAutoSampRunDate(currentDate);
+        saveOrUpdate(riSetup);
+
+        ipSetup.setAutoSampRunDate(currentDate);
+        saveOrUpdate(ipSetup);
     }
     
     public GBusinessUnit getGBusinessUnit(String businessUnit) {
@@ -453,7 +462,7 @@ public class AutoSamplingDAO extends BaseDAO {
     }
     
     /* Level 1 methods */
-    public Boolean GetSetUpParametersIP(SetupParameters setupParameters){
+    public IpSetup GetSetUpParametersIP(SetupParameters setupParameters){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( " SELECT * " );
@@ -498,10 +507,10 @@ public class AutoSamplingDAO extends BaseDAO {
             setupParameters.z14NumStopSamp = convertToLong(ipSetup.getZ14NumStopSamp(), 0L);
             setupParameters.z14StopSamp = ipSetup.getZ14StopSampling();
         }
-        return ipSetup != null;
+        return ipSetup;
     }
 
-    public Boolean GetSetUpParametersRI(SetupParameters setupParameters){
+    public RiSetup GetSetUpParametersRI(SetupParameters setupParameters){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( " SELECT * " );
@@ -563,7 +572,7 @@ public class AutoSamplingDAO extends BaseDAO {
             setupParameters.riRiGoodRcpts = convertToLong(riSetup.getRiGoodRcpts(), 0L);
             setupParameters.riNcBadQty = convertToLong(riSetup.getNcBadQty(), 0L);
         }
-        return riSetup != null;
+        return riSetup;
     }
     
     public List<String> getAutoLevelStringList(String businessUnit) {
@@ -2389,7 +2398,7 @@ public class AutoSamplingDAO extends BaseDAO {
                     }
                     if("G".equals(cdsTemp.ID)) {
                         if(setupParameters.riRiGoodRcpts.intValue()>0 && setupParameters.riRiGoodRcpts.intValue() == cnt) {
-                            ChangeEvent = cdsTemp.DC;
+                            ChangeEvent = dateUtils.getCurrentDBDate();
                             UpdateRI(TDirection.diRelax,
                                     PN,
                                     PR,
@@ -2409,7 +2418,7 @@ public class AutoSamplingDAO extends BaseDAO {
                         }
                     } else {
                         if(setupParameters.riNcBadQty.intValue()>0 && setupParameters.riNcBadQty.intValue() == cnt) {
-                            ChangeEvent = cdsTemp.DC;
+                            ChangeEvent = dateUtils.getCurrentDBDate();
                             UpdateRI(TDirection.diTighten,
                                     PN,
                                     PR,

@@ -1,4 +1,4 @@
-// LINT_TAG CA1AB591119F80BC652017110F4FFC3C2849E733E9E85A50824D929A555CD1D3
+// LINT_TAG 1C7BC9256F6E93778D4900FE990F1EC1EA3A9FDA7ADFB92BC2501A011795A52A
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -26,27 +26,27 @@ public class RcminspInsplnInspdetails {
 
     public String getXmlString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("<RCMINSP_INSPLN_INSPDETAILS keys=\"PO_LN_NO\" tranType=\"%transType%\">\n");
+        sb.append(" <RCMINSP_INSPLN_INSPDETAILS keys=\"PO_LN_NO\" tranType=\"%transType%\">\n");
         if(!StringHelper.isNullorEmpty(accptLocId)) {
-            sb.append("            <ACCPT_LOC_ID>%accptLocId%</ACCPT_LOC_ID>\n");
+            sb.append(" <ACCPT_LOC_ID>%accptLocId%</ACCPT_LOC_ID>\n");
         }
         if(!StringHelper.isNullorEmpty(accptQtyInsp)) {
-            sb.append("            <ACCPT_QTY_INSP>%accptQtyInsp%</ACCPT_QTY_INSP>\n");
+            sb.append(" <ACCPT_QTY_INSP>%accptQtyInsp%</ACCPT_QTY_INSP>\n");
         }
         if(!StringHelper.isNullorEmpty(inspEmplId)) {
-            sb.append("            <INSP_EMPL_ID>%inspEmplId%</INSP_EMPL_ID>\n");
+            sb.append(" <INSP_EMPL_ID>%inspEmplId%</INSP_EMPL_ID>\n");
         }
         if(!StringHelper.isNullorEmpty(mrbLocId)) {
-            sb.append("            <MRB_LOC_ID>%mrbLocId%</MRB_LOC_ID>\n");
+            sb.append(" <MRB_LOC_ID>%mrbLocId%</MRB_LOC_ID>\n");
         }
         if(!StringHelper.isNullorEmpty(mrbQtyInsp)) {
-            sb.append("            <MRB_QTY_INSP>%mrbQtyInsp%</MRB_QTY_INSP>\n");
+            sb.append(" <MRB_QTY_INSP>%mrbQtyInsp%</MRB_QTY_INSP>\n");
         }
         if(!StringHelper.isNullorEmpty(poLnNo)) {
-            sb.append("            <PO_LN_NO>%poLnNo%</PO_LN_NO>\n");
+            sb.append(" <PO_LN_NO>%poLnNo%</PO_LN_NO>\n");
         }
         if(!StringHelper.isNullorEmpty(subLnKey)) {
-            sb.append("            <SUB_LN_KEY>%subLnKey%</SUB_LN_KEY>\n");
+            sb.append(" <SUB_LN_KEY>%subLnKey%</SUB_LN_KEY>\n");
         }
 
         for(MmmsrltInvttrnlnsrltCommon common: mmmsrltInvttrnlnsrltCommonList) {
@@ -57,7 +57,7 @@ public class RcminspInsplnInspdetails {
             sb.append(reject.getXmlString());
         }
 
-        sb.append("</RCMINSP_INSPLN_INSPDETAILS>\n");
+        sb.append(" </RCMINSP_INSPLN_INSPDETAILS>\n");
 
         String xmlString  = sb.toString();
         xmlString = xmlString.replaceAll("%transType%", transType.getValue());
