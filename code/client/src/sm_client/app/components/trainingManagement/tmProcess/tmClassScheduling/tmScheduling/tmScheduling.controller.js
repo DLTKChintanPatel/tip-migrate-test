@@ -1,4 +1,4 @@
-// LINT_TAG FB48D612A0BD575E792E17E27A6AC4855C71C36D3A0297CBE844102EE268B884
+// LINT_TAG D5F7F0229CD041BB80C2C3C8C45C118B8C4BFBB933A83B00C9D2EE73E5BB50B6
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -363,6 +363,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                 }
                 this.domain.currentSelectedRecord.tmSchedulingDTO = [ this.selectedRelationKey ];
                 this.domain.currentSelectedRecord.numRegistered = this.tmClassSchedulingListData.length;
+                this.domain.newRelationInserted = this.newRelation;
                 let params = {
                     "tmClassScheduleDTO": this.domain.currentSelectedRecord,
                     "businessUnit":       this.userData.businessUnit,
