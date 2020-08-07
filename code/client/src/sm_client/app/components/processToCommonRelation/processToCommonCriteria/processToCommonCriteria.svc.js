@@ -1,4 +1,4 @@
-// LINT_TAG 1FE8D924CDBBCDDAD2CFB260FB8D77801414BBBB675B314EECD5F01DE2EA596C
+// LINT_TAG 596200E6390AF4E75EB209CE6573CCE0E394B6593D75356A5E20DE095424A8E5
 'use strict';
 import $log from 'hlog';
 
@@ -55,9 +55,10 @@ class ProcessToCommonCriteriaService {
                 "allowEditing": isReadOnly ? false : true
             },
             {
-                "alignment": 'center',
-                "dataField": 'warehouse',
-                "caption":   lang.WAREHOUSE
+                "alignment":    'center',
+                "dataField":    'warehouse',
+                "caption":      lang.WAREHOUSE,
+                "allowEditing": isReadOnly ? false : true
             },
             {
                 "alignment":    'center',

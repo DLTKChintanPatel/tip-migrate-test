@@ -1,4 +1,4 @@
-// LINT_TAG EF1D45745C62617690708F341D862F400F724A3386E6F43598FC825F032E62AE
+// LINT_TAG 3F1DF3724602E62FD75E82992F6BAC09373F9FC6E257A88ADB0C81879C78485E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1544,6 +1544,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     saveData(cleanup, doValidateBOM = true) {
+        let promise1;
         return this.$q((resolve, reject) => {
             let promise;
             if (!cleanup && doValidateBOM) {
@@ -1551,16 +1552,35 @@ class ncDispositionController extends NonconformanceController {
             } else {
                 promise = this.$q.resolve([]);
             }
-            promise.then(() => {
+            let overWriteTaskPlan = false;
+            promise1 = new Promise((resolve, reject) => {
+                if (this.checkForTaskPlan && this.ncLineItem.nclineDPk) {
+                    let warningMessage = this.vari[0].CLEAR_OVERWRITE_TASK_PLANS;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                overWriteTaskPlan = true;
+                                resolve();
+                            } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                                this.checkForTaskPlan = false;
+                                resolve();
+                            }
+                        });
+                } else {
+                    resolve();
+                }
+            });
+            Promise.all( [ promise, promise1 ] ).then(() => {
                 let ncLineList = angular.copy(this.ncData.nclinesD);
                 for (var i = 0; i < ncLineList.length; i++) {
                     ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
                 }
                 let params = {
-                    "ncLineDList":  ncLineList,
-                    "ncsn":         this.ncRecord.ncsn,
-                    "businessUnit": this.userData.businessUnit,
-                    "loginId":      this.userData.loginId
+                    "ncLineDList":       ncLineList,
+                    "ncsn":              this.ncRecord.ncsn,
+                    "businessUnit":      this.userData.businessUnit,
+                    "loginId":           this.userData.loginId,
+                    "overWriteTaskPlan": overWriteTaskPlan
                 };
                 let currentLineD = angular.copy(this.ncLineItem);
                 if (cleanup) {
@@ -2709,7 +2729,7 @@ class ncDispositionController extends NonconformanceController {
         //     return;
         // }
         // // let index = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
-        if(!this.canDelete) {
+        if (!this.canDelete) {
             this.warningMessage = this.vari[0].CAN_NOT_DELETE_NC_LETTER;
             angular.element('#warningMessNcDisp').modal('show');
         } else {

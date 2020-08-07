@@ -1,4 +1,4 @@
-// LINT_TAG FD30C2A1CC35B6AB3EC00B6266412A52D863F0A407CC2E4A5F216CFDAA170EC6
+// LINT_TAG 48FE40AA81CFD066DC7C5DC84E804CF34D2564343B210E3F559C6F383FD99303
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2732,6 +2732,7 @@ class ComplaintHandlingController extends ComponentController {
                 for (let i = 0; i < selectedLetters.length; i++) {
                     if (this.domain.chData.chEvaluation[j].chLetter == selectedLetters[i].chLetter) {
                         this.domain.chData.chEvaluation[j].ncsn = ncRecord.ncsn;
+                        this.domain.chData.chEvaluation[j].ncStatus = ncRecord.ncStatus;
                     }
                 }
             }

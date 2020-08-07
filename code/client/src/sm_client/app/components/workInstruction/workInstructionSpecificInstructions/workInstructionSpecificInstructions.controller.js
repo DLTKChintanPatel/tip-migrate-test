@@ -1,4 +1,4 @@
-// LINT_TAG 2E13BE8734A419C7D0C017563A238790A48D3920EE7E6CAF8CF53AF131E5512C
+// LINT_TAG 790CC4E25880E3ECE529A6EC5C2BFD2EC7965242F6B89382E60D6DFC7DDD51A6
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -240,7 +240,8 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         && (record.workOrder == header.workOrder))
         && (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'W' && this.domain.canEditCurrentOperationStep)
         && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
-        );
+        ) && (this.domain.workInstructions.queryType != 'routing' || !this.domain.workInstructions.selectedRouting ||
+        this.domain.workInstructions.selectedRouting.planNumber === 0);
     }
 
     concatenateAllSpecificInstructions() {
@@ -356,7 +357,7 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     }
                     this.domain.workInstructions.recordEdited = false;
                     this.domain.workInstructions.textEdited = false;
-                    this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
+                    //this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
                 }
             });
     }

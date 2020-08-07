@@ -1,4 +1,4 @@
-// LINT_TAG 5066202CFAB7B5FD88E6AC24370FFB41492BEBE851E2B77802F77F01063F75A2
+// LINT_TAG 72E89EE6D14EBAEBC5AF97EB811E9D6CF1B1F3B0A00E90040C8BF98117CE532F
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -15,6 +15,7 @@ import { openRITraceabilityModal } from '../../receivingInspectionModals/RITrace
 import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 import { openUidForm } from '../../../common/uidForm/uidForm.controller';
+import { openRiLabelModal } from '../../receivingInspectionModals/riLabel/riLabel.controller';
 
 class TraceableResultController extends RIResultController {
     constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, restService, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile, notificationService) {
@@ -1308,78 +1309,6 @@ class TraceableResultController extends RIResultController {
         this.faiScopeSettings.isViewOnly = true;
     }
 
-    printLabel () {
-        if ( this.domain.riSetup.labelPrompt === "T" ) {
-            this.messageDialogBoxService.show(this.vari[0].PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.doDownload();
-                }
-            });
-        } else {
-            this.doDownload();
-        }
-    }
-
-    doDownload () {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-    }
-
-    constructDownloadForm () {
-        this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + '/ri/downloadCSV';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm( form );
-
-        document.body.appendChild( form );
-        this.messageDialogBoxService.show(this.vari[0].CSV_CREATED, this.enums.MESSAGE_DIALOG_BOX.OK);
-        return form;
-    }
-
-    addFieldsToDownloadForm ( form ) {
-        let data = JSON.stringify( this.prepParamsForReport() );
-        let hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "data" );
-        hiddenField.setAttribute( "value", data );
-        form.appendChild( hiddenField );
-    }
-
-    prepParamsForReport () {
-        return {
-            "receiverNum":     this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-            "poNumber":        this.domain.modifiedRiIdentRec.riRecord.poNumber,
-            "lineNumber":      this.domain.modifiedRiIdentRec.riRecord.lineNumber,
-            "partNumber":      this.domain.modifiedRiIdentRec.riRecord.partNumber,
-            "partDesc":        this.domain.riIdentRec.partDesc,
-            "partRevision":    this.domain.modifiedRiIdentRec.riRecord.partRevision,
-            "supplier":        this.domain.modifiedRiIdentRec.riRecord.supplier,
-            "shelfLifeExpire": this.domain.modifiedRiIdentRec.riRecord.shelfLifeExpire,
-            "lotQty":          this.domain.modifiedRiIdentRec.riRecord.lotQty,
-            "acceptedQty":     this.domain.modifiedRiIdentRec.riRecord.qtyAccepted,
-            "inspectedBy":     this.domain.modifiedRiIdentRec.riRecord.inspBy,
-            "remarks":         this.domain.modifiedRiIdentRec.riRecord.resultText,
-            "siteCode":        this.domain.modifiedRiIdentRec.riRecord.siteCode,
-            "wdsProject":      this.domain.modifiedRiIdentRec.riRecord.wdsProject,
-            "projectDesc":     this.domain.riIdentRec.projectDesc,
-            "dateCompleted":   this.domain.modifiedRiIdentRec.riRecord.dateCompleted,
-            "uom":             this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
-            "lotCode":         this.domain.currentRITraceableResultRecord ? this.domain.currentRITraceableResultRecord.lotCode : "",
-            "serialNumber":    this.domain.currentRITraceableResultRecord ? this.domain.currentRITraceableResultRecord.beginningSn : "",
-            "serialList":      this.domain.RITraceableResultData.map( entry => {
-                return {
-                    "serialNumber": entry.serialNum,
-                    "lotCode":      entry.lotCode
-                };
-            } )
-        };
-    }
-
     getSelectedMrbSerials () {
         let serials = [];
         let dataGrid = getGridInstance(this.RITraceableResultGridContainer);
@@ -1448,6 +1377,13 @@ class TraceableResultController extends RIResultController {
             }
         }
         this.updateTransactList(this.domain.RITraceableResultData);
+    }
+
+    printLabel () {
+        this.findFormLoaded.rilabelmodal = true;
+        this.timeout(() => {
+            openRiLabelModal();
+        }, 0);
     }
 }
 

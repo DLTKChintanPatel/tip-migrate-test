@@ -1,4 +1,4 @@
-// LINT_TAG 475FFB64BBE7E686A09E02F101877420F63857D5D178A8CFDB372093413BFC56
+// LINT_TAG 7D7A68F62F3C98C518E5A345EDCE69CEDEF17D7ED11046CB0A02B35BF5ABF6D1
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -191,11 +191,9 @@ class maintainenceController extends configurationInterface {
         };
 
         gridConfig.onCellClick = ( e ) => {
-            if (self.editedGridRows[agent] == null) {
-                e.component.selectRowsByIndexes( e.rowIndex );
-            } else {
+            if (self.editedGridRows[agent] != null) {
                 e.cancel = true;
-                if (self.editedGridRows[agent] != e.rowIndex) {
+                if (self.editedGridRows[agent] !== e.rowIndex) {
                     e.component.selectRowsByIndexes( self.editedGridRows[agent] );
                     let message = this.vari[0].PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD;
                     this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -1255,10 +1253,6 @@ class maintainenceController extends configurationInterface {
                     self.agentMaintenanceGrid[self.agentParentGrids[i].grid] = dataGrid.getDataSource()._items;
                     let editedIndex = dataGrid.getRowIndexByKey(key);
                     self.editedGridRows[self.agentParentGrids[i].grid] = editedIndex;
-
-                    let message = self.vari[0].PLEASE_SAVE_OR_CANCEL_ROW_CHANGES_FOR_HOST_RECORD;
-                    self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.OK);
-                    // dataGrid.selectRowsByIndexes(editedIndex);
                     self.agentMaintenanceGrid[self.agentParentGrids[i].grid][editedIndex] = { ...self.agentMaintenanceGrid[self.agentParentGrids[i].grid][editedIndex],
                         ...values };
                     return Promise.resolve();

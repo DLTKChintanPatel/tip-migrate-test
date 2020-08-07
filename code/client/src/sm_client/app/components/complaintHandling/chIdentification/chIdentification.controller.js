@@ -1,4 +1,4 @@
-// LINT_TAG 8DCF3A3194EF68C9452C4771351EB531561355D4A1A3B3DA1CD7CE1BBE656A13
+// LINT_TAG 123DA86F6B10E0E1675A55B413A9C0F10DEB5A23138BD3E392A1964B8FBA46B4
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -938,7 +938,7 @@ class ChIdentificationController extends ComplaintHandlingController {
 
     traceBySerialOk() {
         // validation
-        if (!this.disSerial) { 
+        if (!this.disSerial) {
             this.domain.isChUpdating = true;
             this.isChUpdating = true;
         }
@@ -2594,12 +2594,12 @@ class ChIdentificationController extends ComplaintHandlingController {
             "businessUnit":   this.userData.businessUnit
         };
         this.chIdentificationService.getCustomerData(params1).then(data1 => {
-            if (data1.data.message) {
-                this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+            if (data1.message) {
+                this.warningMessage = this.vari[0][data1.message] ? this.vari[0][data1.message] : data1.message;
                 angular.element('#warningMessChIdent').modal('show');
             } else {
-                let customer = data1.data.customer ? data1.data.customer : {};
-                let customerSite = data1.data.customerSite ? data1.data.customerSite : {};
+                let customer = data1.customer ? data1.customer : {};
+                let customerSite = data1.customerSite ? data1.customerSite : {};
                 this.updateCustomerInfo(customer, customerSite);
             }
         });
