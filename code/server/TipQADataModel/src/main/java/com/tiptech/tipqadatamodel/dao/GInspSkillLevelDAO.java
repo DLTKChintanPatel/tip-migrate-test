@@ -1,4 +1,4 @@
-// LINT_TAG 5E2DA383F25CBE0C628A8051B0214A1FA05A428081B1954480CF10B3E3596279
+// LINT_TAG CA386CE92E281467D0B4F5DF2D53B114BBCD32293770C9455CAA56F7266A49BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevelAudit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmpTest;
 import com.tiptech.tipqadatamodel.domain.TmSkillToCourseTemplate;
 import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
 import com.tiptech.tipqadatamodel.domain.TmSkillToProc;
@@ -29,6 +30,7 @@ import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,7 +42,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "GInspSkillLevelDAO")
 @Transactional
-public class GInspSkillLevelDAO {
+public class GInspSkillLevelDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(GInspSkillLevelDAO.class);
     
     @Autowired
@@ -673,4 +675,52 @@ public class GInspSkillLevelDAO {
         return response;
     }
 
+    public GSkillsToEmp getSkillstoEmpRelByMaxRevision(long pisn, String skillLevel, String loginid, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        long maxRevision = getMaxRevisionOfSkillstoEmpRel(session, pisn, skillLevel, loginid, businessUnit);
+
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "pisn", pisn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "skillLevel", skillLevel));
+        if(!isNullorEmpty(loginid)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.NULL, "loginid", loginid));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "revision", maxRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(GSkillsToEmp.class, conditions);
+    }
+
+    public long getMaxRevisionOfSkillstoEmpRel(Session session, long pisn, String skillLevel, String loginid, String businessUnit) {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT MAX(REVISION) AS MAXREV FROM G_SKILLS_TO_EMP WHERE PISN = :pisn AND SKILL_LEVEL = :skillLevel\n");
+        if(!isNullorEmpty(loginid)) {
+            sql.append("AND LOGINID = :loginid \n");
+        } else {
+            sql.append("AND LOGINID IS NULL \n");
+        }
+        sql.append("AND BUSINESS_UNIT = :businessUnit \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addScalar("MAXREV", StandardBasicTypes.LONG);
+        query.setParameter("pisn", pisn);
+        query.setParameter("skillLevel", skillLevel);
+        if(!isNullorEmpty(loginid)) {
+            query.setParameter("loginid", loginid);
+        }
+        query.setParameter("businessUnit", businessUnit);
+        Long res = (Long)query.uniqueResult();
+        long max = (res == null) ? 0 : res;
+        return max;
+    }
+
+    public GSkillsToEmpTest getSkillToTestResult(long pisn, String skillLevel, long classScheduleSn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "pisn", pisn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "skillLevel", skillLevel));
+        conditions.add(new QueryCondition(ConditionType.EQ, "classScheduleSn", classScheduleSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(GSkillsToEmpTest.class, conditions);
+    }
 }

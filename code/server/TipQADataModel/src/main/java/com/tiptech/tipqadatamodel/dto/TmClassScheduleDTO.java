@@ -1,4 +1,4 @@
-// LINT_TAG D603C82FD708B4CEF0906915D191BB4E60F70131E70D9F6A57AF185CA88A95CF
+// LINT_TAG BE14EAC4755DB161A978025C9E713DAFB609F9C9E60D98ED60FD0E2DDA6D60D5
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -68,6 +68,7 @@ public class TmClassScheduleDTO {
     private String courseDesc;
     //GInspSkillLevel
     private String skillDesc;
+    private String classesReq;
     //MemoText
     private String classPurpose;
     private String instructorComments;
@@ -442,7 +443,12 @@ public class TmClassScheduleDTO {
     public void setInstructorComments(String instructorComments) {
         this.instructorComments = instructorComments;
     }
-    
-    
 
+    public String getClassesReq() {
+        return classesReq;
+    }
+
+    public void setClassesReq(String classesReq) {
+        this.classesReq = classesReq;
+    }
 }

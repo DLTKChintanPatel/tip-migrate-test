@@ -1,4 +1,4 @@
-// LINT_TAG A11B1E399A7070316C0BFF6A0EE3C1C5A76078EB55F96BB19EEE09223B14FBA
+// LINT_TAG 743AD24A286DF03270DE24FDE5AE2A82D6B282297AE6C4E68075C9F2DB14EC5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -118,7 +118,8 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append("TM_TRAINING_CLASS.UPDATE_PERSONNEL_TO_SKILL_REL, \n");
         sql.append("TM_TRAINING_CLASS.WHO_MODIFIED, \n");
         sql.append("TM_COURSE_TEMPLATES.COURSE_DESC, \n");
-        sql.append("G_INSP_SKILL_LEVEL.SKILL_DESC");
+        sql.append("G_INSP_SKILL_LEVEL.SKILL_DESC, \n");
+        sql.append("G_INSP_SKILL_LEVEL.CLASSES_REQ");
         // handle selection additions here
         for ( SelectDTO s : selects ) {
             sql.append(", \n");
@@ -256,6 +257,8 @@ public class TrainingManagementDAO extends BaseDAO {
             dto.setCourseDesc((String)item[idx]);
             idx++;
             dto.setSkillDesc((String)item[idx]);
+            idx++;
+            dto.setClassesReq((String)item[idx]);
             
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {

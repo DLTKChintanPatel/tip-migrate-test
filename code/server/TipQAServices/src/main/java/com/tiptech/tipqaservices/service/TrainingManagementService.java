@@ -1,4 +1,4 @@
-// LINT_TAG 7583677D4171843DAFA3078D21F7692A187B9021FE332F994362F30C03C1E74E
+// LINT_TAG CD93201FFEB14200E84BFEDA7DBA34D58F449BB4017BBC140E0C7C29FFBA27D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,7 @@ import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevelAudit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
+import com.tiptech.tipqadatamodel.domain.GSkillsToEmpTest;
 import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
 import com.tiptech.tipqadatamodel.domain.TmSkillToCourseTemplate;
 import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
@@ -93,9 +94,13 @@ import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import com.tiptech.tipqaservices.dto.SaveJobCodeToSkillRelRequestDTO;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.logging.Level;
+
+import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsResponseDTO;
 import org.apache.commons.lang3.StringUtils;
 
 import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateRequestDTO;
@@ -1363,5 +1368,69 @@ public class TrainingManagementService {
         TmParametersResponseDTO response = new TmParametersResponseDTO();
         response.setSetup(trainingManagementDAO.getTmSetup(req.getBusinessUnit()));
         return response;
+    }
+
+    public UpdatePersonnelToSkillRecordsResponseDTO updatePersonnelToSkillRecords(UpdatePersonnelToSkillRecordsRequestDTO req) {
+        UpdatePersonnelToSkillRecordsResponseDTO response = new UpdatePersonnelToSkillRecordsResponseDTO();
+        TmClassScheduleDTO tmClassScheduleDTO = req.getTmClassScheduleDTO();
+        List <String> failedPersonnelIds = new ArrayList<>();
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(tmClassScheduleDTO.getBusinessUnit());
+        Date today = dateUtils.getCurrentDBDate();
+        GInspSkillLevel inspSkillLevel = inspSkillLevelDAO.checkSkillLevel(tmClassScheduleDTO.getSkillLevel(), businessUnits);
+        for(TmSchedulingDTO tmSchedulingDTO : tmClassScheduleDTO.getTmSchedulingDTO()) {
+            if( !("P").equals(tmSchedulingDTO.getAttendance())
+                || (!("P").equals(tmSchedulingDTO.getTestResults()) && !("N").equals(tmSchedulingDTO.getTestResults())) ) {
+                failedPersonnelIds.add(tmSchedulingDTO.getPersonnelId());
+                continue;
+            }
+            TmPersonnel personnel = tmPersonnelDAO.getTmPersonnelToCheckValidation(tmSchedulingDTO.getPersonnelId(), tmSchedulingDTO.getLoginid());
+            GSkillsToEmp gSkillsToEmp = inspSkillLevelDAO.getSkillstoEmpRelByMaxRevision(personnel.getPisn(), tmClassScheduleDTO.getSkillLevel(),
+                tmSchedulingDTO.getLoginid(), tmClassScheduleDTO.getBusinessUnit());
+
+            boolean isNew = false;
+            if(gSkillsToEmp == null) {
+                isNew = true;
+                gSkillsToEmp = new GSkillsToEmp();
+                gSkillsToEmp.setRevision(1);
+                gSkillsToEmp.setRStatus("A");
+                gSkillsToEmp.setSkillReq("F"); //TODO: make sure
+                gSkillsToEmp.setOrigBusinessUnit(inspSkillLevel.getBusinessUnit());
+            } else {
+                gSkillsToEmp.setRevision(gSkillsToEmp.getRevision() + 1);
+            }
+            String[] excludeProperties = { "attachmentGrp", "revision" };
+            PropertyHelper.copyProperties(tmSchedulingDTO, gSkillsToEmp, excludeProperties);
+            setValuesInSkillToEmp(gSkillsToEmp, inspSkillLevel, tmClassScheduleDTO.getSkillLevel(), personnel.getPisn(),
+                    tmClassScheduleDTO.getDateCompleted(), req.getReasonModified(), tmSchedulingDTO.getTestResults(),
+                    today, businessUnits);
+
+            inspSkillLevelDAO.saveOrUpdatePersonnelToSkillLevel(gSkillsToEmp, isNew);
+
+            GSkillsToEmpTest gSkillsToEmpTest = inspSkillLevelDAO.getSkillToTestResult(gSkillsToEmp.getPisn(), gSkillsToEmp.getSkillLevel(),
+                    tmSchedulingDTO.getClassScheduleSn(), gSkillsToEmp.getBusinessUnit());
+            if(gSkillsToEmpTest != null) {
+                gSkillsToEmpTest.setTestConsumed("T");
+                inspSkillLevelDAO.saveOrUpdate(gSkillsToEmpTest);
+            }
+        }
+        if(failedPersonnelIds.size() > 0) {
+            response.setFailedToUpdatePersonnelIdList(failedPersonnelIds);
+        }
+        return response;
+    }
+
+    private void setValuesInSkillToEmp(GSkillsToEmp gSkillsToEmp, GInspSkillLevel inspSkillLevel, String skillLevel, long pisn,
+                                   Date dateCompleted, String reasonModified, String testResults, Date today, List<String> buList) {
+
+        gSkillsToEmp.setSkillLevel(skillLevel);
+        gSkillsToEmp.setPisn(pisn);
+        gSkillsToEmp.setDateSkillObtained(dateCompleted);
+        setSkillExpiryDate(inspSkillLevel, gSkillsToEmp, buList);
+        gSkillsToEmp.setReasonModified(reasonModified);
+        gSkillsToEmp.setTestResult(testResults);
+        gSkillsToEmp.setDateExtended(null);
+        gSkillsToEmp.setDateModified(today);
+        gSkillsToEmp.setWhoModified(userInfo.getLoginId());
     }
 }
