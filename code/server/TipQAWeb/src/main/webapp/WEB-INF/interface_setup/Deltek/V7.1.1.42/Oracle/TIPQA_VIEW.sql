@@ -1381,13 +1381,13 @@ select
 	,null						as TRACE_BY_UID
 	,null						as TRACE_BY_HEAT_CODE
 	,null						as TRACE_BY_WORK_ORDER 
-	,(case WHEN (P.SHELF_LIFE_DAYS_NO > 0)
+	,(case WHEN (LP.SHELF_LIFE_DAYS_NO > 0)
 		then 'T'
 		else 'F' end)			as TRACE_BY_SHELF_LIFE
 	,null						as LIFE_CYCLE_DURATION
 	,null						as TIME_CONTROLLED_ITEM
 	,null						as SOFTWARE_REQUIRED
-	,P.S_PART_TYPE				as ITEM_TYPE
+	,LP.S_PART_TYPE				as ITEM_TYPE
 	,null						as SOFTWARE_TYPE
 	,'F'						as PHANTOM_NEXT_ASSEMBLY
 	,null						as ECP_NUMBER
@@ -1407,8 +1407,6 @@ from
 		and MR.RQMT_LN_KEY = MB.BOM_LN_KEY
 		and MR.RQMT_LN_KEY = MB.BOM_LN_KEY
 	join <TIPQAWEBTBL>.MO_HDR MO on MO.MO_ID = MR.MO_ID
-	join <TIPQAWEBTBL>.PART P on P.PART_ID = MO.BUILD_PART_ID
-		and P.PART_RVSN_ID = MO.BUILD_PART_RVSN_ID
 	join <TIPQAWEBTBL>.PART LP on LP.PART_ID = MR.COMP_PART_ID
 		and LP.PART_RVSN_ID = MR.COMP_PART_RVSN_ID;
 
