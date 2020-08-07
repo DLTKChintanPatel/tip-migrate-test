@@ -1,4 +1,4 @@
-// LINT_TAG 79D840D43449FB62A4933033054D994562253B70D7F8BDFF117C7C420C48A498
+// LINT_TAG 46BADAF2AA12EC94D07DC5C23EE5807184ED8E4B5CF640F90388F227C91281C2
 'use strict';
 
 class ChParetoService {
@@ -12,6 +12,10 @@ class ChParetoService {
 
     checkChIdentification(params) {
         return this.dataService.checkChIdentification(params).then( result => result.data );
+    }
+
+    getAllChTypes(params) {
+        return this.dataService.getAllChTypeList(params).then( result => result.data );
     }
 
     static factory ( dataService ) {
