@@ -1,4 +1,4 @@
-// LINT_TAG 48FE40AA81CFD066DC7C5DC84E804CF34D2564343B210E3F559C6F383FD99303
+// LINT_TAG A850F604F72C0693A470844764AE8426DCE3A158C5A0EC1F1731134B11D43D60
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -84,6 +84,12 @@ class ComplaintHandlingController extends ComponentController {
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
 
         this.setReassignButton();
+
+        if (this.$state.previousState.name.includes('nonconformance') && this.domain.currentGridResults
+            && this.domain.currentChRecordIndex) {
+            this.setRecord(this.domain.currentGridResults[this.domain.currentChRecordIndex], this.Scope);
+        }
+
         let self = this;
         $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
