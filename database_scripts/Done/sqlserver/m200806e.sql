@@ -24,7 +24,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	UPDATE CH_IDENTIFICATION SET CH_STATUS = 'WE' WHERE CH_STATUS = 'WC';
+	UPDATE CH_IDENTIFICATION SET CH_STATUS = 'NEW' WHERE CH_STATUS = 'WC';
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
