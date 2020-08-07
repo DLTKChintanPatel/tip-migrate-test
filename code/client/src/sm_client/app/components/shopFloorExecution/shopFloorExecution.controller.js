@@ -1,4 +1,4 @@
-// LINT_TAG 549A3F93643665CB8782A69957509343645056F829BD0C1E0DCE5DC41F09DAA7
+// LINT_TAG EAA98268C7A9EFBB07785DFB6301E67D93B600FCAF31D953E3AEDA99D4DB25DC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12675,7 +12675,7 @@ class ShopFloorExecutionController extends ComponentController {
             let condSatisfiedOps = this.domain.selectedGroupOperationListRows.filter(row => row.allowGroupOpCompletion === "T" && row.operationStatus != "C");
             disabled = !(condSatisfiedOps && condSatisfiedOps.length > 0);
             if (this.domain.selectedGroupOperationListRows.length == 1) {
-                disabled = disabled || this.domain.selectedGroupOperationListRows[0].availableQuantity > 0;
+                disabled = disabled || this.domain.selectedGroupOperationListRows[0].availableQuantity <= 0;
             }
         }
         return disabled;

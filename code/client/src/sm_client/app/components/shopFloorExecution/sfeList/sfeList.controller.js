@@ -1,4 +1,4 @@
-// LINT_TAG 97DF4FEBDBEF208A332612D502AF60C6C41E4B89356C55597CBDC9CA3867CE29
+// LINT_TAG FC215EB2228473BECCEDE41A6E2E512EEA19B4B9DDA12D291113ADD9727846A0
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -372,11 +372,20 @@ class SfeListController extends ShopFloorExecutionController {
             if (e.selectedRowsData && e.selectedRowsData.length > 0) {
                 if (self.domain.showGroupOperationList) {
                     if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
-                        if (self.canSelectOperationRow(e.currentSelectedRowKeys[0])) {
-                            self.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
+                        if (!self.domain.selectedGroupOperationListRows || self.domain.selectedGroupOperationListRows.length == 0
+                            && e.currentSelectedRowKeys.length > 1) {
+                            if (self.canSelectMultipleRowsAtaTime(e.currentSelectedRowKeys)) {
+                                self.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
+                            } else {
+                                e.component.selectRows([]);
+                            }
                         } else {
-                            e.component.selectRows(self.domain.selectedGroupOperationListRows);
-                            // e.cancel = true;
+                            if (self.canSelectOperationRow(e.currentSelectedRowKeys[0])) {
+                                self.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
+                            } else {
+                                e.component.selectRows(self.domain.selectedGroupOperationListRows);
+                                // e.cancel = true;
+                            }
                         }
                     } else {
                         this.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
@@ -1191,6 +1200,21 @@ class SfeListController extends ShopFloorExecutionController {
                     && thirdCondition && this.domain.selectedGroupOperationListRows[0].availableQuantity > 0;
             }
         }
+        return canSelect;
+    }
+
+    canSelectMultipleRowsAtaTime(selectedRows) {
+        let canSelect = true;
+        let referenceOpCode = selectedRows[0].operationCode;
+        let workOrders = [];
+        selectedRows.forEach(row => {
+            if (row.operationStatus == 'C' || workOrders.includes(row.workOrder) || row.availableQuantity <= 0
+                || row.operationCode != referenceOpCode) {
+                canSelect = false;
+            } else {
+                workOrders.push(row.workOrder);
+            }
+        });
         return canSelect;
     }
 }
