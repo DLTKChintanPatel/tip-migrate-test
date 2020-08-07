@@ -1,4 +1,4 @@
-// LINT_TAG EFD05B007A5585C16DEC29097D42A2588267F08575734224209D1AAAE234325F
+// LINT_TAG 7663A402D4766F738ACB8A9154F9E9DBD1B1C483FB285985BDFE969E216004E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,66 +13,63 @@ import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
-import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
+import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevelAudit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
-import com.tiptech.tipqadatamodel.domain.TmSkillToCourseTemplate;
-import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
-import com.tiptech.tipqadatamodel.domain.TmSkillToProc;
-import com.tiptech.tipqadatamodel.domain.TmTrainingType;
-import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TmParametersRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TmParametersResponseDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
-import com.tiptech.tipqadatamodel.domain.TmPwadmin;
-import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
+import com.tiptech.tipqadatamodel.domain.TmPwadmin;
+import com.tiptech.tipqadatamodel.domain.TmSkillToCourseTemplate;
+import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
+import com.tiptech.tipqadatamodel.domain.TmSkillToProc;
+import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
+import com.tiptech.tipqadatamodel.domain.TmTrainingType;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationObject;
+import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
+import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.TmCourseTemplateDTO;
-import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
-import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.dto.TmJobCodeToSkillLevelRelationDetailsDTO;
+import com.tiptech.tipqadatamodel.dto.TmParametersRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmParametersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelJobListDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterSaveUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
 import com.tiptech.tipqadatamodel.dto.TmpersonnelJobDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.stringToSQLString;
 import com.tiptech.tipqaservices.dto.EmployeeToSkillRelationHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelResponseDTO;
+import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTmJobCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTmJobCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspSkillLevelQueryRequestDTO;
@@ -80,42 +77,46 @@ import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.PersonnelIdWithExpiredSkillRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelToSkillRelationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelToSkillRelationSaveUpdateDelRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveJobCodeToSkillRelRequestDTO;
 import com.tiptech.tipqaservices.dto.SkillLevelHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.SkillRelationListByPersonnelCommonRequestDTO;
 import com.tiptech.tipqaservices.dto.TmCourseTemplateResponseDTO;
-import com.tiptech.tipqaservices.dto.TmSkillLevelSaveUpdateDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.TmPwAdminResponseDTO;
-import java.io.IOException;
-import java.security.InvalidParameterException;
-import java.sql.SQLException;
-import com.tiptech.tipqaservices.dto.SaveJobCodeToSkillRelRequestDTO;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.logging.Level;
-import org.apache.commons.lang3.StringUtils;
-
-import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateRequestDTO;
-import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditResponseDTO;
-import java.io.InputStream;
-import java.io.StringWriter;
-import static java.util.Objects.isNull;
-import javax.swing.text.BadLocationException;
-import javax.swing.text.Document;
-import javax.swing.text.rtf.RTFEditorKit;
-import javax.sql.rowset.serial.SerialClob;
+import com.tiptech.tipqaservices.dto.TmPwAdminResponseDTO;
+import com.tiptech.tipqaservices.dto.TmSkillLevelSaveUpdateDeleteRequestDTO;
 import org.apache.commons.io.IOUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import javax.sql.rowset.serial.SerialClob;
+import javax.swing.text.BadLocationException;
+import javax.swing.text.Document;
+import javax.swing.text.rtf.RTFEditorKit;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.StringWriter;
+import java.security.InvalidParameterException;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.logging.Level;
+
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqadatamodel.util.StringHelper.stringToSQLString;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -758,7 +759,9 @@ public class TrainingManagementService {
             specialPtoSHandling(qOptions);
         }
         
-        //String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
+        String active = StringUtils.isNotEmpty(req.getrStatus()) ? req.getrStatus() : "A";
+
+        additionalCriteria.add(" AND TM_PERSONNEL.R_STATUS = '" + active + "' ");
         
         List<PersonnelToSkillRelationObject> list = tmPersonnelDAO.queryPersonnelToSkillRel(userInfo.getBusinessUnit(), qOptions, additionalCriteria);
         
