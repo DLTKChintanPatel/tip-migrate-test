@@ -892,7 +892,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                 if (this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
                 }
-                this.domain.setCaReturnState(null);
+                // this.domain.setCaReturnState(null);
                 this.domain.clearPreviousStateData();
                 doLogout = false;
                 break;
