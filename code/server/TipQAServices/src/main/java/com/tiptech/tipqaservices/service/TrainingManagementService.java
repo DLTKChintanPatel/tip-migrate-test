@@ -1,4 +1,4 @@
-// LINT_TAG 7B5B19560DFA73C80FE7D001D7A373C6356602ADB7287762DF1783B9BF9F8184
+// LINT_TAG 8501AB34E7E51DF0D8ABFFDF910899A120EF84B8855ACA8B0850DFEA4966D96C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -615,10 +615,13 @@ public class TrainingManagementService {
                   if("A".equals(tmClassSchedule.getAttendance())) {
                       TmClassSchedule prevTmClassSchedule = trainingManagementDAO.getTmClassSchedule(tmClassSchedule.getClassScheduleSn(), tmClassSchedule.getTrainingClassSn(),
                               tmClassSchedule.getPersonnelId(), tmClassSchedule.getBusinessUnit());
-                      if(prevTmClassSchedule != null && !"A".equals(prevTmClassSchedule.getAttendance())) {
+                      if(prevTmClassSchedule == null ||
+                         (prevTmClassSchedule != null && !"A".equals(prevTmClassSchedule.getAttendance()))) {
                           sendAbsenceMail = true;
                       }
-                  } else if(req.getTmClassScheduleDTO().isNewRelationInserted() && req.getTmClassScheduleDTO().getNumRegistered() == req.getTmClassScheduleDTO().getMinAttendees().longValue()
+                  }
+
+                  if(req.getTmClassScheduleDTO().isNewRelationInserted() && req.getTmClassScheduleDTO().getNumRegistered() == req.getTmClassScheduleDTO().getMinAttendees().longValue()
                           && tmSetup.getTrainingCoordinatorId() != null) {
                       sendMinAttnedanceMail = true;
                   }
@@ -635,21 +638,20 @@ public class TrainingManagementService {
                       String templateDescription = "";
                       List<String> toIds = new ArrayList<>();
                       String subject = "";
+                      if(sendMinAttnedanceMail) {
+                          templateFieldsDTO.setMinAttendees(req.getTmClassScheduleDTO().getMinAttendees());
+                          templateFieldsDTO.setNumRegistered(req.getTmClassScheduleDTO().getNumRegistered());
+                          subject = "TIPQA Alert: Class Registration Minimum Attendees Reached";
+                          templateDescription = "The Class ID: <CLASS ID>  Minimum Attendees value <MIN ATTENDEES> has been reached or exceeded with a Registered value of <NUMBER REGISTERED>.\n\n" +
+                                  "Instructor ID: <INSTRUCTOR ID>\nSkill Level: <SKILL LEVEL>";
+                          toIds.add(tmSetup.getTrainingCoordinatorId());
+                          templateFieldsDTO.setPersonnelId(tmSetup.getTrainingCoordinatorId());
+                          notificationTemplateService.writeEmailRecordForTm(templateFieldsDTO, templateDescription, toIds, subject, false);
+                      }
                       if(sendAbsenceMail) {
                           templateFieldsDTO.setDateCompleted(req.getTmClassScheduleDTO().getDateCompleted());
                           templateFieldsDTO.setPersonnelFirstName(result.getFirstname());
                           templateFieldsDTO.setPersonnelLastName(result.getLastname());
-                          subject = "TIPQA Alert: Class Registration Minimum Attendees Reached";
-                          templateDescription = "The Class ID: <CLASS ID>  Minimum Attendees value <MIN ATTENDEES> has been reached or exceeded with a Registered value of <NUMBER REGISTERED>.\n\n" +
-                                  "Instructor ID: <INSTRUCTOR ID>\nSkill Level: <SKILL LEVEL>";
-                          List<TmPersonnel> personnels = trainingManagementDAO.getTmPersonnelByPersonnelId(tmSetup.getTrainingCoordinatorId());
-                          if(personnels != null && personnels.size() > 0) {
-                              toIds.add(personnels.get(0).getPersonnelId());
-                          }
-
-                      } else if(sendMinAttnedanceMail) {
-                          templateFieldsDTO.setMinAttendees(req.getTmClassScheduleDTO().getMinAttendees());
-                          templateFieldsDTO.setNumRegistered(req.getTmClassScheduleDTO().getNumRegistered());
                           subject = "TIPQA Alert: Class Absence Notification";
                           templateDescription =  "<FISRT NAME> <LAST NAME> was scheduled for Class ID: <CLASS ID>  and was marked as being absent.\n\n" +
                                   "Instructor ID: <INSTRUCTOR ID>\nSkill Level: <SKILL LEVEL>\nDate Held: <DATE COMPLETED>";
@@ -660,18 +662,17 @@ public class TrainingManagementService {
                               } else if("S".equals(tmSetup.getAbsenceNotificationTo()) || "B".equals(tmSetup.getAbsenceNotificationTo())) {
                                   TmPersonnelBum personnelBum = trainingManagementDAO.getTmPersonalBum(user.getPisn(), req.getBusinessUnit());
                                   if(personnelBum != null && personnelBum.getSupervisor() != null) {
-                                      List<TmPersonnel> supervisors = trainingManagementDAO.getTmPersonnelByPersonnelId(personnelBum.getSupervisor());
-                                      if(supervisors != null && supervisors.size() > 0) {
-                                          toIds.add(supervisors.get(0).getPersonnelId());
-                                      }
+                                      toIds.add(personnelBum.getSupervisor());
                                   }
                                   if("B".equals(tmSetup.getAbsenceNotificationTo())) {
                                       toIds.add(user.getPersonnelId());
                                   }
                               }
+                              templateFieldsDTO.setPersonnelId(user.getPersonnelId());
+                              notificationTemplateService.writeEmailRecordForTm(templateFieldsDTO, templateDescription, toIds, subject, false);
                           }
                       }
-                      notificationTemplateService.writeEmailRecordForTm(templateFieldsDTO, templateDescription, toIds, subject, false);
+
                   }
                 }
                 else if(req.getIsDeleting()){

@@ -1,4 +1,4 @@
-// LINT_TAG B31AA9EA4BE6CDC5E35F0EDE6B3C3B3F9D7F9ECD6B55F93556AAE13C881B628D
+// LINT_TAG E697272AA59CAEA8D42121B492EE3E65D1D1CCF8C1DBB12875AADB6E152A3AB1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
+import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -33,6 +34,8 @@ import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.dto.CaSubscriptionInfoDTO;
@@ -135,6 +138,9 @@ public class NotificationTemplateService {
 
     @Autowired
     private AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private TrainingManagementDAO trainingManagementDAO;
 
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
@@ -1091,18 +1097,12 @@ public class NotificationTemplateService {
             Set<String> ccLogins = new HashSet<>();
             String rtype = "U";
             for(String toId : toIds) {
-                if (TipUtils.isApprovalGroup(toId)) {
-                    approvalGroupLogins(session, toId, templateFieldsDTO.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin,
-                            nameByLogin, 0, false, MODULE_NAME.TM);
-                    rtype = "G";
-                } else {
-                    primaryLogins.add(toId);
-                    AcIds acIds = businessUnitDAO.getAcIds(session, toId);
-                    if (acIds != null && StringUtils.isNotEmpty(acIds.getEmail())) {
-                        emailByLogin.put(toId, acIds.getEmail());
-                        String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
-                        nameByLogin.put(toId, fullName);
-                    }
+                primaryLogins.add(toId);
+                List<TmPersonnel> personnels = trainingManagementDAO.getTmPersonnelByPersonnelId(toId);
+                if(personnels != null && personnels.size() > 0) {
+                    emailByLogin.put(toId, personnels.get(0).getEmail());
+                    String fullName = StringHelper.getConcatenatedString(personnels.get(0).getFirstname(), personnels.get(0).getLastname());
+                    nameByLogin.put(toId, fullName);
                 }
             }
 
@@ -1300,10 +1300,12 @@ public class NotificationTemplateService {
                     cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
 
             sendEmailAndInsertLogEmail(emailMsg, today,
-                    getEmailErrorTextHeader(templateDescription, "Training Management", "",
-                            ""),
-                    getEmailSuccessfulMessage(templateDescription, "Training Management", "",
-                            ""), emailOptions);
+                    getEmailErrorTextHeader(templateDescription, "Training Management", escalation ? templateFieldsDTO.getSkillLevel() != null ? templateFieldsDTO.getSkillLevel()
+                            : "" : String.valueOf(templateFieldsDTO.getTrainingClassSn()),
+                            templateFieldsDTO.getPersonnelId()),
+                    getEmailSuccessfulMessage(templateDescription, "Training Management", escalation ? templateFieldsDTO.getSkillLevel() != null ? templateFieldsDTO.getSkillLevel()
+                                    : "" : String.valueOf(templateFieldsDTO.getTrainingClassSn()),
+                            templateFieldsDTO.getPersonnelId()), emailOptions);
 
             return allFit && allFitCc;
         } else {
@@ -1898,6 +1900,47 @@ public class NotificationTemplateService {
         if (response) {
             emailResponse.setSentSuccess(response);
             emailResponse.setLastSuccessfulSentId(acIds);
+        }
+
+        return emailResponse;
+    }
+
+    public EmailResponseDTO writeEmailRecordForTm(TmNotificationTemplateFieldsDTO templateFieldsDTO, String templateDescription,
+                                                  boolean escalation, boolean sendToSupervisor, String subject) throws Exception {
+        Boolean response = false;
+        TmPersonnel personnel = null;
+        EmailResponseDTO emailResponse = new EmailResponseDTO();
+        emailResponse.setSentSuccess(false);
+        String toId = "";
+        if (sendToSupervisor && !StringHelper.isNullorEmpty(templateFieldsDTO.getLastEscLoginId())) {
+            List<TmPersonnel> lastEscalatedPersonnels = trainingManagementDAO.getTmPersonnelByPersonnelId(templateFieldsDTO.getLastEscLoginId());
+            if(lastEscalatedPersonnels != null && lastEscalatedPersonnels.size() > 0) {
+                TmPersonnelBum personnelBum = trainingManagementDAO.getTmPersonalBum(lastEscalatedPersonnels.get(0).getPisn(), templateFieldsDTO.getBusinessUnit());
+                if(personnelBum != null && personnelBum.getSupervisor() != null) {
+                    List<TmPersonnel> supervisors = trainingManagementDAO.getTmPersonnelByPersonnelId(personnelBum.getSupervisor());
+                    if(supervisors != null && supervisors.size() > 0) {
+                        toId = supervisors.get(0).getPersonnelId();
+                    }
+                }
+            }
+        } else {
+            toId = templateFieldsDTO.getPersonnelId();
+        }
+        if (!StringHelper.isNullorEmpty(toId)) {
+            List<String> toIds = new ArrayList<>();
+            toIds.add(toId);
+            response = writeEmailRecordForTm(templateFieldsDTO, templateDescription, toIds, subject, escalation);
+        } else {
+            emailResponse.setSupervisorNotFound(true);
+            emailResponse.setSentSuccess(true);
+        }
+        if(toId != null) {
+            List<TmPersonnel> personnels = trainingManagementDAO.getTmPersonnelByPersonnelId(toId);
+            personnel = personnels.get(0);
+        }
+        if (response) {
+            emailResponse.setSentSuccess(response);
+            emailResponse.setLastSentSuccessfulPersonnelId(personnel);
         }
 
         return emailResponse;

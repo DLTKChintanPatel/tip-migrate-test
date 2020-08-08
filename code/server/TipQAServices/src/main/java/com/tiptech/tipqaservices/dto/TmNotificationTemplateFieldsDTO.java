@@ -1,4 +1,4 @@
-// LINT_TAG C022443D8BA25E2F87B6DE6AA3F0BDCB5997AC5E217907DDF8E26F7B174E219D
+// LINT_TAG F0111AD3DBBB7957E03C9406F9264ED9F67756276C349A276216DC6160666572
 package com.tiptech.tipqaservices.dto;
 
 import java.util.Date;
@@ -17,6 +17,10 @@ public class TmNotificationTemplateFieldsDTO {
 
     //SKill Level relation fields
     private Date dateSkillExpires;
+    private String lastEscLoginId;
+    private String loginId;
+    private String personnelId;
+    private long pisn;
 
     public long getTrainingClassSn() {
         return trainingClassSn;
@@ -97,6 +101,36 @@ public class TmNotificationTemplateFieldsDTO {
         this.dateSkillExpires = dateSkillExpires;
     }
 
+    public String getLastEscLoginId() {
+        return lastEscLoginId;
+    }
 
+    public void setLastEscLoginId(String lastEscLoginId) {
+        this.lastEscLoginId = lastEscLoginId;
+    }
+
+    public String getLoginId() {
+        return loginId;
+    }
+
+    public void setLoginId(String loginId) {
+        this.loginId = loginId;
+    }
+
+    public String getPersonnelId() {
+        return personnelId;
+    }
+
+    public void setPersonnelId(String personnelId) {
+        this.personnelId = personnelId;
+    }
+
+    public long getPisn() {
+        return pisn;
+    }
+
+    public void setPisn(long pisn) {
+        this.pisn = pisn;
+    }
 
 }
