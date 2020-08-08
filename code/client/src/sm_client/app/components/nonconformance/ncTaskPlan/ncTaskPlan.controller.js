@@ -1,4 +1,4 @@
-// LINT_TAG 3AF764FCCBCE695CF602202793942D24966023B3CA2ABC0CB6F7A2C4988930DA
+// LINT_TAG A465DA6DFE4D31D451C30382FED0C5A98E1E212476E283634D7CE10B3DE23A15
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -636,7 +636,7 @@ class NcTaskPlanController extends NonconformanceController {
                             angular.element( '#warningMessNcTask' ).modal( 'hide' );
                             if (this.fromState == "app.nonconformance.ncclosure") {
                                 let params = {
-                                    "currentNumber": this.currentNumber,
+                                    "currentNumber":     this.currentNumber,
                                     "validationMessage": this.validationMessage ? this.validationMessage : null
                                 };
                                 this.$state.go( this.fromState, params );
@@ -645,7 +645,7 @@ class NcTaskPlanController extends NonconformanceController {
                                     "currentNumber": this.currentNumber,
                                 };
                                 this.$state.go( this.fromState, params );
-                            }  
+                            }
                         }
                     }
                 } );
@@ -837,15 +837,15 @@ class NcTaskPlanController extends NonconformanceController {
 
         $log.info( 'saveTaskPlans' );
         let request = {
-            "businessUnit": this.userData.businessUnit,
-            "ncsn":         this.ncRecord.ncsn,
-            "loginId":      this.userData.loginId,
-            "ncTaskPlans":  this.ncTaskPlanGridData,
-            "ncStatus":     this.ncRecord.ncStatus,
-            "ncPwadmin":    this.ncPwadmin,
-            "letters":      ncLettersList,
-            "lineNumbers":  lineNumbers,
-            "performActionBasedOnSetup":   this.performActionBasedOnSetup
+            "businessUnit":              this.userData.businessUnit,
+            "ncsn":                      this.ncRecord.ncsn,
+            "loginId":                   this.userData.loginId,
+            "ncTaskPlans":               this.ncTaskPlanGridData,
+            "ncStatus":                  this.ncRecord.ncStatus,
+            "ncPwadmin":                 this.ncPwadmin,
+            "letters":                   ncLettersList,
+            "lineNumbers":               lineNumbers,
+            "performActionBasedOnSetup": this.performActionBasedOnSetup
         };
         if ( cleanup ) {
             $log.info( 'cleanup' );

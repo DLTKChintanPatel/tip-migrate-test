@@ -2080,7 +2080,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
         if ( this.chRecord.chStatus == 'WE' ) {
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
             if (this.chType.reqNcIfValid == "T" && this.chType.usingNcTrace == "T") {
-                this.createNc();
+                this.chData = this.domain.getChData();
+                this.createNc(0);
             } else {
                 super.navigateToPage('chevaluation');
             }

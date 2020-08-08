@@ -1,4 +1,4 @@
-// LINT_TAG A19FAC0E3A00DB4D3B6642251780D4BC6F3C78CC5C3672BD37C49B502374B2CE
+// LINT_TAG A5210621CDB2C1B4C6DA566BE034F02E738089264C26E000AA2F689E9E2098D7
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -407,7 +407,6 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             let datagrid = getGridInstance(this.tmSkillRelationListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
             if (this.gridDataKey && !this.gridDataKey.gskillsToEmpPk) {
-                this.findFormLoaded.tipskilllevelfindform = true;
                 this.timeout(() => {
                     angular.element("#skillLevelQuery").modal("show");
                     openSkillLevelFindForm(this);
