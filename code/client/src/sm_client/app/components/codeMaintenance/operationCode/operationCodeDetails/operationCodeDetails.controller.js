@@ -1,4 +1,4 @@
-// LINT_TAG 49EBA78EE8F3D193753B6AF5BF0999038BCC5CB896C6D12F6EA0270255F2969D
+// LINT_TAG 85C888703D7F8602D41A71B31704916688BFE35C1CE175F70E1D9A311A1863B2
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -385,7 +385,11 @@ class OperationCodeDetailsController extends OperationCodeController {
 
     requiredToolChanged (triggerDataModified = true) {
         if ( this.operationRecord.reqToolUsage == "T" ) {
-            this.operationRecord.minToolsRequired = 1;
+            if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.minToolsRequired) {
+                this.operationRecord.minToolsRequired = this.domain.currentSelectedOperationRecord.minToolsRequired;
+            } else {
+                this.operationRecord.minToolsRequired = 1;
+            }
             this.isToolNumberDisable = false;
             this.toolNumberBtnDisable.add = false;
             this.toolNumberBtnDisable.delete = false;
