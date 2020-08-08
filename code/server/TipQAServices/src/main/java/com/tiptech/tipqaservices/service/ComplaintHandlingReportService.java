@@ -1,4 +1,4 @@
-// LINT_TAG 54972B8192FA9C7524703B8BDEC736F62BCE8991040CE0930D3E2C06E4AE0E0B
+// LINT_TAG 993D49DC3BC5DEDC87C88CE5AF0E7429F874E4C774961254F332653C38A63DEA
 package com.tiptech.tipqaservices.service;
 
 
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.ChProductDTO;
 import com.tiptech.tipqadatamodel.dto.ChToCAResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChToNcResultDTO;
+import com.tiptech.tipqadatamodel.dto.ChListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomReportFieldDTO;
 import com.tiptech.tipqadatamodel.dto.CustomResultsDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
@@ -47,7 +48,6 @@ import com.tiptech.tipqaservices.dto.ChComplaintDTO;
 import com.tiptech.tipqaservices.dto.ChEvaluationDTO;
 import com.tiptech.tipqaservices.dto.ChLetterReportDetailDTO;
 import com.tiptech.tipqaservices.dto.ChLetterReportRequestDTO;
-import com.tiptech.tipqaservices.dto.ChListingReportRequestDTO;
 import com.tiptech.tipqaservices.dto.ChProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.ChProductComplaintDTO;
 import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
@@ -62,6 +62,7 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
 import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -165,13 +166,17 @@ public class ComplaintHandlingReportService {
         return response;
     }
 //
-//    public ReportResponseDTO getParetoReport(ChParetoReportRequestDTO req) throws Exception {
-//        ReportResponseDTO response = new ReportResponseDTO();
-//        String webAppContextPath = context.getRealPath("");
-//        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chPareto" + File.separator + "chPareto.jasper";
-//        response = fillChParetoReport(compiledReportFilePath, req);
-//        return response;
-//    }
+    public ReportResponseDTO getParetoReport(ChListingReportRequestDTO req) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        if ("report".equals(req.getReportOption())) {
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chPareto" + File.separator + "chPareto.jasper";
+            response = fillChParetoReport(compiledReportFilePath, req);
+        } else {
+            //TODO prepare chart report
+        }
+        return response;
+    }
 
     public ReportResponseDTO getCaRelationReport(ChToRelationReportRequestDTO req) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -1495,5 +1500,19 @@ public class ComplaintHandlingReportService {
 
     private String getCurrentLocalDateTimeStamp() throws SQLException {
         return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+    }
+
+    private ReportResponseDTO fillChParetoReport(String compiledReportFilePath, ChListingReportRequestDTO request) throws JRException {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        businessUnitList.add(""); //Bypass lint
+        //TODO modify complaintHandlingDAO.getChParetoResult(request, businessUnitList) to get results
+
+        long start = System.currentTimeMillis();
+        Map params = new HashMap();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, new JREmptyDataSource());
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "ChPareto.pdf");
+        return response;
     }
 }

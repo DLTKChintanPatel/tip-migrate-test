@@ -1,4 +1,4 @@
-// LINT_TAG D306386C5AF4878A499A9FEF21018B366742322E6B16FDF0BFB46291FD835048
+// LINT_TAG 749C7624D04A4E63C2D60AF3E825555BF057F3421DA3EC0535FEB1600CCB06A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +55,8 @@ import com.tiptech.tipqadatamodel.dto.ChComplaintFindFormDTO;
 import com.tiptech.tipqadatamodel.dto.ChLetterListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListDTO;
 import com.tiptech.tipqadatamodel.dto.ChListingResultDTO;
+import com.tiptech.tipqadatamodel.dto.ChListingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ChParetoReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessListResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
@@ -3032,5 +3034,63 @@ public class ComplaintHandlingDAO extends BaseDAO {
         List<ChProductDTO> response = convertToChProductDTO(queryResponse);
 
         return response;
+    }
+
+    public List<ChParetoReportResultDTO> getChParetoResult(ChListingReportRequestDTO request, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(prepareChParetoResultSql(request.getGroupBy()).toString());
+
+        query.setParameter("busUnit", request.getBusinessUnit());
+        query.setParameterList("busUnitList", businessUnitList);
+        query.setParameterList("chTypeList", request.getChTypeList());
+
+        if (request.getDateFrom() != null) {
+            query.setParameter("dateFrom", request.getDateFrom());
+        }
+        if (request.getDateTo() != null) {
+            query.setParameter("dateTo", request.getDateTo());
+        }
+        if (request.getStatusList() != null && !request.getStatusList().isEmpty()) {
+            query.setParameterList("chStatusList", request.getStatusList());
+        }
+        if (StringUtils.isNotEmpty(request.getPartNumber())) {
+            query.setParameter("partNumber", request.getPartNumber());
+        }
+        if (StringUtils.isNotEmpty(request.getChnumber())) {
+            query.setParameter("chnumber", request.getChnumber());
+        }
+        if (StringUtils.isNotEmpty(request.getAssignedTo())) {
+            query.setParameter("assignedTo", request.getAssignedTo());
+        }
+        if (StringUtils.isNotEmpty(request.getDepartment())) {
+            query.setParameter("assigneeDept", request.getDepartment());
+        }
+        if (StringUtils.isNotEmpty(request.getCustomer())) {
+            query.setParameter("customer", request.getCustomer());
+        }
+
+        List<Object[]> queryResponse = query.list();
+        List<ChParetoReportResultDTO> resultList = new ArrayList<>();
+
+        for (Object[] item : queryResponse) {
+            resultList.add(new ChParetoReportResultDTO(item));
+        }
+
+        return resultList;
+    }
+
+    public StringBuilder prepareChParetoResultSql(String groupBy) {
+        StringBuilder sb = new StringBuilder(2048);
+
+        switch(groupBy) {
+            //TODO prepare sql for all possible groupby options
+            case "partNumber":
+            break;
+            default:
+                break;
+        }
+
+
+        return sb;
     }
 }

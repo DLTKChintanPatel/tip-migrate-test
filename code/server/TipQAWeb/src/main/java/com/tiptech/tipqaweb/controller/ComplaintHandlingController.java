@@ -1,4 +1,4 @@
-// LINT_TAG E59A3DB5C32A791730DE47C91DFDE82BA2AB91E6CB2D82F5B662D98D6393A354
+// LINT_TAG B0DC8D7017468D6CF542BF3DF7F5B618082FD35BD409CDA776E03F8D90150AC7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ChListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetChVoidComplaintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProductGroupListRequestDTO;
@@ -43,7 +44,6 @@ import com.tiptech.tipqaservices.dto.ChLetterListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChLetterListResp;
 import com.tiptech.tipqaservices.dto.ChLetterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.ChListResponseDTO;
-import com.tiptech.tipqaservices.dto.ChListingReportRequestDTO;
 import com.tiptech.tipqaservices.dto.ChPersonListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChPersonListResp;
 import com.tiptech.tipqaservices.dto.ChProcessReportListRequestDTO;
@@ -1505,32 +1505,32 @@ public class ComplaintHandlingController {
         return response;
     }
 //
-//    @RequestMapping(value = "ch/getParetoReport", method = RequestMethod.PUT)
-//    public ResponseEntity<byte[]> getParetoReport(@RequestBody ChParetoReportRequestDTO req) {
-//        ResponseEntity<byte[]> response = null;
-//        try {
-//            ReportResponseDTO attachment = complaintHandlingReportService.getParetoReport(req);
-//            byte[] contents = attachment.getAttachment();
-//
-//            HttpHeaders headers = new HttpHeaders();
-//            headers.setContentType(MediaType.APPLICATION_PDF);
-//            String filename = attachment.getFilename();
-//            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-//                    .filename(filename)
-//                    .build();
-//            headers.setContentDisposition(contentDisposition);
-//            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-//            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-//            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-//        } catch (Exception e) {
-//            logger.error(e.getMessage(), e);
-//            HttpHeaders headers = new HttpHeaders();
-//            headers.setContentDispositionFormData("", "");
-//            byte[] contents = new byte[0];
-//            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "ch/getParetoReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getParetoReport(@RequestBody ChListingReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = complaintHandlingReportService.getParetoReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
 
     @RequestMapping(value = "ch/getCaRelationReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> getCaRelationReport(@RequestBody ChToRelationReportRequestDTO req) {
