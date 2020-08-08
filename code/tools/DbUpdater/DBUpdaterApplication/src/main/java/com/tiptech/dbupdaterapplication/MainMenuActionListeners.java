@@ -1,5 +1,6 @@
 package com.tiptech.dbupdaterapplication;
 
+import org.apache.commons.io.IOUtils;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -14,6 +15,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.PrintWriter;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -284,14 +287,12 @@ public class MainMenuActionListeners implements ActionListener {
                     } 
                     if ((name.startsWith(domainPath + "/")) && (name.endsWith("xml"))) { //filter according to the path
                         System.out.println(name);
-                        try(InputStream inputStream = jar.getInputStream(entry);
-                                FileOutputStream outputStream = new FileOutputStream(xmlFilePath);)
-                        {
-                            int fileData = inputStream.read();
-                            while(fileData != -1){
-                                outputStream.write(fileData);
-                                fileData = inputStream.read();
-                            }
+                        try(InputStream inputStream = jar.getInputStream(entry)) {
+                            String fileContent = new String(IOUtils.toByteArray(inputStream), StandardCharsets.UTF_8);
+                            fileContent = fileContent.replaceFirst("<!DOCTYPE[^>]*>", "");
+                            PrintWriter printWriter = new PrintWriter(xmlFilePath);
+                            printWriter.print(fileContent);
+                            printWriter.close();
                         } catch (IOException ex) {
                             System.out.println(ex.getMessage());
                             showError(Settings.os.contains("linux") ? Settings.ErrorMessage.PERMISSION_ERROR_LINUX.getValue() :

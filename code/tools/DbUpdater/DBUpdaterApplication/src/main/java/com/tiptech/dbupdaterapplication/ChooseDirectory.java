@@ -1,9 +1,10 @@
 package com.tiptech.dbupdaterapplication;
 
-import javax.swing.*;
+import javax.swing.JFrame;
+import javax.swing.JProgressBar;
+import javax.swing.JTextField;
 import java.io.File;
 import java.io.IOException;
-import java.net.URL;
 
 
 public class ChooseDirectory extends JFrame {

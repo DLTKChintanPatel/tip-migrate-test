@@ -1,4 +1,4 @@
-// LINT_TAG 9D83DFF9D5A5FDBB4CF735BC5563F395BFC0AC22777146E4596A16C9A97F378B
+// LINT_TAG 8139A95A1A31371C570ABD9C768BA429BCB49BDCC960A8DA3C2D4D2CD315C25D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumJob;
 import com.tiptech.tipqadatamodel.domain.TmPwadmin;
+import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmSkillToCourseTemplate;
 import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
 import com.tiptech.tipqadatamodel.domain.TmSkillToProc;
@@ -87,6 +88,7 @@ import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.TmEscalationUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.TmNotificationTemplateFieldsDTO;
 import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.TmPwAdminResponseDTO;
@@ -168,7 +170,10 @@ public class TrainingManagementService {
     
     @Autowired
     private UserInfo userInfo;
-    
+
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
+
     public InspectionSkillLevelResponseDTO getInspSkillLevelQueryResult(InspSkillLevelQueryRequestDTO req){
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -625,19 +630,80 @@ public class TrainingManagementService {
         //Save Scheduling Data
             List<TmSchedulingDTO> tmSchedulingDTOList = new ArrayList();
             tmSchedulingDTOList = tmClassScheduleDTO.getTmSchedulingDTO();
+            TmSetup tmSetup = tmCodeMaintDAO.getTmSetupRecord(req.getBusinessUnit());
             for(TmSchedulingDTO result: tmSchedulingDTOList){
                 TmClassSchedule  tmClassSchedule = new TmClassSchedule();
                 PropertyHelper.copyProperties(result, tmClassSchedule, getNullPropertyNames(result));
-           
+
                 if(req.getIsDeleting() == null || !req.getIsDeleting()){
-                    if(!isValidClassSchedule(tmClassSchedule, response)) {
+                  boolean sendAbsenceMail = false;
+                  boolean sendMinAttnedanceMail = false;
+                  if(!isValidClassSchedule(tmClassSchedule, response)) {
                         return response;
                     }
-                    tmClassSchedule.setRevision(tmClassSchedule.getRevision() + 1);
-                    tmClassSchedule.setWhoModified(userInfo.getLoginId());
-                    tmClassSchedule.setDateModified(dateUtils.getCurrentDBDate());
-                    trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
-                }   
+                  if("A".equals(tmClassSchedule.getAttendance())) {
+                      TmClassSchedule prevTmClassSchedule = trainingManagementDAO.getTmClassSchedule(tmClassSchedule.getClassScheduleSn(), tmClassSchedule.getTrainingClassSn(),
+                              tmClassSchedule.getPersonnelId(), tmClassSchedule.getBusinessUnit());
+                      if(prevTmClassSchedule == null ||
+                         (prevTmClassSchedule != null && !"A".equals(prevTmClassSchedule.getAttendance()))) {
+                          sendAbsenceMail = true;
+                      }
+                  }
+
+                  if(req.getTmClassScheduleDTO().isNewRelationInserted() && req.getTmClassScheduleDTO().getNumRegistered() == req.getTmClassScheduleDTO().getMinAttendees().longValue()
+                          && tmSetup.getTrainingCoordinatorId() != null) {
+                      sendMinAttnedanceMail = true;
+                  }
+                  tmClassSchedule.setRevision(tmClassSchedule.getRevision() + 1);
+                  tmClassSchedule.setWhoModified(userInfo.getLoginId());
+                  tmClassSchedule.setDateModified(dateUtils.getCurrentDBDate());
+                  trainingManagementDAO.updateSaveTmClassSchedule(tmClassSchedule, req.isIsNew());
+                  if(sendAbsenceMail || sendMinAttnedanceMail) {
+                      TmNotificationTemplateFieldsDTO templateFieldsDTO  = new TmNotificationTemplateFieldsDTO();
+                      templateFieldsDTO.setTrainingClassSn(req.getTmClassScheduleDTO().getTrainingClassSn());
+                      templateFieldsDTO.setSkillLevel(req.getTmClassScheduleDTO().getSkillLevel());
+                      templateFieldsDTO.setInstructorId(req.getTmClassScheduleDTO().getInstructorId());
+                      templateFieldsDTO.setBusinessUnit(req.getTmClassScheduleDTO().getBusinessUnit());
+                      String templateDescription = "";
+                      List<String> toIds = new ArrayList<>();
+                      String subject = "";
+                      if(sendMinAttnedanceMail) {
+                          templateFieldsDTO.setMinAttendees(req.getTmClassScheduleDTO().getMinAttendees());
+                          templateFieldsDTO.setNumRegistered(req.getTmClassScheduleDTO().getNumRegistered());
+                          subject = "TIPQA Alert: Class Registration Minimum Attendees Reached";
+                          templateDescription = "The Class ID: <CLASS ID>  Minimum Attendees value <MIN ATTENDEES> has been reached or exceeded with a Registered value of <NUMBER REGISTERED>.\n\n" +
+                                  "Instructor ID: <INSTRUCTOR ID>\nSkill Level: <SKILL LEVEL>";
+                          toIds.add(tmSetup.getTrainingCoordinatorId());
+                          templateFieldsDTO.setPersonnelId(tmSetup.getTrainingCoordinatorId());
+                          notificationTemplateService.writeEmailRecordForTm(templateFieldsDTO, templateDescription, toIds, subject, false);
+                      }
+                      if(sendAbsenceMail) {
+                          templateFieldsDTO.setDateCompleted(req.getTmClassScheduleDTO().getDateCompleted());
+                          templateFieldsDTO.setPersonnelFirstName(result.getFirstname());
+                          templateFieldsDTO.setPersonnelLastName(result.getLastname());
+                          subject = "TIPQA Alert: Class Absence Notification";
+                          templateDescription =  "<FISRT NAME> <LAST NAME> was scheduled for Class ID: <CLASS ID>  and was marked as being absent.\n\n" +
+                                  "Instructor ID: <INSTRUCTOR ID>\nSkill Level: <SKILL LEVEL>\nDate Held: <DATE COMPLETED>";
+                          TmPersonnel user = tmPersonnelDAO.getTmPersonnelToCheckValidation(result.getPersonnelId(), result.getLoginid());
+                          if(user != null) {
+                              if("U".equals(tmSetup.getAbsenceNotificationTo())) {
+                                  toIds.add(user.getPersonnelId());
+                              } else if("S".equals(tmSetup.getAbsenceNotificationTo()) || "B".equals(tmSetup.getAbsenceNotificationTo())) {
+                                  TmPersonnelBum personnelBum = trainingManagementDAO.getTmPersonalBum(user.getPisn(), req.getBusinessUnit());
+                                  if(personnelBum != null && personnelBum.getSupervisor() != null) {
+                                      toIds.add(personnelBum.getSupervisor());
+                                  }
+                                  if("B".equals(tmSetup.getAbsenceNotificationTo())) {
+                                      toIds.add(user.getPersonnelId());
+                                  }
+                              }
+                              templateFieldsDTO.setPersonnelId(user.getPersonnelId());
+                              notificationTemplateService.writeEmailRecordForTm(templateFieldsDTO, templateDescription, toIds, subject, false);
+                          }
+                      }
+
+                  }
+                }
                 else if(req.getIsDeleting()){
                     trainingManagementDAO.deleteTmClassSchedule(tmClassSchedule);
                 }
@@ -659,9 +725,10 @@ public class TrainingManagementService {
                         && tmClassScheduleDTO.getDateCompleted() != null) {
                     trainingManagementDAO.deleteObject(gSkillsToEmpTest);
                 }
+
             }
         }
-                    
+
         TmClassListRequestDTO request = new TmClassListRequestDTO();
         PropertyHelper.copyProperties(tmClassScheduleDTO, request, getNullPropertyNames(tmClassScheduleDTO));
         response = getTmClassSchedulingList(request);

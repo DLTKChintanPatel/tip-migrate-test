@@ -1,4 +1,4 @@
-// LINT_TAG F723F7B1C4DD03054354105F0DCF304E7A31FA0618758588E1C60B8889ECABA9
+// LINT_TAG 288DD1275BD0C789CA0370206BE03D37B548BDD1599364DDF148261287C9781
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -7,13 +7,14 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
 import com.tiptech.tipqadatamodel.domain.TmClassScheduleHist;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
+import com.tiptech.tipqadatamodel.domain.TmSetup;
+import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
-import com.tiptech.tipqadatamodel.domain.TmSetup;
-import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
@@ -1385,7 +1386,7 @@ public class TrainingManagementDAO extends BaseDAO {
         List<TmPersonnelBumAudit> response = (List<TmPersonnelBumAudit>) cr.list();
         return response;
     }
-    
+
     public List<TmPersonnelAudit> getTmPersonnelAuditList(long pisn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmPersonnelAudit.class);
@@ -1418,6 +1419,18 @@ public class TrainingManagementDAO extends BaseDAO {
         cr.setMaxResults(1);
         TmSetup tmSetup = (TmSetup) cr.uniqueResult();
         return tmSetup;
+    }
+
+    public List<TmPersonnel> getTmPersonnelByPersonnelId(String personnelId) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
+        return queryList(TmPersonnel.class, conditions);
+    }
+
+    public GSkillsToEmp getGSkillsToEmpByPk(long gSkillsToEmpPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "GSkillsToEmpPk", gSkillsToEmpPk));
+        return querySingle(GSkillsToEmp.class, conditions);
     }
 
     public TmTrainingClass getTmTrainingClassRecord(long trainingClassSn, String businessUnit) {

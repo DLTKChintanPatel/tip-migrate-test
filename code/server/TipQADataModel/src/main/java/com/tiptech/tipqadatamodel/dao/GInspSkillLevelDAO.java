@@ -1,4 +1,4 @@
-// LINT_TAG CA386CE92E281467D0B4F5DF2D53B114BBCD32293770C9455CAA56F7266A49BC
+// LINT_TAG B4C33923A819DF259D19A5DF2710FDA84096E32F1E1C9FA3DABDABAA8AFF1766
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,12 +14,14 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmpTest;
 import com.tiptech.tipqadatamodel.domain.TmSkillToCourseTemplate;
 import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
 import com.tiptech.tipqadatamodel.domain.TmSkillToProc;
+import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationDTO;
 import com.tiptech.tipqadatamodel.dto.SkillRelationRecord;
 import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillToEmpTestRecord;
 import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -532,7 +534,62 @@ public class GInspSkillLevelDAO extends BaseDAO{
         response.setSkillRealtionList(recordList);
         return response;
     }
-    
+
+    public List<PersonnelToSkillRelationDTO> getPersonnelToSkillRelationByBu(String businessUnit) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT\n");
+        sb.append(" TM_PERSONNEL.PISN,\n");
+        sb.append(" TM_PERSONNEL.PERSONNEL_ID,\n");
+        sb.append(" TM_PERSONNEL.EMAIL,\n");
+        sb.append(" TM_PERSONNEL.FIRSTNAME,\n");
+        sb.append(" TM_PERSONNEL.LASTNAME, \n");
+        sb.append(" G_SKILLS_TO_EMP.LOGINID,\n");
+        sb.append(" G_SKILLS_TO_EMP.SKILL_LEVEL,\n");
+        sb.append(" G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES,\n");
+        sb.append(" G_SKILLS_TO_EMP.BUSINESS_UNIT,\n");
+        sb.append(" TM_PERSONNEL_BUM.SUPERVISOR,\n");
+        sb.append(" G_SKILLS_TO_EMP.NEXT_ESC_DATE,\n");
+        sb.append(" G_SKILLS_TO_EMP.G_SKILLS_TO_EMP_PK,\n");
+        sb.append(" G_SKILLS_TO_EMP.LAST_ESC_LOGINID\n");
+        sb.append(" FROM\n");
+        sb.append(" G_SKILLS_TO_EMP\n");
+        sb.append(" LEFT JOIN TM_PERSONNEL ON\n");
+        sb.append(" TM_PERSONNEL.PISN = G_SKILLS_TO_EMP.PISN\n");
+        sb.append(" AND TM_PERSONNEL.LOGINID = G_SKILLS_TO_EMP.LOGINID\n");
+        sb.append(" LEFT JOIN TM_PERSONNEL_BUM ON\n");
+        sb.append(" TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN\n");
+        sb.append(" WHERE\n");
+        sb.append(" G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit\n");
+        sb.append("AND G_SKILLS_TO_EMP.R_STATUS = 'A'\n");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+
+        List<Object[]> resList = query.list();
+
+        List<PersonnelToSkillRelationDTO> recordList = new ArrayList<>();
+
+        for(Object[] element : resList) {
+            PersonnelToSkillRelationDTO personnelToSkillRelation = new PersonnelToSkillRelationDTO();
+            personnelToSkillRelation.setPisn(element[0] != null? ((Number)element[0]).longValue() : 0);
+            personnelToSkillRelation.setPersonnelId((String)element[1]);
+            personnelToSkillRelation.setEmail((String) element[2]);
+            personnelToSkillRelation.setFirstName((String) element[3]);
+            personnelToSkillRelation.setLastName((String) element[4]);
+            personnelToSkillRelation.setLoginId((String) element[5]);
+            personnelToSkillRelation.setSkillLevel((String) element[6]);
+            personnelToSkillRelation.setDateSkillExpires((Date) element[7]);
+            personnelToSkillRelation.setBusinessUnit((String) element[8]);
+            personnelToSkillRelation.setSupervisor((String) element[9]);
+            personnelToSkillRelation.setNextEscDate((Date) element[10]);
+            personnelToSkillRelation.setgSkillsToEmpPk(element[11] != null ? ((Number) element[11]).longValue() : 0);
+            personnelToSkillRelation.setLastEscLoginId((String) element[12]);
+            recordList.add(personnelToSkillRelation);
+        }
+
+        return recordList;
+    }
+
     public List<GSkillsToEmp> getTmPersonnelToSkillRelList(long pisn, String businessUnit, String loginId){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GSkillsToEmp.class);
