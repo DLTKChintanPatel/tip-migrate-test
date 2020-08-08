@@ -1,5 +1,5 @@
 
-// LINT_TAG CCC0EE46DE16F5BD3C1A228EB83AE2E319B1E70AE8D3C09D4FA59145C4BAF66E
+// LINT_TAG 6141B307D112CE7E421345C9C65E58581084E80EC9C3CDEE08D2A3BAA73D658E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8958,6 +8958,10 @@ class DataService {
 
     getGUiAssetSpecData(params) {
         return this.doPut('sn/dataCapture/getGUiAssetSpecData', params);
+    }
+
+    applyUpdatePersonnelToSkillRelationRecords(params) {
+        return this.doPut('tm/updatePersonnelToSkillRecords', params);
     }
 
     static factory($q, $http, restService) {
