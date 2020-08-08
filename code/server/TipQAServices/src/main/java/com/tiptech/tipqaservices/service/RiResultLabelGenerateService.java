@@ -1,4 +1,4 @@
-// LINT_TAG B3787015CC5703BC144413870CE6F1EDE1125031196110AE538F429A7EA337CE
+// LINT_TAG 979E66A8EDB849DF84A187423212292633B04FC2F123244CC8BFCCA043A95798
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,7 +60,7 @@ public class RiResultLabelGenerateService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath;
-        compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "riLabelVersion" + request.getRiLabelOption() + File.separator + "RiLabelVersion" + request.getRiLabelOption() + ".jasper";
+        compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "riLabelVersion" + request.getRiLabelOption() + File.separator + "riLabelVersion" + request.getRiLabelOption() + ".jasper";
         response = this.fillLabel(compiledReportFilePath, request);
         return response;
     }

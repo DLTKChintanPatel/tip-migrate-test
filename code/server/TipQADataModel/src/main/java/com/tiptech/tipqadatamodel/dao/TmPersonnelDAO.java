@@ -1,4 +1,4 @@
-// LINT_TAG DF20B037021850AA7C38650A3EDAF1FF3CCBF95996476121C3818FBF8BACADFF
+// LINT_TAG 244AC36B234F3A942CBBAAF4D96225B6E69763FB950DB3BA9CEDC2A5757E2509
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -523,6 +523,23 @@ public class TmPersonnelDAO {
         TmPersonnel tmPersonnel = (TmPersonnel) cr.uniqueResult();
         session.detach(tmPersonnel);
         return tmPersonnel;
+    }
+
+
+
+    public boolean validPersonnelID(String personnelId) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmPersonnel> criteria = builder.createQuery(TmPersonnel.class);
+        Root<TmPersonnel> root = criteria.from(TmPersonnel.class);
+        List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("personnelId"), personnelId));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TmPersonnel> personnel = session.createQuery(criteria).getResultList();
+        return personnel.size() > 0;
     }
     
     public TmPersonnel getTmPersonnelToCheckValidation(String personnelId, String loginid) {

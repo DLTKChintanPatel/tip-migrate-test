@@ -1,4 +1,4 @@
-// LINT_TAG 741B8807F4589E730348FB0F14E0BDB60C3216ECC8428B98060717584485C695
+// LINT_TAG EA890035C74D252C963BB22B26F451B45F3F2AA0397BF9277DBACA404D468F35
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -762,5 +762,19 @@ public final class EnumTypes {
         }
         public Integer getErrorCode() { return errorCode; }
         public String getErrorMsg() { return errorMsg; }
+    }
+
+    public static enum DELTEK_SERIAL_LOT_ASSIGNMENT_AT_OPTIONS {
+        RECEIPT("Receipt"),
+        ACCEPT("Accept");
+        private final String value;
+
+        DELTEK_SERIAL_LOT_ASSIGNMENT_AT_OPTIONS(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
     }
 }

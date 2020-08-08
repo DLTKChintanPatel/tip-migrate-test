@@ -1,4 +1,4 @@
-// LINT_TAG 8175AFB5B0C82416B6C0E8AA2B37C9BBB42E19BB46BD99EDDEA4CEDCD94D722D
+// LINT_TAG AD062CFE962E1266AC0F2DFC4F7CA1A6213AB1AD4D9666CD397C13DA1C204388
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -354,6 +354,10 @@ public final class StringHelper {
             }
         }
         return retList;
+    }
+
+    public static String nullSafeTrim(String str) {
+        return str == null ? null: str.trim();
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG DA16898E6F9EB1714A8568464D2C1A8714E345C6AD42A28C95860F9B148ED05A
+// LINT_TAG 39F8C14EEB9B21D9D57E193D34E8BA2E9CCA2EC75355ED0C42FCD9EF90A2E2AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import java.util.List;
     private List<NcTaskPlanDTO> ncTaskPlans;
     private List<String> letters;
     private long[] lineNumbers;
+    private boolean performActionBasedOnSetup = false;
 
     public NcTaskPlanUpdateDTO(String businessUnit, long ncsn, String loginId, List<String> letters, long[] lineNumbers) {
         this.businessUnit = businessUnit;
@@ -98,7 +99,15 @@ import java.util.List;
     public void setLineNumbers(long[] lineNumbers) {
         this.lineNumbers = lineNumbers;
     }
-    
+
+    public boolean isPerformActionBasedOnSetup() {
+        return performActionBasedOnSetup;
+    }
+
+    public void setPerformActionBasedOnSetup(boolean performActionBasedOnSetup) {
+        this.performActionBasedOnSetup = performActionBasedOnSetup;
+    }
+
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
         if (this.getBusinessUnit() == null) { //|| this.getNcsn() == 0 || isNull(this.getNcsn()) || this.getLetters() == null || this.getLineNumbers() == null) {

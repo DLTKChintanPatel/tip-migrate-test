@@ -1,4 +1,4 @@
-// LINT_TAG 1AD93373DB3E6B45C7F7B21DBB52657B444B9B39AAE15DFB1B017B2802C003DA
+// LINT_TAG AEC4DDACF3966C7E4E96CAC2DB5028EAA93F5CDD98F02D7FE06D478F989B7656
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -297,6 +297,8 @@ public class InfoDrilldownService {
                 response.put("NAME", temp.getFirstname() + " " + temp.getLastname());
                 response.put("PHONE_NUMBER", temp.getPhone());
                 response.put("DEPARTMENT", temp.getDeptNum());
+                response.put("EMAIL_ADDRESS", temp.getEmail());
+                response.put("WORK_SHIFT", temp.getWorkShift());
             }
         }
         return response;

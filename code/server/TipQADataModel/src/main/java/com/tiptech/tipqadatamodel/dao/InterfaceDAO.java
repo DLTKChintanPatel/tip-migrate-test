@@ -1,4 +1,4 @@
-// LINT_TAG 23254049AE71BE54C793612DE38D02BE9DB7BA9C475359BA7F34FB03B8739119
+// LINT_TAG E473F7C851C64079E39E007B6C29D79B4197552B4F17CF2C195A0813CD49839C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -598,7 +598,10 @@ public class InterfaceDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GHostTableDates.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("tableName", tableName));
+        String[] tableNameList = tableName.split(",");
+        cr.add(Restrictions.in("tableName", tableNameList));
+        cr.addOrder(org.hibernate.criterion.Order.asc("dateModified"));
+        cr.setMaxResults(1);
         GHostTableDates response = (GHostTableDates) cr.uniqueResult();
         if (Objects.isNull(response)) {
             response = new GHostTableDates();
@@ -870,6 +873,26 @@ public class InterfaceDAO {
         return tableName;
     }
 
+    String getTableNameForDeltekAgent(String agentType, String tableName) {
+        switch (agentType) {
+            case "ItemMaster":
+                tableName =  "ITEM_MASTER_PART_TIME" + "," + "ITEM_MASTER_ITEM_TIME" + "," + "ITEM_MASTER_CST_TIME";
+                break;
+            case "Contract":
+                tableName = "PROJECT_PROJ_TIME_STAMP" + "," + "PROJECT_ABBRV_TIME_STAMP";
+                break;
+            case "POLine":
+                tableName = "PO_LINE_ITEM_TABLE" + "," + "PO_LINE_HARD_NOTE_TABLE" + "," + "PO_LINE_LN_NOTE_TABLE";
+                break;
+            case "POClause":
+                tableName = "PO_Clause_CLAUSE_TABLE" + "," + "PO_Clause_STD_TXT_TABLE";
+                break;
+            default:
+                break;
+        }
+        return tableName;
+    }
+
     private Date getHostLastImportDateForDTO(AgentInfoDTO dto, String tableName, String businessUnit) {
         Date lastRan = null;
         if (dto.getInterfaceType().equals("ORACLETOQA")) {
@@ -882,10 +905,14 @@ public class InterfaceDAO {
                     lastRan = hostDateObj.getDateModified();
                 }
             }
-        } else {
-            if (dto.getAgentType().equals("Contract")) {
-                tableName = "CONTRACT";
+        } else if (dto.getInterfaceType().equals("DELTEKTOQA")) {
+            tableName = getTableNameForDeltekAgent(dto.getAgentType(), tableName);
+            if (!StringHelper.isNullorEmpty(tableName)) {
+                GHostTableDates hostDateObj = getAgentHostTableDate(businessUnit, tableName);
+                lastRan = hostDateObj.getDateModified();
             }
+
+        } else {
             if (!StringHelper.isNullorEmpty(tableName)) {
                 GHostTableDates hostDateObj = getAgentHostTableDate(businessUnit, tableName);
                 lastRan = hostDateObj.getDateModified();

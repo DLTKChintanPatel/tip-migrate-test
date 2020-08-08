@@ -1,17 +1,20 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
-    mods by: Riley
+    mods by: Enosis
        date: 08/06/2020
    versions: 10.0.0.14
-      issue: TWJ-817
-       desc: CH Cases stuck on WC, unable to be processed or reversed
+      issue: TWJ-171
+       desc: Increase length of ERROR_MSG column to 4000 for table G_HOST_TRANS
 */
+
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  column_not_exists EXCEPTION;
+  PRAGMA EXCEPTION_INIT(column_not_exists, -904);
 BEGIN
-  filename := 'o200806e';
+  filename := 'o200806c';
   res := update_begin_step(filename, '10.0.0.14');
   if res = 1 then
     Begin
@@ -24,16 +27,18 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		execute immediate 
-		UPDATE CH_IDENTIFICATION SET CH_STATUS = 'NEW' WHERE CH_STATUS = 'WC';
+		Execute Immediate
+		'ALTER TABLE G_HOST_TRANS MODIFY ERROR_MSG VARCHAR2(4000 CHAR)';
+	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
-      commit;
+	  commit;
 	  
     end;
   End If;	 
 END;
 /
 
+Exit;

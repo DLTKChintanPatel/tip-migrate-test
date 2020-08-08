@@ -1,4 +1,4 @@
-// LINT_TAG 743AD24A286DF03270DE24FDE5AE2A82D6B282297AE6C4E68075C9F2DB14EC5
+// LINT_TAG 83DF80F7B0817D7FECA0BBCFA89ACBF7D870E1FD580701A659E3F636E05F086C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -472,6 +472,20 @@ public class TrainingManagementDAO extends BaseDAO {
         return response;
     }
 
+    public boolean checkDuplicateForClassSchedule(String personnelId, long trainingClassSn) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmClassSchedule> criteria = builder.createQuery(TmClassSchedule.class);
+        Root<TmClassSchedule> root = criteria.from(TmClassSchedule.class);
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("personnelId"), personnelId));
+        predicates.add(builder.equal(root.get("trainingClassSn"), trainingClassSn));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TmClassSchedule> classSchedules = session.createQuery(criteria).getResultList();
+
+        return !(classSchedules.size() > 0);
+    }
+
     public List<TmSchedulingDTO> getTrainingScheduleQueryResult(long trainingClassSn, String skillLevel, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT TM_CLASS_SCHEDULE.*, TM_PERSONNEL.LOGINID, TM_PERSONNEL.LASTNAME, TM_PERSONNEL.FIRSTNAME, TM_MEMO_TEXT.MEMO_TEXT ");
@@ -482,12 +496,12 @@ public class TrainingManagementDAO extends BaseDAO {
         sb.append("  FROM TM_CLASS_SCHEDULE \n");
         sb.append(" LEFT JOIN TM_PERSONNEL \n"
                 + "  ON (TM_CLASS_SCHEDULE.PERSONNEL_ID = TM_PERSONNEL.PERSONNEL_ID) \n"
+                + " AND TM_PERSONNEL.R_STATUS = 'A' \n"
                 + "  LEFT JOIN TM_MEMO_TEXT \n"
                 + "  ON     (TM_CLASS_SCHEDULE.CS_MTSN = TM_MEMO_TEXT.MTSN) \n"
                 + " AND (TM_CLASS_SCHEDULE.BUSINESS_UNIT = TM_MEMO_TEXT.BUSINESS_UNIT)\n"
                 + " LEFT JOIN TM_PERSONNEL_BUM \n"
                 + " ON     (TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN) \n"
-                + " AND (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit)\n"
                 + " LEFT JOIN G_SKILLS_TO_EMP \n"
                 + " ON     (TM_PERSONNEL.PISN = G_SKILLS_TO_EMP.PISN) \n"
                 + " AND (G_SKILLS_TO_EMP.SKILL_LEVEL = :skillLevel)\n"
@@ -495,6 +509,7 @@ public class TrainingManagementDAO extends BaseDAO {
                 + " AND (G_SKILLS_TO_EMP.R_STATUS = 'A')\n"); // TODO: need to find a better join statement here, might be the max revision condition
         // }
         sb.append(" WHERE (TRAINING_CLASS_SN = :trainingClassSn) AND (TM_CLASS_SCHEDULE.BUSINESS_UNIT = :businessUnit)");
+        sb.append(" AND (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit)");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -534,8 +549,8 @@ public class TrainingManagementDAO extends BaseDAO {
             record.setTestResults((String) element[18]);
             record.setTmClassSchedulePk(element[19] != null ? ((Number) element[19]).longValue() : 0);
             record.setLoginid((String) element[20]);
-            record.setFirstname((String) element[21]);
-            record.setLastname((String) element[22]);
+            record.setLastname((String) element[21]);
+            record.setFirstname((String) element[22]);
             record.setSupervisor((String) element[24]);
             record.setDateSkillObtained((Date) element[25]);
             record.setDateSkillExpires((Date) element[26]);
@@ -937,6 +952,7 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append("TM_PERSONNEL.VALID_DL, \n");
         sql.append("TM_PERSONNEL.WHO_MODIFIED, \n");
         sql.append("TM_PERSONNEL.WORK_CENTER, \n");
+        sql.append("TM_PERSONNEL.COMMENTS_TEXT, \n");
         sql.append("TM_PERSONNEL_BUM.BUSINESS_UNIT, \n");
         sql.append("TM_PERSONNEL_BUM.ALLOW_BU_ACCESS, \n");
         sql.append("TM_PERSONNEL_BUM.SUPERVISOR, \n");
@@ -1064,6 +1080,8 @@ public class TrainingManagementDAO extends BaseDAO {
             dto.setWhoModified((String) item[idx]);
             idx++;
             dto.setWorkCenter((String) item[idx]);
+            idx++;
+            dto.setCommentsText((String) item[idx]);
             idx++;
             dto.setBusinessUnit((String) item[idx]);
             idx++;

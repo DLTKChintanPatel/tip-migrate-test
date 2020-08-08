@@ -1,4 +1,4 @@
-// LINT_TAG 633A14842BC16E5510F285A68B9C611914A8BEAE4B17D139487C7566ABD5590E
+// LINT_TAG 318155E56DF446C389779BF3F3238D764409DE98C9AA1B6B983F25BCE5474982
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7990,9 +7990,6 @@ public class ReceivingInspectionService {
                     return false;
                 }
             }
-        }
-        if(!("T".equals(riRecord.getIsSerialized()) || "T".equals(riRecord.getIsLotControlled()))) {
-            return false;
         }
         return true;
     }
