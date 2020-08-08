@@ -1,4 +1,4 @@
-// LINT_TAG 5B8E1B41B2367DC923F8874B9A47F3DF8BB8D6745B9A157A1F93DF47E7C78567
+// LINT_TAG 35011AD1C48E24A4C0FA82AE908A1CCE54065EAEBD6F7C8C29E64636012F524E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -523,44 +523,42 @@ class TmClassController extends TmClassSchedulingController {
         return editorConfig;
     }
 
-    showApplyWarnMessage() {
-        let warningMessage = this.vari[0].APPLY_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_WARN_MESSAGE;
-        return this.messageDialogBoxService
-            .show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
+    applyClicked() {
+        this.showWarningMessage(this.getVariMessage("APPLY_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_WARN_MESSAGE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(res => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.showReasonForRevision();
+                }
+            });
     }
 
     showReasonForRevision() {
-        this.reasonModified = this.vari[0].SYSTEM_UPDATED_FROM_CLASS_SCHEDULING_SCREEN;
+        this.reasonModified = this.getVariMessage("SYSTEM_UPDATED_FROM_CLASS_SCHEDULING_SCREEN");
         angular.element('#reasonForRevisionId').modal('show');
     }
 
     reasonForRevisionOkClick() {
-        this.applyUpdatePersonnelToSkillRelationRecords(this.domain.currentSelectedRecord);
-    }
-
-    applyClicked() {
-        this.showApplyWarnMessage().then(res => {
-            if (res == true) {
-                this.showReasonForRevision();
-            }
-        });
-    }
-
-    applyUpdatePersonnelToSkillRelationRecords(record) {
         let params = {
-            "tmClassScheduleDTO": record,
-            "businessUnit":       this.record.businessUnit,
+            "tmClassScheduleDTO": this.domain.currentSelectedRecord,
+            "businessUnit":       this.domain.currentSelectedRecord.businessUnit,
             "reasonModified":     this.reasonModified
         };
 
         this.tmClassService.applyUpdatePersonnelToSkillRelationRecords(params).then(data => {
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.failedToUpdatePersonnelIdList && data.failedToUpdatePersonnelIdList.length > 0) {
-                let message = this.vari[0].FOLLOWING_PERSONNEL_IDS_NOT_UPDATED;
+                let message = this.getVariMessage("FOLLOWING_PERSONNEL_IDS_NOT_UPDATED");
                 message = message.replace('%1%', this.getFailedPersonnelIds(data.failedToUpdatePersonnelIdList));
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+
+            if (!data.message && data.tmClassScheduleDTO) {
+                let oldIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                this.domain.currentSelectedRecord = data.tmClassScheduleDTO;
+                this.domain.originalGridData[oldIndex] = data.tmClassScheduleDTO;
+                this.domain.currentGridResults[this.domain.currentRecordIndex] = data.tmClassScheduleDTO;
+                this.record = angular.copy(this.domain.currentSelectedRecord);
             }
         });
     }
@@ -594,8 +592,8 @@ class TmClassController extends TmClassSchedulingController {
 
     uncheckAndShowWarningForUpdatePersonnelToSkillRel() {
         this.record.updatePersonnelToSkillRel = 'F';
-        let warnMessage = this.vari[0].MAKING_CHANGES_TO_A_CLASS_WHICH_HAS_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_APPLIED;
-        this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        let warnMessage = this.getVariMessage("MAKING_CHANGES_TO_A_CLASS_WHICH_HAS_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_APPLIED");
+        this.showWarningMessage(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     drilldownInstructorId() {
