@@ -1,4 +1,4 @@
-// LINT_TAG 36C3CBBF454EAB7141992FBF37F204788822E6A1B1DF295F2AFAA83132B73CD5
+// LINT_TAG 55706E00F80875C4F5BF4CE1C3A8B4296F7EC82F0D50D90FCD028DBC32FD615E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4365,6 +4365,7 @@ public class InterfaceToTipQaDataService {
                 }
             }
             if (!isNull(snSetup) && !isNull(stgWorkOrder)) {
+                lotQty = stgWorkOrder.getOrderQty() != null ? stgWorkOrder.getOrderQty() : BigDecimal.ONE;
                 List<GWorkOrderOperationSteps> woOpSteps = workOrderDAO.getOrderedGWorkOrderOperationSteps(
                         stgWorkOrder.getWorkOrder(), null, null, null, businessUnit,
                         buList.size() > 1 ? buList.get(1) : "");
