@@ -1,4 +1,4 @@
-// LINT_TAG E697272AA59CAEA8D42121B492EE3E65D1D1CCF8C1DBB12875AADB6E152A3AB1
+// LINT_TAG A6D419D0AE5F53E74EB5703B3FDF5EADECFAA17D150E69F3591170E0EE0F581B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1695,7 +1695,7 @@ public class NotificationTemplateService {
                     sanitizeString(chRecord.getChSummary()));
             text = text.replace(generateKeyForFields("CH_IDENTIFICATION.WHO_MODIFIED"),
                     sanitizeString(chRecord.getWhoModified()));
-            text = text.replace(generateKeyForFields("CH_IDENTIFICATION.FIRSTNAME_LASTNAME_EMAIL"),
+            text = text.replace(generateKeyForFields("WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"),
                     getLoginIdDetailsString(chRecord.getWhoModified()));
             text = text.replace(generateKeyForFields("CH_IDENTIFICATION.REPORTED_BY_NAME"),
                     sanitizeString(chRecord.getReportedByName()));
