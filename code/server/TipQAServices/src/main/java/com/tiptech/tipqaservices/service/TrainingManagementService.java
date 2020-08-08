@@ -1,4 +1,4 @@
-// LINT_TAG F4FCA45528A718A50F1A5A50799972B80B71AF1E22B29C4F4F637277B50660B6
+// LINT_TAG 7B5B19560DFA73C80FE7D001D7A373C6356602ADB7287762DF1783B9BF9F8184
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -114,8 +114,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.logging.Level;
-import java.util.stream.Collectors;
-
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqadatamodel.util.StringHelper.stringToSQLString;
@@ -646,7 +644,7 @@ public class TrainingManagementService {
                                   "Instructor ID: <INSTRUCTOR ID>\nSkill Level: <SKILL LEVEL>";
                           List<TmPersonnel> personnels = trainingManagementDAO.getTmPersonnelByPersonnelId(tmSetup.getTrainingCoordinatorId());
                           if(personnels != null && personnels.size() > 0) {
-                              toIds = personnels.stream().map(record -> record.getLoginid()).collect(Collectors.toList());
+                              toIds.add(personnels.get(0).getPersonnelId());
                           }
 
                       } else if(sendMinAttnedanceMail) {
@@ -658,15 +656,17 @@ public class TrainingManagementService {
                           TmPersonnel user = tmPersonnelDAO.getTmPersonnelToCheckValidation(result.getPersonnelId(), result.getLoginid());
                           if(user != null) {
                               if("U".equals(tmSetup.getAbsenceNotificationTo())) {
-                                  toIds.add(user.getLoginid());
+                                  toIds.add(user.getPersonnelId());
                               } else if("S".equals(tmSetup.getAbsenceNotificationTo()) || "B".equals(tmSetup.getAbsenceNotificationTo())) {
                                   TmPersonnelBum personnelBum = trainingManagementDAO.getTmPersonalBum(user.getPisn(), req.getBusinessUnit());
                                   if(personnelBum != null && personnelBum.getSupervisor() != null) {
                                       List<TmPersonnel> supervisors = trainingManagementDAO.getTmPersonnelByPersonnelId(personnelBum.getSupervisor());
-                                      toIds.addAll(supervisors.stream().map(record -> record.getLoginid()).collect(Collectors.toList()));
+                                      if(supervisors != null && supervisors.size() > 0) {
+                                          toIds.add(supervisors.get(0).getPersonnelId());
+                                      }
                                   }
                                   if("B".equals(tmSetup.getAbsenceNotificationTo())) {
-                                      toIds.add(user.getLoginid());
+                                      toIds.add(user.getPersonnelId());
                                   }
                               }
                           }
