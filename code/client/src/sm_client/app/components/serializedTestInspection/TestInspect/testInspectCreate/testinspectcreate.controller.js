@@ -1,4 +1,4 @@
-// LINT_TAG F47E6119D619C9686681A59481A575CEDEC9CCA5BF16D1EC1EBD230E5A6427F4
+// LINT_TAG DA1DE3345E15B26FC9E14ED2520B78503273836D90E00F4A7D99B68DE24C75CC
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -684,7 +684,9 @@ class TetsInspectionCreateController extends TestInspectController {
     selectDefectCode() {
         //$log.info("selectDefectCode::dataObject.selectedDefectCode", angular.fromJson(this.dataObject.selectedDefectCode));
         let tempCode = angular.fromJson(this.dataObject.selectedDefectCode);
-        this.dataObject.defectCodeDesc = tempCode.defLongDesc;
+        if (tempCode) {
+            this.dataObject.defectCodeDesc = tempCode.defLongDesc;
+        }
 
         this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
         this.setupRedborders(tempCode);
@@ -1872,7 +1874,9 @@ class TetsInspectionCreateController extends TestInspectController {
                     } else {
                         this.workOrder = data.gWorkOrders;
                         this.dataObject.workOrder = data.gWorkOrders.workOrder;
-                        this.openWorkOrderOperationStepFindForm();
+                        if (!this.dataObject.isSerialOnly) {
+                            this.openWorkOrderOperationStepFindForm();
+                        }
                     }
                 });
         }
