@@ -1,4 +1,4 @@
-// LINT_TAG E595D5CA36B6BE566E8674AA80463946F7B927FEB7A3E739F504B4A89D169508
+// LINT_TAG 159E6CB66EE8F1AB976125F0F020933691E7871B852CBC52CE5D3FC8B428E209
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -574,5 +574,3 @@ public class TrainingManagementController {
         return response;
     }
 }
-
-

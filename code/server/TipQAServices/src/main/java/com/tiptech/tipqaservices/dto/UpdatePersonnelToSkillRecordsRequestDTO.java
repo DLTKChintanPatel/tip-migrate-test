@@ -1,10 +1,10 @@
-// LINT_TAG 80BF6408C49CBD04C2B7F29D05021FD6CFBB134AAF2217F3D23AC1A210F5AD8D
+// LINT_TAG F35DAA46898B91634A8A819B316EB7DDEF06890568CCC6A9A994549B86289933
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
 
-public class UpdatePersonnelToSkillRecordsRequestDTO extends BaseDTO {
+public class UpdatePersonnelToSkillRecordsRequestDTO extends BaseRequestDTO {
 
     private TmClassScheduleDTO tmClassScheduleDTO;
     private String reasonModified;

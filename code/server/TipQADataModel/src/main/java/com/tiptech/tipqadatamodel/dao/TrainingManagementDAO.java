@@ -1,4 +1,4 @@
-// LINT_TAG 83DF80F7B0817D7FECA0BBCFA89ACBF7D870E1FD580701A659E3F636E05F086C
+// LINT_TAG F723F7B1C4DD03054354105F0DCF304E7A31FA0618758588E1C60B8889ECABA9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -1418,6 +1418,13 @@ public class TrainingManagementDAO extends BaseDAO {
         cr.setMaxResults(1);
         TmSetup tmSetup = (TmSetup) cr.uniqueResult();
         return tmSetup;
+    }
+
+    public TmTrainingClass getTmTrainingClassRecord(long trainingClassSn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "trainingClassSn", trainingClassSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(TmTrainingClass.class, conditions);
     }
     
 }
