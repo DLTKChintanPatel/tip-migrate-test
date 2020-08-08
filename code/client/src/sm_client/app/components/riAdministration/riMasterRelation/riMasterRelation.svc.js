@@ -1,4 +1,4 @@
-// LINT_TAG 8C8CD1A5064BAC440563D1C2EB0D97DD3D928F6B04ED6C9EFFDEFE86BF21DABB
+// LINT_TAG F0074340C54AC2965B2FE33B3B594E41576481395F0C13EB1658DB65C2D1D9E9
 'use strict';
 
 class RiMasterRelationService {
@@ -9,6 +9,10 @@ class RiMasterRelationService {
     static factory ( dataService ) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new RiMasterRelationService( dataService );
+    }
+
+    getPartInformationforCurrentBU(params) {
+        return this.dataService.getPartNumberList( params ).then(result => result.data);
     }
 }
 

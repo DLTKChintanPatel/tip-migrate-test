@@ -1,4 +1,4 @@
-// LINT_TAG A8920CE3CE3E0893568997820D8806C3C4C9127503300C6B5C09490138BEB7ED
+// LINT_TAG CD1D91E5DF9EF21DDECA5C277008338E5141755E8F3035FB76DE71831F01D350
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -2080,7 +2080,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
         if ( this.chRecord.chStatus == 'WE' ) {
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
             if (this.chType.reqNcIfValid == "T" && this.chType.usingNcTrace == "T") {
-                this.createNc();
+                this.chData = this.domain.getChData();
+                this.createNc(0);
             } else {
                 super.navigateToPage('chevaluation');
             }
