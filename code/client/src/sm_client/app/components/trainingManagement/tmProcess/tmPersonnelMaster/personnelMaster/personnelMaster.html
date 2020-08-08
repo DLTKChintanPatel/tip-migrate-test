@@ -15,7 +15,7 @@
             </div>
             <div class="col-md-4 col-sm-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.record.whoModified"  readonly name="none" autocomplete="off">
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.record.whoModified"  readonly name="none" autocomplete="off"><span ng-click="vm.showInfoDrilldownFrom(vm.record.whoModified, vm.vari[0].REVISED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" ng-disabled="!vm.record.whoModified" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px;" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
             </div>
         </fieldset>
     </div>
@@ -36,7 +36,8 @@
                 <div class="col-md-2 col-sm-6 has-feedback">
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
-                        <input type="text" maxlength="8" class="form-control" ng-model="vm.record.loginid" ng-change="vm.loginIdValModified()" ng-disabled="vm.isScreenReadOnly()" name="none" autocomplete="off"><span ng-click="!vm.isScreenReadOnly() && vm.openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 45px);top: 20px" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="8" class="form-control" ng-model="vm.record.loginid" ng-change="vm.loginIdValModified()" ng-disabled="vm.isScreenReadOnly()" name="none" autocomplete="off"><span ng-click="!vm.isScreenReadOnly() && vm.openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 58px);top: 20px" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span ng-click="vm.showInfoDrilldownFrom(vm.record.loginid, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" ng-disabled="!vm.record.loginid" style="pointer-events: auto;cursor:pointer;left: calc(100% - 45px); top: 20px" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
                     </div>
                 </div>
             </div>
@@ -205,4 +206,5 @@
 <tipworkcenterfind lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipworkcenterfind"></tipworkcenterfind>
 <tippersonneltypefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippersonneltypefindform"></tippersonneltypefindform>
 <tippersonnelclassfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippersonnelclassfindform"></tippersonnelclassfindform>
+<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipinfodrilldownform>
 

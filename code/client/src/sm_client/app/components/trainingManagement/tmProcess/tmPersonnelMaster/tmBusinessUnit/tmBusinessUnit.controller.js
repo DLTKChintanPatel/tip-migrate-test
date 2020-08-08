@@ -1,4 +1,4 @@
-// LINT_TAG E9D5E628830A148F4F50EE204260007345E8D0AD0D3B83874A62E140A3BA43FF
+// LINT_TAG B2575F0B0DD5CDF979EDD6850B469E45E34522BD7755E6EE05FBDAD413E30EE
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -20,8 +20,8 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = tmpersonnelmasterdomain;
         this.warningMessOkClickAction = null;
-        this.tmBusinessUnitListGridContainer = this.enums.LOCATION_CODE_BIN_LOCATION_GRID_CONTAINER;
-        this.tmBusinessUnitListGenericName = this.enums.LOCATION_CODE_BIN_LOCATION_GENERIC_NAME;
+        this.tmBusinessUnitListGridContainer = this.enums.TM_PERSONNEL_MASTER_BU_GRID_CONTAINER;
+        this.tmBusinessUnitListGenericName = this.enums.TM_PERSONNEL_MASTER_BU_GRID_GENERIC_NAME;
         this.tmBusinessUnitListData = [];
         this.record = {};
         this.findFormLoaded = {};
@@ -55,7 +55,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
             self.tmBusinessUnitListData = angular.copy(self.record.tmpersonnelJobDTO);
             self.convertDate(self.record);
             self.cancelData();
-            this.scope.$apply();
+            self.scope.$apply();
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
@@ -67,7 +67,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.convertDate(self.record);
-            this.scope.$apply();
+            self.scope.$apply();
         } );
 
         $scope.$on( '$stateChangeStart', function ( event ) {
@@ -80,6 +80,22 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
             // a 'transition prevented' error
         } );
         this.loadData();
+    }
+
+    loadWorkShiftData() {
+        let params = {};
+        params.businessUnit = this.userData.businessUnit;
+        params.rStatus = 'A';
+        params.includeChild = false;
+        this.dataService.getWorkShiftsForCodeMaintenance(params).then( result => {
+            let data = result.data;
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                angular.element('#warningMessTmClass').modal('show');
+            } else {
+                this.workShifts = data.workShiftList.map( item => item.workShift);
+            }
+        });
     }
 
     convertDate(record) {
@@ -96,6 +112,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     }
 
     loadData() {
+        this.loadWorkShiftData();
         this.gridcanedit = this.domain.currentSelectedRecord && !this.domain.viewOnly && this.domain.currentSelectedRecord.rstatus == 'A' && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
         this.loadBusinessUnitData();
         this.tmBusinessUnitListGridConfig = this.tmClassSchedulingSetGridConfig( this );
@@ -107,6 +124,9 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         // gridConfig['selection'] = { mode: "multiple" };
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": true,
@@ -114,15 +134,15 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
+        gridConfig.allowColumnReordering = true;
         gridConfig.height = 350;
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
             "editing.allowUpdating": 'vm.gridcanedit'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e);
             let dataGrid = getGridInstance( self.tmBusinessUnitListGridContainer );
             let selectedRows = dataGrid.getSelectedRowsData();
 

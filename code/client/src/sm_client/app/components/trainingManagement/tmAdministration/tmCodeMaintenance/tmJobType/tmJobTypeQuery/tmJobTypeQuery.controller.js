@@ -1,4 +1,4 @@
-// LINT_TAG F7A1DEF645945DD98B9540B59E1A41D10AEDC6C2EE815B1E2B19900A9AB44137
+// LINT_TAG 41164AEF288205A218EEB4D3D0ECCCB83C07BC3F0219B82F0959CA58FB79B6E8
 'use strict';
 import $log from 'hlog';
 import TmJobTypeController from '../tmJobType.controller';
@@ -44,6 +44,9 @@ class TmJobTypeQueryController extends TmJobTypeController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.jobCodeList;
+                    for (let item of this.domain.originalGridData) {
+                        item.dateRevised = new Date(item.dateRevised);
+                    }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

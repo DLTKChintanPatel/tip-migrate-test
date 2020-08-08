@@ -1,4 +1,4 @@
-// LINT_TAG D5F7F0229CD041BB80C2C3C8C45C118B8C4BFBB933A83B00C9D2EE73E5BB50B6
+// LINT_TAG E6990B99165AC67AA311559EFA260210B67284ED80305FDA3805B6EBE0899E4F
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -375,13 +375,15 @@ class TmSchedulingController extends TmClassSchedulingController {
                         repeatCount++;
                     }
                 }
-                if (repeatCount <= 1) {
+                if (repeatCount <= 1 && keyData.personnelId && keyData.personnelId != "") {
                     this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
                     this.saveUpdateClassScheduling(params).then(data => {
                         if (data.message) {
                             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             angular.element("#tmClassSchedulingWarningModal").modal("show");
                             this.tmClassSchedulingListData = this.originalClassSchedulingData;
+                            this.domain.recordEdited = false;
+                            this.domain.saveDataDisable = true;
                         } else {
                             if (this.newRelation) {
                                 this.tmClassSchedulingListData = data.tmClassScheduleDTO[0].tmSchedulingDTO;
@@ -394,8 +396,11 @@ class TmSchedulingController extends TmClassSchedulingController {
                             this.updateHeaderData();
                         }
                     });
-                } else {
+                } else if (repeatCount > 1) {
                     this.warningMessage = this.vari[0].DUPLICATE_PERSONNEL_ID_EXIST;
+                    angular.element("#tmClassSchedulingWarningModal").modal("show");
+                } else if (!keyData.personnelId || keyData.personnelId == "") {
+                    this.warningMessage = this.vari[0].PERSONNEL_ID_CAN_NOT_BE_BLANK;
                     angular.element("#tmClassSchedulingWarningModal").modal("show");
                 }
             });

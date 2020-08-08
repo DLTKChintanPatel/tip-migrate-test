@@ -1,4 +1,4 @@
-// LINT_TAG 549A3F93643665CB8782A69957509343645056F829BD0C1E0DCE5DC41F09DAA7
+// LINT_TAG 449A36A77E8E0715D05181231FAC6537207DC7E9C99903971FB3383F5E847E92
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12652,9 +12652,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.clearGroupManagementInfo();
-            if (!this.$state.current.name.includes("app.shopfloorexecution.sfelist")) {
-                this.$state.go("app.shopfloorexecution.sfelist");
-            }
+            this.$state.go("app.shopfloorexecution.sfelist");
+            this.scope.$broadcast('GROUP_MANAGEMENT_MODAL_CLOSED');
         }
     }
 
@@ -12675,7 +12674,7 @@ class ShopFloorExecutionController extends ComponentController {
             let condSatisfiedOps = this.domain.selectedGroupOperationListRows.filter(row => row.allowGroupOpCompletion === "T" && row.operationStatus != "C");
             disabled = !(condSatisfiedOps && condSatisfiedOps.length > 0);
             if (this.domain.selectedGroupOperationListRows.length == 1) {
-                disabled = disabled || this.domain.selectedGroupOperationListRows[0].availableQuantity > 0;
+                disabled = disabled || this.domain.selectedGroupOperationListRows[0].availableQuantity <= 0;
             }
         }
         return disabled;

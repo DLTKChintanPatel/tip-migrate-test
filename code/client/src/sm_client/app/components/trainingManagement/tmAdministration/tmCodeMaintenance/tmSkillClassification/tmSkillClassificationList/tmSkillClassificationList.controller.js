@@ -1,4 +1,4 @@
-// LINT_TAG 8A358BC84FE012C870E839BC5DB625513D2D8032FBABE870D9AF40D551738591
+// LINT_TAG 68CE1934E5A35C73FDCADA4B2D1E3AA3149ED6585CA1CC2896DFE3A9E8569322
 'use strict';
 import $log from 'hlog';
 import TmSkillClassificationController from '../tmSkillClassification.controller';
@@ -84,8 +84,6 @@ class TmSkillClassificationListController extends TmSkillClassificationControlle
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else if (!filter && !sortOptions) {
-                    self.updateGridRow();
                 }
 
                 self.mapSource.filter(filter ? filter : null);
@@ -101,6 +99,9 @@ class TmSkillClassificationListController extends TmSkillClassificationControlle
                             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
                             self.updateGridRow();
                         });
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.updateGridRow();
                 }
             }
         };

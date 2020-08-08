@@ -1,4 +1,4 @@
-// LINT_TAG 29479E7809B93AA613920E179EF01BA22FEBEF19887CF317112A02767901FDD9
+// LINT_TAG 20106158306AE8E1E98BF847BF7EFB637BBFC3F8A0DBC2A0B34BE01E7E8CA573
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -7,6 +7,7 @@ import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdF
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openPersonnelTypeFindForm } from '../../../../common/personnelTypeFindForm/personnelTypeFindForm.controller';
 import { openPersonnelClassFindForm } from '../../../../common/personnelClassFindForm/personnelClassFindForm.controller';
+import { showInfoDrilldown } from '../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class PersonnelMasterController extends TmPersonnelMasterController {
     constructor ( personnelMasterService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -194,6 +195,17 @@ class PersonnelMasterController extends TmPersonnelMasterController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit":   this.userData.businessUnit,
+                "drilldownType":  type
+            };
+            showInfoDrilldown(this, caption, params);
+        }
     }
 }
 

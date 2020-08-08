@@ -58,9 +58,13 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-5 col-sm-10">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT }}" ng-mouseenter="vm.openHelpInfo('Work_Shift', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_SHIFT}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.record.workShift" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()" name="none" autocomplete="off">
+                    <div class="col-md-4 col-sm-6">
+                        <div>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT }}" ng-mouseenter="vm.openHelpInfo('Work_Shift', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_SHIFT}}</label>
+                        </div>
+                        <div>
+                            <select ng-model="vm.record.workShift" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()" ng-options="x for x in vm.workShifts"></select>
+                        </div>
                     </div>
                 </div>
                 <div class="row">
@@ -76,23 +80,19 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
-                <div class="col-md-2 col-sm-12">
+                <div class="col-md-2 col-sm-4 col-xs-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTRUCTOR}}" ng-mouseenter="vm.openHelpInfo('Instructor', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSTRUCTOR}}</label>
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.instructor" ng-change=" vm.instructorChanged()" ng-disabled="vm.isScreenReadOnly()">
                 </div>
-                <div class="row margin-btn-rows">
-                        <div class="col-sm-3">
-                            <label ng-mouseenter="vm.openHelpInfo('Instructor_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSTRUCTOR_TYPE}}</label>
-                        </div>
-                        <div class="col-sm-9">
-                            <select ng-model="vm.record.instructorType" class="form-control" ng-disabled="vm.record.instructor == 'F'" ng-change="vm.instructorTypeChanged()">
-                                <option value=''></option>
-                                <option value="I">I</option>
-                                <option value="E">E</option>
-                            </select>
-                        </div>
-                    </div> 
-                <div class="col-md-6 col-sm-12 has-feedback">
+                <div class="col-md-4 col-sm-6 col-xs-12  has-feedback" >
+                    <label ng-mouseenter="vm.openHelpInfo('Instructor_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSTRUCTOR_TYPE}}</label>
+                    <select ng-model="vm.record.instructorType" class="form-control" ng-disabled="vm.record.instructor == 'F'" ng-change="vm.instructorTypeChanged()">
+                        <option value=''></option>
+                        <option value="I">I = {{vm.vari[0].INTERNAL}}</option>
+                        <option value="E">E = {{vm.vari[0].EXTERNAL}}</option>
+                    </select>
+                </div> 
+                <div class="col-md-4 col-sm-6 col-xs-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER }}" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
                     <input type="text" maxlength="20" class="form-control" ng-model="vm.record.supplier" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly() || vm.record.instructorType != 'E' ||  vm.record.instructor == 'F'" name="none" autocomplete="off">
                     <span ng-click="!vm.isScreenReadOnly() && vm.record.instructor == 'T' && vm.record.instructorType == 'E' && vm.openSupplierFindForm() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 45px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -122,7 +122,7 @@
                             results="vm.tmBusinessUnitListData" 
                             gridcanedit="vm.gridcanedit"
                             stategenericname="vm.tmBusinessUnitListGenericName"
-                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.tmBusinessUnitListGridConfig]"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.tmBusinessUnitListGridContainer]"
                             lang="vm.vari[0]"
                             securitygroups= "vm.securityGroups"
                             savestate="vm.saveGridConfigOkClick"

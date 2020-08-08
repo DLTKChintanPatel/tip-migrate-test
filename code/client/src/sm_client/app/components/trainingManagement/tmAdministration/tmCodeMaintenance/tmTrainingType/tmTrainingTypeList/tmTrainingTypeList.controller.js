@@ -1,4 +1,4 @@
-// LINT_TAG 6A79B283E3270E175BE17FCD13628E65A17A8E7373C343DBCF53D95ED92BF1BE
+// LINT_TAG 92FED8634AB3108D81BD53F87A93EA906A643C5FFAEF0ED9BB657BE2535FBC2
 'use strict';
 import $log from 'hlog';
 import TmTrainingTypeController from '../tmTrainingType.controller';
@@ -20,6 +20,12 @@ class TmTrainingTypeListController extends TmTrainingTypeController {
 
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs(this);
+
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData,
+            "paginate": false,
+            "pageSize": 8
+        });
 
         let self = this;
 
@@ -49,25 +55,56 @@ class TmTrainingTypeListController extends TmTrainingTypeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e);
             $log.info( 'onContentReady', e );
-            var keys = e.component.getSelectedRowKeys();
+            let dataGrid = e.component;
+            var keys = dataGrid.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
-                    e.component.selectRowsByIndexes( 0 );
+                    dataGrid.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
                 } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
+                    dataGrid.selectRows(self.domain.currentSelectedRecord);
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                }
+            }
+            let filter = dataGrid.getCombinedFilter();
+            let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
+
+            if (self.mapSource) {
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.originalGridData = self.mapSource.store()._array.slice();
+                if (filter || sortOptions) {
+                    self.mapSource.load()
+                        .done(function (items) {
+                            self.domain.deselectAll = true;
+                            dataGrid.deselectAll();
+                            self.domain.originalGridData = items;
+
+                            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
+                            if (self.domain.currentRecordIndex < 0) {
+                                self.domain.currentRecordIndex = 0;
+                            }
+                            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.currentRecordIndex];
+                            self.updateGridRow();
+                            self.domain.deselectAll = false;
+                        });
                 }
             }
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            if (!this.domain.deselectAll) {
+                superOnRowScroll(e);
+                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
+                self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            }
+            this.domain.deselectAll = false;
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

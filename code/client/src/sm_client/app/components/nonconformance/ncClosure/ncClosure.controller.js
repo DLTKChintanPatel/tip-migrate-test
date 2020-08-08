@@ -24,6 +24,7 @@ class ncClosureController extends NonconformanceController {
         this.assignGridContainer = 'assignGridContainer';
         this.loginIdContainer = 'loginIdContainer';
         this.currentNumber = $stateParams.currentNumber;
+        this.validationMessageFromTaskPlan = $stateParams.validationMessage;
         this.serialAssignGridData = [];
         this.location = $location;
         this.scope = {};
@@ -149,6 +150,11 @@ class ncClosureController extends NonconformanceController {
         if (this.domain.failedLinkedRecMessage) {
             this.handleValidationErrors(this.domain.failedLinkedRecMessage);
             this.domain.failedLinkedRecMessage = "";
+        }
+
+        if (this.validationMessageFromTaskPlan != null) {
+            this.warningMessage = this.getVariMessage(this.validationMessageFromTaskPlan);
+            angular.element('#warningMessNcClose').modal('show');
         }
     }
 
