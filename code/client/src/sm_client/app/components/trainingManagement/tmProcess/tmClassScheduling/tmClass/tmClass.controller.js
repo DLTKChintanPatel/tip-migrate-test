@@ -1,6 +1,7 @@
-// LINT_TAG B0DA03192F4C327F6E2610EEE4848601DF5BDB4AB24698A9DDCF85B89E8C9D52
+// LINT_TAG 35011AD1C48E24A4C0FA82AE908A1CCE54065EAEBD6F7C8C29E64636012F524E
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openSkillLevelFindForm } from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
@@ -279,6 +280,11 @@ class TmClassController extends TmClassSchedulingController {
     }
 
     valChanged () {
+        if (!this.isNullOrEmpty(this.record.dateCompleted)
+            && this.record.updatePersonnelToSkillRel == 'T'
+            && this.domain.saveDataDisable) {
+            this.uncheckAndShowWarningForUpdatePersonnelToSkillRel();
+        }
         this.domain.recordIsEdited();
     }
 
@@ -515,6 +521,79 @@ class TmClassController extends TmClassSchedulingController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    applyClicked() {
+        this.showWarningMessage(this.getVariMessage("APPLY_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_WARN_MESSAGE"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(res => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.showReasonForRevision();
+                }
+            });
+    }
+
+    showReasonForRevision() {
+        this.reasonModified = this.getVariMessage("SYSTEM_UPDATED_FROM_CLASS_SCHEDULING_SCREEN");
+        angular.element('#reasonForRevisionId').modal('show');
+    }
+
+    reasonForRevisionOkClick() {
+        let params = {
+            "tmClassScheduleDTO": this.domain.currentSelectedRecord,
+            "businessUnit":       this.domain.currentSelectedRecord.businessUnit,
+            "reasonModified":     this.reasonModified
+        };
+
+        this.tmClassService.applyUpdatePersonnelToSkillRelationRecords(params).then(data => {
+            if (data.message) {
+                this.showWarningMessage(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.failedToUpdatePersonnelIdList && data.failedToUpdatePersonnelIdList.length > 0) {
+                let message = this.getVariMessage("FOLLOWING_PERSONNEL_IDS_NOT_UPDATED");
+                message = message.replace('%1%', this.getFailedPersonnelIds(data.failedToUpdatePersonnelIdList));
+                this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+
+            if (!data.message && data.tmClassScheduleDTO) {
+                let oldIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                this.domain.currentSelectedRecord = data.tmClassScheduleDTO;
+                this.domain.originalGridData[oldIndex] = data.tmClassScheduleDTO;
+                this.domain.currentGridResults[this.domain.currentRecordIndex] = data.tmClassScheduleDTO;
+                this.record = angular.copy(this.domain.currentSelectedRecord);
+            }
+        });
+    }
+
+    getFailedPersonnelIds(personnelIdList) {
+        let failedPersonnelIds  = '' + personnelIdList[0];
+        for (let i = 1; i < personnelIdList.length; i++) {
+            failedPersonnelIds += (', ' + personnelIdList[i]);
+        }
+        return failedPersonnelIds;
+    }
+
+    isApplyButtonDisable() {
+        return (this.isScreenReadOnly()
+            || this.record.updatePersonnelToSkillRel == 'F'
+            || !this.domain.saveDataDisable
+            || this.record.testingReq == 'F'
+            || this.record.classesReq == 'F'
+        );
+    }
+
+    isUpdatePersonnelToSkillRelDisable() {
+        let personnelToSkillRelScreenAccess = lodash.get(this.userData, 'menuAccessMap.TMfrmGEmpToInspSkills571');
+        return (this.isScreenReadOnly()
+            || this.isNullOrEmpty(personnelToSkillRelScreenAccess)
+            || personnelToSkillRelScreenAccess.accessType != 'E'
+            || this.record.testingReq == 'F'
+            || this.record.classesReq == 'F'
+        );
+    }
+
+    uncheckAndShowWarningForUpdatePersonnelToSkillRel() {
+        this.record.updatePersonnelToSkillRel = 'F';
+        let warnMessage = this.getVariMessage("MAKING_CHANGES_TO_A_CLASS_WHICH_HAS_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_APPLIED");
+        this.showWarningMessage(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     drilldownInstructorId() {
