@@ -320,9 +320,6 @@
                     <name>dbupdater</name>
                     <platforms>all</platforms>
                     <actionList>
-                        <clearWindowsACL>
-                            <files>${installdir}/dbupdater/*</files>
-                        </clearWindowsACL>
                         <setWindowsACL>
                             <action>allow</action>
                             <files>${installdir}/*;${installdir}/dbupdater/*</files>
@@ -339,9 +336,6 @@
                     <name>sqlviewutilty</name>
                     <platforms>all</platforms>
                     <actionList>
-                        <clearWindowsACL>
-                            <files>${installdir}/sqlviewutilty/*</files>
-                        </clearWindowsACL>
                         <setWindowsACL>
                             <action>allow</action>
                             <files>${installdir}/*;${installdir}/sqlviewutilty/*</files>
@@ -355,9 +349,6 @@
                     <name>cleandbtool</name>
                     <platforms>all</platforms>
                     <actionList>
-                        <clearWindowsACL>
-                            <files>${installdir}/cleandbtool/*</files>
-                        </clearWindowsACL>
                         <setWindowsACL>
                             <action>allow</action>
                             <files>${installdir}/*;${installdir}/cleandbtool/*</files>
@@ -374,9 +365,6 @@
                     <name>domainXmlFiles</name>
                     <platforms>all</platforms>
                     <actionList>
-                        <clearWindowsACL>
-                            <files>${installdir}/domainXmlFiles/*</files>
-                        </clearWindowsACL>
                         <setWindowsACL>
                             <action>allow</action>
                             <files>${installdir}/*;${installdir}/domainXmlFiles/*</files>
@@ -390,9 +378,6 @@
                     <name>TipQAWeb</name>
                     <platforms>all</platforms>
                     <actionList>
-                        <clearWindowsACL>
-                            <files>${installdir}/TipQAWeb/*</files>
-                        </clearWindowsACL>
                         <setWindowsACL>
                             <action>allow</action>
                             <files>${installdir}/*;${installdir}/TipQAWeb/*</files>
