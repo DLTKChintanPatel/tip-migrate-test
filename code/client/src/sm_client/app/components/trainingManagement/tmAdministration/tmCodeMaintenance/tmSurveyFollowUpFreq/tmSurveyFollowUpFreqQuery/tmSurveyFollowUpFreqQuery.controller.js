@@ -1,4 +1,4 @@
-// LINT_TAG 77E46973FA650237EE3367CD711364488BC91A4828F0E76951597DDBE8F15796
+// LINT_TAG C718F9809E6E87B688C92C6631F76DB2D9063CA5450CC9A883B24417F0EE43B5
 'use strict';
 import $log from 'hlog';
 import TmSurveyFollowUpFreqController from '../tmSurveyFollowUpFreq.controller';
@@ -44,6 +44,9 @@ class TmSurveyFollowUpFreqQueryController extends TmSurveyFollowUpFreqController
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.surveyFollowUpList;
+                    for (let item of this.domain.originalGridData) {
+                        item.dateRevised = new Date(item.dateRevised);
+                    }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

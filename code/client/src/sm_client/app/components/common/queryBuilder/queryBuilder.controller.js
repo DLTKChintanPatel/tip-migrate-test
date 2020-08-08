@@ -1,4 +1,4 @@
-// LINT_TAG 27DC06617544FAAD7540318690A3F4821DC33C0F6852CF15CB9206DDDA89B497
+// LINT_TAG 1D8965271792D90536BAEE3BCA03AA40E020981A8DF6E73B22930B151DEFB73E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -234,6 +234,9 @@ class QueryBuilderController extends ComponentController {
             // reset to initial choice
             this.qbContext.addCol.gtTypeStockroom.gtType = this.qbContext.ctx.userData.gtData.gtype;
             this.qbContext.addCol.gtTypeStockroom.stockroom = this.qbContext.ctx.userData.gtData.stockRoom;
+        }
+        if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol.active) {
+            this.qbContext.addCol.active.val = true;
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 81A2D05673101B2B80ED35A5ADD15DCF35BE051C30851CC3787E74CF29D76664
+// LINT_TAG 8E504A29A1ECC0C2CA08BF51E091B8A9E0A7CCA5494822505C1FAE8284278EC1
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -30,13 +30,23 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         this.firstLoad = true;
         this.multipleSelection = false;
 
+        if (!this.domain.addCol) {
+            this.domain.addCol = {};
+
+            this.domain.addCol.active = {
+                "display": 'ACTIVE',
+                "val":     true
+            };
+        }
+
         this.queryArg = {
             "queryType":    'TM_PTS',
             "accessName":   '',
             "useDefault":   true,
             "loadFunction": this.performQuery,
             "autoLoad":     true,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.domain.addCol
         };
 
         var self = this;

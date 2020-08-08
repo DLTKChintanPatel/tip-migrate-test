@@ -1,4 +1,4 @@
-// LINT_TAG 76DA738A1843325BE21C53BFE102B0D05C5C41D9BABFAA0B0C1CE480E2455667
+// LINT_TAG 5B8E1B41B2367DC923F8874B9A47F3DF8BB8D6745B9A157A1F93DF47E7C78567
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,6 +7,7 @@ import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdF
 import { openSkillLevelFindForm } from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { openCourseTemplateFindForm } from '../../../../common/courseTemplateFindForm/courseTemplateFindForm.controller';
 import { openPersonnelIdFindForm } from '../../../../common/personnelIdFindForm/personnelIdFindForm.controller';
+import { showInfoDrilldown } from '../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class TmClassController extends TmClassSchedulingController {
     constructor ( tmClassService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
@@ -595,6 +596,25 @@ class TmClassController extends TmClassSchedulingController {
         this.record.updatePersonnelToSkillRel = 'F';
         let warnMessage = this.vari[0].MAKING_CHANGES_TO_A_CLASS_WHICH_HAS_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_APPLIED;
         this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+
+    drilldownInstructorId() {
+        this.showInfoDrilldownFrom(this.record.instructorId, this.vari[0].INSTRUCTOR_ID, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  "",
+                "drilldownValue2": fieldData,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
     }
 }
 

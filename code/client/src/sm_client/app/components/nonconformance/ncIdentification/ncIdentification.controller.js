@@ -1,4 +1,4 @@
-// LINT_TAG B245618DA524CD8D6269AD622CD4C0FCA7C2DA30936270BC94DD6DB90AC4BBA8
+// LINT_TAG 17D7FEE85EE7347427AC04B614CF7343DF78AAA98CDAB3C47ED4EAF15785B39C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5213,8 +5213,8 @@ class NcIdentificationController extends NonconformanceController {
             findFormParams.factory = this.ncRecord.ncFactoryCode;
             findFormParams.workOrder = this.ncRecord.workOrder;
             findFormParams.filterOpcodeFindForm = this.ncType.filterOpcodeFindForm;
-            angular.element('#OperationFind').modal('show');
             openOperationFindForm(this, findFormParams);
+            angular.element('#OperationFind').modal('show');
         }, 0);
     }
 

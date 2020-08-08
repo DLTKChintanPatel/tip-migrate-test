@@ -1,4 +1,4 @@
-// LINT_TAG B340C51C180FAB1359C00B8FA97EE4BA7540F363FC9A93C170EAE97953F9122
+// LINT_TAG CA407D208A6C7969255996DA9807683AD0FBE60C81072EE9D161DF3FC8A5B607
 'use strict';
 import $log from 'hlog';
 import TmTrainingMethodController from '../tmTrainingMethod.controller';
@@ -84,8 +84,6 @@ class TmTrainingMethodListController extends TmTrainingMethodController {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else if (!filter && !sortOptions) {
-                    self.updateGridRow();
                 }
 
                 self.mapSource.filter(filter ? filter : null);
@@ -101,6 +99,9 @@ class TmTrainingMethodListController extends TmTrainingMethodController {
                             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
                             self.updateGridRow();
                         });
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.updateGridRow();
                 }
             }
         };

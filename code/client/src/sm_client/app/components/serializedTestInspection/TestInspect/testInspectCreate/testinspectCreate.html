@@ -93,7 +93,7 @@
                             <div class="has-feedback">
                                 <label style="display: block">{{vm.vari[0].OPERATION_CODE}}</label>
                                 <input type="text" id="operationCode" class="form-control" ng-model="vm.dataObject.operationCode" ng-disabled="vm.inspectionViewOnly || vm.dataObject.snSetup.lockOpcodeOnFailChain == 'T'" ng-blur="vm.operationCodeBlurred()" name="none" autocomplete="off">
-                                <span ng-click="vm.openWorkOrderOperationStepFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                <span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                       class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
@@ -833,4 +833,5 @@
 <tipworkorderfindform lang="vm.lang" pagescope="vm"></tipworkorderfindform>
 <tipworkorderoperationstepsfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderoperationstepsfindform>
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
 

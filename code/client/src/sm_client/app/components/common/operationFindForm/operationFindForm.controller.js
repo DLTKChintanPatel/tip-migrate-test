@@ -1,4 +1,4 @@
-// LINT_TAG 752FF8AAF24771B1BB4012DB3DF911552488C6442FB03AA6C27AACE29E97BE6C
+// LINT_TAG 3FAEFDD769C89EAD6C16B07D7D9218103A2F3B6F80FAA5C82EC1128CF6200C6C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -23,6 +23,7 @@ class OperationFindFormController extends ComponentController {
         this.methodTypes = [];
         this.setupDone = false;
         this.isOKDisabled = true;
+        this.disableAllAppliesToFields = false;
         this.vari = this.dataService.returnLanguage();
         ffo = this;
         this.initialize();
@@ -112,6 +113,7 @@ class OperationFindFormController extends ComponentController {
         this.findForm.opControlManufacturing = undefined;
         this.findForm.opControlOsp = undefined;
         this.fixedPlanNumber = lookupParams.fixedPlanNumber;
+        this.disableAllAppliesToFields = lookupParams.disableAllAppliesToFields && lookupParams.disableAllAppliesToFields == "T" ? true : false;
     }
 
     findOperation () {
@@ -212,37 +214,43 @@ class OperationFindFormController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'operationCode',
                 "dataType":  'string',
-                "caption":   lang.OPERATION_CODE
+                "caption":   lang.OPERATION_CODE,
+                "minWidth":  '100'
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationDesc',
                 "dataType":  'string',
-                "caption":   lang.DESCRIPTION
+                "caption":   lang.DESCRIPTION,
+                "minWidth":  '100'
             },
             {
                 "alignment": 'center',
                 "dataField": 'planNumber',
                 "dataType":  'number',
-                "caption":   lang.PLAN_NUMBER
+                "caption":   lang.PLAN_NUMBER,
+                "minWidth":  '100'
             },
             {
                 "alignment": 'center',
                 "dataField": 'planRevision',
                 "dataType":  'number',
-                "caption":   lang.PLAN_REVISION
+                "caption":   lang.PLAN_REVISION,
+                "minWidth":  '100'
             },
             {
                 "alignment": 'center',
                 "dataField": 'altOperation',
                 "dataType":  'string',
-                "caption":   lang.ALTERNATE
+                "caption":   lang.ALTERNATE,
+                "minWidth":  '100'
             },
             {
                 "alignment": 'center',
                 "dataField": 'launchExternalType',
                 "dataType":  'string',
-                "caption":   lang.OPERATION_METHOD
+                "caption":   lang.OPERATION_METHOD,
+                "minWidth":  '100'
             },
             {
                 "alignment":          'center',
@@ -253,6 +261,7 @@ class OperationFindFormController extends ComponentController {
                     let cellvalue = (data.commonOperation == 'T' || data.commonOperation == true) ? true : false;
                     return cellvalue;
                 },
+                "minWidth": '100'
             },
             {
                 "alignment":          'center',
@@ -263,6 +272,7 @@ class OperationFindFormController extends ComponentController {
                     let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
                     return cellvalue;
                 },
+                "minWidth": '100'
             },
             {
                 "alignment":          'center',
@@ -273,6 +283,7 @@ class OperationFindFormController extends ComponentController {
                     let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
                     return cellvalue;
                 },
+                "minWidth": '100'
             },
             {
                 "alignment":          'center',
@@ -283,6 +294,7 @@ class OperationFindFormController extends ComponentController {
                     let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
                     return cellvalue;
                 },
+                "minWidth": '100'
             },
             {
                 "alignment":          'center',
@@ -293,6 +305,7 @@ class OperationFindFormController extends ComponentController {
                     let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
                     return cellvalue;
                 },
+                "minWidth": '100'
             },
             {
                 "alignment":          'center',
@@ -303,16 +316,18 @@ class OperationFindFormController extends ComponentController {
                     let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
                     return cellvalue;
                 },
+                "minWidth": '100'
             },
             {
                 "alignment":          'center',
                 "dataField":          'appliesToRouting',
-                "caption":            lang.APPLIES_TO_SN,
+                "caption":            lang.APPLIES_TO_SERIALIZED_TEST_INSPECTION,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToRouting == 'T' || data.appliesToRouting == true) ? true : false;
                     return cellvalue;
                 },
+                "minWidth": '100'
             },
             {
                 "alignment":          'center',
@@ -323,16 +338,18 @@ class OperationFindFormController extends ComponentController {
                     let cellvalue = (data.appliesToTc == 'T' || data.appliesToTc == true) ? true : false;
                     return cellvalue;
                 },
+                "minWidth": '100'
             },
             {
                 "alignment":          'center',
                 "dataField":          'appliesToNc',
-                "caption":            lang.APPLIES_TO_NC,
+                "caption":            lang.APPLIES_TO_NC_IDENTIFICATION,
                 "dataType":           'boolean',
                 "calculateCellValue": function (data) {
                     let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
                     return cellvalue;
                 },
+                "minWidth": '100'
             },
             {
                 "alignment":          'center',
@@ -343,6 +360,7 @@ class OperationFindFormController extends ComponentController {
                     let cellvalue = (data.appliesToMfgPlan == 'T' || data.appliesToMfgPlan == true) ? true : false;
                     return cellvalue;
                 },
+                "minWidth": '100'
             },
             {
                 "alignment":          'center',
@@ -353,6 +371,7 @@ class OperationFindFormController extends ComponentController {
                     let cellvalue = (data.useAsDevhistRec == 'T' || data.useAsDevhistRec == true) ? true : false;
                     return cellvalue;
                 },
+                "minWidth": '100'
             }
         ];
         return columns;

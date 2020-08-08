@@ -3,9 +3,9 @@
         <div class="col-md-4 col-sm-4">
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</label>
             <hr class="sqm-hr">
-            <div class="equal-margin">
+            <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.operationCode" maxlength="15" capitalize="true" name="none" autocomplete="off">
+                <input type="text" class="form-control uppercase" ng-model="vm.operationCode" maxlength="15" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
@@ -112,6 +112,9 @@
 
 <!-- Route Code Level model -->
 <tiproutecodefindform lang='vm.vari[0]' pagescope='vm'></tiproutecodefindform>
+
+<!-- Operation Code -->
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
 
 <!-- Warning Modal -->
 <div class="modal" id="operationCodeQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

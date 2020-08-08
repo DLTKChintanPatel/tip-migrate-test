@@ -1,4 +1,4 @@
-// LINT_TAG 85CA1079AF8E31DA0C76F46687FEDFBFF7504CD7192EF0BE92BFA12DFDF7AC5F
+// LINT_TAG 32114B98B3F6F40A9593DE0ADBE8C27450581C69219F0B5D1C04D6635662AF1C
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -754,7 +754,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "ngBlurEventName":         "projectChanged"
             },
             {
                 "id":                      "returnAuthNumber",
@@ -2078,7 +2079,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
         $log.info ( 'changeState from ' + this.chRecord.chStatus );
         if ( this.chRecord.chStatus == 'WE' ) {
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
-            super.navigateToPage( 'chevaluation' );
+            if (this.chType.reqNcIfValid == "T" && this.chType.usingNcTrace == "T") {
+                this.createNc();
+            } else {
+                super.navigateToPage('chevaluation');
+            }
         } else if ( this.chRecord.chStatus == 'WCA' ) {
             // this.$state.go('app.complainthandling.chcausecorrectiveaction');
             super.navigateToPage( 'chcausecorrectiveaction' );
@@ -3581,6 +3586,36 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    projectChanged() {
+        if (!this.projectList) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getProjectList(params).then(data => {
+                data = data.data;
+                if (data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                }  else {
+                    this.projectList = data.projectList;
+                    this.updateProjectAssociatedFields();
+                }
+            });
+        } else {
+            this.updateProjectAssociatedFields();
+        }
+    }
+
+    updateProjectAssociatedFields() {
+        let index = this.projectList.findIndex(row => row.project == this.chProductComplaint.product.project);
+        if (index != -1) {
+            this.chProductComplaint.product.contract = this.projectList[index].contract;
+            this.chProductComplaint.product.priorityRating = this.projectList[index].priorityRating;
+        } else {
+            this.chProductComplaint.product.contract = null;
+            this.chProductComplaint.product.priorityRating = null;
+        }
     }
 }
 

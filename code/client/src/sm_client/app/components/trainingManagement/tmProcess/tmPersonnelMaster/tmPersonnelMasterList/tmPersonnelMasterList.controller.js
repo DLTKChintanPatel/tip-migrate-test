@@ -1,4 +1,4 @@
-// LINT_TAG 8805DF76EC66D7CF7ED7E8E712C8098EEF1E19CD627D250E29B822D2A2862926
+// LINT_TAG F4E65596CBD03987589F26994520BA505CF70BD4BE585ECCA7D8866096159226
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -34,7 +34,8 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             "useDefault":   true,
             "loadFunction": this.queryData,
             "autoLoad":     true,
-            "ctx":          this
+            "ctx":          this,
+            "addCol":       this.domain.addCol
         };
 
         this.tmPersonnelMasterListGridData = [];
@@ -79,9 +80,12 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         gridConfig.editing = {
             "mode": 'row'
         };
-        gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        gridConfig.scrolling = {
+            "mode": "standard"
+        };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e);
             $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
@@ -94,10 +98,8 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                } else if (self.domain.currentSelectedRecord) {
+                    this.updateGridRow();
                 }
 
                 if (self.mapSource) {
@@ -117,10 +119,12 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             }
             $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
+        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
+            superOnRowScroll(e);
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+            self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -128,7 +132,8 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                 self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                this.updateGridRow();
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -144,7 +149,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             this.domain.qfQuery = angular.copy(params);
         }
         //let params = angular.copy(this.domain.queryData);
-        params.rStatus =  this.domain.active == true ? "A" : "I";
+        params.rStatus =  this.domain.addCol.showLine.val == true ? "A" : "I";
         this.domain.lastQuery = params;
         $log.info(`listPersonnelMaster start: ${new Date().getTime() - this.domain.startMs}`);
         this.domain.lastQuery = params;
