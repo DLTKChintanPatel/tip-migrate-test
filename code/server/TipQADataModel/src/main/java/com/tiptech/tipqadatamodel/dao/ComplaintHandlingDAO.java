@@ -1,4 +1,4 @@
-// LINT_TAG 749C7624D04A4E63C2D60AF3E825555BF057F3421DA3EC0535FEB1600CCB06A1
+// LINT_TAG 432CEAA89806850E681BC427AF36501E736D15BDFF9043E3AF36ABC753A7FBFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3038,10 +3038,10 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public List<ChParetoReportResultDTO> getChParetoResult(ChListingReportRequestDTO request, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(prepareChParetoResultSql(request.getGroupBy()).toString());
+        NativeQuery query = session.createNativeQuery(prepareChParetoResultSql(request).toString());
 
-        query.setParameter("busUnit", request.getBusinessUnit());
-        query.setParameterList("busUnitList", businessUnitList);
+        query.setParameter("businessUnit", request.getBusinessUnit());
+        query.setParameterList("businessUnitList", businessUnitList);
         query.setParameterList("chTypeList", request.getChTypeList());
 
         if (request.getDateFrom() != null) {
@@ -3079,18 +3079,57 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return resultList;
     }
 
-    public StringBuilder prepareChParetoResultSql(String groupBy) {
+    public StringBuilder prepareChParetoResultSql(ChListingReportRequestDTO request) {
         StringBuilder sb = new StringBuilder(2048);
-
-        switch(groupBy) {
-            //TODO prepare sql for all possible groupby options
+        StringBuilder order = new StringBuilder(1024);
+        StringBuilder group = new StringBuilder(1024);
+        switch(request.getGroupBy()) {
             case "partNumber":
-            break;
+                sb.append("SELECT CH_PRODUCT.PART_NUMBER, G_ITEM_MASTER.PART_DESC, " +
+                        "CH_IDENTIFICATION.BUSINESS_UNIT, count(*) as CHSNCount FROM " +
+                        "CH_IDENTIFICATION LEFT JOIN CH_PRODUCT ON " +
+                        "(CH_IDENTIFICATION.CHSN=CH_PRODUCT.CHSN) " +
+                        "AND " +
+                        "(CH_IDENTIFICATION.BUSINESS_UNIT=CH_PRODUCT.BUSINESS_UNIT) " +
+                        "LEFT JOIN G_ITEM_MASTER ON " +
+                        "(CH_PRODUCT.PART_NUMBER=G_ITEM_MASTER.PART_NUMBER) " +
+                        "AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))");
+                group.append(" GROUP BY CH_PRODUCT.PART_NUMBER, G_ITEM_MASTER.PART_DESC, ");
+                group.append(" CH_IDENTIFICATION.BUSINESS_UNIT ");
+                order.append(" ORDER BY CHSNCount DESC, CH_PRODUCT.PART_NUMBER ");
+                break;
             default:
                 break;
         }
+        sb.append(" WHERE 1 =1 ");
+        if (request.getDateFrom() != null) {
+            sb.append("AND ((CH_IDENTIFICATION.CH_DATE_CREAT >= :dateFrom ) ");
+        }
+        if (request.getDateTo() != null) {
+            sb.append(" AND (CH_IDENTIFICATION.CH_DATE_CREAT < :dateTo) ) ");
+        }
+        if(StringUtils.isNotEmpty(request.getChnumber())) {
+            sb.append("AND (CH_IDENTIFICATION.CHNUMBER = :chnumber) ");
+        }
+        if (StringUtils.isNotEmpty(request.getPartNumber())) {
+            sb.append(" AND (CH_PRODUCT.PART_NUMBER = :partNumber) ");
+        }
+        if (StringUtils.isNotEmpty(request.getAssignedTo())) {
+            sb.append(" AND (CH_IDENTIFICATION.CH_WHO_RESP = :assignedTo) ");
+        }
+        if(StringUtils.isNotEmpty(request.getDepartment())) {
+            sb.append(" AND (CH_IDENTIFICATION.CH_DEPT_RESP = :assigneeDept) ");
+        }
+        if(StringUtils.isNotEmpty(request.getCustomer())) {
+            sb.append("AND (CH_IDENTIFICATION.CUSTOMER_NUMBER = :customer) ");
+        }
 
-
+        sb.append(" AND (CH_IDENTIFICATION.BUSINESS_UNIT = :businessUnit) ");
+        sb.append(" AND (CH_IDENTIFICATION.CH_TYPE in( :chTypeList) )");
+        if (request.getStatusList() != null && !request.getStatusList().isEmpty()) {
+            sb.append(" AND (CH_IDENTIFICATION.CH_STATUS in ( :chStatusList )) ");
+        }
+        sb.append(group).append(order);
         return sb;
     }
 }

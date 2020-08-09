@@ -1,7 +1,6 @@
-// LINT_TAG EF8CD0AEAA34C4660A6018E261D575CB137EC0809E0326D7B139D4DD0919D156
+// LINT_TAG 74DFFD8DFE082AFF61822D81141AC99BA72EF8C8BF0C35D7663149179B26E107
 package com.tiptech.tipqadatamodel.dto;
 
-import java.math.BigDecimal;
 
 public class ChParetoReportResultDTO {
     private Long count;
@@ -10,12 +9,12 @@ public class ChParetoReportResultDTO {
 
     public ChParetoReportResultDTO(Object[] item) {
         int index = 0;
-        this.count = item[index] != null ? ((BigDecimal) item[index]).longValue() : null;
-        index++;
         this.groupValue = (String) item[index++];
-        if(item.length > index) {
+        if(item.length > 2) {
             this.groupDesc = (String) item[index++];
         }
+        index++; //ignore businessunit
+        this.count = item[index] != null ? Long.valueOf(String.valueOf(item[index])) : null;
     }
 
     public Long getCount() {

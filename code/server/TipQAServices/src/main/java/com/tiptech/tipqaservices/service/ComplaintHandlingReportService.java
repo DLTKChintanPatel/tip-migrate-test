@@ -1,4 +1,4 @@
-// LINT_TAG 993D49DC3BC5DEDC87C88CE5AF0E7429F874E4C774961254F332653C38A63DEA
+// LINT_TAG E1D4E70508E1CD1B7B101028FC7710E7F1B5D9486E57078CC64007FC2DB91C7C
 package com.tiptech.tipqaservices.service;
 
 
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListingResultDTO;
+import com.tiptech.tipqadatamodel.dto.ChParetoReportResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessListResultDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.ChProductDTO;
@@ -62,7 +63,6 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
 import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
 import net.sf.jasperreports.engine.JREmptyDataSource;
-import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -87,6 +87,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
 import java.sql.SQLException;
+import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -1502,17 +1503,53 @@ public class ComplaintHandlingReportService {
         return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
     }
 
-    private ReportResponseDTO fillChParetoReport(String compiledReportFilePath, ChListingReportRequestDTO request) throws JRException {
+    private ReportResponseDTO fillChParetoReport(String compiledReportFilePath, ChListingReportRequestDTO request) throws Exception {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        businessUnitList.add(""); //Bypass lint
-        //TODO modify complaintHandlingDAO.getChParetoResult(request, businessUnitList) to get results
+        Map<String, String> columnHeaderValues = getColumnHeadersForChPareto(request.getGroupBy());
+
+        String sql = complaintHandlingDAO.prepareChParetoResultSql(request).toString();
+        List<ChParetoReportResultDTO> chParetoData = complaintHandlingDAO.getChParetoResult(request, businessUnitList);
+        JRBeanCollectionDataSource chParetoGroupDataSource = new JRBeanCollectionDataSource(chParetoData);
+
+        Map params = new HashMap();
+        String dateRange = formatStringForReport(request.getDateFrom(), request.getDateTo());
+        params.put("reportHeader", "CH Pareto");
+        params.put("dateRange", dateRange);
+        params.put("groupByName", columnHeaderValues.get("columnHeader2"));
+        params.put("columnHeader1", columnHeaderValues.get("columnHeader1"));
+        params.put("columnHeader2", columnHeaderValues.get("columnHeader2"));
+        params.put("columnHeader3", columnHeaderValues.getOrDefault("columnHeader3", null));
+        params.put("sqlQuery", sql);
+        params.put("showSql", request.isShowSql());
+        params.put("chParetoGroupDataSource", chParetoGroupDataSource);
 
         long start = System.currentTimeMillis();
-        Map params = new HashMap();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, new JREmptyDataSource());
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "ChPareto.pdf");
         return response;
     }
+
+    private Map<String, String> getColumnHeadersForChPareto(String groupBy) {
+        Map<String, String> columnHeaders = new HashMap<>();
+        columnHeaders.put("columnHeader1", "Complaint Count");
+        switch (groupBy) {
+            case "partNumber":
+                columnHeaders.put("columnHeader2", "Part Number");
+                columnHeaders.put("columnHeader3", "Description");
+                break;
+            default:
+                break;
+        }
+        return columnHeaders;
+    }
+
+    private String formatStringForReport(Date dateFrom, Date dateTo) {
+        DateFormat dateFormat = new SimpleDateFormat("MM/dd/yyyy");
+        String dateToString = dateFormat.format(dateFrom);
+        String dateFromString = dateFormat.format(dateTo);
+        return dateToString + " TO " + dateFromString;
+    }
+
 }
