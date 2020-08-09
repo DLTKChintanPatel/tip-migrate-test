@@ -1,4 +1,4 @@
-// LINT_TAG 1614310053F7B3A986E62ABA82CB7D7B7C71B81A3D3595C02B6309705C673B67
+// LINT_TAG 2BF05E18657A22582237478E66FAD1D6C73BCEA7760BB5FC47E726B348627127
 'use strict';
 import $log from 'hlog';
 
@@ -29,6 +29,7 @@ class RiSpecificCriteriaDomain {
         this.isFromSfeWorkIns = false;
 
         this.queryObject = {};
+        this.siteCodeList = [];
     }
 
     clear () {
