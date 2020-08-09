@@ -1,4 +1,4 @@
-// LINT_TAG 55706E00F80875C4F5BF4CE1C3A8B4296F7EC82F0D50D90FCD028DBC32FD615E
+// LINT_TAG 67DD94206DDE416F05442C2F2212AB4802569B75B497D43B6DCF11BDDFADFBE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6478,10 +6478,8 @@ public class InterfaceToTipQaDataService {
                 riRecord.setPartFamily(dfltKeyValue);
             }
         }
-        if("T".equals(riSetup.getIgnorePartRev())) {
-            if (isNullorEmpty(riRecord.getPartRevision())) {
-                riRecord.setPartRevision(riSetup.getSubstPartRev() != null ? riSetup.getSubstPartRev() :"N/A");
-            }
+        if("T".equals(riSetup.getIgnorePartRev()) && isNullorEmpty(riRecord.getPartRevision())) {
+            riRecord.setPartRevision(riSetup.getSubstPartRev() != null ? riSetup.getSubstPartRev() :"N/A");
         }
     }
     private void populateReceiverPriority(RiRecord riRecord, List<String> businessUnits) throws Exception {
