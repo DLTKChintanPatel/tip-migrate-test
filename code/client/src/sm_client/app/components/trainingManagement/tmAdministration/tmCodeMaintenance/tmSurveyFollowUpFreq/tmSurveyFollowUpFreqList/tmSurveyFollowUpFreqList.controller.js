@@ -1,4 +1,4 @@
-// LINT_TAG 3CAB0F7AE3B902FBB08BDE9FDC12056D59815B2C87E0D4D4E344C98227B7D0BB
+// LINT_TAG 9FCBBB36581FB59C5D4772C4ECF20FEFEC7525D68D37B35E92FC8F43B113F894
 'use strict';
 import $log from 'hlog';
 import TmSurveyFollowUpFreqController from '../tmSurveyFollowUpFreq.controller';
@@ -84,8 +84,6 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else if (!filter && !sortOptions) {
-                    self.updateGridRow();
                 }
 
                 self.mapSource.filter(filter ? filter : null);
@@ -101,6 +99,9 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
                             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
                             self.updateGridRow();
                         });
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.updateGridRow();
                 }
             }
         };

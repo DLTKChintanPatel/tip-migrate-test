@@ -484,9 +484,10 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
-                        <input type="text" ng-model="vm.reassign.loginId" class="form-control" name="none" autocomplete="off">
+                        <input id="reassignLoginId" type="text" ng-model="vm.reassign.loginId" class="form-control" name="none" autocomplete="off" ng-change="vm.validateAssignee(false)">
                         <span ng-click="vm.assigneeLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span ng-if="vm.errorShow" style="color:red">{{ vm.vari[0].INVALID_ASSIGNEE }}</span>
                     </div>
                 </div>
                 <div ng-if='vm.pwAdmin.allowReassignEmailCc == "T"'>
@@ -497,9 +498,10 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
-                            <input type="text" ng-model="vm.reassign.emailId" class="form-control" name="none" autocomplete="off">
+                            <input id="reassignLoginIdEmail" type="text" ng-model="vm.reassign.emailId" class="form-control" name="none" autocomplete="off" ng-change="vm.validateAssignee(true)">
                             <span ng-click="vm.emailIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <span ng-if="vm.errorShowForEmail" style="color:red">{{ vm.vari[0].INVALID_ASSIGNEE }}</span>
                         </div>
                     </div>
                 </div>
@@ -520,7 +522,7 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" ng-click="vm.reassignRestore()">{{vm.vari[0].RESTORE}}</button>
                 <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.cancelReassignClick()">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn btn-primary" ng-click="vm.reassignCommentsClick()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-primary" ng-disabled="vm.reassignModalOkDisabled()" ng-click="vm.reassignCommentsClick()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

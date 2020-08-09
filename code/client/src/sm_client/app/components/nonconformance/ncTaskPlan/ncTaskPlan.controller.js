@@ -1,4 +1,4 @@
-// LINT_TAG 3AF764FCCBCE695CF602202793942D24966023B3CA2ABC0CB6F7A2C4988930DA
+// LINT_TAG A465DA6DFE4D31D451C30382FED0C5A98E1E212476E283634D7CE10B3DE23A15
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -41,6 +41,7 @@ class NcTaskPlanController extends NonconformanceController {
         this.lineNumber = $stateParams.lineNumber;
         this.currentNumber = $stateParams.currentNumber;
         this.currentDisp = $stateParams.currentDisp;
+        this.performActionBasedOnSetup = false;
         let self = this;
         if ( this.vari ) {
             this.activate( self );
@@ -609,6 +610,10 @@ class NcTaskPlanController extends NonconformanceController {
 
     saveAndNavBack ( continueWithoutResultComment, continueWithoutAssignTo ) {
         if (!this.recordIsViewOnly) {
+            // if (this.fromState == "app.nonconformance.ncclosure") {
+            //     this.performActionBasedOnSetup = true;
+            // }
+            this.performActionBasedOnSetup = true;
             let dataGrid = getGridInstance( this.ncTaskPlanGridContainer );
             dataGrid.saveEditData().then( () => {
                 this.saveTaskPlans( false, false, continueWithoutResultComment, continueWithoutAssignTo, true ).then( () => {
@@ -629,10 +634,18 @@ class NcTaskPlanController extends NonconformanceController {
                             } );
                         } else {
                             angular.element( '#warningMessNcTask' ).modal( 'hide' );
-                            let params = {
-                                "currentNumber": this.currentNumber
-                            };
-                            this.$state.go( this.fromState, params );
+                            if (this.fromState == "app.nonconformance.ncclosure") {
+                                let params = {
+                                    "currentNumber":     this.currentNumber,
+                                    "validationMessage": this.validationMessage ? this.validationMessage : null
+                                };
+                                this.$state.go( this.fromState, params );
+                            } else {
+                                let params = {
+                                    "currentNumber": this.currentNumber,
+                                };
+                                this.$state.go( this.fromState, params );
+                            }
                         }
                     }
                 } );
@@ -824,14 +837,15 @@ class NcTaskPlanController extends NonconformanceController {
 
         $log.info( 'saveTaskPlans' );
         let request = {
-            "businessUnit": this.userData.businessUnit,
-            "ncsn":         this.ncRecord.ncsn,
-            "loginId":      this.userData.loginId,
-            "ncTaskPlans":  this.ncTaskPlanGridData,
-            "ncStatus":     this.ncRecord.ncStatus,
-            "ncPwadmin":    this.ncPwadmin,
-            "letters":      ncLettersList,
-            "lineNumbers":  lineNumbers
+            "businessUnit":              this.userData.businessUnit,
+            "ncsn":                      this.ncRecord.ncsn,
+            "loginId":                   this.userData.loginId,
+            "ncTaskPlans":               this.ncTaskPlanGridData,
+            "ncStatus":                  this.ncRecord.ncStatus,
+            "ncPwadmin":                 this.ncPwadmin,
+            "letters":                   ncLettersList,
+            "lineNumbers":               lineNumbers,
+            "performActionBasedOnSetup": this.performActionBasedOnSetup
         };
         if ( cleanup ) {
             $log.info( 'cleanup' );
@@ -842,7 +856,7 @@ class NcTaskPlanController extends NonconformanceController {
                     $log.info( 'Received saveNcTaskPlans: ', data );
                     let message = data.message;
                     this.skipDateActionDueValidation = false;
-                    if ( message ) {
+                    if ( message && message != "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         if ( message.indexOf( "exception" ) >= 0 ) {
                             this.warningMessage = message;
                         } else {
@@ -864,6 +878,9 @@ class NcTaskPlanController extends NonconformanceController {
                         this.resetRevisionFlag();
                         this.updateViews();
                         this.fillMemoText();
+                        if ( message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
+                            this.validationMessage = message;
+                        }
                     }
                 } );
         }

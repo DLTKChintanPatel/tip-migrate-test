@@ -1,4 +1,4 @@
-// LINT_TAG 88BA0E0BE610E69567E9E9B0AFDA1A5395009918B4A90099BBF798EA657FB7E9
+// LINT_TAG D5CCF5C48FA834988F9DFAE33C377D8574385079ABB0DFD0B1A4A77FD5AC4186
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -892,7 +892,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                 if (this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
                 }
-                this.domain.setCaReturnState(null);
+                // this.domain.setCaReturnState(null);
                 this.domain.clearPreviousStateData();
                 doLogout = false;
                 break;

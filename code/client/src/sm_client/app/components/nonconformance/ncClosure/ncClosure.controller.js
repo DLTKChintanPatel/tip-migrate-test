@@ -1,4 +1,4 @@
-// LINT_TAG F1909BF404AB64528763EEB0884AD72596EDCF916CCB350A0F7740F08BAD09FD
+// LINT_TAG E139AB62A1051A812A12C0840AFED2E14AEC6FDBFE8BEA208F81FACC4F7552BF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -24,6 +24,7 @@ class ncClosureController extends NonconformanceController {
         this.assignGridContainer = 'assignGridContainer';
         this.loginIdContainer = 'loginIdContainer';
         this.currentNumber = $stateParams.currentNumber;
+        this.validationMessageFromTaskPlan = $stateParams.validationMessage;
         this.serialAssignGridData = [];
         this.location = $location;
         this.scope = {};
@@ -149,6 +150,11 @@ class ncClosureController extends NonconformanceController {
         if (this.domain.failedLinkedRecMessage) {
             this.handleValidationErrors(this.domain.failedLinkedRecMessage);
             this.domain.failedLinkedRecMessage = "";
+        }
+
+        if (this.validationMessageFromTaskPlan != null) {
+            this.warningMessage = this.getVariMessage(this.validationMessageFromTaskPlan);
+            angular.element('#warningMessNcClose').modal('show');
         }
     }
 

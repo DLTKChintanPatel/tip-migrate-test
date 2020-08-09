@@ -31,6 +31,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.scope = $scope;
         this.timeout = $timeout;
         this.$compile = $compile;
+        this.state = $state;
         this.findFormLoaded = {};
         this.RIPurchasingDetailsGridContainer = this.enums.RI_PURCHASING_DETAILS_GRID_CONTAINER;
         this.inspectionTypeList = [ 'F', 'L', 'P', 'E' ];
@@ -700,6 +701,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 angular.element('#riinitiationmodal').modal('hide');
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+                if (this.state.current.name == "app.receivinginspection.receivinginspectionidentification") {
+                    this.$state.go("app.receivinginspection.receivinginspectionidentification", {}, { "reload": 'app.receivinginspection.receivinginspectionidentification' });
+                }
             }
             this.unlockRecord(this.domain.currentSelectedRI.risn);
         });

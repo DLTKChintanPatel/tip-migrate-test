@@ -1,4 +1,4 @@
-// LINT_TAG 4C887BAA5B60392303A968F93ABD8C7CD6A67635FFE36646F039B7FD9F8F8DC3
+// LINT_TAG D6FF9B2BAF485FC0BED7FBB3D0D0FC170DBB52162DB697BA73F4681788F006A3
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1694,6 +1694,8 @@ class dmProcessController extends ComponentController {
     }
 
     cancelReassignClick() {
+        this.showHideLoginIdWarning(true, false);
+        this.showHideLoginIdWarning(false, false);
         this.unlockDm();
     }
 
@@ -2188,6 +2190,58 @@ class dmProcessController extends ComponentController {
                 }
             }
         });
+    }
+
+    validateAssignee(isFromEmail) {
+        let params = {
+            "loginId": isFromEmail ? this.reassign.emailId :  this.reassign.loginId,
+        };
+
+        if (!this.isSingleCase(params.loginId)) {
+            this.showHideLoginIdWarning(isFromEmail, true);
+        } else {
+            this.dataService.validateAssignToData(params, true).then(data => {
+                if (data.data.message) {
+                    this.showHideLoginIdWarning(isFromEmail, true);
+                } else {
+                    this.showHideLoginIdWarning(isFromEmail, false);
+                }
+            });
+        }
+    }
+
+    isSingleCase(value) {
+        if (value == value.toUpperCase()) {
+            return true;
+        } else if (value == value.toLowerCase()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    showHideLoginIdWarning(isFromEmail, show) {
+        if (show) {
+            if (isFromEmail) {
+                $("#reassignLoginIdEmail").css("border-color", "red");
+                this.errorShowForEmail = true;
+            } else {
+                $("#reassignLoginId").css("border-color", "red");
+                this.errorShow = true;
+            }
+        } else {
+            if (isFromEmail) {
+                $("#reassignLoginIdEmail").css("border-color", "");
+                this.errorShowForEmail = false;
+            } else {
+                $("#reassignLoginId").css("border-color", "");
+                this.errorShow = false;
+            }
+        }
+    }
+
+    reassignModalOkDisabled() {
+        return this.isNullOrEmpty(this.reassign.loginId) ||  this.errorShow ||  this.errorShowForEmail;
     }
 }
 

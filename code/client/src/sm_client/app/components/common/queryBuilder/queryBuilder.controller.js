@@ -1,4 +1,4 @@
-// LINT_TAG 27DC06617544FAAD7540318690A3F4821DC33C0F6852CF15CB9206DDDA89B497
+// LINT_TAG 48C2942451733348B4020A4411FB438B19AD78355635608714A2A811DDF5BFAD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -15,6 +15,7 @@ import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindFor
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openPersonnelIdFindForm } from '../../common/personnelIdFindForm/personnelIdFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openProcedureCodeFindForm } from '../../common/procedureCodeFindForm/procedureCodeFindForm.controller';
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
@@ -22,6 +23,7 @@ import { openProductGroupFindForm } from '../../common/productGroupFindForm/prod
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
 import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
+import { openSkillLevelFindForm } from '../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
@@ -63,6 +65,11 @@ class QueryBuilderController extends ComponentController {
         this.showList = true;
         this.quickFindCol = null;
         this.findFormLoad = {};
+        this.delim = "[" + this.dataService.getListDelimiters() + "]";
+        $log.info("delim: " + this.delim);
+        this.sreg = new RegExp(this.delim);
+        $log.info("sreg: " + this.sreg);
+
         this.sortableOptionsQueryView = {
             "connectWith": '#QueryParentId .tipitem',
             'ui-floating': true,
@@ -234,6 +241,9 @@ class QueryBuilderController extends ComponentController {
             // reset to initial choice
             this.qbContext.addCol.gtTypeStockroom.gtType = this.qbContext.ctx.userData.gtData.gtype;
             this.qbContext.addCol.gtTypeStockroom.stockroom = this.qbContext.ctx.userData.gtData.stockRoom;
+        }
+        if (this.qbContext && this.qbContext.addCol && this.qbContext.addCol.active) {
+            this.qbContext.addCol.active.val = true;
         }
     }
 
@@ -603,6 +613,7 @@ class QueryBuilderController extends ComponentController {
             let op = this.getOpById(oid);
             switch ( op.valType ) {
                 case "listtext":
+                case "listtextfind":
                     criteria.defaultValue = item.criteriaValue.join(',');
                     criteria.dataSource[criteria.bindValue] = criteria.defaultValue;
                     break;
@@ -961,6 +972,7 @@ class QueryBuilderController extends ComponentController {
                 }
                 switch ( op.valType ) {
                     case "listtext":
+                    case "listtextfind":
                         criteriaField.defaultValue = item.criteriaValue.join(',');
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
@@ -1203,12 +1215,8 @@ class QueryBuilderController extends ComponentController {
 
     captureConditions() {
         $log.info("captureConditions");
-        this.delim = "[" + this.dataService.getListDelimiters() + "]";
         this.idx = 0;
-        $log.info("delim: " + this.delim);
-        this.sreg = new RegExp(this.delim);
-        $log.info("sreg: " + this.sreg);
-
+        
         let tc = null;
 
         let row = this.rows[0];
@@ -2120,6 +2128,26 @@ class QueryBuilderController extends ComponentController {
         qbc.landCancel();
     }
 
+    instructorFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoad.personnel = true;
+        qbc.$timeout( () => {
+            angular.element( '#personnelIdQuery' ).modal( 'show' );
+            openPersonnelIdFindForm(qbc, multi, true);
+        });
+    }
+
+    personnelIdFindFormGridClickOK(row) {
+        qbc.setFindValue(row.personnelId);
+    }
+    personnelIdFindFormGridMutipleClickOK(rows) {
+        let res = rows.map(item => {
+            return item.personnelId;
+        }).join();
+        qbc.setFindValue(res);
+    }
+
     locationFindForm(elementId, multi) {
         qbc.findElementId = elementId;
         qbc.findElementMulti = multi;
@@ -2370,6 +2398,26 @@ class QueryBuilderController extends ComponentController {
     siteCodeFindFormClickCancel() {
         angular.element( '#supplierQuery' ).modal( 'hide' );
         qbc.landCancel();
+    }
+
+    skillLevelFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoad.skillLevel = true;
+        qbc.$timeout( () => {
+            angular.element( '#skillLevelQuery' ).modal( 'show' );
+            openSkillLevelFindForm(qbc, "TM", multi);
+        });
+    }
+
+    skillLevelFindFormGridClickOK(row) {
+        qbc.setFindValue(row.skillLevel);
+    }
+    skillLevelFindFormGridMutipleClickOK(rows) {
+        let res = rows.map(item => {
+            return item.skillLevel;
+        }).join();
+        qbc.setFindValue(res);
     }
 
     supplierFindForm(elementId, multi) {

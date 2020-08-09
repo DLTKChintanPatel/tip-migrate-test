@@ -1,4 +1,4 @@
-// LINT_TAG 176C5EF0C51ECAA788B5363C317BDF680ED1D2F11A1A2C570A6C6639CA01634D
+// LINT_TAG 1D457776FC512243710594818E62B4B63C96E04C05084463219BB4DAEA018ACD
 'use strict';
 import $log from 'hlog';
 import TmJobTypeController from '../tmJobType.controller';
@@ -84,8 +84,6 @@ class TmJobTypeListController extends TmJobTypeController {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
-                } else if (!filter && !sortOptions) {
-                    self.updateGridRow();
                 }
 
                 self.mapSource.filter(filter ? filter : null);
@@ -101,6 +99,9 @@ class TmJobTypeListController extends TmJobTypeController {
                             self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
                             self.updateGridRow();
                         });
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.updateGridRow();
                 }
             }
         };
