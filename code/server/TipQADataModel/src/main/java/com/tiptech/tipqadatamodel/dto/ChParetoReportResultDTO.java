@@ -1,4 +1,4 @@
-// LINT_TAG 74DFFD8DFE082AFF61822D81141AC99BA72EF8C8BF0C35D7663149179B26E107
+// LINT_TAG 495CCF2C3B7D2C5BD2F7B97AEB2C35777D1FD3A5C8E485883E5B43A444FB8FEA
 package com.tiptech.tipqadatamodel.dto;
 
 
@@ -10,6 +10,9 @@ public class ChParetoReportResultDTO {
     public ChParetoReportResultDTO(Object[] item) {
         int index = 0;
         this.groupValue = (String) item[index++];
+        if(groupValue != null && groupValue.isEmpty()) {
+            groupValue = "<BLANK>";
+        }
         if(item.length > 2) {
             this.groupDesc = (String) item[index++];
         }

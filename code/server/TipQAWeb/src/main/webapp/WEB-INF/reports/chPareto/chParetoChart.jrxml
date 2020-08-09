@@ -43,7 +43,7 @@
 					</chart>
 					<categoryDataset>
 						<categorySeries>
-							<seriesExpression><![CDATA["SERIES 1"]]></seriesExpression>
+							<seriesExpression><![CDATA[" Group By "+$P{columnHeader2}]]></seriesExpression>
 							<categoryExpression><![CDATA[($F{groupValue} == null ) ? "<Blank>" : $F{groupValue}]]></categoryExpression>
 							<valueExpression><![CDATA[$F{count}]]></valueExpression>
 							<labelExpression><![CDATA[($F{groupValue} == null ) ? "<Blank>" : $F{groupValue}]]></labelExpression>

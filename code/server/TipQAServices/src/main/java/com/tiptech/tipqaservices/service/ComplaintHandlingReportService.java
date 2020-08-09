@@ -1,4 +1,4 @@
-// LINT_TAG F16376E693A6E5CDB47B76AE485B07F035FCABFDC74C5B6B44D1CDFD2FCC5FB1
+// LINT_TAG 356C49EDF4558F884836C2FD46106D4AC3DE69E26A20359A7ABFF83817738AAF
 package com.tiptech.tipqaservices.service;
 
 
@@ -1510,6 +1510,9 @@ public class ComplaintHandlingReportService {
 
         String sql = complaintHandlingDAO.prepareChParetoResultSql(request).toString();
         List<ChParetoReportResultDTO> chParetoData = complaintHandlingDAO.getChParetoResult(request, businessUnitList);
+        chParetoData = chParetoData.stream()
+                .filter(record -> record.getGroupValue() != null)
+                .collect(Collectors.toList());
         JRBeanCollectionDataSource chParetoGroupDataSource = new JRBeanCollectionDataSource(chParetoData);
 
         Map params = new HashMap();
@@ -1525,7 +1528,10 @@ public class ComplaintHandlingReportService {
         params.put("chParetoGroupDataSource", chParetoGroupDataSource);
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chParetoGroupDataSource);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params,
+                "report".equals(request.getReportOption())
+                        ? new JREmptyDataSource()
+                        : chParetoGroupDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "ChPareto.pdf");
