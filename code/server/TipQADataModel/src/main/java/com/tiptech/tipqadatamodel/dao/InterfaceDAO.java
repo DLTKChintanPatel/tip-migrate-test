@@ -1,4 +1,4 @@
-// LINT_TAG 9415F9B2AD422E259BC38A038C7FC3CACA45D42779BD698DBE607465EB9701EF
+// LINT_TAG EB07C99733B93C2D8636752E351F62BC657EDEDEE305D4DEAB395B5CAACE5C3E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentMaintenanceGridDataQueryDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
@@ -1165,8 +1166,9 @@ public class InterfaceDAO {
         if(!Objects.isNull(agentMaintenanceGridDataQueryDTO.getFilterOptions()) && !agentMaintenanceGridDataQueryDTO.getFilterOptions().isEmpty()) {
             applyFilterOptions(agentMaintenanceGridDataQueryDTO.getDomain(), builder, predicates, root, agentMaintenanceGridDataQueryDTO.getFilterOptions());
         }
-
-        predicates.add(builder.in(root.get(businessUnitField)).value(agentMaintenanceGridDataQueryDTO.getBusinessUnit()));
+        if(agentMaintenanceGridDataQueryDTO.getDomain() != StgPersonnelBum.class) {
+            predicates.add(builder.in(root.get(businessUnitField)).value(agentMaintenanceGridDataQueryDTO.getBusinessUnit()));
+        }
         return predicates;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 67DD94206DDE416F05442C2F2212AB4802569B75B497D43B6DCF11BDDFADFBE7
+// LINT_TAG 230CAD0B7A5D82BD1FF6CF4636F6D06D6342F4C4D9ECC13D05C9327DE797F283
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6979,7 +6979,7 @@ public class InterfaceToTipQaDataService {
                                         , stgPersonnelBum.getBusinessUnit());
                             }
                             //bum job ends
-                            if (stgPersonnelBum != null) {
+                            if (stgPersonnelBum != null && (!savePersonnelOrAcids || !("B".equals(stgPersonnel.getTmAcRecord())))) {
                                 stgPersonnelBum.setrStatus(savePersonnelOrAcidsBum ? "C" : "E");
                                 stgPersonnelBumDAO.saveOrUpdatePersonnelBum(stgPersonnelBum);
                             }
