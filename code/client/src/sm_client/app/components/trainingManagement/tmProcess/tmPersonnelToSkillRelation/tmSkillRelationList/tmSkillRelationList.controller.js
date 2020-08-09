@@ -1,4 +1,4 @@
-// LINT_TAG A19FAC0E3A00DB4D3B6642251780D4BC6F3C78CC5C3672BD37C49B502374B2CE
+// LINT_TAG 570D0334D6AEAEF4ED475D0D65EF40F118A0FCADCD789FEAF42887A5F5116D09
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -198,6 +198,25 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.dataChanged();
+                                    let params = {
+                                        "skillLevel":   options.value,
+                                        "businessUnit": self.userData.businessUnit
+                                    };
+                                    let index = options.rowIndex;
+                                    self.dataService.findSkillLevelList(params).then(data =>{
+                                        if (data.data.message) {
+                                            self.warningMessage = data.data.message;
+                                            angular.element('#tmSkillRelationWarningModal').modal('show');
+                                        } else {
+                                            if (data.data.skillLevelList && data.data.skillLevelList.length > 0) {
+                                                let datagrid = getGridInstance(self.tmSkillRelationListGridContainer);
+                                                self.gridDataKey = datagrid.getKeyByRowIndex(index);
+                                                if (self.gridDataKey && !self.gridDataKey.gskillsToEmpPk) {
+                                                    self.skillLevelFindFormGridClickOK(data.data.skillLevelList[0]);
+                                                }
+                                            }
+                                        }
+                                    });
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -428,11 +447,12 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 this.gridDataKey.appliesToIp = selectedRowData.appliesToIp;
                 this.gridDataKey.appliesToNc = selectedRowData.appliesToNc;
                 this.gridDataKey.appliesToRi = selectedRowData.appliesToRi;
-                this.gridDataKey.appliesToSN = selectedRowData.appliesToSN;
+                this.gridDataKey.appliesToSN = selectedRowData.appliesToSn;
                 this.gridDataKey.appliesToTm = selectedRowData.appliesToTm;
                 this.gridDataKey.testingReq = selectedRowData.testingReq;
                 this.gridDataKey.classesReq = selectedRowData.classesReq;
                 this.gridDataKey.certificateReq = selectedRowData.certificateReq;
+                this.gridDataKey.gradeReq = selectedRowData.gradeReq;
                 this.gridDataKey.origBusinessUnit = selectedRowData.businessUnit;
                 this.dataChanged();
             } else {
