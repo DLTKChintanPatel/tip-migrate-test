@@ -1,4 +1,4 @@
-// LINT_TAG 9551C0993ABD41C03868E73B76833FFAF1A322000B51E26DEF80BD6D422C8A08
+// LINT_TAG 56A6D7898682D85ADE4A55A745421630EC44A89A982C9F5C3DD21E5389F91B26
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -792,6 +792,11 @@ class GTMasterGridViewController extends GTMasterController {
                 "dataField": 'pmDueDate',
                 "caption":   lang.PM_DUE_DATE,
                 "dataType":  'date'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
