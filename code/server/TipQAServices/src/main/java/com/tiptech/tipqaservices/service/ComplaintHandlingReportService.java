@@ -1,4 +1,4 @@
-// LINT_TAG E1D4E70508E1CD1B7B101028FC7710E7F1B5D9486E57078CC64007FC2DB91C7C
+// LINT_TAG F16376E693A6E5CDB47B76AE485B07F035FCABFDC74C5B6B44D1CDFD2FCC5FB1
 package com.tiptech.tipqaservices.service;
 
 
@@ -169,13 +169,14 @@ public class ComplaintHandlingReportService {
 //
     public ReportResponseDTO getParetoReport(ChListingReportRequestDTO req) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
+        String compiledReportFilePath = "";
         String webAppContextPath = context.getRealPath("");
         if ("report".equals(req.getReportOption())) {
-            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chPareto" + File.separator + "chPareto.jasper";
-            response = fillChParetoReport(compiledReportFilePath, req);
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chPareto" + File.separator + "chPareto.jasper";
         } else {
-            //TODO prepare chart report
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chPareto" + File.separator + "chParetoChart.jasper";
         }
+        response = fillChParetoReport(compiledReportFilePath, req);
         return response;
     }
 
@@ -1524,7 +1525,7 @@ public class ComplaintHandlingReportService {
         params.put("chParetoGroupDataSource", chParetoGroupDataSource);
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, new JREmptyDataSource());
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chParetoGroupDataSource);
         System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "ChPareto.pdf");
