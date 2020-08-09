@@ -1,4 +1,4 @@
-// LINT_TAG A465DA6DFE4D31D451C30382FED0C5A98E1E212476E283634D7CE10B3DE23A15
+// LINT_TAG A5DE436CF0780CAB98E0D040A18849471BFFBB370AFA2ED28B0693378F085ED0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -242,7 +242,10 @@ class NcTaskPlanController extends NonconformanceController {
                             container.append(`${""} `);
                         }
                         if (options.data.isEditable == true && self.ncPwadmin.allowEditAssignedTo == "T") {
-                            container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self1.ncscope));
+                            container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" style="padding-top: 8px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self1.ncscope));
+                        }
+                        if (options.data.assignTo) {
+                            container.append(self1.$compile(`<i class="glyphicon glyphicon-info-sign pull-right" style="right: 5px" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)(self1.ncscope));
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
@@ -1590,6 +1593,18 @@ class NcTaskPlanController extends NonconformanceController {
             if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
                 super.lockNc(this.ncRecord.ncsn);
             }
+        }
+    }
+
+    drilldownAssignedTo(index) {
+        let datagrid = getGridInstance(this.ncTaskPlanGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.assignTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
+            });
         }
     }
 }
