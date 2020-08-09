@@ -1,4 +1,4 @@
-// LINT_TAG 495CCF2C3B7D2C5BD2F7B97AEB2C35777D1FD3A5C8E485883E5B43A444FB8FEA
+// LINT_TAG DA55A6DCDD92B35989A80E497FE57B7BA7093330E5B3DA130B300FC725A78F57
 package com.tiptech.tipqadatamodel.dto;
 
 
@@ -13,7 +13,7 @@ public class ChParetoReportResultDTO {
         if(groupValue != null && groupValue.isEmpty()) {
             groupValue = "<BLANK>";
         }
-        if(item.length > 2) {
+        if(item.length > 3) {
             this.groupDesc = (String) item[index++];
         }
         index++; //ignore businessunit

@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.7715610000000013"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="103"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
@@ -88,14 +88,8 @@
 				<subreportExpression><![CDATA["chParetoSubreportWithDescription.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="128">
+		<band height="128" splitType="Stretch">
 			<printWhenExpression><![CDATA[$P{showSql}]]></printWhenExpression>
-			<staticText>
-				<reportElement x="10" y="12" width="68" height="15" uuid="594e3b1b-ad90-46a9-8a19-236d7986b59a">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<text><![CDATA[Query]]></text>
-			</staticText>
 			<rectangle>
 				<reportElement stretchType="RelativeToBandHeight" x="8" y="12" width="540" height="109" uuid="33600712-0a0a-47cc-a53b-1ae066c773ab"/>
 			</rectangle>
@@ -107,7 +101,7 @@
 				<textFieldExpression><![CDATA[$P{sqlQuery}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="15" y="12" width="68" height="15" uuid="43df8d02-11a5-4689-a2cf-f8a1068bbeb7">
+				<reportElement stretchType="RelativeToBandHeight" x="15" y="12" width="68" height="15" uuid="43df8d02-11a5-4689-a2cf-f8a1068bbeb7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement>

@@ -1,4 +1,4 @@
-// LINT_TAG 432CEAA89806850E681BC427AF36501E736D15BDFF9043E3AF36ABC753A7FBFC
+// LINT_TAG 269ABFFCEEF0D4D29C977B3CDB1D4BF89F551F36207EF26890708113CEAD0442
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3038,10 +3038,13 @@ public class ComplaintHandlingDAO extends BaseDAO {
 
     public List<ChParetoReportResultDTO> getChParetoResult(ChListingReportRequestDTO request, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(prepareChParetoResultSql(request).toString());
+        String sql = prepareChParetoResultSql(request);
+        NativeQuery query = session.createNativeQuery(sql);
 
         query.setParameter("businessUnit", request.getBusinessUnit());
-        query.setParameterList("businessUnitList", businessUnitList);
+        if(sql.contains(":businessUnitList")) {
+            query.setParameterList("businessUnitList", businessUnitList);
+        }
         query.setParameterList("chTypeList", request.getChTypeList());
 
         if (request.getDateFrom() != null) {
@@ -3079,7 +3082,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
         return resultList;
     }
 
-    public StringBuilder prepareChParetoResultSql(ChListingReportRequestDTO request) {
+    public String prepareChParetoResultSql(ChListingReportRequestDTO request) {
         StringBuilder sb = new StringBuilder(2048);
         StringBuilder order = new StringBuilder(1024);
         StringBuilder group = new StringBuilder(1024);
@@ -3098,10 +3101,118 @@ public class ComplaintHandlingDAO extends BaseDAO {
                 group.append(" CH_IDENTIFICATION.BUSINESS_UNIT ");
                 order.append(" ORDER BY CHSNCount DESC, CH_PRODUCT.PART_NUMBER ");
                 break;
+            case "causeCode":
+                sb.append(" SELECT CH_CCA.CAUSE_CODE, " +
+                        "G_CAUSE_CODES.CAUSE_LONG_DESC,CH_IDENTIFICATION.BUSINESS_UNIT, " +
+                        "count(*) as CHSNCount FROM " +
+                        "CH_IDENTIFICATION LEFT JOIN CH_CCA ON " +
+                        "(CH_IDENTIFICATION.CHSN=CH_CCA.CHSN) " +
+                        "AND (CH_IDENTIFICATION.BUSINESS_UNIT = CH_CCA.BUSINESS_UNIT) " +
+                        "LEFT JOIN G_CAUSE_CODES ON " +
+                        "(CH_CCA.CAUSE_CODE=G_CAUSE_CODES.CAUSE_CODE) " +
+                        "AND (G_CAUSE_CODES.BUSINESS_UNIT IN (:businessUnitList))");
+                group.append(" GROUP BY CH_CCA.CAUSE_CODE, G_CAUSE_CODES.CAUSE_LONG_DESC, CH_IDENTIFICATION.BUSINESS_UNIT ");
+                order.append(" ORDER BY CHSNCount DESC, CH_CCA.CAUSE_CODE ");
+                break;
+            case "project":
+                sb.append("SELECT CH_PRODUCT_STD.PROJECT, CH_IDENTIFICATION.BUSINESS_UNIT, count(*) " +
+                        "as CHSNCount FROM " +
+                        "CH_IDENTIFICATION LEFT JOIN CH_PRODUCT_STD ON " +
+                        "(CH_IDENTIFICATION.CHSN=CH_PRODUCT_STD.CHSN) " +
+                        "AND (CH_IDENTIFICATION.BUSINESS_UNIT=CH_PRODUCT_STD.BUSINESS_UNIT) ");
+                group.append(" GROUP BY CH_PRODUCT_STD.PROJECT, CH_IDENTIFICATION.BUSINESS_UNIT ");
+                order.append(" ORDER BY CHSNCount DESC, CH_PRODUCT_STD.PROJECT ");
+                break;
+            case "contract":
+                sb.append("SELECT CH_PRODUCT_STD.CONTRACT, CH_IDENTIFICATION.BUSINESS_UNIT, " +
+                        "count(*) as CHSNCount FROM " +
+                        "CH_IDENTIFICATION LEFT JOIN CH_PRODUCT_STD ON " +
+                        "(CH_IDENTIFICATION.CHSN=CH_PRODUCT_STD.CHSN) " +
+                        "AND (CH_IDENTIFICATION.BUSINESS_UNIT=CH_PRODUCT_STD.BUSINESS_UNIT) ");
+                group.append(" GROUP BY CH_PRODUCT_STD.CONTRACT, CH_IDENTIFICATION.BUSINESS_UNIT ");
+                order.append(" ORDER BY CHSNCount DESC, CH_PRODUCT_STD.CONTRACT ");
+                break;
+            case "productGroup":
+                sb.append("SELECT CH_COMPLAINT_STD.PRODUCT_GROUP, " +
+                        "CH_IDENTIFICATION.BUSINESS_UNIT, count(*) as CHSNCount FROM " +
+                        "CH_IDENTIFICATION LEFT JOIN CH_COMPLAINT_STD ON " +
+                        "(CH_IDENTIFICATION.CHSN=CH_COMPLAINT_STD.CHSN) " +
+                        "AND (CH_IDENTIFICATION.BUSINESS_UNIT=CH_COMPLAINT_STD.BUSINESS_UNIT) ");
+                group.append(" GROUP BY CH_COMPLAINT_STD.PRODUCT_GROUP, CH_IDENTIFICATION.BUSINESS_UNIT ");
+                group.append(" ORDER BY CHSNCount DESC, CH_COMPLAINT_STD.PRODUCT_GROUP ");
+                break;
+            case "productSubgroup":
+                sb.append("SELECT CH_COMPLAINT_STD.PRODUCT_SUB_GROUP, " +
+                        "CH_IDENTIFICATION.BUSINESS_UNIT, count(*) as CHSNCount FROM " +
+                        "CH_IDENTIFICATION LEFT JOIN CH_COMPLAINT_STD ON " +
+                        "(CH_IDENTIFICATION.CHSN=CH_COMPLAINT_STD.CHSN) " +
+                        "AND (CH_IDENTIFICATION.BUSINESS_UNIT=CH_COMPLAINT_STD.BUSINESS_UNIT) ");
+                group.append(" GROUP BY CH_COMPLAINT_STD.PRODUCT_SUB_GROUP, CH_IDENTIFICATION.BUSINESS_UNIT");
+                order.append(" ORDER BY CHSNCount DESC, CH_COMPLAINT_STD.PRODUCT_SUB_GROUP ");
+                break;
+            case "complaintCode":
+                //this one is completely different case
+                return getComplaintCodeSqlForParetoReport(request);
+            case "conclusionCode":
+                sb.append("SELECT CH_CONCLUSION_POPUP.CONCLUSION_CODE,CH_IDENTIFICATION.BUSINESS_UNIT, " +
+                        "count(*) as CHSNCount FROM " +
+                        "CH_IDENTIFICATION LEFT JOIN CH_CONCLUSION_POPUP ON " +
+                        "(CH_IDENTIFICATION.CHSN=CH_CONCLUSION_POPUP.CHSN) " +
+                        "AND (CH_IDENTIFICATION.BUSINESS_UNIT=CH_CONCLUSION_POPUP.BUSINESS_UNIT) ");
+                group.append(" GROUP BY CH_CONCLUSION_POPUP.CONCLUSION_CODE, CH_IDENTIFICATION.BUSINESS_UNIT ");
+                order.append(" ORDER BY CHSNCount DESC, CH_CONCLUSION_POPUP.CONCLUSION_CODE ");
+                break;
+            case "resultCode":
+                sb.append("SELECT CH_CONCLUSION_POPUP.RESULT_CODE,CH_IDENTIFICATION.BUSINESS_UNIT, " +
+                        "count(*) as CHSNCount FROM " +
+                        "CH_IDENTIFICATION LEFT JOIN CH_CONCLUSION_POPUP ON " +
+                        "(CH_IDENTIFICATION.CHSN=CH_CONCLUSION_POPUP.CHSN) " +
+                        " AND (CH_IDENTIFICATION.BUSINESS_UNIT=CH_CONCLUSION_POPUP.BUSINESS_UNIT) ");
+                group.append("GROUP BY CH_CONCLUSION_POPUP.RESULT_CODE, CH_IDENTIFICATION.BUSINESS_UNIT");
+                order.append(" ORDER BY CHSNCount DESC, CH_CONCLUSION_POPUP.RESULT_CODE ");
+                break;
+            case "customer":
+                sb.append(" SELECT CH_IDENTIFICATION.CUSTOMER_NUMBER, " +
+                        "G_CUSTOMER.CUSTOMER_NAME,CH_IDENTIFICATION.BUSINESS_UNIT, " +
+                        "count(*) as CHSNCount FROM " +
+                        "CH_IDENTIFICATION LEFT JOIN G_CUSTOMER ON (CH_IDENTIFICATION.CUSTOMER_NUMBER=G_CUSTOMER.CUSTOMER_NUMBER) " +
+                        "AND (G_CUSTOMER.BUSINESS_UNIT IN (:businessUnitList)) ");
+                group.append("GROUP BY CH_IDENTIFICATION.CUSTOMER_NUMBER, G_CUSTOMER.CUSTOMER_NAME, " +
+                        "CH_IDENTIFICATION.BUSINESS_UNIT");
+                order.append(" ORDER BY CHSNCount DESC, CH_IDENTIFICATION.CUSTOMER_NUMBER ");
+                break;
+            case "complaintCodeUpperPart":
+                sb.append("SELECT tem.COMPLAINT_CODE, tem.COMPLAINT_DESC, tem.BUSINESS_UNIT, " +
+                        "count(*) as CHSNCount From (SELECT CH_COMPLAINT.COMPLAINT_CODE,G_COMPLAINT_CODE.COMPLAINT_DESC," +
+                        "CH_IDENTIFICATION.BUSINESS_UNIT FROM " +
+                        "CH_IDENTIFICATION LEFT JOIN CH_COMPLAINT ON " +
+                        "(CH_IDENTIFICATION.CHSN=CH_COMPLAINT.CHSN) " +
+                        "AND (CH_IDENTIFICATION.BUSINESS_UNIT=CH_COMPLAINT.BUSINESS_UNIT) " +
+                        "LEFT JOIN G_COMPLAINT_CODE ON (CH_COMPLAINT.COMPLAINT_CODE=G_COMPLAINT_CODE.COMPLAINT_CODE) " +
+                        "AND (G_COMPLAINT_CODE.BUSINESS_UNIT IN (:businessUnitList)) ");
+                break;
+            case "complaintCodeLowerPart":
+                sb.append("SELECT CH_EVALUATION.COMPLAINT_CODE,G_COMPLAINT_CODE.COMPLAINT_DESC," +
+                        "CH_IDENTIFICATION.BUSINESS_UNIT FROM " +
+                        "CH_IDENTIFICATION LEFT JOIN CH_EVALUATION ON " +
+                        "(CH_IDENTIFICATION.CHSN=CH_EVALUATION.CHSN) " +
+                        "AND (CH_IDENTIFICATION.BUSINESS_UNIT=CH_EVALUATION.BUSINESS_UNIT) " +
+                        "LEFT JOIN G_COMPLAINT_CODE ON (CH_EVALUATION.COMPLAINT_CODE=G_COMPLAINT_CODE.COMPLAINT_CODE)\n" +
+                        "AND (G_COMPLAINT_CODE.BUSINESS_UNIT IN (:businessUnitList)) ");
+                break;
             default:
                 break;
         }
+        if(!"partNumber".equals(request.getGroupBy())) {
+            sb.append(" , CH_PRODUCT ");
+        }
         sb.append(" WHERE 1 =1 ");
+        if("complaintCodeUpperPart".equals(request.getGroupBy()) || "complaintCodeLowerPart".equals(request.getGroupBy()) ) {
+            sb.append(" AND CH_IDENTIFICATION.CH_TYPE IN (SELECT CH_TYPE FROM CH_TYPE " +
+                    "WHERE CH_TYPE.ACTIVATE_WC = activateWC " +
+                    "AND CH_TYPE.TYPE_REV = CH_IDENTIFICATION.CH_TYPE_REV) ");
+        }
+
         if (request.getDateFrom() != null) {
             sb.append("AND ((CH_IDENTIFICATION.CH_DATE_CREAT >= :dateFrom ) ");
         }
@@ -3130,6 +3241,22 @@ public class ComplaintHandlingDAO extends BaseDAO {
             sb.append(" AND (CH_IDENTIFICATION.CH_STATUS in ( :chStatusList )) ");
         }
         sb.append(group).append(order);
-        return sb;
+        return sb.toString();
+    }
+
+    private String getComplaintCodeSqlForParetoReport(ChListingReportRequestDTO request) {
+        request.setGroupBy("complaintCodeUpperPart");
+        String upperPart = prepareChParetoResultSql(request);
+        upperPart = upperPart.replace("activateWC", "'T'");
+        request.setGroupBy("complaintCodeLowerPart");
+        String lowerPart = prepareChParetoResultSql(request);
+        lowerPart = lowerPart.replace("activateWC", "'F'");
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(upperPart).append(" UNION ALL ").append(lowerPart);
+        sql.append(") tem ");
+        sql.append(" GROUP BY COMPLAINT_CODE, COMPLAINT_DESC, BUSINESS_UNIT ");
+        sql.append(" ORDER BY CHSNCount DESC, COMPLAINT_CODE ");
+        request.setGroupBy("complaintCode");
+        return sql.toString();
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 356C49EDF4558F884836C2FD46106D4AC3DE69E26A20359A7ABFF83817738AAF
+// LINT_TAG 96846ED539F0210A869A560B4E74E8BB03FB4797CD53701E833DA4B96AF3203E
 package com.tiptech.tipqaservices.service;
 
 
@@ -1508,7 +1508,7 @@ public class ComplaintHandlingReportService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Map<String, String> columnHeaderValues = getColumnHeadersForChPareto(request.getGroupBy());
 
-        String sql = complaintHandlingDAO.prepareChParetoResultSql(request).toString();
+        String sql = complaintHandlingDAO.prepareChParetoResultSql(request);
         List<ChParetoReportResultDTO> chParetoData = complaintHandlingDAO.getChParetoResult(request, businessUnitList);
         chParetoData = chParetoData.stream()
                 .filter(record -> record.getGroupValue() != null)
@@ -1544,6 +1544,36 @@ public class ComplaintHandlingReportService {
         switch (groupBy) {
             case "partNumber":
                 columnHeaders.put("columnHeader2", "Part Number");
+                columnHeaders.put("columnHeader3", "Description");
+                break;
+            case "causeCode":
+                columnHeaders.put("columnHeader2", "Cause Code");
+                columnHeaders.put("columnHeader3", "Description");
+                break;
+            case "project":
+                columnHeaders.put("columnHeader2", "Project");
+                break;
+            case "contract":
+                columnHeaders.put("columnHeader2", "Contract");
+                break;
+            case "productGroup":
+                columnHeaders.put("columnHeader2", "product Group");
+                break;
+            case "productSubgroup":
+                columnHeaders.put("columnHeader2", "Product Sub Group");
+                break;
+            case "complaintCode":
+                columnHeaders.put("columnHeader2", "Complaint Code");
+                columnHeaders.put("columnHeader3", "Description");
+                break;
+            case "conclusionCode":
+                columnHeaders.put("columnHeader2", "Conclusion Code");
+                break;
+            case "resultCode":
+                columnHeaders.put("columnHeader2", "Result Code");
+                break;
+            case "customer":
+                columnHeaders.put("columnHeader2", "Customer");
                 columnHeaders.put("columnHeader3", "Description");
                 break;
             default:
