@@ -1,4 +1,4 @@
-// LINT_TAG 8F1AC449FD10FC72FFA8328341EC98309A20B348CA1947A36D37E7175F8AAC5C
+// LINT_TAG AB0FC0FE8A1786ED9617CF8D3D73354507A5FB5E40183D79505ED9F06A470D6C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -197,8 +197,8 @@ class ShopFloorExecutionController extends ComponentController {
 
         $scope.$on('LAUNCH_GROUP_MANAGEMENT', function() {
             self.domain.showGroupManagementFooter = false;
-            this.domain.currentGroupManagementModalState = "fullScreen";
-            this.toggleBetweenFullScreenAndModal();
+            self.domain.currentGroupManagementModalState = "fullScreen";
+            self.toggleBetweenFullScreenAndModal();
             angular.element('#sfeGroupManagement').modal('show');
             self.timeout(function() {
                 angular.element('#gmListing').trigger('click');
@@ -10320,10 +10320,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.currentElement.disableStartTime = false;
     }
 
-    openSelectSerialModal() {
+    openSelectSerialModal(groupManagementInfo) {
         this.serialNumbers = [];
         this.assignedSerialNumbers = [];
-        if (this.enableCustomDataCapture) {
+        if (this.enableCustomDataCapture || !this.objectIsEmpty(groupManagementInfo)) {
             if (this.workOrderSerialNumbers && this.workOrderSerialNumbers.length > 0) {
                 let serials = angular.copy(this.workOrderSerialNumbers);
                 this.batchList.forEach(batchRecord =>  {
@@ -10359,7 +10359,7 @@ class ShopFloorExecutionController extends ComponentController {
             for (let i = 0; i < selectedOpts.length; i++) {
                 serialNumberList.push(selectedOpts[i].value);
             }
-            if (this.enableCustomDataCapture) {
+            if (this.enableCustomDataCapture || !this.objectIsEmpty(groupManagementInfo)) {
                 if (!this.isNullOrEmpty(this.currentSelectedBatch.batchNumber)) {
                     this.currentSelectedBatch.quantity = serialNumberList.length;
                     if (groupManagementInfo) {
@@ -11014,12 +11014,11 @@ class ShopFloorExecutionController extends ComponentController {
         let orderQuantity;
         let groupManagementAdditionalCond = false;
         if (!this.objectIsEmpty(groupManagementInfo)) {
-            groupManagementAdditionalCond = !this.isNewBatch;
             orderQuantity = groupManagementInfo.workOrderQty;
         } else {
             orderQuantity = this.orderQty;
         }
-        return this.domain.sfeViewOnly || this.objectIsEmpty(this.currentSelectedBatch) || this.currentSelectedBatch.status == 'C' || orderQuantity == 1 || groupManagementAdditionalCond;
+        return this.domain.sfeViewOnly || this.objectIsEmpty(this.currentSelectedBatch) || this.currentSelectedBatch.status == 'C' || orderQuantity == 1;
     }
 
     disableSaveDataCollection() {
@@ -11028,7 +11027,11 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     disableSelectSerialOp() {
-        return this.enableCustomDataCapture && (this.objectIsEmpty(this.currentSelectedBatch) || this.currentSelectedBatch.status == 'C');
+        let groupManagementAdditionalCond = false;
+        if (!this.objectIsEmpty(this.domain.selectedGroupManagementWoTabListingRow)) {
+            groupManagementAdditionalCond = !this.isNewBatch;
+        }
+        return (this.enableCustomDataCapture && (this.objectIsEmpty(this.currentSelectedBatch) || this.currentSelectedBatch.status == 'C')) || groupManagementAdditionalCond;
     }
 
     setEditInfoInSpcDataGrid(element, index) {

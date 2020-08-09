@@ -1,4 +1,4 @@
-// LINT_TAG C1DDDE05563ADDA931DBFC0C32AF822971222A3C44B72F0C4AEE412A5E474337
+// LINT_TAG 4BD1FB94B5F091AB017C4387002FEFD0F85DE4DE89F31FFAF54FB46B3A42E6C4
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -392,26 +392,26 @@ class SfeListController extends ShopFloorExecutionController {
                             }
                         }
                     } else {
-                        this.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
+                        self.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
                     }
                 } else {
                     if (e.selectedRowsData.length > 1) {
                         if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
-                            this.domain.selectedWorkOrderData = angular.copy(e.currentSelectedRowKeys[0]);
+                            self.domain.selectedWorkOrderData = angular.copy(e.currentSelectedRowKeys[0]);
                             e.component.selectRows(self.domain.selectedWorkOrderData);
                         }
                     } else if (self.domain.workOrderHasBatch[e.selectedRowsData[0].workOrder]) {
                         self.domain.messageDialogBoxService.show(self.getVariMessage("THE_SELECTED_WORK_ORDER_HAS_ONE_OR_MORE_GROUP_ASSOCIATED_THAT_HAVE_NOT_BEEN_COMPLETED"), self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.domain.selectedWoRows = e.selectedRowsData;
+                                self.domain.selectedWoRows = e.selectedRowsData;
                                 self.scope.$emit('LAUNCH_GROUP_MANAGEMENT');
                             }
                         });
                     }
                 }
             } else {
-                if (this.domain.showGroupOperationList) {
-                    this.domain.selectedGroupOperationListRows = [];
+                if (self.domain.showGroupOperationList) {
+                    self.domain.selectedGroupOperationListRows = [];
                 }
             }
         };
