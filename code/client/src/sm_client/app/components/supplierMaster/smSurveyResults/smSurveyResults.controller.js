@@ -1,4 +1,4 @@
-// LINT_TAG 7624D685881CA3965CAB676C557B76AF77DD72AFD6DA2094801F276148D03286
+// LINT_TAG 4ADEC4EE47CC1BA2BFD8CF375D19D044C99E617BD27EDE4C164B631F88CE3937
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -66,6 +66,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 }
             }
             self.loadSurveyResults();
+            self.loadUILayout();
         });
 
         $scope.$on('SR_RECORD_SAVE', function () {
@@ -74,6 +75,7 @@ class SmSurveyResultsController extends SupplierMasterController {
 
         $scope.$on('SR_RECORD_CANCEL', function () {
             self.loadSurveyResults();
+            self.loadUILayout();
         });
 
         $scope.$on('SR_CATEGORY_UI_CONFIG_LOADED', (event, categoryInfo) => {
