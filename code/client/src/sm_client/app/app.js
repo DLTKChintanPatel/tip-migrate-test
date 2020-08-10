@@ -9,6 +9,7 @@ import Components from './components/components';
 import tipSplitter from './components/splitter/splitter';
 import assetTypeStockRoomSelect from './components/common/assetTypeStockRoomSelect/assetTypeStockRoomSelect';
 import domain from './components/transfer/transfer.domain';
+import helpForm from './components/common/modalHelpDoc/helpForm';
 
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );
@@ -27,7 +28,8 @@ let appModule = angular.module( 'app', [
     assetTypeStockRoomSelect.name,
     tipSplitter.name,
     Common.name,
-    Components.name
+    Components.name,
+    helpForm.name
 ] ).factory( 'domain', domain.factory )
 // .config(function($urlRouterProvider){
 //     // when there is an empty route, redirect to /app/dashboard
