@@ -1,4 +1,4 @@
-// LINT_TAG 80E9D48A7AB0A66474D180C743026D9EE25242ECC558894EA18BCEEC5B077192
+// LINT_TAG AA8C5BF973B6F2DC0CB0BA973C05C1AF0F6CF2343CBCE63FE607CD16011A156D
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController, { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
@@ -43,7 +43,7 @@ class riLabelController extends ReceivingInspectionController {
         this.form.lotQty = this.domain.modifiedRiIdentRec.riRecord.lotQty;
         if (this.domain.modifiedRiIdentRec.riRecord.qtyAccepted != 1) {
             this.form.qtyAccepted = this.domain.modifiedRiIdentRec.riRecord.qtyAccepted;
-            this.form.completeLabelCount = this.domain.modifiedRiIdentRec.riRecord.qtyAccepted;
+            this.form.completeLabelCount = null;
             this.form.qtyPerLabel = 1;
             this.form.oddLabelQty = 0;
             angular.element('#riqtyperlabelmodal').modal('show');
