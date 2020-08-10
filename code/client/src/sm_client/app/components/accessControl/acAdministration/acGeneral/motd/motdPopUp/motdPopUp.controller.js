@@ -1,4 +1,4 @@
-// LINT_TAG 8AC77D54967970486D7E75B1836BDBFF86853E37F2F86F1548BD62667C7750B
+// LINT_TAG B23BA406FCFD754C7D55D2638EE9C1B5020E8E9BDD41EF1307E1908E1117B89F
 'use strict';
 import $log from 'hlog';
 
@@ -127,6 +127,7 @@ class MotdPopUpController {
     changeRecord() {
         this.currMotd = this.motdList[this.currentRecordIndex];
         this.loadMotdMemo(this.currMotd, this.currentRecordIndex);
+        this.initializeAttachmentBar();
         //this.scope.$broadcast('MOTD_POP_RECORD_CHANGED');
     }
 

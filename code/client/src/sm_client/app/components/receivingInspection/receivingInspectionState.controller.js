@@ -1,4 +1,4 @@
-// LINT_TAG B0432B3D32D5796E6CA71B976FF105C338F7954110CCFA80F0458F0B3B50727B
+// LINT_TAG 4ECD1EE7A597636FBD464DA0784CABF9F028B16E55326A0023EBAF4256ECACEF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -31,6 +31,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.scope = $scope;
         this.timeout = $timeout;
         this.$compile = $compile;
+        this.state = $state;
         this.findFormLoaded = {};
         this.RIPurchasingDetailsGridContainer = this.enums.RI_PURCHASING_DETAILS_GRID_CONTAINER;
         this.inspectionTypeList = [ 'F', 'L', 'P', 'E' ];
@@ -186,7 +187,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openInitiationModal() {
-        this.lockRecord(this.domain.currentSelectedRI.risn).then( () => {
+        this.lockRecord(this.domain.currentSelectedRI.risn).then(data => {
             if (this.domain.lockedSn == this.domain.currentSelectedRI.risn && !this.domain.lockedByOther) {
                 if (this.state.current.name.includes('receivinginspectionlist')) {
                     let params = {};
@@ -234,7 +235,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                         openRIInitiationModal(this);
                     }, 0);
                 }
-            } else {
+            } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -505,15 +506,18 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
                     this.domain.initiationData.faiIncomplete = 'F';
                 }
-                this.actuallyDoInitiation();
+                this.actuallyDoInitiation(true, false);
             });
         } else {
-            this.actuallyDoInitiation();
+            this.actuallyDoInitiation(true, false);
         }
     }
 
-    actuallyDoInitiation () {
+    actuallyDoInitiation (checkForAutomation) {
         this.domain.suffixFocusId = 'Initiation';
+        this.skipUsingSourceInspection = false;
+        this.skipUsingCertifiedSupPart = false;
+        this.sourceInspectionUsed = null;
         let params = {
             ...this.domain.initiationData,
             "serialList":            this.domain.modifiedRiIdentRec.transactList,
@@ -521,13 +525,37 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             "businessUnit":          this.domain.modifiedRiIdentRec.riRecord.businessUnit,
             "risn":                  this.domain.modifiedRiIdentRec.riRecord.risn,
             "userAcceptedWarnings":  this.domain.modifiedRiIdentRec.userAcceptedWarnings,
-            "riSubTierAssociations": this.riSubTierAssociationsToSave
+            "riSubTierAssociations": this.riSubTierAssociationsToSave,
+            "checkForAutomation":    checkForAutomation
         };
         this.saveFunction = this.RIInitiationClickOK;
         return this.receivingInspectionService.getRiCriteriaList(params).then(data => {
             if (data.message) {
-                this.performNextStep = this.saveChanges;
-                this.handleValidationErrors(data.message);
+                if (data.message == 'RECEIPT_ELIGIBLE_FOR_CERTIFIED_PART') {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                        if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.actuallyDoInitiation(false);
+                        } else {
+                            this.skipUsingCertifiedSupPart = true;
+                            this.doSkipLot({}, false);
+                        }
+                    });
+                } else if (data.message == 'MATCHING_SOURCE_INSPECTION_FOUND') {
+                    let message = this.getVariMessage(data.message);
+                    message = message.replace("%1%", data.sourceInspection);
+                    this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                        if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                            this.actuallyDoInitiation(false);
+                        } else {
+                            this.skipUsingSourceInspection = true;
+                            this.sourceInspectionUsed = data.sourceInspection;
+                            this.doSkipLot({}, false);
+                        }
+                    });
+                } else {
+                    this.performNextStep = this.saveChanges;
+                    this.handleValidationErrors(data.message);
+                }
             } else {
                 angular.element('#riinitiationmodal').modal('hide');
                 this.openRiNcHistoryModal();
@@ -657,7 +685,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             params_.userAcceptedAllWarnings = this.domain.savedDataConfirmMsgs.length == 0;
             params_ = angular.merge({}, params_, params);
         }
-
+        params_.skipUsingSourceInspection = this.skipUsingSourceInspection;
+        params_.skipUsingCertifiedSupPart = this.skipUsingCertifiedSupPart;
+        params_.sourceInspectionUsed = this.sourceInspectionUsed;
         $log.info("doSkipLot params: ", params_);
         this.domain.skipLotParamsCashed = params_;
         this.dataService.skipRiInspect(params_).then(result => {
@@ -671,6 +701,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 angular.element('#riinitiationmodal').modal('hide');
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+                if (this.state.current.name == "app.receivinginspection.receivinginspectionidentification") {
+                    this.$state.go("app.receivinginspection.receivinginspectionidentification", {}, { "reload": 'app.receivinginspection.receivinginspectionidentification' });
+                }
             }
             this.unlockRecord(this.domain.currentSelectedRI.risn);
         });
@@ -839,7 +872,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     // Modify key Data
     showModifyKeyData() {
-        this.lockRecord(this.domain.currentSelectedRI.risn).then( () => {
+        this.lockRecord(this.domain.currentSelectedRI.risn).then(data => {
             if (this.domain.lockedSn == this.domain.currentSelectedRI.risn && !this.domain.lockedByOther) {
                 this.keyDataGridData = [];
                 this.keyDataModified = false;
@@ -864,7 +897,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                         }
                     });
                 }
-            } else {
+            } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });

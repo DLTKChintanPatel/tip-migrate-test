@@ -1,4 +1,4 @@
-// LINT_TAG 1810CBCA08750D4BF0A09F335EA56431B5E63663F326BE0629ED299D478CDE23
+// LINT_TAG 3EA3FC7470600696A604654B5DCF714631384C77A4B6A88B34E91D5049E95BC2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -334,16 +334,20 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
                             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                             this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
-                                if (data.message) {
-                                    this.ipInspectInspectMessage = this.getVariMessage(data.message);
-                                    angular.element('#riInspectInspectWarn').modal('show');
-                                } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                    this.ipInspectInspectMessage = this.generateRecordLockInfoMessage(data);
-                                    angular.element('#riInspectInspectWarn').modal('show');
-                                    //Only two fields are editable in screen
-                                    this.setScreenViewOnly();
-                                } else {
-                                    this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
+                                if (!this.objectIsEmpty(data)) {
+                                    if (data.message) {
+                                        this.ipInspectInspectMessage = this.getVariMessage(data.message);
+                                        angular.element('#riInspectInspectWarn').modal('show');
+                                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                                        //Only two fields are editable in screen
+                                        this.setScreenViewOnly();
+                                        if (data.lockedBy != this.userData.loginId) {
+                                            this.ipInspectInspectMessage = this.generateRecordLockInfoMessage(data);
+                                            angular.element('#riInspectInspectWarn').modal('show');
+                                        }
+                                    } else {
+                                        this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
+                                    }
                                 }
                             });
                         }
@@ -1933,24 +1937,32 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         if (this.domain.currentSelectedRICriteria && !this.domain.currentSelectedRICriteria.isTextRevised) {
             this.getMemoText(this.domain.currentSelectedRICriteria.resultMtsn).then(data => {
                 this.timeout(() => {
-                    this.domain.currentSelectedRICriteria.resultText = data;
-                    $('#resultRemarks').html(this.domain.currentSelectedRICriteria.resultText);
+                    if (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.resultText) {
+                        this.domain.currentSelectedRICriteria.resultText = data;
+                        $('#resultRemarks').html(this.domain.currentSelectedRICriteria.resultText);
+                    }
                 }, 0);
             }).catch(err => {
                 this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
             this.getInstructionMemoText(this.domain.currentSelectedRICriteria.instMtsn, this.domain.currentSelectedRICriteria.critCode, this.domain.currentSelectedRICriteria.critRev, this.domain.currentSelectedRICriteria.critType, this.domain.currentSelectedRICriteria.critSn).then(data => {
                 this.timeout(() => {
-                    this.domain.currentSelectedRICriteria.instructionsText = data;
-                    $('#instructions').html(this.domain.currentSelectedRICriteria.instructionsText);
-                    this.tryAutoExpandInstructions();
+                    if (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.instructionsText) {
+                        this.domain.currentSelectedRICriteria.instructionsText = data;
+                        $('#instructions').html(this.domain.currentSelectedRICriteria.instructionsText);
+                        this.tryAutoExpandInstructions();
+                    }
                 }, 0);
             }).catch(err => {
                 this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
         } else if (this.domain.currentSelectedRICriteria) {
-            $('#resultRemarks').html(this.domain.currentSelectedRICriteria.resultText);
-            $('#instructions').html(this.domain.currentSelectedRICriteria.instructionsText);
+            if (this.domain.currentSelectedRICriteria.resultText) {
+                $('#resultRemarks').html(this.domain.currentSelectedRICriteria.resultText);
+            }
+            if (this.domain.currentSelectedRICriteria.instructionsText) {
+                $('#instructions').html(this.domain.currentSelectedRICriteria.instructionsText);
+            }
         }
     }
 
@@ -3201,7 +3213,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             };
             this.dataService.uploadRiCriteriaResults(params).then( data => {
                 if ( data.data.message ) {
-                    this.showWarningMessages(data.data.message);
+                    let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    warningMessage = warningMessage.replace("%1%", file.name);
+                    this.showWarningMessages(warningMessage);
                 } else {
                     this.loadData();
                 }

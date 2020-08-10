@@ -1,4 +1,4 @@
-// LINT_TAG 8D3F7BF7AFC05E3BFB9B36CBED6D2B22A2AA5DC33BEF5505FDFA84322AF1DEE2
+// LINT_TAG 89F5D00DEC6C8E0936DA459EFEDDBE30ABDE653134E38393561ECF47355EB14B
 'use strict';
 import $log from 'hlog';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -456,10 +456,10 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
             params.riMaster.firstDate = this.domain.selectedListRow.firstDate ? this.dateToFrmtDate( this.domain.selectedListRow.firstDate ) : null;
             this.riMasterRelationSamplingService.saveUpdateRiSampleLevelList(params).then(data =>{
                 if ( data.message == "ACTIVE_RI_MASTER_EXIST" ) {
-                    this.warningMessage = this.vari[0][data.data.message];
+                    this.warningMessage = this.vari[0][data.message];
                     angular.element( "#riMasterRelationSamplingWarningMess" ).modal( "show" );
                 }  else if ( data.message == "DEACTIVE_RI_MASTER_EXIST" ) {
-                    this.warningMessage = this.vari[0][data.data.message];
+                    this.warningMessage = this.vari[0][data.message];
                     angular.element( "#riMasterRelationSamplingWarningMess" ).modal( "show" );
                 } else if (data.message) {
                     this.warningMessage = data.message;

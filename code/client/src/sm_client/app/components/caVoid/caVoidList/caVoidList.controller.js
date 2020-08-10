@@ -1,4 +1,4 @@
-// LINT_TAG 4734262554E06E6D15BFF73D529CEB5738CF67D568B9A8FEB3A53FA6F67167BF
+// LINT_TAG BA93510BD619E762319C8281502E2FA41D0588B48F4EAF82F24EAD6BF3C05A6A
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
@@ -13,6 +13,11 @@ class caVoidListController extends caVoidController {
 
         this.caVoidGridContainer = "caVoidGridContainer";
         this.caVoidGridConfig = this.getCaVoidGridConfig(this);
+
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.voidGridData,
+            "paginate": false
+        });
 
         var self = this;
         $scope.$on('CA_VOID_CHANGED', function () {
@@ -52,6 +57,10 @@ class caVoidListController extends caVoidController {
             $log.info('onContentReady', e);
             superOnContentReady(e);
             if (self.domain.voidGridData.length > 0) {
+                let filter = e.component.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+
                 if (self.domain.currentVoidIndex < 0) {
                     e.component.selectRowsByIndexes([ 0 ]);
                     self.domain.currentVoidIndex = 0;
@@ -60,6 +69,17 @@ class caVoidListController extends caVoidController {
                     $log.info("currentVoidIndex:", self.domain.currentVoidIndex);
                     e.component.selectRows([ self.domain.currentVoidRecord ]);
                 }
+
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.currentGridResults = self.domain.mapSource.store()._array;
+
+                if (filter || sortOptions) {
+                    self.domain.mapSource.load().done(items => {
+                        self.domain.currentGridResults = items;
+                        self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
+                    });
+                }
             }
         };
         gridConfig.onRowClick = (e) => {
@@ -67,8 +87,8 @@ class caVoidListController extends caVoidController {
             if (gridDoubleClick(e)) {
                 self.navToFormViewTab(e);
             } else {
-                self.domain.currentVoidIndex = self.domain.voidGridData.indexOf(e.data);
-                self.domain.currentVoidRecord = self.domain.voidGridData[self.domain.currentVoidIndex];
+                self.domain.currentVoidIndex = self.domain.currentGridResults.indexOf(e.data);
+                self.domain.currentVoidRecord = self.domain.currentGridResults[self.domain.currentVoidIndex];
             }
         };
         let superOnRowScroll = gridConfig.onRowScroll;

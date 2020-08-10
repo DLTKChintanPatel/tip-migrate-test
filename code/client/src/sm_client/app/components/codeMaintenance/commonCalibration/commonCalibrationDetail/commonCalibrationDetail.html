@@ -4,13 +4,13 @@
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].COMMON_CALIBRATION_CODE
                 }}</label>
             <input type="text" id="critCode" ng-disabled="vm.isScreenReadOnly || vm.critRecord.critSn != 0"
-                ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" capitalize="true"
+                ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" maxlength="20" capitalize="true"
                 ng-class="{'required-field': vm.element.drawRedBorder}"  name="critCode" autocomplete="off"/>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION
                 }}</label>
-            <input type="text" ng-model="vm.critRecord.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control"
+            <input type="text" maxlength="30" ng-model="vm.critRecord.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control"
                 ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" autocomplete="off"  name="none"/>
         </div>
         <div class="col-md-3">

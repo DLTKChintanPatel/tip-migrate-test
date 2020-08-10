@@ -1,4 +1,4 @@
-// LINT_TAG 8BD203D80075A7FBB2DE9E8383C0E8954AB94B79CE88E38BB5338BD55C9DB011
+// LINT_TAG 523AB710EF58B3259EF417BBFBE7DC20A2E99EBBF7E1EDC13ADBB24465F35550
 'use strict';
 import $log from 'hlog';
 import TmPersonnelClassController from '../tmPersonnelClass.controller';
@@ -18,7 +18,8 @@ class TmPersonnelClassListController extends TmPersonnelClassController {
         this.tmPersonnelClassService = tmpersonnelclassservice;
         this.domain = tmpersonnelclassdomain;
 
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = this.enums.TM_PERSONNEL_CLASS_LIST_GRID_CONTAINER;
+        this.gridListGenericName = this.enums.TM_PERSONNEL_CLASS_LIST_GRID_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -27,6 +28,11 @@ class TmPersonnelClassListController extends TmPersonnelClassController {
         if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
+
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData,
+            "paginate": false
+        });
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             self.updateGridRow();
@@ -38,7 +44,17 @@ class TmPersonnelClassListController extends TmPersonnelClassController {
 
     updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRows(this.domain.currentSelectedRecord, false );
+        if (this.domain.currentSelectedRecord) {
+            // let key = {
+            //     'personnelClass': this.domain.currentSelectedRecord.personnelClass,
+            //     'businessUnit':   this.domain.currentSelectedRecord.businessUnit
+            // };
+            dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+            // dataGrid.selectRows(key, false);
+            // dataGrid.option('focusedRowIndex', this.domain.currentRecordIndex);
+        } else {
+            dataGrid.selectRows(null, false);
+        }
     }
 
     getListGridConfigs (self) {
@@ -50,45 +66,64 @@ class TmPersonnelClassListController extends TmPersonnelClassController {
             "mode": 'row'
         };
         gridConfig.scrolling = {
-            "mode": "standard"
+            "mode": "virtual"
         };
+        // gridConfig.keyExpr = [ 'personnelClass', 'businessUnit' ];
+        // gridConfig.focusedRowEnabled = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            e.component.beginUpdate();
             superOnContentReady(e, true);
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
+                let filter = e.component.getCombinedFilter();
+                $log.info('filter', filter);
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
+
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                }
+
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.currentGridResults = self.mapSource.store()._array.slice();
+
+                if (filter || sortOptions) {
+                    self.mapSource.load()
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self.domain.currentGridResults = items;
+                            self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                            self.updateGridRow();
+                        });
                 } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.updateGridRow();
                 }
             }
-            e.component.endUpdate();
         };
 
-        let superOnRowScroll = gridConfig.onRowScroll;
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
-            superOnRowScroll(e);
+            self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+            self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
+            // e.component.option('focusedRowIndex', self.domain.currentRecordIndex);
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
                 self.navToFormViewTab();
             } else {
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
             }
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, self, self.gridListContainer, self.gridListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
         return gridConfig;
     }
 

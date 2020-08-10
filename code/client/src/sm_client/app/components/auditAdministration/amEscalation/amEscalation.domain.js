@@ -1,4 +1,4 @@
-// LINT_TAG 46B8D9A0B9385F88A6FD00A75BC2E5DA63D2422DA11C8997FFF665D72641BDC0
+// LINT_TAG 1AFE5F255D8B9D0176922F340352F84BD1AE9C4C31B6564CB2E9236AEEEFF2FA
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +7,7 @@ class AmEscalationDomain {
     constructor() {
         AP.set(this, {});
         this.amEscalationGridData = [];
+        this.amEscMapList = [];
         this.currentEscRecord = {};
         this.origEscRecord = {};
         this.activeQuery = true;
@@ -26,7 +27,7 @@ class AmEscalationDomain {
     setCurrentEsc(rec) {
         this.origEscRecord = rec;
         this.currentEscRecord = angular.copy(rec);
-        if(this.origEscRecord.nextEscDate) {
+        if (this.origEscRecord.nextEscDate) {
             this.currentEscRecord.nextEscDate = new Date(this.origEscRecord.nextEscDate);
         }
         this.recordChanged = false;
@@ -39,8 +40,6 @@ class AmEscalationDomain {
     markChanged() {
         this.recordChanged = true;
     }
-
-
 
     static factory() {
         return new AmEscalationDomain();

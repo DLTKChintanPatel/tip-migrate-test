@@ -1,4 +1,4 @@
-// LINT_TAG DA44910D246A09CC7D0FA8069DCFD1F4307977E6E8C0EE7B9D40FFA9884564AA
+// LINT_TAG B7FC9B2457E1A6ABA510FAA059B3D1229675844110A2923472D22D4A9B75601D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,14 +8,14 @@ import chIdentificationService from '../../../../../chIdentification/chIdentific
 import controller from '../../../../../chIdentification/chIdentification.controller';
 import template from '../../../../../chIdentification/chIdentification.html!text';
 
-let chTypeUiConfigIdentificationComponent = function(){
+let chTypeUiConfigIdentificationComponent = function() {
     return {
         template,
         controller,
-        restrict: 'E',
-        controllerAs: 'vm',
-        scope: {},
-        bindToController: true
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
     };
 };
 

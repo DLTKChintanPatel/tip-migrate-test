@@ -1,4 +1,4 @@
-// LINT_TAG 5781F09C0AECFC159DC719D624B7010B276EDD2A8F52A88FB1104902B8282E51
+// LINT_TAG E8B2ADA0AEFE630A338F4593842DC12910D598DD68B7A819497FC64BF83ADDEB
 'use strict';
 import $log from 'hlog';
 
@@ -30,6 +30,7 @@ class SpecificCriteriaDomain {
         this.isFromSfeWorkIns = false;
 
         this.queryObject = {};
+        this.fromWorkInstruction = false;
     }
 
     clear () {

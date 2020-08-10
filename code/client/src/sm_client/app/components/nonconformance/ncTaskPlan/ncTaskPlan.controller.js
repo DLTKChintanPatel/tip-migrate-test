@@ -1,4 +1,4 @@
-// LINT_TAG 11FCDC6C0FB3A54CF2A200ACE95A40CD77E39474EFA76190B1E9A6A632FDD403
+// LINT_TAG F44E401D641BE025DC36D4AE3328BEBF3CB6E891B28FFE8C499FA97EECA14EEE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -41,6 +41,7 @@ class NcTaskPlanController extends NonconformanceController {
         this.lineNumber = $stateParams.lineNumber;
         this.currentNumber = $stateParams.currentNumber;
         this.currentDisp = $stateParams.currentDisp;
+        this.performActionBasedOnSetup = false;
         let self = this;
         if ( this.vari ) {
             this.activate( self );
@@ -241,7 +242,10 @@ class NcTaskPlanController extends NonconformanceController {
                             container.append(`${""} `);
                         }
                         if (options.data.isEditable == true && self.ncPwadmin.allowEditAssignedTo == "T") {
-                            container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self1.ncscope));
+                            container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" style="padding-top: 8px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self1.ncscope));
+                        }
+                        if (options.data.assignTo) {
+                            container.append(self1.$compile(`<i class="glyphicon glyphicon-info-sign pull-right" style="right: 5px" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)(self1.ncscope));
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
@@ -609,6 +613,10 @@ class NcTaskPlanController extends NonconformanceController {
 
     saveAndNavBack ( continueWithoutResultComment, continueWithoutAssignTo ) {
         if (!this.recordIsViewOnly) {
+            // if (this.fromState == "app.nonconformance.ncclosure") {
+            //     this.performActionBasedOnSetup = true;
+            // }
+            this.performActionBasedOnSetup = true;
             let dataGrid = getGridInstance( this.ncTaskPlanGridContainer );
             dataGrid.saveEditData().then( () => {
                 this.saveTaskPlans( false, false, continueWithoutResultComment, continueWithoutAssignTo, true ).then( () => {
@@ -629,10 +637,18 @@ class NcTaskPlanController extends NonconformanceController {
                             } );
                         } else {
                             angular.element( '#warningMessNcTask' ).modal( 'hide' );
-                            let params = {
-                                "currentNumber": this.currentNumber
-                            };
-                            this.$state.go( this.fromState, params );
+                            if (this.fromState == "app.nonconformance.ncclosure") {
+                                let params = {
+                                    "currentNumber":     this.currentNumber,
+                                    "validationMessage": this.validationMessage ? this.validationMessage : null
+                                };
+                                this.$state.go( this.fromState, params );
+                            } else {
+                                let params = {
+                                    "currentNumber": this.currentNumber,
+                                };
+                                this.$state.go( this.fromState, params );
+                            }
                         }
                     }
                 } );
@@ -824,14 +840,15 @@ class NcTaskPlanController extends NonconformanceController {
 
         $log.info( 'saveTaskPlans' );
         let request = {
-            "businessUnit": this.userData.businessUnit,
-            "ncsn":         this.ncRecord.ncsn,
-            "loginId":      this.userData.loginId,
-            "ncTaskPlans":  this.ncTaskPlanGridData,
-            "ncStatus":     this.ncRecord.ncStatus,
-            "ncPwadmin":    this.ncPwadmin,
-            "letters":      ncLettersList,
-            "lineNumbers":  lineNumbers
+            "businessUnit":              this.userData.businessUnit,
+            "ncsn":                      this.ncRecord.ncsn,
+            "loginId":                   this.userData.loginId,
+            "ncTaskPlans":               this.ncTaskPlanGridData,
+            "ncStatus":                  this.ncRecord.ncStatus,
+            "ncPwadmin":                 this.ncPwadmin,
+            "letters":                   ncLettersList,
+            "lineNumbers":               lineNumbers,
+            "performActionBasedOnSetup": this.performActionBasedOnSetup
         };
         if ( cleanup ) {
             $log.info( 'cleanup' );
@@ -842,7 +859,7 @@ class NcTaskPlanController extends NonconformanceController {
                     $log.info( 'Received saveNcTaskPlans: ', data );
                     let message = data.message;
                     this.skipDateActionDueValidation = false;
-                    if ( message ) {
+                    if ( message && message != "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         if ( message.indexOf( "exception" ) >= 0 ) {
                             this.warningMessage = message;
                         } else {
@@ -864,6 +881,9 @@ class NcTaskPlanController extends NonconformanceController {
                         this.resetRevisionFlag();
                         this.updateViews();
                         this.fillMemoText();
+                        if ( message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
+                            this.validationMessage = message;
+                        }
                     }
                 } );
         }
@@ -938,32 +958,38 @@ class NcTaskPlanController extends NonconformanceController {
     }
 
     updateTaskPlanText (scope) {
-        if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
-            super.lockNc(this.ncRecord.ncsn);
-        }
         if (!scope) {
             scope = this;
+        }
+        if (scope.domain.lockedNcsn != scope.ncRecord.ncsn) {
+            scope.lockNc(scope.ncRecord.ncsn);
         }
         $log.info( 'updateTaskPlanText ' );
         let row = scope.getSelectedRow();
         if ( row != null ) {
             row.isTaskPlanTextRevised = 'T';
             row.taskPlanText = angular.copy(scope.taskPlanText);
+            if (this.bindValue && this.bindValue == "taskPlanText") {
+                row.taskPlanText = angular.copy(this.textValue);
+            }
         }
     }
 
     updateResultText (scope) {
-        if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
-            super.lockNc(this.ncRecord.ncsn);
-        }
         if (!scope) {
             scope = this;
+        }
+        if (scope.domain.lockedNcsn != scope.ncRecord.ncsn) {
+            scope.lockNc(scope.ncRecord.ncsn);
         }
         $log.info( 'updateResultText ' );
         let row = scope.getSelectedRow();
         if ( row != null ) {
             row.isResultTextRevised = 'T';
             row.resultsText = angular.copy(scope.resultsText);
+            if (this.bindValue && this.bindValue == "resultsText") {
+                row.taskPlanText = angular.copy(this.textValue);
+            }
         }
     }
 
@@ -1393,7 +1419,7 @@ class NcTaskPlanController extends NonconformanceController {
                 }
                 this.domain.lockedByOther = false;
                 if (this.ncRecord) {
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -1410,7 +1436,7 @@ class NcTaskPlanController extends NonconformanceController {
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
                     if (this.ncRecord) {
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     this.saveTaskPlans( true, true );
                 }
@@ -1567,6 +1593,18 @@ class NcTaskPlanController extends NonconformanceController {
             if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
                 super.lockNc(this.ncRecord.ncsn);
             }
+        }
+    }
+
+    drilldownAssignedTo(index) {
+        let datagrid = getGridInstance(this.ncTaskPlanGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.assignTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
+            });
         }
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG ACBBF37414089F24A06BE3C58296266FEAE3838CFEF753E6B635BEE285F3431
+// LINT_TAG 779109996473330AE72E2724BAEE745B399542DD06DC3E2D8C3238F758D25595
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -75,6 +75,19 @@ class GaApprovalsController extends ComponentController {
     }
 
     activate () {
+        let ids = [
+            '#changeApprovalModel',
+            '#approvalCommentsModel'
+        ];
+        for (let id of ids) {
+            $(id).find('.modal-content').resizable({});
+            $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
+            $(id).on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
+        }
         super.activate();
         if (this.businessUnit != null && this.planNumber != null && this.planRevision != null) {
             if (!this.planApprovalType && (this.planItem == 'OPERATION CODE' || this.planItem == "INSTRUCTIONS") ) {

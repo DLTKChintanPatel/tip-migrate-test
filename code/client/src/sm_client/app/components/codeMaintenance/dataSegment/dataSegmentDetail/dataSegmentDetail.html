@@ -219,24 +219,22 @@
                     <label>{{vm.vari[0].REQUIRED}}</label>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-sm-12">
-                    <label>{{vm.assetTypeLabel}}</label>
+            <div class="row" ng-hide="!vm.showRecordAssetGroupGrid">
+                <div class="col-sm-10"></div>
+                <div class="col-sm-2 pull-right">
+                    <button class="btn" title="New" ng-disabled="vm.domain.viewOnly" ng-click="vm.addNewRecordAssetGroup()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                    <button class="btn" title="Delete" ng-disabled="vm.domain.viewOnly" ng-click="vm.deleteRecordAssetGroup()"><i class="glyphicon glyphicon-minus noMargin"></i></button>    
                 </div>
             </div>
-            <div class="row">
-                <div class="col-sm-12" ng-hide="vm.segmentRecord.assetInputType != 'assetNumber'">
-                    <input type="text" class="form-control" maxlength="32" ng-model="vm.segmentRecord.assetNumber" ng-disabled="vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();" 
-                    capitalize="true"><span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                </div>
-                <div class="col-sm-12" ng-hide="vm.segmentRecord.assetInputType != 'assetFamily'">
-                    <input type="text" class="form-control" maxlength="32" ng-model="vm.segmentRecord.assetFamily" ng-disabled="vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();" 
-                    capitalize="true"><span ng-click="vm.openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
-                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-                </div>
-                <div class="col-sm-12" ng-hide="vm.segmentRecord.assetInputType != 'undefined'">
-                    <input type="text" class="form-control" maxlength="32" readonly >
+            <div class="row" ng-hide="!vm.showRecordAssetGroupGrid">
+                <div class="col-sm-12">
+                    <tipgrid
+                        gridcontainer="vm.recordAssetGroupsGridContainer"
+                        gridconfig="vm.recordAssetGroupsGridConfig"
+                        results="vm.domain.recordAssetGroupsGridData"
+                        lang= "vm.vari[0]"
+                        pagescope= "vm">
+                    </tipgrid>
                 </div>
             </div>
         </div>

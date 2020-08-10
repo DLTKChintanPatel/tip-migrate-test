@@ -1,4 +1,4 @@
-// LINT_TAG AFFC4707F769E0C79DFFD2AA4CB82761C05FA8E772E979E18BADFE260BEE6365
+// LINT_TAG 4CC82C2C9F319A47A0DB15306072748CFA145F29D5CC13A6494E271FB57AB76F
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -8,7 +8,7 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 
 class TmPersonnelMasterController extends ComponentController {
-    constructor ( name, dataService, tmpersonnelmasterdomain, tmpersonnelmasterservice, $state, $stateParams, $q, $scope, $compile, $timeout ) {
+    constructor ( name, dataService, tmpersonnelmasterdomain, tmpersonnelmasterservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope, $compile );
         this.domain = tmpersonnelmasterdomain;
         if (!this.domain.startMs) {
@@ -26,6 +26,7 @@ class TmPersonnelMasterController extends ComponentController {
         this.tmPmHistoryListGenericName = "tmPmHistoryListGenericName";
         this.commentSectionShow = true;
         this.tmPmModalHeaderLable = "";
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -67,6 +68,7 @@ class TmPersonnelMasterController extends ComponentController {
         record.dateHired = this.dateToFrmtDate(record.dateHired);
         record.nextAssessmentDate = this.dateToFrmtDate(record.nextAssessmentDate);
         record.dateAssigned = this.dateToFrmtDate(record.dateAssigned);
+        record.dateModified = this.frmtDateDetailedToDate(record.dateModified);
     }
 
     saveData(record) {
@@ -92,12 +94,17 @@ class TmPersonnelMasterController extends ComponentController {
                             let oldRecord = this.domain.currentSelectedRecord;
                             this.showPersonnelToSkillRelPrompt(oldRecord, params.tmPersonnelDTO);
                         }
+                        let oldIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         this.domain.currentSelectedRecord = data.tmPersonnelDTO;
                         if ( this.domain.newRecord == true ) {
                             this.domain.originalGridData.push( data.tmPersonnelDTO );
-                            this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                            this.domain.currentGridResults.push( data.tmPersonnelDTO );
+                            this.domain.currentRecordIndex = ( this.domain.currentGridResults.length - 1 );
                         } else {
-                            this.domain.originalGridData[this.domain.currentRecordIndex] = data.tmPersonnelDTO;
+                            if (oldIndex != -1) {
+                                this.domain.originalGridData[oldIndex] = data.tmPersonnelDTO;
+                            }
+                            this.domain.currentGridResults[this.domain.currentRecordIndex] = data.tmPersonnelDTO;
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('RECORD_CHANGED');
@@ -137,9 +144,12 @@ class TmPersonnelMasterController extends ComponentController {
     }
 
     deleteSegment() {
+        let recordToDelete = angular.copy(this.domain.currentSelectedRecord);
+        this.convertDateBack(recordToDelete);
+
         let params = {
             "isNew":          false,
-            "tmPersonnelDTO": this.domain.currentSelectedRecord,
+            "tmPersonnelDTO": recordToDelete,
             "businessUnit":   this.userData.businessUnit
         };
         params.tmPersonnelDTO.RStatus = "I";
@@ -151,13 +161,17 @@ class TmPersonnelMasterController extends ComponentController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessTmPersonnelMaster').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
+                    let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                    if (index != -1) {
+                        this.domain.originalGridData.splice(index, 1);
+                    }
+                    this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.currentGridResults.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         } else {
                             this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
@@ -171,64 +185,78 @@ class TmPersonnelMasterController extends ComponentController {
     }
 
     reactivateSegment() {
-        let params = {
-            "isNew":          false,
-            "tmPersonnelDTO": this.domain.currentSelectedRecord,
-            "businessUnit":   this.userData.businessUnit
-        };
-        params.tmPersonnelDTO.RStatus = "A";
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PERSONNEL_MASTER);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let recordToReactivate = angular.copy(this.domain.currentSelectedRecord);
+                    this.convertDateBack(recordToReactivate);
 
-        this.saveOrUpdatePersonnelMaster( params )
-            .then( data => {
-                $log.info( 'saveOrUpdatePersonnelMaster: ', data );
-                if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessTmPersonnelMaster').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    let params = {
+                        "isNew":          false,
+                        "tmPersonnelDTO": recordToReactivate,
+                        "businessUnit":   this.userData.businessUnit
+                    };
+                    params.tmPersonnelDTO.RStatus = "A";
+
+                    this.saveOrUpdatePersonnelMaster( params )
+                        .then( data => {
+                            $log.info( 'saveOrUpdatePersonnelMaster: ', data );
+                            if ( data.message ) {
+                                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                angular.element('#warningMessTmPersonnelMaster').modal('show');
+                            } else {
+                                let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                                if (index != -1) {
+                                    this.domain.originalGridData.splice(index, 1);
+                                }
+                                this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                                if (this.domain.currentGridResults.length > 0) {
+                                    if (this.domain.currentRecordIndex == 0) {
+                                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                                    } else {
+                                        this.domain.currentRecordIndex--;
+                                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
+                                    }
+                                    this.domain.saveCancel();
+                                    this.segmentScope.$broadcast('DELETE_DATA');
+                                } else {
+                                    this.domain.currentSelectedRecord = null;
+                                    this.domain.saveCancel();
+                                    this.navToQueryTab();
+                                }
+                            }
+                        } );
                 }
             } );
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -241,11 +269,11 @@ class TmPersonnelMasterController extends ComponentController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {
@@ -320,6 +348,7 @@ class TmPersonnelMasterController extends ComponentController {
     openTmPmHistoryModal(fromScreen, gridData) {
         this.commentSectionShow = true;
         this.tmPmModalHeaderLable = "";
+        this.showTmPmAuditModal = true;
         $("#commentAudit").html("");
         angular.element("#tmPmHistoryModal").modal("show");
         this.tmPmHistoryListGridConfig = this.getTmPmHistoryGridConfig(fromScreen);
@@ -392,6 +421,8 @@ class TmPersonnelMasterController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
+                "dataType":  'date',
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang.DATE_REVISED
             },
             {
@@ -514,6 +545,8 @@ class TmPersonnelMasterController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
+                "dataType":  'date',
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang.DATE_REVISED
             },
             {
@@ -608,6 +641,10 @@ class TmPersonnelMasterController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    tmPmAuditOkClicked() {
+        this.showTmPmAuditModal = false;
     }
 }
 

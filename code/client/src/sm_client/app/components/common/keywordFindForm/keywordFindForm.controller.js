@@ -1,4 +1,4 @@
-// LINT_TAG BEB6DC055BA9439F68C58B7F792AC96A5E7BA4293961FC6545B7897278BDB962
+// LINT_TAG 7B7FE2D3582090BAAF747EB3A6D3294CCEC51E6579801AD05A111E0450059B6D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,6 +19,13 @@ class keywordFindFormController {
     }
 
     initialize() {
+        $('#keywordQueryDm').find('.modal-content').resizable({});
+        $('#keywordQueryDm').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#keywordQueryDm').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.keywordListGridConfig = this.getkeywordListGridConfig();
         this.keywordListGridData = [];
         this.findForm = {};
@@ -36,7 +43,7 @@ class keywordFindFormController {
         angular.element('#keywordListTab').trigger('click');
         this.keywordListGridData = [];
         let params = {
-            "keyword":     this.findForm.keyword ? this.findForm.keyword : null,
+            "keyword":      this.findForm.keyword ? this.findForm.keyword : null,
             "rstatus":      "A",
             "businessUnit": this.userData.businessUnit
         };

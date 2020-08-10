@@ -1,4 +1,4 @@
-// LINT_TAG AC56A39CE37EB9E1A1E4BC03AE7EA7613ADD26124D1221DB5675448F3D42507
+// LINT_TAG DFEC09CEBFA4751467BF4665D7320BB65E9C30392B5B5A2A76D2057B386A2E7C
 
 'use strict';
 import $log from 'hlog';
@@ -22,6 +22,20 @@ class MassReassCommForNcCaController {
         this.messageDialogBoxService = messageDialogBoxService;
         currentScope = this;
         // this.initialize();
+        let ids = [
+            '#massReassCommModal',
+            '#approvalLoginIds',
+            '#warningMessMassReassCommCaNc'
+        ];
+        for (let id of ids) {
+            $(id).find('.modal-content').resizable({});
+            $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
+            $(id).on('show.bs.modal', function () {
+                $(this).find('.modal-body').css({
+                    'max-height': '100%'
+                });
+            });
+        }
     }
 
     initialize() {

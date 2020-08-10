@@ -1,4 +1,4 @@
-// LINT_TAG 5DCD8424BBDC460346AD4666CA87F35F8DBD31E0B2BA70EFE77B277253D1721B
+// LINT_TAG 8D96FFB27B97BE38B968F2BFEDB07B05ACCD0CD4F3D8197F31FE241FCD5CBCDD
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1005,16 +1005,20 @@ class CaFollowUpController extends CorrectiveActionController {
                 if (this.caRecord && this.caRecord.casn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.caRecord.casn).then( data => {
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
-                            angular.element('#warningMessCaFlw').modal('show');
-                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                            angular.element('#warningMessCaFlw').modal('show');
-                            this.setScreenViewOnly(true);
-                        } else {
-                            if (this.notificationService) {
-                                this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessCaFlw').modal('show');
+                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly(true);
+                                if (data.lockedBy != this.userData.loginId) {
+                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                    angular.element('#warningMessCaFlw').modal('show');
+                                }
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                                }
                             }
                         }
                     });
@@ -1368,7 +1372,8 @@ class CaFollowUpController extends CorrectiveActionController {
 
     openTaskPlanning () {
         let params = {
-            "fromState": this.$state.current.name
+            "fromState":      this.$state.current.name,
+            "screenReadOnly": !this.domain.userHasEditAccess
         };
         this.$state.go( 'app.correctiveaction.cataskplan', params );
     }
@@ -1583,8 +1588,10 @@ class CaFollowUpController extends CorrectiveActionController {
                 } else {
                     this.updateMemosTextForLetter();
                 }
-                this.domain.setCaReturnState(null);
-                this.domain.clearPreviousStateData();
+                if ( !super.getGoingToState().includes( "app.correctiveaction" ) ) {
+                    this.domain.setCaReturnState(null);
+                    this.domain.clearPreviousStateData();
+                }
                 this.domain.lockedByOther = false;
                 if (this.caRecord) {
                     this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);

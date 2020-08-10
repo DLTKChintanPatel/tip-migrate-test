@@ -1,4 +1,4 @@
-// LINT_TAG 373FDF519BADEA52002EDD744C496A6D85282BD137E7ADDB56E038B561211B8C
+// LINT_TAG 5AAF0932879A90D2F915AE63E1E9AC5D3EEC39B0D5A141BDC65006CA402B0795
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -79,6 +79,9 @@ class TmSkillLevelListController extends TmSkillLevelController {
     }
 
     listGetGridConfig ( self ) {
+        if (!self) {
+            self = this;
+        }
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.tmSkillLevelListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -106,10 +109,10 @@ class TmSkillLevelListController extends TmSkillLevelController {
             $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
+            let self = this;
 
-            if ( this.domain.tmSkillLevelGridData && this.domain.tmSkillLevelGridData.length > 0 && this.firstLoad ) {
-                this.firstLoad = false;
-                var dataGrid = getGridInstance( self.tmSkillLevelListGridContainer );
+            if ( this.domain.tmSkillLevelGridData && this.domain.tmSkillLevelGridData.length > 0) {
+                var dataGrid = e.component;
                 let filter = dataGrid.getCombinedFilter();
                 $log.info( 'filter', filter );
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -129,25 +132,15 @@ class TmSkillLevelListController extends TmSkillLevelController {
                 self.mapSource.filter( filter ? filter : null );
                 self.mapSource.sort( sortOptions ? sortOptions : null );
 
-                self.domain.setCurrentGridResults( self.mapSource.store()._array );
+                self.domain.setCurrentGridResults( self.mapSource.store()._array.slice() );
 
-                let self_ = this;
                 if ( filter || sortOptions ) {
-                    self_.mapSource.load()
+                    self.mapSource.load()
                         .done( function ( items ) {
                             $log.info( 'My filtered datasource', items );
-                            self_.domain.setCurrentGridResults( items );
-                            if ( !self_.firstLoad ) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
-                                self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true;
-                            // } else {
-                            //     self_.firstLoad = false;
-                            }
+                            self.domain.setCurrentGridResults( items );
+                            self.domain.currentTmSkillLevelRecordIndex = self.domain.getCurrentGridResults().indexOf(lastSelectedRow);
                         } );
-                // } else {
-                //     self_.firstLoad = false;
                 }
 
                 // if ( Object.keys( self.domain.getNcData() ).length == 0 ) {

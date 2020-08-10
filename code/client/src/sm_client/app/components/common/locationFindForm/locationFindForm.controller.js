@@ -1,4 +1,4 @@
-// LINT_TAG FB4FD0638B049333338F4A02323C9C30B3A8F009E46B6FAE45FF3655344FF802
+// LINT_TAG E508C9207F9BACFCFC829879769541CA5FB435438559A26CDE3D84932E29C6BA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -26,6 +26,13 @@ class LocationFindFormController {
     }
 
     initialize() {
+        $('#locationQuery').find('.modal-content').resizable({});
+        $('#locationQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#locationQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.locationListGridConfig = this.getLocationListGridConfig();
         this.locationListGridData = [];
         this.findForm = {};

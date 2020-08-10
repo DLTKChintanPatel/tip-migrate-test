@@ -1,4 +1,4 @@
-// LINT_TAG 7D19F025C6C2792CD78BCB8C3B6A5ECDEF0AA9A3AD01B6C7B1B23C452A58AC4B
+// LINT_TAG 83DF0B548FD4167592743560DAE64D50675CEC532759E070E9CBA5FF988F6D2C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -19,6 +19,7 @@ class RiMasterRelationController extends ComponentController {
         this.riMasterRelationScope = $scope;
         this.$state = $state;
         this.dataService = dataService;
+        this.riMasterRelationService = rimasterrelationservice;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
@@ -31,7 +32,10 @@ class RiMasterRelationController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
             // self.specCritWizListGridConfig = self.getSpecCritWizListGridConfig( );
         } );
-
+        if (!this.$state.previousState.name.includes('rimasterrelation')) {
+            this.domain.riSetup = null;
+            this.domain.partInformationList = null;
+        }
         this.getRiSetup();
     }
 
@@ -363,6 +367,7 @@ class RiMasterRelationController extends ComponentController {
         if (rowData && rowData[0].partNumber) {
             this.domain.selectedListRow.partNumber = rowData[0].partNumber;
             this.domain.selectedListRow.partCriticalityCode = rowData[0].partCriticalityCode;
+            this.domain.selectedListRow.partRevision = rowData[0].partRevision;
         }
     }
 
@@ -452,6 +457,34 @@ class RiMasterRelationController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    findPartInformation () {
+        if (this.domain.selectedListRow.partNumber && this.domain.selectedListRow.partNumber != "") {
+            if (!this.domain.partInformationList || this.domain.partInformationList.length <= 0) {
+                let params = {
+                    "businessUnit": this.userData.businessUnit
+                };
+                this.riMasterRelationService.getPartInformationforCurrentBU( params ).then( data =>{
+                    if ( data.message ) {
+                        this.warningMessage = data.message;
+                        angular.element( '#partNumberQuery' ).modal( 'hide' );
+                        angular.element( '#warningMess' ).modal( 'show' );
+                    } else {
+                        if (data.gItemMasterList.length > 0) {
+                            this.domain.partInformationList = data.gItemMasterList;
+                            let selectedPartList = this.domain.partInformationList.find(x => x.partNumber == this.domain.selectedListRow.partNumber);
+                            this.domain.selectedListRow.partRevision = selectedPartList ? selectedPartList.partRevision : "";
+                        }
+                    }
+                } );
+            } else {
+                let selectedPartList = this.domain.partInformationList.find(x => x.partNumber == this.domain.selectedListRow.partNumber);
+                this.domain.selectedListRow.partRevision = selectedPartList ? selectedPartList.partRevision : "";
+            }
+        } else {
+            this.domain.selectedListRow.partRevision = "";
+        }
     }
 }
 

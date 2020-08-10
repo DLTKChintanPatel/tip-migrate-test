@@ -1,4 +1,4 @@
-// LINT_TAG 633DF7B492DE97C789C3A718A4608BB5EF4F4943915F7449621563D037F830AA
+// LINT_TAG 68BBAF65CC09C149EF41D4B42A6E6F9A5C1E31F4A9B1469C947D2844E25E4530
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -14,10 +14,20 @@ class ZoomMemoFormController extends ComponentController {
         this.scope = $scope;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.initModal();
         let self = this;
         zmf = self;
     }
 
+    initModal() {
+        $('#zoomMemo').find('.modal-content').resizable();
+        $('#zoomMemo').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#zoomMemo').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
+    }
     setElement ( element, header ) {
         this.zoomElement = element;
         this.header = header;
@@ -36,6 +46,7 @@ class ZoomMemoFormController extends ComponentController {
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
+                    self.zoomElement.textValue = angular.copy(self.zoomMemoTextValue);
                     self.zoomElement.ngChangeEvent(self.zoomElement.dataSource);
                 }
             });

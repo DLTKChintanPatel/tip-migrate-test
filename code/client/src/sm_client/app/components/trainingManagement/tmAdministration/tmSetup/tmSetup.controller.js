@@ -1,4 +1,4 @@
-// LINT_TAG 23D5DEAA3940DF3B69443A8C8EC52C0485A8A1AA181F933B57A15F46DA197136
+// LINT_TAG A8FAB60341CE90978743736B08AA13A37819F3BF1533448382F4A447F70AC5E0
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../trainingManagement.controller';
@@ -50,7 +50,7 @@ class TmSetupController extends TrainingManagementController {
 
     setRecord ( record ) {
         this.domain.currentSelectedRecord = record;
-        this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.originalSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
         this.resetFlags();
         this.tmParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
         this.parentRecordChanged();
@@ -67,7 +67,7 @@ class TmSetupController extends TrainingManagementController {
     cancelEdit() {
         this.resetFlags();
         if (this.domain.originalGridData.length > 0) {
-            this.domain.currentSelectedRecord = angular.copy(this.domain.originalRecord);
+            this.domain.currentSelectedRecord = angular.copy(this.domain.originalSelectedRecord);
         } else {
             this.domain.currentSelectedRecord = {};
         }
@@ -84,39 +84,39 @@ class TmSetupController extends TrainingManagementController {
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1 && this.domain.currentRecordIndex < this.domain.mappedGridData.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.mappedGridData && this.domain.mappedGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.mappedGridData.length - 1;
+            this.setRecord(this.domain.mappedGridData[this.domain.currentRecordIndex]);
         }
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && !this.domain.dataChanged && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.mappedGridData && !this.domain.dataChanged && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && !this.domain.dataChanged && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.mappedGridData && !this.domain.dataChanged && this.domain.currentRecordIndex < ( this.domain.mappedGridData.length - 1 ) ) ? true : false;
     }
 
     createNewRevision() {
@@ -129,7 +129,9 @@ class TmSetupController extends TrainingManagementController {
             } else {
                 this.dataChanged();
             }
-            this.navToValidationTab();
+            if (this.$state.current.name == 'app.trainingmanagement.tmsetup.tmsetuplist') {
+                this.navToValidationTab();
+            }
         } else {
             //requery double check no previous records -- Only if they made bu before tm setup was added to bu create
             let params = {

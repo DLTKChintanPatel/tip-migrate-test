@@ -1,4 +1,4 @@
-// LINT_TAG D504DED497D968A59B6FFFB81B674BD33A3FA969FE2FA3C09FBFB7C1BA800EE
+// LINT_TAG 2B04BEEC0AF5359C0B7247DFF7CE9CA3F9E1708AC13CB644969568D1890F866B
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -240,7 +240,8 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         && (record.workOrder == header.workOrder))
         && (this.domain.workInstructions.selectedOperationStep && (this.domain.workInstructions.selectedOperationStep.operationStatus == 'W' && this.domain.canEditCurrentOperationStep)
         && (this.domain.workInstructions.selectedWo && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")))
-        );
+        ) && (this.domain.workInstructions.queryType != 'routing' || !this.domain.workInstructions.selectedRouting ||
+        this.domain.workInstructions.selectedRouting.planNumber === 0);
     }
 
     concatenateAllSpecificInstructions() {
@@ -356,14 +357,17 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
                     }
                     this.domain.workInstructions.recordEdited = false;
                     this.domain.workInstructions.textEdited = false;
-                    this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
+                    //this.scope.$broadcast('SPECIFIC_INSTRUCTION_CHANGED');
                 }
             });
     }
 
     updateHtml5ToSave() {
         let saveHtml = "";
-        saveHtml = angular.copy(this.domain.workInstructions.specificInstructionsHeaderText);
+        saveHtml = $('#summernote').summernote('code');
+        if (saveHtml == null || saveHtml == "") {
+            saveHtml = angular.copy(this.domain.workInstructions.specificInstructionsHeaderText);
+        }
         var elements = document.getElementsByClassName("customElement");
         for (var i = 0; i < elements.length; i++) {
             if (elements[i].id != 0) {

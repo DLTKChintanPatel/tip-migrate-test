@@ -1,4 +1,4 @@
-// LINT_TAG 803DCE5AB8F4497FCF6E9394D4952B3FB396E33CB4F300455D2A54CA751F01
+// LINT_TAG 700BEA12A576E554B6FAB124FEE83A270B853B3C25122C853CE0697413AC915C
 'use strict';
 
 import $log from 'hlog';
@@ -19,6 +19,7 @@ class AssetFamilyDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentGridResults = [];
         this.currentSelectedRecord = null;
         this.headerAssetFamily = null;
         this.headerAssetFamilyDesc = null;

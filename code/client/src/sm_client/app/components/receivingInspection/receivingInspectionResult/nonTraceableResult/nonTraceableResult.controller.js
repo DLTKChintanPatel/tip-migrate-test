@@ -1,4 +1,4 @@
-// LINT_TAG 444E3B38CA7CD24813E08037601615BD3E4884C6A0133FEAE352E669B7529E07
+// LINT_TAG 9FA77511E06840DEF1EFCD054A5C7D22D727863F24C5CC6E1A7447E17AABEFB1
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -13,6 +13,7 @@ import {
 } from '../../../grid/grid.controller';
 import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 import { openRIAssociatedSubTierSuppliersListingModal } from './../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
+import { openRiLabelModal } from '../../receivingInspectionModals/riLabel/riLabel.controller';
 import lodash from 'lodash';
 
 class NonTraceableResultController extends RIResultController {
@@ -748,73 +749,10 @@ class NonTraceableResultController extends RIResultController {
     }
 
     printLabel () {
-        if ( this.domain.riSetup.labelPrompt === "T" ) {
-            this.messageDialogBoxService.show(this.vari[0].PRINT_A_LABEL, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.doDownload();
-                }
-            });
-        } else {
-            this.doDownload();
-        }
-    }
-
-    doDownload () {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-    }
-
-    constructDownloadForm () {
-        this.API_BASE_URL = this.restService.getUrl();
-        var url = this.API_BASE_URL + '/ri/downloadCSV';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm( form );
-
-        document.body.appendChild( form );
-        this.messageDialogBoxService.show(this.vari[0].CSV_CREATED, this.enums.MESSAGE_DIALOG_BOX.OK);
-        return form;
-    }
-
-    addFieldsToDownloadForm ( form ) {
-        let data = JSON.stringify( this.prepParamsForReport() );
-        let hiddenField = document.createElement( "input" );
-        hiddenField.setAttribute( "type", "hidden" );
-        hiddenField.setAttribute( "name", "data" );
-        hiddenField.setAttribute( "value", data );
-        form.appendChild( hiddenField );
-    }
-
-    prepParamsForReport () {
-        return {
-            "receiverNum":     this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-            "poNumber":        this.domain.modifiedRiIdentRec.riRecord.poNumber,
-            "lineNumber":      this.domain.modifiedRiIdentRec.riRecord.lineNumber,
-            "partNumber":      this.domain.modifiedRiIdentRec.riRecord.partNumber,
-            "partDesc":        this.domain.riIdentRec.partDesc,
-            "partRevision":    this.domain.modifiedRiIdentRec.riRecord.partRevision,
-            "supplier":        this.domain.modifiedRiIdentRec.riRecord.supplier,
-            "shelfLifeExpire": this.domain.modifiedRiIdentRec.riRecord.shelfLifeExpire,
-            "lotQty":          this.domain.modifiedRiIdentRec.riRecord.lotQty,
-            "acceptedQty":     this.domain.modifiedRiIdentRec.riRecord.qtyAccepted,
-            "inspectedBy":     this.domain.modifiedRiIdentRec.riRecord.inspBy,
-            "remarks":         this.domain.modifiedRiIdentRec.riRecord.resultText,
-            "siteCode":        this.domain.modifiedRiIdentRec.riRecord.siteCode,
-            "wdsProject":      this.domain.modifiedRiIdentRec.riRecord.wdsProject,
-            "projectDesc":     this.domain.riIdentRec.projectDesc,
-            "dateCompleted":   this.domain.modifiedRiIdentRec.riRecord.dateCompleted,
-            "uom":             this.domain.modifiedRiIdentRec.riRecord.inventoryUom,
-            "serialList":      this.domain.RITraceableResultData.map( entry => {
-                return {
-                    "serialNumber": entry.serialNum,
-                    "lotCode":      entry.lotCode
-                };
-            } )
-        };
+        this.findFormLoaded.rilabelmodal = true;
+        this.timeout(() => {
+            openRiLabelModal();
+        }, 0);
     }
 }
 

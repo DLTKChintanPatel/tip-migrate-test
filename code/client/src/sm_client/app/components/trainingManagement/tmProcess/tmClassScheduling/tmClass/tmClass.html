@@ -5,7 +5,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLY_COURSE_TEMPLATE}}">{{vm.vari[0].APPLY_COURSE_TEMPLATE}}</legend>
                 <div class="col-md-4 col-sm-10 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COURSE_ID}}" ng-mouseenter="vm.openHelpInfo('Course_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COURSE_ID}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseId" ng-change="vm.domain.recordIsEdited()" ng-blur="vm.onCourseIdChange()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.courseId" ng-change="vm.valChanged()" ng-blur="vm.onCourseIdChange()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                     <span ng-click="!vm.isScreenReadOnly() && vm.openCourseTemplateFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -43,7 +43,7 @@
             <fieldset class="scheduler-border">
                 <div class="col-md-4 col-sm-10 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}" ng-mouseenter="vm.openHelpInfo('Skill_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKILL_LEVEL}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.skillLevel" ng-change="vm.domain.recordIsEdited()" capitalize="true" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
+                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.skillLevel" ng-change="vm.valChanged()" capitalize="true" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                     <span ng-click="!vm.isScreenReadOnly() && vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -63,12 +63,12 @@
                         <div class="col-md-4 col-sm-10">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DURATION_ONLY}}" ng-mouseenter="vm.openHelpInfo('Duration', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DURATION_ONLY}}</label>
                             <input type="text" maxlength="12" class="form-control" ng-model="vm.record.courseDuration"
-                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
+                                ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-8 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRAINING_METHOD}}" ng-mouseenter="vm.openHelpInfo('Training_Method', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRAINING_METHOD}}</label>
                             <select class="form-control" ng-model="vm.record.trainingMethod" 
-                                ng-change="vm.domain.recordIsEdited()"  
+                                ng-change="vm.valChanged()"  
                                 ng-options="x for x in vm.domain.trainingMethodList" ng-disabled ="vm.isScreenReadOnly()">
                                 <option value=""></option>
                             </select>
@@ -81,7 +81,7 @@
                                 ng-change="vm.domain.recordIsEdited()"> -->
                             <select class="form-control" 
                                 ng-model="vm.record.courseDurationType" 
-                                ng-change="vm.domain.recordIsEdited()"
+                                ng-change="vm.valChanged()"
                                 ng-options="x for x in vm.durationTypeList" ng-disabled ="vm.isScreenReadOnly()">
                                 <option value=""></option>
                             </select>
@@ -89,7 +89,7 @@
                         <div class="col-md-8 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROOM_SETUP}}" ng-mouseenter="vm.openHelpInfo('Room_Setup', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROOM_SETUP}}</label>
                             <select class="form-control" ng-model="vm.record.roomSetup" 
-                                ng-change="vm.domain.recordIsEdited()"
+                                ng-change="vm.valChanged()"
                                 ng-options="x for x in vm.domain.roomSetupList" ng-disabled ="vm.isScreenReadOnly()">
                                 <option value=""></option>
                             </select>
@@ -99,14 +99,16 @@
                         <div class="col-md-8 col-sm-10">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRAINING_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Training_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRAINING_LOCATION}}</label>
                             <input type="text" maxlength="40" class="form-control" ng-model="vm.record.trainingLocation"
-                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
+                                ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6 col-sm-8 has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTRUCTOR_ID}}" ng-mouseenter="vm.openHelpInfo('Instructor', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSTRUCTOR_ID}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.instructorId"
-                                ng-change="vm.domain.recordIsEdited()" capitalize="true" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
+                                ng-change="vm.valChanged()" capitalize="true" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
+                                <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" ng-click="vm.drilldownInstructorId()">
+                                    <i class="glyphicon glyphicon-info-sign"></i></span>
                             <span ng-click="!vm.isScreenReadOnly() && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -115,33 +117,33 @@
                     <div class="row">
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNED_START_DATE}}" ng-mouseenter="vm.openHelpInfo('Planned_Start_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PLANNED_START_DATE}}</label>
-                            <input type="date" class="form-control" ng-model="vm.record.plannedStartDate" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                            <input type="date" class="form-control" ng-model="vm.record.plannedStartDate" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
                         </div>
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].START_TIME}}" ng-mouseenter="vm.openHelpInfo('Start_Time', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].START_TIME}}</label>
                             <input type="text" maxlength="10" class="form-control" ng-model="vm.record.startTime"
-                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
+                                ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-2 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MIN_ATTENDEES}}" ng-mouseenter="vm.openHelpInfo('Min_Attendees', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MIN_ATTENDEES}}</label>
                             <input type="text" maxlength="5" class="form-control" ng-model="vm.record.minAttendees"
-                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off"> 
+                                ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off"> 
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNED_END_DATE}}" ng-mouseenter="vm.openHelpInfo('Planned_End_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PLANNED_END_DATE}}</label>
-                            <input type="date" class="form-control" ng-model="vm.record.plannedEndDate" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                            <input type="date" class="form-control" ng-model="vm.record.plannedEndDate" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
                         </div>
                         <div class="col-md-5 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].END_TIME}}" ng-mouseenter="vm.openHelpInfo('End_Time', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].END_TIME}}</label>
                             <input type="text" maxlength="10" class="form-control" ng-model="vm.record.endTime"
-                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
+                                ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                         </div>
                         <div class="col-md-2 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MAX_ATTENDEES}}" ng-mouseenter="vm.openHelpInfo('Max_Attendees', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MAX_ATTENDEES}}</label>
                             <input type="text" maxlength="5" class="form-control" ng-model="vm.record.maxAttendees"
-                                ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
+                                ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
                         </div>
                     </div>
 
@@ -154,7 +156,7 @@
                                 <label ng-mouseenter="vm.openHelpInfo('Testing_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TESTING_REQUIRED}}</label>
                                 <!-- <div id="testingReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.testingReq"></div> -->
-                                    <input type="checkbox" ng-model="vm.record.testingReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                                    <input type="checkbox" ng-model="vm.record.testingReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                         <div class="row">
@@ -162,7 +164,7 @@
                                 <label ng-mouseenter="vm.openHelpInfo('Certificate_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CERTIFICATE_REQUIRED}}</label>
                                 <!-- <div id="certificateReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.certificateReq"></div> -->
-                                    <input type="checkbox" ng-model="vm.record.certificateReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                                    <input type="checkbox" ng-model="vm.record.certificateReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                         <div class="row">
@@ -170,7 +172,7 @@
                                 <label ng-mouseenter="vm.openHelpInfo('Grade_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GRADE_REQUIRED}}</label>
                                 <!-- <div id="gradeReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.gradeReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.gradeReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                                <input type="checkbox" ng-model="vm.record.gradeReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                         <div class="row">
@@ -188,7 +190,7 @@
                                 <label ng-mouseenter="vm.openHelpInfo('Refresher_Course_Only', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REFRESHER_COURSE_ONLY}}</label>
                                 <!-- <div id="refresherCourseOnlyChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.refresherCourseOnly"></div> -->
-                                <input type="checkbox" ng-model="vm.record.refresherCourseOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                                <input type="checkbox" ng-model="vm.record.refresherCourseOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                     </fieldset>
@@ -208,22 +210,22 @@
                             <div class="col-md-10 col-sm-10">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUDGET}}" ng-mouseenter="vm.openHelpInfo('Class_Budget_Costs_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUDGET}}</label>
                                 <input type="text" validate-number  class="form-control" ng-model="vm.record.courseBudget"
-                                    ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                                    ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                         <div class="row">
-                            <div class="pull-left">
+                            <div class="col-md-10 col-sm-10">
                                 <label ng-mouseenter="vm.openHelpInfo('Class_Budget_Costs_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUDGET_APPROVED}}</label>
                                 <!-- <div id="budgetApprovedChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.budgetApproved"></div> -->
-                                <input type="checkbox" ng-model="vm.record.budgetApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                                <input type="checkbox" ng-model="vm.record.budgetApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACTUAL_COST}}" ng-mouseenter="vm.openHelpInfo('Class_Budget_Costs_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACTUAL_COST}}</label>
                                 <input type="text" validate-number  class="form-control" ng-model="vm.record.actualCost"
-                                    ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                                    ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                     </fieldset>
@@ -232,19 +234,19 @@
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SURVEY }}">{{vm.vari[0].SURVEY}}</legend>
                         <div class="row">
-                            <div class="pull-left">
+                            <div class="col-md-10 col-sm-10">
                                 <label ng-mouseenter="vm.openHelpInfo('Survey_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SURVEY_REQUIRED}}</label>
                                 <!-- <div id="surveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.surveyReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.surveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                                <input type="checkbox" ng-model="vm.record.surveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                         <div class="row">
-                            <div class="pull-left">
+                            <div class="col-md-10 col-sm-10">
                                 <label ng-mouseenter="vm.openHelpInfo('Follow_Up_Survey_Req', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FOLLOW_UP_SURVEY_REQ }}</label>
                                 <!-- <div id="followupSurveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.followupSurveyReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.followupSurveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.record.surveyReq != 'T' || vm.isScreenReadOnly()" >
+                                <input type="checkbox" ng-model="vm.record.followupSurveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled="vm.record.surveyReq != 'T' || vm.isScreenReadOnly()" >
                             </div>
                         </div>
                         <div class="row">
@@ -253,7 +255,7 @@
                                 <!-- <input type="text" maxlength="30" class="form-control" ng-model="vm.record.surveyFreq" readonly> -->
                                 <select class="form-control" 
                                     ng-model="vm.record.surveyFreq" 
-                                    ng-change="vm.domain.recordIsEdited()"
+                                    ng-change="vm.valChanged()"
                                     ng-options="x for x in vm.domain.followUpFrequencyList"
                                     ng-disabled="vm.record.surveyReq != 'T' || vm.record.followupSurveyReq != 'T' || vm.isScreenReadOnly()">
                                     <option value="" ></option>
@@ -288,16 +290,17 @@
                 <div class="row">
                     <div class="col-md-3 col-sm-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}" ng-mouseenter="vm.openHelpInfo('Date_Completed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_COMPLETED}}</label>
-                        <input type="date" class="form-control" ng-model="vm.record.dateCompleted" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                        <input type="date" class="form-control" ng-model="vm.record.dateCompleted" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
                     </div>
                     <div class="pull-left" style="margin-top: 19px;">
                         <label>{{vm.vari[0].UPDATE_PERSONNEL_TO_SKILL_REL}}</label>
                         <!-- <div id="updatePersonnelToSkillRelChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                             ng-model="vm.record.updatePersonnelToSkillRel"></div> -->
-                        <input type="checkbox" ng-model="vm.record.updatePersonnelToSkillRel" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-disabled ="vm.isScreenReadOnly()">
+                        <input type="checkbox" ng-model="vm.record.updatePersonnelToSkillRel" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isUpdatePersonnelToSkillRelDisable()">
                     </div>
-                    <div class="col-md-3 col-sm-4">
-            
+                    <div class="col-md-3 col-sm-4" style="margin-top: 19px;">
+                        <button class="btn btn-primary form-control" ng-click="vm.applyClicked()" 
+                            ng-disabled="vm.isApplyButtonDisable()">{{vm.vari[0].APPLY}}</button>
                     </div>
                 </div>
             </fieldset>
@@ -336,11 +339,25 @@
         </div>
     </div>
 </div>
+<div class="modal" id="reasonForRevisionId" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <label>{{vm.vari[0].REASON_FOR_REVISION}}</label>
+                <input type="text" class="form-control" maxlength="48" ng-model="vm.reasonModified">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.reasonForRevisionOkClick()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>
 
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tiploginidfindform"></tiploginidfindform>
 <tipskilllevelfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipskilllevelfindform"></tipskilllevelfindform>
 <tipcoursetemplatefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipcoursetemplatefindform"></tipcoursetemplatefindform>
 <tippersonnelidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippersonnelidfindform"></tippersonnelidfindform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
 
 
 

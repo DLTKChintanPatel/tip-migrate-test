@@ -1,4 +1,4 @@
-// LINT_TAG 8C6CF7C4E3EFE9CF8859511B46C2A487C0EB8F86E3F71772B332782AE324F3BB
+// LINT_TAG 3362E71957F3F39DC6C50CD10EDB86D090C35CB66254A0CF546D82742F9B49FE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,6 +21,13 @@ class SerialAssignFindFormController {
     }
 
     initialize () {
+        $('#serialAssignQuery').find('.modal-content').resizable();
+        $('#serialAssignQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#serialAssignQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.serialAssignListGridConfig = this.getSerialAssignListGridConfig();
         this.serialAssignListGridData = [];
         this.findForm = {};

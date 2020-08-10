@@ -1,4 +1,4 @@
-// LINT_TAG 78C14B18F20D566CCB5B50FF0ABE4EA3961987458FA8EF4395449765A5F26EE
+// LINT_TAG 5190B61F492F46BD3778DB942E8D5FF41D46D80CB7EF834B0D3FB9AB5CD10C8
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -653,6 +653,11 @@ class ncDispositionController extends NonconformanceController {
     enableDisableTaskPlanButton () {
         if ( !super.objectIsEmpty( this.ncLineItem ) && this.ncLineItem.detailTaskPlanReq == 'T' ) {
             this.taskPlanEnable = true;
+            if ( this.ncLineItem.dispDescription != this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
+                this.ncLineItem.dispDescription = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+                this.ncLineItem.isTextRevised = 'T';
+            }
+
             this.ncLineItem.deleteTaskPlans = false;
             this.dataModified();
         } else {
@@ -662,6 +667,8 @@ class ncDispositionController extends NonconformanceController {
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.taskPlanEnable = false;
+                            this.ncLineItem.dispDescription = "";
+                            this.ncLineItem.isTextRevised = 'T';
                             this.ncLineItem.deleteTaskPlans = true;
                             this.dataModified();
                         } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -690,6 +697,7 @@ class ncDispositionController extends NonconformanceController {
         if (this.ncType.ncShowDisDesc == 'T' && this.ncLineItem.dispositions != '') {
             this.getDispCodeDesc();
         }
+        this.checkForTaskPlan = true;
     }
 
     drilldownRevisedBy() {
@@ -1543,6 +1551,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     saveData(cleanup, doValidateBOM = true) {
+        let promise1;
         return this.$q((resolve, reject) => {
             let promise;
             if (!cleanup && doValidateBOM) {
@@ -1550,16 +1559,35 @@ class ncDispositionController extends NonconformanceController {
             } else {
                 promise = this.$q.resolve([]);
             }
-            promise.then(() => {
+            let overWriteTaskPlan = false;
+            promise1 = new Promise((resolve, reject) => {
+                if (this.checkForTaskPlan && this.ncLineItem.nclineDPk) {
+                    let warningMessage = this.vari[0].CLEAR_OVERWRITE_TASK_PLANS;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                overWriteTaskPlan = true;
+                                resolve();
+                            } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                                this.checkForTaskPlan = false;
+                                resolve();
+                            }
+                        });
+                } else {
+                    resolve();
+                }
+            });
+            Promise.all( [ promise, promise1 ] ).then(() => {
                 let ncLineList = angular.copy(this.ncData.nclinesD);
                 for (var i = 0; i < ncLineList.length; i++) {
                     ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
                 }
                 let params = {
-                    "ncLineDList":  ncLineList,
-                    "ncsn":         this.ncRecord.ncsn,
-                    "businessUnit": this.userData.businessUnit,
-                    "loginId":      this.userData.loginId
+                    "ncLineDList":       ncLineList,
+                    "ncsn":              this.ncRecord.ncsn,
+                    "businessUnit":      this.userData.businessUnit,
+                    "loginId":           this.userData.loginId,
+                    "overWriteTaskPlan": overWriteTaskPlan
                 };
                 let currentLineD = angular.copy(this.ncLineItem);
                 if (cleanup) {
@@ -1647,7 +1675,8 @@ class ncDispositionController extends NonconformanceController {
                 if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
-                    if (data.taskPlanTemplates && data.taskPlanTemplates.length > 0 && data.typeTemplateRel && this.ncLineItem.disposition && this.ncLineItem.disposition != null && this.ncLineItem.detailTaskPlanReq == 'T' && data.typeTemplateRel == true) {
+                    //check greater then 1, if one it auto assigns.
+                    if (data.taskPlanTemplates && data.taskPlanTemplates.length > 1 && data.typeTemplateRel && this.ncLineItem.disposition && this.ncLineItem.disposition != null && this.ncLineItem.detailTaskPlanReq == 'T' && data.typeTemplateRel == true) {
                         this.taskPlanTemplates = data.taskPlanTemplates;
                         this.taskTemplateModalOpened = true;
                         angular.element( '#taskPlanTemplateSelect' ).modal( 'show' );
@@ -2707,6 +2736,16 @@ class ncDispositionController extends NonconformanceController {
         //     return;
         // }
         // // let index = this.getCurrentLineIndex(this.ncLineItem.letterAndLine);
+        if (!this.canDelete) {
+            this.warningMessage = this.vari[0].CAN_NOT_DELETE_NC_LETTER;
+            angular.element('#warningMessNcDisp').modal('show');
+        } else {
+            angular.element('#warningMessYesNoNcDispDelete').modal('show');
+        }
+    }
+
+    clickWarningYesDelete() {
+        angular.element( '#warningMessYesNoNcDispDelete' ).modal( 'hide' );
         if ( this.scope.currentNumber > -1 ) {
             let index = this.scope.currentNumber;
             this.ncData.nclinesD.splice( index, 1 );
@@ -2751,6 +2790,7 @@ class ncDispositionController extends NonconformanceController {
             };
             this.ncDispositionService.checkModifyNclineD(params).then(data => {
                 this.hasDependency = !data.modifiable;
+                this.canDelete = data.allowDelete;
                 this.enableDisableFields();
             });
         }
@@ -3115,16 +3155,20 @@ class ncDispositionController extends NonconformanceController {
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
-                            angular.element('#warningMessNcDisp').modal('show');
-                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                            angular.element('#warningMessNcDisp').modal('show');
-                            this.setScreenViewOnly(false);
-                        } else {
-                            if (this.notificationService) {
-                                this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessNcDisp').modal('show');
+                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly(false);
+                                if (data.lockedBy != this.userData.loginId) {
+                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                    angular.element('#warningMessNcDisp').modal('show');
+                                }
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                }
                             }
                         }
                     });
@@ -4127,7 +4171,23 @@ class ncDispositionController extends NonconformanceController {
     }
 
     moveAssignToTrace () {
-        this.deleteNcSerialDisp( this.moveData );
+        this.getTransSn(this.moveData);
+        if (this.ncSerialClsList && this.ncSerialClsList.length > 0 && this.moveData && this.moveData.length > 0) {
+            for (let k = 0; k < this.ncSerialClsList.length; k++) {
+                if ( this.moveDataTransSn.includes(this.ncSerialClsList[k].ncTransactSn)) {
+                    this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL_NC_LETTER_CLOSURE;
+                    angular.element('#warningMessNcDisp').modal('show');
+                    return;
+                }
+            }
+        }
+        this.deleteNcSerialDisp(this.moveData);
+    }
+
+    getTransSn(selectedRowData) {
+        this.moveDataTransSn = selectedRowData ? selectedRowData.map(function (snElement) {
+            return snElement.ncTransactSn;
+        }) : [];
     }
 
     loadAllocateDeallocateTrace ( ncSerialMasterListBasedOnLetterForTrace ) {
@@ -4192,6 +4252,7 @@ class ncDispositionController extends NonconformanceController {
                         if ( data.ncSerialMasterList || data.ncSerialMasterForUnassigned ) {
                             self.ncSerialMasterListBasedOnLetterForAssign = data.ncSerialMasterList;
                             self.ncSerialMasterListBasedOnLetterForTrace = data.ncSerialMasterForUnassigned;
+                            self.ncSerialClsList = data.ncSerialClsList;
                             this.autoAssignSerial = false;
                             if ( notUpdateViews ) {
                                 self.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session
@@ -4487,7 +4548,7 @@ class ncDispositionController extends NonconformanceController {
             if (this.ncRecord.ncsn) {
                 super.unlockNc(this.ncRecord.ncsn, true);
                 if (this.ncRecord) {
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                 }
             }
             this.timeout(() => {
@@ -4529,7 +4590,7 @@ class ncDispositionController extends NonconformanceController {
                     }
                     this.domain.lockedByOther = false;
                     if (this.ncRecord) {
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;
@@ -4550,7 +4611,7 @@ class ncDispositionController extends NonconformanceController {
                             this.saveData( true );
                             super.unlockNc(this.ncRecord.ncsn, true);
                             if (this.ncRecord) {
-                                this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                             }
                         }
                     }

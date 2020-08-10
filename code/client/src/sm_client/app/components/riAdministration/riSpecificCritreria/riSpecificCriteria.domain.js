@@ -1,4 +1,4 @@
-// LINT_TAG 1614310053F7B3A986E62ABA82CB7D7B7C71B81A3D3595C02B6309705C673B67
+// LINT_TAG 58522F5DED988F92469EFBD88D16A05F567A90E967BF76671F68EA0FB7A66E6A
 'use strict';
 import $log from 'hlog';
 
@@ -13,7 +13,7 @@ class RiSpecificCriteriaDomain {
         this.saveDataDisable = false;
         this.recordCreationInProcess = false;
 
-        this.mapSource = [];  
+        this.mapSource = [];
         this.criteriaGridData = [];
         this.selectedListRow = null;
         this.currentCritRecordIndex = 0;
@@ -29,6 +29,7 @@ class RiSpecificCriteriaDomain {
         this.isFromSfeWorkIns = false;
 
         this.queryObject = {};
+        this.siteCodeList = [];
     }
 
     clear () {

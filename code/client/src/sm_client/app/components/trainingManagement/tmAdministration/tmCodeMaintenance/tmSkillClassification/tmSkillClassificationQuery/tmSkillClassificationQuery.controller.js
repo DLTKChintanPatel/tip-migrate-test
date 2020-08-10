@@ -1,4 +1,4 @@
-// LINT_TAG 985BD30B02603B9DEC21E35E75634E41BD6D251E94E0A88B28ADF0782D258854
+// LINT_TAG E9EB93CFB57B8BCA705D875A12FC84BE54285526D40390472AD745A0B9DDBC18
 'use strict';
 import $log from 'hlog';
 import TmSkillClassificationController from '../tmSkillClassification.controller';
@@ -44,6 +44,9 @@ class TmSkillClassificationQueryController extends TmSkillClassificationControll
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.skillClassificationList;
+                    for (let item of this.domain.originalGridData) {
+                        item.dateRevised = new Date(item.dateRevised);
+                    }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

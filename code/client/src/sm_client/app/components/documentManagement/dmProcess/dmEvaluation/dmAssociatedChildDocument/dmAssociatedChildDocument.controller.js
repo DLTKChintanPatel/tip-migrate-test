@@ -1,4 +1,4 @@
-// LINT_TAG B53FE7A115DF467601B751F1A16742761EC96B54E38863C8C594DC77B7D17E77
+// LINT_TAG DFA361CFD9EDAAE6C556D8276735B14A3701AB8D76DF3D6F004BB2778BDBDA2
 'use strict';
 
 import $log from 'hlog';
@@ -638,7 +638,8 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             } else if (data.data.dmDocument) {
                 if (!this.domain.dmData.dmRecord.dmsn) {
                     this.domain.dmResults.push(data.data.dmDocument);
-                    this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
+                    this.domain.getCurrentGridResults().push(data.data.dmDocument);
+                    this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
                     this.domain.selectedListRow = data.data.dmDocument;
                 }
                 this.domain.dmData.dmRecord = data.data.dmDocument;

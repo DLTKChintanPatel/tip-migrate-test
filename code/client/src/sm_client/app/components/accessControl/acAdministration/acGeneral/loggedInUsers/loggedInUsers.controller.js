@@ -1,4 +1,4 @@
-// LINT_TAG 72D36696E6C759BF8928723E9C0DD45579A4535AB1BDE13910DAB8A2EA7958F7
+// LINT_TAG 3B0AB3091FC899C66E76BC1A9D8B72FA658D950FD03B55FC564F4371074FD864
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -47,42 +47,42 @@ class LoggedInUsersController extends ComponentController {
 
     allowNext() {
         if (this.domain.loggedInUsersListGridData) {
-            return (this.domain.currentRecordIndex < (this.domain.loggedInUsersListGridData.length - 1));
+            return (this.domain.currentRecordIndex < (this.domain.currentGridResults.length - 1));
         }
         return false;
     }
 
     //navigation
     previous() {
-        if (this.domain.loggedInUsersListGridData && this.domain.loggedInUsersListGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.loggedInUsersListGridData && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.changeRecord();
         }
     }
 
     next() {
-        if (this.domain.loggedInUsersListGridData && this.domain.loggedInUsersListGridData.length > 1 && this.domain.currentRecordIndex < this.domain.loggedInUsersListGridData.length - 1) {
+        if (this.domain.loggedInUsersListGridData && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
             this.domain.currentRecordIndex++;
             this.changeRecord();
         }
     }
 
     first() {
-        if (this.domain.loggedInUsersListGridData && this.domain.loggedInUsersListGridData.length > 1) {
+        if (this.domain.loggedInUsersListGridData && this.domain.currentGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.changeRecord();
         }
     }
 
     last() {
-        if (this.domain.loggedInUsersListGridData && this.domain.loggedInUsersListGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.loggedInUsersListGridData.length - 1;
+        if (this.domain.loggedInUsersListGridData && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
             this.changeRecord();
         }
     }
 
     changeRecord() {
-        this.domain.selectedRow = this.domain.loggedInUsersListGridData[this.domain.currentRecordIndex];
+        this.domain.selectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
         this.domain.origRow = angular.copy(this.domain.selectedRow);
         this.scope.$broadcast('LOGGED_IN_USERS_CHANGED');
     }

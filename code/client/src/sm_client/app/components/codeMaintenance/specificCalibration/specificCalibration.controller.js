@@ -1,4 +1,4 @@
-// LINT_TAG D8AD8A2FA58FF891A8E3FA315874635466F4D89D5E965D2DE50B6506C3EE504E
+// LINT_TAG 7720451868670D07200EEDB8EA911148AC55EF69895261C4D87688A7CEE2E5CB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -501,6 +501,7 @@ class SpecificCalibrationController extends ComponentController {
             this.domain.allowCopyWizardInCurrentScreen &&
             this.domain.criteriaGridData &&
             this.domain.criteriaGridData.length &&
+            !this.domain.createNewDisable &&
             !this.objectIsEmpty(this.domain.selectedListRow);
     }
 

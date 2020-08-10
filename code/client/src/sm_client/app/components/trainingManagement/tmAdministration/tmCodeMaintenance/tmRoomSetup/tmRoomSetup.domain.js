@@ -1,4 +1,4 @@
-// LINT_TAG 9489E8256198A04C2DBF1144458ED00A54CA2EB9D3E6325A077B4870B135CD1C
+// LINT_TAG 8C0CECF47D6A59119720ED1AA5A91055355825E15B4F60CDB1023ABB096BBFE6
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,21 @@ class TmRoomSetupDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentGridResults = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +39,7 @@ class TmRoomSetupDomain {
 
     dumpToLog () {
         $log.info( 'TmRoomSetupDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new TmRoomSetupDomain();

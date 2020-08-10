@@ -1,4 +1,4 @@
-// LINT_TAG 634D5C271488C10D5F13FEDC0608E5ECDB74178D23D810EDAD9237C2C0E7A4B6
+// LINT_TAG DA5E2B88CE2D6945F56E22361EC57721D292E361AC3ED30FA58A146722EA34B8
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,6 +18,13 @@ class SurveyApprovalFindFormController {
     }
 
     initialize() {
+        $('#surveyApprovalQuery').find('.modal-content').resizable();
+        $('#surveyApprovalQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#surveyApprovalQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.surveyApprovalListGridConfig = this.getSurveyApprovalListGridConfig();
         this.surveyApprovalListGridData = [];
         this.findForm = {};

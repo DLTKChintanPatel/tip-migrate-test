@@ -1,4 +1,4 @@
-// LINT_TAG BC8D57C1B072B53F68B97E55EAB40723D52C429ECEA52CA5231B6B33AD84362
+// LINT_TAG 6D5EC63E9635D8EDF826F73F1E8B9468C034DA1199F6CC042C9AE0AEE38C9CEF
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,21 @@ class AssetClassificationDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentGridResults = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +39,7 @@ class AssetClassificationDomain {
 
     dumpToLog () {
         $log.info( 'AssetClassificationDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new AssetClassificationDomain();

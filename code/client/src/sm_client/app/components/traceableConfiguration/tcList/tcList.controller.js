@@ -1,4 +1,4 @@
-// LINT_TAG 6E0FA39DE553DE9F9776FB055A94399B89D12DEAD8E4F2F88CE887C6D289A55B
+// LINT_TAG 73865D4E2D24AA24372BBC9B77E1844BDA33C05B033C3AB4B5984A9D57D5A5CF
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -72,6 +72,11 @@ class TcListController extends TraceableConfigurationController {
             "ctx":          this
         };
 
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.tcList,
+            "paginate": false
+        });
+
         if (this.domain.externalDomain) {
             this.getTcList();
         } else if (this.domain.tcList) {
@@ -87,7 +92,7 @@ class TcListController extends TraceableConfigurationController {
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
 
-        this.tcListGridConfig = this.getListGridConfig( self.vari );
+        // this.tcListGridConfig = this.getListGridConfig( self.vari );
         this.activate();
         this.getSnSetup();
         this.getSnPwadmin();
@@ -96,7 +101,7 @@ class TcListController extends TraceableConfigurationController {
     // Navigation
     prevRecord () {
         $log.info( 'prevRecord' );
-        if ( this.domain.tcList && this.domain.tcList.length > 1 && this.domain.currentRecordIndex > 0 ) {
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0 ) {
             this.domain.currentRecordIndex--;
             this.loadChangedTcRecord();
         }
@@ -104,7 +109,7 @@ class TcListController extends TraceableConfigurationController {
 
     nextRecord () {
         $log.info( 'nextRecord' );
-        if ( this.domain.tcList && this.domain.tcList.length > 1 && this.domain.currentRecordIndex < this.domain.tcList.length - 1 ) {
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1 ) {
             this.domain.currentRecordIndex++;
             this.loadChangedTcRecord();
         }
@@ -112,7 +117,7 @@ class TcListController extends TraceableConfigurationController {
 
     firstRecord () {
         $log.info( 'firstRecord' );
-        if ( this.domain.tcList && this.domain.tcList.length > 1 ) {
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
             this.domain.currentRecordIndex = 0;
             this.loadChangedTcRecord();
         }
@@ -120,14 +125,14 @@ class TcListController extends TraceableConfigurationController {
 
     lastRecord () {
         $log.info( 'lastRecord' );
-        if ( this.domain.tcList && this.domain.tcList.length > 1 ) {
-            this.domain.currentRecordIndex = this.domain.tcList.length - 1;
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
             this.loadChangedTcRecord();
         }
     }
 
     loadChangedTcRecord() {
-        this.domain.tcSelectedRow = this.domain.tcList[this.domain.currentRecordIndex];
+        this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
         this.domain.partNumberList = [];
         this.domain.partList = [];
         this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
@@ -162,11 +167,15 @@ class TcListController extends TraceableConfigurationController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             superOnContentReady( e, true );
+            let filter = e.component.getCombinedFilter();
+            $log.info('filter', filter);
+            let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
             let selectedRows = e.component.getSelectedRowKeys();
-            if (selectedRows.length == 0) {
+            if (selectedRows.length == 0 && !this.domain.tcSelectedRow) {
+                e.component.selectRowsByIndexes(0);
+                this.domain.tcSelectedRow = e.component.getSelectedRowsData()[0];
                 this.domain.partNumberList = [];
                 this.domain.partList = [];
-                this.domain.tcSelectedRow = this.traceableConfigList[0];
                 this.domain.currentRecordIndex = 0;
                 if (this.domain.tcSelectedRow) {
                     this.domain.partNumberList.push(this.domain.tcSelectedRow.ulPartNumber);
@@ -175,8 +184,23 @@ class TcListController extends TraceableConfigurationController {
                         "ulsn":     this.domain.tcSelectedRow.ulsn,
                         "partDesc": this.domain.tcSelectedRow.partDescription
                     });
-                    e.component.selectRows(this.domain.tcSelectedRow, false);
-                    e.component.selectRowsByIndexes(0);
+                }
+            } else {
+                e.component.selectRows(this.domain.tcSelectedRow, 1);
+                this.domain.currentRecordIndex = e.component.getRowIndexByKey(this.domain.tcSelectedRow);
+            }
+
+            if (self.mapSource) {
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.currentGridResults = self.mapSource.store()._array.slice();
+
+                if (filter || sortOptions) {
+                    self.mapSource.load().done(function (items) {
+                        self.domain.currentGridResults = items;
+                        self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.tcSelectedRow);
+                    });
                 }
             }
         };
@@ -189,7 +213,7 @@ class TcListController extends TraceableConfigurationController {
                     this.domain.partNumberList = [];
                     this.domain.partList = [];
                     self.domain.tcSelectedRow = e.key;
-                    this.domain.currentRecordIndex = this.traceableConfigList.indexOf(self.domain.tcSelectedRow);
+                    this.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.tcSelectedRow);
                     this.domain.partNumberList.push( e.key.ulPartNumber );
                     this.domain.partList.push({
                         "partNo":   e.key.ulPartNumber,
@@ -225,6 +249,10 @@ class TcListController extends TraceableConfigurationController {
                     } else {
                         this.traceableConfigList = data.tcList;
                         this.domain.tcList = this.traceableConfigList;
+                        this.mapSource = new DevExpress.data.DataSource({
+                            "store":    this.domain.tcList,
+                            "paginate": false
+                        });
                     }
                 });
             }
@@ -239,6 +267,10 @@ class TcListController extends TraceableConfigurationController {
                     } else {
                         this.traceableConfigList = data.tcList;
                         this.domain.tcList = this.traceableConfigList;
+                        this.mapSource = new DevExpress.data.DataSource({
+                            "store":    this.domain.tcList,
+                            "paginate": false
+                        });
                     }
                 });
             }

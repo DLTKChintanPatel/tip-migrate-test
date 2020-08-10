@@ -1,4 +1,4 @@
-// LINT_TAG CC22DDAE8F6EA6242AA9486ADB4CBE3231B9420B57E830D50120FBA09DE317AB
+// LINT_TAG 8805F68F5AA9A5620E3627BE2F880ABCF9CD7319A540CF684BC352E876AD2A33
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -134,6 +134,10 @@ class SfeListController extends ShopFloorExecutionController {
 
         $scope.$on('SFE_RECORD_CHANGED', function () {
             self.changeSelectedRow();
+        });
+
+        $scope.$on('GROUP_MANAGEMENT_MODAL_CLOSED', function () {
+            self.refreshData();
         });
 
         $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
@@ -372,33 +376,42 @@ class SfeListController extends ShopFloorExecutionController {
             if (e.selectedRowsData && e.selectedRowsData.length > 0) {
                 if (self.domain.showGroupOperationList) {
                     if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
-                        if (self.canSelectOperationRow(e.currentSelectedRowKeys[0])) {
-                            self.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
+                        if (!self.domain.selectedGroupOperationListRows || self.domain.selectedGroupOperationListRows.length == 0
+                            && e.currentSelectedRowKeys.length > 1) {
+                            if (self.canSelectMultipleRowsAtaTime(e.currentSelectedRowKeys)) {
+                                self.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
+                            } else {
+                                e.component.selectRows([]);
+                            }
                         } else {
-                            e.component.selectRows(self.domain.selectedGroupOperationListRows);
-                            // e.cancel = true;
+                            if (self.canSelectOperationRow(e.currentSelectedRowKeys[0])) {
+                                self.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
+                            } else {
+                                e.component.selectRows(self.domain.selectedGroupOperationListRows);
+                                // e.cancel = true;
+                            }
                         }
                     } else {
-                        this.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
+                        self.domain.selectedGroupOperationListRows = angular.copy(e.selectedRowsData);
                     }
                 } else {
                     if (e.selectedRowsData.length > 1) {
                         if (e.currentSelectedRowKeys && e.currentSelectedRowKeys[0]) {
-                            this.domain.selectedWorkOrderData = angular.copy(e.currentSelectedRowKeys[0]);
+                            self.domain.selectedWorkOrderData = angular.copy(e.currentSelectedRowKeys[0]);
                             e.component.selectRows(self.domain.selectedWorkOrderData);
                         }
                     } else if (self.domain.workOrderHasBatch[e.selectedRowsData[0].workOrder]) {
                         self.domain.messageDialogBoxService.show(self.getVariMessage("THE_SELECTED_WORK_ORDER_HAS_ONE_OR_MORE_GROUP_ASSOCIATED_THAT_HAVE_NOT_BEEN_COMPLETED"), self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                             if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
-                                this.domain.selectedWoRows = e.selectedRowsData;
+                                self.domain.selectedWoRows = e.selectedRowsData;
                                 self.scope.$emit('LAUNCH_GROUP_MANAGEMENT');
                             }
                         });
                     }
                 }
             } else {
-                if (this.domain.showGroupOperationList) {
-                    this.domain.selectedGroupOperationListRows = [];
+                if (self.domain.showGroupOperationList) {
+                    self.domain.selectedGroupOperationListRows = [];
                 }
             }
         };
@@ -1187,9 +1200,25 @@ class SfeListController extends ShopFloorExecutionController {
                 let firstCondition = toBeSelected.availableQuantity > 0;
                 let secondCondition = this.domain.selectedGroupOperationListRows[0].operationCode == toBeSelected.operationCode;
                 let thirdCondition = !workOrders.includes(toBeSelected.workOrder);
-                canSelect = firstCondition && secondCondition && thirdCondition;
+                canSelect = firstCondition && secondCondition
+                    && thirdCondition && this.domain.selectedGroupOperationListRows[0].availableQuantity > 0;
             }
         }
+        return canSelect;
+    }
+
+    canSelectMultipleRowsAtaTime(selectedRows) {
+        let canSelect = true;
+        let referenceOpCode = selectedRows[0].operationCode;
+        let workOrders = [];
+        selectedRows.forEach(row => {
+            if (row.operationStatus == 'C' || workOrders.includes(row.workOrder) || row.availableQuantity <= 0
+                || row.operationCode != referenceOpCode) {
+                canSelect = false;
+            } else {
+                workOrders.push(row.workOrder);
+            }
+        });
         return canSelect;
     }
 }

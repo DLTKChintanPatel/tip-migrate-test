@@ -1,4 +1,4 @@
-// LINT_TAG 25E0D27535A212836F92216FA1E76B09A5C77A6C5C82BCF6E8E8BDA8E3879F93
+// LINT_TAG 6B358DB91381D4E59591399210E0ADE4884F8CB2CDDAE54E9FE8C319AC070403
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -47,7 +47,7 @@ class SpecificCriteriaController extends ComponentController {
             "processCode":   "PROCESS_CODE"
         };
 
-        if (!this.$state.previousState.name.includes("app.specificcriteria")) {
+        if (!this.$state.previousState.name.includes("app.specificcriteria") && !this.$state.previousState.name.includes("app.workinstruction")) {
             this.domain.ipSetup = null;
         }
         this.getIpPwAdmin();
@@ -76,6 +76,7 @@ class SpecificCriteriaController extends ComponentController {
         if (this.userData.restrictCustomer) {
             this.domain.headerData.customerNumber = this.userData.restrictCustomer;
         }
+        this.setReadOnlyFlags();
     }
 
     getRequiredToolsGridList(record) {
@@ -421,11 +422,14 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     createNewCrit () {
-        // this.critCodeScope.$broadcast( 'CREATE_NEW_CRIT' );
         this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
         this.domain.selectedListRow = null;
         this.domain.recordCreationInProcess = true;
-        this.$state.go("app.specificcriteria.specificcriteriadetail", {}, { "reload": 'app.specificcriteria.specificcriteriadetail' });
+        if (this.domain.fromWorkInstruction) {
+            this.$state.go("app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritdetail", {}, { "reload": 'app.workinstruction.workinstructionspecificcriteria.workinstructionspeccritdetail' });
+        } else {
+            this.$state.go("app.specificcriteria.specificcriteriadetail", {}, { "reload": 'app.specificcriteria.specificcriteriadetail' });
+        }
     }
 
     copyHeader() {
@@ -1053,7 +1057,8 @@ class SpecificCriteriaController extends ComponentController {
             };
             this.dataService.uploadIpCriteria(params).then( data => {
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", file.name);
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
                 } else {
                     data.data.savedCriteriaRecords = data.data.ipCriteriaList ? data.data.ipCriteriaList : [];
@@ -1384,6 +1389,12 @@ class SpecificCriteriaController extends ComponentController {
 
     showWarningMessage(msg, decision) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
+    setReadOnlyFlags() {
+        this.domain.deleteDisable = this.domain.accessType != "E" ? true : false;
+        this.domain.createNewDisable = this.domain.accessType != "E" ? true : false;
+        this.domain.headerDisable = this.domain.accessType != "E" ? true : false;
     }
 }
 

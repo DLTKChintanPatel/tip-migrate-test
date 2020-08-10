@@ -92,19 +92,19 @@
 
                             <div class="has-feedback">
                                 <label style="display: block">{{vm.vari[0].OPERATION_CODE}}</label>
-                                <input type="text" id="operationCode" class="form-control" ng-model="vm.dataObject.operationCode" ng-disabled="vm.inspectionViewOnly || vm.dataObject.snSetup.lockOpcodeOnFailChain == 'T'" ng-blur="vm.operationCodeBlurred()" name="none" autocomplete="off">
-                                <span ng-click="vm.openWorkOrderOperationStepFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                <input type="text" id="operationCode" class="form-control uppercase" ng-model="vm.dataObject.operationCode" ng-disabled="vm.inspectionViewOnly || vm.dataObject.snSetup.lockOpcodeOnFailChain == 'T'" ng-blur="vm.operationCodeBlurred()" name="none" autocomplete="off">
+                                <span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                       class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
                             </div>
                             <div ng-if="vm.dataObject.isSerialOnly">
                                 <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label><span class="required"> *</span>
-                                <input type="text" class="form-control" ng-model="vm.dataObject.serialNumberList[0]" ng-disabled="vm.inspectionViewOnly" name="none" ng-blur="vm.getWorkOrder()"  autocomplete="off">
+                                <input type="text" class="form-control uppercase" ng-model="vm.dataObject.serialNumberList[0]" ng-disabled="vm.inspectionViewOnly" name="none" ng-blur="vm.getWorkOrder()"  autocomplete="off">
                             </div>
                             <div ng-if="!vm.dataObject.isSerialOnly" class="has-feedback">
                                 <label>{{vm.vari[0].WORK_ORDER }}</label> <span class="required"> *</span>
-                                <input type="text" class="form-control" ng-model="vm.dataObject.workOrder" ng-disabled="vm.inspectionViewOnly" ng-blur="vm.validateWorkOrder()" name="none" autocomplete="off">
+                                <input type="text" class="form-control uppercase" ng-model="vm.dataObject.workOrder" ng-disabled="vm.inspectionViewOnly" ng-blur="vm.validateWorkOrder()" name="none" autocomplete="off">
                                 <span ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                       class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -118,25 +118,25 @@
                             </div>
                             <div>
                                 <label>{{vm.vari[0].STEP_ORDER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.dataObject.stepOrder" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
+                                <input type="number" class="form-control" ng-model="vm.dataObject.stepOrder" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
                             </div>
                             <div ng-if="vm.dataObject.isSerialOnly">
                                 <label>{{vm.vari[0].ENDING_SN}}</label>
-                                <input type="text" class="form-control" ng-model="vm.dataObject.serialNumberList[vm.dataObject.serialNumberList.length-1]" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
+                                <input type="text" class="form-control uppercase" ng-model="vm.dataObject.serialNumberList[vm.dataObject.serialNumberList.length-1]" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vm.vari[0].WORK_CENTER}}</label>
-                                <input type="text" class="form-control input-sm" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.workCenter" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.workCenter" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
                             </div>
                             <div>
                                 <label>{{vm.vari[0].SUB_STEP_ORDER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.dataObject.stepOrderSub" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
+                                <input type="number" class="form-control" ng-model="vm.dataObject.stepOrderSub" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
                             </div>
                             <div class="has-feedback">
                                 <label>{{vm.vari[0].PART_NUMBER}}</label> <span class="required"> *</span>
-                                <input type="text" class="form-control" ng-model="vm.dataObject.partNumber" ng-disabled="vm.inspectionViewOnly" ng-blur="vm.getPartNumber()" name="none" autocomplete="off">
+                                <input type="text" class="form-control uppercase" ng-model="vm.dataObject.partNumber" ng-disabled="vm.inspectionViewOnly" ng-blur="vm.getPartNumber()" name="none" autocomplete="off">
                                 <span ng-click="vm.openPartFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                       class="form-control-feedback">
                                      <i class="fa fa-ellipsis-v"></i>
@@ -167,7 +167,7 @@
                 <div class="col-lg-4 col-md-4 col-sm-12">
                     <div>
                         <label for="" ng-hide="vm.hidePartRevision">{{vm.vari[0].PART_REVISION}}</label>
-                        <input class="form-control input-sm" id="partRev" maxlength = "20" size = "20" ng-model="vm.dataObject.itemMasterPartRev" readonly ng-hide="vm.hidePartRevision" ng-disabled="vm.inspectionViewOnly">
+                        <input class="form-control input-sm uppercase" id="partRev" maxlength = "20" size = "20" ng-model="vm.dataObject.itemMasterPartRev" readonly ng-hide="vm.hidePartRevision" ng-disabled="vm.inspectionViewOnly">
                     </div>
                     <div>
                         <label for="">{{vm.vari[0].INSPECTION_QTY}}</label>
@@ -833,4 +833,5 @@
 <tipworkorderfindform lang="vm.lang" pagescope="vm"></tipworkorderfindform>
 <tipworkorderoperationstepsfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderoperationstepsfindform>
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
 

@@ -1,4 +1,4 @@
-// LINT_TAG 3AAF956920E83FEEFFA06AD675289856C8BF534B1E5F6A60A2DFAF33F586EC9C
+// LINT_TAG 4F0F79CB2F0975AB1E1CF64FF21E383CB685B48AC5F9E824FC5BC320CC053506
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -77,6 +77,13 @@ class DmTaskCodeFindFormController {
     }
 
     initialize() {
+        $('#dmTaskCodeQuery').find('.modal-content').resizable({});
+        $('#dmTaskCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#dmTaskCodeQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.taskCodeListGridConfig = this.getTaskCodeListGridConfig();
         this.taskCodeListGridData = [];
         this.findForm = {};
@@ -94,7 +101,7 @@ class DmTaskCodeFindFormController {
         angular.element('#fndDmTaskCoResult').trigger('click');
         this.taskCodeListGridData = [];
         let params = {
-            "taskCode":   this.findForm.dmTaskCode,
+            "taskCode":     this.findForm.dmTaskCode,
             "taskDesc":     this.findForm.taskDesc,
             "rStatus":      "A",
             "businessUnit": this.userData.businessUnit,

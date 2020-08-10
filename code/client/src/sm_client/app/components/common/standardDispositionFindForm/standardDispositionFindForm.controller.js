@@ -1,4 +1,4 @@
-// LINT_TAG A4D1DBA87D2B40894E0DBDE52104A8AC4A2B9D9DDD615D93213AB2CBD547E210
+// LINT_TAG 2A4710D7AD4982785396C1FA8D3DCAF5C5642B91AFE21365EFE254E0723CCA5A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -46,6 +46,13 @@ class StandardDispositionFindFormController {
     }
 
     initialize() {
+        $('#dispositionDataQuery').find('.modal-content').resizable();
+        $('#dispositionDataQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#dispositionDataQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.dispositionDataListGridConfig = this.getDispositionDataListGridConfig();
         this.dispositionDataListGridData = [];
         this.findForm = {};

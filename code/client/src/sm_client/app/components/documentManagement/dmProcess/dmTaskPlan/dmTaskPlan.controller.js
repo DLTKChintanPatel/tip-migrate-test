@@ -1,4 +1,4 @@
-// LINT_TAG 5F354728388C8A821A11BC6822F9D4BABCB62048BF46701A0BB6A4AC1AA6CB7D
+// LINT_TAG 6DF7FE90351131795C863C93CE295F6F6DE400F5DA3C2F27B906A00B11D737F6
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -103,18 +103,20 @@ class DmTaskPlanController extends dmProcessController {
                 if (this.gridCanEdit) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
-                            angular.element('#warningMessDmTask').modal('show');
-                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                            angular.element('#warningMessDmTask').modal('show');
-                            this.gridCanEdit = false;
-                            this.recordIsViewOnly = true;
-                            this.addDeleteDisable = true;
-                            this.reSeqDisable = true;
-                        } else {
-                            // super.lockDm(this.domain.dmData.dmRecord.dmsn);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessDmTask').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessDmTask').modal('show');
+                                this.gridCanEdit = false;
+                                this.recordIsViewOnly = true;
+                                this.addDeleteDisable = true;
+                                this.reSeqDisable = true;
+                            } else {
+                                // super.lockDm(this.domain.dmData.dmRecord.dmsn);
+                            }
                         }
                     });
                 }

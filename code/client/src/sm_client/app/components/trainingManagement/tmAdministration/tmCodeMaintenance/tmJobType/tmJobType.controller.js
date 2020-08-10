@@ -1,4 +1,4 @@
-// LINT_TAG 12165263064A544537477E2D4BC19CD564379B72A3DFB00B242249388D9EC924
+// LINT_TAG C21F75912368DD5EB82AA214B912040E67E8CF9DD61EF1377038858EC2316B8E
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
@@ -70,9 +70,11 @@ class TmJobTypeController extends TrainingManagementController {
                     this.domain.currentSelectedRecord = data.data.jobTypeRecord;
                     if ( this.domain.newRecord == true ) {
                         this.domain.originalGridData.push( data.data.jobTypeRecord );
-                        this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        this.domain.currentGridResults.push(data.data.jobTypeRecord);
+                        this.domain.currentRecordIndex = ( this.domain.currentGridResults.length - 1 );
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.data.jobTypeRecord;
+                        this.domain.originalGridData[this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex])] = data.data.jobTypeRecord;
+                        this.domain.currentGridResults[this.domain.currentRecordIndex] = data.data.jobTypeRecord;
                     }
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
@@ -121,13 +123,17 @@ class TmJobTypeController extends TrainingManagementController {
                     this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
+                    let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+                    if (index != -1) {
+                        this.domain.originalGridData.splice(index, 1);
+                    }
+                    this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.currentGridResults.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         } else {
                             this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
@@ -160,13 +166,17 @@ class TmJobTypeController extends TrainingManagementController {
                                 this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                                 angular.element('#warningMess').modal('show');
                             } else {
-                                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                                if (this.domain.originalGridData.length > 0) {
+                                let index = this.domain.originalGridData.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]);
+                                if (index != -1) {
+                                    this.domain.originalGridData.splice(index, 1);
+                                }
+                                this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
+                                if (this.domain.currentGridResults.length > 0) {
                                     if (this.domain.currentRecordIndex == 0) {
-                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                                     } else {
                                         this.domain.currentRecordIndex--;
-                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                        this.domain.currentSelectedRecord = this.domain.currentGridResults[this.domain.currentRecordIndex];
                                     }
                                     this.domain.saveCancel();
                                     this.segmentScope.$broadcast('DELETE_DATA');
@@ -182,30 +192,30 @@ class TmJobTypeController extends TrainingManagementController {
     }
 
     prevRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
-            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
@@ -215,11 +225,11 @@ class TmJobTypeController extends TrainingManagementController {
     }
 
     allowPrev () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
     navToListTab() {

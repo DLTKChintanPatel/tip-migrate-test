@@ -1,4 +1,4 @@
-// LINT_TAG BEDDD284EC225CA4E254977F24D74211357BDFE591D60949285EDC82303DC361
+// LINT_TAG 743D124778AF95AF99EB8FF1D813D3CF97215396148ED49266B43186106FA14B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -23,6 +23,13 @@ class CriteriaClassCodeFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         childScope = this;
+        $('#criteriaClassQuery').find('.modal-content').resizable({});
+        $('#criteriaClassQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#criteriaClassQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
     }
 
     initialize() {

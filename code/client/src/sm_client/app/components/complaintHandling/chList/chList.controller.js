@@ -1,4 +1,4 @@
-// LINT_TAG D38ED2433549E9811132E3B97372B7E396592D12EBAB26296EBA76AD05F63E6D
+// LINT_TAG 798A8207C254644441267E74ED9BDC348AB03875C91B6E5A5F31B34F70172D37
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -323,8 +323,7 @@ class ChListController extends ComplaintHandlingController {
             e.component.beginUpdate();
             superOnContentReady(e, true);
 
-            if (this.domain.getChList().length > 0 && this.firstLoad) {
-                this.firstLoad = false;
+            if (this.domain.getChList().length > 0) {
                 var dataGrid = getGridInstance(self.chListGridContainer);
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
@@ -349,7 +348,7 @@ class ChListController extends ComplaintHandlingController {
                     self.mapSource.filter(filter ? filter : null);
                     self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                    self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
+                    self.domain.setCurrentGridResults(self.mapSource.store()._array.slice());
 
                     let self_ = this;
                     if (filter || sortOptions) {
@@ -390,6 +389,8 @@ class ChListController extends ComplaintHandlingController {
             }
             self.domain.clear();
             self.setPhysAcctButtons(e);
+            self.domain.selectedRows = e.selectedRowsData;
+            self.domain.rowCount = (self.domain.selectedRows ? self.domain.selectedRows.length : 0);
         };
         gridConfig.onRowClick = (e) => {
             // standard gridDoubleClick doesn't work, as we need both single & double click.
@@ -642,6 +643,8 @@ class ChListController extends ComplaintHandlingController {
         let dataGrid = getGridInstance(this.chListGridContainer);
         if (dataGrid) {
             dataGrid.selectRows(this.domain.selectedListRow, false);
+            this.domain.selectedRows = dataGrid.getSelectedRowsData();
+            this.domain.rowCount = (this.domain.selectedRows ? this.domain.selectedRows.length : 0);
             this.scrollToSelectedListRow(dataGrid, this.domain.currentChRecordIndex);
         }
     }

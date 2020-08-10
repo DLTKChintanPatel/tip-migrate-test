@@ -1,4 +1,4 @@
-// LINT_TAG EA6231D80922691CC771659A65AD6E97F328588EF57F1A5BEE6820FE9D151F62
+// LINT_TAG DB2515BB75CCC72D0A5EF8DC3C1D28087A42128FE8B6ED3F9925B3FCA353B7D3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1430,6 +1430,26 @@ class DashboardService {
                 "alignment": 'center',
                 "dataField": 'drillDownTable',
                 "caption":   lang.DRILL_DOWN_TABLE
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'emailOnAlertHigh',
+                "caption":            lang.HIGH_ALERT_EMAIL,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = data.emailOnAlertHigh == 'T' ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'emailOnAlertLow',
+                "caption":            lang.LOW_ALERT_EMAIL,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = data.emailOnAlertLow == 'T' ? true : false;
+                    return cellvalue;
+                }
             }
         ];
         return columns;

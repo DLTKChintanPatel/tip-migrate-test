@@ -1,4 +1,4 @@
-// LINT_TAG AC3ABFB85E3E261066D15C57FBD3F4B61D43EAAC795B254EB3031A64958638C7
+// LINT_TAG 53BC208F81821A1F676724737D744263B4AFA4DE007E74EDAABD04CC9EF76210
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,21 @@ class TmTrainingTypeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.deselectAll = false;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +39,7 @@ class TmTrainingTypeDomain {
 
     dumpToLog () {
         $log.info( 'TmTrainingTypeDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new TmTrainingTypeDomain();

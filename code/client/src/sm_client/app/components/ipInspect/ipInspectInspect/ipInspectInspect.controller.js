@@ -1,4 +1,4 @@
-// LINT_TAG 77241416DD48F17D69545C515169ADC02B4F4BDFFAEA7453E47DC1A3471C93A5
+// LINT_TAG 8CADBAA87FA0661C084778F4D94598AE356452F45E892358E4C980E12407A668
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -57,7 +57,8 @@ class IpInspectInspectController extends IpInspectController {
         this.focusId = "";
         this.attachmentBarSetup();
 
-        if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
+        if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn &&
+            this.domain.ipSelectRow && (this.domain.ipSelectRow.ipRecordPk == this.domain.inspectDetails.ipRec.ipRecordPk)) {
             this.inspectionData = this.domain.inspectDetails;
             this.ipToolUsageData = this.domain.inspectDetails.ipToolUsageData;
             this.critRequiredTools = angular.copy(this.domain.inspectDetails.critRequiredTools);
@@ -163,16 +164,20 @@ class IpInspectInspectController extends IpInspectController {
             if (this.canEditIP()) {
                 //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                 this.checkRecordLockStatus(this.inspectionData.ipRec.ipsn).then( data => {
-                    if (data.message) {
-                        let warningMessage = this.getVariMessage(data.message);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                        let warningMessage = this.generateRecordLockInfoMessage(data);
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        //Only two fields are editable in screen
-                        this.setScreenViewOnly();
-                    } else {
-                        this.subscribeRecordLockUpdate(this.inspectionData.ipRec);
+                    if (!this.objectIsEmpty(data)) {
+                        if (data.message) {
+                            let warningMessage = this.getVariMessage(data.message);
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else if ( data.isLocked && this.domain.lockedByOther) {
+                            //Only two fields are editable in screen
+                            this.setScreenViewOnly();
+                            if (data.lockedBy != this.userData.loginId) {
+                                let warningMessage = this.generateRecordLockInfoMessage(data);
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            }
+                        } else {
+                            this.subscribeRecordLockUpdate(this.inspectionData.ipRec);
+                        }
                     }
                 });
             }
@@ -2495,6 +2500,7 @@ class IpInspectInspectController extends IpInspectController {
             this.dataService.uploadIpCriteriaResults(params).then( data => {
                 if ( data.data.message ) {
                     let warningMessage = self.getVariMessage(data.data.message);
+                    warningMessage = warningMessage.replace("%1%", file.name);
                     self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.getData();

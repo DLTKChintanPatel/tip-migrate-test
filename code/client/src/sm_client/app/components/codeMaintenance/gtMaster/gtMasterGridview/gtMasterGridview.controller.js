@@ -1,4 +1,4 @@
-// LINT_TAG 73B853208E79F0C77C11C2D0469628787AF816C39311BDDD56FE9F66871EF3A6
+// LINT_TAG 1572AA4BF6FE7D3FB03BE0A489247042CB31A006A451784E8B792B6ACE5F068B
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -59,6 +59,11 @@ class GTMasterGridViewController extends GTMasterController {
         if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
+
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData,
+            "paginate": false
+        });
 
         if ($stateParams.refreshData) {
             this.queryArg.autoLoad = false;
@@ -188,22 +193,35 @@ class GTMasterGridViewController extends GTMasterController {
             superOnContentReady( e, true );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
+                let filter = e.component.getCombinedFilter();
+                $log.info( 'filter', filter );
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 if (keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
                     self.checkIfSelectedGtMasterHasReadOnlyToolStatus();
                 } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                    e.component.selectRows(self.domain.currentSelectedRecord, false);
+                }
+
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+
+                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
+
+                if (filter || sortOptions) {
+                    self.domain.mapSource.load().done(function (items) {
+                        self.domain.currentGridResults = items;
+                        self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
+                    });
                 }
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+            self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
             self.selectedGtMasters = e.selectedRowsData;
         };
         gridConfig.onRowClick = (e) => {
@@ -230,7 +248,7 @@ class GTMasterGridViewController extends GTMasterController {
                 //     }
                 // })
                 self.domain.currentSelectedRecord = e.data;
-                self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
+                self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.data);
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -268,6 +286,10 @@ class GTMasterGridViewController extends GTMasterController {
                     self.domain.currentRecordIndex = null;
                     self.domain.currentSelectedRecord = null;
                     self.routingListGridData = this.domain.originalGridData;
+                    this.domain.mapSource = new DevExpress.data.DataSource({
+                        "store":    this.domain.originalGridData,
+                        "paginate": false
+                    });
                     let dataGrid = getGridInstance(self.gridListContainer);
                     dataGrid.refresh();
                 }
@@ -770,6 +792,11 @@ class GTMasterGridViewController extends GTMasterController {
                 "dataField": 'pmDueDate',
                 "caption":   lang.PM_DUE_DATE,
                 "dataType":  'date'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG AEBE260FBCDA76D6BE0B1E557834C74ECC19FBF377152BEFED89E931875257AD
+// LINT_TAG 153C6D9E394E9968D789DDA5E1DD6B1F5FB416E4EDBAF75C2D8C19B6E9BE86C8
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -20,6 +20,13 @@ class ContractFindFormController {
     }
 
     initialize() {
+        $('#contractQuery').find('.modal-content').resizable({});
+        $('#contractQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#contractQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.contractListGridConfig = this.getContractListGridConfig();
         this.contractListGridData = [];
         this.findForm = {};

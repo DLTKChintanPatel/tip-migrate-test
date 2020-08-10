@@ -1,4 +1,4 @@
-// LINT_TAG 7A2CE9CF2658F1E2E681A4308CDE6BD8EC15712F7371BEBDC77C6F1733AC59FA
+// LINT_TAG 5DD75F9B2070985C5F822E503ECF8A6D23CB9CA18C788DAB0083E4A1CC481920
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -137,7 +137,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     showToolNumAsterisk() {
-        return this.domain.imSetup && this.domain.imSetup.reqToolNum === 'T' && this.domain.imSetup.toolNumValidate === 'V';
+        return this.domain.imSetup && this.domain.imSetup.reqToolNum === 'T';
     }
 
     allowShelfLifeExpirationDate() {
@@ -935,12 +935,12 @@ class inventoryController extends InventoryMasterController {
         if (this.record && this.record.toolNum) {
             let self = this;
 
-            if(self.domain.imSetup.toolNumValidate === 'O'){
+            if (self.domain.imSetup.toolNumValidate === 'O') {
                 return;
             }
-            
+
             let params = {
-                "toolNum":   this.record.toolNum,
+                "toolNum":      this.record.toolNum,
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.toolNumLookUp(params).then(data => {

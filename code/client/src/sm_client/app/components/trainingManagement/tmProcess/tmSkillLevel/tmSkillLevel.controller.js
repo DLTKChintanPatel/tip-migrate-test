@@ -1,4 +1,4 @@
-// LINT_TAG D1B5BF6DE4AD8030E6792F184E8466A655EAEC3FAC28EBAD9BB2FE2029469774
+// LINT_TAG C472AB307BD450227CF460BD4792D4B20C939B1A34906F6BBB5F1010A5FCD766
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -20,6 +20,9 @@ class TmSkillLevelController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.tmskilllevelservice = tmskilllevelservice;
         this.vari = this.dataService.returnLanguage();
+        if (!this.domain.tmSetup) {
+            this.getSetupParams();
+        }
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -122,8 +125,18 @@ class TmSkillLevelController extends ComponentController {
         this.softWarningMessageClickYes = this.deleteRecord;
     }
 
+    reactivateWarning() {
+        this.warningYesNoMessage = this.vari[0].SKILL_REACTIVATE_CONFIRM;
+        angular.element( "#tmSkillLevelYesNoParentWarningModal" ).modal( "show" );
+        this.softWarningMessageClickYes = this.reactivateSkillLevel;
+    }
+
     deleteRecord() {
         this.saveDataToDb(true, false);
+    }
+
+    reactivateSkillLevel() {
+        this.saveDataToDb(false, true);
     }
 
     allowPrev () {
@@ -171,8 +184,12 @@ class TmSkillLevelController extends ComponentController {
                     angular.element( "#tmSkillLevelParentWarningModal" ).modal( "show" );
                 } else {
                     if ( params.isUpdating && !params.isReactivating) {
+                        this.domain.tmSkillLevelGridData = this.domain.tmSkillLevelGridData ? this.domain.tmSkillLevelGridData : [];
+                        this.domain.tmSkillLevelGridData[this.domain.tmSkillLevelGridData.indexOf(this.domain.selectedListRow)] = data.data.gInspSkillLevel;
                         this.domain.currentGridResults[this.domain.currentTmSkillLevelRecordIndex] = data.data.gInspSkillLevel;
                     } else if (params.isCreating) {
+                        this.domain.tmSkillLevelGridData = this.domain.tmSkillLevelGridData ? this.domain.tmSkillLevelGridData : [];
+                        this.domain.tmSkillLevelGridData[this.domain.tmSkillLevelGridData.indexOf(this.domain.selectedListRow)].push(data.data.gInspSkillLevel);
                         this.domain.currentGridResults.push( data.data.gInspSkillLevel );
                         this.domain.currentTmSkillLevelRecordIndex = this.domain.currentGridResults.length - 1;
                     } else if (params.isDeleting || params.isReactivating) {
@@ -498,6 +515,21 @@ class TmSkillLevelController extends ComponentController {
             }
         ];
         return columns;
+    }
+
+    getSetupParams() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getTmParameters(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element("#tmSkillLevelParentWarningModal").modal("show");
+            } else {
+                this.domain.tmSetup = data.data.setup;
+            }
+        });
     }
 }
 

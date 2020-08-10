@@ -1,3 +1,4 @@
+// LINT_TAG 3A579B0F628AF5482B78491F50A76DE4D31009C4AEFB1E999F9693F4BACBC9B0
 'use strict';
 import $log from 'hlog';
 
@@ -12,20 +13,21 @@ class TmPersonnelClassDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentGridResults = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -37,7 +39,7 @@ class TmPersonnelClassDomain {
 
     dumpToLog () {
         $log.info( 'TmPersonnelClassDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new TmPersonnelClassDomain();

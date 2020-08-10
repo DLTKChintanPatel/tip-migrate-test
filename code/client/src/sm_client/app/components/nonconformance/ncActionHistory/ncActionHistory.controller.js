@@ -1,4 +1,4 @@
-// LINT_TAG 554128BF1E66653D5D98E332587CA843E366FD02BEAF5550F5A4A2C3341B6228
+// LINT_TAG 1295F6511827B27BD22AE605AF19450C17E23B21F3DD964E0D5CE432E408C25E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -29,14 +29,16 @@ class NcActionHistoryController extends NonconformanceController {
         this.screenIsViewOnly = true;
 
         this.checkRecordLockStatus(this.ncRec.ncsn).then( data => {
-            if (data.message) {
-                self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                let warningMessage = self.generateRecordLockInfoMessage(data);
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (self.notificationService) {
-                    self.notificationService.subscribe(self.ncRec.ncsn + self.userData.businessUnit, self);
+            if (!this.objectIsEmpty(data)) {
+                if (data.message) {
+                    self.messageDialogBoxService.show(data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                    let warningMessage = self.generateRecordLockInfoMessage(data);
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    if (self.notificationService) {
+                        self.notificationService.subscribe("NC" + self.ncRec.ncsn + self.userData.businessUnit, self);
+                    }
                 }
             }
         });

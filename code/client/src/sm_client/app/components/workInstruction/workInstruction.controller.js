@@ -1,4 +1,4 @@
-// LINT_TAG 7C5C65B2AC51B1D256E0D576D6AABCE5B4123EF57B574D9C9B01902DAA699191
+// LINT_TAG AADCC2BC7582E084FE71A6B666F3709618DCD9F2322072F34F7521125C60AE33
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -56,6 +56,12 @@ class WorkInstructionController extends ComponentController {
                 //this.domain.screenIsViewOnly = !result;
                 this.domain.moduleSetupCanEdit = result;
             });
+
+        if (this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822 && this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType == 'E') {
+            this.domain.screenIsViewOnly = false;
+        } else {
+            this.domain.screenIsViewOnly = true;
+        }
     }
 
     activate () {
@@ -367,7 +373,7 @@ class WorkInstructionController extends ComponentController {
             "partNumber":        angular.copy( this.domain.workInstructions.header.partNumber ),
             "partRevision":      angular.copy( this.domain.workInstructions.header.partRevision ),
             "routingSequenceId": angular.copy( this.domain.workInstructions.header.routingSequenceId ),
-            "routingNumber":     angular.copy( this.domain.workInstructions.header.routingNumber )
+            "routeNumber":       angular.copy( this.domain.workInstructions.header.routingNumber )
         };
         this.queryData = [];
         this.dataObject = [];
@@ -417,7 +423,7 @@ class WorkInstructionController extends ComponentController {
         if (this.domain.workInstructions.queryType == 'workOrder') {
             openMassUpdateWorkOrder(this, this.domain.workInstructions.specificInstructionsHeader);
         } else if (this.domain.workInstructions.queryType == 'routing') {
-            openRouteCodeFindForm(this, true, true);
+            openRouteCodeFindForm(this, true, true, 0);
             angular.element('#routeCodeQuery').modal('show');
         }
     }
@@ -433,7 +439,7 @@ class WorkInstructionController extends ComponentController {
 
     massUpdateAllowed() {
         let flag = false;
-        if (this.$state.current.name.includes('app.workinstruction.workinstructionspecificinstructions') || this.$state.current.name.includes('app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions' )) {
+        if (this.$state.current.name.includes('app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions') || this.$state.current.name.includes('app.workinstruction.workordersteprelation.workorderstepspecificinstructions' )) {
             if (!this.objectIsEmpty(this.domain.workInstructions.specificInstructionsHeader) &&
                 !this.domain.workInstructions.recordEdited &&
                 this.domain.accessType == 'E'

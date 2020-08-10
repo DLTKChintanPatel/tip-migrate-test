@@ -1,4 +1,4 @@
-// LINT_TAG 65F2AD819981B4DCF42C9C938AD1F90341D7057546A78793ABE85D4B8E48142D
+// LINT_TAG 5506AA73B64B0F69422A3259F8768F21562599B03B3825312BC0066E75716F19
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelation from '../operationToCommonRelation.controller';
@@ -159,12 +159,12 @@ class OperationToCommonCritController extends OperationToCommonRelation {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openWarehouseFindFormModal(${options.rowIndex})">`;

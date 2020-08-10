@@ -1,4 +1,4 @@
-// LINT_TAG 3DD8C2683B01D7A1F745C3C60EC311E449C9B5F1A70B0CD735AA507C88A802A4
+// LINT_TAG 1D1373992F7A02CCED30477B758662F6E7904E7F601E7FF90918BF3ECDDF3082
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -21,8 +21,9 @@ let ncClosure = angular.module('ncclosure', [
                 "url":      '/ncclosure',
                 "template": '<ncclosure></ncclosure>',
                 "params":   {
-                    "reverse":       false,
-                    "currentNumber": null
+                    "reverse":           false,
+                    "currentNumber":     null,
+                    "validationMessage": null
                 },
             });
     })

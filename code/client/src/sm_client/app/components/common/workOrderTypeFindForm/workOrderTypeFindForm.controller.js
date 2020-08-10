@@ -1,4 +1,4 @@
-// LINT_TAG 9F4CF81012FF1AA630A4F823A7379F87048B435E27E88BB79D3ED138C669397B
+// LINT_TAG 8E2333A693286B372D16017EA99C41AB1859E05E2D56A7D8D467887419B1CD69
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -26,6 +26,13 @@ class WorkOrderTypeFindFormController extends ComponentController {
         woff = this;
     }
     init() {
+        $('#WorkOrderTypeFind').find('.modal-content').resizable();
+        $('#WorkOrderTypeFind').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#WorkOrderTypeFind').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.lang = this.vari[0];
         this.workOrderTypeListGridConfig = this.getWorkOrderTypeListGridConfig();
         this.workOrderTypeListGridData = [];

@@ -1,4 +1,4 @@
-// LINT_TAG 7DE8EDC2B532FE0CC5B674E6AFB9B5A43216ACF13F3D3DD91F08C6C3FFE069D4
+// LINT_TAG 1C97D8C499B9FB59796FD93C4D04CB81C1F85E27FA784D182640511070DE1D81
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -22,8 +22,19 @@ class StandardTextFindFormController extends ComponentController {
         this.stdTextGridContainer = 'stdTextGridContainer';
 
         this.stdTextGridData = [];
+        this.initModal();
 
         fstxtCtx = this;
+    }
+
+    initModal() {
+        $('#standardTextQuery').find('.modal-content').resizable();
+        $('#standardTextQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#standardTextQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
     }
 
     getStdTextGridConfig ( lang ) {

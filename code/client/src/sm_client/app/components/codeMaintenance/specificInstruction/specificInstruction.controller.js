@@ -1,4 +1,4 @@
-// LINT_TAG D1D85EA06CBD3C7130A1940115309985279A5D3474BBEAA4E836EC90AD8AC8D6
+// LINT_TAG E673E866F3B0512826DFC91833B873F2BBED37BE9C98470E7BF8185B9FFE0516
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -57,6 +57,7 @@ class SpecificInstructionController extends ComponentController {
         } else {
             this.displayDetail = false;
         }
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
 
         this.initStateForManufacturingPlan();
 

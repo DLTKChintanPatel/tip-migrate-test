@@ -1,4 +1,4 @@
-// LINT_TAG E8D9B6B8AF9787021AA3AD24A0172AB5CC536B15D77B1F7D740FF28F5B0A06C3
+// LINT_TAG 26E314B2B2A86F3DD09EC2AD5683D30D471A6E9C9703BBF459B8E4C6E2747BEA
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -169,7 +169,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                 this.segmentScope.$emit("SET_WARNING_MESS", data.message);
                 angular.element('#warningMess').modal('show');
             } else {
-                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                this.domain.originalGridData.splice(index, 1);
                 if (this.domain.originalGridData.length > 0) {
                     if (this.domain.currentRecordIndex == 0) {
                         this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
@@ -205,7 +205,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
                 this.segmentScope.$emit("SET_WARNING_MESS", data.message);
                 angular.element('#warningMess').modal('show');
             } else {
-                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                this.domain.originalGridData.splice(index, 1);
                 if (this.domain.originalGridData.length > 0) {
                     if (this.domain.currentRecordIndex == 0) {
                         this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];

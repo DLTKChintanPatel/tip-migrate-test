@@ -1,4 +1,4 @@
-// LINT_TAG 74BCAC11BE8B82080663E63A9A3F6008586D177628253FAB5A19B833A50FEC23
+// LINT_TAG CD79AA6B01991A2EA85708B2E8DAF834E4608FB0FC1CBDB2D7D58DA36C1319C4
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -233,9 +233,14 @@ class assetRepairFormViewController extends AssetRepairController {
                 } else {
                     if (this.domain.newRecord == true) {
                         this.domain.originalGridData.push(data.gtrepair);
-                        this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
+                        this.domain.currentGridResults.push(data.gtrepair);
+                        this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                     } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex] = data.gtrepair;
+                        let index = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                        if (index != -1) {
+                            this.domain.originalGridData.splice(index, 1, data.gtrepair);
+                        }
+                        this.domain.currentGridResults[this.domain.currentRecordIndex] = data.gtrepair;
                     }
                     this.domain.currentSelectedRecord = data.gtrepair;
                     this.record = angular.copy(this.domain.currentSelectedRecord);

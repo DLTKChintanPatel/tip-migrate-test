@@ -1,4 +1,4 @@
-// LINT_TAG 6A070703F44F4192511315EBB5896413433710D44EF1B82C89A9B80901241BE4
+// LINT_TAG 78CB9F4E2B1287C80E02D6031535F938E46B1198EF57A319F9DAF7487039CE5E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,6 +21,13 @@ class ProductSubGroupFindFormController {
     }
 
     initialize() {
+        $('#productSubGroupQuery').find('.modal-content').resizable();
+        $('#productSubGroupQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#productSubGroupQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.productSubGroupListGridConfig = this.getProductSubGroupListGridConfig();
         this.productSubGroupListGridData = [];
         this.findForm = {};

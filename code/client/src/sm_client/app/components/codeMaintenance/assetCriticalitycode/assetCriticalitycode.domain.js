@@ -1,4 +1,4 @@
-// LINT_TAG DC8AEF9317F3FD5AE85E9C42438893A8F7153AC25660EE3DD33EA9B961E9E60
+// LINT_TAG 697A1CF244E9B45E8B6BA405F37500669F53EAFACF93A08F3CD52614DE03F922
 'use strict';
 import $log from 'hlog';
 
@@ -13,21 +13,22 @@ class AssetCriticalitycodeDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentGridResults = [];
         //this.currentSelectedRecord = [];
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -39,7 +40,7 @@ class AssetCriticalitycodeDomain {
 
     dumpToLog () {
         $log.info( 'AssetCriticalitycodeDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new AssetCriticalitycodeDomain();

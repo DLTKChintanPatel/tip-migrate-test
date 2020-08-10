@@ -1,4 +1,4 @@
-// LINT_TAG 9F404B5C35FA90D1272F59B2A4A4E7ECBC972ED2C38BD2FFB9D68A4249F12379
+// LINT_TAG 2E2AB67303E7BEE03FA2542371EDCC69461E78C61F9925C18901A5E012AC9A5E
 'use strict';
 import $log from 'hlog';
 
@@ -7,6 +7,7 @@ class AmPassFailCodeDomain {
     constructor() {
         AP.set(this, {});
         this.amPfListGridData = [];
+        this.amPfMapList = [];
         this.currentAmPfRecord = {};
         this.origAmPfRecord = {};
         this.activeQuery = true;
@@ -47,8 +48,6 @@ class AmPassFailCodeDomain {
     markChanged() {
         this.recordChanged = true;
     }
-
-
 
     static factory() {
         return new AmPassFailCodeDomain();

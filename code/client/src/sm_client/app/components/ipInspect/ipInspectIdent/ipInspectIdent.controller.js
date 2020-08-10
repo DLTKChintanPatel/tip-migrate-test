@@ -1,4 +1,4 @@
-// LINT_TAG 282800D939361F2C23E8E24B1C1B077CC18CD2437D171B4A20EA997804248F9A
+// LINT_TAG 1BB338AFC176BA7DE00F6CC9CBDFCDFA26DD4590817A8E19D622C8E143F562C3
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -18,6 +18,9 @@ import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSe
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
 import { openPartCriticalityFindForm } from '../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
 import { openFracasIdentifierFindForm } from '../../common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseFindForm.controller';
 import GridController from '../../grid/grid.controller';
 
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDeleteRow } from '../../grid/grid.controller';
@@ -296,16 +299,20 @@ class IpInspectIdentController extends IpInspectController {
                         if (this.canEditIP()) {
                             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                             this.checkRecordLockStatus(this.domain.inspectDetails.ipRec.ipsn).then( data => {
-                                if (data.message) {
-                                    this.warningMessage = this.getVariMessage(data.message);
-                                    angular.element('#warningMess').modal('show');
-                                } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                    angular.element('#warningMess').modal('show');
-                                    //Only two fields are editable in screen
-                                    this.setScreenViewOnly();
-                                } else {
-                                    this.subscribeRecordLockUpdate(this.domain.inspectDetails.ipRec);
+                                if (!this.objectIsEmpty(data)) {
+                                    if (data.message) {
+                                        this.warningMessage = this.getVariMessage(data.message);
+                                        angular.element('#warningMess').modal('show');
+                                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                                        //Only two fields are editable in screen
+                                        this.setScreenViewOnly();
+                                        if (data.lockedBy != this.userData.loginId) {
+                                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                            angular.element('#warningMess').modal('show');
+                                        }
+                                    } else {
+                                        this.subscribeRecordLockUpdate(this.domain.inspectDetails.ipRec);
+                                    }
                                 }
                             });
                         }
@@ -502,7 +509,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                      "location",
-                "elementType":             "input",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "LOCATION_CODE",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -510,6 +517,7 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.inspectDetails.ipRec",
                 "bindValue":               "location",
+                "ngClickEventName":        "openLocationCodeFindForm",
                 "ngChangeEventName":       "valChanged",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -519,7 +527,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                      "factoryCode",
-                "elementType":             "input",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "FACTORY_CODE",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -527,6 +535,7 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.inspectDetails.ipRec",
                 "bindValue":               "factoryCode",
+                "ngClickEventName":        "openFactoryCodeFindForm",
                 "ngChangeEventName":       "valChanged",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -536,7 +545,7 @@ class IpInspectIdentController extends IpInspectController {
             },
             {
                 "id":                      "warehouse",
-                "elementType":             "input",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "WAREHOUSE",
                 "isVisible":               true,
                 "isReadOnly":              false,
@@ -544,6 +553,7 @@ class IpInspectIdentController extends IpInspectController {
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.inspectDetails.ipRec",
                 "bindValue":               "warehouse",
+                "ngClickEventName":        "openWarehouseFindForm",
                 "ngChangeEventName":       "valChanged",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -1580,6 +1590,47 @@ class IpInspectIdentController extends IpInspectController {
         angular.element('#fracasIdentifierQuery').modal('hide');
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].fracasIdentifier) {
             this.domain.inspectDetails.ipRec.fracasIdentifier = selectedRows[0].fracasIdentifier;
+            this.valChanged();
+        }
+    }
+
+    openLocationCodeFindForm() {
+        angular.element('#locationQuery').modal('show');
+        let findFormParams = {};
+        findFormParams.moduleType = "IP";
+        openLocationFindForm(this, findFormParams, false);
+    }
+
+    locationFindFormGridClickOK(selectedRows) {
+        angular.element('#locationQuery').modal('hide');
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].locateCode) {
+            this.domain.inspectDetails.ipRec.location = selectedRows[0].locateCode;
+            this.valChanged();
+        }
+    }
+
+    openFactoryCodeFindForm () {
+        angular.element( '#factoryQuery' ).modal( 'show' );
+        openFactoryFindForm( this );
+    }
+
+    factoryFindFormGridClickOK (selectedRows) {
+        angular.element( '#factoryQuery' ).modal( 'hide' );
+        if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].factoryCode) {
+            this.domain.inspectDetails.ipRec.factoryCode = selectedRows[0].factoryCode;
+            this.valChanged();
+        }
+    }
+
+    openWarehouseFindForm () {
+        angular.element('#warehouseQuery').modal('show');
+        openWarehouseFindForm(this);
+    }
+
+    warehouseFindFormGridClickOK (rowData) {
+        angular.element('#warehouseQuery').modal('hide');
+        if (rowData && rowData.warehouse) {
+            this.domain.inspectDetails.ipRec.warehouse = rowData.warehouse;
             this.valChanged();
         }
     }

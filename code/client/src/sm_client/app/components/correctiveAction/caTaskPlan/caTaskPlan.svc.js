@@ -1,4 +1,4 @@
-// LINT_TAG 27060B07D927C7796A6656F9EA3C0361B4446AE0C69BBC7E75A42EB8146795E7
+// LINT_TAG 6B0D00F7BE3C6C3B396B265ABA8C28C217EE825FE2AB8530768429174195199C
 'use strict';
 class caTaskPlanService {
     constructor ( dataService ) {
@@ -69,7 +69,9 @@ class caTaskPlanService {
                         container.append(`${options.data.assignTo} `);
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
                     }
-                    container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)($scope));
+                    if (!self.screenReadOnly) {
+                        container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)($scope));
+                    }
                 },
                 "editCellTemplate": (cellElement, options) => {
                     $('<div>')
@@ -80,11 +82,13 @@ class caTaskPlanService {
                                 options.setValue(e.value);
                             }
                         });
-                    let template = "";
-                    template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                    if (!self.screenReadOnly) {
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.drilldownLoginId(${options.rowIndex})">`;
-                    template += `</i>`;
-                    cellElement.append($compile(template)($scope));
+                        template += `</i>`;
+                        cellElement.append($compile(template)($scope));
+                    }
                 }
             },
             {
@@ -128,7 +132,7 @@ class caTaskPlanService {
 
                     if ( self.caPwadmin.alwEditTaskPlanFlw === 'T'
                         && self.caData.caTypes.editTaskPlanDateComplete === 'T'
-                        && self.caRecord.caStatus === 'WFL' ) {
+                        && self.caRecord.caStatus === 'WFL' && !self.screenReadOnly) {
                         container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindFormModal(${options.rowIndex})"></i>`)($scope));
                     }
                 },
@@ -141,12 +145,14 @@ class caTaskPlanService {
                                 options.setValue(e.value);
                             }
                         });
-                    let template = "";
-                    template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                    if (!self.screenReadOnly) {
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; 
                         padding-right: 6px" ng-click="vm.drilldownCompletedBy(${options.rowIndex})">`;
-                    template += `</i>`;
-                    cellElement.append($compile(template)($scope));
+                        template += `</i>`;
+                        cellElement.append($compile(template)($scope));
+                    }
                 }
             },
             {

@@ -56,7 +56,7 @@
                         <label>{{vm.vari[0].SFE_OP_WITNESS_REQUIRED}}</label>
                     </div>
                     <div>
-                        <select class="form-control"ng-model="vm.operationRecord.reqSfeWitness" ng-disabled="vm.operationRecord.launchExternalType != 'N' || vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.allowBatchOpCompletion === 'T' || vm.userData.businessUnitObj.activateOpWitness === 'F'" ng-change="vm.dataModified()">
+                        <select class="form-control"ng-model="vm.operationRecord.reqSfeWitness" ng-disabled="vm.operationRecord.launchExternalType != 'N' || vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.allowGroupOpCompletion === 'T' || vm.userData.businessUnitObj.activateOpWitness === 'F'" ng-change="vm.dataModified()">
                             <option ng-repeat="witnessReqSelect in vm.reqSfeWitnessList"value="{{witnessReqSelect}}">{{witnessReqSelect}}</option>
                         </select>
                     </div>
@@ -89,7 +89,7 @@
                     <input type="checkbox" ng-model="vm.operationRecord.allowProcessPreReleaseTcm"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION}}</label>
                 </div>
                 <div>
-                    <input type="checkbox" ng-model="vm.operationRecord.allowGroupOpCompletion" ng-disabled="vm.disableBatchOpCompletion()" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.allowBatchOpCompToggled()"/><label>{{vm.vari[0].ALLOW_GROUP_OPERATION_COMPLETION}}</label>
+                    <input type="checkbox" ng-model="vm.operationRecord.allowGroupOpCompletion" ng-disabled="vm.disableGroupOpCompletion()" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified(); vm.allowGroupOpCompToggled()"/><label>{{vm.vari[0].ALLOW_GROUP_OPERATION_COMPLETION}}</label>
                 </div>
             </div>
             <!-- <div>
@@ -172,7 +172,7 @@
                 </div>
                 <div>
                     <label ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
-                    <input type="text" validate-number class="form-control" ng-model="vm.operationRecord.operationOrder" ng-disabled="vm.screenIsViewOnly|| vm.isPlanApproved" ng-change="vm.dataModified()"/>
+                    <input type="text" validate-number class="form-control" ng-model="vm.operationRecord.operationOrder" ng-disabled="vm.screenIsViewOnly|| vm.isPlanApproved" ng-change="vm.dataModified()" min="-9999999999" max="9999999999"/>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.passFail" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label ng-mouseenter="vm.openHelpInfo('Pass_Fail_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PASS_OR_FAILED_STATUS_USED}}</label>

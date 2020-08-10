@@ -1,4 +1,4 @@
-// LINT_TAG 3EC634D5010CADAE91487E47B446221268171E946A627E6D659BA42209A45441
+// LINT_TAG FB2F4166BB119CA85376A085472BC41654003A657A9BC3EAFD4D79750256D7E4
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -184,14 +184,19 @@ class MotdDetailController extends MotdController {
                 motd.dmvUnrestricted = motd.dmvUnrestricted == 'T' ? true : false;
                 motd.appliesToDmv = motd.appliesToDmv == 'T' ? true : false;
 
-                let index = this.domain.originalGridData.findIndex(row => row.GMotdPk == motd.GMotdPk);
+                let index = this.domain.originalGridData.findIndex(row => row.gmotdPk == motd.gmotdPk);
                 if (index != -1) {
                     this.domain.originalGridData[index] = motd;
+                } else {
+                    this.domain.currentMotdGridResults.push(motd);
                 }
 
-                index = this.domain.currentMotdGridResults.findIndex(row => row.GMotdPk == motd.GMotdPk);
+                index = this.domain.currentMotdGridResults.findIndex(row => row.gmotdPk == motd.gmotdPk);
                 if (index != -1) {
                     this.domain.currentMotdGridResults[index] = motd;
+                } else {
+                    this.domain.currentMotdGridResults.push(motd);
+                    this.domain.currentRecordIndex = this.domain.currentMotdGridResults.length - 1;
                 }
 
                 this.domain.selectedRow = motd;

@@ -1,4 +1,4 @@
-// LINT_TAG 81ED39112DBFB1AAE6172CCAD0C940AD6377D6B5556DC6FC9B414D473E1E336A
+// LINT_TAG 6F0C2C30436FDE9677A82B9A3C907C064954023CC9312B53CC6D0F61DE83E4FA
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
@@ -65,6 +65,7 @@ class AmPassFailCodeFormController extends AmPassFailCodeController {
 
     saveRecord() {
         if (this.validateRecord()) {
+            let oldAmPfRecord = this.domain.currentAmPfRecord;
             let params = angular.copy(this.domain.currentAmPfRecord);
             let isNew = (params.amPfCodesPk ? false : true);
             let self = this;
@@ -77,9 +78,11 @@ class AmPassFailCodeFormController extends AmPassFailCodeController {
                     self.domain.setCurrentAmPf(data.amPfCodesRec, self.userData.businessUnit);
 
                     if (isNew) {
-                        self.domain.currentRecordIndex = self.domain.amPfListGridData.push(self.domain.origAmPfRecord) - 1;
+                        self.domain.amPfListGridData.push(self.domain.origAmPfRecord);
+                        self.domain.currentRecordIndex = self.domain.amPfMapList.push(self.domain.origAmPfRecord) - 1;
                     } else {
-                        self.domain.amPfListGridData[self.domain.currentRecordIndex] = self.domain.origAmPfRecord;
+                        self.domain.amPfListGridData[self.domain.amPfListGridData.indexOf(oldAmPfRecord)] = self.domain.origAmPfRecord;
+                        self.domain.amPfMapList[self.domain.amPfMapList.indexOf(oldAmPfRecord)] = self.domain.origAmPfRecord;
                     }
                 }
             });

@@ -1,4 +1,4 @@
-// LINT_TAG 3AE17318D58BD1CE74E9897798BA5DE136F5072BB05042128B02FD8C4FDA1FE4
+// LINT_TAG B894D9E18912D45D22BAC3DB1F5CE101BD68E828C8CE4C9CA327FB1A5BFF7BD4
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -139,7 +139,7 @@ class MotdListController extends MotdController {
                 this.domain.mapSource.filter( filter ? filter : null );
                 this.domain.mapSource.sort( sortOptions ? sortOptions : null );
 
-                this.domain.currentMotdGridResults = this.domain.mapSource.store()._array;
+                this.domain.currentMotdGridResults = this.domain.mapSource.store()._array.slice();
 
                 if ( filter || sortOptions ) {
                     this.domain.mapSource.load()

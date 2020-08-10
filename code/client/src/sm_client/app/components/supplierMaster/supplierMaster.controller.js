@@ -1,4 +1,4 @@
-// LINT_TAG 8D146B97928CAB2284447487529ACBA8F0C1FAE74EA90724149E09FA9A94EED1
+// LINT_TAG BABC456F6EC39047549172C1F7A0E810165BB612391483C0F7BEAB5BBB5A97B4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -107,7 +107,7 @@ class SupplierMasterController extends ComponentController {
 
     selectSupplierByIndex(index) {
         this.domain.currentRecordIndex = index;
-        let newSup = this.domain.supplierList[index];
+        let newSup = this.domain.currentGridResults[index];
         this.setupDomainValues(newSup);
         this.setHeaderInfo(newSup);
         this.getSrSetupRecord(newSup).then(data => {
@@ -312,7 +312,7 @@ class SupplierMasterController extends ComponentController {
     }
 
     hasNextSup() {
-        return ( (this.domain.currentRecordIndex < this.domain.supplierList.length - 1) ? true : false );
+        return ( (this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) ? true : false );
     }
 
     moveToFirstSupplier() {
@@ -338,7 +338,7 @@ class SupplierMasterController extends ComponentController {
     moveToNextSupplier() {
         $log.info('clickNextSupplier');
         let index = this.getSupplierCurrentIndex();
-        if (index >= this.domain.supplierList.length - 1) {
+        if (index >= this.domain.currentGridResults.length - 1) {
             return;
         } else {
             this.selectSupplierByIndex(index + 1);
@@ -348,10 +348,10 @@ class SupplierMasterController extends ComponentController {
     moveToLastSupplier() {
         $log.info('clickLastSupplier');
         let index = this.getSupplierCurrentIndex();
-        if (index >= this.domain.supplierList.length - 1) {
+        if (index >= this.domain.currentGridResults.length - 1) {
             return;
         } else {
-            this.selectSupplierByIndex(this.domain.supplierList.length - 1);
+            this.selectSupplierByIndex(this.domain.currentGridResults.length - 1);
         }
     }
 
@@ -377,14 +377,15 @@ class SupplierMasterController extends ComponentController {
                 this.segmentScope.$emit("SET_WARNING_MESS", data.message);
                 angular.element('#warningMess').modal('show');
             } else {
-                this.domain.supplierList.splice(this.domain.currentRecordIndex, 1);
+                this.domain.supplierList.splice(this.domain.supplierList.indexOf(this.domain.currentGridResults[this.domain.currentRecordIndex]), 1);
+                this.domain.currentGridResults.splice(this.domain.currentRecordIndex, 1);
                 if (this.domain.supplierList.length > 0) {
                     if (this.domain.currentRecordIndex == 0) {
-                        this.domain.currentSupplier = this.domain.supplierList[this.domain.currentRecordIndex];
+                        this.domain.currentSupplier = this.domain.currentGridResults[this.domain.currentRecordIndex];
                         //this.domain.currentSelectedRecord = this.domain.supplierList[this.domain.currentRecordIndex];
                     } else {
                         this.domain.currentRecordIndex--;
-                        this.domain.currentSupplier = this.domain.supplierList[this.domain.currentRecordIndex];
+                        this.domain.currentSupplier = this.domain.currentGridResults[this.domain.currentRecordIndex];
                     }
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('DELETE_DATA');

@@ -1,9 +1,10 @@
-// LINT_TAG 35B3BD18A5050E108EA7362B438BB9982E027183EDF21267AAE56D0E48FEFCB
+// LINT_TAG CC61B74F7D5BE5FA67F301E77A25E809BEC70D2D4763D7E8A0D1A5E9EC0EE472
 'use strict';
 class loggedInUsersDomain {
     constructor () {
         this.active = true;
         this.loggedInUsersListGridData = [];
+        this.currentGridResults = [];
         this.showAllBu = true;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG EF14E5403550D5A1EB07B206769FC43E9E085777DCA32AF14E95E70232347573
+// LINT_TAG 36D97CB3CEEBFE87BBE5F10DDA829E880FA78D417AA7F622A3B95324DDD8F3F5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -39,6 +39,13 @@ class ReassigneeFindFormController {
     }
 
     initialize() {
+        $('#reassignModel').find('.modal-content').resizable();
+        $('#reassignModel').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#reassignModel').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.assigneeListGridConfig = this.getAssigneeListGridConfig();
         this.loginIdMRUValues = this.dataService.getMRUList("loginIdMRU");
         this.approvalGroupMRUValues = this.dataService.getMRUList("approvalGroupMRU");
@@ -753,11 +760,13 @@ class ReassigneeFindFormController {
             //check for mixed case, which is instant fail without the need for a server call.
             let msg = this.isSingleCase(this.newWhoResp);
             if (msg) {
-                parentScope.warningMessage = msg;
+                // parentScope.warningMessage = msg;
                 $("#newAssigneeId").css("border-color", "red");
                 this.isNewAssigneeValid = false;
                 this.errorShow = true;
-                this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.warningMessage = msg;
+                angular.element('#warningMess').modal('show');
+                // this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 return this.dataService.validateAssignToData(params, true).then(data => {
                     if (data.data.message) {
@@ -788,11 +797,13 @@ class ReassigneeFindFormController {
         //check for mixed case, which is instant fail without the need for a server call.
         let msg = this.isSingleCase(this.ccLoginId);
         if (msg) {
-            parentScope.warningMessage = msg;
+            // parentScope.warningMessage = msg;
             $("#ccLoginId").css("border-color", "red");
             this.isNewAssigneeValid = false;
             this.errorShow2 = true;
-            this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.warningMessage = msg;
+            angular.element('#warningMess').modal('show');
+            // this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             return this.dataService.validateAssignToData(params, true).then(data => {
                 if (data.data.message) {

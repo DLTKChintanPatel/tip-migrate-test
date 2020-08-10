@@ -1,4 +1,4 @@
-// LINT_TAG 8651ABF8603C5C1AB2FA4483081809B01462A435087196A333E4F3E98C8A06AB
+// LINT_TAG D268FD7334B8BE4CAF246D0B0D685E5D3798D9387074F9D188F58FA778BB0170
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -389,7 +389,9 @@ class WOOpStepRelController extends WorkInstructionController {
         this.updatedOpSteps = [];
 
         // update screenIsViewOnly based on current selected work orders status
-        if (this.domain.workInstructions.selectedWo) {
+        if (this.objectIsEmpty(this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822) || this.userData.menuAccessMap.SFEfrmSfeWorkInstructions822.accessType != 'E') {
+            this.domain.screenIsViewOnly = true;
+        } else if (this.domain.workInstructions.selectedWo) {
             if (this.domain.workInstructions.selectedWo['workOrderStatus'] === 'CLS') {
                 this.domain.screenIsViewOnly = true;
             } else if (this.domain.workInstructions.selectedWo['workOrderStatus'] != 'CLS' && this.domain.moduleSetupCanEdit === true && (this.domain.workInstructions.selectedWo.manufacturingPlanRequired == "F" || this.domain.workInstructions.selectedWo.planApprovalStatus != "APPROVED")) {
@@ -825,7 +827,7 @@ class WOOpStepRelController extends WorkInstructionController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -850,7 +852,7 @@ class WOOpStepRelController extends WorkInstructionController {
                                     e.component.repaint();
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
@@ -866,7 +868,9 @@ class WOOpStepRelController extends WorkInstructionController {
                         } else {
                             container.append(`${""} `);
                         }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDepartmentFind(${options.rowIndex})"></i>`)(self.scope));
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDepartmentFind(${options.rowIndex})"></i>`)(self.scope));
+                        }
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
@@ -885,11 +889,13 @@ class WOOpStepRelController extends WorkInstructionController {
                                     self.opRecordedEdited = true;
                                 }
                             });
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDepartmentFind(${options.rowIndex})">`;
-                        template += `</i>`;
-                        cellElement.append(self.$compile(template)(self.scope));
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+                                    style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDepartmentFind(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
                     };
                 }
                 if ( col.dataField === 'workCenter' ) {
@@ -899,7 +905,9 @@ class WOOpStepRelController extends WorkInstructionController {
                         } else {
                             container.append(`${""} `);
                         }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.workCenterFind(${options.rowIndex})"></i>`)(self.scope));
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.workCenterFind(${options.rowIndex})"></i>`)(self.scope));
+                        }
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
@@ -918,11 +926,13 @@ class WOOpStepRelController extends WorkInstructionController {
                                     self.opRecordedEdited = true;
                                 }
                             });
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.rowIndex})">`;
-                        template += `</i>`;
-                        cellElement.append(self.$compile(template)(self.scope));
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                                style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
                     };
                 }
             });

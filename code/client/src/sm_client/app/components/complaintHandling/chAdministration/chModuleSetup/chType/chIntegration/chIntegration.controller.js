@@ -1,11 +1,11 @@
-// LINT_TAG F6CC26FD7E27563D057EC5F0DE1148AC704165A8404BF6BC0B4B3329D66DCAC8
+// LINT_TAG 9D6B0A063EF547AC20EBEDA697034B4D2AF9FDA21DCF83F20D8CBBB5EA78901A
 'use strict';
 import $log from 'hlog';
-import ChTypeController from '../chType.controller'
+import ChTypeController from '../chType.controller';
 
 class ChIntegrationController extends ChTypeController {
     constructor(chIntegrationService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $location, $timeout, chTypeService, messageDialogBoxService) {
-        super("chIntegration", chTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("chIntegration", chTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,18 +16,19 @@ class ChIntegrationController extends ChTypeController {
     }
 
     loadNcTypes() {
-        if(!this.domain.ncTypes) {
+        if (!this.domain.ncTypes) {
             let params = {
-                businessUnit: this.userData.businessUnit
-            }
-            this.chIntegrationService.getNcTypeListForChildrenAndParentBU(params).then(data => {
-                if(data.message) {
-                    let warningMessage = this.getVariMessage(data.message);
+                "businessUnit": this.userData.businessUnit,
+                "modLinkFrom":  "CH"
+            };
+            this.dataService.getNcTypeList(params).then(data=> {
+                if (data.data.message) {
+                    let warningMessage = this.getVariMessage(data.data.message);
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.ncTypes = data.ncTypeList.map(item => item.typeCode);
+                    this.domain.ncTypes = data.data.ncTypeList.map(item => item.typeCode);
                 }
-            })
+            });
         }
     }
 }

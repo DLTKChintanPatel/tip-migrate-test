@@ -1,4 +1,4 @@
-// LINT_TAG 8977DEE2A76109530EC5788FC1CE793BFDAB0B19005AA331484FBA2945E6CDDC
+// LINT_TAG 81A6182935E084261F0C1AA74FF400FA5E03C372A8B1584D9F26FF3F0C3BAFA1
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -24,6 +24,7 @@ class ncClosureController extends NonconformanceController {
         this.assignGridContainer = 'assignGridContainer';
         this.loginIdContainer = 'loginIdContainer';
         this.currentNumber = $stateParams.currentNumber;
+        this.validationMessageFromTaskPlan = $stateParams.validationMessage;
         this.serialAssignGridData = [];
         this.location = $location;
         this.scope = {};
@@ -149,6 +150,11 @@ class ncClosureController extends NonconformanceController {
         if (this.domain.failedLinkedRecMessage) {
             this.handleValidationErrors(this.domain.failedLinkedRecMessage);
             this.domain.failedLinkedRecMessage = "";
+        }
+
+        if (this.validationMessageFromTaskPlan != null) {
+            this.warningMessage = this.getVariMessage(this.validationMessageFromTaskPlan);
+            angular.element('#warningMessNcClose').modal('show');
         }
     }
 
@@ -994,15 +1000,19 @@ class ncClosureController extends NonconformanceController {
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
-                        if (data.message) {
-                            this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                            let warningMessage = this.generateRecordLockInfoMessage(data);
-                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                            this.setScreenViewOnly();
-                        } else {
-                            if (this.notificationService) {
-                                this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly();
+                                if (data.lockedBy != this.userData.loginId) {
+                                    let warningMessage = this.generateRecordLockInfoMessage(data);
+                                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                                }
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                }
                             }
                         }
                     });
@@ -1554,7 +1564,7 @@ class ncClosureController extends NonconformanceController {
             if (this.ncRecord.ncsn) {
                 super.unlockNc(this.ncRecord.ncsn, true);
                 if (this.ncRecord) {
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                 }
             }
             this.timeout(() => {
@@ -1592,7 +1602,7 @@ class ncClosureController extends NonconformanceController {
                     }
                     this.domain.lockedByOther = false;
                     if (this.ncRecord) {
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;
@@ -1610,7 +1620,7 @@ class ncClosureController extends NonconformanceController {
                         this.saveData( true );
                         super.unlockNc(this.ncRecord.ncsn, true);
                         if (this.ncRecord) {
-                            this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                            this.notificationService.unsubscribe("NC" + this.ncRecord.ncsn + this.userData.businessUnit, this);
                         }
                     }
                     doLogout = false;

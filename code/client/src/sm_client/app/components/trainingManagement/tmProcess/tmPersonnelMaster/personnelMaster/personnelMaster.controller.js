@@ -1,4 +1,4 @@
-// LINT_TAG CF3BF442F9DD51D7D7208B361E076B4586760BA94E5142B94FE3B4FA04B535C9
+// LINT_TAG 72FF03777B52788310205DEBFEBCB4E825D05FAA273DD8C3EA1F30B42A803CD0
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -7,6 +7,7 @@ import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdF
 import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openPersonnelTypeFindForm } from '../../../../common/personnelTypeFindForm/personnelTypeFindForm.controller';
 import { openPersonnelClassFindForm } from '../../../../common/personnelClassFindForm/personnelClassFindForm.controller';
+import { showInfoDrilldown } from '../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class PersonnelMasterController extends TmPersonnelMasterController {
     constructor ( personnelMasterService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -63,6 +64,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.convertDate(self.record);
+            this.scope.$apply();
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
@@ -77,6 +79,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
             self.convertDate(self.record);
+            this.scope.$apply();
         } );
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
@@ -94,6 +97,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         this.record.dateHired = this.frmtDateToDate(record.dateHired);
         this.record.nextAssessmentDate = this.frmtDateToDate(record.nextAssessmentDate);
         this.record.dateAssigned = this.frmtDateToDate(record.dateAssigned);
+        this.record.dateModified = this.dateToFrmtDateDetailedCorrectHours( record.dateModified );
     }
 
     valChanged () {
@@ -191,6 +195,17 @@ class PersonnelMasterController extends TmPersonnelMasterController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue": fieldData,
+                "businessUnit":   this.userData.businessUnit,
+                "drilldownType":  type
+            };
+            showInfoDrilldown(this, caption, params);
+        }
     }
 }
 

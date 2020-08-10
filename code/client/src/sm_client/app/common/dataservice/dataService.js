@@ -1,5 +1,5 @@
 
-// LINT_TAG 54AE39C9467B2D46996900E824251A52554023C13E7FC205F0B11366C43951FF
+// LINT_TAG 4458CA66B75E84A358EE029B7D7AEC36F2222199F805FFE98FA67BC0E11ED839
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1003,7 +1003,7 @@ class DataService {
     //@RequestMapping(value = "/Nonconformances/Lock", method = RequestMethod.PUT)
     //public @ResponseBody RecordLockingResponseDTO lockNonconformance(@RequestBody NonconformanceGetRequestDTO aRequest) {
     nonconformanceLock(nonconformanceGetRequestDto) {
-        return this.doPut('Nonconformances/Lock', nonconformanceGetRequestDto);
+        return this.doPut('Nonconformances/Lock', nonconformanceGetRequestDto, true);
     }
 
     recordLockStatus(recordLockRequestDto) {
@@ -1012,6 +1012,10 @@ class DataService {
 
     recordLockStatusWithValue(recordLockRequestDto) {
         return this.doPut('recordLockStatusWithValue', recordLockRequestDto);
+    }
+
+    updateRecordLockWithNewSession(params) {
+        return this.doPut("updateRecordLockWithNewSession", params);
     }
 
     //@RequestMapping(value = "/Nonconformances/Unlock", method = RequestMethod.PUT)
@@ -1406,7 +1410,7 @@ class DataService {
     }
 
     lockRecord(qryParms) {
-        return this.doPut('lockRecord', qryParms);
+        return this.doPut('lockRecord', qryParms, true);
     }
     unLockRecord(qryParms, sync) {
         if (sync) { //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
@@ -1734,7 +1738,7 @@ class DataService {
     }
 
     lockAudit(params) {
-        return this.doPut('audit/lock', params);
+        return this.doPut('audit/lock', params, true);
     }
 
     unlockAudit(params, cleanup) {
@@ -2450,7 +2454,7 @@ class DataService {
     }
 
     lockCa(params) {
-        return this.doPut('ca/lock', params);
+        return this.doPut('ca/lock', params, true);
     }
 
     saveTaskPlans(params, hideLoadPanel, sync) {
@@ -2495,6 +2499,10 @@ class DataService {
         return this.doPut('ch/get', params);
     }
 
+    getChTypeReportLists(params) {
+        return this.doPut('ch/getTypeReportLists', params);
+    }
+
     getChActionHistoryList(params) {
         return this.doPut('ch/actionHistory', params);
     }
@@ -2524,7 +2532,7 @@ class DataService {
     }
 
     complaintHandlingLock(nonconformanceGetRequestDto) {
-        return this.doPut('ch/Lock', nonconformanceGetRequestDto);
+        return this.doPut('ch/Lock', nonconformanceGetRequestDto, true);
     }
 
     getCHApprovals(params) {
@@ -3254,7 +3262,7 @@ class DataService {
     }
 
     lockSourceInspection(params) {
-        return this.doPut('Si/lock', params);
+        return this.doPut('Si/lock', params, true);
     }
 
     //Receiving Inspection
@@ -6879,6 +6887,10 @@ class DataService {
         return this.doPut('cm/tmParametersList', params);
     }
 
+    getTmParameters(params) {
+        return this.doPut('tm/tmParameters', params);
+    }
+
     updateTmSetup(params) {
         return this.doPut('cm/updateTmSetup', params);
     }
@@ -7695,7 +7707,7 @@ class DataService {
     }
 
     lockDocument(params) {
-        return this.doPut('dm/lock', params);
+        return this.doPut('dm/lock', params, true);
     }
 
     unlockDocument(params, cleanup) {
@@ -8574,6 +8586,10 @@ class DataService {
         return this.doPut("ch/getNcRelationReport", params, undefined, { "responseType": "arraybuffer" });
     }
 
+    getChProcessReport(params) {
+        return this.doPut("ch/getProcessReport", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     printIpLabel(params) {
         return this.doPut("ip/downloadPDFlabel", params, undefined, { "responseType": "arraybuffer" });
     }
@@ -8793,7 +8809,7 @@ class DataService {
     }
 
     lockGtMaster(params) {
-        return this.doPut('gt/lockGtMaster', params);
+        return this.doPut('gt/lockGtMaster', params, true);
     }
 
     unlockGtMaster(params) {
@@ -8872,6 +8888,10 @@ class DataService {
         return this.doPut('gt/createMultipleGtCriteriaFromCopyWiz', params);
     }
 
+    existingCriteriaList(params) {
+        return this.doPut('gt/existingCriteriaList', params);
+    }
+
     validateGtCritsFromCopyWiz(params) {
         return this.doPut('gt/validateGtCritsFromCopyWiz', params);
     }
@@ -8930,6 +8950,18 @@ class DataService {
 
     deleteSfeWorkOrderGroupRow(params) {
         return this.doPut('sf/deleteSfeWorkOrderGroupRow', params);
+    }
+
+    getDefaultDashboardEmailTemplate(params) {
+        return this.doPut('dashboard/getDefaultDashboardEmailTemplate', params);
+    }
+
+    getGUiAssetSpecData(params) {
+        return this.doPut('sn/dataCapture/getGUiAssetSpecData', params);
+    }
+
+    applyUpdatePersonnelToSkillRelationRecords(params) {
+        return this.doPut('tm/updatePersonnelToSkillRecords', params);
     }
 
     getSavedCustomElementDataForSr(params) {

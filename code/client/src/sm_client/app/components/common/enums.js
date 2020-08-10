@@ -1,5 +1,5 @@
 
-// LINT_TAG 50BA8323DDCB8BB4FA1B26EF1EBA1BFCCD6CB617396DBC628C8B91BB1B433FEB
+// LINT_TAG AF48E5516F327C523208B78B8FD27FBA14DC73156E8501C21E824AC66F102EA3
 'use strict';
 
 class Enums {
@@ -347,9 +347,7 @@ class Enums {
             'L',
             'F',
             'R',
-            'E',
-            'S',
-            'D'
+            'E'
         ];
 
         /**Module Names*/
@@ -773,6 +771,8 @@ class Enums {
         this.TM_EMP_TO_SKILL_HIST_GRID_CONTAINER = "tmEmpToSkillHistListGridContainer";
         this.TM_EMP_TO_SKILL_HIST_GRID_GENERIC_NAME = "tmEmpToSkillHistListGenericName";
         this.TM_CLASS_SCHEDULING_LIST_GRID_CONTAINER = "tmClassSchedulingListGridContainer";
+        this.TM_PERSONNEL_MASTER_BU_GRID_CONTAINER = "tmSkillRelationByPersonnelGridContainer";
+        this.TM_PERSONNEL_MASTER_BU_GRID_GENERIC_NAME = "tmSkillRelationByPersonnelGridGenericName";
 
         // RI Maintenance
         this.RI_MAINTENANCE_LIST_GRID_CONTAINER = "riMaintenanceGridContainer";
@@ -1359,6 +1359,29 @@ class Enums {
         this.SFE_GROUP_LISTING_GRID_CONTAINER = "sfeGroupListingGridContainer";
         this.SFE_GROUP_MANAGEMENT_WO_GRID_GENERIC_NAME = "sfeGroupManagementWoGridGenericName";
         this.SFE_GROUP_MANAGEMENT_WO_GRID_CONTAINER = "sfeGroupManagementWoGridContainer";
+
+        //Record Asset Data Segment
+        this.DATA_SEGMENT_RECORD_ASSET_GROUPS_GRID_CONTAINER = "dataSegmentRecordAssetGroupsGridContainer";
+
+        this.TM_JOB_TYPE_LIST_GRID_CONTAINER = "tmJobTypeListGridContainer";
+        this.TM_JOB_TYPE_LIST_GRID_GENERIC_NAME = "tmJobTypeListGridGenericName";
+        this.TM_PERSONNEL_CLASS_LIST_GRID_CONTAINER = "tmPersonnelClassListGridContainer";
+        this.TM_PERSONNEL_CLASS_LIST_GRID_GENERIC_NAME = "tmPersonnelClassListGridGenericName";
+        this.TM_PERSONNEL_TYPE_LIST_GRID_CONTAINER = "tmPersonnelTypeListGridContainer";
+        this.TM_PERSONNEL_TYPE_LIST_GRID_GENERIC_NAME = "tmPersonnelTypeListGridContainerName";
+        this.TM_SKILL_CLASSIFICATION_LIST_GRID_CONTAINER = "tmSkillClassificationListGridContainer";
+        this.TM_SKILL_CLASSIFICATION_LIST_GRID_GENERIC_NAME = "tmSkillClassificationListGridGenericName";
+        this.TM_SURVEY_FOLLOW_UP_FREQ_LIST_GRID_CONTAINER = "tmSurveyFollowUpFreqListGridContainer";
+        this.TM_SURVEY_FOLLOW_UP_FREQ_LIST_GRID_GENERIC_NAME = "tmSurveyFollowFreqListGridGenericName";
+        this.TM_TRAINING_METHOD_LIST_GRID_CONTAINER = "tmTrainingMethodListGridContainer";
+        this.TM_TRAINING_METHOD_LIST_GRID_GENERIC_NAME = "tmTrainingMethodListGridGenericName";
+        this.TM_ROOM_SETUP_LIST_GRID_CONTAINER = "tmRoomSetupListGridContainer";
+        this.TM_ROOM_SETUP_LIST_GRID_GENERIC_NAME = "tmRoomSetupListGridGenericName";
+
+        this.HISTORY_ROUTE_CODE_GRID_CONTAINER = "historyRouteCodeGridContainer";
+        this.HISTORY_ROUTE_CODE_GENERIC_NAME = "historyRouteCodeGenericName";
+        this.HISTORY_OP_STEPS_GRID_CONTAINER = "historyOpStepsGridContainer";
+        this.HISTORY_OP_STEPS_GENERIC_NAME = "historyOpStepsGenericName";
     }
 }
 

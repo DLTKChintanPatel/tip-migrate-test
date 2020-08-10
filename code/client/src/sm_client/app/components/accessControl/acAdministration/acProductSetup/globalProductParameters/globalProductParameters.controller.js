@@ -1,4 +1,4 @@
-// LINT_TAG C4B0DF10F16304C3FE5F06B7B02E0AC0A4D5A4F955C493B275DF3D67E147B0A2
+// LINT_TAG C603CBCBCADAA6CEE700526C2F1C55A72D3D258DA8EF6890B7D31D3EBE617F48
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -79,39 +79,39 @@ class GlobalProductParametersController extends ComponentController {
     }
 
     prevRecord() {
-        if (this.domain.historyGridData && this.domain.historyGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.historyGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.historyGridData && this.domain.historyGridData.length > 1 && this.domain.currentRecordIndex < this.domain.historyGridData.length - 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.historyGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.historyGridData && this.domain.historyGridData.length > 1) {
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.historyGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.historyGridData && this.domain.historyGridData.length > 1) {
-            this.domain.currentRecordIndex = this.domain.historyGridData.length - 1;
-            this.setRecord(this.domain.historyGridData[this.domain.currentRecordIndex]);
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 1) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
+            this.setRecord(this.domain.currentGridResults[this.domain.currentRecordIndex]);
         }
     }
 
     allowPrev () {
-        return ( this.domain.historyGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.historyGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.historyGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
     setRecord(record) {

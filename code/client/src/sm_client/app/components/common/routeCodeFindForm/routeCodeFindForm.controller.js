@@ -1,4 +1,4 @@
-// LINT_TAG 19A93AFDEFEB7C2C32E449487DBB47590D946DAE933F478E43F9EC3C6D17089A
+// LINT_TAG A2AF2C8685A60EC0DAA378106C6CFBC859A37E046919C4BCBA463C62B5CF0B99
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,6 +22,13 @@ class RouteCodeFindFormController {
     }
 
     initialize() {
+        $('#routeCodeQuery').find('.modal-content').resizable();
+        $('#routeCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#routeCodeQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.routeCodeListGridConfig = this.getRouteCodeListGridConfig();
         this.routeCodeListGridData = [];
         this.routeCodeStepListGridConfig = this.getRouteCodeStepListGridConfig();
@@ -433,7 +440,7 @@ export function openRouteCodeFindForm(pageScope, multipleSelect, currentBusiness
     currentScope.multipleSelect = multipleSelect;
     currentScope.currentBusinessUnitOnly = currentBusinessUnitOnly;
 
-    if (!parentPlanNumber) {
+    if (parentPlanNumber == null) {
         parentPlanNumber = -1;
     }
 

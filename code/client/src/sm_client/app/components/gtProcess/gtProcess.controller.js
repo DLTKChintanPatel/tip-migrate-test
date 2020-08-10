@@ -1,4 +1,4 @@
-// LINT_TAG 3BFD4D165A5A2A0D30D2156238DDB4E9ABF64EDC751BC02B319297EF75BFB090
+// LINT_TAG 94D2FC1851CBA306AA124F399103932988DB46874F4FE72B7FB746CF6B507BD8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -517,37 +517,37 @@ class GtProcessController extends ComponentController {
             return false;
         }
         let result = false;
-        if ( this.domain.gtProcessListGridData ) {
-            result = (this.domain.currentGtRecordIndex < (this.domain.gtProcessListGridData.length - 1) ? true : false);
+        if ( this.domain.currentGtGridResults ) {
+            result = (this.domain.currentGtRecordIndex < (this.domain.currentGtGridResults.length - 1) ? true : false);
         }
         return result;
     }
 
     //navigation
     prevGT() {
-        if (this.domain.gtProcessListGridData && this.domain.gtProcessListGridData.length > 1 && this.domain.currentGtRecordIndex > 0) {
+        if (this.domain.currentGtGridResults && this.domain.currentGtGridResults.length > 1 && this.domain.currentGtRecordIndex > 0) {
             this.domain.currentGtRecordIndex--;
             this.changeRecord();
         }
     }
 
     nextGT() {
-        if (this.domain.gtProcessListGridData && this.domain.gtProcessListGridData.length > 1 && this.domain.currentGtRecordIndex < this.domain.gtProcessListGridData.length - 1) {
+        if (this.domain.currentGtGridResults && this.domain.currentGtGridResults.length > 1 && this.domain.currentGtRecordIndex < this.domain.currentGtGridResults.length - 1) {
             this.domain.currentGtRecordIndex++;
             this.changeRecord();
         }
     }
 
     firstGT() {
-        if (this.domain.gtProcessListGridData && this.domain.gtProcessListGridData.length > 1) {
+        if (this.domain.currentGtGridResults && this.domain.currentGtGridResults.length > 1) {
             this.domain.currentGtRecordIndex = 0;
             this.changeRecord();
         }
     }
 
     lastGT() {
-        if (this.domain.gtProcessListGridData && this.domain.gtProcessListGridData.length > 1) {
-            this.domain.currentGtRecordIndex = this.domain.gtProcessListGridData.length - 1;
+        if (this.domain.currentGtGridResults && this.domain.currentGtGridResults.length > 1) {
+            this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.length - 1;
             this.changeRecord();
         }
     }
@@ -561,26 +561,41 @@ class GtProcessController extends ComponentController {
                 "moduleCode":   "GT"
             };
             this.dataService.unLockRecord( params, cleanup, hideLoadPanel );
-            this.domain.lockedSn = 0;
+            this.updateLockStatus(0, false);
         }
     }
 
     lockRecord ( lockSn ) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   "GT"
-        };
-        this.dataService.lockRecord(params).then( result => {
-            if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                this.domain.lockedByOther = false;
-            }
-            // this.domain.setSelectedViewOnlyStatus( false );
-            // this.setReassignButton();
-        });
-        this.domain.lockedSn = lockSn;
+        if (lockSn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       lockSn,
+                "moduleCode":   "GT"
+            };
+            this.dataService.lockRecord(params).then( result => {
+                if (result && result.data && result.data.lockStatus) {
+                    if (result.data.lockStatus.lockedBy == this.userData.loginId) {
+                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                        if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                            return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    return this.updateRecordLockWithNewSession("GT", lockSn);
+                                } else {
+                                    this.updateLockStatus(0, true);
+                                }
+                            });
+                        } else {
+                            this.updateLockStatus(lockSn, false);
+                        }
+                    } else {
+                        this.updateLockStatus(0, true);
+                    }
+                }
+                // this.domain.setSelectedViewOnlyStatus( false );
+                // this.setReassignButton();
+            });
+        }
     }
 
     checkRecordLockStatus(lockSn) {
@@ -593,14 +608,33 @@ class GtProcessController extends ComponentController {
             "moduleCode":   "GT"
         };
         return this.dataService.recordLockStatus(params).then( result => {
-            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = true;
-            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = false;
+            if (result && result.data) {
+                if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    this.updateLockStatus(0, true);
+                } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    if (result.data.lockedInOtherSession === 'T') {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("GT", lockSn).then(() => {
+                                    return result.data;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                            return result.data;
+                        });
+                    } else {
+                        this.updateLockStatus(lockSn, false);
+                    }
+                } else {
+                    this.updateLockStatus(0, false);
+                }
+                return result.data;
             }
-            return result.data;
+
+            return null;
         });
     }
 
@@ -612,7 +646,26 @@ class GtProcessController extends ComponentController {
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             });
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "GT", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => {
+                    this.updateLockStatus(data.lockSn, false);
+                },
+                "handleLockInOtherSession": () => {
+                    this.setScreenViewOnly(true);
+                    this.updateLockStatus(0, true);
+                },
+                "onClickOkInPrompt": () => this.clearRecordChanged()
+            });
         }
+    }
+
+    clearRecordChanged() {
+        this.domain.recordEdited = false;
+        this.domain.newRecord = false;
     }
 
     reverseGT() {
@@ -690,7 +743,7 @@ class GtProcessController extends ComponentController {
 
     changeRecord() {
         self = this;
-        this.domain.gtSelectRow = this.domain.gtProcessListGridData[this.domain.currentGtRecordIndex];
+        this.domain.gtSelectRow = this.domain.currentGtGridResults[this.domain.currentGtRecordIndex];
 
         let request = {
             "businessUnit": self.userData.businessUnit,
@@ -827,6 +880,31 @@ class GtProcessController extends ComponentController {
 
     clearStatusList() {
         this.domain.statusList = [];
+    }
+
+    updateLockStatus(lockSn, lockByOther) {
+        this.domain.lockedSn = lockSn;
+        this.domain.lockedByOther = lockByOther;
+    }
+
+    updateRecordLockWithNewSession(moduleCode, lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+
+        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
+            if (data && data.data) {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else  if (data.data.recordLock) {
+                    this.updateLockStatus(data.data.recordLock.lockSn, false);
+                }
+            }
+        });
     }
 }
 export default GtProcessController;

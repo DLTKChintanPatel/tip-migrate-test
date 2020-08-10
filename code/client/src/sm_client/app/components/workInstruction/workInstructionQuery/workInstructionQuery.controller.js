@@ -1,4 +1,4 @@
-// LINT_TAG 2522052BE658AA4271A389AC94FD58B3BE453F84B2B7B7D3E21C141054CF284C
+// LINT_TAG 29A634609458EF5BAEE5FA288DA5FFA6C20E27B69136542F5E41EAEFD79B9C01
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -491,7 +491,8 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     selectWorkOrderFind ( row ) {
-        super.selectWorkOrderFind ( row );
+        angular.element( '#WorkOrderFind' ).modal( 'hide' );
+
         if (row) {
             if (this.isFromWo) {
                 this.domain.dataObject.mdWorkOrder = row.workOrder;

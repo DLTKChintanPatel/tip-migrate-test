@@ -1,4 +1,4 @@
-// LINT_TAG 5062555FCB57D1B1A9123C761FBD8655343C8B19609F08E1520A00BA75091713
+// LINT_TAG 9AD678B570CDBEC71C0468419F00CD240740C9A2356F7715FE03DC7BAB28804E
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -8,12 +8,14 @@ import traceableResultService from './traceableResult.svc';
 import infoDrilldownForm from '../../../common/infoDrilldownForm/infoDrilldownForm';
 import uidForm from '../../../common/uidForm/uidForm';
 import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
+import riLabel from '../../receivingInspectionModals/riLabel/riLabel';
 
 let RITraceableResult = angular.module('RITraceableResult', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
     infoDrilldownForm.name,
     uidForm.name,
-    LinkedNcCreationPrompt.name
+    LinkedNcCreationPrompt.name,
+    riLabel.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

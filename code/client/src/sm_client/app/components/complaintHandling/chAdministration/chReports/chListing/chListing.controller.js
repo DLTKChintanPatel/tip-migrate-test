@@ -1,8 +1,11 @@
-// LINT_TAG 81565C242856FBAE4BEF69F307E202F2D9E7D34E41B73EBC2BD43CFD51A89D2B
+// LINT_TAG 970ACCF616EA94A5BC05DAB94404F296490631547C39527510B040A29BC290B2
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openDepartmentFindForm } from '../../../../common/departmentFindForm/departmentFindForm.controller';
+import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 
 class chListingController extends chReportsController {
     constructor(chListingService, dataService, $state, chreportsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -10,13 +13,64 @@ class chListingController extends chReportsController {
         this.scope = $scope;
         this.chListingService = chListingService;
 
-        this.activate();
+        this.statusList = [
+            {
+                "id":      "NEW",
+                "display": "NEW New,Add Detail"
+            },
+            {
+                "id":      "WC",
+                "display": "WC  Waiting Complaint"
+            },
+            {
+                "id":      "WE",
+                "display": "WE  Waiting Evaluation"
+            },
+            {
+                "id":      "WCA",
+                "display": "WCA Waiting Corrective Acton"
+            },
+            {
+                "id":      "WA",
+                "display": "WA  Waiting Approval"
+            },
+            {
+                "id":      "WCL",
+                "display": "WCL Waiting Close"
+            },
+            {
+                "id":      "CLS",
+                "display": "CLS Closed"
+            },
+            {
+                "id":      "VD",
+                "display": "VD  Void"
+            }
+        ];
+
+        this.openStati = [ "NEW", "WC", "WE", "WCA", "WA", "WCL" ];
+        this.chTypeListAll = [];
+        this.chTypeListActive = [];
+        this.chType = [];
+        this.chTypes = [];
+
+        this.setup();
     }
 
-    activate() {
-        this.chNumberMRUValues = this.dataService.getMRUList('chNumberMRU');
+    selectOpenStati() {
+        this.status = angular.copy(this.openStati);
+    }
 
-        this.setupReport();
+    clearStati() {
+        this.status = [];
+    }
+
+    setup() {
+        this.getChTypes();
+
+        this.chNumberMRUValues = this.dataService.getMRUList('chNumberMRU');
+        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
+        this.customerMRUValues = this.dataService.getMRUList('customerMRU');
     }
 
     getChTypes() {
@@ -31,27 +85,57 @@ class chListingController extends chReportsController {
                 this.chTypeListAll = data.chTypeList;
                 this.chTypeListActive = [];
                 this.chTypeListAll.forEach( item => {
-                    if (item.RStatus == 'A') {
+                    if (item.rstatus == 'A') {
                         this.chTypeListActive.push(item);
                     }
                 });
+                this.inactiveChange();
+                this.setupReport();
             }
         });
     }
 
+    inactiveChange() {
+        if (this.includeInactive) {
+            this.chTypes = angular.copy(this.chTypeListAll);
+        } else {
+            this.chTypes = angular.copy(this.chTypeListActive);
+        }
+        for (let i = (this.chType.length - 1); i >= 0; i--) {
+            let idx = this.chTypes.findIndex( item => {
+                return item.chType == this.chType[i];
+            } );
+            if (idx < 0) {
+                this.chType.splice(idx, 1);
+            }
+        }
+    }
+
     setupReport() {
-        this.chNumber = null;
-        this.includeGraphic = true;
-        this.showName = true;
-        this.showChNumberRed = false;
-        this.requestedBy = this.userData.loginId;
+        this.toDate = new Date();
+        let millis = this.toDate.getTime() - 15768000000;
+        this.fromDate = new Date(millis);
+        this.includeInactive = false;
+        this.inactiveChange();
+        this.chType = [];
+        this.chTypes.forEach(item =>{
+            this.chType.push(item.chType);
+        });
+        this.groupBy = "partNumber";
+        this.chNumber = "";
+        this.partNumber = "";
+        this.customer = "";
+        this.assignedTo = "";
+        this.department = "";
+        this.showSql = false;
+        this.status = [];
     }
 
     triggerReport() {
         let res = this.validate();
         if (res.success) {
             this.updateMRUs();
-            this.performDownloadReport();
+            this.doReportDownload();
         } else {
             let warningMessage = res.messages.join("\n");
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -62,49 +146,56 @@ class chListingController extends chReportsController {
         let result = {};
         result.success = true;
         result.messages = [];
-        if (!this.chNumber) {
+        if (!this.chType || this.chType.length < 1) {
             result.success = false;
-            this.showChNumberRed = true;
-            let warn = this.vari[0].CH_NUMBER_NOT_VALID;
-            warn = warn.replace("%1%", this.chNumber);
-            result.messages.push(warn);
-        }
-        if (this.showName && !this.requestedBy) {
-            result.success = false;
-            let warn = this.vari[0].VARIABLE_IS_NOT_VALID;
-            let rep = this.vari[0].REQUESTED_BY_NAME;
+            let warn = this.vari[0].PLEASE_SELECT_AT_LEAST_ONE_REP;
+            let rep = this.vari[0].CH_TYPE;
             warn = warn.replace("%1%", rep);
             result.messages.push(warn);
         }
+        if (!this.chNumber && !this.status.length) {
+            result.success = false;
+            let warn = this.vari[0].PLEASE_ENTER_STATUS_OR_CHNUMBER;
+            result.messages.push(warn);
+        }
+
         return result;
     }
 
     validateChNumber() {
-        let params = {};
-        params.chNumber = this.chNumber;
-        params.businessUnit = this.userData.businessUnit;
-        this.chListingService.checkChIdentification(params).then( data => {
-            if (data.message) {
-                this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                if (!data.success) {
-                    this.chNumber = null;
-                    this.showChNumberRed = true;
-                    this.messageDialogBoxService.show("CH_NUMBER_NOT_VALID", this.enums.MESSAGE_DIALOG_BOX.OK);
+        if (this.chNumber) {
+            let params = {};
+            params.chnumber = this.chNumber;
+            params.businessUnit = this.userData.businessUnit;
+            this.chListingService.checkChIdentification(params).then( data => {
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.showChNumberRead = false;
+                    if (!data.success) {
+                        this.chNumber = null;
+                        this.messageDialogBoxService.show("CH_NUMBER_NOT_VALID", this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.showChNumberRead = false;
+                    }
                 }
-            }
-        });
+            });
+        }
     }
 
     doReportDownload() {
         let params = {};
-        params.chNumber = this.chNumber;
+        params.chTypeList = this.chType;
+        params.groupBy = this.groupBy;
+        params.chnumber = this.chNumber;
+        params.partNumber = this.partNumber;
+        params.customer = this.customer;
+        params.assignedTo = this.assignedTo;
+        params.department = this.department;
+        params.dateFrom = this.fromDate ? this.dateToFrmtDate(this.fromDate) : null ;
+        params.dateTo = this.toDate ? this.dateToFrmtDate(this.toDate) : null ;
         params.businessUnit = this.userData.businessUnit;
-        params.includeGraphic = this.includeGraphic;
-        params.requestedBy = this.requestedBy;
-        params.showName = this.showName;
+        params.statusList = this.status;
+        params.showSql = this.showSql;
         this.dataService.getChListingReport(params).then( result => {
             var contentDispositionHeader = result.headers('Content-Disposition');
             var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
@@ -122,6 +213,32 @@ class chListingController extends chReportsController {
         if (this.chNumber) {
             this.dataService.addMRUEntry('chNumberMRU', this.chNumber);
         }
+        if (this.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.partNumber);
+        }
+        if (this.customer) {
+            this.dataService.addMRUEntry('customerMRU', this.customer);
+        }
+    }
+
+    findPart() {
+        angular.element('#partNumberQuery').modal('show');
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(rows) {
+        angular.element('#partNumberQuery').modal('hide');
+        this.partNumber = rows[0].partNumber;
+    }
+
+    findCustomer() {
+        angular.element('#customerQuery').modal('show');
+        openCustomerFindForm(this, "CH");
+    }
+
+    customerFindFormGridClickOK(rows) {
+        angular.element('#customerQuery').modal('hide');
+        this.customer = rows[0].customer;
     }
 
     findLogin() {
@@ -132,8 +249,16 @@ class chListingController extends chReportsController {
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
         if (rows && rows.length) {
-            this.requestedBy = row[0].loginId;
+            this.assignedTo = rows[0].loginId;
         }
+    }
+
+    findDept() {
+        openDepartmentFindForm(this);
+    }
+
+    departmentFindFormGridClickOK(rows) {
+        this.department = rows[0].deptNumber;
     }
 }
 

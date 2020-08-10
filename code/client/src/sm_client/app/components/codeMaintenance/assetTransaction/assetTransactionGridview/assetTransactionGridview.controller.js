@@ -1,4 +1,4 @@
-// LINT_TAG 5F635B79758FBA0C7B4BF815183E2BCA4EFFCBC54E16C47753A2E9BAF7AD0A08
+// LINT_TAG D42B51AAF7FACDB0CE89BCC95F0E6F48AC4C08506596492D59D95EAC0F8184E6
 'use strict';
 import $log from 'hlog';
 import AssetTransactionController from '../assetTransaction.controller';
@@ -37,6 +37,11 @@ class AssetTransactionGridViewController extends AssetTransactionController {
             this.routingListGridData = this.domain.originalGridData;
         }
 
+        this.domain.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.originalGridData,
+            "paginate": false
+        });
+
         $scope.$on('RECORD_CHANGED', function () {
             self.updateGridRow();
         });
@@ -71,21 +76,34 @@ class AssetTransactionGridViewController extends AssetTransactionController {
             superOnContentReady( e, true );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
+                let filter = e.component.getCombinedFilter();
+                $log.info('filter', e.component);
+                let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 if (keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes(0);
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
                 } else {
-                    e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
-                    self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
-                    self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
+                    e.component.selectRowsByIndexes(self.domain.currentRecordIndex);
+                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
+                }
+
+                self.domain.mapSource.filter(filter ? filter : null);
+                self.domain.mapSource.sort(sortOptions ? sortOptions : null);
+                self.domain.currentGridResults = self.domain.mapSource.store()._array.slice();
+
+                if (filter || sortOptions) {
+                    self.domain.mapSource.load().done(items => {
+                        self.domain.currentGridResults = items;
+                        self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
+                    });
                 }
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+            self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -93,7 +111,7 @@ class AssetTransactionGridViewController extends AssetTransactionController {
                 self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);
@@ -122,6 +140,10 @@ class AssetTransactionGridViewController extends AssetTransactionController {
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.routingListGridData = this.domain.originalGridData;
+                    this.domain.mapSource = new DevExpress.data.DataSource({
+                        "store":    this.domain.originalGridData,
+                        "paginate": false
+                    });
                 }
             });
         }

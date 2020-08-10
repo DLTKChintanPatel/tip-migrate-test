@@ -1,4 +1,4 @@
-// LINT_TAG 7A20A484EF8FAB2311827292F8AD289BF39BAEDECFE86822071415890AAF8574
+// LINT_TAG DE30C9B53259CD134AE35B773D3B7CD9F2AC74372AB25C5ADD8BA3A9F3EB5C64
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,6 +21,13 @@ class CustomerFindFormController {
     }
 
     initialize () {
+        $('#customerQuery').find('.modal-content').resizable({});
+        $('#customerQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#customerQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.customerListGridConfig = this.getCustomerListGridConfig();
         this.customerListGridData = [];
         this.findForm = {};

@@ -1,4 +1,4 @@
-// LINT_TAG 310A588939368F9A978E75E739177D6DE3534F754B863C66CEE47267886F41C0
+// LINT_TAG 133D64F467CF864B2364869BB28351267481B3CE1F9B76F10083BF6DCCA22365
 'use strict';
 import $log from 'hlog';
 import TmTrainingMethodController from '../tmTrainingMethod.controller';
@@ -44,6 +44,9 @@ class TmTrainingMethodQueryController extends TmTrainingMethodController {
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.trainingMethodList;
+                    for (let item of this.domain.originalGridData) {
+                        item.dateRevised = new Date(item.dateRevised);
+                    }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

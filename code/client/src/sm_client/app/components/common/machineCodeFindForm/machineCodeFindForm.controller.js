@@ -1,4 +1,4 @@
-// LINT_TAG 64B5F69F0506B483BC623FE09B1E501DA309854EF9B0C4BABB2DD2A0233E5F33
+// LINT_TAG 4412E263123DBEAAE71B2EE940F690647A2FAA7F246F8CEA13893DE8FDB7C9C8
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -23,6 +23,13 @@ class MachineCodeFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         childScope = this;
+        $('#machineQuery').find('.modal-content').resizable({});
+        $('#machineQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#machineQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
     }
 
     initialize() {

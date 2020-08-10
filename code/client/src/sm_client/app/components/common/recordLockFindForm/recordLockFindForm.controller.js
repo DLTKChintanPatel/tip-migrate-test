@@ -1,4 +1,4 @@
-// LINT_TAG D7E17B9EC7B7037C9DC0DD3055F01E92BBD13C222656C1EFA39FC2E9397BEFDD
+// LINT_TAG 5C407613A5746E9AF07BED6AC826DF20265A2F398FD1CCA0A9060054E43CA26
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -47,6 +47,13 @@ class RecordLockFindFormController {
     }
 
     initialize() {
+        $('#recordLockFind').find('.modal-content').resizable();
+        $('#recordLockFind').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#recordLockFind').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.recordLockFindFormGridConfig = this.getRecordLockFindFormGridConfig();
         this.recordLockFindFormGridData = [];
         this.findForm = {};

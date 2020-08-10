@@ -25,7 +25,7 @@
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdRoutingNum">{{vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-                        <input type="text" validate-number class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}">
+                        <input type="text" validate-number class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}">
                     </div>  
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <div style="padding-bottom: 10px" class="pull-right">
@@ -58,7 +58,7 @@
                             gridconfig="vm.gridListConfig" 
                             results="vm.opStepListGridData"
                             stategenericname= "vm.workOrderStepGridGenericName"
-                            gridcanedit="vm.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW'"
+                            gridcanedit="vm.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW' && !vm.domain.screenIsViewOnly"
                             selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.workOrderStepGridContainer]" 
                             lang= "vm.vari[0]"
                             securitygroups= "vm.securityGroups"

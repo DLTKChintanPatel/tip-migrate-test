@@ -77,7 +77,7 @@
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SITE_CODE}}</label>
-            <select type="text" class="form-control" ng-model="vm.domain.headerData.siteCode" ng-options="item for item in vm.siteCodeList"  ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"></select>
+            <select type="text" class="form-control" ng-model="vm.domain.headerData.siteCode" ng-options="item for item in vm.domain.siteCodeList"  ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable || !vm.userData.activateSupplierBySiteCode"></select>
         </div>
     </div>
     <div class="row margin-btn-rows">

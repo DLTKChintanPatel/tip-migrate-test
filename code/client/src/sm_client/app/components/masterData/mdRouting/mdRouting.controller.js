@@ -1,7 +1,8 @@
-// LINT_TAG 6EDC821027875C99C9D8B4597D62BB08E8201B2767E64F998947993F2DF6BCE2
+// LINT_TAG 232C52F3D94736714EB27FBC5720A827F135C5D1AC638EFAA2D87B0AC6BD0F2
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
+import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import $log from 'hlog';
 
 class mdRoutingController extends masterDataController {
@@ -392,12 +393,18 @@ class mdRoutingController extends masterDataController {
 
     openAuditHistory() {
         this.historyRouteCodeGridData = [];
-        this.historyRouteCodeGridContainer = 'historyRouteCodeGridContainer';
-        this.historyRouteCodeGridConfig = this.getHistoryRouteCodeGridConfig(this);
+        this.historyRouteCodeGridContainer = this.enums.HISTORY_ROUTE_CODE_GRID_CONTAINER;
+        this.historyRouteCodeGenericName = this.enums.HISTORY_ROUTE_CODE_GENERIC_NAME;
+        if (!this.historyRouteCodeGridConfig) {
+            this.historyRouteCodeGridConfig = this.getHistoryRouteCodeGridConfig(this);
+        }
 
         this.historyOpStepsGridData = [];
-        this.historyOpStepsGridContainer = 'historyOpStepsGridContainer';
-        this.historyOpStepsGridConfig = this.getHistoryOpStepsGridConfig(this);
+        this.historyOpStepsGridContainer = this.enums.HISTORY_OP_STEPS_GRID_CONTAINER;
+        this.historyOpStepsGenericName = this.enums.HISTORY_OP_STEPS_GENERIC_NAME;
+        if (!this.historyOpStepsGridConfig) {
+            this.historyOpStepsGridConfig = this.getHistoryOpStepsGridConfig(this);
+        }
 
         let params = {
             "businessUnit":      this.userData.businessUnit,
@@ -422,8 +429,10 @@ class mdRoutingController extends masterDataController {
         gridConfig.columns = this.getHistoryRouteCodeColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
@@ -438,6 +447,8 @@ class mdRoutingController extends masterDataController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.historyRouteCodeGridContainer, self.historyRouteCodeGenericName);
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, self, self.historyRouteCodeGridContainer, self.historyRouteCodeGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
         return gridConfig;
     }
 
@@ -447,8 +458,14 @@ class mdRoutingController extends masterDataController {
         gridConfig.columnMinWidth = 100;
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            var keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+            }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -456,6 +473,8 @@ class mdRoutingController extends masterDataController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.historyOpStepsGridContainer, self.historyOpStepsGenericName);
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e, self, self.historyOpStepsGridContainer, self.historyOpStepsGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
         return gridConfig;
     }
 

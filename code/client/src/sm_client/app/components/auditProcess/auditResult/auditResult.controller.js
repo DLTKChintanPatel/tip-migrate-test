@@ -1,4 +1,4 @@
-// LINT_TAG D6A57192057C0EB7F0BEC3E7FBC0AB5A70FEC476D1A8F7526F469780B213C936
+// LINT_TAG 1A210993B9B67C3000D79798CE1258A999BF0FC56F295828C9F43E0EA0A90FD
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -236,20 +236,6 @@ class AuditResultController extends AuditProcessController {
                 self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
-        if (this.domain.auditIdentificationTabParams.amsn && this.domain.auditIdentificationTabParams.amsn > 0) {
-            this.checkRecordLockStatus(this.domain.auditIdentificationTabParams.amsn).then( data => {
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#warningMess').modal('show');
-                } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                    this.warningMessage = this.generateRecordLockInfoMessage(data);
-                    angular.element('#warningMess').modal('show');
-                    this.setScreenViewOnly();
-                } else {
-                    this.subscribeRecordLockUpdate(this.domain.auditIdentificationTabParams.amsn);
-                }
-            });
-        }
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("parentId", displayAdminPane);
@@ -936,15 +922,19 @@ class AuditResultController extends AuditProcessController {
                     if (!this.isRecordViewOnly) {
                         //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                         this.checkRecordLockStatus(this.uiDataSource.amsn).then( data => {
-                            if (data.message) {
-                                this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMess').modal('show');
-                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                                this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMess').modal('show');
-                                this.setScreenViewOnly();
-                            } else {
-                                this.subscribeRecordLockUpdate(this.uiDataSource);
+                            if (!this.objectIsEmpty(data)) {
+                                if (data.message) {
+                                    this.warningMessage = this.getVariMessage(data.message);
+                                    angular.element('#warningMess').modal('show');
+                                } else if ( data.isLocked && this.domain.lockedByOther) {
+                                    this.setScreenViewOnly();
+                                    if (data.lockedBy != this.userData.loginId) {
+                                        this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                        angular.element('#warningMess').modal('show');
+                                    }
+                                } else {
+                                    this.subscribeRecordLockUpdate(this.uiDataSource);
+                                }
                             }
                         });
                     }
@@ -1430,7 +1420,7 @@ class AuditResultController extends AuditProcessController {
         };
         var self = this;
         if (request.amSn && request.loginId && request.businessUnit) {
-            this.lockAudit(request.amsn).then( () => {
+            this.lockAudit(request.amsn).then(data => {
                 if (request.amsn == this.domain.lockedSn ) {
                     this.dataService.getAuditIdentificationData(request).then(response => {
                         let data = response.data;
@@ -1481,7 +1471,7 @@ class AuditResultController extends AuditProcessController {
                             });
                         }
                     });
-                } else {
+                } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                     this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             });
@@ -2432,14 +2422,14 @@ class AuditResultController extends AuditProcessController {
             angular.element('#warningMess').modal('show');
             return;
         }
-        this.lockAudit(this.uiDataSource.amsn).then( () => {
+        this.lockAudit(this.uiDataSource.amsn).then(data => {
             if (this.domain.selectedListRow.amsn == this.domain.lockedSn ) {
                 this.findFormLoaded.reassign = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element('#reassignModel').modal('show');
                     openReassignModal(this.uiDataSource.auditType, this, "AM");
                 }, 0);
-            } else {
+            } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });

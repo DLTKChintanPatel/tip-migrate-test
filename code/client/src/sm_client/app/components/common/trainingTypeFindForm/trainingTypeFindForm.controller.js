@@ -1,4 +1,4 @@
-// LINT_TAG A135515F30A2058C9291F8216FC295828ED2BE9B34E14A8B7E5FEBCA2BBDA358
+// LINT_TAG 4BA260F3AC70E061CAE52059CC3547746A239B63020B9AED0358D09A707F72AA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,6 +19,13 @@ class TrainingTypeFindFormController {
     }
 
     initialize() {
+        $('#trainingTypeQuery').find('.modal-content').resizable();
+        $('#trainingTypeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#trainingTypeQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.trainingTypeListGridConfig = this.getTrainingTypeListGridConfig();
         this.trainingTypeListGridData = [];
         this.findForm = {};

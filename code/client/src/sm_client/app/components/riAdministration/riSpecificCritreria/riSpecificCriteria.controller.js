@@ -1,4 +1,4 @@
-// LINT_TAG 90F8E00B666C3945D1F5B0395D9AD14E7DBB3CF0343A533C27A862D6EC1BF2FB
+// LINT_TAG 74D670C42C3B7F2849824858AAC2816FF7559A5A3654D87508D02D85F875874A
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -202,7 +202,7 @@ class RiSpecificCriteriaController extends ComponentController {
         }
         //Some how siteCode was getting cleared on this server request
         if (target == 'main') {
-            this.siteCodeList = [];
+            this.domain.siteCodeList = [];
         } else if (target == 'copyCriteria') {
             this.copyWizSiteCodeList = [];
         } else {
@@ -228,8 +228,8 @@ class RiSpecificCriteriaController extends ComponentController {
         }
         this.dataService.getSupplierName(params).then(data => {
             if (target == 'main') {
-                this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
-                this.siteCodeList.sort();
+                this.domain.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                this.domain.siteCodeList.sort();
             } else if (target == 'copyCriteria') {
                 this.copyWizSiteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
                 this.copyWizSiteCodeList.sort();
@@ -408,6 +408,10 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.headerData.supplier = critRecord ? critRecord.supplier : "";
         this.domain.headerData.manufacturer = critRecord ? critRecord.manufacturer : "";
         this.domain.headerData.poNumber = critRecord ? critRecord.poNumber : "";
+        this.domain.headerData.siteCode = critRecord ? critRecord.siteCode : "";
+        if (critRecord) {
+            this.validateSupplierAndGetSiteCodes('main');
+        }
     }
 
     mergeHeaderInfoToDataToBeSaved(objToBeMerged, objToBeMergedWith) {
@@ -1401,7 +1405,8 @@ class RiSpecificCriteriaController extends ComponentController {
             };
             this.dataService.uploadRiCriteria(params).then( data => {
                 if ( data.data.message ) {
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.warningMessage = this.warningMessage.replace("%1%", file.name);
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
                 } else {
                     data.data.savedCriteriaRecords = data.data.riCriteriaList ? data.data.riCriteriaList : [];

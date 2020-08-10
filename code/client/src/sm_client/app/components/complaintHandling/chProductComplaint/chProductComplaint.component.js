@@ -1,17 +1,17 @@
-// LINT_TAG 1E36F2B1FE20BBBB714F72147A1A4F3FA47B0D8A2277957CA3ED005AAA363916
+// LINT_TAG 79FB169FB99FF029581A496365F5954674F462A7CB5CD7D7431E86B098BEF7
 'use strict';
 import template from './chProductComplaint.html!text';
 import controller from './chProductComplaint.controller';
 
-let chProductComplaintComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let chProductComplaintComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default chProductComplaintComponent;

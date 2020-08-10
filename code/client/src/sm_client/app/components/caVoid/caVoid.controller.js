@@ -1,4 +1,4 @@
-// LINT_TAG BFF741F8F01C2EFA9F49D94B2AAE7DEEF2A058811D50DBE5EED890E0DCB09062
+// LINT_TAG DCBF4ACD7F9F83D2257A852E07ED0F8D01DF48FD938C6EEF3C45D69FDCE7ABFE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -20,19 +20,19 @@ class CaVoidController extends ComponentController {
             let access = this.userData.menuAccessMap.CAfrmCaVoid160.accessType;
             if (access == 'E') {
                 this.domain.readOnly = false;
-            } else if (access = 'V') {
+            } else if (access == 'V') {
                 this.domain.readOnly = true;
             } else {
                 // access state error, you shouldn't have gotten here
                 this.domain.readOnly = true;
                 this.warningMessage = "You are not authorized to access CA Void";
-                this.$state.go('error', { data: this.warningMessage });
+                this.$state.go('error', { "data": this.warningMessage });
             }
         } else {
             // access state error, you shouldn't have gotten here
             this.domain.readOnly = true;
             this.warningMessage = "You are not authorized to access CA Void";
-            this.$state.go('error', { data: this.warningMessage });
+            this.$state.go('error', { "data": this.warningMessage });
         }
 
         $scope.$on('tip:logout', (event) => {
@@ -60,34 +60,34 @@ class CaVoidController extends ComponentController {
     }
 
     allowPrev() {
-        return (this.domain.voidGridData && this.domain.currentVoidIndex > 0) ? true : false;
+        return (this.domain.currentGridResults && this.domain.currentVoidIndex > 0) ? true : false;
     }
 
     allowNext() {
-        return (this.domain.voidGridData && this.domain.currentVoidIndex < (this.domain.voidGridData.length - 1)) ? true : false;
+        return (this.domain.currentGridResults && this.domain.currentVoidIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
     }
 
     firstRecord() {
         this.domain.currentVoidIndex = 0;
-        this.domain.currentVoidRecord = this.domain.voidGridData[this.domain.currentVoidIndex];
+        this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
         this.scope.$broadcast('CA_VOID_CHANGED');
     }
 
     prevRecord() {
         this.domain.currentVoidIndex--;
-        this.domain.currentVoidRecord = this.domain.voidGridData[this.domain.currentVoidIndex];
+        this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
         this.scope.$broadcast('CA_VOID_CHANGED');
     }
 
     nextRecord() {
         this.domain.currentVoidIndex++;
-        this.domain.currentVoidRecord = this.domain.voidGridData[this.domain.currentVoidIndex];
+        this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
         this.scope.$broadcast('CA_VOID_CHANGED');
     }
 
     lastRecord() {
-        this.domain.currentVoidIndex = this.domain.voidGridData.length - 1;
-        this.domain.currentVoidRecord = this.domain.voidGridData[this.domain.currentVoidIndex];
+        this.domain.currentVoidIndex = this.domain.currentGridResults.length - 1;
+        this.domain.currentVoidRecord = this.domain.currentGridResults[this.domain.currentVoidIndex];
         this.scope.$broadcast('CA_VOID_CHANGED');
     }
 }

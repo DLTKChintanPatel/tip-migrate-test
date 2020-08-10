@@ -1,4 +1,4 @@
-// LINT_TAG 1A8E21F7F1258C5FA693276C69A8C6777A6A24F7596DF6B58D30AFA9B739F1DC
+// LINT_TAG 8C6501526CB87A3A1EAB778077C6E9BB2AB125F93BAE45FF033BD8E1A79AFA88
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -443,7 +443,6 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 var opToCrit = {
                     "partGroup":    this.domain.currentSelectedPartGroupRecord.partGroup.toUpperCase(),
                     "criteriaCode": data[i].critCode,
-                    "warehouse":    row.warehouse ? row.warehouse : null,
                     "businessUnit": this.userData.businessUnit,
                     "loginId":      this.userData.loginId
                 };

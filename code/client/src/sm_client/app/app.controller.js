@@ -1,4 +1,4 @@
-// LINT_TAG CC7E583B66AC8FE4E8618042444927BE8A01A3F4857EE6B148B852367CD5A0B3
+// LINT_TAG 94FC3FDE8DA52428EE1A4AEEB9E2CE01D12E3ED1E710241BBC64E53186665724
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -10,6 +10,7 @@ import { popTheMotdPopUp } from './components/accessControl/acAdministration/acG
 import lodash from 'lodash';
 import { gridDoubleClick, gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
+var context = {};
 
 class AppController extends ComponentController {
     constructor($scope, $state, userService, dataService, $stateParams, $q, domain, $timeout, $element, $rootScope) {
@@ -34,6 +35,7 @@ class AppController extends ComponentController {
         this.recursiveSelectionEnabled = false;
         this.treeViewListGridContainer = 'treeViewListGridContainer';
 
+        context = this;
         this.module = [ "AC", "AM", "CA", "CH", "DM", "GT", "IP", "MD", "NC", "RI", "SN", "SPC", "SM", "TM", "TCM" ];
         this.selectedModule = this.module[0];
 
@@ -311,9 +313,38 @@ class AppController extends ComponentController {
 
         Layout.init();
 
+        this.modalShowBsHandler = function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        };
+
         this.mutationObserver = new MutationObserver((mutations) => {
             for (let mutation of mutations) {
-                if (mutation.type == 'attributes' && mutation.attributeName == 'class') {
+                if (mutation.type == 'childList') {
+                    for (let node of mutation.addedNodes) {
+                        if ($(node).hasClass('modal-content')) {
+                            console.log('resizable!');
+                            $('.modal-content').resizable({});
+                        }
+                        if ($(node).hasClass('modal-dialog')) {
+                            console.log('draggable!');
+                            $('.modal-dialog').draggable();
+                        }
+                        if ($(node).hasClass('modal') || $(node).hasClass('modal2') || $(node).hasClass('modal3')) {
+                            console.log('+show.bs.modal!');
+                            $('.modal-content').resizable({});
+                            $('.modal-dialog').draggable();
+                            $(node).on('show.bs.modal', this.modalShowBsHandler);
+                        }
+                    }
+                    for (let node of mutation.removedNodes) {
+                        if ($(node).hasClass('modal') || $(node).hasClass('modal2') || $(node).hasClass('modal3')) {
+                            console.log('-show.bs.modal!');
+                            $(node).unbind('show.bs.modal', this.modalShowBsHandler);
+                        }
+                    }
+                } else if (mutation.type == 'attributes' && mutation.attributeName == 'class') {
                     let target = $(mutation.target);
                     if (target.hasClass('invalid-number-format') || target.hasClass('invalid-number-range')) {
                         if (target.hasClass('invalid-number-format')) {
@@ -346,11 +377,47 @@ class AppController extends ComponentController {
             }
         });
 
+        // this.mutationObserver = new MutationObserver((mutations) => {
+        //     for (let mutation of mutations) {
+        //         if (mutation.type == 'attributes' && mutation.attributeName == 'class') {
+        //             let target = $(mutation.target);
+        //             if (target.hasClass('invalid-number-format') || target.hasClass('invalid-number-range')) {
+        //                 if (target.hasClass('invalid-number-format')) {
+        //                     this.warningMessage = this.vari[0].INVALID_NUMERIC_FORMAT;
+        //                 } else {
+        //                     if (target.attr('min') !== undefined && target.attr('min') !== null && target.attr('min') !== '') {
+        //                         if (target.attr('max') !== undefined && target.attr('max') !== null && target.attr('max') !== '') {
+        //                             this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN_MAX.replace('%1%', target.attr('min')).replace('%2%', target.attr('max'));
+        //                         } else {
+        //                             this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MIN.replace('%1%', target.attr('min'));
+        //                         }
+        //                     } else if (target.attr('max') !== undefined && target.attr('max') !== null && target.attr('max') !== '') {
+        //                         this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE_MAX.replace('%1%', target.attr('max'));
+        //                     } else {
+        //                         this.warningMessage = this.vari[0].INVALID_NUMERIC_RANGE;
+        //                     }
+        //                 }
+        //                 angular.element("#warningMessageNumberValidation").modal("show");
+        //                 target.removeClass('invalid-number-format');
+        //                 target.removeClass('invalid-number-range');
+        //                 this.handleNumberValidation = () => {
+        //                     setTimeout(() => {
+        //                         target.focus();
+        //                     }, 0);
+        //                 };
+
+        //                 $scope.$apply();
+        //             }
+        //         }
+        //     }
+        // });
+
         $scope.$on('$destroy', () => {
             this.mutationObserver.disconnect();
         });
 
         this.mutationObserver.observe(document.documentElement || document.body, {
+            // "childList":             true,
             "childList":             false,
             "attributes":            true,
             "characterData":         false,
@@ -5451,3 +5518,10 @@ class AppController extends ComponentController {
 }
 
 export default AppController;
+
+// We are exporting this method to use it from transfer.controller.js
+// to get Shop Floor Menu Item list in transfer
+export function getSFEMenuList(parentScope) {
+    context.userData = parentScope.userData;
+    return context.getShopFloorExecution(parentScope.vari[0]);
+}

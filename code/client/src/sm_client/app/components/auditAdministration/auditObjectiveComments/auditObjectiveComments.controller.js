@@ -1,4 +1,4 @@
-// LINT_TAG CA1DB5DEE68A8947836C28DA313E2524FE83EF74FA170ED1784CB13287F49D60
+// LINT_TAG E59C46C1505B1D2EBEF55DD96512BB1B2F3EBC87F3B894A2ED0DCF3C0EC72AD2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -65,39 +65,39 @@ class AuditObjectiveCommentsController extends ComponentController {
 
     // Navigation
     prevRecord() {
-        if (this.domain.aocListGridData && this.domain.aocListGridData.length && this.domain.currentRecordIndex > 0) {
+        if (this.domain.aocMapList && this.domain.aocMapList.length && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.aocListGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.aocMapList[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.aocListGridData && this.domain.aocListGridData.length && this.domain.currentRecordIndex < this.domain.aocListGridData.length - 1) {
+        if (this.domain.aocMapList && this.domain.aocMapList.length && this.domain.currentRecordIndex < this.domain.aocMapList.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.aocListGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.aocMapList[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.aocListGridData && this.domain.aocListGridData.length) {
+        if (this.domain.aocMapList && this.domain.aocMapList.length) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.aocListGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.aocMapList[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.aocListGridData && this.domain.aocListGridData.length) {
-            this.domain.currentRecordIndex = this.domain.aocListGridData.length - 1;
-            this.setRecord(this.domain.aocListGridData[this.domain.currentRecordIndex]);
+        if (this.domain.aocMapList && this.domain.aocMapList.length) {
+            this.domain.currentRecordIndex = this.domain.aocMapList.length - 1;
+            this.setRecord(this.domain.aocMapList[this.domain.currentRecordIndex]);
         }
     }
 
     allowPrev() {
-        return this.domain.aocListGridData && this.domain.aocListGridData.length && this.domain.currentRecordIndex > 0 && !this.domain.recordChanged;
+        return this.domain.aocMapList && this.domain.aocMapList.length && this.domain.currentRecordIndex > 0 && !this.domain.recordChanged;
     }
 
     allowNext() {
-        return this.domain.aocListGridData && this.domain.aocListGridData.length && this.domain.currentRecordIndex < (this.domain.aocListGridData.length - 1) && !this.domain.recordChanged;
+        return this.domain.aocMapList && this.domain.aocMapList.length && this.domain.currentRecordIndex < (this.domain.aocMapList.length - 1) && !this.domain.recordChanged;
     }
 
     createNewComment() {

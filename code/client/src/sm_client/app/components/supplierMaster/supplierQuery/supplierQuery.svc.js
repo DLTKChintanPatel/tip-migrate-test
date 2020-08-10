@@ -1,4 +1,4 @@
-// LINT_TAG 136B03B85DEEA4B994070C559331D6BDCC1F3B4C3497A9F5068F59AE8C338D67
+// LINT_TAG 60E31842EBEE048519BFD236E653019401A3B7CF3BA2531CBA38C60845C6D6B8
 'use strict';
 import $log from 'hlog';
 
@@ -103,6 +103,26 @@ class supplierQueryService {
                 "alignment": 'center',
                 "dataField": 'quality12Month',
                 "caption":   lang.QUALITY_12_MONTH
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'delivery1Month',
+                "caption":   lang.DELIVERY_1_MONTH
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'delivery3Month',
+                "caption":   lang.DELIVERY_3_MONTH
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'delivery6Month',
+                "caption":   lang.DELIVERY_6_MONTH
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'delivery12Month',
+                "caption":   lang.DELIVERY_12_MONTH
             },
             {
                 "alignment": 'center',
@@ -347,6 +367,26 @@ class supplierQueryService {
                 "alignment": 'center',
                 "dataField": 'quality12Month',
                 "caption":   lang.QUALITY_12_MONTH
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'delivery1Month',
+                "caption":   lang.DELIVERY_1_MONTH
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'delivery3Month',
+                "caption":   lang.DELIVERY_3_MONTH
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'delivery6Month',
+                "caption":   lang.DELIVERY_6_MONTH
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'delivery12Month',
+                "caption":   lang.DELIVERY_12_MONTH
             },
             {
                 "alignment": 'center',

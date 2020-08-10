@@ -1,4 +1,4 @@
-// LINT_TAG 250512EF763CC3FD1B4F44BCDCD263BB97ECFB21624F678FB4B45306F6E94720
+// LINT_TAG 75DBC6C2AD7588DD6A30838C6632DB244E021806C2025C6E7251272F8F2446FF
 'use strict';
 import $log from 'hlog';
 
@@ -18,7 +18,7 @@ class IpTypeParamsDomain {
         // this.isAqlListDataLoaded = false
         // this.showIpTypeHistory = false;
         this.queryObject = {};
-        this.mapSource = [];  
+        this.mapSource = [];
         this.riMasterRelGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
@@ -32,40 +32,42 @@ class IpTypeParamsDomain {
         this.partFamilyDisabled = true;
         this.manufacturerDisabled = true;
         // this.criteriaStatusList = [];
+        this.partInformationList = [];
     }
 
     clear () {
-        this.mapSource = [];  
-        this.riMasterRelGridData = []
+        this.mapSource = [];
+        this.riMasterRelGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentRiMasterRelRecordIndex = 0
-        this.currentRecordIndex = 0
-        this.currentGridResults = []
+        this.currentRiMasterRelRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
+        this.partInformationList = [];
     }
 
-    headerFlagsReset(){
+    headerFlagsReset() {
         this.partNumberDisabled = false;
         this.supplierSiteCodeDisabled = false;
         this.partFamilyDisabled = false;
         this.manufacturerDisabled = false;
     }
 
-    getSelectedListRow(){
+    getSelectedListRow() {
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow){
+    setSelectedListRow(selectedListRow) {
         this.originalRecord = angular.copy(selectedListRow);
-        this.selectedListRow = selectedListRow
+        this.selectedListRow = selectedListRow;
     }
 
-    getCurrentGridResults(){
+    getCurrentGridResults() {
         return this.currentGridResults;
     }
 
-    setCurrentGridResults(data){
-        this.currentGridResults = data
+    setCurrentGridResults(data) {
+        this.currentGridResults = data;
     }
 
     dumpToLog () {

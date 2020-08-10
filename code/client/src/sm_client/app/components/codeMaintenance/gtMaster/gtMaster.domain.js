@@ -1,4 +1,4 @@
-// LINT_TAG 1BB6D826CCC3590369778F354D7011408C7998A3C8510641FDE0A54FB434FEEF
+// LINT_TAG 3290500171415A1591D9936325F71B8531E730896D04E2AAF881D467416C35D7
 'use strict';
 import $log from 'hlog';
 
@@ -13,6 +13,7 @@ class GTMasterDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.currentGridResults = [];
         this.currentSelectedRecord = [];
         this.activeRecords = true;
         this.isGtMasterRecReadOnly = false;

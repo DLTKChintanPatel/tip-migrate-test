@@ -1,4 +1,4 @@
-// LINT_TAG 2715875037F44B6D9644C4078C8853B05F100A0F53569970239946C31AFD9238
+// LINT_TAG 20B69748B8128B5DC0B4E7F01DBC1DAB5C332543B71D1585E96E576824450AA7
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1126,6 +1126,9 @@ class TcDetailController extends TraceableConfigurationController {
                             template += `</i>`;
                             container.append(self.$compile(template)(self.scope));
                         }
+                        if (options.data.traceByWorkOrder == 'T') {
+                            container.css('background-color', '#4dffff');
+                        }
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
@@ -1133,8 +1136,11 @@ class TcDetailController extends TraceableConfigurationController {
                             .dxTextBox({
                                 "value":          options.data.workOrder,
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value : '');
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.currentLowerRecord.workOrder = (e.value ? e.value : '');
+                                },
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
                                 }
                             });
                         if (self.gridCanEdit) {
@@ -1535,16 +1541,20 @@ class TcDetailController extends TraceableConfigurationController {
                 if (!self.isScreenViewOnly || self.userCanEditLower) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     self.checkRecordLockStatus(self.snUpperLevel.ulsn).then( data => {
-                        if (data.message) {
-                            self.warningMessage = self.getVariMessage(data.message);
-                            angular.element('#warningMessageTcDetail').modal('show');
-                        } else if ( data.isLocked && data.lockedBy != self.userData.loginId) {
-                            self.warningMessage = self.generateRecordLockInfoMessage(data);
-                            angular.element('#warningMessageTcDetail').modal('show');
-                            //Only two fields are editable in screen
-                            self.setScreenViewOnly();
-                        } else {
-                            self.subscribeRecordLockUpdate(self.snUpperLevel);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                self.warningMessage = self.getVariMessage(data.message);
+                                angular.element('#warningMessageTcDetail').modal('show');
+                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                                //Only two fields are editable in screen
+                                self.setScreenViewOnly();
+                                if (data.lockedBy != self.userData.loginId) {
+                                    self.warningMessage = self.generateRecordLockInfoMessage(data);
+                                    angular.element('#warningMessageTcDetail').modal('show');
+                                }
+                            } else {
+                                self.subscribeRecordLockUpdate(self.snUpperLevel);
+                            }
                         }
                     });
                 }
@@ -3111,7 +3121,7 @@ class TcDetailController extends TraceableConfigurationController {
     // Navigation
     prevRecord () {
         $log.info( 'prevRecord' );
-        if ( this.domain.tcList && this.domain.tcList.length > 1 && this.domain.currentRecordIndex > 0 ) {
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex > 0 ) {
             this.domain.currentRecordIndex--;
             this.loadChangedTcRecord();
         }
@@ -3119,7 +3129,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     nextRecord () {
         $log.info( 'nextRecord' );
-        if ( this.domain.tcList && this.domain.tcList.length > 1 && this.domain.currentRecordIndex < this.domain.tcList.length - 1 ) {
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentGridResults.length - 1 ) {
             this.domain.currentRecordIndex++;
             this.loadChangedTcRecord();
         }
@@ -3127,7 +3137,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     firstRecord () {
         $log.info( 'firstRecord' );
-        if ( this.domain.tcList && this.domain.tcList.length > 1 ) {
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
             this.domain.currentRecordIndex = 0;
             this.loadChangedTcRecord();
         }
@@ -3135,14 +3145,14 @@ class TcDetailController extends TraceableConfigurationController {
 
     lastRecord () {
         $log.info( 'lastRecord' );
-        if ( this.domain.tcList && this.domain.tcList.length > 1 ) {
-            this.domain.currentRecordIndex = this.domain.tcList.length - 1;
+        if ( this.domain.currentGridResults && this.domain.currentGridResults.length > 1 ) {
+            this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
             this.loadChangedTcRecord();
         }
     }
 
     loadChangedTcRecord() {
-        this.domain.tcSelectedRow = this.domain.tcList[this.domain.currentRecordIndex];
+        this.domain.tcSelectedRow = this.domain.currentGridResults[this.domain.currentRecordIndex];
         this.configurationComplete = this.domain.tcSelectedRow.isConfigComplete === 'T';
         this.uidUpperEnabled = this.domain.tcSelectedRow.ulSerialNumber ? true : false;
         this.userCanEditLower = !this.configurationComplete;
@@ -3361,16 +3371,16 @@ class TcDetailController extends TraceableConfigurationController {
         };
         if (params.operation) {
             this.dataService.getOperation(params).then(result => result.data).then(data => {
-                if (data && data.appliesToTc != 'T') {
-                    this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_TC'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                if (data && data.message) {
+                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
                         if (newTcRecord) {
                             $('#newTcRecord_ulOperation').focus();
                         } else {
                             $('#modifyTcRecord_ulOperation').focus();
                         }
                     });
-                } else if (data && data.message) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
+                } else if (data && data.appliesToTc != 'T') {
+                    this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_TC'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {
                         if (newTcRecord) {
                             $('#newTcRecord_ulOperation').focus();
                         } else {
@@ -3626,7 +3636,9 @@ class TcDetailController extends TraceableConfigurationController {
                     this.domain.tcSelectedRow = data.snUpperLevelList[0];
                     this.domain.tcList = this.domain.tcList ? this.domain.tcList : [];
                     this.domain.tcList.push(this.domain.tcSelectedRow);
-                    this.domain.currentRecordIndex = this.domain.tcList.length - 1;
+                    this.domain.currentGridResults = this.domain.currentGridResults ? this.domain.currentGridResults : [];
+                    this.domain.currentGridResults.push(this.domain.tcSelectedRow);
+                    this.domain.currentRecordIndex = this.domain.currentGridResults.length - 1;
                     this.domain.partNumberList.push( data.snUpperLevelList[0].ulPartNumber );
                     this.domain.partList.push({
                         "partNo":   data.snUpperLevelList[0].ulPartNumber,
@@ -3905,14 +3917,16 @@ class TcDetailController extends TraceableConfigurationController {
                 } else {
                     this.domain.partNumberList = [];
                     this.domain.partList = [];
-                    let currentIndex = this.domain.tcList.indexOf(this.domain.tcSelectedRow);
-                    if (currentIndex > -1 && this.domain.tcList && this.domain.tcList.length > 0) {
-                        this.domain.tcList.splice(currentIndex, 1);
-                        this.domain.tcSelectedRow = null;
-                        if (this.domain.tcList.length > 0) {
-                            this.domain.currentRecordIndex = 0;
-                        }
+                    let index = this.domain.tcList.indexOf(this.domain.tcSelectedRow);
+                    if (index != -1) {
+                        this.domain.tcList.splice(index, 1);
                     }
+                    index = this.domain.currentGridResults.indexOf(this.domain.tcSelectedRow);
+                    if (index != -1) {
+                        this.domain.currentGridResults.splice(index, 1);
+                    }
+                    this.domain.tcSelectedRow = null;
+                    this.domain.currentRecordIndex = 0;
                     this.$state.go( "app.traceableconfiguration.tclist");
                 }
             });
@@ -4164,24 +4178,39 @@ class TcDetailController extends TraceableConfigurationController {
                 "moduleCode":   "SN"
             };
             this.dataService.unLockRecord( params, cleanup, hideLoadPanel );
-            this.domain.lockedSn = 0;
+            this.updateLockStatus(0, false);
         }
     }
 
     lockRecord ( lockSn ) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   "SN"
-        };
-        this.dataService.lockRecord(params).then( result => {
-            if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                this.domain.lockedByOther = false;
-            }
-        });
-        this.domain.lockedSn = lockSn;
+        if (lockSn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       lockSn,
+                "moduleCode":   "SN"
+            };
+            this.dataService.lockRecord(params).then( result => {
+                if (result && result.data && result.data.lockStatus) {
+                    if (result.data.lockStatus.lockedBy == this.userData.loginId) {
+                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                        if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                            return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    return this.updateRecordLockWithNewSession("SN", lockSn);
+                                } else {
+                                    this.updateLockStatus(0, true);
+                                }
+                            });
+                        } else {
+                            this.updateLockStatus(lockSn, false);
+                        }
+                    } else {
+                        this.updateLockStatus(0, true);
+                    }
+                }
+            });
+        }
     }
 
     expandIPInspectGrid() {
@@ -4204,14 +4233,33 @@ class TcDetailController extends TraceableConfigurationController {
             "moduleCode":   "SN"
         };
         return this.dataService.recordLockStatus(params).then( result => {
-            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = true;
-            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = false;
+            if (result && result.data) {
+                if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    this.updateLockStatus(0, true);
+                } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    if (result.data.lockedInOtherSession === 'T') {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("SN", lockSn).then(() => {
+                                    return result.data;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                            return result.data;
+                        });
+                    } else {
+                        this.updateLockStatus(lockSn, false);
+                    }
+                } else {
+                    this.updateLockStatus(0, false);
+                }
+                return result.data;
             }
-            return result.data;
+
+            return null;
         });
     }
 
@@ -4223,7 +4271,28 @@ class TcDetailController extends TraceableConfigurationController {
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
             });
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(data);
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "SN", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => {
+                    this.updateLockStatus(data.lockSn, false);
+                },
+                "handleLockInOtherSession": () => {
+                    this.setScreenViewOnly(true);
+                    this.updateLockStatus(0, true);
+                },
+                "onClickOkInPrompt": () => this.clearRecordChanged()
+            });
         }
+    }
+
+    clearRecordChanged() {
+        this.lowerEditingStart = false;
+        this.enableApplyChanges = false;
+        this.haveChangesBeenMade = false;
+        this.isTcDetailFromChange = false;
     }
 
     setScreenViewOnly() {
@@ -4353,6 +4422,31 @@ class TcDetailController extends TraceableConfigurationController {
                 }
             });
         }
+    }
+
+    updateLockStatus(lockSn, lockByOther) {
+        this.domain.lockedSn = lockSn;
+        this.domain.lockedByOther = lockByOther;
+    }
+
+    updateRecordLockWithNewSession(moduleCode, lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+
+        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
+            if (data && data.data) {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.recordLock) {
+                    this.updateLockStatus(data.data.recordLock.lockSn, false);
+                }
+            }
+        });
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 9CB13A867A6AE47C58E2E6171604F18AE5A8677D5FB4ADEF46E32A565DCBCF1A
+// LINT_TAG 9A09F79B25336AE07F62398C5F5F3EF34F35A03D74748B1E6743D88B26C32113
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -424,7 +424,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         $log.info("openOperationFind: ", index);
         let datagrid = getGridInstance(this.ipCommodityToCommonCriteriaGridContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
-        if ((this.relationDataEdited || this.relationNewRecord) && this.currentCriteriaRecord != this.gridKey) {
+        if (this.screenIsViewOnly || ((this.relationDataEdited || this.relationNewRecord) && this.currentCriteriaRecord != this.gridKey)) {
             return;
         }
         let findFormParams = {};
@@ -445,7 +445,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
     openCommonCriteriaForm ( isSingleSelection, index, critCode ) {
         let dataGrid = getGridInstance(this.ipCommodityToCommonCriteriaGridContainer);
         this.locationGridKey = dataGrid.getKeyByRowIndex(index);
-        if ((this.relationDataEdited || this.relationNewRecord) && this.currentCriteriaRecord != this.locationGridKey) {
+        if (this.screenIsViewOnly || ((this.relationDataEdited || this.relationNewRecord) && this.currentCriteriaRecord != this.locationGridKey)) {
             return;
         }
         if ( isSingleSelection ) {
@@ -540,7 +540,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
     openWarehouseFindFormModal(index) {
         let dataGrid = getGridInstance(this.ipCommodityToCommonCriteriaGridContainer);
         this.locationGridKey = dataGrid.getKeyByRowIndex(index);
-        if ((this.relationDataEdited || this.relationNewRecord) && this.currentCriteriaRecord != this.locationGridKey) {
+        if ( this.screenIsViewOnly || ((this.relationDataEdited || this.relationNewRecord) && this.currentCriteriaRecord != this.locationGridKey)) {
             return;
         }
         angular.element('#warehouseQuery').modal('show');

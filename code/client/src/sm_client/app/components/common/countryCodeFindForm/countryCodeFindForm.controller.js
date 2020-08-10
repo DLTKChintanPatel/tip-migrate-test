@@ -1,4 +1,4 @@
-// LINT_TAG 85CDD635A2FE6C87ABE1462A93A6E6858022C93A645398FA4813A2D00AA81A91
+// LINT_TAG 5971642FFEFFA20FA595F1E1F9951CE4DBE20242F1DCB79ED1155E1439BCD973
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,6 +18,13 @@ class CountryCodeFindFormController {
     }
 
     initialize() {
+        $('#countryCodeQuery').find('.modal-content').resizable({});
+        $('#countryCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#countryCodeQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.countryCodeListGridConfig = this.getCountryCodeListGridConfig();
         this.countryCodeListGridData = [];
         this.findForm = {};

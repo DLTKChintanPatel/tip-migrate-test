@@ -1,4 +1,4 @@
-// LINT_TAG 58243665DEDF4A590F961551FA85265ED3C9F23FF842935D3A8DC958AED4BC5F
+// LINT_TAG C1B261FB0F2B2B4146FC47D83D5404B724FA1F8E4D65512C425B30EB1A639585
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,6 +17,13 @@ class SubscriptionIdentifierFindFormController {
     }
 
     initialize() {
+        $('#subscriptionIdentifierFind').find('.modal-content').resizable();
+        $('#subscriptionIdentifierFind').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#subscriptionIdentifierFind').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.subscriptionIdentifierFindFormGridConfig = this.getSubscriptionIdentifierFindFormGridConfig();
         this.subscriptionIdentifierFindFormGridData = [];
         this.findForm = {};

@@ -1,10 +1,11 @@
-// LINT_TAG 8C1B9D429E630CA408E454BEA52C2E2423C9E795CC1C4FF352C0440264F1F53A
+// LINT_TAG B60A9ABE23810DDC669782DA9825A9D3BCC9ED337B09DB81977CA5B4EC5C4392
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../../grid/grid.controller';
 import { openRouteCodeFindForm } from '../../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 
 class OperationCodeQueryController extends OperationCodeController {
     constructor(operationCodeQueryService, dataService, $state, operationcodedomain, $stateParams, $q, $scope, $location, $timeout, datasegmentservice, mdManufacturingPlanDomain, messageDialogBoxService ) {
@@ -146,6 +147,23 @@ class OperationCodeQueryController extends OperationCodeController {
 
     routeCodeFindFormGridClickOK(routeCodeSelectedRow) {
         this.routeCode = routeCodeSelectedRow.routeCode;
+    }
+
+    openOperationFindForm() {
+        let findFormParams = {};
+        findFormParams.appliesTo = [];
+        findFormParams.disableAllAppliesToFields = "T";
+        openOperationFindForm(this, findFormParams);
+        setTimeout(() => {
+            angular.element("#OperationFind").modal("show");
+        }, 0);
+    }
+
+    selectOperationFind(selectRow) {
+        angular.element("#OperationFind").modal("hide");
+        if (selectRow && selectRow.length > 0) {
+            this.operationCode = selectRow[0].operationCode;
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 4F5D03E2FACDB5FEC2F92C466539F8A947E683E11EA6BAEBA29B7434DE43D6FE
+// LINT_TAG 86C8EB79729AC29DFA627B8DD28955A8D0C413F970D2AE7860AC8B4D2AC7142C
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -44,6 +44,9 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
         } else {
             this.screenIsViewOnly = true;
         }
+        if (!this.domain.currentBuRecord.escLevelLimit || this.domain.currentBuRecord.escLevelLimit < 0) {
+            this.domain.currentBuRecord.escLevelLimit = 0;
+        }
     }
 
     setScreenAcess() {
@@ -52,6 +55,13 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
         } else {
             this.screenIsViewOnly = false;
         }
+    }
+
+    escLevelLimitBlurred () {
+        if (!this.domain.currentBuRecord.escLevelLimit || this.domain.currentBuRecord.escLevelLimit < 0) {
+            this.domain.currentBuRecord.escLevelLimit = 0;
+        }
+        this.dataModified();
     }
 
     loadInit() {

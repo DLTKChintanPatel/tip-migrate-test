@@ -1,11 +1,11 @@
-// LINT_TAG 530607256FFFB3DBBC8209CD6882833BD997CB44099EC6C19E4555A274373DC6
+// LINT_TAG ADE4D7B4348E46A320551864E5B611AB03DAD302B1C10440D11517BEE1E48DC2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import controller from '../../app.controller';
 import lodash from 'lodash';
 import moment from 'moment';
-
+import { getSFEMenuList } from '../../app.controller';
 const REST = new WeakMap();
 
 class TransferController extends ComponentController {
@@ -307,7 +307,12 @@ class TransferController extends ComponentController {
             return;
         }
         if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
-            this.$state.go('app.shopfloorexecution.sfelist', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
+            this.getSFELoadURL();
+            if (!this.isNullOrEmpty(this.SFELoadURL)) {
+                this.$state.go(this.SFELoadURL);
+            } else {
+                this.$state.go('app.shopfloorexecution.sfelist', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
+            }
         } else {
             this.$state.go('app.dashboard', { "data": this.vari[0].NOT_AUTHORIZED_ANY_PAGE });
         }
@@ -366,6 +371,36 @@ class TransferController extends ComponentController {
 
     setLanguage() {
         this.vari = this.dataService.returnLanguage();
+    }
+
+    // Finding the first accessible shop floor menu item to redirect
+    findAndSetSFELoadURL(list) {
+        if (list) {
+            list.forEach(item => {
+                if (!this.isNullOrEmpty(this.SFELoadURL)) {
+                    return;
+                } else if (item.li) {
+                    this.findAndSetSFELoadURL(item.li);
+                } else if (item.ul) { // we may not need this
+                    this.findAndSetSFELoadURL(item.ul);
+                } else if (item.url && item.isVisible) {
+                    this.SFELoadURL = item.url;
+                }
+            });
+        }
+    }
+
+    getSFELoadURL() {
+        this.SFELoadURL = "";
+        let menuList = getSFEMenuList(this);
+        menuList.megaMenu.menuItem.forEach(item => {
+            if (item.menuName != this.vari[0].SET_UP) {
+                this.findAndSetSFELoadURL(item.ul);
+                if (!this.isNullOrEmpty(this.SFELoadURL)) {
+                    return;
+                }
+            }
+        });
     }
 }
 export default TransferController;

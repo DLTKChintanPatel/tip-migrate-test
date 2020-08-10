@@ -1,4 +1,4 @@
-// LINT_TAG AA973340417F88210B51994DDC4B05501896304C374A2E5F2C7DA21C0CDED92C
+// LINT_TAG DBB6BDDE8313ED2484144BAEE1C2B52FDDAE5FCB5A89C6386830F8BCC4402441
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -7,11 +7,12 @@ import GridController, { getGridInstance } from "../../../grid/grid.controller";
 import moment from 'moment';
 import { openWorkOrderOperationStepsFindForm } from "../../../common/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm.controller";
 import { openPartNumberFindForm } from "../../../common/partNumberFindForm/partNumberFindForm.controller";
+import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 // import { openUidForm } from '../../../common/uidForm/uidForm.controller';
 
 class TetsInspectionCreateController extends TestInspectController {
-    constructor(testInspectCreateService, dataService, $state, domain, $stateParams, $location, $q, $scope, $timeout, restService) {
-        super('testinspectcreate', dataService, domain, testInspectCreateService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(testInspectCreateService, dataService, $state, domain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
+        super('testinspectcreate', dataService, domain, testInspectCreateService, $state, $stateParams, $q, $scope);
         this.vari = this.dataService.returnLanguage();
         this.shopToolsGridData = [];
         this.domain = domain;
@@ -28,6 +29,7 @@ class TetsInspectionCreateController extends TestInspectController {
         this.shopToolsGridData = [];
         this.multiDefectGridCanEdit = true;
         this.$q = $q;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.initProperties();
         this.initMiscObjects();
         this.initAttachSettingsObjects();
@@ -682,7 +684,9 @@ class TetsInspectionCreateController extends TestInspectController {
     selectDefectCode() {
         //$log.info("selectDefectCode::dataObject.selectedDefectCode", angular.fromJson(this.dataObject.selectedDefectCode));
         let tempCode = angular.fromJson(this.dataObject.selectedDefectCode);
-        this.dataObject.defectCodeDesc = tempCode.defLongDesc;
+        if (tempCode) {
+            this.dataObject.defectCodeDesc = tempCode.defLongDesc;
+        }
 
         this.disallowDefectFreeComments = this.dataObject.snSetup.allowCommentWithZeroDefect === "F" && tempCode.defectCode === "0";
         this.setupRedborders(tempCode);
@@ -1870,9 +1874,40 @@ class TetsInspectionCreateController extends TestInspectController {
                     } else {
                         this.workOrder = data.gWorkOrders;
                         this.dataObject.workOrder = data.gWorkOrders.workOrder;
-                        this.openWorkOrderOperationStepFindForm();
+                        if (!this.dataObject.isSerialOnly) {
+                            this.openWorkOrderOperationStepFindForm();
+                        }
                     }
                 });
+        }
+    }
+
+    openOperationFindForm() {
+        if (this.dataObject.workOrder) {
+            this.openWorkOrderOperationStepFindForm();
+        } else {
+            this.openOperationCodeFindForm();
+        }
+    }
+
+    openOperationCodeFindForm() {
+        let findFormParams = {};
+        findFormParams.appliesTo = [ "APPLIES_TO_ROUTING" ];
+        openOperationFindForm(this, findFormParams);
+        setTimeout(() => {
+            angular.element("#OperationFind").modal("show");
+        }, 0);
+    }
+
+    selectOperationFind(selectRow) {
+        angular.element("#OperationFind").modal("hide");
+        if (selectRow && selectRow.length > 0) {
+            if (selectRow[0].appliesToRouting == 'T') {
+                this.dataObject.operationCode = selectRow[0].operationCode;
+                this.getDefectCodeList();
+            } else {
+                this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         }
     }
 
@@ -1895,7 +1930,7 @@ class TetsInspectionCreateController extends TestInspectController {
             };
             this.dataService.getOperation(params).then(result => result.data).then(data => {
                 if (data && !data.message) {
-                    if (data.appliesToSn == 'T') {
+                    if (data.appliesToRouting == 'T') {
                         let selectedOperation = selectedData[0];
                         this.dataObject.operationCode = selectedOperation.operationCode;
                         this.dataObject.stepOrder = selectedOperation.stepOrder;
@@ -1917,7 +1952,7 @@ class TetsInspectionCreateController extends TestInspectController {
             };
             this.dataService.getOperation(params).then(result => result.data).then(data => {
                 if (data && !data.message) {
-                    if (data.appliesToSn == 'T') {
+                    if (data.appliesToRouting == 'T') {
                         this.getDefectCodeList();
                     } else {
                         this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_SERIALIZED_TEST_INSPECTION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(choice => {

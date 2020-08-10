@@ -1,4 +1,4 @@
-// LINT_TAG BCD4944AA7E6076DABB57A694E15EA07A701357279A1B108BE056C2ADFF6B5D4
+// LINT_TAG 19512709939F34C25B6818EADA3732E2441CFD3628EB471AE322258CBCC80924
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,6 +25,13 @@ class StockRoomLocFindFormController {
     }
 
     initialize() {
+        $('#stockRoomFamilyQuery').find('.modal-content').resizable();
+        $('#stockRoomFamilyQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#stockRoomFamilyQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.stockLocationListGridConfig = this.getstockLocationListGridConfig();
         this.stockLocationListGridData = [];
         this.findForm = {};

@@ -1,4 +1,4 @@
-// LINT_TAG 4E479903E50E8FCA74CD4F932D04773C758237E813AA880F75A55F8FF838AAD9
+// LINT_TAG C107D92A7791FE17922ACDF3FC236BC77D4E289DF71A30B31ED58764CC67C2F1
 'use strict';
 import $log from 'hlog';
 import TmSetupController from '../tmSetup.controller';
@@ -43,7 +43,7 @@ class TmSetupCommentsController extends TmSetupController {
         });
 
         $scope.$on('RECORD_EDITABLE', function(event, arg) {
-            $('#setupMemo').attr('contenteditable', true);
+            //$('#setupMemo').attr('contenteditable', true);
             self.setupAttachSettings.isViewOnly = !self.domain.setScreenAccess();
         });
 
@@ -116,7 +116,7 @@ class TmSetupCommentsController extends TmSetupController {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 if (this.domain.currentSelectedRecord) {
-                    if (this.domain.dataChanged ) {
+                    if (this.domain.dataChanged && (!super.getGoingToState().includes("tmsetup") || super.getGoingToState().includes("tmsetuplist"))) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                         angular.element( '#tmParamsCommentsWarningModal' ).modal( 'show' );
@@ -151,10 +151,10 @@ class TmSetupCommentsController extends TmSetupController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.setScreenAccess()';
+        editorConfig.readOnly = '!vm.domain.setScreenAccess()';
         editorConfig.bindingOptions = {
             "value":    'vm.tmComments',
-            "readOnly": 'vm.domain.setScreenAccess()',
+            "readOnly": '!vm.domain.setScreenAccess()',
             "disabled": 'false'
         };
         return editorConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG B8082E83184BA07748DC5EEC8356F748697BC172A865752DF62B594AEF918E49
+// LINT_TAG 93C079FE1EE378E9E866965418DA9D3E8FE4FEB5DFE5A2E0ACA6A3CF3FB84A1E
 
 'use strict';
 import $log from 'hlog';
@@ -149,6 +149,16 @@ class TmCourseTemplateController extends ComponentController {
             });
     }
 
+    reactiveCourseTemplateRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].COURSE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.reactivateData();
+            }
+        });
+    }
+
     reactivateData() {
         const params = {
             "tmCourseTemplate": { ...this.domain.originalRecord, "rstatus": "A" },
@@ -186,7 +196,8 @@ class TmCourseTemplateController extends ComponentController {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
         $("#coursePurposeMemo").html('');
-        this.$state.go('app.tmcoursetemplate.tmcoursetemplatecourse');
+        this.domain.memoText = "";
+        this.$state.go('app.tmcoursetemplate.tmcoursetemplatecourse', {}, { "reload": "app.tmcoursetemplate.tmcoursetemplatecourse" });
     }
 }
 

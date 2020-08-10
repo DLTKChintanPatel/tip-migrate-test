@@ -1,4 +1,4 @@
-// LINT_TAG 1341C9BDE39F1699EB98B4B9C6D5F8DBA5135683ED0817B4129B2A79C65357E8
+// LINT_TAG 6E1E0BE0C262A9D1F12340031F6D29E989CD0FB0CB17A38BCF401818BAB567FE
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -230,22 +230,14 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
 
                 self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array;
 
-                if (keys.length == 0 && (lastSelectedRow == null || Object.keys(lastSelectedRow).length === 0)) {
-                    if (filter || sortOptions) {
-                        self.mapSource.load()
-                            .done(function (items) {
-                                $log.info('My filtered datasource', items);
-                                self.domain.currentReceivingInspectionGridResults = items;
-                                if (!self.domain.firstRILoad) {
-                                    self.domain.currentRIIndex = 0;
-                                    self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[self.domain.currentRIIndex];
-                                    self.changeSelectedRow();
-                                    self.initializeRiIdentificationFields();
-                                } else {
-                                    self.domain.firstRILoad = false;
-                                }
-                            });
-                    }
+                if (filter || sortOptions) {
+                    self.mapSource.load().done(function (items) {
+                        $log.info('My filtered datasource', items);
+                        self.domain.currentReceivingInspectionGridResults = items;
+                        self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[self.domain.currentRIIndex];
+                        self.changeSelectedRow();
+                        self.initializeRiIdentificationFields();
+                    });
                 }
             }
             e.component.endUpdate();
@@ -320,7 +312,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
     }
 
     canReProcessForAutomation() {
-        return (this.userData.businessUnitObj && this.userData.businessUnitObj.autoProcessRiSrcClose == 'T');
+        return (this.userData.businessUnitObj && (this.userData.businessUnitObj.autoProcessRiSkipClose == 'T' || this.userData.businessUnitObj.autoProcessRiCertClose == 'T' || this.userData.businessUnitObj.autoProcessRiSrcClose == 'T'));
     }
 
     reprocessForAutomation() {
@@ -349,6 +341,9 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                         for (let receiverNum in automatedReceivers) {
                             if (automatedReceivers[receiverNum] == "SKIP_LOT") {
                                 let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_SKIP_LOT + "\n";
+                                message += tempMsg;
+                            } else if (automatedReceivers[receiverNum] == "CERTIFIED_SUP_PART") {
+                                let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_CERTIFIED_SUP_PART + "\n";
                                 message += tempMsg;
                             } else {
                                 let tempMsg = receiverNum + ": " + this.vari[0].RECEIVER_AUTOMATED_USING_MATCHING_SOURCE_INSPECTION.replace( "%2%", automatedReceivers[receiverNum] ) + "\n";

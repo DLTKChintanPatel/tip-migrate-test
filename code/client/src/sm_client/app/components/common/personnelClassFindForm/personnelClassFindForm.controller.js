@@ -1,4 +1,4 @@
-// LINT_TAG 9069D5F9288EB25E5897925FE20246F0A7CDDDD9DBA01D91A5E8247CC82BAC43
+// LINT_TAG 2A438D74F4E3CF8997989BDCB82FB3C693BF4421448210E02F9532E6C68AF000
 -'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,6 +17,13 @@ class PersonnelClassFindFormController {
     }
 
     initialize() {
+        $('#personnelClassQueryModal').find('.modal-content').resizable();
+        $('#personnelClassQueryModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#personnelClassQueryModal').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.personnelClassFindFormGridConfig = this.getPersonnelClassFindFormGridConfig();
         this.personnelClassFindFormGridData = [];
         this.findForm = {};

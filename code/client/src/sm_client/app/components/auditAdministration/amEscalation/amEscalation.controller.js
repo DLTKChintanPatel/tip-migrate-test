@@ -1,4 +1,4 @@
-// LINT_TAG 1F56FC9651EB1A7E7B97BE86F85DFC81256F2B099F7C8714DD40E998D291D308
+// LINT_TAG D693C6B1609D62FDD8921BE32DD3C2F2FD1522AAA3DA80A253E493AC6B9CCB27
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -62,39 +62,39 @@ class AmEscalationController extends ComponentController {
 
     // Navigation
     prevRecord() {
-        if (this.domain.amEscalationGridData && this.domain.amEscalationGridData.length && this.domain.currentRecordIndex > 0) {
+        if (this.domain.amEscMapList && this.domain.amEscMapList.length && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
-            this.setRecord(this.domain.amEscalationGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.amEscMapList[this.domain.currentRecordIndex]);
         }
     }
 
     nextRecord() {
-        if (this.domain.amEscalationGridData && this.domain.amEscalationGridData.length && this.domain.currentRecordIndex < this.domain.amEscalationGridData.length - 1) {
+        if (this.domain.amEscMapList && this.domain.amEscMapList.length && this.domain.currentRecordIndex < this.domain.amEscMapList.length - 1) {
             this.domain.currentRecordIndex++;
-            this.setRecord(this.domain.amEscalationGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.amEscMapList[this.domain.currentRecordIndex]);
         }
     }
 
     firstRecord() {
-        if (this.domain.amEscalationGridData && this.domain.amEscalationGridData.length) {
+        if (this.domain.amEscMapList && this.domain.amEscMapList.length) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.amEscalationGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.amEscMapList[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.amEscalationGridData && this.domain.amEscalationGridData.length) {
-            this.domain.currentRecordIndex = this.domain.amEscalationGridData.length - 1;
-            this.setRecord(this.domain.amEscalationGridData[this.domain.currentRecordIndex]);
+        if (this.domain.amEscMapList && this.domain.amEscMapList.length) {
+            this.domain.currentRecordIndex = this.domain.amEscMapList.length - 1;
+            this.setRecord(this.domain.amEscMapList[this.domain.currentRecordIndex]);
         }
     }
 
     allowPrev() {
-        return this.domain.amEscalationGridData && this.domain.amEscalationGridData.length && this.domain.currentRecordIndex > 0 && !this.domain.recordChanged;
+        return this.domain.amEscMapList && this.domain.amEscMapList.length && this.domain.currentRecordIndex > 0 && !this.domain.recordChanged;
     }
 
     allowNext() {
-        return this.domain.amEscalationGridData && this.domain.amEscalationGridData.length && this.domain.currentRecordIndex < (this.domain.amEscalationGridData.length - 1) && !this.domain.recordChanged;
+        return this.domain.amEscMapList && this.domain.amEscMapList.length && this.domain.currentRecordIndex < (this.domain.amEscMapList.length - 1) && !this.domain.recordChanged;
     }
 
     saveEscalation() {
@@ -104,8 +104,6 @@ class AmEscalationController extends ComponentController {
     cancelChanges() {
         this.relationScope.$broadcast('AM_ESC_RECORD_CANCEL');
     }
-
-    
 }
 
 export default AmEscalationController;

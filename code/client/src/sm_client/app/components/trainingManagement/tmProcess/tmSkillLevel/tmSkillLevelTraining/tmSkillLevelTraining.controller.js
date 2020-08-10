@@ -1,4 +1,4 @@
-// LINT_TAG F354DEB677631CD208C01787593E522B0E4EF289BA42CFD9C6FC2DA5DECFC5
+// LINT_TAG 8AAFA30516FC7C29B3BA785657C714F7C993B31535C4B1BFC27D0E04CD9641CC
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -69,7 +69,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
     }
 
     loadCommentData () {
-        this.commentAttachmentSetting.attachmentGrp2 = this.domain.selectedListRow ? this.domain.selectedListRow.attachmentGrp2 : 0;
+        this.commentAttachmentSetting.attachmentGrp = this.domain.selectedListRow ? this.domain.selectedListRow.attachmentGrp2 : 0;
         if (this.domain.selectedListRow && this.domain.selectedListRow.skillTrainMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "G",
@@ -114,10 +114,65 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
     }
 
     loadData() {
-        this.trainingTypeCodeArray = [ "", "M", "O" ];
-        this.durationTypeArray = [ "", "H", "D", "W", "Y", "M" ];
-        this.requiredArray = [ "", "T", "F" ];
-        this.frequencyTypeArray = [ "", "D", "W", "M", "Y" ];
+        this.trainingTypeCodeArray = [ {
+            "id":   '',
+            "name": ''
+        }, {
+            "id":   'M',
+            "name": this.vari[0].MANDATORY
+        }, {
+            "id":   'O',
+            "name": this.vari[0].OPTIONAL
+        } ];
+
+        this.durationTypeArray = [ {
+            "id":   '',
+            "name": ''
+        }, {
+            "id":   'H',
+            "name": this.vari[0].HOURS
+        }, {
+            "id":   'D',
+            "name": this.vari[0].DAYS
+        }, {
+            "id":   'W',
+            "name": this.vari[0].WEEKS
+        }, {
+            "id":   'M',
+            "name": this.vari[0].MONTHS
+        }, {
+            "id":   'Y',
+            "name": this.vari[0].YEARS
+        } ];
+
+        this.requiredArray = [ {
+            "id":   '',
+            "name": ''
+        }, {
+            "id":   'T',
+            "name": this.vari[0].TRUE
+        }, {
+            "id":   'F',
+            "name": this.vari[0].FALSE
+        } ];
+
+        this.frequencyTypeArray = [ {
+            "id":   '',
+            "name": ''
+        }, {
+            "id":   'D',
+            "name": this.vari[0].DAYS
+        }, {
+            "id":   'W',
+            "name": this.vari[0].WEEKS
+        }, {
+            "id":   'M',
+            "name": this.vari[0].MONTHS
+        }, {
+            "id":   'Y',
+            "name": this.vari[0].YEARS
+        } ];
+
         if (this.domain.selectedListRow) {
             this.dateModified = this.domain.selectedListRow.dateModified ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.dateModified) : null;
         }
@@ -217,7 +272,6 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
             if ( e.dataField == 'appProcedure' ) {
-                e.editorElement.addClass( "uppercase" );
                 e.editorOptions.maxLength = 40;
                 self.columnValueChangedForApplicableProc(e, "appProcedure");
             }

@@ -1,4 +1,4 @@
-// LINT_TAG FB773CFB74D224470C922918D1EE54E8E2662ABCF5BD1AC5E94E98BE38BB37FB
+// LINT_TAG E260D2CC50D03835FA313E4C03631A490A90598F9C17EEC21CCF2C7F601A8546
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -173,14 +173,14 @@ class dmProcessController extends ComponentController {
         this.isObsoleteFlag = true;
         this.messageDialogBoxService.show("MARK_DOC_OBSOLETE_YES_NO", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.lockDm(this.domain.dmData.dmRecord.dmsn).then( () => {
+                this.lockDm(this.domain.dmData.dmRecord.dmsn).then(data => {
                     if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn && !this.domain.lockedByOther) {
                         if (this.domain.dmData.dmType.promptForCommentsStatus === "T") {
                             angular.element('#obsoleteCommentsModal').modal('show');
                         } else {
                             this.setDmObosolete("");
                         }
-                    } else {
+                    } else if (data.isLocked && data.lockedBy != this.userData.loginId) {
                         this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 });
@@ -650,8 +650,11 @@ class dmProcessController extends ComponentController {
                             for (var i = 0; i < data.data.documentList.length; i++) {
                                 this.domain.dmResults.push(data.data.documentList[i]);
                             }
-                            this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
-                            this.domain.selectedListRow = this.domain.dmResults[this.domain.currentDmRecordIndex];
+                            for (let i = 0; i < data.data.documentList.length; i++) {
+                                this.domain.getCurrentGridResults().push(data.data.documentList[i]);
+                            }
+                            this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
+                            this.domain.selectedListRow = this.domain.getCurrentGridResults()[this.domain.currentDmRecordIndex];
                             this.domain.dmData.dmRecord = this.domain.selectedListRow;
                             this.domain.dmData.keyword = [];
                             this.domain.createNewDisable = false;
@@ -706,7 +709,8 @@ class dmProcessController extends ComponentController {
                         } else if (data.data.dmDocument) {
                             if (!this.domain.dmData.dmRecord.dmsn) {
                                 this.domain.dmResults.push(data.data.dmDocument);
-                                this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
+                                this.domain.getCurrentGridResults().push(data.data.dmDocument);
+                                this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
                                 this.domain.selectedListRow = data.data.dmDocument;
                             }
                             this.domain.dmData.dmRecord = data.data.dmDocument;
@@ -1113,6 +1117,8 @@ class dmProcessController extends ComponentController {
             disable = true;
         } else if (this.domain.sName.indexOf('.dmlist') > -1) {
             disable = true;
+        } else if (this.$state.current.name.includes("dmreleaseddocument")) {
+            disable = true;
         } else if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess())  {
             if (this.domain.dmData.dmRecord.dmStatus == "WE") {
                 if (!this.$state.current.name.includes("dmevaluation") || this.domain.dmData.dmRecord.dateCheckedout) { //Disable process when document is checked out
@@ -1145,7 +1151,9 @@ class dmProcessController extends ComponentController {
 
     updateDisable() {
         let disable = false;
-        if (this.domain.lockedByOther) {
+        if (this.$state.current.name.includes("dmreleaseddocument")) {
+            disable = true;
+        } else if (this.domain.lockedByOther) {
             disable = true;
         } else if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.saveDataDisable && !this.domain.screenViewOnly && this.hasTypeEditAccess()) {
             if (!this.$state.current.name.includes("dmrelease")) {
@@ -1181,7 +1189,7 @@ class dmProcessController extends ComponentController {
     }
 
     allowNext () {
-        return ( this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex < ( this.domain.dmResults.length - 1 ) );
+        return ( this.domain.dmResults && this.domain.saveDataDisable && this.domain.currentDmRecordIndex < ( this.domain.getCurrentGridResults().length - 1 ) );
     }
 
     prevRecord () {
@@ -1206,7 +1214,7 @@ class dmProcessController extends ComponentController {
 
     selectDMGridRow ( index ) {
         this.domain.currentDmRecordIndex = index;
-        this.listGridSelect(this.domain.dmResults[this.domain.currentDmRecordIndex], false);
+        this.listGridSelect(this.domain.getCurrentGridResults()[this.domain.currentDmRecordIndex], false, true);
     }
 
     listGridSelect(rowData, nav, override, ignoreRowDataUse = false) {
@@ -1215,10 +1223,11 @@ class dmProcessController extends ComponentController {
         // let promise = defer.promise();
         if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmsn != this.domain.dmData.dmRecord.dmsn || override)) {
             this.unlockDm();
-            self = this;
+            let self = this;
             if (!ignoreRowDataUse) {
-                this.domain.currentDmRecordIndex = this.domain.dmResults.indexOf(rowData);
-                this.domain.selectedListRow = this.domain.dmResults[this.domain.currentDmRecordIndex];
+                if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
+                    this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().indexOf(rowData);
+                }
                 self.domain.setSelectedListRow(rowData);
             }
             self.domain.clearDmData();
@@ -1310,28 +1319,46 @@ class dmProcessController extends ComponentController {
             };
             $log.info('params: ' + params);
             this.dataService.unlockDocument(params, cleanup, hideLoadPanel);
-            this.domain.lockedDmsn = 0;
+            this.updateLockStatus(0, false);
         }
     }
 
     lockDm(lockSn) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       lockSn,
-            "moduleCode":   "DM"
-        };
-        return this.dataService.lockRecord(params).then( result => {
-            if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                this.domain.lockedByOther = false;
-                this.domain.lockedDmsn = lockSn;
-            } else {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                this.domain.lockedByOther = true;
-                this.domain.lockedDmsn = 0;
-            }
-        });
+        if (lockSn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       lockSn,
+                "moduleCode":   "DM"
+            };
+            return this.dataService.lockRecord(params).then( result => {
+                if (result && result.data && result.data.lockStatus) {
+                    if (result.data.lockStatus.lockedBy == this.userData.loginId) {
+                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                        if (result.data.lockStatus.lockedInOtherSession === 'T') {
+                            return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    return this.updateRecordLockWithNewSession("DM", lockSn).then(() => {
+                                        return result.data.lockStatus;
+                                    });
+                                } else {
+                                    this.updateLockStatus(0, true);
+                                }
+                                return result.data.lockStatus;
+                            });
+                        } else {
+                            this.updateLockStatus(lockSn, false);
+                        }
+                    } else {
+                        this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                        this.updateLockStatus(0, true);
+                    }
+                    return result.data.lockStatus;
+                }
+
+                return null;
+            });
+        }
     }
 
     checkRecordLockStatus(dmsn) {
@@ -1344,20 +1371,34 @@ class dmProcessController extends ComponentController {
             "moduleCode":   "DM"
         };
         return this.dataService.recordLockStatus(params).then( result => {
-            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = true;
-                this.domain.lockedDmsn = 0;
-            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
-                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
-                this.domain.lockedByOther = false;
-                this.domain.lockedDmsn = dmsn;
-            } else {
-                this.domain.recordLockStatusMessage = '';
-                this.domain.lockedByOther = false;
-                this.domain.lockedDmsn = 0;
+            if (result && result.data) {
+                if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    this.updateLockStatus(0, true);
+                } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                    this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                    if (result.data.lockedInOtherSession === 'T') {
+                        return this.messageDialogBoxService.show("LOCKED_BY_SAME_USER_IN_OTHER_SESSION_DO_YOU_WANT_TO_CONTINUE", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                return this.updateRecordLockWithNewSession("DM", dmsn).then(() => {
+                                    return result.data;
+                                });
+                            } else {
+                                this.updateLockStatus(0, true);
+                            }
+                            return result.data;
+                        });
+                    } else {
+                        this.updateLockStatus(dmsn, false);
+                    }
+                } else {
+                    this.domain.recordLockStatusMessage = '';
+                    this.updateLockStatus(0, false);
+                }
+                return result.data;
             }
-            return result.data;
+
+            return null;
         });
     }
 
@@ -1372,6 +1413,21 @@ class dmProcessController extends ComponentController {
             this.domain.recordLockStatusMessage = angular.copy(message);
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        } else if (data.isLocked && data.lockedBy == this.userData.loginId) {
+            this.handleRecordLockForSameUserOnNotificationArrived(data, "DM", {
+                "showPromptIfLockedInOtherSession": true,
+                "messageDialogBoxService":          this.messageDialogBoxService,
+                "handleLockInSameSession":          () => {
+                    this.updateLockStatus(data.lockSn, false);
+                },
+                "handleLockInOtherSession": () => {
+                    this.domain.screenViewOnly = true;
+                    this.screenIsViewOnly = true;
+                    this.setScreenViewOnly(true);
+                    this.updateLockStatus(0, true);
+                },
+                "onClickOkInPrompt": () => this.resetEditFlags()
             });
         }
     }
@@ -1398,6 +1454,9 @@ class dmProcessController extends ComponentController {
             return true;
         }
         if (!this.domain.dmData.dmType || !this.hasTypeEditAccess()) {
+            return true;
+        }
+        if (this.$state.current.name.includes("dmreleaseddocument")) {
             return true;
         }
         //reverse document from status other (WR & WA)
@@ -1439,7 +1498,7 @@ class dmProcessController extends ComponentController {
     }
 
     toggleReverseDm() {
-        this.lockDm(this.domain.dmData.dmRecord.dmsn).then( () => {
+        this.lockDm(this.domain.dmData.dmRecord.dmsn).then(data => {
             if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
                 this.warningMessage = "";
                 if (this.domain.dmData.dmType.promptForCommentsReverse === "T") {
@@ -1469,7 +1528,7 @@ class dmProcessController extends ComponentController {
                             }
                         });
                 }
-            } else {
+            } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -1507,7 +1566,11 @@ class dmProcessController extends ComponentController {
             "parentVal":      parentVal
         };
         if (this.pwAdmin.alwRvrsRvsOther == "T" && this.domain.dmData.dmType.alwRvrsFromObs === "T" && this.domain.dmData.dmRecord.dmStatus === "OBS") {
-            params.toState = "WE";
+            if (this.domain.dmData.dmType.resetObsStatusToWe == 'T' || !this.domain.dmData.dmRecord.dateReleased) {
+                params.toState = "WE";
+            } else {
+                params.toState = "REL";
+            }
         } else {
             if (this.$state.current.name.includes("dmevaluation")) {
                 params.toState = "WE";
@@ -1571,6 +1634,9 @@ class dmProcessController extends ComponentController {
         if (this.domain.sName.indexOf('.dmlist') > -1) {
             return true;
         }
+        if (this.$state.current.name.includes("dmreleaseddocument")) {
+            return true;
+        }
         if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly) {
             return true;
         }
@@ -1585,14 +1651,14 @@ class dmProcessController extends ComponentController {
     }
 
     toggleReassign() {
-        this.lockDm(this.domain.dmData.dmRecord.dmsn).then( () => {
+        this.lockDm(this.domain.dmData.dmRecord.dmsn).then(data => {
             if (this.domain.lockedDmsn == this.domain.dmData.dmRecord.dmsn) {
                 this.documentReassignCommentModel = "";
                 this.errorMessageShow = false;
                 this.reassign = {};
                 this.promptForCommentsReassign = this.domain.dmData.dmType.promptForCommentsReassign === "T" ? true : false;
                 angular.element("#reassignCommentsModal").modal("show");
-            } else {
+            } else if (this.objectIsEmpty(data) || (data.isLocked && data.lockedBy != this.userData.loginId)) {
                 this.messageDialogBoxService.show("UNABLE_TO_GET_LOCK", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         });
@@ -1628,6 +1694,8 @@ class dmProcessController extends ComponentController {
     }
 
     cancelReassignClick() {
+        this.showHideLoginIdWarning(true, false);
+        this.showHideLoginIdWarning(false, false);
         this.unlockDm();
     }
 
@@ -1671,9 +1739,13 @@ class dmProcessController extends ComponentController {
         if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly || !this.hasTypeEditAccess()) {
             return true;
         }
+        if (this.$state.current.name.includes("dmreleaseddocument")) {
+            return true;
+        }
         if (this.pwAdmin.allowSubscribeOwnLogin === "T" || this.pwAdmin.allowSubscribeAllLogin === "T") {
             return false;
         }
+
         return true;
     }
 
@@ -1990,6 +2062,10 @@ class dmProcessController extends ComponentController {
         this.unlockDm();
     }
 
+    resetEditFlags() {
+        this.domain.saveDataDisable = true;
+    }
+
     drilldownAssignedTo() {
         if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.whoResp) {
             this.domain.findFormLoaded.tipinfodrilldownform = true;
@@ -2089,6 +2165,83 @@ class dmProcessController extends ComponentController {
     showUploadErrorMessage(errorUploadingFiles) {
         let message = this.getVariMessage("ERROR_UPLOADING_FILES");
         this.showWarningMessage(message);
+    }
+
+    updateLockStatus(lockSn, lockByOther) {
+        this.domain.lockedDmsn = lockSn;
+        this.domain.lockedByOther = lockByOther;
+    }
+
+    updateRecordLockWithNewSession(moduleCode, lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   moduleCode
+        };
+
+        return this.dataService.updateRecordLockWithNewSession(params).then(data => {
+            if (data && data.data) {
+                if (data.data.message) {
+                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (data.data.recordLock) {
+                    this.updateLockStatus(data.data.recordLock.lockSn, false);
+                }
+            }
+        });
+    }
+
+    validateAssignee(isFromEmail) {
+        let params = {
+            "loginId": isFromEmail ? this.reassign.emailId :  this.reassign.loginId,
+        };
+
+        if (!this.isSingleCase(params.loginId)) {
+            this.showHideLoginIdWarning(isFromEmail, true);
+        } else {
+            this.dataService.validateAssignToData(params, true).then(data => {
+                if (data.data.message) {
+                    this.showHideLoginIdWarning(isFromEmail, true);
+                } else {
+                    this.showHideLoginIdWarning(isFromEmail, false);
+                }
+            });
+        }
+    }
+
+    isSingleCase(value) {
+        if (value == value.toUpperCase()) {
+            return true;
+        } else if (value == value.toLowerCase()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    showHideLoginIdWarning(isFromEmail, show) {
+        if (show) {
+            if (isFromEmail) {
+                $("#reassignLoginIdEmail").css("border-color", "red");
+                this.errorShowForEmail = true;
+            } else {
+                $("#reassignLoginId").css("border-color", "red");
+                this.errorShow = true;
+            }
+        } else {
+            if (isFromEmail) {
+                $("#reassignLoginIdEmail").css("border-color", "");
+                this.errorShowForEmail = false;
+            } else {
+                $("#reassignLoginId").css("border-color", "");
+                this.errorShow = false;
+            }
+        }
+    }
+
+    reassignModalOkDisabled() {
+        return this.isNullOrEmpty(this.reassign.loginId) ||  this.errorShow ||  this.errorShowForEmail;
     }
 }
 

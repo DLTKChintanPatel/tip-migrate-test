@@ -432,6 +432,28 @@
                         </tipgrid>
                     </div>
                 </div>
+                <div class="row">
+                    <div class="col-md-6 col-lg-6">
+                        <label>{{vm.vari[0].EMAIL_NOTIFICATION_OPTION}}</label>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.emailOnAlertHighCheckBoxValue" 
+                                ng-change="vm.emailCheckboxChanged()"/>
+                        <label style="margin-left:5px;">{{vm.vari[0].HIGH_ALERT}}</label>
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.emailOnAlertLowCheckBoxValue" 
+                                ng-change="vm.emailCheckboxChanged()"/>
+                        <label style="margin-left:5px;">{{vm.vari[0].LOW_ALERT}}</label>
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.noEmailCheckBoxValue"
+                                ng-disabled = "vm.emailOnAlertHighCheckBoxValue == 'T' || vm.emailOnAlertLowCheckBoxValue == 'T'"/>
+                        <label style="margin-left:5px;">{{vm.vari[0].NO_EMAIL}}</label>
+                    </div>
+                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-disabled="vm.selectDashboardConfigModalOkDisabled()" 

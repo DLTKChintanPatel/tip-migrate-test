@@ -1,4 +1,4 @@
-// LINT_TAG 6E49B2C941F7F9FA1BEC4B0193569A941EFBCACC8C5FAAE6A49CCD36F960A3FA
+// LINT_TAG CF64EE4F9C611679A5567BB72579BE7D4DD23DC07FFD47FFA8B3A7C197FAE407
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -121,15 +121,19 @@ class dmReleaseController extends dmProcessController {
         if (this.domain.dmData.dmRecord.dmsn > 0) {
             //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
             this.checkRecordLockStatus(this.domain.dmData.dmRecord.dmsn).then( data => {
-                if (data.message) {
-                    this.warningMessage = this.getVariMessage(data.message);
-                    angular.element('#warningMessNcDiscrep').modal('show');
-                } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                    this.warningMessage = this.generateRecordLockInfoMessage(data);
-                    angular.element('#warningMessNcDiscrep').modal('show');
-                    this.setScreenViewOnly();
-                } else {
-                    this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
+                if (!this.objectIsEmpty(data)) {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMessNcDiscrep').modal('show');
+                    } else if ( data.isLocked && this.domain.lockedByOther) {
+                        this.setScreenViewOnly();
+                        if (data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessNcDiscrep').modal('show');
+                        }
+                    } else {
+                        this.subscribeRecordLockUpdate(this.domain.dmData.dmRecord);
+                    }
                 }
             });
         }
@@ -649,7 +653,8 @@ class dmReleaseController extends dmProcessController {
             } else if (data.data.dmDocument) {
                 if (!this.domain.dmData.dmRecord.dmsn) {
                     this.domain.dmResults.push(data.data.dmDocument);
-                    this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
+                    this.domain.getCurrentGridResults().push(data.data.dmDocument);
+                    this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
                     this.domain.selectedListRow = data.data.dmDocument;
                 }
                 this.domain.dmData.dmRecord = lodash.merge(this.domain.dmData.dmRecord,

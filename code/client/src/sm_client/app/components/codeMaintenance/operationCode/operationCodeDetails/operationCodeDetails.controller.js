@@ -1,4 +1,4 @@
-// LINT_TAG FC7B435B0C9A5AAD77552FB1EB720C8A5E320A655203B712DFDD9BC6B441ADBA
+// LINT_TAG CC44930ED05C184BAC0DCB341361B1733A6F4F841726458461638B84CA2F9CA8
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -162,6 +162,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                     this.messageDialogBoxService.show(this.vari[0][message] ? this.vari[0][message] : message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (data.data.elements && data.data.elements.length > 0) {
                     this.customDataCapture = data.data.elements;
+                    this.operationRecord.allowGroupOpCompletion = "F";
                 }
             });
         }
@@ -248,7 +249,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord) ? this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType : "";
 
-        this.operationRecord.allowBatchOpCompletion = "F";
+        this.operationRecord.allowGroupOpCompletion = "F";
 
         this.dateModified = "";
 
@@ -384,7 +385,11 @@ class OperationCodeDetailsController extends OperationCodeController {
 
     requiredToolChanged (triggerDataModified = true) {
         if ( this.operationRecord.reqToolUsage == "T" ) {
-            this.operationRecord.minToolsRequired = 1;
+            if (this.domain.currentSelectedOperationRecord && this.domain.currentSelectedOperationRecord.minToolsRequired) {
+                this.operationRecord.minToolsRequired = this.domain.currentSelectedOperationRecord.minToolsRequired;
+            } else {
+                this.operationRecord.minToolsRequired = 1;
+            }
             this.isToolNumberDisable = false;
             this.toolNumberBtnDisable.add = false;
             this.toolNumberBtnDisable.delete = false;
@@ -546,11 +551,13 @@ class OperationCodeDetailsController extends OperationCodeController {
             this.operationRecord.opControlInspection = "F";
             this.operationRecord.opControlOsp = "F";
             this.operationRecord.opControlManufacturing = "T";
+            this.operationRecord.allowGroupOpCompletion = "F";
         } else if ( this.operationRecord.launchExternalType != 'N' ) {
             this.operationRecord.reqSfeWitness == 'N';
             if (this.operationRecord.launchExternalType == 'S' || this.operationRecord.launchExternalType == 'I') {
                 this.operationRecord.opControlInspection = "T";
             }
+            this.operationRecord.allowGroupOpCompletion = "F";
         } else {
             this.operationRecord.opControlManufacturing = "T";
             this.operationRecord.opControlInspection = "F";
@@ -798,13 +805,13 @@ class OperationCodeDetailsController extends OperationCodeController {
         }
     }
 
-    disableBatchOpCompletion() {
+    disableGroupOpCompletion() {
         return this.screenIsViewOnly || this.operationRecord.launchExternalType != 'N'
         || (this.customDataCapture && this.customDataCapture.length > 0 && !this.isNew);
     }
 
-    allowBatchOpCompToggled() {
-        if (this.operationRecord.allowBatchOpCompletion === 'T') {
+    allowGroupOpCompToggled() {
+        if (this.operationRecord.allowGroupOpCompletion === 'T') {
             this.operationRecord.reqSfeWitness = 'N';
         }
     }

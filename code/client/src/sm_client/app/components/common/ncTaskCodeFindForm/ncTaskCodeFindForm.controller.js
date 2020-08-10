@@ -1,4 +1,4 @@
-// LINT_TAG 48E0BACAC21EB88B508926394EC8EE196930D5B5FD149CA62DBA5AA0B724BB6
+// LINT_TAG 72401A631CBE28E5F3DB60FBA3333D933A402699A983A76FE45C58733BC0B125
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -46,6 +46,13 @@ class NcTaskCodeFindFormController {
     }
 
     initialize() {
+        $('#taskCodeQuery').find('.modal-content').resizable();
+        $('#taskCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
+        $('#taskCodeQuery').on('show.bs.modal', function () {
+            $(this).find('.modal-body').css({
+                'max-height': '100%'
+            });
+        });
         this.taskCodeListGridConfig = this.getTaskCodeListGridConfig();
         this.taskCodeListGridData = [];
         this.findForm = {};

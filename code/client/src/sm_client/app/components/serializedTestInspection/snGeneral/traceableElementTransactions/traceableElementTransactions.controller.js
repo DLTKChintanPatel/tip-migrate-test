@@ -1,4 +1,4 @@
-// LINT_TAG 6880171AD5FE9B6802FF687F128DA81FB59ED86961899E3378C4AB9438BA29A1
+// LINT_TAG F1E3EA88500F17CFDF7380CBB3C8559967456485536D40B535AADD7D842A27F5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -197,7 +197,7 @@ class TraceableElementTransactionsController extends ComponentController {
 
     isTraceElemTransactionsViewOnly() {
         let isViewOnly = false;
-        if (this.domain.accessType != 'E' || !this.domain.selectedGridRow || this.domain.selectedGridRow.rstatus != 'A' || this.domain.selectedGridRow.businessUnit != this.userData.businessUnit) {
+        if ((this.domain.accessType != null && this.domain.accessType != 'E') || !this.domain.selectedGridRow || this.domain.selectedGridRow.rstatus != 'A' || this.domain.selectedGridRow.businessUnit != this.userData.businessUnit) {
             isViewOnly = true;
         }
         return isViewOnly;
@@ -271,7 +271,7 @@ class TraceableElementTransactionsController extends ComponentController {
         this.domain.selectedGridRow.designate = "";
         this.domain.selectedGridRow.operresp = "";
         this.domain.selectedGridRow.genNcNumber = "";
-        this.domain.selectedGridRow.transHistMtsn = 0;  
+        this.domain.selectedGridRow.transHistMtsn = 0;
         this.domain.selectedGridRow.attachmentGrp = 0;
         this.domain.selectedGridRow.uidConfirmed = "F";
         this.domain.selectedGridRow.whoUidConfirmed = "";
@@ -283,7 +283,7 @@ class TraceableElementTransactionsController extends ComponentController {
         this.domain.selectedGridRow.isCommentRevised = "F";
         this.domain.selectedGridRow.isAttachmentRevised = "F";
         this.domain.selectedGridRow.fromHost = "F";
-        this.domain.selectedGridRow.reworkStep = "F"
+        this.domain.selectedGridRow.reworkStep = "F";
         // this.domain.selectedGridRow.isCustSnTextRevised = "F";
         this.$state.go( "app.traceableelementtransactions.traceableelementtransactionsformview", {},  { "reload": 'app.traceableelementtransactions.traceableelementtransactionsformview' } );
         this.domain.dataChanged = true;
@@ -299,7 +299,7 @@ class TraceableElementTransactionsController extends ComponentController {
                 "businessUnit":      this.domain.selectedGridRow.businessUnit,
                 "isReactivating":    isReactivating ? true : false,
                 "isUpdating":        !isDeleting && this.domain.selectedGridRow.snTransHistPk > 0 ? true : false,
-                "isCreating":          ( this.domain.selectedGridRow.snTransHistPk != 0 && this.domain.selectedGridRow.snTransHistPk > 0 ) ? false : true,
+                "isCreating":        ( this.domain.selectedGridRow.snTransHistPk != 0 && this.domain.selectedGridRow.snTransHistPk > 0 ) ? false : true,
                 "isDeleting":        isDeleting ? true : false,
             };
             // if((params.isUpdating) && !this.validateData()){

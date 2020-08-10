@@ -1,4 +1,4 @@
-// LINT_TAG 725C7448E008B363576B56F24C0B865FB517BC95F31E35A6710DC163DD94F123
+// LINT_TAG 5F32BA39E7F9DBC32BA272477817771C8AD7EBCA433D033D38C98614B3971A00
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelationController from '../processToCommonRelation.controller';
@@ -360,7 +360,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
     getGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.processToCommonCriteriaService.getCriteriaGridColumns( this.vari[0], this.$scope, this.$compile );
+        gridConfig.columns = this.processToCommonCriteriaService.getCriteriaGridColumns(this.vari[0], this.relationIsScreenReadOnly);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {

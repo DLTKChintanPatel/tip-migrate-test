@@ -1,4 +1,4 @@
-// LINT_TAG 325F1F209F0C119577766ABDE2450EC7296E3D979CA5507B463319154E079678
+// LINT_TAG 89C401A878CE5936930D61653FF22ACA1F73A5C9ECF06B87DD89376496383AA9
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -149,7 +149,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         });
 
         var displayAdminPane = false;
-        this.handleAdminUIPaneOpenClose("ChIdentificationParentId", displayAdminPane);
+        this.handleAdminUIPaneOpenClose("CHIdentificationParentId", displayAdminPane);
     }
 
     activate() {
@@ -938,8 +938,10 @@ class ChIdentificationController extends ComplaintHandlingController {
 
     traceBySerialOk() {
         // validation
-        this.domain.isChUpdating = true;
-        this.isChUpdating = true;
+        if (!this.disSerial) {
+            this.domain.isChUpdating = true;
+            this.isChUpdating = true;
+        }
         $log.info('traceBySerialOk');
         if (this.validateTraceBySerial()) {
             angular.element('#traceBySerial').modal('hide');
@@ -1187,15 +1189,19 @@ class ChIdentificationController extends ComplaintHandlingController {
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
                     this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
-                        if (data.message) {
-                            this.warningMessage = this.getVariMessage(data.message);
-                            angular.element('#warningMessChIdent').modal('show');
-                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
-                            this.warningMessage = this.generateRecordLockInfoMessage(data);
-                            angular.element('#warningMessChIdent').modal('show');
-                            this.setScreenViewOnly();
-                        } else {
-                            this.subscribeRecordLockUpdate(this.chRecord);
+                        if (!this.objectIsEmpty(data)) {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessChIdent').modal('show');
+                            } else if ( data.isLocked && this.domain.lockedByOther) {
+                                this.setScreenViewOnly();
+                                if (data.lockedBy != this.userData.loginId) {
+                                    this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                    angular.element('#warningMessChIdent').modal('show');
+                                }
+                            } else {
+                                this.subscribeRecordLockUpdate(this.chRecord);
+                            }
                         }
                     });
                 }
@@ -2078,6 +2084,19 @@ class ChIdentificationController extends ComplaintHandlingController {
         }
         this.formatDate();
         this.loadUILayout();
+        this.serialTracebility();
+    }
+
+    serialTracebility() {
+        if (this.domain && this.domain.chData && this.domain.chData.chRecord && this.domain.chData.chRecord.chStatus == "NEW") {
+            if (this.domain.chData.chRecord.chSerials == "T") {
+                this.disSerial = false;
+            } else {
+                this.disSerial = true;
+            }
+        } else {
+            this.disSerial = true;
+        }
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -2575,12 +2594,12 @@ class ChIdentificationController extends ComplaintHandlingController {
             "businessUnit":   this.userData.businessUnit
         };
         this.chIdentificationService.getCustomerData(params1).then(data1 => {
-            if (data1.data.message) {
-                this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
+            if (data1.message) {
+                this.warningMessage = this.vari[0][data1.message] ? this.vari[0][data1.message] : data1.message;
                 angular.element('#warningMessChIdent').modal('show');
             } else {
-                let customer = data1.data.customer ? data1.data.customer : {};
-                let customerSite = data1.data.customerSite ? data1.data.customerSite : {};
+                let customer = data1.customer ? data1.customer : {};
+                let customerSite = data1.customerSite ? data1.customerSite : {};
                 this.updateCustomerInfo(customer, customerSite);
             }
         });

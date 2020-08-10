@@ -1,5 +1,5 @@
-// LINT_TAG BBF76A8837DB76A7BA94538CE2863EF4885C73E5E5D81ED11199AC1034A8CD60
-﻿'use strict';
+// LINT_TAG 1C4B35C352FFEA60BDBA6AABCC9C85043EFAA42D4CC83D3C228381CDE514F2D8
+'use strict';
 import $log from 'hlog';
 
 const HTTP = new WeakMap();
@@ -16,7 +16,7 @@ class DataService {
         this.languageObject = null;
         this.MRU;
     }
-   
+
     isUndefinedOrNull(obj) {
         return !angular.isDefined(obj) || obj === null;
     }
@@ -32,92 +32,83 @@ class DataService {
         return USER.get(this);
     }
 
-    getLanguageListFromServer(){
-        return this.doPut('getLanguages',{});
+    getLanguageListFromServer() {
+        return this.doPut('getLanguages', {});
     }
 
-    updateLanguagePreferenceToDB(language){
-
-        this.MRU.language = language
-        let a= JSON.stringify(this.MRU);
-        let MRUObj = {loginId:this.getUser().getUserData().loginId,language: a};
-        return this.doPut('updateLanguagePreferance',MRUObj);
+    updateLanguagePreferenceToDB(language) {
+        this.MRU.language = language;
+        let a = JSON.stringify(this.MRU);
+        let MRUObj = { "loginId": this.getUser().getUserData().loginId, "language": a };
+        return this.doPut('updateLanguagePreferance', MRUObj);
     }
 
-    getLanguagePreferenceFromDB(loginIdObj){
+    getLanguagePreferenceFromDB(loginIdObj) {
         return this.doPut('getLanguagePreferance', loginIdObj, true);
     }
 
-
-    setLanguage(lang){
+    setLanguage(lang) {
         // alert("ds  "+lang);
         this.languageObject = lang;
     }
-    returnLanguage(){
-        return this.languageObject;    
+    returnLanguage() {
+        return this.languageObject;
     }
-    getLanguage(language){
+    getLanguage(language) {
         return this.doPut('iframe/getLangProps', language, true);
     }
 
-    setMRUToDataService(mruData){
-        this.MRU = mruData; 
+    setMRUToDataService(mruData) {
+        this.MRU = mruData;
     }
 
-    setMRU(mruType,mruInfo){
+    setMRU(mruType, mruInfo) {
         console.log("SETTTTT");
-        console.log("mruData2: ",this.MRU);
-        if(mruType == "workorder"){
-            if(this.MRU.workorder.length < 8)
-            {
-                if(!(this.MRU.workorder.includes(mruInfo))){
-                    this.MRU.workorder.unshift(mruInfo)
+        console.log("mruData2: ", this.MRU);
+        if (mruType == "workorder") {
+            if (this.MRU.workorder.length < 8) {
+                if (!(this.MRU.workorder.includes(mruInfo))) {
+                    this.MRU.workorder.unshift(mruInfo);
                 }
-                
-            }
-            else
-            {   
-                if(!(this.MRU.workorder.includes(mruInfo))){
+            } else {
+                if (!(this.MRU.workorder.includes(mruInfo))) {
                     this.MRU.workorder.unshift(mruInfo);
                     this.MRU.workorder.pop();
                 }
             }
-         }
+        }
     }
 
     getMRU() {
         return this.MRU;
     }
 
-     setMRUToDb(){
+    setMRUToDb() {
         var abs = JSON.stringify(this.MRU);
-        let a={loginId: this.getUser().getUserData().loginId,
-            lData: abs
+        let a = { "loginId": this.getUser().getUserData().loginId,
+            "lData":   abs
         };
-        return this.doPut('setMRUList',a);
+        return this.doPut('setMRUList', a);
     }
 
-    getMRUfromDb(loginId){
-        
-        return this.doPut('getMRUList',{"loginId": "admin"});
+    getMRUfromDb(loginId) {
+        return this.doPut('getMRUList', { "loginId": "admin" });
     }
 
-
-    changePassword(userInfo){
-        
-        return this.doPut('changePassword',userInfo);
+    changePassword(userInfo) {
+        return this.doPut('changePassword', userInfo);
     }
 
-    getBUObject(businessUnit){
-        return this.doPut("getBUObj",businessUnit);
+    getBUObject(businessUnit) {
+        return this.doPut("getBUObj", businessUnit);
     }
 
-    getBUList(loginId){
-        return this.doPut('changeBU',loginId);    
+    getBUList(loginId) {
+        return this.doPut('changeBU', loginId);
     }
 
-    setDefaultBusinessUnit(BUInfo){
-        return this.doPut('setDefaultBU',BUInfo);
+    setDefaultBusinessUnit(BUInfo) {
+        return this.doPut('setDefaultBU', BUInfo);
     }
 
     updateRequests(hideLoadPanel) {
@@ -132,56 +123,56 @@ class DataService {
             if (this.xhr < 0)
                 this.xhr = 0;
             if (this.xhr == 0) {
-                $("#myLoadPanel").dxLoadPanel("instance").hide();                
+                $("#myLoadPanel").dxLoadPanel("instance").hide();
             }
-        }                    
+        }
     }
     //Make the put a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
     doSyncPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
-        $log.info('DataService::doSyncPut Url and parameters: ', [url, queryData]);
+        $log.info('DataService::doSyncPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
 
         $.ajax({
-            type: 'PUT',
-            async: false,
-            url: url,
-            dataType: 'json',
-            headers: { 
-                'Accept': 'application/json',
-                'Content-Type': 'application/json' 
-            },            
-            data: queryJson,
-            success: () => {
-                this.updateReponses(hideLoadPanel);
-                //return data;                                        
+            "type":     'PUT',
+            "async":    false,
+            "url":      url,
+            "dataType": 'json',
+            "headers":  {
+                'Accept':       'application/json',
+                'Content-Type': 'application/json'
             },
-            error: (xhr, status, error) => {
+            "data":    queryJson,
+            "success": () => {
+                this.updateReponses(hideLoadPanel);
+                //return data;
+            },
+            "error": (xhr, status, error) => {
                 $log.error('Server Request Error: ', error);
-                this.updateReponses(hideLoadPanel);  
-                return error;              
+                this.updateReponses(hideLoadPanel);
+                return error;
             }
         });
     }
-    
+
     doPut(api, queryData, hideLoadPanel) {
         const url = this.API_BASE_URL + api;
         const queryJson = angular.toJson(queryData);
-        $log.info('DataService::doPut Url and parameters: ', [url, queryData]);
+        $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
         return HTTP.get(this).put(url, queryJson).then(data =>{
             this.updateReponses(hideLoadPanel);
-            return data;                        
-        }, response =>{            
+            return data;
+        }, response =>{
             $log.error('Server Request Error: ', response);
-             $log.info('response: ', response.statusText);
-             if(response.statusText == 'Unauthorized'){
-                 alert("You are not logged in. Please login!");
-                 window.location.replace("index.html");
-             }
+            $log.info('response: ', response.statusText);
+            if (response.statusText == 'Unauthorized') {
+                alert("You are not logged in. Please login!");
+                window.location.replace("index.html");
+            }
             this.updateReponses(hideLoadPanel);
-            return Q.get(this).reject(response); 
+            return Q.get(this).reject(response);
         });
     }
 
@@ -203,7 +194,7 @@ class DataService {
 
         return this.doPut('memo', memoRequestDto, true);
     }
-    
+
     //    @RequestMapping(value = "/memoAudit", method = RequestMethod.PUT)
     //public @ResponseBody MemoResponseDTO getMemoAudit(@RequestBody MemoRequestDTO req) {
     getMemoAudit(memoRequestDto) {
@@ -233,22 +224,22 @@ class DataService {
 
     getAdhocAttachment(attachmentRequest) {
         return this.doPut('getAttachment', attachmentRequest, true);
-    }    
-  
+    }
+
     //TODO lgh 2/9/2016: This should really be in an attachment service. Need to break up the attachmentBar.js into a service and have the component call into that
     copyAttachments(attachmentCopyRequestDTO) {
-        return this.doPut('copyAttachments', attachmentCopyRequestDTO);    
+        return this.doPut('copyAttachments', attachmentCopyRequestDTO);
     }
-    
+
     lockRecord(qryParms) {
-        return this.doPut('lockRecord', qryParms);         
+        return this.doPut('lockRecord', qryParms);
     }
     unLockRecord(qryParms, sync) {
         if (sync) {  //Force the call to be a synchronous call to server to workaround the page closing.  Used on onbeforeUnload event.
             return this.doSyncPut('unLockRecord', qryParms);
         } else {
             return this.doPut('unLockRecord', qryParms);
-        }                
+        }
     }
 
     //@RequestMapping(value = "/AssetManagement/getAsset", method = RequestMethod.PUT)
@@ -256,13 +247,13 @@ class DataService {
     getAsset(request) {
         return this.doPut('AssetManagement/getAsset', request);
     }
-    
+
     //@RequestMapping(value = "/AssetManagement/getLocationCodes", method = RequestMethod.PUT)
     //public LocationCodeResponseListDTO getLocationCodes(LocationCodeRequestDTO locationCodeRequest) {
     getLocationCodes(request) {
         return this.doPut('AssetManagement/getLocationCodes', request);
     }
-    
+
     //@RequestMapping(value = "/AssetManagement/updateLocations", method = RequestMethod.PUT)
     //public AssetResponseDTO updateLocations(AssetSaveRequestListDTO assetSaveRequestList) {
     updateLocations(request) {
@@ -280,19 +271,19 @@ class DataService {
     checkInAssets(request) {
         return this.doPut('AssetManagement/checkInAssets', request);
     }
-    
+
     //@RequestMapping(value = "/AssetManagement/getGtStatuses", method = RequestMethod.PUT)
     //public GtStatusResponseListDTO getGtStatuses(GtStatusRequestDTO gtStatusRequestDTO)
     getGtStatuses(request) {
         return this.doPut('AssetManagement/getGtStatuses', request);
     }
-    
+
     //@RequestMapping(value = "/AssetManagement/getGtToolCriticalities", method = RequestMethod.PUT)
     //public GtToolCriticalityResponseListDTO getGtToolCriticalities(GtToolCriticalityRequestDTO gtToolCriticalityRequestDTO)
     getGtToolCriticalities(request) {
         return this.doPut('AssetManagement/getGtToolCriticalities', request);
     }
-    
+
     //@RequestMapping(value = "/AssetManagement/getStockRoomLocations", method = RequestMethod.PUT)
     //public StockRoomLocationResponseListDTO getStockRoomLocations(StockRoomRequestDTO stockRoomLocationRequestDTO)
     getStockRoomLocations(request) {
@@ -304,7 +295,7 @@ class DataService {
     getWorkOrderOperations (request) {
         return this.doPut('AssetManagement/getWorkOrderOperations ', request);
     }
-    
+
     //@RequestMapping(value = "/AssetManagement/updateAssetsUsageWO ", method = RequestMethod.PUT)
     //public AssetResponseDTO updateAssetsUsageWO (AssetUsageSaveRequestListDTO assetSaveRequestList) {
     updateAssetsUsageWO (request) {
@@ -316,68 +307,68 @@ class DataService {
     getAssetUsageIpSns (request) {
         return this.doPut('AssetManagement/getAssetUsageIpSns', request);
     }
-    
+
     //@RequestMapping(value = "/AssetManagement/getAssetUsageIpCriteria ", method = RequestMethod.PUT)
     //public List<AssetUsageIpCriteriaResponseDTO> getAssetUsageIpCriteria(AssetUsageIpCriteriaRequestDTO assetUsageIpCriteriaRequestDTO)
     getAssetUsageIpCriteria (request) {
         return this.doPut('AssetManagement/getAssetUsageIpCriteria', request);
     }
-    
+
     //@RequestMapping(value = "/AssetManagement/updateAssetsUsageIP", method = RequestMethod.PUT)
     //public AssetResponseDTO updateAssetsUsageIP (AssetUsageSaveRequestListDTO assetSaveRequestList) {
     updateAssetsUsageIP (request) {
         return this.doPut('AssetManagement/updateAssetsUsageIP', request);
     }
 
-    handHeldUpdateLocations(request){
+    handHeldUpdateLocations(request) {
         return this.doPut('HandHeldAssetManagement/updateLocations', request);
     }
 
-    handHeldCheckOutTools(request){
+    handHeldCheckOutTools(request) {
         return this.doPut('HandHeldAssetManagement/checkOutTools', request);
     }
 
-    getHandHeldToolUsageOperation(request){
+    getHandHeldToolUsageOperation(request) {
         return this.doPut('HandHeldAssetManagement/getHandHeldToolUsageOperation', request);
     }
 
-    handHeldUpdateAssetsUsageWO(request){
+    handHeldUpdateAssetsUsageWO(request) {
         return this.doPut('HandHeldAssetManagement/handHeldToolUsageUpdateWO', request);
     }
 
-    getHandHeldToolUsageOperationAndIpSn(request){
-         return this.doPut('HandHeldAssetManagement/getHandHeldToolUsageOperationAndIpSn', request);
+    getHandHeldToolUsageOperationAndIpSn(request) {
+        return this.doPut('HandHeldAssetManagement/getHandHeldToolUsageOperationAndIpSn', request);
     }
 
-    handHeldUpdateAssetsUsageIP(request){
+    handHeldUpdateAssetsUsageIP(request) {
         return this.doPut('HandHeldAssetManagement/updateAssetsUsageIP', request);
     }
 
-    getBusinessUnitForCheckIn(request){
+    getBusinessUnitForCheckIn(request) {
         return this.doPut('HandHeldAssetManagement/getBusinessUnitForCheckIn', request);
     }
 
-    handHeldAssetCheckIn(request){
+    handHeldAssetCheckIn(request) {
         return this.doPut('HandHeldAssetManagement/checkInAssets', request);
     }
 
-    handHeldLogOut(request){
+    handHeldLogOut(request) {
         return this.doPut('HandHeldAssetManagement/logOut', request);
     }
 
-    springLogout(){
-        return this.doPut('j_spring_security_logout',{});
+    springLogout() {
+        return this.doPut('j_spring_security_logout', {});
     }
 
     getSystemProperties(qryParms) {
         return this.doPut('authorize', qryParms);
     }
-    
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
     }
 }
 
-DataService.factory.$inject = ['$q', '$http', 'restService'];
+DataService.factory.$inject = [ '$q', '$http', 'restService' ];
 export default DataService;

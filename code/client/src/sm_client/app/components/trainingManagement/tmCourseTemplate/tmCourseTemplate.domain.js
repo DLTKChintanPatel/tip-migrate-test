@@ -1,13 +1,13 @@
-// LINT_TAG D378B408AD6B21CD23A61A0B869B208AB5C4623953CEA086FDEED68428412927
+// LINT_TAG 5CB3AC235FF09DCDD788BC4793837B6C8BCCD471318AD29B4511A6F1DDDB201D
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class TmCourseTemplateDomain {
-
     constructor () {
         this.isScreenReadOnly = false;
         this.clear();
+        this.activeRecords = { "active": { 'val': true, 'display': 'ACTIVE' } };
     }
 
     clear () {
@@ -20,8 +20,7 @@ class TmCourseTemplateDomain {
         this.currentSelectedRecord = {};
         this.tmCourseTemplateListData = [];
         this.query = {};
-        this.activeRecords = true;
-        this.durationTypeList = ['H', 'D', 'W', 'M', 'Y'];
+        this.durationTypeList = [ 'H', 'D', 'W', 'M', 'Y' ];
     }
 
     clearFlags() {

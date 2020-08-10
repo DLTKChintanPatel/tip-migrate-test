@@ -1,4 +1,4 @@
-// LINT_TAG A9B09FE685CBF974B335C27C86D3EE8FC486374C8BAE890C88123BBE25A05CFE
+// LINT_TAG B75716D968F6256B34D310C095235ADA6F687B46A2DF84A2BB4A3F27168ADF2E
 'use strict';
 import Enums from "../../../common/enums";
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -19,19 +19,21 @@ class MassUpdateRouteController {
         this.specificInstruction = {};
     }
 
-    getSpecificInstructions() {
-        let request = {
-            "operationCode": this.currentStep.operationCode,
-            "partNumber":    this.currentRouteCode.partNumber,
-            "partRevision":  this.currentRouteCode.partRevision,
-            "workOrder":     this.currentStep.workOrder,
-            "stepOrder":     this.currentStep.stepOrder,
-            "subStepOrder":  this.currentStep.stepOrderSub,
-            "routeCode":     this.currentRouteCode.routeCode,
-            "routeNumber":   this.currentRouteCode.routeNumber,
-            "businessUnit":  this.userData.businessUnit
-        };
-        let stepOrder = this.currentStep.stepOrder;
+    getSpecificInstructions( request, initializing) {
+        if (!request) {
+            request = {
+                "operationCode": this.currentStep.operationCode,
+                "partNumber":    this.currentRouteCode.partNumber,
+                "partRevision":  this.currentRouteCode.partRevision,
+                "workOrder":     this.currentStep.workOrder,
+                "stepOrder":     this.currentStep.stepOrder,
+                "subStepOrder":  this.currentStep.stepOrderSub,
+                "routeCode":     this.currentRouteCode.routeCode,
+                "routeNumber":   this.currentRouteCode.routeNumber,
+                "businessUnit":  this.userData.businessUnit
+            };
+        }
+
         this.dataService.getSFEInstructionData(request).then(result => result.data)
             .then(data => {
                 if (data.message && data.messageType == 'ERROR') {
@@ -40,8 +42,13 @@ class MassUpdateRouteController {
                     this.instructionData = data;
                     this.setAttachment();
                     this.timeout(() => {
-                        if (stepOrder == this.currentStep.stepOrder) {
+                        if (initializing) {
                             this.specificInstructionText = this.instructionData.instructionConcatenated.memoText;
+                            this.instructionToUpdate = this.instructionData.instructionConcatenated.memoText;
+                        } else {
+                            let instruction = this.instructionData.instructionConcatenated.memoText;
+                            instruction += "<p style=\"margin-bottom:11px;\"><span style=\"font-family:Calibri,sans-serif;color:#000000;font-size:11pt;\">*************************************************</span></p>";
+                            this.specificInstructionText = instruction + this.instructionToUpdate;
                         }
                     }, 0);
                     this.attachmentSettings.attachmentGrp = 0;
@@ -55,9 +62,7 @@ class MassUpdateRouteController {
                 } else {
                     this.setAttachment();
                     this.timeout(() => {
-                        if (stepOrder == this.currentStep.stepOrder) {
-                            this.specificInstructionText = "";
-                        }
+                        this.specificInstructionText = this.instructionToUpdate;
                     }, 0);
                 }
             });
@@ -87,6 +92,8 @@ class MassUpdateRouteController {
         this.upperToLowerMap = {};
         this.mtsnToHtmlMap = {};
         this.specificInstructionText = "";
+        this.instructionToUpdate = "";
+        this.getSpecificInstructions(this.specificInstruction, true);
         this.loadRouteCode();
         this.setAttachment(0, this.userData.businessUnit);
     }

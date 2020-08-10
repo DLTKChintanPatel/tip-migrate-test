@@ -1,4 +1,4 @@
-// LINT_TAG 2DCFB24A6F1CBF371310AC2266C6FFE0F03F3465DFB3D799FA115C70A7C220AD
+// LINT_TAG 8BFA2790D21AAC4B096583D06043DC42B5B869B8A6798927260BCE3332745E07
 'use strict';
 import $log from 'hlog';
 
@@ -9,9 +9,9 @@ class CaVoidDomain {
         $log.info("CaVoidDomain");
 
         this.voidGridData = [];
+        this.currentGridResults = [];
         this.currentVoidRecord = {};
         this.currentVoidIndex = -1;
-        
     }
 
     static factory () {

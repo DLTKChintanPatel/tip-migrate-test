@@ -1,4 +1,4 @@
-// LINT_TAG ECDE1CF7A46835183AC371802C6A562F056C0580A0C5D5687AD029455245AA50
+// LINT_TAG 34F3FE28E4A957BD9F75A88BA8F2A61746806C4B2346CA863779F29487557C30
 'use strict';
 const AP = new WeakMap();
 class globalProductParametersDomain {
@@ -7,6 +7,7 @@ class globalProductParametersDomain {
         this.active = true;
         this.queryData = {};
         this.historyGridData = [];
+        this.currentGridResults = [];
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
