@@ -1,4 +1,4 @@
-// LINT_TAG 489367C4E9B776BBA616EE978722CC1504446401FDC4EC0F31864FEE64A61F72
+// LINT_TAG 7624D685881CA3965CAB676C557B76AF77DD72AFD6DA2094801F276148D03286
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -531,15 +531,13 @@ class SmSurveyResultsController extends SupplierMasterController {
                         }
                         angular.element('#warningMess').modal('show');
                     } else {
-                        //TODO: params = angular.copy(data.smRecord)
-                        //params.vnumber = params.supplier;
-                        //call save Custome Data(params).
-
                         //this.smRecord = this.smAddressData.smResults = angular.copy(data.smRecord);
                         //this.formatDate();
-                        this.eraseRedBorders();
-                        this.assingViewDataSources(this.criticalView, this.adminDrawerView);
-                        this.domain.dataEdited = false;
+                        this.saveCustomElementsData(data.smRecord).then(() => {
+                            this.eraseRedBorders();
+                            this.assingViewDataSources(this.criticalView, this.adminDrawerView);
+                            this.domain.dataEdited = false;
+                        });
                     }
                     this.smRecord.isCommentsRevised = "F";
                     this.smRecord.isAttachmentRevised = "F";
@@ -645,7 +643,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 if (this.isFromSupplierCategoryUIConfig) {
                     this.uiConfigSetup();
                 }
-                // this.loadCustomElementsData(this.smRecord);
+                this.loadCustomElementsData(this.smRecord);
                 this.updateViews();
             });
         });
@@ -661,7 +659,7 @@ class SmSurveyResultsController extends SupplierMasterController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration() {
-        // this.updateRecordsToElementsRelation();
+        this.updateRecordsToElementsRelation();
         let srCategory = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
         let typeRev = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
 
