@@ -1,4 +1,4 @@
-// LINT_TAG E697272AA59CAEA8D42121B492EE3E65D1D1CCF8C1DBB12875AADB6E152A3AB1
+// LINT_TAG 19BC915EAC5AFD020F44EBFDDCAE521791AB9EB8181B837DC6946A9687E17FC6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -713,8 +713,25 @@ public class NotificationTemplateService {
                                 Set<String> primaryLogins, Set<String> ccLogins, Map<String, String> emailByLogin,
                                 Map<String, String> nameByLogin) throws SQLException {
         if (!primaryLogins.isEmpty()) {
+            //Format assigned to
+            String formattedWhoResp = "";
+            Set<String> assignedToLogin = new HashSet<>();
+            Map<String, String> assignedToEmailByLogin = new HashMap<>();
+            Map<String, String> assignedNameByLogin = new HashMap<>();
+            if(TipUtils.isApprovalGroup(ncRecord.getNcWhoResp())) {
+                approvalGroupLogins(null, ncRecord.getNcWhoResp(), ncRecord.getBusinessUnit(), assignedToLogin, new HashSet<>(), assignedToEmailByLogin, assignedNameByLogin, 0, false, MODULE_NAME.NC);
+            } else {
+                AcIds acIds = businessUnitDAO.getAcIds(ncRecord.getNcWhoResp());
+                if (acIds != null && StringUtils.isNotEmpty(acIds.getEmail())) {
+                    assignedToLogin.add(ncRecord.getNcWhoResp());
+                    assignedToEmailByLogin.put(ncRecord.getNcWhoResp(), acIds.getEmail());
+                    String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
+                    assignedNameByLogin.put(ncRecord.getNcWhoResp(), fullName);
+                }
+            }
+            formattedWhoResp = formatWhoResp(assignedToLogin, assignedToEmailByLogin, assignedNameByLogin);
+            //Format assigned to ends
 
-            String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
             populateTemplateFieldsForNC(notificationTemplate, ncRecord, comments, emailOptions, formattedWhoResp);
 
             String sep = System.lineSeparator();
@@ -1318,7 +1335,25 @@ public class NotificationTemplateService {
                                 String comments, Set<String> primaryLogins, Set<String> ccLogins,
                                 Map<String, String> emailByLogin, Map<String, String> nameByLogin, String taskCode, String taskDescription) throws SQLException {
         if (!primaryLogins.isEmpty()) {
-            String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
+            //Format assigned to
+            String formattedWhoResp = "";
+            Set<String> assignedToLogin = new HashSet<>();
+            Map<String, String> assignedToEmailByLogin = new HashMap<>();
+            Map<String, String> assignedNameByLogin = new HashMap<>();
+            if(TipUtils.isApprovalGroup(caRecord.getCaWhoResp())) {
+                approvalGroupLogins(null, caRecord.getCaWhoResp(), caRecord.getBusinessUnit(), assignedToLogin, new HashSet<>(), assignedToEmailByLogin, assignedNameByLogin, 0, false, MODULE_NAME.CA);
+            } else {
+                AcIds acIds = businessUnitDAO.getAcIds(caRecord.getCaWhoResp());
+                if (acIds != null && StringUtils.isNotEmpty(acIds.getEmail())) {
+                    assignedToLogin.add(caRecord.getCaWhoResp());
+                    assignedToEmailByLogin.put(caRecord.getCaWhoResp(), acIds.getEmail());
+                    String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
+                    assignedNameByLogin.put(caRecord.getCaWhoResp(), fullName);
+                }
+            }
+            formattedWhoResp = formatWhoResp(assignedToLogin, assignedToEmailByLogin, assignedNameByLogin);
+            //Format assigned to ends
+
             populateTemplateFieldsForCA(notificationTemplate, caRecord, comments, emailOptions, formattedWhoResp, taskCode, taskDescription);
 
             String sep = System.lineSeparator();
@@ -1695,7 +1730,7 @@ public class NotificationTemplateService {
                     sanitizeString(chRecord.getChSummary()));
             text = text.replace(generateKeyForFields("CH_IDENTIFICATION.WHO_MODIFIED"),
                     sanitizeString(chRecord.getWhoModified()));
-            text = text.replace(generateKeyForFields("CH_IDENTIFICATION.FIRSTNAME_LASTNAME_EMAIL"),
+            text = text.replace(generateKeyForFields("WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"),
                     getLoginIdDetailsString(chRecord.getWhoModified()));
             text = text.replace(generateKeyForFields("CH_IDENTIFICATION.REPORTED_BY_NAME"),
                     sanitizeString(chRecord.getReportedByName()));

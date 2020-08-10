@@ -1,4 +1,4 @@
-// LINT_TAG 1592E3F8BFA0F5468483A7B78C5B258E3BD56E5712542F966791396C85FF18F2
+// LINT_TAG 34AF7E606D58F651824E7DB2338F44BA1334A1DB8BE7B1CDE1173FAB77352AEA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -973,11 +973,7 @@ public class InterfaceService {
                 };
                 break;
             case "personnelBum":
-                ignoredColumns = new ArrayList() {
-                    {
-                        add("businessUnit");
-                    }
-                };
+                ignoredColumns = new ArrayList();
                 break;
             case "personnelBumJob":
                 ignoredColumns = new ArrayList() {

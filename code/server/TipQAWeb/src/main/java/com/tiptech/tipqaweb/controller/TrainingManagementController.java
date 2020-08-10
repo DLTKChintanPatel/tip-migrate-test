@@ -1,4 +1,4 @@
-// LINT_TAG 9AE8459BAD10422F5FB0995C65964ABD483C613DD95A36F1A915B1E60E7B6E98
+// LINT_TAG 14ADE1A34BA4E80A109618C292F12D0A3FFDD4534F27CEA7B9A70404029FE1B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,8 @@ import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsResponseDTO;
 import com.tiptech.tipqaservices.service.TrainingManagementService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -555,6 +557,20 @@ public class TrainingManagementController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/tm/updatePersonnelToSkillRecords", method = RequestMethod.PUT)
+    public UpdatePersonnelToSkillRecordsResponseDTO updatePersonnelToSkillRecords(@RequestBody UpdatePersonnelToSkillRecordsRequestDTO req) {
+        UpdatePersonnelToSkillRecordsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = trainingManagementService.updatePersonnelToSkillRecords(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new UpdatePersonnelToSkillRecordsResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }
-
-

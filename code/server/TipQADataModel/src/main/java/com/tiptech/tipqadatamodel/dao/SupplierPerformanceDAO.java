@@ -1,4 +1,4 @@
-// LINT_TAG F010B3E845DC404B782E87618146A2FD6CBD44B775964D34BF53E821ACC5A5D5
+// LINT_TAG 74E21E8F0827FE83EDBA893325547B77527A5C0230B61004F6667EDE60DCA3DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,6 @@ import com.tiptech.tipqadatamodel.domain.SrVendorRateQm;
 import com.tiptech.tipqadatamodel.domain.SrVendorRatePn;
 import com.tiptech.tipqadatamodel.domain.SrVendorRateQic;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;

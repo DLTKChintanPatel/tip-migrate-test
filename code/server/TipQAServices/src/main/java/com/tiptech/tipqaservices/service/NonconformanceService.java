@@ -1,4 +1,4 @@
-// LINT_TAG 6FBD5E88791FE0B7BBF58D55C2F5B9F94BAB88FE28EE9E31203AC0C249E04F81
+// LINT_TAG D6FA42E74A510E01760BB3B659A518D5A9B681C48F648931907CD7DDC3A24B4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4206,6 +4206,7 @@ public class NonconformanceService {
                 String notificationDesc = "";
                 switch( subscriptionNotificationType ) {
                     case "REASSIGN":
+                    case "PROCESS":
                         notificationDesc = ncTypeObj.getNotiTempltReassigned();
                         break;
                     default:
@@ -4272,6 +4273,7 @@ public class NonconformanceService {
                 String notificationDesc = "";
                 switch( subscriptionNotificationType ) {
                     case "REASSIGN":
+                    case "PROCESS":
                         notificationDesc = ncTypeObj.getNotiTempltReassigned();
                         break;
                     default:

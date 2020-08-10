@@ -1,4 +1,4 @@
-// LINT_TAG 36C3CBBF454EAB7141992FBF37F204788822E6A1B1DF295F2AFAA83132B73CD5
+// LINT_TAG 230CAD0B7A5D82BD1FF6CF4636F6D06D6342F4C4D9ECC13D05C9327DE797F283
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4365,6 +4365,7 @@ public class InterfaceToTipQaDataService {
                 }
             }
             if (!isNull(snSetup) && !isNull(stgWorkOrder)) {
+                lotQty = stgWorkOrder.getOrderQty() != null ? stgWorkOrder.getOrderQty() : BigDecimal.ONE;
                 List<GWorkOrderOperationSteps> woOpSteps = workOrderDAO.getOrderedGWorkOrderOperationSteps(
                         stgWorkOrder.getWorkOrder(), null, null, null, businessUnit,
                         buList.size() > 1 ? buList.get(1) : "");
@@ -6477,10 +6478,8 @@ public class InterfaceToTipQaDataService {
                 riRecord.setPartFamily(dfltKeyValue);
             }
         }
-        if("T".equals(riSetup.getIgnorePartRev())) {
-            if (isNullorEmpty(riRecord.getPartRevision())) {
-                riRecord.setPartRevision(riSetup.getSubstPartRev() != null ? riSetup.getSubstPartRev() :"N/A");
-            }
+        if("T".equals(riSetup.getIgnorePartRev()) && isNullorEmpty(riRecord.getPartRevision())) {
+            riRecord.setPartRevision(riSetup.getSubstPartRev() != null ? riSetup.getSubstPartRev() :"N/A");
         }
     }
     private void populateReceiverPriority(RiRecord riRecord, List<String> businessUnits) throws Exception {
@@ -6980,7 +6979,7 @@ public class InterfaceToTipQaDataService {
                                         , stgPersonnelBum.getBusinessUnit());
                             }
                             //bum job ends
-                            if (stgPersonnelBum != null) {
+                            if (stgPersonnelBum != null && (!savePersonnelOrAcids || !("B".equals(stgPersonnel.getTmAcRecord())))) {
                                 stgPersonnelBum.setrStatus(savePersonnelOrAcidsBum ? "C" : "E");
                                 stgPersonnelBumDAO.saveOrUpdatePersonnelBum(stgPersonnelBum);
                             }
