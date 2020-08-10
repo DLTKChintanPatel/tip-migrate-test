@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2020-08-10T11:20:50 -->
+<!-- 2020-08-10T16:18:50 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="RiLabelVersion1" pageWidth="216" pageHeight="288" columnWidth="216" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="4bce79e6-f8d1-4770-828f-475b51cc8992">
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -76,15 +76,6 @@
 				</textElement>
 				<text><![CDATA[Receiver Number]]></text>
 			</staticText>
-			<componentElement>
-				<reportElement positionType="Float" x="0" y="50" width="216" height="12" isRemoveLineWhenBlank="true" uuid="fb0f219d-612d-40e1-a228-5f9a228a31e1">
-					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
-				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
-					<jr:codeExpression><![CDATA[$F{receiverNum}]]></jr:codeExpression>
-				</jr:barbecue>
-			</componentElement>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="0" y="62" width="216" height="12" uuid="f30d20e8-bdcf-40a2-87fd-bb90135c89af">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
@@ -283,6 +274,15 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{lineNumber}]]></textFieldExpression>
 			</textField>
+			<componentElement>
+				<reportElement positionType="Float" x="0" y="50" width="216" height="12" isRemoveLineWhenBlank="true" uuid="d4bdc563-16e1-49fb-a25c-717cfc98d552">
+					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+				</reportElement>
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
+					<jr:codeExpression><![CDATA[$F{receiverNum}]]></jr:codeExpression>
+				</jr:barbecue>
+			</componentElement>
 		</band>
 	</title>
 	<pageHeader>
