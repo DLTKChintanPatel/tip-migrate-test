@@ -1,4 +1,4 @@
-// LINT_TAG 15AACBEB6AA991C17564034E45E0586C80511E007E7CEB7E149BB501717F4453
+// LINT_TAG 7BA42ABFA474A00BF5F817BFC8430C3646666E9BEFBC0D6CEA8C167E69E59B83
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -8,13 +8,23 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openSurveyApprovalFindForm } from '../../common/surveyApprovalFindForm/surveyApprovalFindForm.controller';
 
 class SmSurveyResultsController extends SupplierMasterController {
-    constructor(smSurveyResultsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+    constructor(smSurveyResultsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, suppliercategorydomain) {
         super('smSurveyResults', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
         this.messageDialogBoxService = messageDialogBoxService;
         this.stateParams = $stateParams;
         this.stateName = $state.current.name;
         this.location = $location;
         this.smSurveyResultsService = smSurveyResultsService;
+        this.isFromSupplierCategoryUIConfig = false;
+        if (this.stateName.includes('suppliercategoryuiconfig')) {
+            this.isFromSupplierCategoryUIConfig = true;
+            this.domain.clear();
+            this.smRecord = null;
+            this.supplierCategoryDomain = suppliercategorydomain;
+            this.domain.setSupplierReadOnly(true);
+            this.setScreenViewOnly();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+        }
         this.initUISortingOptions();
         if (!this.domain.accessMap.tsSurveyResults7) {
             // should never get here as this tab should have been hidden
@@ -31,7 +41,7 @@ class SmSurveyResultsController extends SupplierMasterController {
         } else {
             this.internalUser = false;
         }
-        this.isSmViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
+        this.isSmViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit || this.isFromSupplierCategoryUIConfig);
 
         this.activate();
         this.loadSurveyResults();
@@ -91,6 +101,9 @@ class SmSurveyResultsController extends SupplierMasterController {
     }
 
     loadSurveyResults() {
+        if (this.isFromSupplierCategoryUIConfig) {
+            return;
+        }
         var curSite = this.domain.getCurrentSiteCode();
         var curSup = this.domain.getCurrentSupplierNumber();
         var curBU = this.domain.getSupplierBusinessUnit();
@@ -154,42 +167,107 @@ class SmSurveyResultsController extends SupplierMasterController {
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
+        let self = this;
         this.sortableOptionsSMDrawer = {
             "connectWith": '#SMSurveyResultsParentId .tipitem',
             'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.adminDrawerView.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.adminDrawerView.map(function (i) {
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateSMSurveyResults(self);
+                }
+                this.updating = false;
             }
         };
 
         this.sortableOptionsCriticalView = {
             "connectWith": '#SMSurveyResultsParentId .tipitem',
             'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.criticalView.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.criticalView.map(function (i) {
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateSMSurveyResults(self);
+                }
+                this.updating = false;
             }
         };
 
         this.sortableAuditResultsView = {
             "connectWith": '#SMSurveyResultsParentId .tipitem',
             'ui-floating': true,
-            "stop":        (e, ui) => {
-                var logEntry = this.auditResultsView.map(function (i) {
-                    return i.id;
-                }).join(', ');
+            "helper":      'clone',
+            "receive":     () => {
+                this.receiving = true;
+            },
+            "update": () => {
+                if (this.receiving) {
+                    this.auditResultsView.map(function (i) {
+                        return i.id;
+                    });
+                    this.receiving = false;
+                }
+                this.updating = true;
+            },
+            "stop": () => {
+                if (this.updating) {
+                    self.updateSMSurveyResults(self);
+                }
+                this.updating = false;
             }
         };
 
-        this.sortableOptionsSMDrawer = {
-            "disabled": true
+        if (this.userData.isWebAdmin == false || this.isFromSupplierCategoryUIConfig == false) {
+            this.sortableOptionsSMDrawer = {
+                "disabled": true
+            };
+            this.sortableOptionsCriticalView = {
+                "disabled": true
+            };
+            this.sortableAuditResultsView = {
+                "disabled": true
+            };
+        }
+    }
+
+    updateSMSurveyResults(self) {
+        console.log('updateSMSurveyResults');
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let auditResultsView = this.getViewWithoutDataSources(this.auditResultsView);
+
+        let uiLayout = {
+            "criticalView":     criticalView,
+            "adminDrawerView":  adminDrawerView,
+            "auditResultsView": auditResultsView
         };
-        this.sortableOptionsCriticalView = {
-            "disabled": true
-        };
+        let uiLayoutString = angular.toJson(uiLayout);
+        self.supplierCategoryDomain.generalUILayout = uiLayoutString;
+        self.supplierCategoryDomain.generalUILayoutChanged = true;
+        self.supplierCategoryDomain.dataModified();
     }
 
     assingViewDataSources(criticalView, adminDrawerView, auditResultsView) {
@@ -415,6 +493,10 @@ class SmSurveyResultsController extends SupplierMasterController {
                         }
                         angular.element('#warningMess').modal('show');
                     } else {
+                        //TODO: params = angular.copy(data.smRecord)
+                        //params.vnumber = params.supplier;
+                        //call save Custome Data(params).
+
                         //this.smRecord = this.smAddressData.smResults = angular.copy(data.smRecord);
                         //this.formatDate();
                         this.eraseRedBorders();
