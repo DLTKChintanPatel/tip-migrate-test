@@ -1,4 +1,4 @@
-// LINT_TAG 74DA355224A55BF8337995655E007A3F0799323E45EE61E2250A6F473517C09F
+// LINT_TAG F4FF5729B05384AF7B2F97445459DB1E4107ABF2843DED7AD614BCFB3AC3E76A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,8 +20,8 @@ public class SAPOptions {
     @JsonProperty("SAPSystems")
     public List<SAPSystems> sapSystems;
 
-    @JsonProperty("CurrentSystem")
-    public String currentSystem;
+    @JsonProperty("CurrentSystemId")
+    public int currentSystemId;
 
     @JsonProperty("OverwriteSettings")
     public List<OverwriteSettings> overwriteSettings;
