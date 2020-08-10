@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
        date: 10/08/2020
-   versions: WEB
+   versions: 10.0.0.14
       issue: TWJ-845
        desc: Add new column EDIT_CUSTOMER_WO_REVERSE in tables NC_TYPE_EXT and NC_TYPE_EXT_HIST
 */
