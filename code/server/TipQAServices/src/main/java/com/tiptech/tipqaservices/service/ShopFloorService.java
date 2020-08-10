@@ -1,4 +1,4 @@
-// LINT_TAG 5CAD36E6DFD96E01E4FD0C8990D3AB2173FD07D824F90BD7151F8BCB11C9EEBB
+// LINT_TAG AE091454A2A3D6C4B1DD2DB1FE9EC7D03D8A0E93F434EF7105F96836C316D4B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -211,6 +211,8 @@ import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberListDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
+import com.tiptech.tipqaservices.dto.SfeInstructinoDataForGroupManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.SfeInstructionDataForGroupManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityBatchCreateInfoDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityResponseDTO;
@@ -1063,6 +1065,20 @@ public class ShopFloorService {
                     specInstructions.getPlanApprovalStatus());
         }
         return changeEvent;
+    }
+
+    public SfeInstructinoDataForGroupManagementResponseDTO getInstructionDataForGroupManagement(SfeInstructionDataForGroupManagementRequestDTO req) throws  SQLException {
+        SfeInstructinoDataForGroupManagementResponseDTO response = new SfeInstructinoDataForGroupManagementResponseDTO();
+        List<SFEInstructionDataResponseDTO> responseDTOS = new ArrayList<>();
+        List<SFEInstructionDataRequestDTO> requestDTOS = req.getRequestDTOs();
+        if(requestDTOS != null && requestDTOS.size() > 0) {
+            for(SFEInstructionDataRequestDTO requestDTO : requestDTOS) {
+                SFEInstructionDataResponseDTO responseDTO = getInstructionData(requestDTO);
+                responseDTOS.add(responseDTO);
+            }
+        }
+        response.setResponseDTOList(responseDTOS);
+        return response;
     }
 
     public SFEInstructionDataResponseDTO getInstructionData ( SFEInstructionDataRequestDTO req ) throws SQLException {

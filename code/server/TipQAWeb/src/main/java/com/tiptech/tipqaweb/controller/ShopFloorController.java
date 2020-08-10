@@ -1,4 +1,4 @@
-// LINT_TAG 4DA0EC2E7E4D1AD7765518728640043D460F2B5B03B312FE268B2C79A6D42B0E
+// LINT_TAG 557A83DCE443D542B7C6781EF2D127F11B1F5D3780723A36DDFE4F1A30DC993F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,8 @@ import com.tiptech.tipqaservices.dto.GetSfeBatchesByPksRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordAssetNumberValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.CommonBooleanResponseDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
+import com.tiptech.tipqaservices.dto.SfeInstructinoDataForGroupManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.SfeInstructionDataForGroupManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityResponseDTO;
 import com.tiptech.tipqaservices.dto.SfeWorkOrderGroupDeleteRequestDTO;
@@ -415,6 +417,24 @@ public class ShopFloorController {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
             response = new SFEInstructionDataResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+
+        return response;
+    }
+
+    @RequestMapping(value = "sf/getInstructionDataForGroupManagement", method = RequestMethod.PUT)
+    public SfeInstructinoDataForGroupManagementResponseDTO getInstructionDataForGroupManagement(@RequestBody SfeInstructionDataForGroupManagementRequestDTO req) {
+        SfeInstructinoDataForGroupManagementResponseDTO response = new SfeInstructinoDataForGroupManagementResponseDTO();
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getInstructionDataForGroupManagement(req);
+            }
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new SfeInstructinoDataForGroupManagementResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
