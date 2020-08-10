@@ -1,6 +1,7 @@
-// LINT_TAG 7BA42ABFA474A00BF5F817BFC8430C3646666E9BEFBC0D6CEA8C167E69E59B83
+// LINT_TAG 489367C4E9B776BBA616EE978722CC1504446401FDC4EC0F31864FEE64A61F72
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
@@ -73,6 +74,21 @@ class SmSurveyResultsController extends SupplierMasterController {
 
         $scope.$on('SR_RECORD_CANCEL', function () {
             self.loadSurveyResults();
+        });
+
+        $scope.$on('SR_CATEGORY_UI_CONFIG_LOADED', (event, categoryInfo) => {
+            if (categoryInfo) {
+                this.getSrSetupToSaveConfiguration(categoryInfo);
+            } else {
+                this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+                this.loadUILayout();
+            }
+        });
+
+        $scope.$on('CANCEL_SR_CATEGORY_UI_CONFIG_CHANGES', () => {
+            this.domain.clear();
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.loadUILayout();
         });
 
         $scope.$on('tip:logout', () => {
@@ -268,6 +284,28 @@ class SmSurveyResultsController extends SupplierMasterController {
         self.supplierCategoryDomain.generalUILayout = uiLayoutString;
         self.supplierCategoryDomain.generalUILayoutChanged = true;
         self.supplierCategoryDomain.dataModified();
+        self.supplierCategoryDomain.setOriginalSrCategorySpecificData(self.supplierCategoryDomain.srCategorySpecificData);
+    }
+
+    uiConfigSetup() {
+        this.activateTypeCodeSetup();
+        this.assignTypeCodeChangeEvent();
+    }
+
+    activateTypeCodeSetup() {
+        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView, this.auditResultsView ];
+        super.activateTypeCodeSetup(combinedArrayOfAllSection);
+    }
+
+    assignTypeCodeChangeEvent() {
+        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView, this.auditResultsView ];
+        super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateSrCategoryUiConfig);
+    }
+
+    updateSrCategoryUiConfig(scope) {
+        let self = scope;
+        self.supplierCategoryDomain.dataModified();
+        self.supplierCategoryDomain.setOriginalSrCategorySpecificData(self.supplierCategoryDomain.srCategorySpecificData);
     }
 
     assingViewDataSources(criticalView, adminDrawerView, auditResultsView) {
@@ -552,15 +590,103 @@ class SmSurveyResultsController extends SupplierMasterController {
 
     /** Load default UI layout. Layout saving feature is not available for this screen */
     loadUILayout() {
-        this.defaultUiFields();
-        this.assingViewDataSources(this.criticalView, this.adminDrawerView, this.auditResultsView);
-        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView, this.auditResultsView ];
-        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-        if (this.isSmViewOnly) {
-            this.setScreenViewOnly();
+        let srCategory = this.isFromSupplierCategoryUIConfig ?
+            lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory') : this.domain.srSetup.srCategory;
+        let typeRev = this.isFromSupplierCategoryUIConfig ?
+            lodash.get( this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev') : this.domain.srSetup.srCategoryRev;
+        if (this.supplierCategoryDomain && this.supplierCategoryDomain.isCategoryCreating) {
+            srCategory = "";
+            typeRev = 0;
         }
-        this.applyMenuItemAccess();
-        $('#comments').attr('contenteditable', !this.lookUpUIElementById["comments"].isReadOnly);
+        this.defaultUiFields();
+        let loadCustomElementPromise = this.loadCustomElements();
+        Promise.all([ loadCustomElementPromise ]).then(() => {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "screenName":   'smSurveyResults',
+                "typeCode":     srCategory,
+                "typeRev":      typeRev,
+                "businessUnit": this.userData.businessUnit
+            };
+            super.loadUILayout(params).then(result =>{
+                $log.info("loadUILayout received: ", result);
+                if (result && angular.isString(result.layoutObject)) {
+                    let uiLayoutObj = angular.fromJson(result.layoutObject);
+                    if (uiLayoutObj) {
+                        $log.info("Loading custom layout from server");
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.criticalView, uiLayoutObj.adminDrawerView, uiLayoutObj.auditResultsView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.criticalView, this.adminDrawerView, this.auditResultsView ]);
+                        if (uiLayoutObj.criticalView) {
+                            this.criticalView = this.mergeUiLayout(uiLayoutObj.criticalView, this.criticalView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.adminDrawerView) {
+                            this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
+                        }
+                        if (uiLayoutObj.auditResultsView) {
+                            this.auditResultsView = this.mergeUiLayout(uiLayoutObj.auditResultsView, this.auditResultsView, allSavedElements, allDefaultElements);
+                        }
+                    }
+                } else {
+                    this.defaultUiFields();
+                    $log.info("using default UI Layout for screen:" + params.screenName + " type:" + srCategory);
+                    if (result && result.message) {
+                        $log.warn("Error from server on uiLoad: ", result.message);
+                    }
+                }
+
+                this.assingViewDataSources(this.criticalView, this.adminDrawerView, this.auditResultsView);
+                let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView, this.auditResultsView ];
+                this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                if (this.isSmViewOnly) {
+                    this.setScreenViewOnly();
+                }
+                this.applyMenuItemAccess();
+                $('#comments').attr('contenteditable', !this.lookUpUIElementById["comments"].isReadOnly);
+                if (this.isFromSupplierCategoryUIConfig) {
+                    this.uiConfigSetup();
+                }
+                // this.loadCustomElementsData(this.smRecord);
+                this.updateViews();
+            });
+        });
+    }
+
+    getSrSetupToSaveConfiguration(categoryInfo) {
+        this.getSrSetupRecord(categoryInfo).then(data => {
+            this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
+            this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
+            this.saveConfiguration();
+        });
+    }
+
+    /** Save UI layout configuration into the database */
+    saveConfiguration() {
+        // this.updateRecordsToElementsRelation();
+        let srCategory = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
+        let typeRev = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
+
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        let auditResultsView = this.getViewWithoutDataSources(this.auditResultsView);
+
+        let uiLayout = { "criticalView": criticalView, "adminDrawerView": adminDrawerView, "auditResultsView": auditResultsView };
+        let uiLayoutString = angular.toJson(uiLayout);
+
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     srCategory,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result =>{
+            if (result.message) {
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                angular.element('#warningMess').modal('show');
+            }
+        });
     }
 
     updateViews() {
