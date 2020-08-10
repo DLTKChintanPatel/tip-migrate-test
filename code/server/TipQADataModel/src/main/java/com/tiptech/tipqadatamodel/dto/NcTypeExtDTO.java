@@ -1,4 +1,4 @@
-// LINT_TAG 76C9637CD5D21A0BD8238F4FA14D6F3AF728759D63F8E312DFE9C6C96146939B
+// LINT_TAG C07FAEF1483595E6BF0CE0FD7174FEB47F6AF17C3047D6BD543AEFBAD745E028
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -408,6 +408,7 @@ public class NcTypeExtDTO {
     private String appliesToSfeSn;
     private String appliesToShopFloor;
     private BigDecimal autoCloseBelowExtendedCost;
+    private String editCustomerWoReverse;
     
     //Non DB Field
     private String isCommentRevised;
@@ -3569,5 +3570,13 @@ public class NcTypeExtDTO {
 
     public void setAutoCloseBelowExtendedCost(BigDecimal autoCloseBelowExtendedCost) {
         this.autoCloseBelowExtendedCost = autoCloseBelowExtendedCost;
+    }
+
+    public String getEditCustomerWoReverse() {
+        return editCustomerWoReverse;
+    }
+
+    public void setEditCustomerWoReverse(String editCustomerWoReverse) {
+        this.editCustomerWoReverse = editCustomerWoReverse;
     }
 }

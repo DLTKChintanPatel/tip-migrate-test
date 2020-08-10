@@ -1,4 +1,4 @@
-// LINT_TAG DA5DC0D9586B00926CCF16932356F4CFE9F26059B365E1C94FA84F53729CD706
+// LINT_TAG CC63E1041563587B456E24B6E054845A55FF9B1D5FF10652BC5E7791AB6327D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ public class NcTypeExtHist {
     private String appliesToSfeSn;
     private String appliesToShopFloor;
     private BigDecimal autoCloseBelowExtendedCost;
+    private String editCustomerWoReverse;
 
     // one-to-one
     @JsonIgnore
@@ -331,5 +332,13 @@ public class NcTypeExtHist {
 
     public void setAutoCloseBelowExtendedCost(BigDecimal autoCloseBelowExtendedCost) {
         this.autoCloseBelowExtendedCost = autoCloseBelowExtendedCost;
+    }
+
+    public String getEditCustomerWoReverse() {
+        return editCustomerWoReverse;
+    }
+
+    public void setEditCustomerWoReverse(String editCustomerWoReverse) {
+        this.editCustomerWoReverse = editCustomerWoReverse;
     }
 }
