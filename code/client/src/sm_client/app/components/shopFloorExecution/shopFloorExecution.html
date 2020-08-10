@@ -2518,278 +2518,81 @@
                     <div class="row">
                         <label>{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
                     </div>
-                    <div class="col-xs-12 col-sm-12 col-md-12" ng-if="!vm.domain.hasCustomDataCapure">
-                        {{vm.vari[0].CUSTOM_ELEMENTS_NOT_FOUND}}
-                    </div>
-                    <!-- Batch Header-->
-                    <div class="col-xs-12 col-sm-12 col-md-12">
-                        <div class="pull-right" style="display:inline-block; margin-left:10px">
-                            <!-- <button class="btn btn-md btn-sm btn-default" title="Beginning" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.firstRecordDataCapture(vm.domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="Back" ng-disabled="!vm.allowPrevDataCapture()" ng-click="vm.prevRecordDataCapture(vm.domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="Forward" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.nextRecordDataCapture(vm.domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="End" ng-disabled="!vm.allowNextDataCapture()" ng-click="vm.lastRecordDataCapture(vm.domain.selectedGroupManagementWoTabListingRow)"><i class="glyphicon glyphicon-step-forward noMargin"></i></button> -->
-                            <button class="btn" title="New" ng-click="vm.createBatchClicked(vm.domain.selectedGroupManagementWoTabListingRow)" ng-disabled="vm.isBatchRecordEdited || (vm.domain.selectedGroupManagementWoTabListingRow && vm.domain.selectedGroupManagementWoTabListingRow.batchNumber)"
-                             ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementDataFrmGroupMangement()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                            <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelChangesFromGroupManagement()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
-                        </div>
-                    </div>
-                    <div class = "row">
-                        <div class="col-md-2">
-                            <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.workOrderSerializable" ng-disabled = "vm.disableSelectSerialButton(vm.domain.selectedGroupManagementWoTabListingRow)" ng-click="vm.selectSerialClicked(vm.domain.selectedGroupManagementWoTabListingRow)"> {{ vm.vari[0].SELECT_SERIAL_NUMBERS }}</button>
-                        </div>
-                        <div class="col-md-2">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}" ng-mouseenter="vm.openHelpInfo('Work_Order_Qty', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WO_QUANTITY}}</label>
-                            <input type="text" id="woQty" class="form-control" ng-model="vm.domain.selectedGroupManagementWoTabListingRow.workOrderQty" readonly/>
-                        </div>
-                        <div class="col-md-2">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].WORKING_QUANTITY}}</label>
-                            <input type="number" id="workingQty" class="form-control" ng-model="vm.currentSelectedBatch.quantity" ng-disabled="vm.disableBatchWorkingQuantity(vm.domain.selectedGroupManagementWoTabListingRow)" ng-change="vm.batchRecordChanged()" />
-                        </div>
-                        <div class="col-md-2">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>
-                            <input type="text" id="batchNumber" class="form-control" ng-model="vm.currentSelectedBatch.batchNumber" readonly/>
-                        </div>
-                        <div class="col-md-3">
-                            <div class = "row">
-                                <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
-                                    <label class="ng-binding wrap-lablel"> <strong>{{vm.vari[0].VIEW_SERIAL_NUMBER}} </strong> </label>
-                                    <input type="text" ng-model="vm.viewSerialValue" ng-disabled="!vm.workOrderSerializable || vm.domain.sfeViewOnly"
-                                        class="form-control"
-                                        capitalize = "true">
+                    <div class='row'>
+                        <div class="col-md-12">
+                            <div class="row">
+                                <!--TODO: Need to change ng-properties according to previous implementation-->
+                                <div class="col-md-3">
+                                    <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.workOrderSerializable" ng-disabled = "vm.disableSelectSerialButton(vm.domain.selectedGroupManagementWoTabListingRow)" ng-click="vm.selectSerialClicked(vm.domain.selectedGroupManagementWoTabListingRow)"> {{ vm.vari[0].SELECT_SERIAL_NUMBERS }}</button>
                                 </div>
-                                <div class="col-sm-1" style="margin-left: -10px; margin-top: 20px">
-                                    <button class="btn btn-md btn-default " ng-disabled="!vm.workOrderSerializable || vm.domain.sfeViewOnly"  ng-attr-title="{{vm.vari[0].REFRESH_SCREEN}}" ng-click="vm.viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].OPERATION_LEVEL_DATA}}">{{vm.vari[0].OPERATION_LEVEL_DATA}}</label>
-                    <hr style="margin-top: 0px;"/>
-                    <div class="col-xs-12 col-sm-12 col-md-12">
-                        <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-6 col-md-4': element.width == null && element.elementType != 'customDataCalculation', 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation'}" ng-repeat="element in vm.customDataCaptureView" ng-if="vm.domain.hasCustomDataCapure">
-                            <!--Making data segments readonly based on selected batch-->
-                            <a ng-hide = "true">{{vm.setElementReadOnly(element)}}</a>
-                            <div>
-                                <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'customDataCalculation'" >
-                                        <div class='col-sm-3 text-left'>
-                                                <label>{{vm.vari[0].CUSTOM_DATA_CALCULATION}}</label>
+                                <div class="col-md-3">
+                                    <div class = "row">
+                                        <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
+                                            <label class="ng-binding wrap-lablel"> <strong>{{vm.vari[0].VIEW_SERIAL_NUMBER}} </strong> </label>
+                                            <input type="text" ng-model="vm.viewSerialValue" ng-disabled="!vm.workOrderSerializable || vm.domain.sfeViewOnly"
+                                                class="form-control"
+                                                capitalize = "true">
                                         </div>
-                                        <div class="col-sm-3">
-                                            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
-                                            <div class="row">
-                                                <div class="col-sm-12">
-                                                    <input type="text" class="form-control" readonly ng-model="element.label"  name="none" autocomplete="off"/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class = "col-sm-3">
-                                            <button class="btn btn-md btn-sm btn-primary" ng-hide = "!vm.hideAcceptForMachine(element) || element.elementType != 'customDataCalculation'" ng-disabled="vm.isMachineDisabled(element)" ng-click="vm.machine(element)"> {{ vm.vari[0].MACHINE }}</button>
-                                            <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine(element)" ng-click="vm.acceptPolingValueForMachineFunction(element)"> {{ vm.vari[0].ACCEPT }}</button>
-                                        </div>
-                                        <div class="col-sm-3">
-                                            <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="vm.disableBackCustom(element)" ng-click="vm.goFirstCustom(element)">
-                                                <i class="glyphicon glyphicon-step-backward noMargin"></i>
-                                            </button>
-                                            <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="vm.disableBackCustom(element)" ng-click="vm.goBackCustom(element)">
-                                                <i class="glyphicon glyphicon-backward noMargin"></i>
-                                            </button>
-                                            <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="vm.disableForwardCustom(element)" ng-click="vm.goForwardCustom(element)">
-                                                <i class="glyphicon glyphicon-forward noMargin"></i>
-                                            </button>
-                                            <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="vm.disableForwardCustom(element)" ng-click="vm.goLastCustom(element)">
-                                                <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                                            </button>
-                                            <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow[element.id] ||vm.objectIsEmpty(vm.currentSelectedBatch)" ng-click="vm.saveInitCustomElementDataFrmGroupMangement()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                                            <button class="btn" title="Cancel" ng-disabled="!vm.editCustomDataRow[element.id] ||vm.objectIsEmpty(vm.currentSelectedBatch)" ng-click="vm.cancelChangesFromGroupManagement()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-                                            <!-- <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button> -->
-                                        </div>
-                                </div>
-                                <div class="row margin-btn-rows" ng-show="element.elementType === 'customDataCalculation'" >
-                                        <div class='col-xs-12 margin-btn-rows' style="height: 400px">
-                                                <tipgrid gridcontainer="vm.customDataCalcGridContainer + element.id"
-                                                gridconfig="vm.customDataCalcGridConfig"
-                                                results="vm.customDataCalcGridData[element.id]"
-                                                lang= "vm.vari[0]"
-                                                pagescope= "vm"></tipgrid>
-                                        </div>
-                                </div>
-                                <div class="col-sm-12 tipqaui-dotted-border" ng-show = "element.elementType != 'customDataCalculation'">
-                                    <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                                    <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'timeControlled'">
-                                        <div class="col-sm-6" style="padding-left: 0px">
-                                            <input type="text" ng-model="vm.customElementData[element.id+'oven']"
-                                                class="form-control col-md-6"
-                                                ng-change="vm.customeElementDataUpdated()"
-                                                ng-disabled="element.ovenAutoclaveNeeded != 'T'"  name="none" autocomplete="off"/>
-                                        </div>
-                                        <div class="col-sm-6">
-                                            <label >{{vm.vari[0].OVEN_AUTOCLAVE}}</label>	
+                                        <div class="col-sm-1" style="margin-left: -10px; margin-top: 20px">
+                                            <button class="btn btn-md btn-default " ng-disabled="!vm.workOrderSerializable || vm.domain.sfeViewOnly"  ng-attr-title="{{vm.vari[0].REFRESH_SCREEN}}" ng-click="vm.viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
                                         </div>
                                     </div>
-                                    <div class="row margin-btn-rows" ng-show="element.elementType === 'timeControlled'">
-                                        <label style="padding-left: 15px;">{{vm.vari[0].SCAN_BARCODE_OR_ENTER_INVENTORY_ITEM_NUMBER}}</label> 
-                                        <div class='col-xs-12 text-right'>
-                                            <div class="col-md-5 text-left" style="padding-left: 0px">
-                                                <input type="text" id="invItemNumberMaterialAllocation" ng-model="vm.submitData.invItemNumber"
-                                                    capitalize = "true"
-                                                    class="form-control"
-                                                    ng-keydown="vm.keypressOnInvItemNumber($event, element)" name="invItemNumberMaterialAllocation" autocomplete="off">
-                                                <span
-                                                    ng-click="vm.openInventoryItemNumberFindForm('mtffresult')" 
-                                                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 0px); border: 1px solid #ccc; border-radius: 4px;"
-                                                    class="form-control-feedback">
-                                                    <i class="fa fa-ellipsis-v">
-                                                    </i>
-                                                </span>
-                                                <span
-                                                    ng-click="vm.clearInventoryItemNumber()"
-                                                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 33px); border: 1px solid #ccc; border-radius: 4px;"
-                                                    class="form-control-feedback">
-                                                    <i class="fa fa-eraser">
-                                                    </i>
-                                                </span>
-                                                <span
-                                                    ng-click="vm.clickInvItemNumberResfresh(element)"
-                                                    style="pointer-events: auto;cursor:pointer;left: calc(100% + 66px); border: 1px solid #ccc; border-radius: 4px;"
-                                                    class="form-control-feedback">
-                                                    <i class="fa fa-refresh">
-                                                    </i>
-                                                </span>
-                                            </div>
-                                            <button class="btn btn-primary" ng-disabled="element.requireInventoryItems != 'T'" ng-click="vm.getMaterialExpirViewOverrideList(element)">{{vm.vari[0].VIEW_OVERRIDE}}</button>
-                                            <button class="btn" title="New" ng-click="vm.initiateInventoryGrid(element)"
-                                                ng-disabled="!vm.canAddDataSegmentInvRecord(element)"><i
-                                                    class="glyphicon glyphicon-plus noMargin"></i>
-                                            </button>
-                                            <button class="btn" title="Delete"
-                                                ng-click="vm.deleteDataSegmentInvRecord(element)"
-                                                ng-disabled="!vm.canDeleteDataSegmentInvRecord(element)"><i
-                                                    class="glyphicon glyphicon-minus noMargin"></i>
-                                            </button>
-                                        </div>
-                                        <div class='col-xs-12 margin-btn-rows'>
-                                            <tipgrid gridcontainer="vm.invItemNumberGridContainer + element.id"
-                                                gridconfig="vm.invItemNumberGridConfig"
-                                                results="vm.customElementMaterialAllocation[element.id]"
-                                                stategenericname="vm.invItemNumberGridGenericName"
-                                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.invItemNumberGridContainer + element.id]"
-                                                lang="vm.vari[0]" securitygroups="vm.securityGroups" pagescope="vm">
-                                            </tipgrid>
-                                        </div>
-                                    </div>
-                                    <div class="margin-btn-rows" style="margin:5px;" ng-if="element.elementType === 'timeLapseEvent'">
-                                        <div class="row">
-                                            <div class="col-sm-9">
-                                                <h3><strong>{{vm.vari[0].TIME_LAPSE_EVENT}}</strong></h3>
-                                            </div>
-                                            <div class="col-sm-3">
-                                                <div class="row">
-                                                    <label>{{vm.vari[0].BATCH_NUMBER}}</label>
-                                                </div>
-                                                <div class="row">
-                                                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.opCollectionBatchNumber" />
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-sm-3">
-                                                <label ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
-                                            </div>
-                                            <div class="col-sm-3" style="padding: 0px">
-                                                <div class="col-sm-6">
-                                                    <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
-                                                </div>
-                                                <div class="col-sm-6">
-                                                    <label>{{vm.vari[0].SUB_DASH_STEP_ORDER}}</label>
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-3">
-                                                <label>{{vm.vari[0].SEGMENT_NAME}}</label>
-                                            </div>
-                                            <div class="col-sm-3">
-                                                <label>{{vm.vari[0].COMPLETION_DATE_TIME}}</label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-sm-3">
-                                                <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.operationCode" />
-                                            </div>
-                                            <div class="col-sm-3" style="padding: 0px">
-                                                <div class="col-sm-6">
-                                                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.stepOrder" />
-                                                </div>
-                                                <div class="col-sm-6">
-                                                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.subStepOrder" />
-                                                </div>
-                                            </div>
-                                            <div class="col-sm-3">
-                                                <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.segmentName" />
-                                            </div>
-                                            <div class="col-sm-3">
-                                                <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="true" ng-model="element.dateTimeRow.completionDate" />
-                                            </div>
-                                        </div>
-                                        <hr class="sqm-hr">
-                                        <div class="row">
-                                            <div class="col-sm-8">
-                                                <div class="row">
-                                                    <div class="col-sm-12">
-                                                        <label ng-mouseenter="vm.openHelpInfo('End_Time', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].END_TIME}}</label>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-sm-6">
-                                                        <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-model="vm.customElementData[element.id]" />
-                                                    </div>
-                                                    <div class="col-sm-1">
-                                                        <button class="btn btn-default btn-sm" ng-if="!vm.customElementData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
-                                                            {{vm.vari[0].STAMP}}
-                                                        </button>
-                                                        <button class="btn btn-default btn-sm" ng-if="vm.customElementData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
-                                                            {{vm.vari[0].UN_STAMP}}
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="row" style="padding-top: 5px;">
-                                            <div class='col-xs-12 col-sm-12 margin-btn-rows'>
-                                                <!--+ element.id-->
-                                                <tipgrid 
-                                                    gridcontainer="vm.sfeTimeLapseInfoGridContainer + element.id"
-                                                    gridconfig="vm.timeLapseInfoGridConfig"
-                                                    results="vm.timeLapseInfoGridDataCollection[element.id]" 
-                                                    gridcanedit="false"
-                                                    stategenericname="vm.sfeTimeLapseInfoGridGenericName" 
-                                                    lang="vm.vari[0]" 
-                                                    pagescope="vm">
-                                                </tipgrid>
-                                            </div>
-                                        </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div style='display:inline-block; margin-right:15px; margin-bottom:3px' class="btn; pull-right">
+                                        <button class="btn btn-md btn-sm btn-default" title="Beginning" ng-click="vm.firstSpec()" ng-disabled="vm.firstSpecDisable()">
+                                            <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                                        </button>
+                                        <button class="btn btn-md btn-sm btn-default" title="Back" ng-click="vm.prevSpec()" ng-disabled="vm.firstSpecDisable()">
+                                            <i class="glyphicon glyphicon-backward noMargin"></i>
+                                        </button>
+                                        <button class="btn btn-md btn-sm btn-default" title="Forward" ng-click="vm.nextSpec()" ng-disabled="vm.nextSpecDisable()">
+                                            <i class="glyphicon glyphicon-forward noMargin"></i>
+                                        </button>
+                                        <button class="btn btn-md btn-sm btn-default" style='margin-right:10px' title="End" ng-click="vm.lastSpec()" ng-disabled="vm.nextSpecDisable()">
+                                            <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                                        </button>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-
-                    <div ng-if="vm.domain.hasCustomDataCapure && vm.pieceLevelElementsGridData && vm.pieceLevelElementsGridData.length > 0 && vm.pieceLevelDataCaptureView && vm.pieceLevelDataCaptureView.length > 0">
-                        <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].PIECE_LEVEL_DATA}}">{{vm.vari[0].PIECE_LEVEL_DATA}}</label>
-                        <hr style="margin-top: 0px;"/>
-                        <div class="col-xs-12 col-sm-12 col-md-12">
-                            <tipgrid 
-                                gridcontainer= "vm.pieceLevelDataCaptureGridContainer"
-                                gridconfig= "vm.pieceLevelElementsGridConfig" 
-                                results= "vm.pieceLevelElementsGridData" 
-                                gridcanedit= "vm.pieceLevelElementsGridCanEdit"
-                                stategenericname= "vm.pieceLevelElementsConfigGenericName"
-                                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.pieceLevelDataCaptureGridContainer]" 
-                                lang= "vm.vari[0]"
-                                securitygroups= "vm.securityGroups"
-                                savestate= "vm.saveGridConfigOkClick"
-                                deletestate= "vm.onGridConfigDeleteClick"
-                                pagescope= "vm">
-                            </tipgrid>
+                    <div class="row">
+                        <!-- notes-->
+                        <div id="resultInstructionsContainerGm" class="col-md-12">
+                            <!-- <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfigInsMemo()"></div> -->
+                            <div style="display:inline-block; margin-bottom:2px">
+                                <div class="row">
+                                    <!--TODO: need to update ng-properties according to prev implementation-->
+                                    <div class="col-md-5" style="margin-top: 20px">
+                                        <button class="btn" title="New" ng-click="vm.createBatchClicked(vm.domain.selectedGroupManagementWoTabListingRow)" ng-disabled="vm.isBatchRecordEdited || (vm.domain.selectedGroupManagementWoTabListingRow && vm.domain.selectedGroupManagementWoTabListingRow.batchNumber)"
+                                        ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                                       <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementDataFrmGroupMangement()"    ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                       <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelChangesFromGroupManagement()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}" ng-mouseenter="vm.openHelpInfo('Work_Order_Qty', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WO_QUANTITY}}</label>
+                                        <input type="text" id="woQty" class="form-control" ng-model="vm.domain.selectedGroupManagementWoTabListingRow.workOrderQty" readonly/>
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].WORKING_QUANTITY}}</label>
+                                        <input type="number" id="workingQty" class="form-control" ng-model="vm.currentSelectedBatch.quantity" ng-disabled="vm.disableBatchWorkingQuantity(vm.domain.selectedGroupManagementWoTabListingRow)" ng-change="vm.batchRecordChanged()" />
+                                    </div>
+                                    <div class="col-md-2">
+                                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>
+                                        <input type="text" id="batchNumber" class="form-control" ng-model="vm.currentSelectedBatch.batchNumber" readonly/>  
+                                    </div>
+                                </div> 
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div id="resultInstructionsAndVisImgContainerGroupManagement" class="col-md-12">
+                            <div id="opInstDivGroupManagement" class="form-control" style='min-height: 300px; overflow: auto; height: 100%'></div>
+                            <attachmentbar class="dropup" settings="vm.instructionAttachSettings"></attachmentbar>
+                            <div ng-repeat="item in vm.instructionImage">
+                                <tipzoomzoomimage fieldname="item.critAttachPk" visableimage="item.attachment" lang="vm.vari[0]" pagescope="vm"></tipzoomzoomimage>
+                            </div>
                         </div>
                     </div>
                 </div>
