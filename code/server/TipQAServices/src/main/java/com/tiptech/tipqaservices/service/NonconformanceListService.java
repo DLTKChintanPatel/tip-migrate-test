@@ -1,4 +1,4 @@
-// LINT_TAG B46C25CF0E275A432EBECAD6B79E9A4C2F7E4EC8C25B94FC6DA53DD4C6B62812
+// LINT_TAG 8C81977FF19C4AC15805A6C9B9B44703A1F3B7FF4C1995A8FE1B9141C261DCB4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -688,10 +688,11 @@ public class NonconformanceListService {
                                 " OR NCLINE_CLS.CLOSE_MTSN = NC_MEMO_TEXT.MTSN " +
                                 " OR NCLINE_D.DISP_MTSN = NC_MEMO_TEXT.MTSN " +
                                 " OR NCLINE_D.INVESTIGATION_MTSN = NC_MEMO_TEXT.MTSN " +
-                                " OR NONNCONFORM.APPROVAL_MTSN = NC_MEMO_TEXT.MTSN " +
-                                " OR NONNCONFORM.PHYS_ACCOUNT_MTSN = NC_MEMO_TEXT.MTSN) ";
+                                " OR NONCONFORM.APPROVAL_MTSN = NC_MEMO_TEXT.MTSN " +
+                                " OR NONCONFORM.PHYS_ACCOUNT_MTSN = NC_MEMO_TEXT.MTSN) ";
                         joins.add(join);
                     }
+                    break;
                 default:
                     break;
             }
@@ -919,13 +920,15 @@ public class NonconformanceListService {
                 case "SHAND_NC_MEMO":
                     sql.append("(");
                     if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-
+                        sql.append("CATSEARCH(NC_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
                     } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                        sql.append("CONTAINS(NC_MEMO_TEXT.MEMO_TEXT, :" + key);
+                        sql.append("CONTAINS(NC_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
                     } else {
                         sql.append("1 = 1");
                     }
                     sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
                 default:
                     logger.error("Unknown special handling request: " + crit);
                     if ( "AND".equals(curr.getRelation()) ) {

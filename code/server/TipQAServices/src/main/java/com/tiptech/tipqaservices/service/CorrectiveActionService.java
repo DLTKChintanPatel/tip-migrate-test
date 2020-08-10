@@ -1,4 +1,4 @@
-// LINT_TAG B2CC9EA83ED787947FBDF2F2326C4A771A2991121B8A355FDA59679DC4E20653
+// LINT_TAG 988E34581D35ECBAF217C885D275954767E238E7AE65AE7C51BC5A63D1BC56FA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -112,6 +112,7 @@ import com.tiptech.tipqadatamodel.dto.CaSupplierRecoveryDataDTO;
 import com.tiptech.tipqadatamodel.dto.CaSuprecPopDetailDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanCaCodeTemplateDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanCaCodeTemplateSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameRequestDTO;
@@ -145,6 +146,7 @@ import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caSupplierRecoverySaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -170,7 +172,6 @@ import com.tiptech.tipqaservices.dto.CaRequestDTO;
 import com.tiptech.tipqaservices.dto.CaReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.CaStdLinesRequestDTO;
 import com.tiptech.tipqaservices.dto.CaStdLinesResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CaTaskPlanDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanListDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanTemplateListRequestDTO;
@@ -580,6 +581,37 @@ public class CorrectiveActionService extends BaseDAO {
                         joins.add(join);
                     }
                     break;
+                case "SHAND_CA_MEMO":
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN CALINE_CA_CO")) {
+                        String join = "LEFT JOIN CALINE_CA_CO CALINE_CA_CO ON CALINE_CA_CO.CASN = CORRECT.CASN AND CALINE_CA_CO.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN CALINE_D ")) {
+                        String join = "LEFT JOIN CALINE_D CALINE_D ON CALINE_CA_CO.NCSN = CALINE_D.NCSN AND CALINE_CA_CO.CA_LETTER = CALINE_D.CA_LETTER AND CALINE_CA_CO.BUSINESS_UNIT = CALINE_D.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN CALINE_CLS ")) {
+                        String join = "LEFT JOIN CALINE_CLS CALINE_CLS ON CALINE_CA_CO.NCSN = CALINE_CLS.NCSN AND CALINE_CA_CO.CA_LETTER = CALINE_CLS.CA_LETTER AND CALINE_CAO_CO.BUSINESS_UNIT = CALINE_CLS.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN CA_MEMO_TEXT ")) {
+                        String join = "LEFT JOIN CA_MEMO_TEXT CA_MEMO_TEXT ON " +
+                                " CA_MEMO_TEXT.R_STATUS = 'A' " +
+                                " AND CA_MEMO_TEXT.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT" +
+                                " AND (CALINE_C.CAUSE_MTSN = CA_MEMO_TEXT.MTSN " +
+                                " OR CALINE_C.CORRECT_MTSN = CA_MEMO_TEXT.MTSN " +
+                                " OR CALINE_C.PREVENT_MTSN = CA_MEMO_TEXT.MTSN " +
+                                " OR CALINE_CLS.CLOSURE_MTSN = CA_MEMO_TEXT.MTSN " +
+                                " OR CALINE_D.CONTAIN_MTSN = CA_MEMO_TEXT.MTSN " +
+                                " OR CALINE_D.DISCREP_MTSN = CA_MEMO_TEXT.MTSN " +
+                                " OR CALINE_D.ERA_MTSN = CA_MEMO_TEXT.MTSN " +
+                                " OR CALINE_D.RISK_MTSN = CA_MEMO_TEXT.MTSN " +
+                                " OR CORRECT.APPROVAL_MTSN = CA_MEMO_TEXT.MTSN " +
+                                " OR CORRECT.EFFECT_MTSN = CA_MEMO_TEXT.MTSN) " +
+                                " OR CORRECT.FOLLOWUP_MTSN = CA_MEMO_TEXT.MTSN) ";
+                        joins.add(join);
+                    }
+                    break;
                 default:
                     break;
             }
@@ -621,6 +653,18 @@ public class CorrectiveActionService extends BaseDAO {
                     sql.append(")");
                     criteria.set(critIdx, sql.toString());
                     break;
+                case "SHAND_CA_MEMO":
+                    sql.append("(");
+                    if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                        sql.append("CATSEARCH(CA_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
+                    } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                        sql.append("CONTAINS(CA_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
+                    } else {
+                        sql.append("1 = 1");
+                    }
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
                 default:
                     logger.error("Unknown special handling request: " + crit);
                     if ("AND".equals(curr.getRelation())) {
@@ -646,7 +690,9 @@ public class CorrectiveActionService extends BaseDAO {
         if (!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
-        
+
+
+
         //Project access
         String cond = projectAccess.createProjectSQL("CORRECT.CA_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
