@@ -1,4 +1,4 @@
-// LINT_TAG 1BC9DE7173D35E4316AB4848BE84D96C86A7C47292932E5C0FD732E2038C05F0
+// LINT_TAG 1961926DE8341D1A6EE5B26238EC23DF32F1229834695EC18BD2DEEBDD8682A6
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -202,7 +202,7 @@ class RiSpecificCriteriaController extends ComponentController {
         }
         //Some how siteCode was getting cleared on this server request
         if (target == 'main') {
-            this.siteCodeList = [];
+            this.domain.siteCodeList = [];
         } else if (target == 'copyCriteria') {
             this.copyWizSiteCodeList = [];
         } else {
@@ -228,8 +228,8 @@ class RiSpecificCriteriaController extends ComponentController {
         }
         this.dataService.getSupplierName(params).then(data => {
             if (target == 'main') {
-                this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
-                this.siteCodeList.sort();
+                this.domain.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+                this.domain.siteCodeList.sort();
             } else if (target == 'copyCriteria') {
                 this.copyWizSiteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
                 this.copyWizSiteCodeList.sort();
@@ -408,6 +408,10 @@ class RiSpecificCriteriaController extends ComponentController {
         this.domain.headerData.supplier = critRecord ? critRecord.supplier : "";
         this.domain.headerData.manufacturer = critRecord ? critRecord.manufacturer : "";
         this.domain.headerData.poNumber = critRecord ? critRecord.poNumber : "";
+        this.domain.headerData.siteCode = critRecord ? critRecord.siteCode : "";
+        if (critRecord) {
+            this.validateSupplierAndGetSiteCodes('main');
+        }
     }
 
     mergeHeaderInfoToDataToBeSaved(objToBeMerged, objToBeMergedWith) {

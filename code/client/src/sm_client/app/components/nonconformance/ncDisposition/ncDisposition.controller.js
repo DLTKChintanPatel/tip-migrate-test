@@ -653,6 +653,11 @@ class ncDispositionController extends NonconformanceController {
     enableDisableTaskPlanButton () {
         if ( !super.objectIsEmpty( this.ncLineItem ) && this.ncLineItem.detailTaskPlanReq == 'T' ) {
             this.taskPlanEnable = true;
+            if( this.ncLineItem.dispDescription != this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
+                this.ncLineItem.dispDescription = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
+                this.ncLineItem.isTextRevised = 'T';
+            }
+           
             this.ncLineItem.deleteTaskPlans = false;
             this.dataModified();
         } else {
@@ -662,6 +667,8 @@ class ncDispositionController extends NonconformanceController {
                     .then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                             this.taskPlanEnable = false;
+                            this.ncLineItem.dispDescription = "";
+                            this.ncLineItem.isTextRevised = 'T';
                             this.ncLineItem.deleteTaskPlans = true;
                             this.dataModified();
                         } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {

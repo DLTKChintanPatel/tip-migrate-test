@@ -1,4 +1,4 @@
-// LINT_TAG 3AF764FCCBCE695CF602202793942D24966023B3CA2ABC0CB6F7A2C4988930DA
+// LINT_TAG A5DE436CF0780CAB98E0D040A18849471BFFBB370AFA2ED28B0693378F085ED0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -242,7 +242,10 @@ class NcTaskPlanController extends NonconformanceController {
                             container.append(`${""} `);
                         }
                         if (options.data.isEditable == true && self.ncPwadmin.allowEditAssignedTo == "T") {
-                            container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self1.ncscope));
+                            container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" style="padding-top: 8px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self1.ncscope));
+                        }
+                        if (options.data.assignTo) {
+                            container.append(self1.$compile(`<i class="glyphicon glyphicon-info-sign pull-right" style="right: 5px" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)(self1.ncscope));
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
@@ -636,7 +639,7 @@ class NcTaskPlanController extends NonconformanceController {
                             angular.element( '#warningMessNcTask' ).modal( 'hide' );
                             if (this.fromState == "app.nonconformance.ncclosure") {
                                 let params = {
-                                    "currentNumber": this.currentNumber,
+                                    "currentNumber":     this.currentNumber,
                                     "validationMessage": this.validationMessage ? this.validationMessage : null
                                 };
                                 this.$state.go( this.fromState, params );
@@ -645,7 +648,7 @@ class NcTaskPlanController extends NonconformanceController {
                                     "currentNumber": this.currentNumber,
                                 };
                                 this.$state.go( this.fromState, params );
-                            }  
+                            }
                         }
                     }
                 } );
@@ -837,15 +840,15 @@ class NcTaskPlanController extends NonconformanceController {
 
         $log.info( 'saveTaskPlans' );
         let request = {
-            "businessUnit": this.userData.businessUnit,
-            "ncsn":         this.ncRecord.ncsn,
-            "loginId":      this.userData.loginId,
-            "ncTaskPlans":  this.ncTaskPlanGridData,
-            "ncStatus":     this.ncRecord.ncStatus,
-            "ncPwadmin":    this.ncPwadmin,
-            "letters":      ncLettersList,
-            "lineNumbers":  lineNumbers,
-            "performActionBasedOnSetup":   this.performActionBasedOnSetup
+            "businessUnit":              this.userData.businessUnit,
+            "ncsn":                      this.ncRecord.ncsn,
+            "loginId":                   this.userData.loginId,
+            "ncTaskPlans":               this.ncTaskPlanGridData,
+            "ncStatus":                  this.ncRecord.ncStatus,
+            "ncPwadmin":                 this.ncPwadmin,
+            "letters":                   ncLettersList,
+            "lineNumbers":               lineNumbers,
+            "performActionBasedOnSetup": this.performActionBasedOnSetup
         };
         if ( cleanup ) {
             $log.info( 'cleanup' );
@@ -1590,6 +1593,18 @@ class NcTaskPlanController extends NonconformanceController {
             if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
                 super.lockNc(this.ncRecord.ncsn);
             }
+        }
+    }
+
+    drilldownAssignedTo(index) {
+        let datagrid = getGridInstance(this.ncTaskPlanGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.assignTo, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
+            });
         }
     }
 }

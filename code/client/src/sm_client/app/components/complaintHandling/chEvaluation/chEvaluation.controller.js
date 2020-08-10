@@ -1,4 +1,4 @@
-// LINT_TAG CAA7F840E3A040AEAE3C9A25A9047BB922828C30E6372C0EE48BEA8F3601CB88
+// LINT_TAG 203ED73E8E9E5DC7FC3F849C1D54F1781E08F1AEC0A28AB258FB7843249EB112
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1036,6 +1036,9 @@ class ChEvaluationController extends ComplaintHandlingController {
                             }, 250 );
                             if ( !self.processClick ) {
                                 self.checkFromState();
+                            }
+                            if (this.chEvaluation.complaintValid == "T" && this.isNullOrEmpty(this.chEvaluation.ncsn) && this.chType.reqNcIfValid == "T" && this.chType.usingNcTrace == "T") {
+                                self.createNc(self.scope.currentNumber);
                             }
                         }
                         deferred.resolve( [] );
