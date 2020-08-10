@@ -1,4 +1,4 @@
-// LINT_TAG 52681F8950D3C6CCF2B48F89369816668DCAC265405D7A64254338EA79291DD9
+// LINT_TAG 162AADC2B82BF74A100C9F1FB1C38703BECCFEC0E559E299C6BBA6ED9FE31DF5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -310,6 +310,7 @@ public class IPInspectionController {
                 response = inspectionService.createIpRecord(req);
             }
         } catch (Throwable th) {
+            th.printStackTrace();
             response = new IPInspectionResponseDTO();
             logger.error("Service failed due to unexpected exception: " + th.getMessage(), th);
             th.printStackTrace();
@@ -362,7 +363,7 @@ public class IPInspectionController {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getIpsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("IP" + req.getIpsn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new BaseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");
@@ -955,7 +956,7 @@ public class IPInspectionController {
         try {
             RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getIpsn(), "IP", userInfo.getLoginId(), req.getBusinessUnit(), false);
             if (lockRes.isSuccess() ) {
-                pushNotificationService.publish(req.getIpsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                pushNotificationService.publish("IP" + req.getIpsn()+req.getBusinessUnit(), lockRes.getLockStatus());
             } else {
                 response = new BaseDTO();
                 response.setMessage("UNABLE_TO_GET_LOCK");

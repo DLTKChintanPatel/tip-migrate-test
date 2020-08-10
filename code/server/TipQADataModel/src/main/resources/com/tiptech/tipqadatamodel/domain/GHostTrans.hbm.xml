@@ -99,7 +99,7 @@
       <column length="10" name="HOST_ORGANIZATION"/>
     </property>
     <property name="errorMsg" type="string">
-      <column length="100" name="ERROR_MSG">
+      <column length="4000" name="ERROR_MSG">
         <comment>Error Message to be passed back to the host ERP/MRP system.</comment>
       </column>
     </property>

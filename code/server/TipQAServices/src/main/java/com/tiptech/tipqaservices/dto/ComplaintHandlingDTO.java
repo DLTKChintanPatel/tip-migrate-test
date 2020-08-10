@@ -1,4 +1,4 @@
-// LINT_TAG C7E2CC5681323373161554D6180E2062F68411590BA90DF3FD1FD50810480A37
+// LINT_TAG E9B786A3BA5DF6F393FAEE135D8B055E9DA508472989D4DBC97E46BBDDBE1766
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +18,9 @@ import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChProductGroup;
 import com.tiptech.tipqadatamodel.domain.ChProductSubgroup;
 import com.tiptech.tipqadatamodel.domain.ChPwadmin;
+import com.tiptech.tipqadatamodel.domain.ChSerialEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChSerialMaster;
+import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
 import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.ChType;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
@@ -26,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GComplaintCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+
 import java.util.List;
 
 
@@ -51,6 +54,8 @@ public class ComplaintHandlingDTO extends BaseDTO {
     private List<GFracasIdentifier> gFracasIdentifierList;
     private List<GCaCode> correctiveActionCodes;
     private List<GCauseCodes> causeCodes;
+    private List<ChSerialEvaluation> serialEvaluations;
+    private List<ChSerialProduct> serialProduct;
     private boolean validateOnly;
     private boolean userAcceptedAllWarnings;
     private boolean recordAlreadyLocked;
@@ -257,4 +262,19 @@ public class ComplaintHandlingDTO extends BaseDTO {
         this.causeCodes = causeCodes;
     }
 
+    public List<ChSerialEvaluation> getSerialEvaluations() {
+        return serialEvaluations;
+    }
+
+    public void setSerialEvaluations(List<ChSerialEvaluation> serialEvaluations) {
+        this.serialEvaluations = serialEvaluations;
+    }
+
+    public List<ChSerialProduct> getSerialProduct() {
+        return serialProduct;
+    }
+
+    public void setSerialProduct(List<ChSerialProduct> serialProduct) {
+        this.serialProduct = serialProduct;
+    }
 }

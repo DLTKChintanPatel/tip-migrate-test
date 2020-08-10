@@ -1,4 +1,4 @@
-// LINT_TAG 9D38CB3101556FE2DBD2199684DB46DE684BDBFF1DA6FD1228E5F734B2A63DB9
+// LINT_TAG A04F64450C24B2A0DEA6BAAE1C4C39CB7EBCFAE035407CBCCB30D793828A20D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -168,7 +168,7 @@ public class WarehouseDAO {
         return record;
     }
     
-    public List<WarehouseItemRelationDTO> getWarehouseItemRelationDTOs(String warehouse, String businessUnit) {
+    public List<WarehouseItemRelationDTO> getWarehouseItemRelationDTOs(String warehouse, String businessUnit, long maxRecordCount) {
         StringBuilder sql = new StringBuilder();
 
         sql.append("  SELECT IR.PART_NUMBER, PART_DESC, IR.TRACE_BY_SERIAL_NUMBER, IR.TRACE_BY_LOT_CODE, IR.TRACE_BY_SHELF_LIFE, IR.SHELF_LIFE, IR.TRACE_BY_HEAT_CODE, IR.TRACE_BY_TRACE_CODE, IR.TRACE_BY_DATE_CODE, IR.ITEM_TYPE, IR.WHO_MODIFIED, IR.DATE_MODIFIED, IR.R_STATUS, IR.BUSINESS_UNIT, IR.WAREHOUSE ");
@@ -183,6 +183,10 @@ public class WarehouseDAO {
 
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("warehouse", warehouse);
+
+        if(maxRecordCount > 0) {
+            query.setMaxResults(((int)maxRecordCount));
+        }
 
         List<Object[]> resultList = query.list();
 

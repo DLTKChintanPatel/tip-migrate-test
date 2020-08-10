@@ -1,4 +1,4 @@
-// LINT_TAG 10DBFFE04FD0DBC1EB50F712EAFC5325E867F684A757BC7EAF1805F9CCB06F28
+// LINT_TAG 608A34FC62283D6FC8CC5A6426EF322DBDD69B9C619C86B242F82B9A0531D6A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,8 +47,6 @@ public class SnCustomData extends DomainBase {
     private String serialNum;
     private String screenName;
     private String batchNumber;
-    private String elementSpecInputType;
-    private String elementSpecInputValue;
 
     public String getScreenName() {
         return screenName;
@@ -208,21 +206,5 @@ public class SnCustomData extends DomainBase {
 
     public void setBatchNumber(String batchNumber) {
         this.batchNumber = batchNumber;
-    }
-
-    public String getElementSpecInputType() {
-        return elementSpecInputType;
-    }
-
-    public void setElementSpecInputType(String elementSpecInputType) {
-        this.elementSpecInputType = elementSpecInputType;
-    }
-
-    public String getElementSpecInputValue() {
-        return elementSpecInputValue;
-    }
-
-    public void setElementSpecInputValue(String elementSpecInputValue) {
-        this.elementSpecInputValue = elementSpecInputValue;
     }
 }

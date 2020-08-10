@@ -1,4 +1,4 @@
-// LINT_TAG 341D16C84DDE7DE828D660F69FA8F7F62F14CCD3D8CE0CA9335C4D42BA117EC2
+// LINT_TAG B579BAD35B07B2FF37B9DF4CD8FFAD0EFFBA95AF241A3F7717525A00C8BF4F4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.ChSource;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
@@ -115,7 +116,7 @@ import com.tiptech.tipqaservices.dto.GtCheckoutPreventValidInfo;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
-import com.tiptech.tipqaservices.dto.PersonnelIdFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelIdRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateResponseDTO;
@@ -475,8 +476,6 @@ public class ValidationService {
                     resultPair.setMessage("NO_CURRENT_PART_REVISION_IS_AVAILABLE");
                 }
             } else if(StringUtils.equals(aPartRev, aRecord.getPartRevision())) {
-                resultPair.setIsSuccessful(true);
-            } else if(aRecord.getPartRevision().equals(aPartRev)) {
                 resultPair.setIsSuccessful(true);
             } else {
                 resultPair.setIsSuccessful(false);
@@ -1053,15 +1052,16 @@ public class ValidationService {
 
     public ResultAndMessage validateSupplierSite(Session session, String value, String aBusinessUnit, ValidationType aValidationType, String supplierNumber) {
         ResultAndMessage resultPair = new ResultAndMessage();
-
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(aBusinessUnit);
+            String masterBusinessUnit = gBusinessUnit.getParentBu() == null ? "" : gBusinessUnit.getParentBu();
             List<String> siteCodes;
             if(session == null) {
-                siteCodes = supplierDAO.getSupplierSiteCodes(supplierNumber, aBusinessUnit, userInfo.getMasterBusinessUnit());
+                siteCodes = supplierDAO.getSupplierSiteCodes(supplierNumber, aBusinessUnit, masterBusinessUnit);
             } else {
-                siteCodes = supplierDAO.getSupplierSiteCodes(session, supplierNumber, aBusinessUnit, userInfo.getMasterBusinessUnit());
+                siteCodes = supplierDAO.getSupplierSiteCodes(session, supplierNumber, aBusinessUnit, masterBusinessUnit);
             }
             resultPair.isSuccessful = (!siteCodes.isEmpty() && siteCodes.contains(value));
             if(!resultPair.isSuccessful) {
@@ -2787,7 +2787,8 @@ public class ValidationService {
     public PersonnelIdRecordResponseDTO validatePersonnelId(PersonnelIdFindFormRequestDTO request) {
         PersonnelIdRecordResponseDTO response = new PersonnelIdRecordResponseDTO();
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        PersonnelIdFindFormResponseListDTO responseList = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitsWithMBU, null, null, request.getPersonnelId(), null, null, null, null, null, null, null, null);
+        PersonnelIdFindFormResponseListDTO responseList = tmPersonnelDAO.getTmPersonnelRecordList(
+                businessUnitsWithMBU, null, null, request.getPersonnelId(), null, null, null, null, null, null, null, null, null);
         if(isNull(responseList) || isNull(responseList.getPersonnelIdList()) || responseList.getPersonnelIdList().isEmpty()) {
             response.setMessage("PLEASE_ENTER_A_VALID_PERSONNEL_ID");
         } else if(responseList.getPersonnelIdList().size() > 0) {

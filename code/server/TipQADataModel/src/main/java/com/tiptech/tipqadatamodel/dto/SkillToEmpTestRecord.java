@@ -1,4 +1,4 @@
-// LINT_TAG 13A8E83BACFD0081EBD710ED058CEFEAE16ED08421F046309F60E56FF85BBCF0
+// LINT_TAG 68248AD949150D1884BC375EA4039757BB57BB8F829FA05D6D6C083F077E4C51
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmpTest;
+
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -34,7 +36,7 @@ public class SkillToEmpTestRecord extends GSkillsToEmpTest{
         this.testResults = (String)element[13];
         this.GSkillsToEmpTestPk = element[14] != null? ((Number)element[14]).longValue() : 0;
         this.courseDesc = (String)element[15];
-        this.classId = (String)element[16];
+        this.classId = element[16] != null ? new BigDecimal(((Number)element[16]).toString()).toString() : null;
                 
 
     }

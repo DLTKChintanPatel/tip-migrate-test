@@ -1,4 +1,4 @@
-// LINT_TAG A7DB0B70E818296B184BF4A5A9B2478E2893AAAAB8A49CD6905DDDD8EB249316
+// LINT_TAG 747967B66581F1ABF95FEA0D70F3AC5798C0A76DACFF2AC91C747DB5999F745B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -217,7 +217,7 @@ public class SupplierCategoryService {
                 srCategory = srSetupDao.getActiveCategory(request.getSrCategory(), request.getBusinessUnit());
                 if(srCategory != null){
                     useInSkipLotOldValue = srCategory.getUseInSkipLot();
-                    BeanUtils.copyProperties(request, srCategory, PropertyHelper.getNullPropertyNames(request));
+                    BeanUtils.copyProperties(request, srCategory);
                 }else{
                     response.setMessage("CATEGORY_NOT_FOUND");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

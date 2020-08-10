@@ -1,4 +1,4 @@
-// LINT_TAG 3C5EB5CFD9BA32A70C749D8867DF34C2C460C882E694D00D63DA4B4028B502B7
+// LINT_TAG F0AF6349105835D4B658D186C6C492DFC61FA5A3120C7938B2709FAF82F3956D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -586,7 +586,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
     }
 
-    private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
+    public void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;
         List<String> criteria = qOptions.getCriteria();
@@ -1837,6 +1837,10 @@ public class CorrectiveActionService extends BaseDAO {
         CaProcessResponseDTO response = new CaProcessResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         CaTypeHistDTO caTypeObj = caTypeDAO.getCaTypeHistDTO(correctObj.getCaType(), correctObj.getTypeRev(), businessUnitList);
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(caTypeObj.getBusinessUnit());
+        if((caTypeObj.getUseEmailForCa() == null || caTypeObj.getUseEmailForCa().isEmpty()) && gBusinessUnit != null) {
+            caTypeObj.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
+        }
         Date date = null;
         if (correctObj.getCaExtension() != null) {
             date = correctObj.getCaExtension();
@@ -1892,7 +1896,7 @@ public class CorrectiveActionService extends BaseDAO {
                     if(ccLoginId == null) {
                         ccLoginId = "";
                     }
-                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getWcaAssignmnt(),"CA", req.getBusinessUnit()));
+                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getWcaAssignmnt(),"CA", req.getBusinessUnit()), true);
                     //added in for incorrect setup
                     if(!isNullorEmpty(apprGrpResponse.getMessage())){
                         response.setMessage(apprGrpResponse.getMessage());
@@ -1937,7 +1941,7 @@ public class CorrectiveActionService extends BaseDAO {
                     for (int i = 0; i < approvalGroups.size(); i++) {
                         //Reassign to fist approval group in list
                         if (i == 0 && "F".equals(caTypeObj.getAutoAssignAuthorWa())) {
-                            ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(approvalGroups.get(i).getGroupId(),"CA", req.getBusinessUnit()));
+                            ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(approvalGroups.get(i).getGroupId(),"CA", req.getBusinessUnit()), false);
                             //added in for incorrect setup
                             if(!isNullorEmpty(apprGrpResponse.getMessage())){
                                 response.setMessage(apprGrpResponse.getMessage());
@@ -2029,7 +2033,7 @@ public class CorrectiveActionService extends BaseDAO {
                 if ("T".equals(caTypeObj.getAutoAssignAuthorWfl())) {
                     assignedTo = correctObj.getCaInspector();
                 } else if (!isNullorEmpty(caTypeObj.getFlwAssignmnt())) {
-                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getFlwAssignmnt(),"CA", req.getBusinessUnit()));
+                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getFlwAssignmnt(),"CA", req.getBusinessUnit()), true);
                     ccLoginId = caTypeObj.getFlwAssignmntCc();
                     if(ccLoginId == null) {
                         ccLoginId = "";
@@ -2067,7 +2071,7 @@ public class CorrectiveActionService extends BaseDAO {
                 if ("T".equals(caTypeObj.getAutoAssignAuthorWcl())) {
                     assignedToWcl = correctObj.getCaInspector();
                 } else if (!isNullorEmpty(caTypeObj.getWaitClsAssignmnt())) {
-                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getWaitClsAssignmnt(),"CA", req.getBusinessUnit()));
+                    ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(caTypeObj.getWaitClsAssignmnt(),"CA", req.getBusinessUnit()), true);
                     ccLoginId = caTypeObj.getWaitClsAssignmntCc();
                     if(ccLoginId == null) {
                         ccLoginId = "";
@@ -2217,7 +2221,7 @@ public class CorrectiveActionService extends BaseDAO {
         //get first record that you are not completing to assign to || get same record if rejecting
         for (CaAppr apprList : approvalGroups) {
             if (apprList.getDatetimeAppr() == null && (!apprList.getPresp().equals(request.getGroupId()) || ("REJ").equals(request.getApprovalStatus()))) {
-                ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprList.getPresp(),"CA", correctObj.getBusinessUnit()));
+                ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprList.getPresp(),"CA", correctObj.getBusinessUnit()), false);
                 //added in for incorrect setup
                 if(!isNullorEmpty(apprGrpResponse.getMessage())){
                     response.setMessage(apprGrpResponse.getMessage());
@@ -2341,6 +2345,10 @@ public class CorrectiveActionService extends BaseDAO {
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(dateToday, escNotifyWCL, businessUnit));
                 }
             }
+        }
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(correctObj.getBusinessUnit());
+        if((caTypeObj.getUseEmailForCa() == null || caTypeObj.getUseEmailForCa().isEmpty()) && gBusinessUnit != null) {
+            caTypeObj.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
         }
         if(sendEmail && "T".equals(caTypeObj.getUseEmailForCa())) {
             notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), "", false, assignedTo, ccLoginId, false, isProcessing);
@@ -3397,6 +3405,10 @@ public class CorrectiveActionService extends BaseDAO {
         agingService.saveAgingInfo("CA", fetched.getCasn(), previousStatus, fetched.getCaStatus(),
                 fetched.getCaWhoResp(), fetched.getCaDeptResp(), fetched.getCaRev(),
                 req.getComments(), userInfo.getLoginId(), fetched.getBusinessUnit());
+        GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(caType.getBusinessUnit());
+        if((caType.getUseEmailForCa() == null || caType.getUseEmailForCa().isEmpty()) && gBusinessUnit != null) {
+            caType.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
+        }
         //Update the subscriber of CAs
         if("T".equals(caType.getUseEmailForCa())) {
             notificationTemplateService.writeEmailRecordForCa(fetched, "", req.getComments(), false, "", "", false, true);

@@ -1,4 +1,4 @@
-// LINT_TAG AE6C019EDF66DA9952636B486EC3C64BA74D21D3D2A461D9BF22DFC0D39EF4C
+// LINT_TAG DE63CF81B9D2C890EC5C841610BC27F1BE2F99B0ECA1B1CD15BA41A4C006688
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.domain.SfeBatchToSerialNums;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
 import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroupsHist;
+import com.tiptech.tipqadatamodel.domain.SnAssetCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -75,6 +76,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -130,7 +132,7 @@ public class ShopFloorDAO extends BaseDAO {
         String projectsql = projectAccess.createProjectSQL( "G_WORK_ORDERS.PROJECT", loginId, busUnit );
 
         StringBuilder sb = new StringBuilder( 4092 );
-        sb.append( "SELECT G_WORK_ORDERS.WORK_ORDER, \n" );
+        sb.append( "SELECT DISTINCT G_WORK_ORDERS.WORK_ORDER, \n" );
         sb.append( "G_WORK_ORDERS.PART_NUMBER, \n" );
         sb.append( "G_WORK_ORDERS.PART_REVISION, \n" );
         sb.append( "G_WORK_ORDERS.WORK_ORDER_STATUS, \n" );
@@ -723,6 +725,9 @@ public class ShopFloorDAO extends BaseDAO {
         }
         if (!isNullorEmpty(req.getAlternate())) {
             cr.add(Restrictions.eq("alterNate", req.getAlternate()));
+        }
+        if(!isNullorEmpty(req.getRouteCode())) {
+            cr.add(Restrictions.eq("routeCode", req.getRouteCode()));
         }
     }
     
@@ -2220,8 +2225,12 @@ public class ShopFloorDAO extends BaseDAO {
         }
         return (List<GWorkOrdersPickList>) cr.list();
     }
+    public boolean saveOrUpdateSpecificInstructionList ( List<SnSpecInstructions> specificInstructions) {
+        return saveOrUpdateSpecificInstructionList ( specificInstructions, null);
+    }
+
     
-     public boolean saveOrUpdateSpecificInstructionList ( List<SnSpecInstructions> specificInstructions) {
+     public boolean saveOrUpdateSpecificInstructionList ( List<SnSpecInstructions> specificInstructions, HashMap<String, List<SnTransSpecInstRel>> snTransSpecListToUpdate) {
         Transaction transaction = null;
         Session session = sessionFactory.openSession();
         boolean isSuccess = false;
@@ -2229,10 +2238,18 @@ public class ShopFloorDAO extends BaseDAO {
             transaction = session.beginTransaction();
             transaction.setTimeout( 1000 );
             for (SnSpecInstructions specificInstruction: specificInstructions) {
+                session.saveOrUpdate( specificInstruction );
                 SnSpecInstructionsExt specificInstructionExt = new SnSpecInstructionsExt();
                 BeanUtils.copyProperties(specificInstruction, specificInstructionExt);
                 session.saveOrUpdate(specificInstructionExt);
-                session.update( specificInstruction );
+                if (!isNull(snTransSpecListToUpdate) && snTransSpecListToUpdate.containsKey(specificInstruction.getWorkOrder())) {
+                    for (SnTransSpecInstRel snTransSpecInstRel : snTransSpecListToUpdate.get(specificInstruction.getWorkOrder())) {
+                        snTransSpecInstRel.setSnrev(snTransSpecInstRel.getSnrev() + 1);
+                        snTransSpecInstRel.setSpecInstSn(specificInstruction.getSpecInstSn());
+                        snTransSpecInstRel.setSpecInstRev(specificInstruction.getSpecInstRev());
+                        session.saveOrUpdate(snTransSpecInstRel);
+                    }
+                }
             }
             
             transaction.commit();
@@ -2467,5 +2484,56 @@ public class ShopFloorDAO extends BaseDAO {
             }
             throw e;
         }
+    }
+
+    public List<SnAssetCustomData> getSnAssetCustomDataBySnCustomDataPk(long snCustomDataPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snCustomDataPk", snCustomDataPk));
+        return queryList(SnAssetCustomData.class, conditions);
+    }
+
+    public SnAssetCustomData getSnAssetCustomDataBySnCustomDataPkAndGroupNo(long snCustomDataPk, long groupNo) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snCustomDataPk", snCustomDataPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "groupNo", groupNo));
+        return querySingle(SnAssetCustomData.class, conditions);
+    }
+
+    public List<SnAssetCustomData> getSnAssetCustomDataBySnCustomDataPkList(List<Long> snCustomDataPkList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "snCustomDataPk", snCustomDataPkList));
+        return queryList(SnAssetCustomData.class, conditions);
+    }
+
+    public List<SnTransSpecInstRel> getSnTransSpecInstRelForOpStep( String workOrder, String operationCode,
+                                                                    long stepOrder, long subStepOrder, String businessUnit) {
+        StringBuilder sql = new StringBuilder( 512 );
+        sql.append( "SELECT SN_TRANS_SPEC_INST_REL.SN_TRANS_SPEC_INST_REL_PK, \n" +
+                "       SN_TRANS_SPEC_INST_REL.SNSN, \n" +
+                "       SN_TRANS_SPEC_INST_REL.REVISION, \n" +
+                "       SN_TRANS_SPEC_INST_REL.BUSINESS_UNIT, \n" +
+                "       SN_TRANS_SPEC_INST_REL.SPEC_INST_SN, \n" +
+                "       SN_TRANS_SPEC_INST_REL.SPEC_INST_REV \n" +
+                " FROM SN_TRANS_SPEC_INST_REL \n" +
+                " WHERE SNSN = (SELECT MIN(STEP_SN)\n " +
+                "              FROM G_WORK_ORDER_OPERATION_STEPS" +
+                "                   WHERE WORK_ORDER = :workOrder\n" +
+                "                       AND OPERATION_CODE = :operationCode\n" +
+                "                       AND STEP_ORDER       = :stepOrder\n" +
+                "                       AND STEP_ORDER_SUB   = :subStepOrder\n" +
+                "                       AND BUSINESS_UNIT    = :businessUnit)" +
+                "   AND BUSINESS_UNIT = :businessUnit" );
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery( sql.toString() );
+        query.setParameter( "workOrder", workOrder );
+        query.setParameter( "operationCode", operationCode );
+        query.setParameter( "stepOrder", stepOrder );
+        query.setParameter( "subStepOrder", subStepOrder );
+        query.setParameter( "businessUnit", businessUnit );
+
+        query.addEntity(SnTransSpecInstRel.class);
+
+        List<SnTransSpecInstRel> result = query.list();
+        return result;
     }
 }

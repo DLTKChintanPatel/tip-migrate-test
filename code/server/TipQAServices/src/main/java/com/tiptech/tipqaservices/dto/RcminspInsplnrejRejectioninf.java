@@ -1,8 +1,10 @@
-// LINT_TAG 7EEAA6F607AB45891A4DE2BBAF0C0E28C59E35D9E35829465D26B43A2C5F3996
+// LINT_TAG 2F893AFA3D61C3543CE0F05D1D2B2BB429EC7B8618AC8CE2DC71FF0974B6E5CE
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+
+import java.math.BigDecimal;
 
 public class RcminspInsplnrejRejectioninf {
     private String rcminspInsplnrejRejectioninfRejQty;
@@ -12,28 +14,29 @@ public class RcminspInsplnrejRejectioninf {
     private String rejRsnCd;
     private String scrpRsnCd;
     private EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE transType;
+    private BigDecimal quantity;
 
     public String getXmlString() {
         StringBuilder sb = new StringBuilder();
-        sb.append("<RCMINSP_INSPLNREJ_REJECTIONINF keys=\"REJ_LOC_ID REJ_RSN_CD S_REJ_DISPN_CD\" tranType=\"%transType%\">");
-        sb.append("    <RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY>%rcminspInsplnrejRejectioninfRejQty%</RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY>");
+        sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF keys=\"REJ_LOC_ID REJ_RSN_CD S_REJ_DISPN_CD\" tranType=\"%transType%\">\n");
+        sb.append(" <RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY>%rcminspInsplnrejRejectioninfRejQty%</RCMINSP_INSPLNREJ_REJECTIONINF_REJ_QTY>\n");
 
         if(!StringHelper.isNullorEmpty(sOpRejDispnCd)){
-            sb.append("    <S_OP_REJ_DISPN_CD>%sOpRejDispnCd%</S_OP_REJ_DISPN_CD>");
+            sb.append(" <S_OP_REJ_DISPN_CD>%sOpRejDispnCd%</S_OP_REJ_DISPN_CD>\n");
         }
         if(!StringHelper.isNullorEmpty(sRejDispnCd)){
-            sb.append("    <S_REJ_DISPN_CD>%sRejDispnCd%</S_REJ_DISPN_CD>");
+            sb.append(" <S_REJ_DISPN_CD>%sRejDispnCd%</S_REJ_DISPN_CD>\n");
         }
         if(!StringHelper.isNullorEmpty(rejLocId)){
-            sb.append("    <REJ_LOC_ID>%rejLocId%</REJ_LOC_ID>");
+            sb.append(" <REJ_LOC_ID>%rejLocId%</REJ_LOC_ID>\n");
         }
         if(!StringHelper.isNullorEmpty(rejRsnCd)){
-            sb.append("    <REJ_RSN_CD>%rejRsnCd%</REJ_RSN_CD>");
+            sb.append(" <REJ_RSN_CD>%rejRsnCd%</REJ_RSN_CD>\n");
         }
         if(!StringHelper.isNullorEmpty(scrpRsnCd)){
-            sb.append("    <SCRP_RSN_CD>%scrpRsnCd%</SCRP_RSN_CD>");
+            sb.append(" <SCRP_RSN_CD>%scrpRsnCd%</SCRP_RSN_CD>\n");
         }
-        sb.append("</RCMINSP_INSPLNREJ_REJECTIONINF>");
+        sb.append(" </RCMINSP_INSPLNREJ_REJECTIONINF>\n");
         String xmlString  = sb.toString();
         xmlString = xmlString.replaceAll("%transType%", transType.getValue());
         if(!StringHelper.isNullorEmpty(rcminspInsplnrejRejectioninfRejQty)) {
@@ -111,5 +114,13 @@ public class RcminspInsplnrejRejectioninf {
 
     public void setTransType(EnumTypes.DELTEK_OUTBOUND_OBJECT_TRANS_TYPE transType) {
         this.transType = transType;
+    }
+
+    public BigDecimal getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(BigDecimal quantity) {
+        this.quantity = quantity;
     }
 }

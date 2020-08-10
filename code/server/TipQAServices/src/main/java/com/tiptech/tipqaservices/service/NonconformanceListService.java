@@ -1,4 +1,4 @@
-// LINT_TAG B8930A57FED1A525077529B402EE9D515031BB52DA4313B6FF95E3A57F0A8865
+// LINT_TAG 7B985EDD795C1F8EB1A3CD06FAB7316F47A756A04B26E39621D03B3794F15473
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -651,6 +651,12 @@ public class NonconformanceListService {
                         joins.add(join);
                     }
                     break;
+                case "SHAND_NC_WORK_ORDER":
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_MULTIPLE_WORK_ORDERS ")) {
+                        String join = "LEFT JOIN NC_MULTIPLE_WORK_ORDERS ON NC_MULTIPLE_WORK_ORDERS.NCSN = NONCONFORM.NCSN and NC_MULTIPLE_WORK_ORDERS.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    break;
                 default:
                     break;
             }
@@ -791,8 +797,16 @@ public class NonconformanceListService {
     private void allocateTraceable(StringBuilder sql) {
         sql.append("(").append("NC_SERIAL_CREATE.NC_SERIAL_CREATE_PK IS NOT NULL").append(")");
     }
-    
-    private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
+
+    private void allocateWorkOrder(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
+        List<String> columns = new ArrayList<>();
+        columns.add("NONCONFORM.WORK_ORDER");
+        columns.add("NC_MULTIPLE_WORK_ORDERS.WORK_ORDER");
+        String key = "QBNCworkOrder";
+        queryService.textSpecial(columns, sql, curr, variables, key);
+    }
+
+    public void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;
         List<String> criteria = qOptions.getCriteria();
@@ -858,6 +872,12 @@ public class NonconformanceListService {
                 case "SHAND_NC_SERIAL":
                     sql.append("(");
                     allocateTraceable(sql);
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_NC_WORK_ORDER":
+                    sql.append("(");
+                    allocateWorkOrder(sql, curr, qOptions.getLists());
                     sql.append(")");
                     criteria.set(critIdx, sql.toString());
                     break;

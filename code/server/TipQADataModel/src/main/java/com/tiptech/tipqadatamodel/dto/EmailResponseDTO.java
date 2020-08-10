@@ -1,4 +1,4 @@
-// LINT_TAG 154368E2AED4A43CF76B8BC3BAAE09940E9FF55BFDC712B4F177F543C901BFA7
+// LINT_TAG 9D1B71046BC5B01CEE4CD196788C333A2C08D3F81C1288653EFF1176C26B9015
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,12 +7,15 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 
 
 public class EmailResponseDTO extends BaseDTO{
     private AcIds lastSuccessfulSentId;
     private boolean sentSuccess;
     private boolean supervisorNotFound;
+    //For TM
+    private TmPersonnel lastSentSuccessfulPersonnelId;
 
     public AcIds getLastSuccessfulSentId() {
         return lastSuccessfulSentId;
@@ -45,4 +48,13 @@ public class EmailResponseDTO extends BaseDTO{
     public void setSupervisorNotFound(boolean supervisorNotFound) {
         this.supervisorNotFound = supervisorNotFound;
     }
+
+    public TmPersonnel getLastSentSuccessfulPersonnelId() {
+        return lastSentSuccessfulPersonnelId;
+    }
+
+    public void setLastSentSuccessfulPersonnelId(TmPersonnel lastSentSuccessfulPersonnelId) {
+        this.lastSentSuccessfulPersonnelId = lastSentSuccessfulPersonnelId;
+    }
+
 }

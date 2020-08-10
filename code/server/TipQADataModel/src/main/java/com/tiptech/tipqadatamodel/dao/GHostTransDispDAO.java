@@ -1,4 +1,4 @@
-// LINT_TAG AFDEB09E5017F514B2EBE23D3FF3D980A7F82D523D4561241263377CF92AE7C5
+// LINT_TAG AADACBC528FAD782ACF17B163DFA1A1A157CAC41ECEE161BFAE86050535D16CE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
@@ -15,9 +15,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Order;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
-import javax.persistence.criteria.Order;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -71,6 +71,10 @@ public class GHostTransDispDAO extends BaseDAO{
         cr.add(Restrictions.eq("businessUnit",agentInfo.getBusinessUnit()));
         GHostTransDisp gHostTransDisp = (GHostTransDisp) cr.uniqueResult();
         return gHostTransDisp ;
+    }
+
+    public static void sortHostTransDispForDeltek(List<GHostTransDisp> hostTransDispList) {
+        hostTransDispList.sort((GHostTransDisp a, GHostTransDisp b) -> a.getGHostTransDispPk() < b.getGHostTransDispPk() ? -1: 1);
     }
 
     public List<GHostTransDisp> getGHostTransDispListForReceiver (String qaOrderNumber, Long hostInspId, String businessUnit) {

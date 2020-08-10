@@ -1,4 +1,4 @@
-// LINT_TAG 562A8DA29790C5C4F4DA1A2B9FD940D5D8C34EEB32540A049A387236BB785749
+// LINT_TAG 9B7F7620F0169002C5F58BFBE81761A35AAD344D5A0619FEF367DD685C886835
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -38,7 +38,8 @@ public class RecordLockingDAO extends BaseDAO{
 
         sql.append("    FROM AC_IDS \n");
         sql.append("    WHERE LOGINID = G.LOCK_BY) \n");
-        sql.append("    AS NAME \n");
+        sql.append("    AS NAME, ");
+        sql.append("    G.SESSION_ID \n");
         sql.append("FROM G_LOCK_FILE G \n");
         sql.append("WHERE LOCK_SN = :LOCKSN \n");
         sql.append("AND MODULE_CODE = :MODULE_CODE \n");
@@ -67,7 +68,8 @@ public class RecordLockingDAO extends BaseDAO{
 
         sql.append("    FROM AC_IDS \n");
         sql.append("    WHERE LOGINID = G.LOCK_BY) \n");
-        sql.append("    AS NAME \n");
+        sql.append("    AS NAME, \n");
+        sql.append("    G.SESSION_ID \n");
         sql.append("FROM G_LOCK_FILE G \n");
         sql.append("WHERE LOCK_SN = :LOCKSN \n");
         sql.append("AND MODULE_CODE = :MODULE_CODE \n");
@@ -86,10 +88,10 @@ public class RecordLockingDAO extends BaseDAO{
         return (Object[])lockRecord;
     }
 
-    public int lockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
+    public int lockRecord(long lockSN, String moduleCode, String loginId, String businessUnit, String sessionID) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("INSERT INTO G_LOCK_FILE (LOCK_SN, LOCK_BY, LOCK_DATE, MODULE_CODE, BUSINESS_UNIT, RECORD_LOCKED, LOCKED_FOR_OFFLINE) \n");
-        sql.append("VALUES (").append(lockSN).append(", '").append(loginId).append("', CURRENT_TIMESTAMP, '").append(moduleCode).append("', '").append(businessUnit).append("', 'T', 'T')");
+        sql.append("INSERT INTO G_LOCK_FILE (LOCK_SN, LOCK_BY, LOCK_DATE, MODULE_CODE, BUSINESS_UNIT, RECORD_LOCKED, LOCKED_FOR_OFFLINE, SESSION_ID) \n");
+        sql.append("VALUES (").append(lockSN).append(", '").append(loginId).append("', CURRENT_TIMESTAMP, '").append(moduleCode).append("', '").append(businessUnit).append("', 'T', 'T', '").append(sessionID).append("')");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -97,19 +99,20 @@ public class RecordLockingDAO extends BaseDAO{
         return updated;
     }
 
-    public int lockRecordWithValue(long lockSN, String moduleCode, String loginId, String lockValue, String businessUnit) throws Exception{
+    public int lockRecordWithValue(long lockSN, String moduleCode, String loginId, String lockValue, String businessUnit, String currentSessionID) throws Exception{
         StringBuilder sql = new StringBuilder(2048);
-        sql.append("INSERT INTO G_LOCK_FILE (LOCK_SN, LOCK_BY, LOCK_DATE, MODULE_CODE, BUSINESS_UNIT, RECORD_LOCKED, LOCKED_FOR_OFFLINE, LOCK_VALUE) \n");
-        sql.append("VALUES (").append(lockSN).append(", '").append(loginId).append("', CURRENT_TIMESTAMP, '").append(moduleCode).append("', '").append(businessUnit).append("', 'T', 'T', :LOCK_VALUE)");
+        sql.append("INSERT INTO G_LOCK_FILE (LOCK_SN, LOCK_BY, LOCK_DATE, MODULE_CODE, BUSINESS_UNIT, RECORD_LOCKED, LOCKED_FOR_OFFLINE, LOCK_VALUE, SESSION_ID) \n");
+        sql.append("VALUES (").append(lockSN).append(", '").append(loginId).append("', CURRENT_TIMESTAMP, '").append(moduleCode).append("', '").append(businessUnit).append("', 'T', 'T', :LOCK_VALUE, :SESSIONID)");
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("LOCK_VALUE", lockValue);
+        query.setParameter("SESSIONID", currentSessionID);
         int updated = query.executeUpdate();
         return updated;
     }
 
-     public boolean deleteLockRecord(long lockSN, String moduleCode, String loginId, String businessUnit) throws Exception{
+     public boolean deleteLockRecord(long lockSN, String moduleCode, String loginId, String businessUnit, String currentSessionID) throws Exception{
 
         Session session = sessionFactory.getCurrentSession();
 //        CriteriaBuilder cb = session.getCriteriaBuilder();
@@ -143,6 +146,10 @@ public class RecordLockingDAO extends BaseDAO{
         sql.append("AND RECORD_LOCKED = 'T' \n");
         sql.append("AND LOCK_BY = :LOGINID \n");
 
+         if (!StringHelper.isNullorEmpty(currentSessionID)) {
+             sql.append("AND SESSION_ID = :SESSIONID \n");
+         }
+
         //Get current session and create query:
         NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters to query:
@@ -154,12 +161,15 @@ public class RecordLockingDAO extends BaseDAO{
         }
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("LOGINID", loginId);
+         if (!StringHelper.isNullorEmpty(currentSessionID)) {
+             query.setParameter("SESSIONID", currentSessionID);
+         }
         //int updated =
         query.executeUpdate();
         return true;
     }
 
-    public boolean deleteLockRecordWithValue(long lockSN, String moduleCode, String loginId, String lockValue, String businessUnit) throws Exception{
+    public boolean deleteLockRecordWithValue(long lockSN, String moduleCode, String loginId, String lockValue, String businessUnit, String currentSessionID) throws Exception{
 
         Session session = sessionFactory.getCurrentSession();
 //        CriteriaBuilder cb = session.getCriteriaBuilder();
@@ -196,6 +206,10 @@ public class RecordLockingDAO extends BaseDAO{
             sql.append("AND LOCK_VALUE = :LOCK_VALUE \n");
         }
 
+        if (!StringHelper.isNullorEmpty(currentSessionID)) {
+            sql.append("AND SESSION_ID = :SESSIONID \n");
+        }
+
         //Get current session and create query:
         NativeQuery query = session.createNativeQuery(sql.toString());
         //Add parameters to query:
@@ -209,6 +223,10 @@ public class RecordLockingDAO extends BaseDAO{
         query.setParameter("LOGINID", loginId);
         if (StringHelper.isNullorEmpty(lockValue)) {
             query.setParameter("LOCK_VALUE", lockValue);
+        }
+
+        if (!StringHelper.isNullorEmpty(currentSessionID)) {
+            query.setParameter("SESSIONID", currentSessionID);
         }
         //int updated =
         query.executeUpdate();

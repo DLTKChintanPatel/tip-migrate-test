@@ -1,4 +1,4 @@
-// LINT_TAG 13655FA82075DF7D2C5BC7F5A5F9EA3C73F5FE002D6EC4508C122D5FE829622C
+// LINT_TAG CCE882E8B24B18CD29F75383B0252E139593B14E73B91C6FBDB5B6FF4E1B080D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
@@ -201,11 +201,12 @@ public class SupplierRatingDAO {
         StringBuilder sql = new StringBuilder(2048);
         
         sql.append(" SELECT DISTINCT V.V_NUMBER, V.V_NAME, V.V_STATUS, V.PARENT_V_NUMBER, S.APP_CLASS, S.SITE_CODE ");
-        sql.append(" FROM G_VENDOR V, G_VENDOR_REPORT_SETUP R, G_VENDOR_SURVEY S ");
+        sql.append(" FROM G_VENDOR V ");
+        sql.append(" LEFT JOIN G_VENDOR_REPORT_SETUP R ON ");
+        sql.append(" ((V.V_NUMBER = R.SUPPLIER) AND (V.BUSINESS_UNIT = R.BUSINESS_UNIT) AND (R.R_STATUS = 'A')) ");
+        sql.append(" LEFT JOIN G_VENDOR_SURVEY S ON \t((V.V_NUMBER = S.SUPPLIER) AND (V.BUSINESS_UNIT = S.BUSINESS_UNIT))  ");
         sql.append(" WHERE ");
-        sql.append(" (V.V_NUMBER = R.SUPPLIER) AND (V.BUSINESS_UNIT = R.BUSINESS_UNIT) AND (R.R_STATUS = 'A') ");
-        sql.append("  AND (V.V_NUMBER = S.SUPPLIER) AND (V.BUSINESS_UNIT = S.BUSINESS_UNIT) ");
-        sql.append("  AND (V.BUSINESS_UNIT IN (:BU_LIST)) ");
+        sql.append("  (V.BUSINESS_UNIT IN (:BU_LIST)) ");
         sql.append("  AND (V.R_STATUS = 'A') ");
         List<String> supList = request.getSupplier();
         if ( supList != null && supList.size() > 0 ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3D9EB9BA3ED7E5F4D8AC903C6F7AE870E634180D05E20695DF13998216AEA319
+// LINT_TAG 3CA1B84D9279F5DDC3E4A2DD8818C9B5439A2220F004B24B382634249825D6B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -30,6 +30,7 @@ import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.List;
 
 @SuppressWarnings("DuplicatedCode")
 @Service(value = "TipcpintfxsServiceClient")
@@ -350,14 +351,14 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         return xml;
     }
 
-    public TipcpintfxsServiceClientBaseResponseDTO insertSnAssignOut(String serialId, String workOrder, String companyId, AgentInfoDTO agentInfo) {
+    public TipcpintfxsServiceClientBaseResponseDTO insertSnAssignOut(List<String> serialIds, String workOrder, String companyId, AgentInfoDTO agentInfo) {
         TipcpintfxsServiceClientBaseResponseDTO response = new TipcpintfxsServiceClientBaseResponseDTO();
         Tipqapcmmomnt request = new Tipqapcmmomnt();
         QAToDeltekOptions deltekOptions = agentInfo.getInterfaceOptions().qAToDeltekOptions;
         request.setCompanyId(companyId);
         request.setSystemName(deltekOptions.deltekSystem);
 
-        request.setDocument(processXMLStringForDocumentOfSnAssignOutInsert(serialId, workOrder));
+        request.setDocument(processXMLStringForDocumentOfSnAssignOutInsert(serialIds, workOrder, "UPDATE", "INSERT"));
         log.debug("Making soap request: " + deltekOptions.webServiceURL + suffixWebserviceUrl);
         TipqapcmmomntResponse snAssignOutResponse = (TipqapcmmomntResponse) makeSOAPRequest(deltekOptions.webServiceURL + suffixWebserviceUrl,
                 request,
@@ -371,24 +372,36 @@ public class TipcpintfxsServiceClient extends BaseSOAPClient {
         return response;
     }
 
-    private String processXMLStringForDocumentOfSnAssignOutInsert(String serialId, String workOrder) {
+    private String processXMLStringForDocumentOfSnAssignOutInsert(List<String> serialIds, String workOrder, String woTransType, String serialNumTransType) {
         String xml = "<?xml version=\"1.0\" encoding=\"UTF-8\"?>"
                 + "   <tipqapcmmomnt xmlns=\"http://www.deltek.com/enterprise/integration/tipqapcmmomnt\">"
-                + "   <PCMMOMNT_MOHDR_HDR tranType=\"INSERT\">"
+                + "   <PCMMOMNT_MOHDR_HDR tranType=\"%WO_TRANS_TYPE%\">"
                 + "       <MO_ID>%MO_ID_VALUE%</MO_ID>"
-                + "       <PCMMOMNT_SERIALLOT_DTL tranType=\"INSERT\">"
-                + "           <SERIAL_ID>%SERIAL_ID_VALUE%</SERIAL_ID>"
-                + "       </PCMMOMNT_SERIALLOT_DTL>"
+                + "%SERIAL_NUMBER_XML%"
                 + "   </PCMMOMNT_MOHDR_HDR>"
                 + "   </tipqapcmmomnt>";
+
         xml = xml.replaceAll("%MO_ID_VALUE%", workOrder == null ? "" : workOrder);
-        xml = xml.replaceAll("%SERIAL_ID_VALUE%", serialId == null ? "" : serialId);
+
+        String serialXML = "";
+        String serialXMLTemplate = "       <PCMMOMNT_SERIALLOT_DTL tranType=\"%SN_TRANS_TYPE%\">"
+                + "           <SERIAL_ID>%SERIAL_ID_VALUE%</SERIAL_ID>"
+                + "       </PCMMOMNT_SERIALLOT_DTL>";
+
+        for(String serial: serialIds){
+            serialXML += serialXMLTemplate;
+            serialXML = serialXML.replace("%SERIAL_ID_VALUE%", serial);
+        }
+        xml = xml.replaceAll("%SERIAL_NUMBER_XML%", serialXML == null ? "" : serialXML);
+
+        xml = xml.replaceAll("%WO_TRANS_TYPE%", woTransType == null ? "" : woTransType);
+        xml = xml.replaceAll("%SN_TRANS_TYPE%", serialNumTransType == null ? "" : serialNumTransType);
         return xml;
     }
 
     private String processXMLStringForDocumentOfRcvinspdispupdate(RcminspInsphdrQcinspections inspections) {
         String xml = "<?xml version=\"1.0\"?>\n"
-                + "<rcvinspdispupdate xmlns=\"http://www.deltek.com/enterprise/integration/rcvinspdispupdate\">"
+                + "<rcvinspdispupdate xmlns=\"http://www.deltek.com/enterprise/integration/rcvinspdispupdate\">\n"
                 + inspections.getXmlString()
                 + "</rcvinspdispupdate>";
         return xml;

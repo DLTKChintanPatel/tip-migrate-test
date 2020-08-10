@@ -1,4 +1,4 @@
-// LINT_TAG 697066B65CA607EBCC04D85590E784EE9A864AE123763EB11FF009020E48EE48
+// LINT_TAG 43B8243905D8C7ADAAA52E854DBD9EEBE59146C342F2FF4D528B1F1F1A638940
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,7 +35,6 @@ public class ChEvaluationDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateActualReturn;
     private Long ncsn;
-    private String ncStatus;
     private Long evaluationMtsn;
     private long attachmentGrp;
     private String popupComplete;
@@ -53,6 +52,10 @@ public class ChEvaluationDTO {
     //ChEvaluationStd
     private long chEvaluationStdPk;
     private String costWorkType;
+
+    // Other
+    private String ncStatus;
+    private String ncnumber;
 
     public long getChsn() {
         return chsn;
@@ -270,4 +273,11 @@ public class ChEvaluationDTO {
         this.ncStatus = ncStatus;
     }
 
+    public String getNcnumber() {
+        return ncnumber;
+    }
+
+    public void setNcnumber(String ncnumber) {
+        this.ncnumber = ncnumber;
+    }
 }

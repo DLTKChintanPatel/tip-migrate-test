@@ -1,4 +1,4 @@
-// LINT_TAG A3B9141E15107261F52F6FCC5705FE9EAE51E71A3CC422474BF1AB58D470F97E
+// LINT_TAG 178EB70DDBEC0B4DBCCF424368849D01013C98445EECCFCC162BB11EACC48835
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1395,11 +1395,11 @@ public class TraceableConfigurationListService {
                 List<Long> tiList = new ArrayList<>();
                 if(!isNullorEmpty(lowerList1.getLlPartNumber()) && (!isNullorEmpty(lowerList1.getLlSerialNumber()) || !isNullorEmpty(lowerList1.getLotCode()) || !isNullorEmpty(lowerList1.getHeatCode()) || !isNullorEmpty(lowerList1.getDateCode()))) {
                     ncList = nonconformanceDAO.getNcList(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
-                    ipList = itemDAO.getIp(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+                    ipList = itemDAO.getIp(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), lowerList1.getWorkOrder());
                     ipRecList = itemDAO.getIpBasicInfoList(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
-                    riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), buObject);
+                    riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), buObject, lowerList1.getWorkOrder());
                     riRecList = itemDAO.getRiBasicInfoList(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
-                    tiList = itemDAO.getTi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+                    tiList = itemDAO.getTi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), lowerList1.getWorkOrder());
                 }
                 tempChart.setNcCount(ncList.size());
                 tempChart.setClassName("default");
@@ -1529,7 +1529,7 @@ public class TraceableConfigurationListService {
                 }
                 responseChart.setClassName("hasNc");
             }
-            List<Long> ipList = itemDAO.getIp(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
+            List<Long> ipList = itemDAO.getIp(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), req.getWorkOrder());
             responseChart.setIpCount(ipList.size());
             responseChart.setIpsnList(ipList);
             List<IpRecMinimalInfoObj> ipRecList = itemDAO.getIpBasicInfoList(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
@@ -1542,7 +1542,7 @@ public class TraceableConfigurationListService {
                     break;
                 }
             }
-            List<Long> riList = itemDAO.getRi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), buObject);
+            List<Long> riList = itemDAO.getRi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), buObject, req.getWorkOrder());
             responseChart.setRiCount(riList.size());
             responseChart.setRisnList(riList);
             List<RiRecMinimalInfoObj> riRecList = itemDAO.getRiBasicInfoList(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
@@ -1555,7 +1555,7 @@ public class TraceableConfigurationListService {
                     break;
                 }
             }
-            List<Long> tiList = itemDAO.getTi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
+            List<Long> tiList = itemDAO.getTi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), req.getWorkOrder());
             responseChart.setTiCount(tiList.size());
             responseChart.setTiList(tiList);
         } else {
@@ -1677,27 +1677,26 @@ public class TraceableConfigurationListService {
         }
 
         if(req.getUlsn() == 0) {
+            if(StringUtils.isNotEmpty(req.getLlSerialNumber()) || StringUtils.isNotEmpty(req.getLotCode()) || StringUtils.isNotEmpty(req.getHeatCode()) || StringUtils.isNotEmpty(req.getDateCode()) || StringUtils.isNotEmpty(req.getWorkOrder())) {
+                List<Long> ncList = itemDAO.getNc(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit(), req.getWorkOrder());
+                List<Long> ipList = itemDAO.getIp(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit(), req.getWorkOrder());
+                List<Long> riList = itemDAO.getRi(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit(), buObject, req.getWorkOrder());
+                List<Long> tiList = itemDAO.getTi(req.getLlPartNumber(), req.getLlSerialNumber(), req.getLotCode(), req.getHeatCode(), req.getDateCode(), req.getBusinessUnit(), req.getWorkOrder());
+                if(ncList.size() > 0) {
+                    response.setNcList(nonconformanceDAO.getNonconformList(ncList, req.getBusinessUnit()));
+                }
+                if(ipList.size() > 0) {
+                    response.setIpList(inspectionDAO.getIPInspectList(businessUnits, ipList));
+                }
+                if(riList.size() > 0) {
+                    response.setRiList(riRecordDAO.getSiRecordByRisn(riList, businessUnits));
+                }
+                if(tiList.size() > 0) {
+                    response.setTiList(testInspectListDAO.getTestInspectList(tiList, businessUnits));
+                }
 
-            SnLowerLevel lowerLevel = itemDAO.getSnLowerLevel(req.getLlsn(), req.getBusinessUnit());
-            List<Long> ncList = itemDAO.getNc(lowerLevel.getLlPartNumber(), lowerLevel.getLlSerialNumber(), lowerLevel.getLotCode(), lowerLevel.getHeatCode(), lowerLevel.getDateCode(), lowerLevel.getBusinessUnit());
-            List<Long> ipList = itemDAO.getIp(lowerLevel.getLlPartNumber(), lowerLevel.getLlSerialNumber(), lowerLevel.getLotCode(), lowerLevel.getHeatCode(), lowerLevel.getDateCode(), lowerLevel.getBusinessUnit());
-            List<Long> riList = itemDAO.getRi(lowerLevel.getLlPartNumber(), lowerLevel.getLlSerialNumber(), lowerLevel.getLotCode(), lowerLevel.getHeatCode(), lowerLevel.getDateCode(), lowerLevel.getBusinessUnit(), buObject);
-            List<Long> tiList = itemDAO.getTi(lowerLevel.getLlPartNumber(), lowerLevel.getLlSerialNumber(), lowerLevel.getLotCode(), lowerLevel.getHeatCode(), lowerLevel.getDateCode(), lowerLevel.getBusinessUnit());
-
-            if(ncList.size() > 0) {
-                response.setNcList(nonconformanceDAO.getNonconformList(ncList, req.getBusinessUnit()));
+                response.setSerialRelation(gSerialAssignDAO.getGSerialAssignRecord(req.getLlSerialNumber(), req.getLlPartNumber(), req.getBusinessUnit()));
             }
-            if(ipList.size() > 0) {
-                response.setIpList(inspectionDAO.getIPInspectList(businessUnits, ipList));
-            }
-            if(riList.size() > 0) {
-                response.setRiList(riRecordDAO.getSiRecordByRisn(riList, businessUnits));
-            }
-            if(tiList.size() > 0) {
-                response.setTiList(testInspectListDAO.getTestInspectList(tiList, businessUnits));
-            }
-
-            response.setSerialRelation(gSerialAssignDAO.getGSerialAssignRecord(req.getLlSerialNumber(), req.getLlPartNumber(), req.getBusinessUnit()));
 
         } else {
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(req.getBusinessUnit(), req.getUlsn());
@@ -1742,14 +1741,14 @@ public class TraceableConfigurationListService {
         List<LowerLevelResponseDTO> lowerList = itemDAO.getSnLowerLevel(req.getBusinessUnit(), req.getUlsn(), req.getUlRev(), businessUnits, null);
         for(LowerLevelResponseDTO lowerList1 : lowerList) {
 
-            if(StringUtils.isNotEmpty(lowerList1.getLlSerialNumber()) || StringUtils.isNotEmpty(lowerList1.getLotCode()) || StringUtils.isNotEmpty(lowerList1.getHeatCode()) || StringUtils.isNotEmpty(lowerList1.getDateCode())) {
-                List<Long> ncList = itemDAO.getNc(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+            if(StringUtils.isNotEmpty(lowerList1.getLlSerialNumber()) || StringUtils.isNotEmpty(lowerList1.getLotCode()) || StringUtils.isNotEmpty(lowerList1.getHeatCode()) || StringUtils.isNotEmpty(lowerList1.getDateCode()) || StringUtils.isNotEmpty(lowerList1.getWorkOrder())) {
+                List<Long> ncList = itemDAO.getNc(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), lowerList1.getWorkOrder());
                 nc.addAll(ncList);
-                List<Long> ipList = itemDAO.getIp(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+                List<Long> ipList = itemDAO.getIp(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), lowerList1.getWorkOrder());
                 ip.addAll(ipList);
-                List<Long> riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), buObject);
+                List<Long> riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), buObject, lowerList1.getWorkOrder());
                 ri.addAll(riList);
-                List<Long> tiList = itemDAO.getTi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+                List<Long> tiList = itemDAO.getTi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit(), lowerList1.getWorkOrder());
                 ti.addAll(tiList);
             }
 
@@ -1777,13 +1776,13 @@ public class TraceableConfigurationListService {
             }
         }
         if(StringUtils.isNotEmpty(req.getUlSerialNumber()) || StringUtils.isNotEmpty(req.getUlLotCode()) || StringUtils.isNotEmpty(req.getUlHeatCode()) || StringUtils.isNotEmpty(req.getUlDateCode())) {
-            List<Long> ncList = itemDAO.getNc(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
+            List<Long> ncList = itemDAO.getNc(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), req.getWorkOrder());
             nc.addAll(ncList);
-            List<Long> ipList = itemDAO.getIp(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
+            List<Long> ipList = itemDAO.getIp(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), req.getWorkOrder());
             ip.addAll(ipList);
-            List<Long> riList = itemDAO.getRi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), buObject);
+            List<Long> riList = itemDAO.getRi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), buObject, req.getWorkOrder());
             ri.addAll(riList);
-            List<Long> tiList = itemDAO.getTi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
+            List<Long> tiList = itemDAO.getTi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit(), req.getWorkOrder());
             ti.addAll(tiList);
 
             response.setNcList(nc);

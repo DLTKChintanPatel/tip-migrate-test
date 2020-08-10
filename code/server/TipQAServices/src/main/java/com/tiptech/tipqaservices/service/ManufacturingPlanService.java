@@ -1,4 +1,4 @@
-// LINT_TAG 954AF812A2790184F623695C4B625ABD5F6D538C223C131C917345F0A3EDDFFC
+// LINT_TAG 4C2A2F49B5BBFB0FB63005C756ADDD5F674B1FFFE3A1B6F3162A25C330ED10F2
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2789,8 +2789,6 @@ public class ManufacturingPlanService {
             ElementSpecificDataDTO spec = new ElementSpecificDataDTO();
             spec.setElementId(element.getElementId());
             spec.setIsRequired(element.getIsRequired());
-            spec.setElementSpecInputType(element.getElementSpecInputType());
-            spec.setElementSpecInputValue(element.getElementSpecInputValue());
             elementSpecData.add(spec);
         }
         dataCapture.setElementSpecData(elementSpecData);

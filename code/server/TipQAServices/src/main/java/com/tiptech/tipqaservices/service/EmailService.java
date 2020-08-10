@@ -1,4 +1,4 @@
-// LINT_TAG 65A5E9D9C8A77504E34CE240C9AF3260C3BC997641DF768F063ABAEB1437CDE
+// LINT_TAG C4742F8366526D5E6E39DE660AB6D6E6DA82E9EC0C7D725E82CDA3B188BEDECA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -198,7 +198,7 @@ public class EmailService {
             NcSubscriptionListRequestDTO req = new NcSubscriptionListRequestDTO();
             req.setNcsn(docSn);
             req.setBusinessUnit(businessUnit);
-            List<NcSubscriptionInfoDTO> subscriptions = subscriptionDAO.getNcSubscriptionList(session, req);
+            List<NcSubscriptionInfoDTO> subscriptions = subscriptionDAO.getNcSubscriptionList(session, req, true);
             for(NcSubscriptionInfoDTO subscription : subscriptions) {
                 extraRecipients.add(subscription.getLoginId());
             }
@@ -214,7 +214,7 @@ public class EmailService {
             ChSubscriptionListRequestDTO req = new ChSubscriptionListRequestDTO();
             req.setChsn(docSn);
             req.setBusinessUnit(businessUnit);
-            List<ChSubscriptionInfoDTO> subscriptions = subscriptionDAO.getChSubscriptionList(session, req);
+            List<ChSubscriptionInfoDTO> subscriptions = subscriptionDAO.getChSubscriptionList(session, req, true);
             for(ChSubscriptionInfoDTO subscription : subscriptions) {
                 extraRecipients.add(subscription.getLoginId());
             }
@@ -225,7 +225,7 @@ public class EmailService {
             CaSubscriptionListRequestDTO req = new CaSubscriptionListRequestDTO();
             req.setCasn(docSn);
             req.setBusinessUnit(businessUnit);
-            List<CaSubscriptionInfoDTO> subscriptions = subscriptionDAO.getCaSubscriptionList(session, req);
+            List<CaSubscriptionInfoDTO> subscriptions = subscriptionDAO.getCaSubscriptionList(session, req, true);
             for(CaSubscriptionInfoDTO subscription : subscriptions) {
                 extraRecipients.add(subscription.getLoginId());
             }
@@ -503,7 +503,7 @@ public class EmailService {
             emailText = emailText + value;
         }
         
-        emailText = emailText + " Complaint Qty " + qtyCh.toString();
+        emailText = emailText + " Complaint Qty " + (isNull(qtyCh) ? "0" : qtyCh.toString());
         
         emailText = emailText + " at Status " + status +
           " in Business Unit " +  businessUnit +

@@ -1,4 +1,4 @@
-// LINT_TAG EFCD2604A71A529E2B59602E82FF4D8E9E1F6D9D653EFAECB9033111BFBF407D
+// LINT_TAG 79BE1FA2FCA32867ED7A017D12164235C96629700DB684B8EB249B53300F70FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -673,7 +673,6 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("CALINE_CLS.TEAM_RECOGNIZED, \n");
             sql.append("CALINE_CLS.TEAM_RECOGNIZED_BY, \n");
             sql.append("CALINE_CLS.DATE_TEAM_RECOGNIZED, \n");
-            
             sql.append("CORRECT.CA_DEPT_RESP, \n");
             sql.append("CORRECT.CA_MODEL_NUMBER, \n");
             sql.append("CORRECT.CA_DRAW_NUM, \n");
@@ -714,7 +713,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("SUPREC.RECOVERY_PCT, \n");
             sql.append("G_WORK_CENTER.WC_DESC, \n");
             sql.append("G_ITEM_MASTER.PROPRIETARY, \n");
-            sql.append("G_ITEM_MASTER.COUNTRY_CODE \n");
+            sql.append("G_ITEM_MASTER.COUNTRY_CODE");
     
             // handle selection additions here
             for(SelectDTO s : selects) {
@@ -725,7 +724,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             }
             sql.append(" \n");
             
-            sql.append(" FROM CORRECT \n");
+            sql.append("FROM CORRECT \n");
             for ( String join : qOptions.getJoins() ) {
                 sql.append(join);
                 sql.append("\n");
@@ -746,25 +745,27 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("LEFT JOIN G_CAUSE_CODES G_CAUSE_CODES ON CALINE_CA_CO.CAUSE_CODE = G_CAUSE_CODES.CAUSE_CODE AND G_CAUSE_CODES.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN G_CA_CODE G_CA_CODE ON CALINE_CA_CO.CORRECT_CODE = G_CA_CODE.CORRECT_CODE AND G_CA_CODE.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
             sql.append("LEFT JOIN CA_SUPREC_POP_HEADER SUPREC ON CORRECT.CASN = SUPREC.CASN AND CALINE_D.CA_LETTER = SUPREC.CA_LETTER AND SUPREC.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
-            sql.append(" WHERE (CORRECT.CA_TYPE IN (:caTypes))\n");
+            sql.append("WHERE (CORRECT.CA_TYPE IN (:caTypes)) \n");
             if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"CORRECT.CA_STATUS")  &&
                  !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"CORRECT.CANUMBER =")
             ) {
-                sql.append(" AND (CORRECT.CA_STATUS <> 'VD') \n");
+                sql.append("AND (CORRECT.CA_STATUS <> 'VD') \n");
             }
-            sql.append(" AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
+            sql.append("AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
             if (suppliers != null && !suppliers.isEmpty()){
-                sql.append(" AND (CORRECT.CA_SUPPLIER IN (:caSupplier)) \n");
+                sql.append("AND (CORRECT.CA_SUPPLIER IN (:caSupplier)) \n");
             }
             if (!isNull(customer) && !customer.isEmpty()) {
-                sql.append(" AND (CORRECT.CUSTOMER_NUMBER = :customer) \n");
+                sql.append("AND (CORRECT.CUSTOMER_NUMBER = :customer) \n");
             }
             
             for ( String crit : qOptions.getCriteria() ) {
                 sql.append(crit);
-                sql.append("\n");
+                if (!crit.isEmpty()) {
+                    sql.append("\n");
+                }
             }
-            sql.append(" ORDER BY CORRECT.CASN \n");
+            sql.append("ORDER BY CORRECT.CASN \n");
             logger.debug("getCAList: " + sql.toString());
 
             Session session = sessionFactory.getCurrentSession();
@@ -2697,7 +2698,16 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GCaCode.class);
         cr.add(Restrictions.eq("correctCode", correctCode));
-        cr.add(Restrictions.in("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        GCaCode gCaCode = (GCaCode) cr.uniqueResult();
+        return gCaCode;
+    }
+
+    public GCaCode getCaCodeData(String correctCode, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GCaCode.class);
+        cr.add(Restrictions.eq("correctCode", correctCode));
+        cr.add(Restrictions.in("businessUnit", buList));
         GCaCode gCaCode = (GCaCode) cr.uniqueResult();
         return gCaCode;
     }

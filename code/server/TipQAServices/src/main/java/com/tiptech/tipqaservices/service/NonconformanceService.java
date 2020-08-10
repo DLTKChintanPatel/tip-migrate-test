@@ -1,4 +1,4 @@
-// LINT_TAG 840175080D8F2A0341B68CF54191934527FB7F7A00263DCE60407F4F35177215
+// LINT_TAG D04D374BB8D4781FF2F5D86DB69B4AAC1E50E59A2C5CD1176F5BF246F58E843B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
+import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
@@ -452,6 +453,15 @@ public class NonconformanceService {
     
     @Autowired
     private RiMasterDAO riMasterDAO;
+
+    @Autowired
+    private TestInspectListDAO testInspectListDAO;
+
+    @Autowired
+    private SnProcService snProcService;
+
+    @Autowired
+    private WoCloseUtilService woCloseUtilService;
         
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -3111,6 +3121,11 @@ public class NonconformanceService {
     public CheckModifyDTO checkModifyNclineD(NcLetterAndLineRequestDTO req) throws SQLException {
         CheckModifyDTO response = new CheckModifyDTO();
         boolean found = false;
+        boolean allowDelete = true;
+        List <NcSerialCls> ncSerialCls = nonconformanceDAO.getNcSerialClsListByLetterLine(req.getNcsn(), req.getNcLetter(), req.getLineNumber(), req.getBusinessUnit());
+        if (ncSerialCls.size()>0) {
+            allowDelete = false;
+        }
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(req.getNcsn(), req.getBusinessUnit());
         for (NclineCls nclineCls : nclinesCls) {
             if(nclineCls.getNcLetter().equals(req.getNcLetter())
@@ -3121,6 +3136,7 @@ public class NonconformanceService {
             }
         }
         response.setModifiable(!found);
+        response.setAllowDelete(allowDelete);
         return response;
     }
 
@@ -3620,8 +3636,10 @@ public class NonconformanceService {
         NcSerialMasterListResponseDTO response = new NcSerialMasterListResponseDTO();
         List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialMasterFromNcSerialCreate(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), true);
         List<NcSerialMaster> ncSerialMasterListForUnassigned = nonconformanceDAO.getNcSerialMasterFromNcSerialCreate(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), false);
+        List<NcSerialDisp>  ncSerialDispList = nonconformanceDAO.getNcSerialDispListByLetter(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit());
         response.setNcSerialMasterList(ncSerialMasterList);
         response.setNcSerialMasterForUnassigned(ncSerialMasterListForUnassigned);
+        response.setNcSerialDispList(ncSerialDispList);
         return response;
     }
 
@@ -3629,8 +3647,10 @@ public class NonconformanceService {
         NcSerialMasterListResponseDTO response = new NcSerialMasterListResponseDTO();
         List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialCreateFromNcSerialDisp(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), true, req.getLineNumber());
         List<NcSerialMaster> ncSerialMasterListForUnassigned = nonconformanceDAO.getNcSerialCreateFromNcSerialDisp(req.getNcsn(), req.getNcLetter(), req.getBusinessUnit(), false, req.getLineNumber());
+        List<NcSerialCls> ncSerialClsList  = nonconformanceDAO.getNcSerialClsListByLetterLine(req.getNcsn(), req.getNcLetter(), req.getLineNumber(), req.getBusinessUnit());
         response.setNcSerialMasterList(ncSerialMasterList);
         response.setNcSerialMasterForUnassigned(ncSerialMasterListForUnassigned);
+        response.setNcSerialClsList(ncSerialClsList);
         return response;
     }
 
@@ -3991,7 +4011,7 @@ public class NonconformanceService {
             if(req.isAutoClose()) {
                 agingMemo = PropertyUtil.getString("THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED");
             }
-            Nonconform nonconformRes = updateNc(nonconformObj , null, true, "PROCESS", "", true, req.isFromInterface(), true);
+            Nonconform nonconformRes = updateNc(nonconformObj , agingMemo, true, "PROCESS", "", true, req.isFromInterface(), true);
 
             if (NonconformanceStatus.NEW.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.07
                 doMrbUploadHold(nonconformRes);   //JPC 12/27/15
@@ -4030,6 +4050,10 @@ public class NonconformanceService {
         } else if(("RI").equals(ncRec.getModLinkFrom())) {
             String canCompleteRI = doRiModLinkClose(ncRec, businessUnitList, req.getUserAcceptedAllWarnings());
             response.setMessage(canCompleteRI);
+        }
+        else if(("SN").equals(ncRec.getModLinkFrom())) {
+            String canCompleteSn = doSnModLinkClose(ncRec, businessUnitList);
+            response.setMessage(canCompleteSn);
         }
     }
     
@@ -4182,6 +4206,7 @@ public class NonconformanceService {
                 String notificationDesc = "";
                 switch( subscriptionNotificationType ) {
                     case "REASSIGN":
+                    case "PROCESS":
                         notificationDesc = ncTypeObj.getNotiTempltReassigned();
                         break;
                     default:
@@ -4248,6 +4273,7 @@ public class NonconformanceService {
                 String notificationDesc = "";
                 switch( subscriptionNotificationType ) {
                     case "REASSIGN":
+                    case "PROCESS":
                         notificationDesc = ncTypeObj.getNotiTempltReassigned();
                         break;
                     default:
@@ -4932,7 +4958,7 @@ public class NonconformanceService {
         String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
         int stepOrder = (ncRecord.getStepOrder() != null) ? Math.toIntExact(ncRecord.getStepOrder()) : 0;
         int stepOrderSub = (ncRecord.getStepOrderSub() != null) ? Math.toIntExact(ncRecord.getStepOrderSub()) : 0;
-        if (("".equals(modLinkFrom) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SN.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) //Splitting code for better visibility
+        if (("".equals(modLinkFrom) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) //Splitting code for better visibility
                 && ((!scrapQty.equals(BigDecimal.ZERO)) || (!qtyNcr.equals(BigDecimal.ZERO))) // previously it was just checking scrapQty. But as we also updating qtyNcr, so if any of them not Zero then proceed
                 && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
             Date currentDBDate = dateUtils.getCurrentDBDate();
@@ -5094,6 +5120,25 @@ public class NonconformanceService {
         if(nclineClsList == null || nclineClsList.isEmpty()){
             boolean isNonSerialized = "F".equals(aNonconformance.getNcSerials()) && "F".equals(aNonconformance.getNcLotControlled());
             insertIntoNclineClsFromNclineD(nclineDList, insertNcSerialClsIfBlank, aNonconformance.getNcQtyNc(), isNonSerialized);
+        } else {
+            for (NclineD nclineD: nclineDList){
+                NclineCls nclineCls = nonconformanceDAO.getNclineClsByLetterA(nclineD.getNcsn(),nclineD.getBusinessUnit(),nclineD.getNcLetter(),nclineD.getLineNumber());
+                if(isNull(nclineCls)){
+                    nclineCls = new NclineCls();
+                    setFildsInNclineCls(nclineCls, nclineD, BigDecimal.ZERO);
+//                    nclineCls.setNcsn(nclineD.getNcsn());
+//                    nclineCls.setNcLetter(nclineD.getNcLetter());
+//                    nclineCls.setBusinessUnit(nclineD.getBusinessUnit());
+//                    nclineCls.setRevision(1);
+//                    setDefaultValuesNclineCls(nclineCls);
+                    nclineCls.setClsCommentsText(nclineD.getClosureComments());
+                    nclineCls.setIsTextRevised("T");
+                    this.updateNclineClsMemoText(nclineCls);
+                    nclineCls.setIsTextRevised("F");
+                    nclineCls.setAttachmentGrp(nclineD.getClsAttachmentGrp());
+                    nonconformanceDAO.saveNcLineCls(nclineCls);
+                }
+            }
         }
     }
 
@@ -5293,6 +5338,7 @@ public class NonconformanceService {
                         NclineCls nclineCls = nonconformanceDAO.getNclineClsByLetterA(nclineDFromDb.getNcsn(),nclineDFromDb.getBusinessUnit(),nclineDFromDb.getNcLetter(),nclineDFromDb.getLineNumber());
                         if(!isNull(nclineCls)){
                             nonconformanceDAO.deleteObject(nclineCls);
+                            nonconformanceDAO.deleteNcLetterFromNclineCls(nclineCls);
                         }
                     } catch (Exception ex) {
                         java.util.logging.Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
@@ -5357,6 +5403,11 @@ public class NonconformanceService {
                     }
                 }
 
+            //need to delete task plans if disposition changed
+            if(!isNew && req.isOverWriteTaskPlan() && !isNullorEmpty(updatesNclineD.getDisposition()) && !updatesNclineD.getDisposition().equals(fetchedNclineD.getDisposition())) {
+                this.deleteTasksIfDispositionChange(nclineDUpdate);
+            }
+
             if (isNew) {
                 nclineDUpdate.setRevision(1);
                 nclineDUpdate.setBusinessUnit(req.getBusinessUnit());
@@ -5408,7 +5459,7 @@ public class NonconformanceService {
             
             //Delete the task plan if user choose to not to use task planning for the letter
             this.deleteTaskIfNotRequiredInNcLineD(nclineDUpdate);
-            
+
             if(!isNullorEmpty(nclineDUpdate.getDisposition()) && "T".equals(nclineDUpdate.getDetailTaskPlanReq())){
                 checkAutoFillDisposition(nclineDUpdate, ncType, ncRecord, req.getLoginId());
             }
@@ -5445,6 +5496,16 @@ public class NonconformanceService {
                 nonconformanceTaskDAO.deleteNcTaskPlan(taskToDelete);
             }  
             nclineUpdate.setDeleteTaskPlans(false);
+        }
+    }
+
+    private void deleteTasksIfDispositionChange(NclineD nclineDUpdate) throws Exception {
+        List<String> letters = new ArrayList<>();
+        letters.add(nclineDUpdate.getNcLetter());
+        long[] lineNumbers = { nclineDUpdate.getLineNumber() };
+        List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(nclineDUpdate.getBusinessUnit(), nclineDUpdate.getNcsn(), letters, lineNumbers);
+        for(NcTaskPlan taskToDelete : ncTaskPlansFromDb) {
+            nonconformanceTaskDAO.deleteNcTaskPlan(taskToDelete);
         }
     }
 
@@ -7012,6 +7073,9 @@ public class NonconformanceService {
             nc.setNcStatus("VD");
             nc.setWhoModified(userInfo.getLoginId());
             nc.setDateModified(now);
+
+            //modLink closing rituals
+            performVoidRitualsForLinkedRecords(nc);
             if(nc.getModLinkSn() != null) {
                 nc.setModLinkSn(0L);
                 nc.setModLinkFrom(null);
@@ -7214,5 +7278,151 @@ public class NonconformanceService {
         }
         response.setTraceList(traceList);
         return response;
+    }
+
+    public String doSnModLinkClose(Nonconform ncRec, List<String> businessUnitList) throws Exception {
+        String response = new String();
+
+        BigDecimal ncrQty = BigDecimal.ZERO;
+        BigDecimal accQty = BigDecimal.ZERO;
+        BigDecimal scrapQty = BigDecimal.ZERO;
+        //need to update per disposition code
+        List<NclineCls> ncClsList = nonconformanceLineDAO.getOrderedNCLineClosures(ncRec.getNcsn(), ncRec.getBusinessUnit());
+
+        for(NclineCls tempLine : ncClsList) {
+            if(!isNull(tempLine.getPhysicalQty()) && tempLine.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
+                NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(ncRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit());
+                if(lineD != null){
+                    List<NcSerialMaster> serialList = nonconformanceDAO.getNcSerialMasterFromCls(lineD.getNcsn(),lineD.getNcLetter(), lineD.getLineNumber(), ncRec.getBusinessUnit());
+                    switch( lineD.getMrpDisCode() ) {
+                        case "A": //Accept
+                            if(serialList != null && serialList.size() > 0) {
+                                for (NcSerialMaster serialRec : serialList) {
+                                    //check for other open NC's
+                                    List<Nonconform> openNcList = nonconformanceDAO.getRemainingOpenNcPerSerial(ncRec.getNcsn(), serialRec.getSn(), ncRec.getBusinessUnit());
+                                    if(openNcList == null || openNcList.size() == 0) {
+                                        SnTransHist snHist = testInspectListDAO.getTestInspect(serialRec.getNcsn(), serialRec.getSn(), serialRec.getDateCode(), serialRec.getHeatCode(), serialRec.getLotCode(), businessUnitList);
+                                        if (snHist != null) {
+                                            snHist.setAccepted("T");
+                                            snHist.setRetestInsp("T");
+                                            snProcService.writeSnTestInspectRecord(snHist);
+                                        }
+                                        ncrQty = ncrQty.subtract(BigDecimal.ONE);
+                                        accQty = accQty.add(BigDecimal.ONE);
+                                    }
+                                }
+                            } else {
+                                ncrQty = ncrQty.subtract(lineD.getLineQty());
+                                accQty = accQty.add(lineD.getLineQty());
+                            }
+                            break;
+                        case "D": //Destroyed
+                            break;
+                        case "M": //NCR - Do nothing because we want ncrQty to not change
+                            break;
+                        case "P": //Prevent - Not possible to close a nc with prevented qty
+                            break;
+                        case "R": //RTV
+                            break;
+                        case "S": //Scrap
+                            if(serialList != null && serialList.size() > 0) {
+                                for (NcSerialMaster serialRec : serialList) {
+                                    //check for other open NC's
+                                    List<Nonconform> openNcList = nonconformanceDAO.getRemainingOpenNcPerSerial(ncRec.getNcsn(), serialRec.getSn(), ncRec.getBusinessUnit());
+                                    if(openNcList == null || openNcList.size() == 0) {
+                                        ncrQty = ncrQty.subtract(BigDecimal.ONE);
+                                        scrapQty = scrapQty.add(BigDecimal.ONE);
+                                    }
+                                }
+                            } else {
+                                ncrQty = ncrQty.subtract(lineD.getLineQty());
+                                scrapQty = scrapQty.add(lineD.getLineQty());
+                            }
+                            break;
+                        case "T": //Temporary
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }
+
+        // update w/o
+        woCloseUtilService.updateWOAndWOOperationStepRecords(ncRec.getWorkOrder(), ncRec.getBusinessUnit(), "", ncRec.getOperationCode(),
+                ncRec.getStepOrder().intValue(), ncRec.getStepOrderSub().intValue(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(), dateUtils.getCurrentDBDate() );
+
+        return response;
+    }
+
+    private void performVoidRitualsForLinkedRecords(Nonconform ncRec) throws Exception{
+         if(("SN").equals(ncRec.getModLinkFrom())) {
+            doSnModLinkVoid(ncRec);
+        }
+    }
+
+    private void doSnModLinkVoid(Nonconform ncRec) throws Exception {
+        BigDecimal ncrQty = BigDecimal.ZERO;
+        BigDecimal accQty = BigDecimal.ZERO;
+        BigDecimal scrapQty = BigDecimal.ZERO;
+        //need to update per disposition code
+        List<NclineCls> ncClsList = nonconformanceLineDAO.getOrderedNCLineClosures(ncRec.getNcsn(), ncRec.getBusinessUnit());
+
+        for(NclineCls tempLine : ncClsList) {
+            if(!isNull(tempLine.getPhysicalQty()) && tempLine.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
+                NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(ncRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit());
+                if(lineD != null){
+                    List<NcSerialMaster> serialList = nonconformanceDAO.getNcSerialMasterFromCls(lineD.getNcsn(),lineD.getNcLetter(), lineD.getLineNumber(), ncRec.getBusinessUnit());
+                    switch( lineD.getMrpDisCode() ) {
+                        case "A": //Accept
+                            if(serialList != null && serialList.size() > 0) {
+                                for (NcSerialMaster serialRec : serialList) {
+                                    //check for other open NC's
+                                    List<Nonconform> openNcList = nonconformanceDAO.getRemainingOpenNcPerSerial(ncRec.getNcsn(), serialRec.getSn(), ncRec.getBusinessUnit());
+                                    if(openNcList == null || openNcList.size() == 0) {
+                                        ncrQty = ncrQty.add(BigDecimal.ONE);
+                                        accQty = accQty.subtract(BigDecimal.ONE);
+                                    }
+                                }
+                            } else {
+                                ncrQty = ncrQty.add(lineD.getLineQty());
+                                accQty = accQty.subtract(lineD.getLineQty());
+                            }
+                            break;
+                        case "D": //Destroyed
+                            break;
+                        case "M": //NCR - Do nothing because we want ncrQty to not change
+                            break;
+                        case "P": //Prevent - Not possible to close a nc with prevented qty
+                            break;
+                        case "R": //RTV
+                            break;
+                        case "S": //Scrap
+                            if(serialList != null && serialList.size() > 0) {
+                                for (NcSerialMaster serialRec : serialList) {
+                                    //check for other open NC's
+                                    List<Nonconform> openNcList = nonconformanceDAO.getRemainingOpenNcPerSerial(ncRec.getNcsn(), serialRec.getSn(), ncRec.getBusinessUnit());
+                                    if(openNcList == null || openNcList.size() == 0) {
+                                        ncrQty = ncrQty.add(BigDecimal.ONE);
+                                        scrapQty = scrapQty.subtract(BigDecimal.ONE);
+                                    }
+                                }
+                            } else {
+                                ncrQty = ncrQty.add(lineD.getLineQty());
+                                scrapQty = scrapQty.subtract(lineD.getLineQty());
+                            }
+                            break;
+                        case "T": //Temporary
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }
+
+        // update w/o
+        woCloseUtilService.updateWOAndWOOperationStepRecords(ncRec.getWorkOrder(), ncRec.getBusinessUnit(), "", ncRec.getOperationCode(),
+                ncRec.getStepOrder().intValue(), ncRec.getStepOrderSub().intValue(), true, accQty, scrapQty, ncrQty, userInfo.getLoginId(), dateUtils.getCurrentDBDate() );
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 93ED53AE4E4CE02EB2D37E19AEC3C4C7ADE81DF18F998A3F49E59A6F515A00AE
+// LINT_TAG D54D2A018AF96D3D972366B328CE2337180E9000E00B6E30B6498B26492BF193
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ public class RecordLockStatusDTO extends BaseDTO {
     private String lockedByName;
     private boolean isLocked;
     private String lockValue;
+    private String lockedInOtherSession;
 
     public RecordLockStatusDTO() {
         
@@ -104,5 +105,13 @@ public class RecordLockStatusDTO extends BaseDTO {
 
     public void setLockValue(String lockValue) {
         this.lockValue = lockValue;
+    }
+
+    public String getLockedInOtherSession() {
+        return lockedInOtherSession;
+    }
+
+    public void setLockedInOtherSession(String lockedInOtherSession) {
+        this.lockedInOtherSession = lockedInOtherSession;
     }
 }

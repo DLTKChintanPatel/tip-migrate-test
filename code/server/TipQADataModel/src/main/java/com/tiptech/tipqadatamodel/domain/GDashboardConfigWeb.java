@@ -1,4 +1,4 @@
-// LINT_TAG 7D79CC6239AC103689908CBA32EA87821F166737156832EB31196BDCDDBFF434
+// LINT_TAG 3078AC36D33075FDB69F0CE083E68A20911A44C7355F3F89D33D566E08392012
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,8 @@ public class GDashboardConfigWeb extends DomainBase {
     private long pointsToSave;
     private String isDefined;
     private String executeBusinessUnit;
+    private Long highAlertNotiTemplatePk;
+    private Long lowAlertNotiTemplatePk;
 
     public GDashboardConfigWeb() {
         super();
@@ -253,5 +255,21 @@ public class GDashboardConfigWeb extends DomainBase {
 
     public void setExecuteBusinessUnit(String executeBusinessUnit) {
         this.executeBusinessUnit = executeBusinessUnit;
+    }
+
+    public Long getHighAlertNotiTemplatePk() {
+        return highAlertNotiTemplatePk;
+    }
+
+    public void setHighAlertNotiTemplatePk(Long highAlertNotiTemplatePk) {
+        this.highAlertNotiTemplatePk = highAlertNotiTemplatePk;
+    }
+
+    public Long getLowAlertNotiTemplatePk() {
+        return lowAlertNotiTemplatePk;
+    }
+
+    public void setLowAlertNotiTemplatePk(Long lowAlertNotiTemplatePk) {
+        this.lowAlertNotiTemplatePk = lowAlertNotiTemplatePk;
     }
 }

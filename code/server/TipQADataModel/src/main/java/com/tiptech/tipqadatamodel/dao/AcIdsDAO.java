@@ -1,4 +1,4 @@
-// LINT_TAG E3E03505C996CCBC2E2E708A9C756039D3B7A1C9BD4D096F582C6007238EA557
+// LINT_TAG 176FBFB5BBF4800168B43B8038DBB7481E9519D31D27C4D3C959EA45F0D00B16
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -8,19 +8,24 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
-import java.util.List;
-import javax.transaction.Transactional;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.Transaction;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import javax.transaction.Transactional;
+import java.util.ArrayList;
+import java.util.List;
 
 @Repository(value = "AcIdsDAO")
 public class AcIdsDAO extends BaseDAO {
@@ -136,5 +141,35 @@ public class AcIdsDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "loginid", loginIds));
         return queryList(AcIds.class, conditions);
+    }
+
+    @Transactional
+    public String getLoginIdFullNameById(String loginId) {
+        String fullName = "";
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<AcIds> criteria = builder.createQuery(AcIds.class);
+        Root<AcIds> root = criteria.from(AcIds.class);
+
+        final List<Predicate> predicates = new ArrayList<>(1);
+
+        predicates.add(builder.equal(root.get("loginid"), loginId));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<AcIds> rlist = session.createQuery(criteria).getResultList();
+
+        if (!rlist.isEmpty()) {
+            AcIds acId = rlist.get(0);
+            if(!StringHelper.isNullorEmpty(acId.getFirstname())) {
+                fullName = acId.getFirstname();
+            }
+            if(!StringHelper.isNullorEmpty(acId.getLastname())) {
+                fullName = fullName
+                        + (fullName.isEmpty() ? "": " ")
+                        + acId.getLastname();
+            }
+        }
+        return fullName;
     }
 }

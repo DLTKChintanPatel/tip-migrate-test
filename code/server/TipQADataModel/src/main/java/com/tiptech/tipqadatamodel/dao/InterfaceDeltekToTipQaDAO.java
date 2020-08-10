@@ -1,4 +1,4 @@
-// LINT_TAG D6BF30A366788BD8EA6E692AD0BB79F7D4A096E9B5DF6BFB480B0E1611B78A0A
+// LINT_TAG E943FB5F339988723DE393527CCF46EF5C8998D244AEDC7BBB26C18D045C970E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,33 +8,32 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
+import com.tiptech.tipqadatamodel.domain.OrganizationFilterItem;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.WarehouseFilterItem;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-import com.tiptech.tipqadatamodel.domain.OrganizationFilterItem;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
+
 import javax.annotation.PostConstruct;
 import javax.annotation.PreDestroy;
-
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
-
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
-import static java.util.Objects.isNull;
-
 import java.util.Map;
 import java.util.Objects;
 import java.util.StringJoiner;
-import org.hibernate.query.NativeQuery;
+
+import static java.util.Objects.isNull;
 
 
 /**
@@ -1608,8 +1607,8 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
         sql.append(viewName);
         sql.append(" WHERE WAREHOUSE =:WH ")
                 .append(" AND RISN =:RISN ")
-                .append(" AND LOT_CODE =:LC ")
-                .append(" AND TRANS_TYPE =:transType ");
+                .append(StringHelper.isNullorEmpty(lotCode) ? "" : " AND LOT_CODE =:LC ")
+                .append(StringHelper.isNullorEmpty(transType) ? "" : " AND TRANS_TYPE =:transType ");
 
         Session session = null;
         List<Object[]> subKeyRecord;
@@ -1618,8 +1617,12 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameter("WH", warehouse);
             query.setParameter("RISN", risn);
-            query.setParameter("LC", lotCode);
-            query.setParameter("transType", transType);
+            if(!StringHelper.isNullorEmpty(lotCode)) {
+                query.setParameter("LC", lotCode);
+            }
+            if(!StringHelper.isNullorEmpty(transType)) {
+                query.setParameter("transType", transType);
+            }
             subKeyRecord = query.list();
         } finally {
             if (session != null) {
@@ -1627,6 +1630,49 @@ public List<Object[]> getPOLineItemData(String viewName, Date poLineTimeStamp, D
             }
         }
         return subKeyRecord;
+    }
+
+    public List<Object[]> getHostAltItems(SessionFactory sessionFactory, DeltekToQAOptions agentOptions, String viewName,
+                                             Date altItemLastRan, AgentInfoDTO agentInfo ) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select TIME_STAMP,\n" +                 //0
+                " PART_NUMBER,\n" +                         //1
+                " ALT_PART_SEQ_NO,\n" +                     //2
+                " PREFERRED_PART,\n" +                      //3
+                " SUPPLIER,\n" +                            //4
+                " SUPPLIER_PART_NUMBER,\n" +                //5
+                " SUPPLIER_PART_REV,  \n" +                 //6
+                " MANUFACTURER,\n" +                        //7
+                " MFG_PART_NUMBER,\n" +                     //8
+                " MFG_PART_REV,\n" +                        //9
+                " HOST_ORGANIZATION from ");                //10
+        sql.append(viewName);
+        sql.append(" WHERE 1=1 ");
+        if (!agentOptions.companyID.isEmpty()) {
+            sql.append(" AND HOST_ORGANIZATION IN :hostOrganizationFilter ");
+        }
+        sql.append(" and (TIME_STAMP > :lastRan)  ");
+
+        Session session = null;
+        List<Object[]> hostAltItems;
+        try {
+            session = sessionFactory.openSession();
+
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            if (!agentOptions.companyID.isEmpty()) {
+                query.setParameterList("hostOrganizationFilter", agentOptions.companyID.split(";"));
+            }
+
+            Map<String, Object> queryParams = new HashMap<>();
+            queryParams.put("lastRan", altItemLastRan);
+
+            hostAltItems = getQueryResultFromERP(query, queryParams, agentInfo);
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  hostAltItems;
     }
 
 }

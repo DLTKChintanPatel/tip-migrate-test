@@ -1,4 +1,4 @@
-// LINT_TAG 205A5EB3C4A7CBBE2E22FA426103428952B7702C823D9FCE3AD0C80A93973E0
+// LINT_TAG 15B74C906286FB1E5D7CFE5AE3A1A7CEED82C43C73C0D340DC5A35AC7D715BC7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 package com.tiptech.tipqadatamodel.dto;
 
 //import com.tiptech.tipqadatamodel.domain.SnCustomData;
+import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
+
 import java.util.List;
 
 /**
@@ -21,6 +23,7 @@ public class SFEInstructionDTO {
     private AttachmentResponseDTO attatchment;
     //private List<SnCustomData> customElementsData;
     private List<CustomElementDTO> customElementsData;
+    private GUiCustomRecords customRecordDetail;
 
     public List<CustomElementDTO> getCustomElementsData() {
         return customElementsData;
@@ -68,6 +71,14 @@ public class SFEInstructionDTO {
 
     public void setAttatchment(AttachmentResponseDTO attatchment) {
         this.attatchment = attatchment;
+    }
+
+    public GUiCustomRecords getCustomRecordDetail() {
+        return customRecordDetail;
+    }
+
+    public void setCustomRecordDetail(GUiCustomRecords customRecordDetail) {
+        this.customRecordDetail = customRecordDetail;
     }
 
 }

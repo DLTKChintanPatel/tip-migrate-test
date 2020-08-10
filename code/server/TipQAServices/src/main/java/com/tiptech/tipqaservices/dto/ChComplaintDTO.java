@@ -1,4 +1,4 @@
-// LINT_TAG 7F7FC3255EDAB731B36D9E7FB2C1CEE30A37EDB10A7DF5FB65955B309C726DBF
+// LINT_TAG 71AE38C7869C85B049CA8F339F24FC4EB1938FC7E258A88763AD46C5B3D72CD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -291,5 +291,4 @@ public class ChComplaintDTO {
     public void setProgramCode(String programCode) {
         this.programCode = programCode;
     }
-
 }

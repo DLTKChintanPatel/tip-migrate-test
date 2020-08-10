@@ -1,4 +1,4 @@
-// LINT_TAG C2A1C44D1177E45F612F454CEA1708B88AA69C4E463F0BA8ADA3E7CD2B538F3D
+// LINT_TAG 1FD1167F27CC2AB526E55F42221EA9E9BE778279601ADED29A056A13483B8BF5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,14 +129,7 @@ import com.tiptech.tipqaservices.service.CorrectiveActionReportService;
 import com.tiptech.tipqaservices.service.CorrectiveActionService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
-import com.tiptech.tipqadatamodel.aspect.LoggableList;
-import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
-import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CaSupplierRecoveryDataDTO;
-import com.tiptech.tipqadatamodel.dto.caSupplierRecoverySaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaReportRequestDTO;
-import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -507,7 +500,7 @@ public class CorrectiveActionController {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getCasn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("CA"+req.getCasn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new CaProcessResponseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");
@@ -1434,7 +1427,7 @@ public class CorrectiveActionController {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getCasn(), "CA", req.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getCasn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("CA"+req.getCasn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new BaseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");

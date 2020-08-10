@@ -1,4 +1,4 @@
-// LINT_TAG 30A10B8256F7226BCF546686787608E28F459F562F5DD5DDA2BB4A137BD0644A
+// LINT_TAG 894541A48FE84CF9E0D09A344BE0320405621C87542D862DAD576992032B6DE0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdInfoRespObj;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationObject;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
@@ -326,8 +327,25 @@ public class TmPersonnelDAO {
         return responseList;
     }
 
+    public PersonnelIdFindFormResponseListDTO getTmPersonnelRecordList(List<String> businessUnitList, String rStatus, PersonnelIdFindFormRequestDTO request) {
+        return getTmPersonnelRecordList(businessUnitList, rStatus,
+                request.getLoginId(), request.getPersonnelId(), request.getFirstName(), request.getLastName(), request.getDeptNum(), request.getSupervisor(), request.getJobCode(), request.getInstructorType(), request.getSupplier(), request.getIgnoreFld(), request.getInstructor());
+    }
 
-    public PersonnelIdFindFormResponseListDTO getTmPersonnelRecordList (List<String> businessUnitList, String rStatus, String loginId, String personnelId, String firstname, String lastname, String deptNum, String supervisor, String jobCode, String instructorType, String supplier, String ignoreFld){
+    public PersonnelIdFindFormResponseListDTO getTmPersonnelRecordList (
+            List<String> businessUnitList,
+            String rStatus,
+            String loginId,
+            String personnelId,
+            String firstname,
+            String lastname,
+            String deptNum,
+            String supervisor,
+            String jobCode,
+            String instructorType,
+            String supplier,
+            String ignoreFld,
+            String instructor){
         StringBuilder sb = new StringBuilder( 1024 );
         sb.append( " SELECT TM_PERSONNEL.PERSONNEL_ID,\n" +
             "       TM_PERSONNEL.LOGINID,\n" +
@@ -414,7 +432,11 @@ public class TmPersonnelDAO {
         if(!isNullorEmpty(instructorType)){
             sb.append(" AND TM_PERSONNEL_BUM.INSTRUCTOR_TYPE = :instructorType \n" );
         }
-        
+
+        if(!isNullorEmpty(instructor)){
+            sb.append(" AND TM_PERSONNEL_BUM.INSTRUCTOR = :instructor \n" );
+        }
+
         if(!isNullorEmpty(supervisor)){
              if(supervisor.contains("%") || supervisor.contains("_")){
                 sb.append(" AND TM_PERSONNEL_BUM.SUPERVISOR like :supervisor \n" );
@@ -477,6 +499,9 @@ public class TmPersonnelDAO {
         if(!isNullorEmpty(instructorType)){
             query.setParameter( "instructorType", instructorType );
         }
+        if(!isNullorEmpty(instructor)){
+            query.setParameter( "instructor", instructor );
+        }
         
         PersonnelIdFindFormResponseListDTO responseList = new PersonnelIdFindFormResponseListDTO();
         List<PersonnelIdResponseDTO> resultList = new ArrayList<>();
@@ -498,6 +523,23 @@ public class TmPersonnelDAO {
         TmPersonnel tmPersonnel = (TmPersonnel) cr.uniqueResult();
         session.detach(tmPersonnel);
         return tmPersonnel;
+    }
+
+
+
+    public boolean validPersonnelID(String personnelId) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmPersonnel> criteria = builder.createQuery(TmPersonnel.class);
+        Root<TmPersonnel> root = criteria.from(TmPersonnel.class);
+        List<Predicate> predicates = new ArrayList<>(2);
+
+        predicates.add(builder.equal(root.get("personnelId"), personnelId));
+        predicates.add(builder.equal(root.get("RStatus"), "A"));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TmPersonnel> personnel = session.createQuery(criteria).getResultList();
+        return personnel.size() > 0;
     }
     
     public TmPersonnel getTmPersonnelToCheckValidation(String personnelId, String loginid) {

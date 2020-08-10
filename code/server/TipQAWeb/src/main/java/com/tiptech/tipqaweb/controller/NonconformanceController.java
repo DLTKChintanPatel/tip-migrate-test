@@ -1,4 +1,4 @@
-// LINT_TAG 11421B3854CD17E0A34682779003B6CA2E5AE0484C49B128DA05EDB5A00FD3E0
+// LINT_TAG 8CBE681EDA92EEBBB62E300FE57182E29612C0D2D91F3CFCC58BB84901CB57E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -385,7 +385,7 @@ public class NonconformanceController {
             if (aRequest != null && aRequest.validate()) {
                 response = recordLockingService.lockRecord(aRequest.getNcsn(), "NC", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
                 if(response.isSuccess()) {        
-                    pushNotificationService.publish(aRequest.getNcsn()+aRequest.getBusinessUnit(), response.getLockStatus());
+                    pushNotificationService.publish("NC"+aRequest.getNcsn()+aRequest.getBusinessUnit(), response.getLockStatus());
             }
             }
         } catch (Exception e) {
@@ -654,7 +654,7 @@ public class NonconformanceController {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getNcsn(), "NC", req.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getNcsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("NC"+req.getNcsn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new BaseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");

@@ -1,4 +1,4 @@
-// LINT_TAG DDF8F9694B90DF3B47D3CB6B2013EB9D7EED4D78977759CBE6D23F4C44FCEA85
+// LINT_TAG 3C4ED142A7D2AB8A37368663CE0E6C1EC7714CD11F3E523E598FC843B04D6EA2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
+import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
 import com.tiptech.tipqaservices.dto.CHApprovalCommentsRequestDTO;
 import com.tiptech.tipqaservices.dto.CHApprovalCommentsResponseDTO;
 import com.tiptech.tipqaservices.dto.ChActionHistoryResponseDTO;
@@ -47,6 +48,7 @@ import com.tiptech.tipqaservices.dto.ChPersonListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChPersonListResp;
 import com.tiptech.tipqaservices.dto.ChProcessReportListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChProcessReportListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.ChProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ChProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ChProcessToNextStatusRequestDTO;
@@ -58,8 +60,10 @@ import com.tiptech.tipqaservices.dto.ChSerialEvaluationListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.ChSerialProductListDTO;
 import com.tiptech.tipqaservices.dto.ChSortApprovalRequestDTO;
+import com.tiptech.tipqaservices.dto.ChToRelationReportRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeReportListsResponseDTO;
 import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ChTypeSaveUpdateResponseDTO;
@@ -515,7 +519,7 @@ public class ComplaintHandlingController {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("CH"+req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new BaseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");
@@ -590,7 +594,7 @@ public class ComplaintHandlingController {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getChsn(), "CH", req.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("CH"+req.getChsn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new ChProcessToNextStatusResponseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");
@@ -1527,58 +1531,101 @@ public class ComplaintHandlingController {
 //        }
 //        return response;
 //    }
-//
-//    @RequestMapping(value = "ch/getCaRelationReport", method = RequestMethod.PUT)
-//    public ResponseEntity<byte[]> getCaRelationReport(@RequestBody ChToCaRelationReportRequestDTO req) {
-//        ResponseEntity<byte[]> response = null;
-//        try {
-//            ReportResponseDTO attachment = complaintHandlingReportService.getCaRelationReport(req);
-//            byte[] contents = attachment.getAttachment();
-//
-//            HttpHeaders headers = new HttpHeaders();
-//            headers.setContentType(MediaType.APPLICATION_PDF);
-//            String filename = attachment.getFilename();
-//            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-//                    .filename(filename)
-//                    .build();
-//            headers.setContentDisposition(contentDisposition);
-//            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-//            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-//            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-//        } catch (Exception e) {
-//            logger.error(e.getMessage(), e);
-//            HttpHeaders headers = new HttpHeaders();
-//            headers.setContentDispositionFormData("", "");
-//            byte[] contents = new byte[0];
-//            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
-//        }
-//        return response;
-//    }
-//
-//    @RequestMapping(value = "ch/getNcRelationReport", method = RequestMethod.PUT)
-//    public ResponseEntity<byte[]> getNcRelationReport(@RequestBody ChToNcRelationReportRequestDTO req) {
-//        ResponseEntity<byte[]> response = null;
-//        try {
-//            ReportResponseDTO attachment = complaintHandlingReportService.getNcRelationReport(req);
-//            byte[] contents = attachment.getAttachment();
-//
-//            HttpHeaders headers = new HttpHeaders();
-//            headers.setContentType(MediaType.APPLICATION_PDF);
-//            String filename = attachment.getFilename();
-//            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
-//                    .filename(filename)
-//                    .build();
-//            headers.setContentDisposition(contentDisposition);
-//            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
-//            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
-//            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
-//        } catch (Exception e) {
-//            logger.error(e.getMessage(), e);
-//            HttpHeaders headers = new HttpHeaders();
-//            headers.setContentDispositionFormData("", "");
-//            byte[] contents = new byte[0];
-//            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
-//        }
-//        return response;
-//    }
+
+    @RequestMapping(value = "ch/getCaRelationReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getCaRelationReport(@RequestBody ChToRelationReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = complaintHandlingReportService.getCaRelationReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ch/getNcRelationReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getNcRelationReport(@RequestBody ChToRelationReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = complaintHandlingReportService.getNcRelationReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ch/getProcessReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> getProcessReport(@RequestBody ChProcessReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = complaintHandlingReportService.getProcessReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ch/getTypeReportLists", method = RequestMethod.PUT)
+    public ChTypeReportListsResponseDTO getTypeReportLists(@RequestBody BusinessUnitOnlyRequestDTO req) {
+        ChTypeReportListsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingReportService.getTypeReportLists(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ChTypeReportListsResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

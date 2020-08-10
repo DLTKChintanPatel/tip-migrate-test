@@ -1,4 +1,4 @@
-// LINT_TAG F1E5FA3DC6DE99C0CC3835EFB66692C1D73D781392A7498E62FB43D60B8E6962
+// LINT_TAG 4738AF28E572FE6346196FF29FD967D7E3BEB3722272A393DEEDC43CF4A2317E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,7 +53,7 @@ public class SubscriptionDAO extends BaseDAO {
     @Autowired
     private UtilDAO utilDAO;
     
-    public List<NcSubscriptionInfoDTO> getNcSubscriptionList(Session session, NcSubscriptionListRequestDTO req){
+    public List<NcSubscriptionInfoDTO> getNcSubscriptionList(Session session, NcSubscriptionListRequestDTO req, boolean canSendEmailOnly){
         List<NcSubscriptionInfoDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT " +
@@ -86,6 +86,10 @@ public class SubscriptionDAO extends BaseDAO {
         }
         if(!Objects.isNull(req.getNcsn())){
             sql.append(" AND NS.NCSN = :ncsn");
+        }
+
+        if(canSendEmailOnly){
+            sql.append(" AND AC.RECEIVE_NC_EMAIL = 'T' ");
         }
         
         if(session == null){
@@ -127,7 +131,7 @@ public class SubscriptionDAO extends BaseDAO {
         return response;
     }
 
-    public List<CaSubscriptionInfoDTO> getCaSubscriptionList(Session session, CaSubscriptionListRequestDTO req){
+    public List<CaSubscriptionInfoDTO> getCaSubscriptionList(Session session, CaSubscriptionListRequestDTO req, boolean canSendEmailOnly){
         List<CaSubscriptionInfoDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT " +
@@ -160,6 +164,9 @@ public class SubscriptionDAO extends BaseDAO {
         }
         if(!Objects.isNull(req.getCasn())){
             sql.append(" AND CA.CASN = :casn");
+        }
+        if(canSendEmailOnly){
+            sql.append(" AND AC.RECEIVE_CA_EMAIL = 'T' ");
         }
         
         if(session == null){
@@ -202,7 +209,7 @@ public class SubscriptionDAO extends BaseDAO {
     }
 
     
-    public List<ChSubscriptionInfoDTO> getChSubscriptionList(Session session, ChSubscriptionListRequestDTO req){
+    public List<ChSubscriptionInfoDTO> getChSubscriptionList(Session session, ChSubscriptionListRequestDTO req, boolean canSendEmailOnly){
         List<ChSubscriptionInfoDTO> response = new ArrayList<>();
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT DISTINCT " +
@@ -235,6 +242,10 @@ public class SubscriptionDAO extends BaseDAO {
         }
         if(!Objects.isNull(req.getChsn())){
             sql.append(" AND NS.CHSN = :chsn");
+        }
+
+        if(canSendEmailOnly){
+            sql.append(" AND AC.RECEIVE_CH_EMAIL = 'T' ");
         }
         
         if(session == null){

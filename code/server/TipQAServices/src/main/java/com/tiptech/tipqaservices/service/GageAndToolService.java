@@ -1,4 +1,4 @@
-// LINT_TAG 3C98B68E53DD1DF206315CDDA8AE3B79A0F6B09B7647F7BC6B6DA286E825D27D
+// LINT_TAG 9319528D049DC22208674EF9B856C740AEFEEB0352304B45B89BA85B9836746A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,6 +83,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisObj;
@@ -143,6 +144,8 @@ import com.tiptech.tipqaservices.dto.CheckOutToolDisplayMessageDTO;
 import com.tiptech.tipqaservices.dto.CopyGtCalCritsRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO;
+import com.tiptech.tipqaservices.dto.ExistingCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.ExistingCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
@@ -1521,7 +1524,7 @@ public class GageAndToolService {
                 gtMaster.setCalDueDate(transaction.getCalDueDate());
                 gtMaster.setCalibrationCost(transaction.getCalibrationCost());
                 gtMaster.setCertificateNum(transaction.getCertificateNum());
-                gtMaster.setLastCalDate(transaction.getLastCalDate());
+                gtMaster.setLastCalDate(transaction.getInDateCompleted());
                 gtMaster.setLocation(transaction.getLocation());
                 this.clearEscalationInfoOnCheckIn(gtMaster);
                 // Update Vend Use
@@ -4917,7 +4920,7 @@ public class GageAndToolService {
                 criteria.setWhoModified(userInfo.getLoginId());
                 criteria.setCritDate(dateUtils.getCurrentDBDate());
                 if(criteria.getInstMtsn() != null && criteria.getInstMtsn() > 0) {
-                    MemoRequestDTO memoReq = new MemoRequestDTO("IP", "A", criteria.getInstMtsn(), criteria.getBusinessUnit());
+                    MemoRequestDTO memoReq = new MemoRequestDTO("GT", "A", criteria.getInstMtsn(), criteria.getBusinessUnit());
                     MemoResponseDTO memoRes = memoService.getMemoText(memoReq, criteria.getBusinessUnit(), false);
                     criteria.setInstMtsn(memoService.saveMemo("GT", criteria.getBusinessUnit(), memoRes.getText(), null));
                 }
@@ -4930,23 +4933,41 @@ public class GageAndToolService {
 
         return  response;
     }
+    public ExistingCriteriaResponseDTO getExistingCriteriaList(ExistingCriteriaRequestDTO request) {
+        ExistingCriteriaResponseDTO responseDTO = new ExistingCriteriaResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<GtCalCriteria> toolCriteriaList = gtCalCriteriaSpecificCalibrationDAO.getSpecificCalibrationList(businessUnits, request.getToolNum());
+        responseDTO.setCriteriaList(toolCriteriaList);
+        return responseDTO;
+    }
 
     public CopyGtCalCritsRequestDTO validateGtSpecCritList(CopyGtCalCritsRequestDTO request) {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         return validateGtSpecCritList(request, businessUnits);
     }
 
+    public boolean isValidAssetNumber(CopyGtCalCritsRequestDTO request){
+        FindFormAssetNumberRequestDTO reqAsset = new FindFormAssetNumberRequestDTO();
+        reqAsset.setToolNum(request.getToolNum());
+        reqAsset.setBusinessUnit(request.getBusinessUnit());
+        List<GtMaster> gtMastersList = gtMasterDAO.findAssetNumberList(reqAsset, "A" , new ArrayList<>());
+        return gtMastersList.size() > 0;
+    }
     public CopyGtCalCritsRequestDTO validateGtSpecCritList(CopyGtCalCritsRequestDTO request, List<String> businessUnits) {
-        List<GtCalCriteriahst> toolCriteriaList = gtCalCriteriaSpecificCalibrationDAO.getSpecificCalibrationHistList(businessUnits, request.getToolNum());
-        request.getCriteriaList().forEach(crit -> {
-            if(toolCriteriaList.stream().anyMatch(x -> x.getCritCode().equals(crit.getCritCode()))) {
-                crit.setValidCrit("F");
-                request.setMessage("DUPLICATE_RECORD_ENCOUNTERED_CHANGE_CRIT_CODE");
-            } else {
-                crit.setValidCrit("T");
-            }
-        });
-
+        boolean validAssetNumber = isValidAssetNumber(request);
+        if(validAssetNumber) {
+            List<GtCalCriteriahst> toolCriteriaList = gtCalCriteriaSpecificCalibrationDAO.getSpecificCalibrationHistList(businessUnits, request.getToolNum());
+            request.getCriteriaList().forEach(crit -> {
+                if (toolCriteriaList.stream().anyMatch(x -> x.getCritCode().equals(crit.getCritCode()))) {
+                    crit.setValidCrit("F");
+                    request.setMessage("DUPLICATE_RECORD_ENCOUNTERED_CHANGE_CRIT_CODE");
+                } else {
+                    crit.setValidCrit("T");
+                }
+            });
+        } else {
+            request.setMessage("INVALID_TOOL_NUMBER");
+        }
         return request;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 78636DC6FD8A5151413E3E8863D85114AA37697980D901EE4542F3CF64DCB8F
+// LINT_TAG 970C2265C5BF51AA1228C40A45B36D6A4EDB710BB95EA712D871DC822349AD7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1163,7 +1163,9 @@ public class GtMasterDAO extends BaseDAO {
         if(!assetFamilyList.isEmpty() && assetFamilyList.size() > 1) {
             conditions.add(new QueryCondition(ConditionType.IN, "toolFamily", assetFamilyList));
         }
-        conditions.add(new QueryCondition(ConditionType.IN, "gtStatusCode", req.getStatusList()));
+        if(req.getStatusList() != null && req.getStatusList().size() > 0) {
+            conditions.add(new QueryCondition(ConditionType.IN, "gtStatusCode", req.getStatusList()));
+        }
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", req.getBusinessUnit()));
         conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", RStatus));
         orderConditions.add(new OrderCondition(OrderType.ORDER_BY_ASC, "toolNum"));
@@ -1652,4 +1654,29 @@ public class GtMasterDAO extends BaseDAO {
         }
         return response;
     }
+
+    public List<GtMaster> getGtMasterRecordWithAssocaitedStatusParamPreventModUsedNotCheckedByToolNum(String toolNum, String businessUnit) {
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append(" SELECT * \n");
+        sb.append(" FROM GT_MASTER \n");
+        sb.append(" LEFT JOIN GT_STATUS \n");
+        sb.append(" ON GT_MASTER.GT_STATUS_CODE = GT_STATUS.GT_STATUS_CODE \n");
+        sb.append(" AND GT_MASTER.BUSINESS_UNIT = GT_STATUS.BUSINESS_UNIT \n");
+        sb.append(" WHERE GT_MASTER.TOOL_NUM = :toolNum \n");
+        sb.append(" AND GT_MASTER.R_STATUS = 'A' \n");
+        sb.append(" AND GT_MASTER.BUSINESS_UNIT = :businessUnit \n");
+        sb.append(" AND GT_STATUS.PREVENT_MOD_USAGE = 'F' \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("toolNum", toolNum);
+        query.setParameter("businessUnit", businessUnit);
+
+        query.addEntity(GtMaster.class);
+
+        List<GtMaster> response = query.list();
+        return response;
+
+    }
+
 }

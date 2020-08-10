@@ -1,4 +1,4 @@
-// LINT_TAG E867D8AA4CED49E52896FF87FB81C5A41E2AFDA793E0407D3F76560222147B33
+// LINT_TAG F4DC6459DC26EE80511FD44CDDADCC0F983437338CA609FB7175CB8FB8BFF923
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -873,7 +873,37 @@ public class NonconformanceDAO extends BaseDAO {
         }
     }
 
-    
+    public void deleteNcLetterFromNclineCls(NclineCls ncl) {
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+
+        NclineClsHist nclineClsHist = new NclineClsHist();
+
+        try {
+            //Delete child ncSerialCreate records
+            Query query = session.createQuery("delete NcSerialCls where ncsn = :ncsn and ncLetter = :ncLetter and businessUnit = :businessUnit and lineNumber =:lineNumber");
+            query.setParameter("ncsn", ncl.getNcsn());
+            query.setParameter("ncLetter", ncl.getNcLetter());
+            query.setParameter("businessUnit", ncl.getBusinessUnit());
+            query.setParameter("lineNumber", ncl.getLineNumber());
+            query.executeUpdate();
+
+            //JPC 4/8/16 ID#32239 mark letter as deleted in audit trail.
+            BeanUtils.copyProperties(ncl, nclineClsHist);
+            nclineClsHist.setIsLetterDeleted("T");
+            nclineClsHist.setRevision(ncl.getRevision() + 1);
+            session.save(nclineClsHist);
+
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            tx.rollback();
+            session.close();
+            throw e;
+        }
+    }
+
     public NclineCls getNclineCls(long ncsn, String businessUnit, String ncLetter, long lineNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineCls.class);
@@ -1365,6 +1395,16 @@ public class NonconformanceDAO extends BaseDAO {
         cr.add(Restrictions.eq("ncsn", ncsn));
         cr.add(Restrictions.eq("ncLetter", aLetter));
         cr.add(Restrictions.eq("lineNumber", lineNumber));
+        cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
+        List<NcSerialDisp> record = cr.list();
+        return record;
+    }
+
+    public List<NcSerialDisp> getNcSerialDispListByLetter(long ncsn, String aLetter, String aBusinessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcSerialDisp.class);
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", aLetter));
         cr.add(Restrictions.eq("businessUnit", aBusinessUnit));
         List<NcSerialDisp> record = cr.list();
         return record;
@@ -5710,5 +5750,50 @@ public class NonconformanceDAO extends BaseDAO {
             response.add(record);
         }
         return response;
+    }
+
+    public List<NcSerialMaster> getNcSerialMasterFromCls(Long ncsn, String letter, Long line, String aBusinessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append(" SELECT NCSN, SN, BUSINESS_UNIT, NC_TRANSACT_SN, DATE_CODE, LOT_CODE, HEAT_CODE, TRACE_CODE, QUANTITY,  ");
+        sql.append(" MOD_LINK_TRANSACT_SN, MOD_LINK_FROM, STORED_UID, RAW_UID, CONCATENATED_UID, NC_SERIAL_MASTER_PK ");
+        sql.append(" FROM NC_SERIAL_MASTER ");
+        sql.append(" WHERE BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND NCSN = :ncsn ");
+        sql.append(" AND NC_TRANSACT_SN IN (SELECT NC_TRANSACT_SN FROM NC_SERIAL_CLS WHERE LINE_NUMBER = :line AND NC_LETTER = :letter AND NCSN = :ncsn AND BUSINESS_UNIT = :businessUnit) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(NcSerialMaster.class);
+
+        query.setParameter("ncsn", ncsn);
+        query.setParameter("businessUnit", aBusinessUnit);
+        query.setParameter("letter", letter);
+        query.setParameter("line", line);
+
+        List<NcSerialMaster> serialList = query.list();
+
+        return serialList;
+    }
+
+    public List<Nonconform> getRemainingOpenNcPerSerial(Long closingNcsn, String sn, String aBusinessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append(" SELECT * FROM NONCONFORM   ");
+        sql.append(" WHERE BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND NCSN != :closingNcsn AND NC_STATUS != 'VD' AND NC_STATUS != 'CLS' ");
+        sql.append(" AND NCSN IN (SELECT NC_SERIAL_MASTER.NCSN  FROM NC_SERIAL_MASTER WHERE NC_SERIAL_MASTER.SN = :sn AND BUSINESS_UNIT = :businessUnit) ");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.addEntity(Nonconform.class);
+
+        query.setParameter("closingNcsn", closingNcsn);
+        query.setParameter("businessUnit", aBusinessUnit);
+        query.setParameter("sn", sn);
+
+        List<Nonconform> nonconformList = query.list();
+
+        return nonconformList;
     }
 }

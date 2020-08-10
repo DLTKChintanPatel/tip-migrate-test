@@ -1,4 +1,4 @@
-// LINT_TAG 6613D645C238DC60C25FBB2719C31D3840A5DDEFFF033EC386310776D2DBFD8A
+// LINT_TAG 3AFC2E260E9DD599B117657CDD16E8C082B543924FAA7A663D0768649BA4A78C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -50,6 +50,7 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
+import javax.persistence.NoResultException;
 import javax.persistence.TypedQuery;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -607,6 +608,29 @@ public class ItemDAO extends BaseDAO {
             session.close();
             throw e;
         }                
+    }
+
+    @Transactional
+    public GAltItem getAtlItem(String businessUnit, String partNumber, long altPartSeqNo) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GAltItem> criteria = builder.createQuery(GAltItem.class);
+        Root<GAltItem> root = criteria.from(GAltItem.class);
+
+        criteria.select(root).where(
+                builder.equal(root.get("partNumber"), partNumber),
+                builder.equal(root.get("businessUnit"), businessUnit),
+                builder.equal(root.get("altPartSeqNo"), altPartSeqNo)
+        );
+
+        GAltItem response = new GAltItem();
+        try{
+            response = session.createQuery(criteria).getSingleResult();
+        }
+        catch (NoResultException e){
+
+        }
+        return response;
     }
     
     @Transactional
@@ -1224,12 +1248,17 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public List<Long> getIp(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit) {
+        return getIp(pn, sn, lotCode, heatCode, dateCode, businessUnit, null);
+    }
+
+    @Transactional
+    public List<Long> getIp(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit, String workOrder) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT i.ipsn  \n");
-        sb.append("FROM ip_record i, ip_transact ism  \n");
-        sb.append("WHERE i.business_unit = :businessUnit  \n");
+        sb.append("FROM ip_record i LEFT JOIN ip_transact ism  \n");
+        sb.append("ON i.ipsn = ism.ipsn  \n");
         sb.append("AND i.business_unit = ism.business_unit  \n");
-        sb.append("AND i.ipsn = ism.ipsn  \n");
+        sb.append("WHERE i.business_unit = :businessUnit  \n");
         
         sb.append("AND i.part_number = :pn  \n");  
         if ( StringUtils.isNotEmpty( sn ) ) {
@@ -1243,6 +1272,9 @@ public class ItemDAO extends BaseDAO {
         }
         if ( StringUtils.isNotEmpty( dateCode ) ) {
           sb.append("AND ism.date_code = :dateCode  \n");  
+        }
+        if (StringUtils.isNotEmpty(workOrder)) {
+            sb.append("AND i.work_order = :workOrder  \n");
         }
         
         Session session = sessionFactory.getCurrentSession();
@@ -1261,6 +1293,9 @@ public class ItemDAO extends BaseDAO {
         }
         if ( StringUtils.isNotEmpty( dateCode ) ) {
           query.setParameter("dateCode", dateCode);   
+        }
+        if (StringUtils.isNotEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
         }
 
         List<BigDecimal> resultTemp =  (query.getResultList());
@@ -1322,13 +1357,13 @@ public class ItemDAO extends BaseDAO {
     }
   
     @Transactional
-    public List<Long> getNc(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+    public List<Long> getNc(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit, String workOrder) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT n.ncsn  \n");
-        sb.append("FROM nonconform n, nc_serial_master nsm  \n");
-        sb.append("WHERE n.business_unit = :businessUnit  \n");
+        sb.append("FROM nonconform n LEFT JOIN nc_serial_master nsm  \n");
+        sb.append("ON n.ncsn = nsm.ncsn  \n");
         sb.append("AND n.business_unit = nsm.business_unit  \n");
-        sb.append("AND  n.ncsn = nsm.ncsn  \n");
+        sb.append("WHERE n.business_unit = :businessUnit  \n");
         
         sb.append("AND n.nc_pn = :pn  \n");  
         if ( StringUtils.isNotEmpty( sn ) ) {
@@ -1342,6 +1377,9 @@ public class ItemDAO extends BaseDAO {
         }
         if ( StringUtils.isNotEmpty( dateCode ) ) {
           sb.append("AND nsm.date_code = :dateCode  \n");  
+        }
+        if (StringUtils.isNotEmpty(workOrder)) {
+            sb.append("AND n.work_order = :workOrder  \n");
         }
         
         Session session = sessionFactory.getCurrentSession();
@@ -1361,6 +1399,9 @@ public class ItemDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( dateCode ) ) {
           query.setParameter("dateCode", dateCode);   
         }
+        if (StringUtils.isNotEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
+        }
 
         List<BigDecimal> resultTemp =  (query.getResultList());
         List<Long> result = new ArrayList<>();
@@ -1371,13 +1412,13 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<Long> getRi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit, GBusinessUnit buObject){
+    public List<Long> getRi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit, GBusinessUnit buObject, String workOrder) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT r.risn  \n");
-        sb.append("FROM ri_record r, ri_transact rsm  \n");
-        sb.append("WHERE r.business_unit = :businessUnit  \n");
+        sb.append("FROM ri_record r LEFT JOIN ri_transact rsm  \n");
+        sb.append("ON r.receiver_num = rsm.receiver_num  \n");
         sb.append("AND r.business_unit = rsm.business_unit  \n");
-        sb.append("AND r.receiver_num = rsm.receiver_num  \n");
+        sb.append("WHERE r.business_unit = :businessUnit  \n");
         
         sb.append("AND r.part_number = :pn  \n");  
         if ( StringUtils.isNotEmpty( sn ) ) {
@@ -1393,6 +1434,9 @@ public class ItemDAO extends BaseDAO {
         }
         if ( StringUtils.isNotEmpty( dateCode ) ) {
           sb.append("AND rsm.date_code = :dateCode  \n");  
+        }
+        if (StringUtils.isNotEmpty(workOrder)) {
+            sb.append("AND r.work_order = :workOrder  \n");
         }
         
         Session session = sessionFactory.getCurrentSession();
@@ -1413,6 +1457,9 @@ public class ItemDAO extends BaseDAO {
         }
         if ( StringUtils.isNotEmpty( dateCode ) ) {
           query.setParameter("dateCode", dateCode);   
+        }
+        if (StringUtils.isNotEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
         }
 
         List<BigDecimal> resultTemp =  (query.getResultList());
@@ -1472,9 +1519,9 @@ public class ItemDAO extends BaseDAO {
         }
         return riInfoList;
     }
-    
+
     @Transactional
-    public List<Long> getTi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+    public List<Long> getTi(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit, String workOrder) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT t.snsn  \n");
         sb.append("FROM sn_trans_hist t  \n");
@@ -1493,6 +1540,9 @@ public class ItemDAO extends BaseDAO {
         if ( StringUtils.isNotEmpty( dateCode ) ) {
           sb.append("AND t.date_code = :dateCode  \n");  
         }
+        if (StringUtils.isNotEmpty(workOrder)) {
+            sb.append("AND t.work_order = :workOrder  \n");
+        }
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -1510,6 +1560,9 @@ public class ItemDAO extends BaseDAO {
         }
         if ( StringUtils.isNotEmpty( dateCode ) ) {
           query.setParameter("dateCode", dateCode);   
+        }
+        if (StringUtils.isNotEmpty(workOrder)) {
+            query.setParameter("workOrder", workOrder);
         }
 
         List<BigDecimal> resultTemp =  (query.getResultList());
@@ -3951,13 +4004,5 @@ public class ItemDAO extends BaseDAO {
             snBomUpper = snBomUpperList.get(0);
         }
         return snBomUpper;
-    }
-
-    @Transactional
-    public SnLowerLevel getSnLowerLevel(long llsn, String businessUnit) {
-        List<QueryCondition> conditions = new ArrayList<>();;
-        conditions.add(new QueryCondition(ConditionType.EQ, "llsn", llsn));
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        return querySingle(SnLowerLevel.class, conditions);
     }
 }

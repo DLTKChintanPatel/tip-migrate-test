@@ -1,12 +1,13 @@
-// LINT_TAG 38C65D694D63CD7734DD784DB5DF1961AA21958A7A3A9D73447210B7F250C3CB
+// LINT_TAG 39F1096306AED8C65D499337C1EE9C562B8FF29F87CF250DAE92DF4F5C3188D7
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import java.util.List;
 
 public class RecordAssetNumberValidationRequestDTO extends BaseRequestDTO {
     private String assetInputType;
     private String assetNumber;
-    private String requiredAssetNumOrFamily;
+    private List<String> allowedAssetNumberOrFamily;
     private Long elementId;
 
     public Long getElementId() {
@@ -15,14 +16,6 @@ public class RecordAssetNumberValidationRequestDTO extends BaseRequestDTO {
 
     public void setElementId(Long elementId) {
         this.elementId = elementId;
-    }
-
-    public String getRequiredAssetNumOrFamily() {
-        return requiredAssetNumOrFamily;
-    }
-
-    public void setRequiredAssetNumOrFamily(String requiredAssetNumOrFamily) {
-        this.requiredAssetNumOrFamily = requiredAssetNumOrFamily;
     }
 
     public String getAssetInputType() {
@@ -40,4 +33,13 @@ public class RecordAssetNumberValidationRequestDTO extends BaseRequestDTO {
     public void setAssetNumber(String assetNumber) {
         this.assetNumber = assetNumber;
     }
+
+    public List<String> getAllowedAssetNumberOrFamily() {
+        return allowedAssetNumberOrFamily;
+    }
+
+    public void setAllowedAssetNumberOrFamily(List<String> allowedAssetNumberOrFamily) {
+        this.allowedAssetNumberOrFamily = allowedAssetNumberOrFamily;
+    }
+
 }

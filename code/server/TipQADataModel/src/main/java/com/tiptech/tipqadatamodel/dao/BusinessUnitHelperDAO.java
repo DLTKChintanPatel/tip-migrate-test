@@ -1,4 +1,4 @@
-// LINT_TAG 8798BC4CEAC68EC8BA874BD1AC7FF077B107F098CB42D13E4477DDC7D137565E
+// LINT_TAG 23D4936D09ADFEE79F7FFABDD28521E8399747C4A997A3FB482FF8EB331F9805
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2382,24 +2382,21 @@ public class BusinessUnitHelperDAO {
         query.executeUpdate();
 
         /** G_DLL_FORMCODE_REL */
-        sb = new StringBuilder(" INSERT INTO G_DLL_FORMCODE_REL \n" +
-                "   (DLL_FORM_SN, CODETYPE_SN, BUSINESS_UNIT) \n" +
-                "  SELECT DLL_FORM_SN, CODETYPE_SN, :TO_BU FROM G_DLL_FORMCODE_REL \n" +
-                "   WHERE BUSINESS_UNIT = :FROM_BU ");
+        sb = new StringBuilder(" INSERT INTO G_DLL_FORMCODE_REL (DLL_FORM_SN, CODETYPE_SN, BUSINESS_UNIT) SELECT DLL_FORM_SN, CODETYPE_SN, :TO_BU \n" +
+                "FROM G_DLL_FORMCODE_REL WHERE BUSINESS_UNIT = :FROM_BU ");
         query = session.createSQLQuery(sb.toString());
         query.setParameter("TO_BU", toBusinessUnit);
         query.setParameter("FROM_BU", fromBusinessUnit);
         query.executeUpdate();
 
         /** G_DLL_FORMS */
-        sb = new StringBuilder("INSERT INTO G_DLL_FORMS \n" +
-                "   ( DLL_FORM_SN, DLL_TYPE, DLL_NAME, MODULE, FORM_TYPE, FORM_ID, FORM_DESC, R_STATUS, WHO_MODIFIED, \n" +
-                "   DATE_MODIFIED, APPLIES_TO_IDN, APPLIES_TO_DIS, APPLIES_TO_WCA, APPLIES_TO_WPD, APPLIES_TO_WD, APPLIES_TO_WCL, \n" +
-                "   APPLIES_TO_PUR, APPLIES_TO_FLW, BUSINESS_UNIT, APPLIES_TO_EVAL, APPLIES_TO_COMP, ALLOW_NESTED_CODES ) \n" +
-                "   SELECT DLL_FORM_SN, DLL_TYPE, DLL_NAME, MODULE, FORM_TYPE, FORM_ID, FORM_DESC, R_STATUS, WHO_MODIFIED, \n" +
-                "   DATE_MODIFIED, APPLIES_TO_IDN, APPLIES_TO_DIS, APPLIES_TO_WCA, APPLIES_TO_WPD, APPLIES_TO_WD, APPLIES_TO_WCL, \n" +
-                "   APPLIES_TO_PUR, APPLIES_TO_FLW, :TO_BU, APPLIES_TO_EVAL, APPLIES_TO_COMP, ALLOW_NESTED_CODES FROM G_DLL_FORMS \n" +
-                "   WHERE BUSINESS_UNIT = :FROM_BU");
+        sb = new StringBuilder("INSERT INTO G_DLL_FORMS ( DLL_FORM_SN, DLL_TYPE, DLL_NAME, MODULE, FORM_TYPE, FORM_ID, FORM_DESC, R_STATUS, WHO_MODIFIED, \n" +
+                "DATE_MODIFIED, APPLIES_TO_IDN, APPLIES_TO_DIS, APPLIES_TO_WCA, APPLIES_TO_WPD, APPLIES_TO_WD, APPLIES_TO_WCL, \n" +
+                "APPLIES_TO_PUR, APPLIES_TO_FLW, BUSINESS_UNIT, APPLIES_TO_EVAL, APPLIES_TO_COMP, ALLOW_NESTED_CODES ) \n" +
+                "SELECT DLL_FORM_SN, DLL_TYPE, DLL_NAME, MODULE, FORM_TYPE, FORM_ID, FORM_DESC, R_STATUS, WHO_MODIFIED, \n" +
+                "DATE_MODIFIED, APPLIES_TO_IDN, APPLIES_TO_DIS, APPLIES_TO_WCA, APPLIES_TO_WPD, APPLIES_TO_WD, APPLIES_TO_WCL, \n" +
+                "APPLIES_TO_PUR, APPLIES_TO_FLW, :TO_BU, APPLIES_TO_EVAL, APPLIES_TO_COMP, ALLOW_NESTED_CODES FROM G_DLL_FORMS \n" +
+                "WHERE BUSINESS_UNIT = :FROM_BU");
 
         query = session.createSQLQuery(sb.toString());
         query.setParameter("TO_BU", toBusinessUnit);

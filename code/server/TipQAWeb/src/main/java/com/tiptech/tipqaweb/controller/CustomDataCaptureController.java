@@ -1,4 +1,4 @@
-// LINT_TAG 500C16FF7DE6EFBB9C759B2EBB12779B9656AC7CF6AED32F74057AC7655A06AC
+// LINT_TAG 9B6BD696556A20F65746B52B5D252DCAA76D07D0FB256A5BD1F0D1C3C3FAE154
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,8 @@ import com.tiptech.tipqaservices.dto.FindCustomElementsRequestDTO;
 import com.tiptech.tipqaservices.dto.FindCustomElementsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomElementsInBatchResponseDTO;
+import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataRequestDTO;
+import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
@@ -669,6 +671,21 @@ public class CustomDataCaptureController {
         } catch (Throwable e) {
             response = new CustomElementSaveResponseDTO();
             logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sn/dataCapture/getGUiAssetSpecData", method = RequestMethod.PUT)
+    public @ResponseBody
+    GetGUiAssetSpecDataResponseDTO getGUiAssetSpecData (@RequestBody GetGUiAssetSpecDataRequestDTO request) {
+        GetGUiAssetSpecDataResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = customDataCaptureService.getGUiAssetSpecData(request);
+            }
+        } catch (Exception e) {
+            response = new GetGUiAssetSpecDataResponseDTO();
             response.setMessage(e.getMessage());
         }
         return response;

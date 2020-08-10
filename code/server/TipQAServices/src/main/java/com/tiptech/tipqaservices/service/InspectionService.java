@@ -1,4 +1,4 @@
-// LINT_TAG E14E0EAC455E91B691085D75AEBCAC58A6EF0F56EB326ED9AC57919F9CAAFD9B
+// LINT_TAG 52DFCEAA4F2DE6A729A1329577173F97513240F8A09A45815D3E1692CB50E55F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -105,6 +105,7 @@ import com.tiptech.tipqadatamodel.enums.UpdateKind;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.QIFValidator;
 import com.tiptech.tipqaservices.domain.IpInspectionQuantityDelta;
 import com.tiptech.tipqaservices.dto.AddCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
@@ -5147,14 +5148,21 @@ public class InspectionService {
         QIFUploadDTO response = new QIFUploadDTO();
         
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
-        //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
-        //String schemaPath = "src//main//java//com//mycompany//qiftest//QIFApplications//QIFDocument.xsd"; 
-        //Source schemaFile = new StreamSource(new File(schemaPath));
-        //Schema schema = sf.newSchema(schemaFile);
-        //dbf.setSchema(schema);
         dbf.setNamespaceAware(true);
         DocumentBuilder db = dbf.newDocumentBuilder(); 
         Document doc = db.parse(new InputSource(new StringReader(request.getXmlString())));
+
+        String webAppContextPath = context.getRealPath("");
+        String schemaPath = webAppContextPath + File.separator + "WEB-INF" + File.separator +
+                "QIF" + File.separator + "QIFApplications" + File.separator + "QIFDocument.xsd";
+        QIFValidator qifValidator = new QIFValidator();
+        Boolean isValidQIFFile = qifValidator.validateQIFFile(doc, schemaPath);
+
+        if (!isValidQIFFile) {
+            response.setMessage("INVALID_QIF_INSPECTION_FILE");
+            return response;
+        }
+
         doc.getDocumentElement().normalize();
            
         IPInspectionResponseDTO ipInspection = new IPInspectionResponseDTO();
@@ -5223,14 +5231,21 @@ public class InspectionService {
         SaveIpCriteriaRequestDTO saveCriteriaResult = new SaveIpCriteriaRequestDTO();
         
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
-        //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
-        //String schemaPath = "src//main//java//com//mycompany//qiftest//QIFApplications//QIFDocument.xsd"; 
-        //Source schemaFile = new StreamSource(new File(schemaPath));
-        //Schema schema = sf.newSchema(schemaFile);
-        //dbf.setSchema(schema);
         dbf.setNamespaceAware(true);
         DocumentBuilder db = dbf.newDocumentBuilder(); 
         Document doc = db.parse(new InputSource(new StringReader(request.getXmlString())));
+
+        String webAppContextPath = context.getRealPath("");
+        String schemaPath = webAppContextPath + File.separator + "WEB-INF" + File.separator +
+                "QIF" + File.separator + "QIFApplications" + File.separator + "QIFDocument.xsd";
+        QIFValidator qifValidator = new QIFValidator();
+        Boolean isValidQIFFile = qifValidator.validateQIFFile(doc, schemaPath);
+
+        if (!isValidQIFFile) {
+            response.setMessage("INVALID_QIF_CRITERIA_FILE");
+            return response;
+        }
+
         doc.getDocumentElement().normalize();
         
         Date now = dateUtils.getCurrentDBDate();
@@ -5392,14 +5407,21 @@ public class InspectionService {
         SaveInspectionRowRequestDTO response = new SaveInspectionRowRequestDTO();
         
         DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
-        //SchemaFactory sf = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
-        //String schemaPath = "src//main//java//com//mycompany//qiftest//QIFApplications//QIFDocument.xsd"; 
-        //Source schemaFile = new StreamSource(new File(schemaPath));
-        //Schema schema = sf.newSchema(schemaFile);
-        //dbf.setSchema(schema);
         dbf.setNamespaceAware(true);
         DocumentBuilder db = dbf.newDocumentBuilder(); 
         Document doc = db.parse(new InputSource(new StringReader(request.getXmlString())));
+
+        String webAppContextPath = context.getRealPath("");
+        String schemaPath = webAppContextPath + File.separator + "WEB-INF" + File.separator +
+                "QIF" + File.separator + "QIFApplications" + File.separator + "QIFDocument.xsd";
+        QIFValidator qifValidator = new QIFValidator();
+        Boolean isValidQIFFile = qifValidator.validateQIFFile(doc, schemaPath);
+
+        if (!isValidQIFFile) {
+            response.setMessage("INVALID_QIF_RESULT_FILE");
+            return response;
+        }
+
         doc.getDocumentElement().normalize();
         
         SaveInspectionRowRequestDTO inspectionData = request.getInspectionData();
@@ -5498,6 +5520,7 @@ public class InspectionService {
             
             if (ipResult != null) {
                 BeanUtils.copyProperties(ipCriteriaData, ipResult);
+                ipCriteriaData.setCritSN(ipResult.getCritSn());
             } else {
                 //we need to add the criteria to the inspection
                 specificCriteriaData = specificCriteriaDataMap.get(measurementData.getCritCode());

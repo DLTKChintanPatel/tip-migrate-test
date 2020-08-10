@@ -1,4 +1,4 @@
-// LINT_TAG 1FC3AD23BE7BA5CD5236E4248E17F0E62B63A42B30769A83D6F8485E0715AE8E
+// LINT_TAG 92AACFEDC52509ED5437693F08BEB7A3C87CEE9EDA1C17ACD1AF99A251985457
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,8 @@ import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmParametersRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmParametersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelJobListDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
@@ -46,6 +48,8 @@ import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.TmCourseTemplateSaveUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsResponseDTO;
 import com.tiptech.tipqaservices.service.TrainingManagementService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -537,6 +541,36 @@ public class TrainingManagementController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/tm/tmParameters", method = RequestMethod.PUT)
+    public TmParametersResponseDTO tmParametersList(@RequestBody TmParametersRequestDTO request) {
+        TmParametersResponseDTO response = null;
+        try {
+            if (request != null) {
+                response = trainingManagementService.tmParameters(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new TmParametersResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/tm/updatePersonnelToSkillRecords", method = RequestMethod.PUT)
+    public UpdatePersonnelToSkillRecordsResponseDTO updatePersonnelToSkillRecords(@RequestBody UpdatePersonnelToSkillRecordsRequestDTO req) {
+        UpdatePersonnelToSkillRecordsResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = trainingManagementService.updatePersonnelToSkillRecords(req);
+            }
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new UpdatePersonnelToSkillRecordsResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }
-
-

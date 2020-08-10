@@ -1,4 +1,4 @@
-// LINT_TAG FBD87EC7ACDB5D841EA4D9AE689CCC5ABF20F3FF5A4152BA27A5BAE30967819C
+// LINT_TAG E5234BF4FC9165A00D53ED1BF32ABC8B2B25BFA447F093F1AEFE579E221BDD3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
+import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.dao.GTransactLogDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
@@ -174,6 +175,7 @@ import com.tiptech.tipqadatamodel.domain.GSampleLevels;
 import com.tiptech.tipqadatamodel.domain.GSampleLevelsExt;
 import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.GSamplePlansExt;
+import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GStandardClosure;
 import com.tiptech.tipqadatamodel.domain.GStandardDisp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
@@ -977,6 +979,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private GModelNumberDAO gModelNumberDAO;
+
+    @Autowired
+    private GSetupDAO gSetupDAO;
 
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -1914,7 +1919,8 @@ public class CommonCodeMaintService {
 
     public GetWarehouseItemRelationListResponseDTO getWarehouseItemRelationDTOs(GetWarehouseItemRelationListRequestDTO request) {
         GetWarehouseItemRelationListResponseDTO response = new GetWarehouseItemRelationListResponseDTO();
-        List<WarehouseItemRelationDTO> warehouseItemRelationList = warehouseDAO.getWarehouseItemRelationDTOs(request.getWarehouse(), request.getBusinessUnit());
+        GSetup gSetup = gSetupDAO.getGSetup();
+        List<WarehouseItemRelationDTO> warehouseItemRelationList = warehouseDAO.getWarehouseItemRelationDTOs(request.getWarehouse(), request.getBusinessUnit(), gSetup.getMaxRecordCount());
         response.setWarehouseItemRelationList(warehouseItemRelationList);
         return response;
     }
@@ -3819,7 +3825,9 @@ public class CommonCodeMaintService {
                 attachRequest.setBusinessUnit(crit.getBusinessUnit());
                 attachRequest.setrStatus("A");
                 AttachmentResponseDTO attachResponse = attachmentService.getAttachment(attachRequest);
-                crit.setAttachment(attachResponse.getAttachment());
+                if(attachResponse != null) {
+                    crit.setAttachment(attachResponse.getAttachment());
+                }
             }
 
             //crit.setResultAttachmentGrp(processDMTemplatesAndGetResultAttachment(crit.getBusinessUnit(), crit));

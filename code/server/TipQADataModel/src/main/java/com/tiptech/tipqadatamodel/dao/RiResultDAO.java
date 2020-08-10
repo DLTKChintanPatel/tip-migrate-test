@@ -1,4 +1,4 @@
-// LINT_TAG 4EA7855A0B81BBA35B276D35A9F32C95B9B0295812D325A468DA3AFE0F7C57DA
+// LINT_TAG EBCB2A1A45905CC104843457309AE75EF684A9596D2F932F429005CF03EDA701
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
@@ -294,6 +294,7 @@ public class RiResultDAO extends BaseDAO {
             BeanUtils.copyProperties(receiverResult, riResult);
             riResult.setRisn(risn);
             session.saveOrUpdate(riResult);
+            receiverResult.setRiResultPk(riResult.getRiResultPk());
             RiResultAudit audit = new RiResultAudit();
             BeanUtils.copyProperties(riResult, audit);
             session.save(audit);

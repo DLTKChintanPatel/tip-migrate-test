@@ -49,7 +49,7 @@ public class ConnectToDatabase extends ConnectionGUI {
                         boolean isConnected = mainMenu.checkConnection();
                         dispose();
                         if(isConnected){
-                            mainMenu.checkVersion();
+                            mainMenu.checkVersion(true, false);
                             Log.appendLog("Successfully connected to database.\n");
                             Log.appendLineBreak();
                         }

@@ -1,4 +1,4 @@
-// LINT_TAG 1769F508AF757B4F089B822215B4F7FF3F7A276ED01B8C968F9C889DB7AF2AB
+// LINT_TAG 13DE1CA8C8B641B512C477FE1F7E55AA08FD4D004DD9DDF36DA49E7C3A08838
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,8 @@ import com.tiptech.tipqaservices.dto.CopyGtCalCritsRequestDTO;
 import com.tiptech.tipqaservices.dto.CopyWizardGtmasterRecordsSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO;
+import com.tiptech.tipqaservices.dto.ExistingCriteriaRequestDTO;
+import com.tiptech.tipqaservices.dto.ExistingCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRAnalysisQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsResponseDTO;
@@ -1410,6 +1412,19 @@ public class GageAndToolController {
         BaseDTO response = new BaseDTO();
         try {
             response = gageAndToolService.createGtCalSpecCritFromCopyWiz(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/existingCriteriaList", method = RequestMethod.PUT)
+    public @ResponseBody ExistingCriteriaResponseDTO existingCriteriaList(@RequestBody ExistingCriteriaRequestDTO request) {
+        ExistingCriteriaResponseDTO response = new ExistingCriteriaResponseDTO();
+        try {
+            response = gageAndToolService.getExistingCriteriaList(request);
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());

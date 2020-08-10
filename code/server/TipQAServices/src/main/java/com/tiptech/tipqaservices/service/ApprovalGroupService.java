@@ -1,4 +1,4 @@
-// LINT_TAG 9476AC5EECFF46685BBFF1DDC0E8173BC3B20B1FA3FE03B5BF99F36C8E635549
+// LINT_TAG 932466C745E24E05320591B9ADC51A8D9CD41BE612BB8B618F7E4657523DB3EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -644,7 +644,7 @@ public class ApprovalGroupService {
         return response;
     }
     
-    public ApprovalGroupResponseDTO checkApprForceLoginId(ApprovalGroupRequestDTO req) {
+    public ApprovalGroupResponseDTO checkApprForceLoginId(ApprovalGroupRequestDTO req, boolean forReassign) {
         ApprovalGroupResponseDTO response = new ApprovalGroupResponseDTO();
         List<GApprGroupsToLoginRel> respList = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -670,7 +670,7 @@ public class ApprovalGroupService {
                                 if (!isNull(loginIdList) && !loginIdList.isEmpty()) {
                                     for (SecGroupLoginRelDTO secToLoginId : loginIdList) {
                                         if (!uniqueLoginIdList.contains(secToLoginId.getLoginId()) &&
-                                                moduleRelLoginIdList.contains(secToLoginId.getLoginId())) {
+                                                (forReassign || moduleRelLoginIdList.contains(secToLoginId.getLoginId()))) {
                                             {
                                                 uniqueLoginIdList.add(secToLoginId.getLoginId());
                                                 GApprGroupsToLoginRel rec = new GApprGroupsToLoginRel();

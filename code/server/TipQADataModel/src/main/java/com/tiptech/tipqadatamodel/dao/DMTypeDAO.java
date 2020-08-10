@@ -1,4 +1,4 @@
-// LINT_TAG 602E0D40B1E3E397150CE7E9F2037E9DE289BD90B6E6693E7BD19B8A0B883810
+// LINT_TAG C2FCBBFBC185C9A14B50A31270F1E7BFC9C007995643E2FBA30DC7F2356C432D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -359,7 +359,7 @@ public class DMTypeDAO extends BaseDAO{
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT DMTC.DM_TYPE_TO_CAT_REL_PK,DMTC.DM_TYPE_CODE,DM.DM_CATEGORY,DMTC.BUSINESS_UNIT ,DM.DM_CATEGORY_DESC  FROM DM_TYPE_TO_CAT_REL DMTC,DM_CATEGORY DM WHERE DMTC.DM_CATEGORY=DM.DM_CATEGORY AND DMTC.DM_TYPE_CODE=:DM_TYPE_CODE");
-        sql.append(" AND DMTC.BUSINESS_UNIT = :businessUnit");
+        sql.append(" AND DM.BUSINESS_UNIT = :businessUnit");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
          List<DmTypeToCategoryRelRequestDTO> result = new ArrayList<>();

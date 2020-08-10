@@ -1,4 +1,4 @@
-// LINT_TAG 2BFFEC1F31C3CFD887A076AD0CBA9D3E59CEC3D51AAA4BB1FF8A952DB275F892
+// LINT_TAG 960264D876113A46A89583A27246D1DD458581B95BDDADD4A8E98CAAE36CCB54
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -716,6 +716,60 @@ public final class EnumTypes {
         private final String value;
 
         private RECEIVER_TRANSACTION_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum DEFAULT_NOTIFICATION_TEMPLATE {
+        DASHBOARD("Default <Type> Alert Notification");
+        private final String value;
+
+        private DEFAULT_NOTIFICATION_TEMPLATE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum DASHBO_NOTIFICATION_TYPE {
+        HIGH("High"),
+        LOW("Low");
+        private final String value;
+
+        private DASHBO_NOTIFICATION_TYPE(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
+
+    public static enum ERROR_CODE {
+        INTERFACE_CHILD_FAILED(9, "One or more child records failed. Please review the child table record for details");
+        private Integer errorCode;
+        private  String errorMsg;
+
+        ERROR_CODE(Integer errorCode, String errorMsg) {
+            this.errorCode = errorCode;
+            this.errorMsg = errorMsg;
+        }
+        public Integer getErrorCode() { return errorCode; }
+        public String getErrorMsg() { return errorMsg; }
+    }
+
+    public static enum DELTEK_SERIAL_LOT_ASSIGNMENT_AT_OPTIONS {
+        RECEIPT("Receipt"),
+        ACCEPT("Accept");
+        private final String value;
+
+        DELTEK_SERIAL_LOT_ASSIGNMENT_AT_OPTIONS(String value) {
             this.value = value;
         }
 

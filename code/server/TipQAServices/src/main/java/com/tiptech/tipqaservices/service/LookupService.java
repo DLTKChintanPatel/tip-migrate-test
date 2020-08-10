@@ -1,4 +1,4 @@
-// LINT_TAG 88B8E059D20DFCAEC1AB0341F6A169C2F45C14D6D314DA409F6C8D609C4BFE60
+// LINT_TAG 3BC97C3F65CBA24902D3DBD3831D7AC3962FE95F2CEFEE9F4EB7710B6D6E879E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -217,7 +217,7 @@ import com.tiptech.tipqaservices.dto.GetProcessCodesResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionSkillLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
-import com.tiptech.tipqaservices.dto.PersonnelIdFindFormRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelTitleFindFormResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockFindFormRequestDTO;
@@ -1263,7 +1263,7 @@ public class LookupService {
     public PersonnelIdFindFormResponseListDTO getPersonnelIdListData(PersonnelIdFindFormRequestDTO request) {
         PersonnelIdFindFormResponseListDTO response = null;
         List<String> businessUnitsWithMBU = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        response = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitsWithMBU, null, request.getLoginId(), request.getPersonnelId(), request.getFirstName(), request.getLastName(), request.getDeptNum(), request.getSupervisor(), request.getJobCode(), request.getInstructorType(), request.getSupplier(), request.getIgnoreFld());
+        response = tmPersonnelDAO.getTmPersonnelRecordList(businessUnitsWithMBU, null, request);
         return response;
     }
 

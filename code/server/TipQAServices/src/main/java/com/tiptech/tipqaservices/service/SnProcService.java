@@ -1,4 +1,4 @@
-// LINT_TAG 498085BB2557E83CA8E880F360AE27308AACD9C696EF3A63B698B4DD3FF1119E
+// LINT_TAG 3A40133ABBC083A5EF4658F7847B6E24C009743F43F32DE02305F48703CB9890
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.dto.SnProcResponseDTO;
@@ -16,11 +17,17 @@ import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.sql.SQLException;
 import java.util.List;
+
+import com.tiptech.tipqaservices.util.DebugUtility;
 import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.apache.logging.log4j.Logger;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author rjw
@@ -57,6 +64,9 @@ public class SnProcService {
     
     @Autowired
     NonconformanceDAO nonconformanceDAO;
+
+    @Autowired
+    UserInfo userInfo;
 
     
     final static Logger logger = LogManager.getLogger(SnProcService.class);
@@ -384,5 +394,57 @@ public class SnProcService {
     
     public long getNextFailureSn(String businessUnit){
         return snProcDAO.getNextFailureSn(businessUnit);
+    }
+
+    public BaseDTO writeSnTestInspectRecord (SnTransHist snTrans ) throws Exception {
+        if ( isNull( snTrans ) ) {
+            throw new IllegalArgumentException( DebugUtility.objToString( snTrans, SnTransHist.class ) );
+        }
+
+        BaseDTO response = null;
+        String businessUnit = snTrans.getBusinessUnit();
+
+        SnProcRequestDTO snProcRequestDTO = new SnProcRequestDTO();
+        boolean isReinspect = ( "T".equals( snTrans.getRetestInsp() ) || snTrans.getNcsn() != null );
+        if ( !"".equals( snTrans.getSerialnum() ) ) {
+            snProcRequestDTO.getSerialnum().add( snTrans.getSerialnum() );
+            if ( isReinspect ) {
+                isReinspect = getIsReinspect( snTrans.getWorkOrder(),
+                        snTrans.getOperation(), snTrans.getStepOrder(),
+                        snTrans.getStepOrderSub(), snTrans.getSerialnum(),
+                        businessUnit );
+            }
+        }
+        snProcRequestDTO.setBusinessUnit( businessUnit );
+        snProcRequestDTO.setPartNumber( snTrans.getPartNumber() );
+        snProcRequestDTO.setWorkOrder( snTrans.getWorkOrder() );
+        snProcRequestDTO.setOperationCode( snTrans.getOperation() );
+        snProcRequestDTO.setWorkCenter( snTrans.getWorkCenter() );
+        snProcRequestDTO.setReinspect( isReinspect );
+        snProcRequestDTO.setStepOrder( snTrans.getStepOrder() );
+        snProcRequestDTO.setStepOrderSub( snTrans.getStepOrderSub() );
+        if ( !isNullorEmpty(snTrans.getAccepted()) && "T".equals(snTrans.getAccepted())) {
+            snProcRequestDTO.setAccepted( Boolean.TRUE );
+        } else {
+            snProcRequestDTO.setAccepted( Boolean.FALSE );
+        }
+        snProcRequestDTO.setHeatCode( snTrans.getHeatCode() );
+        snProcRequestDTO.setDateCode( snTrans.getDateCode() );
+        snProcRequestDTO.setLotCode( snTrans.getLotCode() );
+        snProcRequestDTO.setNcQtyNc( snTrans.getDefectQty() );
+        snProcRequestDTO.setDateCodeQuantity( snTrans.getDefectQty() );
+        snProcRequestDTO.setOperator( snTrans.getOperresp() );
+        snProcRequestDTO.setOperationCode( snTrans.getOperation() );
+        snProcRequestDTO.setWhoModified(userInfo.getLoginId());
+        response = executeSnProc( snProcRequestDTO, false );
+//        }
+
+        /*
+        Useless until above TODO is completed and code uncommented.
+        if (response == null) {
+            response = new BaseDTO();
+        }
+         */
+        return response;
     }
 }

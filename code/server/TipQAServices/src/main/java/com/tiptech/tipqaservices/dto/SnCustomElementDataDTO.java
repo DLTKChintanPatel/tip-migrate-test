@@ -1,4 +1,4 @@
-// LINT_TAG 729F46F10B6AAD3A834AE5AB9FA71A79740CE1FAC70BD7C020B7F94772845BB
+// LINT_TAG 3FE3AA69C6AFA64C2B58DB72CFE37DE717EC009ABA7B013D4080F0154119D80D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,10 +8,14 @@
 package com.tiptech.tipqaservices.dto;
 
 
+import java.util.List;
+
 public class SnCustomElementDataDTO extends CustomElementDataDTO {
     
     private long snTransHistSnsn;
     private String serialNum;
+
+    private List<SnAssetCustomDataSaveDTO> recordAssetData;
 
     public long getSnTransHistSnsn() {
         return snTransHistSnsn;
@@ -27,6 +31,14 @@ public class SnCustomElementDataDTO extends CustomElementDataDTO {
 
     public void setSerialNum(String serialNum) {
         this.serialNum = serialNum;
+    }
+
+    public List<SnAssetCustomDataSaveDTO> getRecordAssetData() {
+        return recordAssetData;
+    }
+
+    public void setRecordAssetData(List<SnAssetCustomDataSaveDTO> recordAssetData) {
+        this.recordAssetData = recordAssetData;
     }
     
 }

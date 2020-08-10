@@ -1,4 +1,4 @@
-// LINT_TAG A1D7CBB802CB53BA101890100935C444ACE1C598EEA0030E8207627D4F87236F
+// LINT_TAG 82F9C0CE6CBB5C071BAF77F97D8914BA700D6A7AE27C8480258732407116DAEC
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.domain.StgBase;
@@ -19,6 +19,12 @@ public class ErrorHandler {
 
     public static EnumTypes.AGENT_STAT getStat(boolean isSuccess) {
         return isSuccess ? EnumTypes.AGENT_STAT.SUCCESS : EnumTypes.AGENT_STAT.FAILURE;
+    }
+
+    public static void setStgTableError(EnumTypes.ERROR_CODE errorCode, StgBase base) throws SQLException {
+        base.setrStatus("E");
+        base.setErrorCode(errorCode.getErrorCode());
+        base.setErrorMsg(errorCode.getErrorMsg());
     }
 
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 7C0295250B20517914CEB63488626477873606B1B3E84E2CCEC90A33F2B74933
+// LINT_TAG FE5FE70B70C684CCB4BCB0F34B435F8187D666FEA89AF5863B415FC2C3677EBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1769,7 +1769,7 @@ public class DMDocumentService {
                         apprReq.setForceLoginidUse("T");
                         ApprGroupsListResponseDTO apprGroups = approvalGroupService.getApprovalGroupsList(apprReq);
                         if (apprGroups.getGroupList().size() > 0) {
-                            ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprGroups.getGroupList().get(0).getApprovalGroup(),"DM", req.getBusinessUnit()));
+                            ApprovalGroupResponseDTO apprGrpResponse = approvalGroupService.checkApprForceLoginId(new ApprovalGroupRequestDTO(apprGroups.getGroupList().get(0).getApprovalGroup(),"DM", req.getBusinessUnit()), false);
                             if (isNull(apprGrpResponse.getLoginIdList()) && isNullorEmpty(req.getAssignTo())) {
                                 dmDocument.setWhoResp(approvalList.get(0).getPresp());
                             } else if (!isNull(apprGrpResponse.getLoginIdList()) && !isNullorEmpty(req.getAssignTo())) {
@@ -2735,7 +2735,9 @@ public class DMDocumentService {
          
         DmDocument dmDocument = new DmDocument();
         dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
-        
+
+        DmReleased dmReleasedToDelete = null;
+
         String validate = validateReverse(dmDocument, req, businessUnits);
         if(!isNullorEmpty(validate)){
             response.setMessage(validate);
@@ -2767,6 +2769,12 @@ public class DMDocumentService {
             case "WR":
                 dmDocument.setDmStatus("WR");
                 dmDocument.setNextEscDate(setDmEscDate("WR",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
+                dmReleasedToDelete = dmDocumentDAO.getDmReleased(dmDocument.getBusinessUnit(), dmDocument.getDmsn(),
+                        dmDocument.getDocRev());
+                break;
+            case "REL":
+                dmDocument.setDmStatus("REL");
+                dmDocument.setNextEscDate(setDmEscDate("REL",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 break;
             case "OBS":
                 dmDocument.setDmStatus("WE");
@@ -2829,6 +2837,10 @@ public class DMDocumentService {
             List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(),
                     dmDocument.getBusinessUnit());
             response.setChildDocs(childDocs);
+        }
+
+        if (!isNull(dmReleasedToDelete)) {
+            dmDocumentDAO.deleteObject(dmReleasedToDelete);
         }
         
         return response;

@@ -51,8 +51,9 @@
 					<anchorNameExpression><![CDATA[String.valueOf($F{customerNumber})]]></anchorNameExpression>
 				</textField>
 				<staticText>
-					<reportElement x="2" y="22" width="93" height="13" uuid="78263659-eec8-42e8-ae77-81d3359b5f49">
+					<reportElement x="2" y="22" width="98" height="13" uuid="78263659-eec8-42e8-ae77-81d3359b5f49">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement>
 						<font fontName="Times New Roman" isBold="true"/>
@@ -60,8 +61,9 @@
 					<text><![CDATA[CH Number / Letter]]></text>
 				</staticText>
 				<staticText>
-					<reportElement x="97" y="23" width="31" height="13" uuid="31dcf21d-10ea-438d-9be6-6df00fc7e72b">
+					<reportElement x="97" y="23" width="40" height="13" uuid="31dcf21d-10ea-438d-9be6-6df00fc7e72b">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center">
 						<font fontName="Times New Roman" isBold="true"/>
@@ -230,7 +232,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{chStatus}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="137" y="1" width="108" height="13" uuid="2e82f468-46f5-46ce-89a9-5b6b64cc3387">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -251,7 +253,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{lineQty}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="310" y="1" width="160" height="13" uuid="28160467-520a-430c-81fa-47c1a2982415">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -262,7 +264,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="480" y="1" width="271" height="13" uuid="23c56b31-dbf7-4caf-8cde-2fda0d3df6b7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>

@@ -1,4 +1,4 @@
-// LINT_TAG 3FF6DA2B87C942C8ECAC2BC0AA176B072BEB36F5902AE7D9EC364AF3913F034F
+// LINT_TAG ADDFC9B337215602E41C740FA8F2A6339B90EA2E83983C6490C261C53F89F2BF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,7 +89,10 @@ public class GDashboardUserWebDAO extends BaseDAO {
                 "   G_DASHBOARD_CONFIG_WEB.IS_DEFINED, \n" +
                 "   G_DASHBOARD_VALUE_WEB.SLOPE, \n" +
                 "   G_DASHBOARD_VALUE_WEB.VALUE, \n" +
-                "   G_DASHBOARD_VALUE_WEB.G_DASHBOARD_VALUE_WEB_PK \n" +
+                "   G_DASHBOARD_VALUE_WEB.G_DASHBOARD_VALUE_WEB_PK, \n" +
+                "   G_DASHBOARD_USER_WEB.EMAIL_ON_ALERT_HIGH, \n" +
+                "   G_DASHBOARD_USER_WEB.EMAIL_ON_ALERT_LOW, \n" +
+                "   G_DASHBOARD_USER_WEB.EMAIL_SENT \n" +
                 " FROM G_DASHBOARD_USER_WEB G_DASHBOARD_USER_WEB\n" +
                 "   INNER JOIN G_DASHBOARD_CONFIG_WEB G_DASHBOARD_CONFIG_WEB\n" +
                 "       ON G_DASHBOARD_USER_WEB.ITEM_ID = G_DASHBOARD_CONFIG_WEB.ITEM_ID \n" +

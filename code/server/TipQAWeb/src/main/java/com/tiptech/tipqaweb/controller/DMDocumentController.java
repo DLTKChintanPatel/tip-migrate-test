@@ -1,4 +1,4 @@
-// LINT_TAG 93F5181AE7D7CD7B70820C3090567B5C7D72E46C8C926DFEBC9E9C819D2E7483
+// LINT_TAG 7C58E7DFA33A0CE418011B408E7A94F2D46E1DA6F494A5554DE04234BE75B11B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -811,7 +811,7 @@ public class DMDocumentController {
             if (req != null && req.validate()) {
                 RecordLockingResponseDTO lockRes = recordLockingService.lockRecord(req.getDmsn(), "DM", userInfo.getLoginId(), req.getBusinessUnit(), false);
                 if (lockRes.isSuccess() ) {
-                    pushNotificationService.publish(req.getDmsn()+req.getBusinessUnit(), lockRes.getLockStatus());
+                    pushNotificationService.publish("DM"+req.getDmsn()+req.getBusinessUnit(), lockRes.getLockStatus());
                 } else {
                     response = new DmDocumentNextStatusResponseDTO();
                     response.setMessage("UNABLE_TO_GET_LOCK");

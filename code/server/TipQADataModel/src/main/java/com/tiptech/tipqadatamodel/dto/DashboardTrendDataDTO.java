@@ -1,4 +1,4 @@
-// LINT_TAG 61E3E4DD19ADC2C3BA7AC38EE382B750CFB5BE8AB880D2989C4FE393DA6891A9
+// LINT_TAG D59C33C2E369D0D8CD0DB6DA6332295B67F0E18E3C7DD34667A8910A7D108DBF
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -20,6 +20,9 @@ public class DashboardTrendDataDTO {
     private long gDashboardValueWebPk;
     private long gDashboardUserWebPk;
     private String isDefined;
+    private String emailOnAlertHigh;
+    private String emailOnAlertLow;
+    private String emailSent;
 
     public DashboardTrendDataDTO(){}
 
@@ -53,6 +56,9 @@ public class DashboardTrendDataDTO {
         index++;
         this.gDashboardValueWebPk = ( element[index] != null ) ? ( (BigDecimal) element[index] ).longValue() : 0;
         index++;
+        this.emailOnAlertHigh = (String) element[index++];
+        this.emailOnAlertLow = (String) element[index++];
+        this.emailSent = (String) element[index++];
     }
 
     public Long getDisplayOrder() {
@@ -181,5 +187,29 @@ public class DashboardTrendDataDTO {
 
     public void setIsDefined(String isDefined) {
         this.isDefined = isDefined;
+    }
+
+    public String getEmailOnAlertHigh() {
+        return emailOnAlertHigh;
+    }
+
+    public void setEmailOnAlertHigh(String emailOnAlertHigh) {
+        this.emailOnAlertHigh = emailOnAlertHigh;
+    }
+
+    public String getEmailOnAlertLow() {
+        return emailOnAlertLow;
+    }
+
+    public void setEmailOnAlertLow(String emailOnAlertLow) {
+        this.emailOnAlertLow = emailOnAlertLow;
+    }
+
+    public String getEmailSent() {
+        return emailSent;
+    }
+
+    public void setEmailSent(String emailSent) {
+        this.emailSent = emailSent;
     }
 }

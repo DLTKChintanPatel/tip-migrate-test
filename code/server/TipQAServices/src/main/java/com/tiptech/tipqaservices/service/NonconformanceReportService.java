@@ -1,4 +1,4 @@
-// LINT_TAG B74989ACE0183B5B0CA3716A2BDCBC73DE3BB767C617C71079D5D36546B5F3A7
+// LINT_TAG D4AF6B377594704980E5A34D18195EB0455A0A8A062667FE03BB0D9CCFDFBDBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -684,6 +684,7 @@ public class NonconformanceReportService {
         parameters.put("showPartStdCost", "T".equals(ncProcessReport.getShowPartCost()) && "T".equals(showPartCostAcIdsBum));
         parameters.put("showGraphicHeader", request.isHeaderImage() ? "T": "F");
         parameters.put("identificationDataSegmentList", identificationDataSegmentList);
+        parameters.put("showInvestigationText", ncProcessReport.getShowInvestigationText());
         
         if (!isNull(ncProcessReport.getIntroMtsn())) {
             String introText = memoService.getMemoText(session, new MemoRequestDTO("NC", "A", ncProcessReport.getIntroMtsn()), ncProcessReport.getBusinessUnit(), false).getMemoHtml();

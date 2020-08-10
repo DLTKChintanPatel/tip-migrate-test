@@ -1,5 +1,6 @@
 package com.tiptech.dbupdaterapplication;
 
+import org.apache.commons.io.IOUtils;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -14,6 +15,8 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.PrintWriter;
+import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -42,28 +45,32 @@ public class MainMenuActionListeners implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        switch (e.getActionCommand().toLowerCase()) {
-            case "create":
-                new CreateNewDatabase(mainMenu);
-                break;
-            case "update":
-                processUpdateDatabase();
-                break;
-            case "connect":
-                try {
-                    new ConnectToDatabase(mainMenu);
-                } catch (Throwable ex) {
-                    Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
-                }
-                break;
-            case "license":
-                processApplyLicense();
-                break;
-            case "compare":
-                processCompareDatabase();
-                break;
-            default:
-                break;
+        String actionCommand = e.getActionCommand().toLowerCase();
+        boolean hasTipQADirectory =  DbUpdaterHelper.checkTipQADirectory(mainMenu, actionCommand, true);
+        if (hasTipQADirectory) {
+            switch (actionCommand) {
+                case "create":
+                    new CreateNewDatabase(mainMenu);
+                    break;
+                case "update":
+                    processUpdateDatabase();
+                    break;
+                case "connect":
+                    try {
+                        new ConnectToDatabase(mainMenu);
+                    } catch (Throwable ex) {
+                        Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
+                    }
+                    break;
+                case "license":
+                    processApplyLicense();
+                    break;
+                case "compare":
+                    processCompareDatabase();
+                    break;
+                default:
+                    break;
+            }
         }
     }
 
@@ -259,10 +266,7 @@ public class MainMenuActionListeners implements ActionListener {
             if(file.getName().toLowerCase().contains("tipqadatamodel")) {
                 Log.appendLog("Domain jar is found. \n");
                 Log.appendLog("Processing Domain jar. \n");
-                xmlFolderPath = System.getProperty("user.dir") + "\\domainXmlFiles";
-                if(Settings.os.contains("linux")) {
-                    xmlFolderPath = xmlFolderPath.replaceAll("\\\\","/");
-                } 
+                xmlFolderPath = Settings.currentDirectory + File.separator + "domainXmlFiles";
                 File xmlFolder = new File(xmlFolderPath);
                 if(!xmlFolder.exists()) {
                     showError("Directory Not Found: " + xmlFolder);
@@ -283,14 +287,12 @@ public class MainMenuActionListeners implements ActionListener {
                     } 
                     if ((name.startsWith(domainPath + "/")) && (name.endsWith("xml"))) { //filter according to the path
                         System.out.println(name);
-                        try(InputStream inputStream = jar.getInputStream(entry);
-                                FileOutputStream outputStream = new FileOutputStream(xmlFilePath);)
-                        {
-                            int fileData = inputStream.read();
-                            while(fileData != -1){
-                                outputStream.write(fileData);
-                                fileData = inputStream.read();
-                            }
+                        try(InputStream inputStream = jar.getInputStream(entry)) {
+                            String fileContent = new String(IOUtils.toByteArray(inputStream), StandardCharsets.UTF_8);
+                            fileContent = fileContent.replaceFirst("<!DOCTYPE[^>]*>", "");
+                            PrintWriter printWriter = new PrintWriter(xmlFilePath);
+                            printWriter.print(fileContent);
+                            printWriter.close();
                         } catch (IOException ex) {
                             System.out.println(ex.getMessage());
                             showError(Settings.os.contains("linux") ? Settings.ErrorMessage.PERMISSION_ERROR_LINUX.getValue() :
@@ -754,4 +756,5 @@ public class MainMenuActionListeners implements ActionListener {
     private String updateLicenseContentForOracle(String sql){
         return "BEGIN " + sql + " END;";
     }
+
 }

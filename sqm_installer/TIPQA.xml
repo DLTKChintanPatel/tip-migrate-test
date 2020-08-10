@@ -195,7 +195,7 @@
                         </ruleGroup>
                     </ruleList>
                 </linkShortcut>
-                <!--<shortcut>
+                <shortcut>
                     <comment></comment>
                     <exec>${installdir}/DB-Updater.jar</exec>
                     <icon></icon>
@@ -208,9 +208,9 @@
                     <windowsExecArgs></windowsExecArgs>
                     <windowsIcon></windowsIcon>
                     <windowsPath>${installdir}</windowsPath>
-                </shortcut>-->
+                </shortcut>
 
-				<!--<shortcut>
+				<shortcut>
                     <comment></comment>
                     <exec>${installdir}/SQLViewUtilty.jar</exec>
                     <icon></icon>
@@ -223,8 +223,8 @@
                     <windowsExecArgs></windowsExecArgs>
                     <windowsIcon></windowsIcon>
                     <windowsPath>${installdir}</windowsPath>
-                </shortcut>-->
-                <!--<shortcut>
+                </shortcut>
+                <shortcut>
                     <comment></comment>
                     <exec>${installdir}/CleanDB-Tool.jar</exec>
                     <icon></icon>
@@ -237,7 +237,7 @@
                     <windowsExecArgs></windowsExecArgs>
                     <windowsIcon></windowsIcon>
                     <windowsPath>${installdir}</windowsPath>
-                </shortcut>-->
+                </shortcut>
             </desktopShortcutList>
             <folderList>
                 <folder>
@@ -320,9 +320,6 @@
                     <name>dbupdater</name>
                     <platforms>all</platforms>
                     <actionList>
-                        <clearWindowsACL>
-                            <files>${installdir}/dbupdater/*</files>
-                        </clearWindowsACL>
                         <setWindowsACL>
                             <action>allow</action>
                             <files>${installdir}/*;${installdir}/dbupdater/*</files>
@@ -339,9 +336,6 @@
                     <name>sqlviewutilty</name>
                     <platforms>all</platforms>
                     <actionList>
-                        <clearWindowsACL>
-                            <files>${installdir}/sqlviewutilty/*</files>
-                        </clearWindowsACL>
                         <setWindowsACL>
                             <action>allow</action>
                             <files>${installdir}/*;${installdir}/sqlviewutilty/*</files>
@@ -355,9 +349,6 @@
                     <name>cleandbtool</name>
                     <platforms>all</platforms>
                     <actionList>
-                        <clearWindowsACL>
-                            <files>${installdir}/cleandbtool/*</files>
-                        </clearWindowsACL>
                         <setWindowsACL>
                             <action>allow</action>
                             <files>${installdir}/*;${installdir}/cleandbtool/*</files>
@@ -374,15 +365,25 @@
                     <name>domainXmlFiles</name>
                     <platforms>all</platforms>
                     <actionList>
-                        <clearWindowsACL>
-                            <files>${installdir}/domainXmlFiles/*</files>
-                        </clearWindowsACL>
                         <setWindowsACL>
                             <action>allow</action>
                             <files>${installdir}/*;${installdir}/domainXmlFiles/*</files>
                             <permissions>file_read_data file_write_data file_execute</permissions>
                         </setWindowsACL>
                         <changePermissions files="${installdir}/domainXmlFiles/*" permissions="0777"/>
+                    </actionList>
+                </folder>
+				<folder>
+                    <destination>${installdir}/TipQAWeb/</destination>
+                    <name>TipQAWeb</name>
+                    <platforms>all</platforms>
+                    <actionList>
+                        <setWindowsACL>
+                            <action>allow</action>
+                            <files>${installdir}/*;${installdir}/TipQAWeb/*</files>
+                            <permissions>file_read_data file_write_data file_execute</permissions>
+                        </setWindowsACL>
+                        <changePermissions permissions="0777" files="${installdir}/TipQAWeb/*"/>
                     </actionList>
                 </folder>
             </folderList>
@@ -642,6 +643,12 @@ If you have a 64-bit machine, please install 64-bit version of JRE. </text>
                     <value2>${autoInstall}</value2>
                 </compareValues>
             </ruleList>
+        </unzip>
+		<unzip>
+            <addToUninstaller>0</addToUninstaller>
+            <destinationDirectory>${installdir}\TipQAWeb/</destinationDirectory>
+            <explanation>Unzipping TipQAWeb</explanation>
+            <zipFile>${installdir}\TipQAWeb.war</zipFile>
         </unzip>
         <createDirectory>
             <path>${securityConfigLocation}</path>
@@ -2141,6 +2148,9 @@ The installer found Java at = ${javaw_executable}</text>
         </deleteFile>
         <deleteFile>
             <path>${tomcatDir}\TipQA\system.properties</path>
+        </deleteFile>
+		<deleteFile>
+            <path>${installDir}\TipQAWeb</path>
         </deleteFile>
         <deleteFile>
             <path>${installDir}</path>

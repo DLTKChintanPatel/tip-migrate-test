@@ -1,4 +1,4 @@
-// LINT_TAG 6DFD0DEE93091940C6C15BBCE6AFED59383588DAE86C8EACCA835ACD58678472
+// LINT_TAG 8962ACEB286A54DC81D2C97A2C0B971FA55749A829F8B28091318F5AA606D761
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -500,7 +500,7 @@ public class AuditService {
                     amRecord.setIsTextRevised("F");
                     if(request.isIsAuditCreating()){
                         this.initializeAuditRecord(req, amRecord);
-                        if ("C".equals(amRecord.getAuditStatus())) {
+                        if ("C".equals(amRecord.getAuditStatus()) || isNullorEmpty(amRecord.getAssignedTo())) {
                             clearEscalationFields(amRecord);
                         } else if (shouldUpdateEscalationFields(amRecord, null, amType)) {
                             setAmRecordEscalationFields(amRecord, amType);
@@ -511,7 +511,7 @@ public class AuditService {
                         }
                     }
                     else if(request.isIsAuditUpdating()){
-                        if ("C".equals(amRecord.getAuditStatus())) {
+                        if ("C".equals(amRecord.getAuditStatus()) || isNullorEmpty(amRecord.getAssignedTo())) {
                             clearEscalationFields(amRecord);
                         } else if (shouldUpdateEscalationFields(amRecord, oldAmRecord, amType)) {
                             setAmRecordEscalationFields(amRecord, amType);
@@ -649,7 +649,7 @@ public class AuditService {
         }
     }
     
-    private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
+    public void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;
         List<String> criteria = qOptions.getCriteria();
@@ -2983,10 +2983,10 @@ public class AuditService {
 //                    CriteriaRowOrderResponseDTO criteriaRowOrder = criteriaRowOrderByProcessCodes.get(i);
 //                    PropertyHelper.copyProperties(criteriaRowOrder, criteriaDetailByProcessCode);
 //                    criteriaList.add(criteriaDetailByProcessCode);
-//                }
-//            } else {
-//                criteriaList.add(criteriaDetail);
 //            }
+//            } else {
+//            criteriaList.add(criteriaDetail);
+//        }
             criteriaList.add(criteriaDetail);
         }
         

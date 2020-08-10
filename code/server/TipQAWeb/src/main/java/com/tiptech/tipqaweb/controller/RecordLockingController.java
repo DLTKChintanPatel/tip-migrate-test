@@ -1,4 +1,4 @@
-// LINT_TAG C493758AE29B5D8263FC85D0CF2034D50B9D381440347C190A7C3239A5566373
+// LINT_TAG EA45E972D0BC4CE31000D1607ED4437623B1A6B73334BB50F63F3F0DD2D2B9DA
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -176,6 +176,26 @@ public class RecordLockingController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new RecordLockingResponseDTO();
+            response.setSuccess(false);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/updateRecordLockWithNewSession", method = RequestMethod.PUT)
+    public SaveRecordLockResponseDTO updateRecordLockWithNewSession(@RequestBody RecordLockingRequestDTO request) {
+        SaveRecordLockResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = recordLockingService.updateRecordLockWithNewSession(request);
+                if(response.isSuccess()) {
+                    pushNotificationService.publish(request.getModuleCode()+request.getLockSN()+request.getBusinessUnit(), response.getLockStatus());
+                }
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SaveRecordLockResponseDTO();
             response.setSuccess(false);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

@@ -1,4 +1,4 @@
-// LINT_TAG FAFEEA3415A499C4758ECA4871B7A3D70A00E1FF3C3809317F59624C4AFEC3CF
+// LINT_TAG 43582D7E8DAC11BA5A2D26BA0DF799034F0B529FE32A20590E72E95616669DF2
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -31,6 +31,7 @@ public class RIIdentificationRecordDTO extends BaseDTO {
     @JsonSerialize(using= JsonDateSerializer.class)
     @JsonDeserialize(using= JsonDateDeserializer.class)
     private Date calculatedShelfLifeExpirationDate;
+    private boolean validationNotRequired = false;
 
 
     private List<String> userAcceptedWarnings;
@@ -174,6 +175,14 @@ public class RIIdentificationRecordDTO extends BaseDTO {
         this.projectDesc = projectDesc;
     }
 
+    public boolean isValidationNotRequired() {
+        return validationNotRequired;
+    }
+
+    public void setValidationNotRequired(boolean validationNotRequired) {
+        this.validationNotRequired = validationNotRequired;
+    }
+
     @Override
     public String toString() {
         return "RIIdentificationRecordDTO{" +
@@ -193,6 +202,7 @@ public class RIIdentificationRecordDTO extends BaseDTO {
                 ", modelNumber='" + modelNumber + '\'' +
                 ", projectDesc='" + projectDesc + '\'' +
                 ", calculatedShelfLifeExpirationDate=" + calculatedShelfLifeExpirationDate +
+                ", validationNotRequired=" + validationNotRequired +
                 ", userAcceptedWarnings=" + userAcceptedWarnings +
                 '}';
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 28EB52F2347E3E49344D0F63B01EA89EF4FB172AECCF117CBD75E498A163424B
+// LINT_TAG 67F8F8DB6A87619E8BC9569A6B1A7158B91CE0703D16815819A749FB99A623B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.w3c.dom.Document;
@@ -27,12 +28,14 @@ import javax.persistence.Lob;
 import javax.xml.bind.annotation.XmlRootElement;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -165,6 +168,15 @@ public class StgBase extends DomainBase {
         return result;
     }
 
+    ///todo Remove the method and the call of the method once TWJ-775 is resolved
+    private InputStream getHBMFileAsInputStream(String filePath) throws Exception {
+        ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
+        String hbmAsTxt = "";
+        InputStream inputStream = classLoader.getResourceAsStream(filePath);
+        hbmAsTxt = IOUtils.toString(inputStream, StandardCharsets.UTF_8);
+        hbmAsTxt = hbmAsTxt.replace("SYSTEM \"classpath://org/hibernate/hibernate-mapping-3.0.dtd\"", "");
+        return new ByteArrayInputStream(hbmAsTxt.getBytes());
+    }
 
     private List<ClassProperties> getColumnPropertyForObject(ClassValidationDTO classValidationDTO) throws Exception {
         Object object = classValidationDTO.getObject();
@@ -176,13 +188,15 @@ public class StgBase extends DomainBase {
         }
         String domainPath = File.separator + "com" + File.separator + "tiptech" + File.separator + "tipqadatamodel" +
                 File.separator + "domain" + File.separator + domainBaseName;
-        InputStream in = this.getClass().getClassLoader().getResourceAsStream(domainPath);
 
+        InputStream targetStream = getHBMFileAsInputStream(domainPath);
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
         DocumentBuilder builder = factory.newDocumentBuilder();
-        Document doc = builder.parse(in);
+
+        Document doc = builder.parse(targetStream);
         doc.getDocumentElement().normalize();
         Element classNode = (Element) doc.getElementsByTagName("class").item(0);
+
 
         NodeList propertyList = classNode.getElementsByTagName("property");
 

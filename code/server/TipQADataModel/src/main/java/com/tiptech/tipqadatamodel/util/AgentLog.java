@@ -1,4 +1,4 @@
-// LINT_TAG B5FED4FAD04D760B9790B0ABF34A8A840F964FAE8CC5E3D904BB2E178B849C5F
+// LINT_TAG 50F22585DBA79F18053DBDF60EB75E2BAA6B315E4FB08C5074435A17DBE3502E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,13 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogListResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.BACKGROUND_AGENT_LOG_OPTION;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Component;
+
+import javax.servlet.ServletContext;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -18,16 +25,11 @@ import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Callable;
-import javax.servlet.ServletContext;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Component;
 
 /**
  *
@@ -38,6 +40,7 @@ import org.springframework.stereotype.Component;
 public class AgentLog {
     
     final static Logger logger = LogManager.getLogger(AgentLog.class);
+    final static int LOG_TRACE_SIZE_LIMIT = 255;
     
     @Autowired
     private AgentLogDAO agentLogDAO;
@@ -309,11 +312,36 @@ public class AgentLog {
         return response;
     }
     
-    public Boolean addAgentLogDetails(AgentInfoDTO agentInfo,long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs){
+    public Boolean addAgentLogDetailsSplittingLogTrace(AgentInfoDTO agentInfo,long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs){
         /// Updated AgentLogDetails for filtering according to log level.
         Boolean response = true;
         BACKGROUND_AGENT_LOG_OPTION logOption = getLogOption(agentInfo);
         
+        try {
+            List<String> logTraceList = StringHelper.splitEquallyWithRegex(logTrace, "\n", LOG_TRACE_SIZE_LIMIT);
+            Collections.reverse(logTraceList);// as we are showing logs in reverse order
+
+            if (logOption != null && (logOption.getIntValue() > logLevel.getValue()) ) {
+                Date currentDBDate =  dateUtils.getCurrentDBDate();
+                for(String subLogTrace: logTraceList) {
+                    logs.add(new AgentLogDTO(logId, logLevel.getValue(), subLogTrace, currentDBDate));
+                }
+            }
+            if(logs.size()>100){
+               pushAgentLog(logs, true);
+               logs.clear();
+           }
+        } catch (Exception ex) {
+            response = false;
+        }
+        return response;
+    }
+
+    public Boolean addAgentLogDetails(AgentInfoDTO agentInfo,long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs){
+        /// Updated AgentLogDetails for filtering according to log level.
+        Boolean response = true;
+        BACKGROUND_AGENT_LOG_OPTION logOption = getLogOption(agentInfo);
+
         try {
             if (logOption != null && (logOption.getIntValue() > logLevel.getValue()) ) {
                 logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentDBDate()));

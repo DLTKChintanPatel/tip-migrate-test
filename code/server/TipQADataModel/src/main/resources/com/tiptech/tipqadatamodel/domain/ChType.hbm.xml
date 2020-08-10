@@ -969,6 +969,11 @@
     <property name="resetEscIfReassign" type="string">
       <column length="1" name="RESET_ESC_IF_REASSIGN" not-null="true"/>
     </property>
+      <property name="chTypeKey" type="java.lang.Long">
+          <column name="CH_TYPE_KEY" precision="10" scale="0">
+              <comment>CH Type Key (Global): This will be the same for all revs of a chType</comment>
+          </column>
+      </property>
     <one-to-one name="chTypeExt" cascade="all" />
   </class>
 

@@ -1,4 +1,4 @@
-// LINT_TAG 8F400FB0C38CEA9A77A2E6AB5DD669FA2AE11508D14954C36B03834E5855FEC4
+// LINT_TAG F93BE5893024BBBA275E33CC2963FA36AD2FD839DCFFE56F009A6B894935BD81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,16 +11,6 @@ import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import java.lang.reflect.InvocationTargetException;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -34,6 +24,18 @@ import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.lang.reflect.InvocationTargetException;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -71,6 +73,10 @@ public class RiTransactDAO extends BaseDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         List<RiTransact> riTransactList = (List<RiTransact>)cr.list();
         return riTransactList;
+    }
+
+    public static void sortRiTransactForDeltek(List<RiTransact> transactList) {
+        transactList.sort((RiTransact a, RiTransact b) -> a.getRiTransactPk() < b.getRiTransactPk() ? -1: 1);
     }
     
     public RiTransact getRiTransactByTransactSn(Session session, String busUnit, long transSn) {

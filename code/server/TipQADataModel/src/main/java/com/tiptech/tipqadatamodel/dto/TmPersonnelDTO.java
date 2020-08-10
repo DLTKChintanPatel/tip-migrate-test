@@ -1,10 +1,12 @@
-// LINT_TAG 5FAE713862EEE3DBF043738C88F4D920248C23191555D0D1F6D51B8F0CC5409A
+// LINT_TAG E01068D01FE16F70AF0613C97B14B751F5B11F562373B08BDDAD35B1BE1D21D
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 import java.util.List;
@@ -55,8 +57,8 @@ public class TmPersonnelDTO {
     private long revision;
     private String whoModified;
 
-    @JsonDeserialize(using = JsonDateDeserializer.class)
-    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateModified;
     private String commentsText;
 

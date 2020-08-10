@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -259,8 +260,19 @@ public class NonconformanceTaskService {
         }
         
         response.setNcTaskPlans(responseList);
-        Nonconform updatedNcRecord = performActionBasedOnSetup(ncRecord, ncTypeHistObj, newWhoResp);
-        response.setNcRecord(updatedNcRecord);
+        if (request.isPerformActionBasedOnSetup()) {
+            List<String> errors = new ArrayList<>();
+            Nonconform updatedNcRecord = performActionBasedOnSetup(ncRecord, ncTypeHistObj, newWhoResp, errors);
+            if(errors.isEmpty()) {
+                response.setNcRecord(updatedNcRecord);
+            } else {
+                response.setNcRecord(ncRecord);
+                response.setMessage(errors.get(0));
+            }
+        } else {
+            response.setNcRecord(ncRecord);
+        }
+
         return response;
     }
     
@@ -286,7 +298,7 @@ public class NonconformanceTaskService {
         }
     }
     
-    private Nonconform performActionBasedOnSetup(Nonconform ncRecord, NcTypeHistDTO ncTypeHist, String whoResp) throws Exception{
+    private Nonconform performActionBasedOnSetup(Nonconform ncRecord, NcTypeHistDTO ncTypeHist, String whoResp, List<String> errors) throws Exception{
         // rjw 5/2/18: Changes here need to be reviewed for changes also in
         //  nonconformanceService.processNcToCLS
         Nonconform ncResponse = null;
@@ -295,16 +307,22 @@ public class NonconformanceTaskService {
                 if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
                     ncRecord.setNcWhoResp(ncRecord.getNcInspector());
                 }
-                
-                if(ncTypeHist.getAutoCloseAfterTaskPlan().equals("T")){
-                    if (nonconformanceService.isPventClsWOpenCaOk(ncRecord, ncTypeHist) && nonconformanceService.isPhysicalAccountabilityOk(ncRecord, ncTypeHist)) {
+
+                if(ncTypeHist.getAutoCloseAfterTaskPlan().equals("T") && ncRecord.getNcStatus().equals("WCL")){
+                    BaseDTO validDispCode = new BaseDTO();
+                    validDispCode = nonconformanceService.getNcValidateDispositionCodes(ncRecord.getNcsn(),ncRecord.getBusinessUnit(), false, null);
+                    if(isNullorEmpty(validDispCode.getMessage())){
+                        if (nonconformanceService.isPventClsWOpenCaOk(ncRecord, ncTypeHist) && nonconformanceService.isPhysicalAccountabilityOk(ncRecord, ncTypeHist)) {
                             List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(ncRecord.getBusinessUnit());
                             List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnitList, ncTypeHist.getTypeCode(), ncTypeHist.getUseCcToTypeRel());
                             nonconformanceService.insertDataInIntermediateStatses(ncRecord, true, ncCauseCodes, ncTypeHist);
-                        ncRecord.setNcStatus("CLS");
-                        ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
-                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "PROCESS", "", true, true);
-                        // TODO: send email for NC Approved
+                            ncRecord.setNcStatus("CLS");
+                            ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
+                            ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "PROCESS", "", true, true);
+                            // TODO: send email for NC Approved
+                        }
+                    } else {
+                        errors.add(validDispCode.getMessage());
                     }
 // rjw 5/22/2018: This makes no sense, believe it was an issue when we merged all servers
 //  Why would we process to closed if autoprocess isn't enabled?

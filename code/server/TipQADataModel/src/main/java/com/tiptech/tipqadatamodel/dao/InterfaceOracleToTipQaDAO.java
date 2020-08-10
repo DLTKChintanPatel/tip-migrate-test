@@ -1,4 +1,4 @@
-// LINT_TAG E18C739A0319ED6CDDB3B25453A6D38ACB7E2DB31C920541369C13DF0A7DE554
+// LINT_TAG 3289EFB7236BD656B169E12B0F2FC3382ED8432F329FB956ACE7CC5FB6F04D5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4520,10 +4520,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             viewName = "TIPQA_RECEIVER_V";
         }
         String mainViewName = viewName;
+        Date baseDate = dateUtils.getDateForMissingGHostTableDate();
         GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), tableName);
         lastRan = hostDateObj.getDateModified();
         if(!isNull(startDate) && startDate.compareTo(lastRan)>0) {
             lastRan = startDate;
+        }
+        if(lastRan.compareTo(baseDate)==0) {
+            lastRan = dateUtils.getCurrentDBDate();
         }
 
         Date hostRecordDate = null;

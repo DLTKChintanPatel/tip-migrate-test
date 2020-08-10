@@ -1,4 +1,4 @@
-// LINT_TAG 90B62AE79906008AE6A09BB19343022F3ED4E969D410926A6A74BE5CB5FE3C62
+// LINT_TAG 2D01F4058BE9D7B2C359153668C3E93D4D926E0D7B3224EC631CCA2E857C7E69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,14 +6,17 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import org.apache.commons.lang.StringUtils;
+
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
-import java.util.HashMap;
-import java.util.Map;
+
 import static java.util.Objects.isNull;
-import org.apache.commons.lang.StringUtils;
 
 /**
  *
@@ -253,6 +256,28 @@ public final class StringHelper {
     public static String getStringValueFromQueryResult(Object queryResult, String replacedStr) {
         return queryResult == null ? replacedStr : (String) queryResult;
     }
+
+    public static String filterHtmlAddBodyHtml(String memoHtml) {
+        if (memoHtml == null) {
+            return null;
+        }
+        StringBuilder start = new StringBuilder();
+        StringBuilder end = new StringBuilder();
+        if(!memoHtml.contains("<html")) {
+            start.append("<html>");
+        }
+        if(!memoHtml.contains("<body")) {
+            start.append("<body>");
+        }
+        if (start.indexOf("<body>") > -1) {
+            end.append("</body>");
+        }
+        if (start.indexOf("<html>") > -1) {
+            end.append("</html>");
+        }
+        start.append(memoHtml).append(end);
+        return start.toString();
+    }
     
     public static String filterMemoTextForPdf(String memoHtml) {
         if(memoHtml == null) {
@@ -301,6 +326,38 @@ public final class StringHelper {
         }
 
         return text;
+    }
+
+    public static List<String> splitEqually(String text, int size) {
+        if(text != null) {
+            List<String> ret = new ArrayList<>((text.length() + size - 1) / size);
+
+            for (int start = 0; start < text.length(); start += size) {
+                ret.add(text.substring(start, Math.min(text.length(), start + size)));
+            }
+            return ret;
+        }
+        return new ArrayList<>();
+    }
+
+    public static List<String> splitEquallyWithRegex(String text, String regex, int size) {
+        List<String> retList = new ArrayList<>();
+        if(text != null){
+            List<String> subStrings = new ArrayList<>();
+            if(StringHelper.isNullorEmpty(regex)) {
+                subStrings.add(text);
+            } else {
+                Collections.addAll(subStrings,text.split(regex));
+            }
+            for(String subString: subStrings) {
+                retList.addAll(StringHelper.splitEqually(subString, size));
+            }
+        }
+        return retList;
+    }
+
+    public static String nullSafeTrim(String str) {
+        return str == null ? null: str.trim();
     }
 
 }

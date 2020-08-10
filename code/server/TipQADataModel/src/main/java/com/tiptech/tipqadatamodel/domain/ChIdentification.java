@@ -1,4 +1,4 @@
-// LINT_TAG E4A3B54187BA126852DFD061398A271BB6E461A3983724885A02092FEC412D6F
+// LINT_TAG EF7FB9F15FE29AA6712E138C44F3AA26D0F7AB8737FAB722F247931668498901
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -105,6 +105,8 @@ public class ChIdentification  extends DomainBase {
      private Long escsn;
      private String product;
      private String systemic;
+     // other
+     private String approvalText;
 
     public ChIdentification() {
     }
@@ -364,6 +366,7 @@ public class ChIdentification  extends DomainBase {
     public void setCustomerNumber(String customerNumber) {
         this.customerNumber = customerNumber;
     }
+
     public String getCustomerType() {
         return this.customerType;
     }
@@ -371,6 +374,7 @@ public class ChIdentification  extends DomainBase {
     public void setCustomerType(String customerType) {
         this.customerType = customerType;
     }
+
     public String getWhoModified() {
         return this.whoModified;
     }
@@ -681,8 +685,13 @@ public class ChIdentification  extends DomainBase {
     }
 
 
+    public String getApprovalText() {
+        return approvalText;
+    }
 
-
+    public void setApprovalText(String approvalText) {
+        this.approvalText = approvalText;
+    }
 }
 
 

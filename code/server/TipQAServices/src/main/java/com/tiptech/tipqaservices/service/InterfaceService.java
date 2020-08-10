@@ -1,4 +1,4 @@
-// LINT_TAG 780BEF09980702372336335E10CBDED7C5EAFBA4064B1A684B94BB6FEC1F4D51
+// LINT_TAG C0306EA373C2F48547535017274783774DDD01ECC441D53E4464EA17C9746F5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
+import com.tiptech.tipqadatamodel.domain.StgAltItem;
 import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
@@ -672,6 +673,10 @@ public class InterfaceService {
             case "ItemMaster":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgItemMaster.class,"itemMaster");
                 classes.add(columnsSet1);
+                if(EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType)) {
+                    columnsSet2 = getAgentMaintenanceGridColumns(StgAltItem.class, "altItem");
+                    classes.add(columnsSet2);
+                }
                 break;
             case "Inventory":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgSnTransactions.class,"snTransactions");
@@ -968,11 +973,7 @@ public class InterfaceService {
                 };
                 break;
             case "personnelBum":
-                ignoredColumns = new ArrayList() {
-                    {
-                        add("businessUnit");
-                    }
-                };
+                ignoredColumns = new ArrayList();
                 break;
             case "personnelBumJob":
                 ignoredColumns = new ArrayList() {
@@ -1494,6 +1495,17 @@ public class InterfaceService {
                         add("fileAttachment");
                         add("fileAttachmentBlob");
                         add("clauseTextClob");
+                    }
+                };
+                break;
+            case "altItem":
+                ignoredColumns = new ArrayList(){
+                    {
+                        add("businessUnit");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                        add("hostOrganization");
                     }
                 };
                 break;
@@ -2022,6 +2034,16 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "altItem":
+                nonEditableColumns = new ArrayList() {
+                {
+                    add("stgAltItemId");
+                    add("transactionType");
+                    add("errorCode");
+                    add("errorMsg");
+                }
+            };
+                break;
             default:
                 nonEditableColumns = new ArrayList();
                 break;
@@ -2195,13 +2217,24 @@ public class InterfaceService {
                     }
                     break;
                 case "ItemMaster":
-                    List<StgItemMaster> stgItemMasterData;
-                    AgentMaintenanceGridDataQueryDTO<StgItemMaster> itemMasterGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgItemMaster.class, request, true);
-                    stgItemMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(itemMasterGridDataQueryDTO);
-                    if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
-                        response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(itemMasterGridDataQueryDTO));
+                    if(!StringHelper.isNullorEmpty(request.getParentTable()) && "itemMaster".equals(request.getParentTable()) ) {
+                        List<StgItemMaster> stgItemMasterData;
+                        AgentMaintenanceGridDataQueryDTO<StgItemMaster> itemMasterGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgItemMaster.class, request, true);
+                        stgItemMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(itemMasterGridDataQueryDTO);
+                        if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(itemMasterGridDataQueryDTO));
+                        }
+                        gridResults.setStgItemMasterData(stgItemMasterData);
+                    } else if( !StringHelper.isNullorEmpty(request.getParentTable()) && "altItem".equals(request.getParentTable()) &&
+                            (EnumTypes.MRP_TYPE.DELTEK.getValue().equals(hostMrpType) || EnumTypes.MRP_TYPE.TIPQA.getValue().equals(hostMrpType))){
+                        List<StgAltItem> stgAltItemData;
+                        AgentMaintenanceGridDataQueryDTO<StgAltItem> altItemGridDataQueryDTO = prepareAgentMaintenanceGridDataQueryDTO(StgAltItem.class, request, false);
+                        stgAltItemData = interfaceDAO.getStgGridDataByBuAndHostMrpType(altItemGridDataQueryDTO);
+                        if (!Objects.isNull(request.getRequireTotalCount()) && request.getRequireTotalCount()) {
+                            response.setTotalCount(interfaceDAO.getPaginatedCountForStgGridDataByBuAndHostMrpType(altItemGridDataQueryDTO));
+                        }
+                        gridResults.setStgAltItemData(stgAltItemData);
                     }
-                    gridResults.setStgItemMasterData(stgItemMasterData);
                     break;
                 case "Inventory":
                     if (!StringHelper.isNullorEmpty(request.getParentTable()) && "snTransactions".equals(request.getParentTable())) {
@@ -2700,6 +2733,9 @@ public class InterfaceService {
                     break;
                 case "ItemMaster":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgItemMasterData());
+                    if(req.getSavedOrUpdatedObj().getStgAltItemData() != null) {
+                        objects.addAll(req.getSavedOrUpdatedObj().getStgAltItemData());
+                    }
                     break;
                 case "Inventory":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgSnTransactionsData());

@@ -1,4 +1,4 @@
-// LINT_TAG 32F9DE719C3AB9DEA8F18BAC4E84051A1149EE8464F5C42270ACFD191EB501BF
+// LINT_TAG B4907CE54C654C25A4B53252F193BBFC389EA70537652133B28E66692A4B4AAB
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
@@ -332,6 +332,15 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.in("toolNum", toolNum));
         List<GtCalCriteriahst> gtCalCriterias = cr.list();
+        return gtCalCriterias;
+    }
+
+    public List<GtCalCriteria> getSpecificCalibrationList(List<String> businessUnits, String toolNum) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", toolNum));
+        List<GtCalCriteria> gtCalCriterias = queryList(GtCalCriteria.class, conditions);
+
         return gtCalCriterias;
     }
 }

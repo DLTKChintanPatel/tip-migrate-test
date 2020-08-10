@@ -1,4 +1,4 @@
-// LINT_TAG C04C18819E6F38E0BF70BE2F1A392CEE06EB9F95FC71700DE3663C3C165D9388
+// LINT_TAG AF1C52B4537E3E4B5ACC7934DB5B002D9E64BDE124EAD2F97C509031244DBF60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,12 +6,15 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderGroups;
+
 import java.util.List;
 
 
 public class GetSfeBatchRecordsResponseDTO extends BaseDTO {
     private List<SfeBatchRecordsDTO> batchRecods;
     private boolean workOrderSerializable;
+    private SfeWorkOrderGroups updatedGroup;
 
     public boolean isWorkOrderSerializable() {
         return workOrderSerializable;
@@ -27,5 +30,14 @@ public class GetSfeBatchRecordsResponseDTO extends BaseDTO {
 
     public void setBatchRecods(List<SfeBatchRecordsDTO> batchRecods) {
         this.batchRecods = batchRecods;
+    }
+
+
+    public SfeWorkOrderGroups getUpdatedGroup() {
+        return updatedGroup;
+    }
+
+    public void setUpdatedGroup(SfeWorkOrderGroups updatedGroup) {
+        this.updatedGroup = updatedGroup;
     }
 }

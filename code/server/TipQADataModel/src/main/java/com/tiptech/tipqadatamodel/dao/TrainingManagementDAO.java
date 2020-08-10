@@ -1,4 +1,4 @@
-// LINT_TAG FCB1D6DA0F33A48D23C400D58515244CF42041A0772DB19E11680A93436B900E
+// LINT_TAG E8FBD5009844FE389C0DCC0DE0DF8542E2E5EBBAB05E7C94C88C2A74048A161F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -7,38 +7,29 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
 import com.tiptech.tipqadatamodel.domain.TmClassScheduleHist;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
+import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.TmJobCodeToSkillLevelRelationDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
 import com.tiptech.tipqadatamodel.dto.TmpersonnelJobDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -47,12 +38,26 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.List;
+import java.util.Map;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -114,7 +119,8 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append("TM_TRAINING_CLASS.UPDATE_PERSONNEL_TO_SKILL_REL, \n");
         sql.append("TM_TRAINING_CLASS.WHO_MODIFIED, \n");
         sql.append("TM_COURSE_TEMPLATES.COURSE_DESC, \n");
-        sql.append("G_INSP_SKILL_LEVEL.SKILL_DESC");
+        sql.append("G_INSP_SKILL_LEVEL.SKILL_DESC, \n");
+        sql.append("G_INSP_SKILL_LEVEL.CLASSES_REQ");
         // handle selection additions here
         for ( SelectDTO s : selects ) {
             sql.append(", \n");
@@ -252,6 +258,8 @@ public class TrainingManagementDAO extends BaseDAO {
             dto.setCourseDesc((String)item[idx]);
             idx++;
             dto.setSkillDesc((String)item[idx]);
+            idx++;
+            dto.setClassesReq((String)item[idx]);
             
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
@@ -465,25 +473,44 @@ public class TrainingManagementDAO extends BaseDAO {
         return response;
     }
 
+    public boolean checkDuplicateForClassSchedule(String personnelId, long trainingClassSn) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<TmClassSchedule> criteria = builder.createQuery(TmClassSchedule.class);
+        Root<TmClassSchedule> root = criteria.from(TmClassSchedule.class);
+        List<Predicate> predicates = new ArrayList<>(2);
+        predicates.add(builder.equal(root.get("personnelId"), personnelId));
+        predicates.add(builder.equal(root.get("trainingClassSn"), trainingClassSn));
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<TmClassSchedule> classSchedules = session.createQuery(criteria).getResultList();
+
+        return !(classSchedules.size() > 0);
+    }
+
     public List<TmSchedulingDTO> getTrainingScheduleQueryResult(long trainingClassSn, String skillLevel, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT TM_CLASS_SCHEDULE.*, TM_PERSONNEL.LOGINID, TM_PERSONNEL.LASTNAME, TM_PERSONNEL.FIRSTNAME, TM_MEMO_TEXT.MEMO_TEXT ");
-        sb.append(" , NULL AS SUPERVISOR, NULL AS DATE_SKILL_OBTAINED, NULL AS DATE_SKILL_EXPIRES, NULL AS DATE_EXTENDED \n");
+        sb.append(" , TM_PERSONNEL_BUM.SUPERVISOR AS SUPERVISOR," +
+                " G_SKILLS_TO_EMP.DATE_SKILL_OBTAINED AS DATE_SKILL_OBTAINED," +
+                " G_SKILLS_TO_EMP.DATE_SKILL_EXPIRES AS DATE_SKILL_EXPIRES," +
+                " G_SKILLS_TO_EMP.DATE_EXTENDED AS DATE_EXTENDED \n");
         sb.append("  FROM TM_CLASS_SCHEDULE \n");
         sb.append(" LEFT JOIN TM_PERSONNEL \n"
                 + "  ON (TM_CLASS_SCHEDULE.PERSONNEL_ID = TM_PERSONNEL.PERSONNEL_ID) \n"
+                + " AND TM_PERSONNEL.R_STATUS = 'A' \n"
                 + "  LEFT JOIN TM_MEMO_TEXT \n"
                 + "  ON     (TM_CLASS_SCHEDULE.CS_MTSN = TM_MEMO_TEXT.MTSN) \n"
                 + " AND (TM_CLASS_SCHEDULE.BUSINESS_UNIT = TM_MEMO_TEXT.BUSINESS_UNIT)\n"
                 + " LEFT JOIN TM_PERSONNEL_BUM \n"
                 + " ON     (TM_PERSONNEL.PISN = TM_PERSONNEL_BUM.PISN) \n"
-                + " AND (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit)\n"
                 + " LEFT JOIN G_SKILLS_TO_EMP \n"
                 + " ON     (TM_PERSONNEL.PISN = G_SKILLS_TO_EMP.PISN) \n"
                 + " AND (G_SKILLS_TO_EMP.SKILL_LEVEL = :skillLevel)\n"
-                + " AND (G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit)\n");
+                + " AND (G_SKILLS_TO_EMP.BUSINESS_UNIT = :businessUnit)\n"
+                + " AND (G_SKILLS_TO_EMP.R_STATUS = 'A')\n"); // TODO: need to find a better join statement here, might be the max revision condition
         // }
         sb.append(" WHERE (TRAINING_CLASS_SN = :trainingClassSn) AND (TM_CLASS_SCHEDULE.BUSINESS_UNIT = :businessUnit)");
+        sb.append(" AND (TM_PERSONNEL_BUM.BUSINESS_UNIT = :businessUnit)");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -523,8 +550,8 @@ public class TrainingManagementDAO extends BaseDAO {
             record.setTestResults((String) element[18]);
             record.setTmClassSchedulePk(element[19] != null ? ((Number) element[19]).longValue() : 0);
             record.setLoginid((String) element[20]);
-            record.setFirstname((String) element[21]);
-            record.setLastname((String) element[22]);
+            record.setLastname((String) element[21]);
+            record.setFirstname((String) element[22]);
             record.setSupervisor((String) element[24]);
             record.setDateSkillObtained((Date) element[25]);
             record.setDateSkillExpires((Date) element[26]);
@@ -926,6 +953,7 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append("TM_PERSONNEL.VALID_DL, \n");
         sql.append("TM_PERSONNEL.WHO_MODIFIED, \n");
         sql.append("TM_PERSONNEL.WORK_CENTER, \n");
+        sql.append("TM_PERSONNEL.COMMENTS_TEXT, \n");
         sql.append("TM_PERSONNEL_BUM.BUSINESS_UNIT, \n");
         sql.append("TM_PERSONNEL_BUM.ALLOW_BU_ACCESS, \n");
         sql.append("TM_PERSONNEL_BUM.SUPERVISOR, \n");
@@ -1053,6 +1081,8 @@ public class TrainingManagementDAO extends BaseDAO {
             dto.setWhoModified((String) item[idx]);
             idx++;
             dto.setWorkCenter((String) item[idx]);
+            idx++;
+            dto.setCommentsText((String) item[idx]);
             idx++;
             dto.setBusinessUnit((String) item[idx]);
             idx++;
@@ -1356,7 +1386,7 @@ public class TrainingManagementDAO extends BaseDAO {
         List<TmPersonnelBumAudit> response = (List<TmPersonnelBumAudit>) cr.list();
         return response;
     }
-    
+
     public List<TmPersonnelAudit> getTmPersonnelAuditList(long pisn) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmPersonnelAudit.class);
@@ -1379,6 +1409,35 @@ public class TrainingManagementDAO extends BaseDAO {
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<TmClassScheduleHist> resultList = session.createQuery(criteria).getResultList();
         return resultList;
+    }
+
+    public TmSetup getTmSetup (String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmSetup.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.addOrder(Order.desc("tmsetupSn"));
+        cr.setMaxResults(1);
+        TmSetup tmSetup = (TmSetup) cr.uniqueResult();
+        return tmSetup;
+    }
+
+    public List<TmPersonnel> getTmPersonnelByPersonnelId(String personnelId) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
+        return queryList(TmPersonnel.class, conditions);
+    }
+
+    public GSkillsToEmp getGSkillsToEmpByPk(long gSkillsToEmpPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "GSkillsToEmpPk", gSkillsToEmpPk));
+        return querySingle(GSkillsToEmp.class, conditions);
+    }
+
+    public TmTrainingClass getTmTrainingClassRecord(long trainingClassSn, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "trainingClassSn", trainingClassSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return querySingle(TmTrainingClass.class, conditions);
     }
     
 }

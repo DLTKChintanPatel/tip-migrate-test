@@ -1,30 +1,73 @@
-// LINT_TAG 8BC390E57C2216637B1ED1CCF66020F9B7A1177B586DE168B4FC9696D5FA0AF4
+// LINT_TAG DD56A6A8F3159796F6376E252888B9528825C5690B4078426BBBC8C3AC33A13
 package com.tiptech.tipqaservices.service;
 
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.ChAging;
+import com.tiptech.tipqadatamodel.domain.ChAppr;
+import com.tiptech.tipqadatamodel.domain.ChCca;
+import com.tiptech.tipqadatamodel.domain.ChClosure;
+import com.tiptech.tipqadatamodel.domain.ChCustomData;
 import com.tiptech.tipqadatamodel.domain.ChEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
+import com.tiptech.tipqadatamodel.domain.ChProcessReport;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
+import com.tiptech.tipqadatamodel.domain.ChSerialEvaluation;
 import com.tiptech.tipqadatamodel.domain.ChSerialProduct;
 import com.tiptech.tipqadatamodel.domain.ChStandardLetter;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChListingResultDTO;
+import com.tiptech.tipqadatamodel.dto.ChProcessListResultDTO;
+import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
+import com.tiptech.tipqadatamodel.dto.ChProductDTO;
+import com.tiptech.tipqadatamodel.dto.ChToCAResultDTO;
+import com.tiptech.tipqadatamodel.dto.ChToNcResultDTO;
+import com.tiptech.tipqadatamodel.dto.CustomReportFieldDTO;
+import com.tiptech.tipqadatamodel.dto.CustomResultsDTO;
+import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
+import com.tiptech.tipqadatamodel.dto.LayoutObjectDTO;
+import com.tiptech.tipqadatamodel.dto.LayoutViewDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessRepSectDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessReportDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessReportExpandDTO;
+import com.tiptech.tipqadatamodel.dto.UiElemRecDTO;
+import com.tiptech.tipqadatamodel.util.Pair;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
+import com.tiptech.tipqaservices.dto.ChComplaintDTO;
+import com.tiptech.tipqaservices.dto.ChEvaluationDTO;
 import com.tiptech.tipqaservices.dto.ChLetterReportDetailDTO;
 import com.tiptech.tipqaservices.dto.ChLetterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.ChListingReportRequestDTO;
+import com.tiptech.tipqaservices.dto.ChProcessReportRequestDTO;
+import com.tiptech.tipqaservices.dto.ChProductComplaintDTO;
+import com.tiptech.tipqaservices.dto.ChRecordGetRequestDTO;
+import com.tiptech.tipqaservices.dto.ChToRelationReportRequestDTO;
+import com.tiptech.tipqaservices.dto.ChTypeListResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeReportListsResponseDTO;
+import com.tiptech.tipqaservices.dto.ChTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.ComplaintHandlingDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.dto.helper.AttachmentManager;
+import com.tiptech.tipqaservices.util.DeepCopyViaJackson;
+import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.tuple.Triple;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,8 +79,16 @@ import javax.servlet.ServletContext;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.file.Files;
+import java.sql.SQLException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -45,6 +96,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
+import java.util.zip.ZipOutputStream;
+
+import static java.util.Objects.isNull;
 
 @Service(value = "ComplaintHandlingReportService")
 @Scope("singleton")
@@ -62,6 +116,12 @@ public class ComplaintHandlingReportService {
     private ComplaintHandlingDAO complaintHandlingDAO;
 
     @Autowired
+    private ComplaintHandlingService complaintHandlingService;
+
+    @Autowired
+    private CustomElementDAO customElementDAO;
+
+    @Autowired
     private CustomerDAO customerDAO;
 
     @Autowired
@@ -74,21 +134,23 @@ public class ComplaintHandlingReportService {
     private ServletContext context;
 
     @Autowired
+    private UiLayoutService uiLayoutService;
+
+    @Autowired
     private UserInfo userInfo;
 
     public ReportResponseDTO getLetterReport(ChLetterReportRequestDTO req) throws Exception {
-        ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chLetter" + File.separator + "chLetter.jasper";
-        response = fillChLetterReport(compiledReportFilePath, req);
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chLetter" + File.separator + "chLetter.jasper";
+        ReportResponseDTO response = fillChLetterReport(compiledReportFilePath, req);
         return response;
     }
 
     public ReportResponseDTO getListingReport(ChListingReportRequestDTO req) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chListing" + File.separator;
-        switch( req.getGroupBy() ) {
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chListing" + File.separator;
+        switch (req.getGroupBy()) {
             case "chType":
                 compiledReportFilePath = compiledReportFilePath + "chListingType.jasper";
                 break;
@@ -110,22 +172,204 @@ public class ComplaintHandlingReportService {
 //        response = fillChParetoReport(compiledReportFilePath, req);
 //        return response;
 //    }
-//
-//    public ReportResponseDTO getCaRelationReport(ChToCaRelationReportRequestDTO req) throws Exception {
-//        ReportResponseDTO response = new ReportResponseDTO();
-//        String webAppContextPath = context.getRealPath("");
-//        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chToCaRelation" + File.separator + "chToCaRelation.jasper";
-//        response = fillChToCaRelationReport(compiledReportFilePath, req);
-//        return response;
-//    }
-//
-//    public ReportResponseDTO getNcRelationReport(ChToNcRelationReportRequestDTO req) throws Exception {
-//        ReportResponseDTO response = new ReportResponseDTO();
-//        String webAppContextPath = context.getRealPath("");
-//        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"chToNcRelation" + File.separator + "chToNcRelation.jasper";
-//        response = fillChToNcRelationReport(compiledReportFilePath, req);
-//        return response;
-//    }
+
+    public ReportResponseDTO getCaRelationReport(ChToRelationReportRequestDTO req) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chToCaRelation" + File.separator + "chToCaRelation.jasper";
+        response = fillChToCaRelationReport(compiledReportFilePath, req);
+        return response;
+    }
+
+    public ReportResponseDTO getNcRelationReport(ChToRelationReportRequestDTO req) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chToNcRelation" + File.separator + "chToNcRelation.jasper";
+        response = fillChToNcRelationReport(compiledReportFilePath, req);
+        return response;
+    }
+
+    public ReportResponseDTO getProcessReport(ChProcessReportRequestDTO req) throws Exception {
+
+        ReportResponseDTO response = new ReportResponseDTO();
+
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "chProcess" + File.separator;
+        if ("listOfAllCh".equals(req.getReportOption())) {
+            compiledReportFilePath = compiledReportFilePath + "chProcessListing.jasper";
+            response = this.fillChProcessListReport(compiledReportFilePath, req);
+        } else {
+            compiledReportFilePath = compiledReportFilePath + "chProcessReport.jasper";
+
+            List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+
+            ChProcessReport t = complaintHandlingDAO.getChProcessReport(req.getReportType(), buList);
+            ChProcessReportFullDTO rptTemplate = new ChProcessReportFullDTO();
+            PropertyHelper.copyProperties(t, rptTemplate);
+
+            if ("T".equals(rptTemplate.getAddPageHeader())) {
+                rptTemplate.setPageHeaderText(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
+                        new MemoRequestDTO("CH", "A",
+                                isNull(rptTemplate.getPageHeaderMtsn()) ? 0 : rptTemplate.getPageHeaderMtsn(),
+                                rptTemplate.getBusinessUnit()), rptTemplate.getBusinessUnit(), false).getMemoHtml()));
+            }
+            if ("T".equals(rptTemplate.getShowIntroduction())) {
+                rptTemplate.setIntroductionText(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
+                        new MemoRequestDTO("CA", "A", isNull(rptTemplate.getIntroductionMtsn()) ? 0 : rptTemplate.getIntroductionMtsn(),
+                                rptTemplate.getBusinessUnit()), rptTemplate.getBusinessUnit(), false).getMemoHtml()));
+            }
+            if ("T".equals(rptTemplate.getAddPageFooter())) {
+                rptTemplate.setPageFooterText(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
+                        new MemoRequestDTO("CA", "A",
+                                isNull(rptTemplate.getPageFooterMtsn()) ? 0 : rptTemplate.getPageFooterMtsn(),
+                                rptTemplate.getBusinessUnit()), rptTemplate.getBusinessUnit(), false).getMemoHtml()));
+            }
+            if ("T".equals(rptTemplate.getShowClosing())) {
+                rptTemplate.setClosingText(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
+                        new MemoRequestDTO("CA", "A", isNull(rptTemplate.getClosingMtsn()) ? 0 : rptTemplate.getClosingMtsn(),
+                                rptTemplate.getBusinessUnit()), rptTemplate.getBusinessUnit(), false).getMemoHtml()));
+            }
+
+            if (req.getChList().size() == 1) {
+                AttachmentManager attachMgr = new AttachmentManager();
+                JasperPrint jasperPrint = this.fillChProcessReport(compiledReportFilePath, req, req.getChList().get(0), rptTemplate, attachMgr);
+                if (req.isPrintAttach() && attachMgr.size() > 0) {
+                    ReportResponseDTO responseRelatedAttachments = new ReportResponseDTO();
+                    reportService.exportToPdf(jasperPrint, responseRelatedAttachments, "ChProcessReport.pdf");
+
+                    String reportTempFolder =
+                            webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "chProcess";
+                    File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
+                    String strDate = getCurrentLocalDateTimeStamp();
+                    String zipFileName = "ChProcessReport";
+                    String folderName = zipFileName + "_" + strDate;
+                    String actualfolderPath = reportTempFolder + File.separator + folderName;
+                    File file = new File(actualfolderPath);
+                    if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+                        //for (Map.Entry attach : attachmentsList.entrySet()) {
+                        for (int i = 0; i < attachMgr.size(); i++) {
+                            OutputStream attachOutStream = null;
+                            try {
+                                attachOutStream = new FileOutputStream(
+                                        actualfolderPath + File.separator + attachMgr.getNewName(i));
+                                AttachmentResponseDTO attach = attachMgr.getAttachment(i);
+                                if (attach != null && attach.getAttachment() != null) {
+                                    attachOutStream.write(attach.getAttachment());
+                                }
+                                attachOutStream.close();
+                            } catch (FileNotFoundException fnfe) {
+                                fnfe.printStackTrace(); //File does not exist
+                                if (attachOutStream != null) {
+                                    attachOutStream.close();
+                                }
+                                attachOutStream = null;
+                            }
+                        }
+                        OutputStream pdfOutStream = new FileOutputStream(
+                                actualfolderPath + File.separator + responseRelatedAttachments.getFilename());
+                        if (responseRelatedAttachments.getAttachment() != null) {
+                            pdfOutStream.write(responseRelatedAttachments.getAttachment());
+                        }
+                        pdfOutStream.close();
+
+                        ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
+                        reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+                        reportZip.close();
+                        File zipFile = new File(actualfolderPath + ".zip");
+                        byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                        response.setAttachment(zipByteArr);
+                        response.setFilename(zipFileName + ".zip");
+                        if (file.exists()) {
+                            FileUtils.forceDelete(file);
+                        }
+                        if (zipFile.exists()) {
+                            FileUtils.forceDelete(zipFile);
+                        }
+                    }
+
+                } else {
+                    ReportResponseDTO responsePdf = new ReportResponseDTO();
+                    reportService.exportToPdf(jasperPrint, responsePdf, "ChProcessReport.pdf");
+                    response = responsePdf;
+                }
+
+            } else {
+                // multiple CH
+                String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator +
+                        "ChProcess";
+                File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
+                String strDate = getCurrentLocalDateTimeStamp();
+                String zipFileName = "ChProcessReport";
+                String folderName = zipFileName + "_" + strDate;
+                String actualfolderPath = reportTempFolder + File.separator + folderName;
+                File file = new File(actualfolderPath);
+                List<Triple<Long, ReportResponseDTO, AttachmentManager>> reports = new ArrayList<>();
+                if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+                    for (Long chsn : req.getChList()) {
+                        AttachmentManager attachMgr = new AttachmentManager();
+                        JasperPrint jasperPrint = this.fillChProcessReport(compiledReportFilePath, req, chsn,
+                                rptTemplate, attachMgr);
+                        ReportResponseDTO responsePdf = new ReportResponseDTO();
+                        reportService.exportToPdf(jasperPrint, responsePdf,
+                                chsn.toString() + "_" + "ChProcessReport.pdf");
+                        reports.add(Triple.of(chsn, responsePdf, attachMgr));
+                    }
+                }
+                for (Triple<Long, ReportResponseDTO, AttachmentManager> triple : reports) {
+                    ReportResponseDTO responsePdf = triple.getMiddle();
+                    OutputStream pdfOutStream = new FileOutputStream(
+                            actualfolderPath + File.separator + responsePdf.getFilename());
+                    if (responsePdf.getAttachment() != null) {
+                        pdfOutStream.write(responsePdf.getAttachment());
+                    }
+                    pdfOutStream.close();
+                    //
+                    AttachmentManager attachMgr = triple.getRight();
+                    if (attachMgr.size() > 0) {
+                        String insideFolderName = responsePdf.getFilename().replace(".pdf", "");
+                        File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
+                        if (insideFolder.mkdir()) {
+                            for (int i = 0; i < attachMgr.size(); i++) {
+                                OutputStream attachOutStream = null;
+                                try {
+                                    attachOutStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName + File.separator + attachMgr.getNewName(
+                                            i));
+                                    AttachmentResponseDTO attach = attachMgr.getAttachment(i);
+                                    if (attach != null && attach.getAttachment() != null) {
+                                        attachOutStream.write(attach.getAttachment());
+                                    }
+                                    attachOutStream.close();
+                                } catch (FileNotFoundException fnfe) {
+                                    fnfe.printStackTrace(); //File does not exist
+                                    if (attachOutStream != null) {
+                                        attachOutStream.close();
+                                    }
+                                    attachOutStream = null;
+                                }
+                            }
+                        } else {
+                            //TODO
+                            throw new IOException("No write permission");
+                        }
+                    }
+                }
+                ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
+                reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+                reportZip.close();
+                File zipFile = new File(actualfolderPath + ".zip");
+                byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                response.setAttachment(zipByteArr);
+                response.setFilename(zipFileName + ".zip");
+                if (file.exists()) {
+                    FileUtils.forceDelete(file);
+                }
+                if (zipFile.exists()) {
+                    FileUtils.forceDelete(zipFile);
+                }
+            }
+        }
+        return response;
+    }
 
     private ReportResponseDTO fillChLetterReport(String compiledReportFilePath, ChLetterReportRequestDTO req) throws Exception {
 
@@ -174,7 +418,7 @@ public class ComplaintHandlingReportService {
         if ("T".equals(let.getShowIntroduction()) && let.getIntroductionMtsn() > 0) {
             MemoRequestDTO mreq = new MemoRequestDTO("CH", null, let.getIntroductionMtsn());
             MemoResponseDTO dto = memoService.getMemoText(mreq, let.getBusinessUnit());
-            params.put("introduction", s + dto.getMemoHtml() +e);
+            params.put("introduction", s + dto.getMemoHtml() + e);
         } else {
             params.put("introduction", null);
         }
@@ -228,12 +472,13 @@ public class ComplaintHandlingReportService {
             if (chProd.getProductMtsn() > 0) {
                 MemoRequestDTO mreq = new MemoRequestDTO("CH", null, chProd.getProductMtsn());
                 MemoResponseDTO dto = memoService.getMemoText(mreq, chProd.getBusinessUnit());
-                detail.setProductComments(s + dto.getMemoHtml() +e);
+                detail.setProductComments(s + dto.getMemoHtml() + e);
             }
             detail.setChLetter(chProd.getChLetter());
             detail.setPartNumber(chProd.getPartNumber());
             detail.setLotNumber(chProd.getLotNumber());
-            ChEvaluation eval = complaintHandlingDAO.getChEvaluationLetter(chProd.getChsn(), chProd.getBusinessUnit(), chProd.getChLetter());
+            ChEvaluation eval = complaintHandlingDAO.getChEvaluationLetter(chProd.getChsn(), chProd.getBusinessUnit(),
+                    chProd.getChLetter());
             if ("T".equals(let.getShowInvestigationSummary()) && eval != null && eval.getEvaluationMtsn() > 0) {
                 MemoRequestDTO mreq = new MemoRequestDTO("CH", null, eval.getEvaluationMtsn());
                 MemoResponseDTO dto = memoService.getMemoText(mreq, eval.getBusinessUnit());
@@ -250,7 +495,7 @@ public class ComplaintHandlingReportService {
         JRBeanCollectionDataSource detailSource = new JRBeanCollectionDataSource(detailList);
 
         byte imageHeader[] = userInfo.getReportHeaderImage();
-        if(req.isIncludeGraphic() && imageHeader != null){
+        if (req.isIncludeGraphic() && imageHeader != null) {
             InputStream companyLogoStream = new ByteArrayInputStream(imageHeader);
             BufferedImage image = ImageIO.read(companyLogoStream);
             params.put("companyLogo", image);
@@ -260,7 +505,7 @@ public class ComplaintHandlingReportService {
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, detailSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "ChLetterReport.pdf");
         return response;
@@ -291,7 +536,7 @@ public class ComplaintHandlingReportService {
         params.put("dateFrom", fromDateStr);
         params.put("dateTo", toDateStr);
         String groupBy;
-        switch(req.getGroupBy()) {
+        switch (req.getGroupBy()) {
             case "chType":
                 groupBy = "ChType";
                 break;
@@ -310,7 +555,8 @@ public class ComplaintHandlingReportService {
             sb = new StringBuilder(512);
         }
 
-        List<ChListingResultDTO> chList = complaintHandlingDAO.getChListingResults(req.getBusinessUnit(), buList, req.getAssignedTo(), req.getDepartment(), req.getChnumber(), req.getChTypeList(), req.getCustomer(), req.getDateFrom(), toDate, req.getGroupBy(), req.getPartNumber(), req.getStatusList(), sb);
+        List<ChListingResultDTO> chList = complaintHandlingDAO.getChListingResults(req.getBusinessUnit(), buList, req.getAssignedTo(), req.getDepartment(), req.getChnumber(), req.getChTypeList(), req.getCustomer(),
+                req.getDateFrom(), toDate, req.getGroupBy(), req.getPartNumber(), req.getStatusList(), sb);
         JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(chList);
 
         if (sb != null) {
@@ -321,9 +567,933 @@ public class ComplaintHandlingReportService {
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "ChListingReport.pdf");
         return response;
+    }
+
+    private ReportResponseDTO fillChToCaRelationReport(String compiledReportFilePath, ChToRelationReportRequestDTO req) throws Exception {
+        SimpleDateFormat sdfLong = new SimpleDateFormat("MMMM dd, yyyy hh:mm:ss a");
+        Map params = new HashMap();
+
+        params.put("reportTime", sdfLong.format(new Date()));
+
+        StringBuilder sb = null;
+        if (req.isShowSql()) {
+            sb = new StringBuilder(512);
+        }
+
+        ChTypeRequestDTO treq = new ChTypeRequestDTO();
+        treq.setBusinessUnit(req.getBusinessUnit());
+        ChTypeListResponseDTO resp = complaintHandlingService.getChTypesToView(treq);
+        List<String> chTypeList = null;
+        if (resp != null && resp.getChTypeList() != null && !resp.getChTypeList().isEmpty()) {
+            chTypeList = resp.getChTypeList().stream().map( item -> ( item.getChType() )).collect(
+                    Collectors.toList());
+        }
+
+        List<ChToCAResultDTO> chList = complaintHandlingDAO.getChToCaListingResults(req.getBusinessUnit(), req.getChnumber(), req.getLocation(), chTypeList, sb);
+        if (chList.isEmpty() && StringUtils.isNotEmpty(req.getChnumber())) {
+            ChToCAResultDTO dto = new ChToCAResultDTO();
+            dto.setChnumber(req.getChnumber());
+            chList.add(dto);
+        }
+        JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(chList);
+
+        if (sb != null) {
+            params.put("reportSql", sb.toString());
+        } else {
+            params.put("reportSql", "");
+        }
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "ChToCaRelationReport.pdf");
+        return response;
+    }
+
+    private ReportResponseDTO fillChToNcRelationReport(String compiledReportFilePath, ChToRelationReportRequestDTO req) throws Exception {
+        SimpleDateFormat sdfLong = new SimpleDateFormat("MMMM dd, yyyy hh:mm:ss a");
+        Map params = new HashMap();
+
+        params.put("reportTime", sdfLong.format(new Date()));
+
+        StringBuilder sb = null;
+        if (req.isShowSql()) {
+            sb = new StringBuilder(512);
+        }
+
+        ChTypeRequestDTO treq = new ChTypeRequestDTO();
+        treq.setBusinessUnit(req.getBusinessUnit());
+        ChTypeListResponseDTO resp = complaintHandlingService.getChTypesToView(treq);
+        List<String> chTypeList = null;
+        if (resp != null && resp.getChTypeList() != null && !resp.getChTypeList().isEmpty()) {
+            chTypeList = resp.getChTypeList().stream().map( item -> ( item.getChType() )).collect(
+                    Collectors.toList());
+        }
+
+        List<ChToNcResultDTO> chList = complaintHandlingDAO.getChToNcListingResults(req.getBusinessUnit(), req.getChnumber(), req.getLocation(), chTypeList, sb);
+        if (chList.isEmpty() && StringUtils.isNotEmpty(req.getChnumber())) {
+            ChToNcResultDTO dto = new ChToNcResultDTO();
+            dto.setChnumber(req.getChnumber());
+            chList.add(dto);
+        }
+        JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(chList);
+
+        if (sb != null) {
+            params.put("reportSql", sb.toString());
+        } else {
+            params.put("reportSql", "");
+        }
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "ChToNcRelationReport.pdf");
+        return response;
+
+    }
+
+    private void mergeCustDatatoCustRec(List<UiElemRecDTO> custRec, List<ChCustomData> custData) {
+        if (custRec != null && !custRec.isEmpty() && custData != null && !custData.isEmpty()) {
+            for (UiElemRecDTO elem : custRec) {
+                List<ChCustomData> res = custData.stream().filter(data -> data.getScreenName().equals(
+                        elem.getScreenName()) && data.getGUiElementsFk() == elem.getgUiElementsPk()).collect(
+                        Collectors.toList());
+                if (res != null && !res.isEmpty()) {
+                    CustomResultsDTO cr = new CustomResultsDTO();
+                    ChCustomData cd = res.get(0);
+                    PropertyHelper.copyProperties(cd, cr);
+                    cr.setPk(cd.getPk());
+                    elem.setData(cr);
+                }
+            }
+        }
+    }
+
+    private void fillIdentificationData(List<ProcessReportDTO> response, ChIdentification chRecord,
+                                        Map<String, String> reportLabels, AttachmentManager attachMgr,
+                                        ChProcessReportRequestDTO request, List<UiElemRecDTO> custRec) throws IllegalAccessException,
+            SQLException {
+        Map<String,String> identMap = reportService.getLabels(reportLabels, "identification");
+        Map<String,String> pdateMap = reportService.getLabels(reportLabels, "processdates");
+
+        ProcessReportDTO dto = new ProcessReportDTO();
+        response.add(dto);
+        ProcessRepSectDTO sect = new ProcessRepSectDTO();
+        dto.setSectContent1(sect);
+
+        List<Long> excludeCustom = null;
+        LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject("chIdentification", chRecord.getChType(),
+                chRecord.getChTypeRev(), chRecord.getBusinessUnit());
+        List<LabelValuePairDTO> identificationData = new ArrayList<>();
+        reportService.createLabelValuePairForReport(identificationData, chRecord, layoutObject, identMap, "CHDrawerView");
+        if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
+            LayoutViewDTO excludeView = layoutObject.getLayoutViewByName("CHDrawerView");
+            excludeCustom = reportService.getCustomId(excludeView);
+        }
+
+        sect.setContents(identificationData);
+
+        if (excludeCustom != null && !excludeCustom.isEmpty() && custRec != null && !custRec.isEmpty()) {
+            List<Long> finalExcludeCustom = excludeCustom;
+            List<UiElemRecDTO> elist = custRec.stream().filter(cr -> (finalExcludeCustom.contains(cr.getElementId()))).collect(Collectors.toList());
+            if (elist != null ) {
+                custRec.removeAll(elist);
+            }
+        }
+
+        List<CustomReportFieldDTO> chIdentCustomData = new ArrayList<>();
+        reportService.buildCustFields(chRecord.getBusinessUnit(), custRec, chIdentCustomData, attachMgr, "CH", request.isPrintAttach());
+        sect.setCustomData(chIdentCustomData);
+
+        if (!isNull(chRecord.getAttachGrpAppr()) && (chRecord.getAttachGrpAppr() > 0)) {
+            List<String> list = reportService.getAttachmentList(attachMgr,
+                    new AttachmentRequestDTO("CH", "A", chRecord.getAttachGrpAppr(), chRecord.getBusinessUnit()),
+                    request.isPrintAttach());
+            sect.setAttachmentNames(list);
+        }
+
+        ProcessRepSectDTO sect2 = new ProcessRepSectDTO();
+        dto.setSectContent2(sect2);
+
+        List<LabelValuePairDTO> dateData = new ArrayList<>();
+
+        reportService.createLabelValuePairForReport(dateData, chRecord, layoutObject, pdateMap, "CHDrawerView");
+        sect2.setContents(dateData);
+
+    }
+
+    private ProcessReportDTO fillProductData(ChProductDTO prod, ChIdentification chRecord, Map<String,String> prodMap, LayoutObjectDTO productLayout, AttachmentManager attachMgr, ChProcessReportRequestDTO req, List<UiElemRecDTO> prodCustRec) throws IllegalAccessException, SQLException {
+        ProcessReportDTO dto = new ProcessReportDTO();
+        dto.setLetter(prod.getChLetter());
+        ProcessRepSectDTO sect = new ProcessRepSectDTO();
+        dto.setSectContent1(sect);
+
+        List<LabelValuePairDTO> prodData = new ArrayList<>();
+
+        reportService.createLabelValuePairForReport(prodData, prod, productLayout, prodMap, "CHDrawerView");
+
+        sect.setContents(prodData);
+
+        List<CustomReportFieldDTO> chProdCustomData = new ArrayList<>();
+        reportService.buildCustFields(chRecord.getBusinessUnit(), prodCustRec, chProdCustomData, attachMgr, "CH", req.isPrintAttach());
+
+        sect.setCustomData(chProdCustomData);
+
+        return dto;
+    }
+
+    private ProcessReportDTO fillComplaintData(ChComplaintDTO complaint, ChIdentification chRecord, Map<String,String> complaintMap, LayoutObjectDTO complaintLayout, AttachmentManager attachMgr, ChProcessReportRequestDTO req, List<UiElemRecDTO> complaintCustRec) throws IllegalAccessException, SQLException {
+        ProcessReportDTO dto = new ProcessReportDTO();
+        dto.setLetter(complaint.getChLetter());
+        ProcessRepSectDTO sect = new ProcessRepSectDTO();
+        dto.setSectContent1(sect);
+
+        List<LabelValuePairDTO> complaintData = new ArrayList<>();
+
+        reportService.createLabelValuePairForReport(complaintData, complaint, complaintLayout, complaintMap, "CHDrawerView");
+
+        sect.setContents(complaintData);
+
+        List<CustomReportFieldDTO> chComplaintCustomData = new ArrayList<>();
+        reportService.buildCustFields(chRecord.getBusinessUnit(), complaintCustRec, chComplaintCustomData, attachMgr, "CH", req.isPrintAttach());
+
+        sect.setCustomData(chComplaintCustomData);
+
+        return dto;
+    }
+
+    private ProcessReportDTO fillEvaluationData(ChEvaluationDTO eval, ChIdentification chRecord, Map<String,String> evalMap, LayoutObjectDTO layoutObject, AttachmentManager attachMgr, ChProcessReportRequestDTO req, List<UiElemRecDTO> evalCustRec) throws SQLException {
+        ProcessReportDTO dto = new ProcessReportDTO();
+        dto.setLetter(eval.getChLetter());
+        ProcessRepSectDTO sect = new ProcessRepSectDTO();
+        dto.setSectContent1(sect);
+
+        List<LabelValuePairDTO> evalData = new ArrayList<>();
+
+        reportService.createLabelValuePairForReport(evalData, eval, layoutObject, evalMap, "CHDrawerView");
+
+        sect.setContents(evalData);
+
+        if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
+            LayoutViewDTO excludeView = layoutObject.getLayoutViewByName("CHDrawerView");
+            List<Long>  excludeCustom = reportService.getCustomId(excludeView);
+            if (excludeCustom != null && !excludeCustom.isEmpty() && evalCustRec != null && !evalCustRec.isEmpty()) {
+                List<Long> finalExcludeCustom = excludeCustom;
+                List<UiElemRecDTO> elist = evalCustRec.stream().filter(cr -> (finalExcludeCustom.contains(cr.getElementId()))).collect(Collectors.toList());
+                if (elist != null ) {
+                    evalCustRec.removeAll(elist);
+                }
+            }
+        }
+
+        List<CustomReportFieldDTO> chComplaintCustomData = new ArrayList<>();
+        reportService.buildCustFields(chRecord.getBusinessUnit(), evalCustRec, chComplaintCustomData, attachMgr, "CH", req.isPrintAttach());
+
+        sect.setCustomData(chComplaintCustomData);
+
+        return dto;
+    }
+
+    private ProcessReportDTO fillCcaData(ChCca cca, ChIdentification chRecord, Map<String,String> ccaMap, LayoutObjectDTO layoutObject, AttachmentManager attachMgr, ChProcessReportRequestDTO req, List<UiElemRecDTO> ccaCustRec) throws SQLException {
+        ProcessReportDTO dto = new ProcessReportDTO();
+        dto.setLetter(cca.getChLetter());
+        ProcessRepSectDTO sect = new ProcessRepSectDTO();
+        dto.setSectContent1(sect);
+
+        List<LabelValuePairDTO> ccaData = new ArrayList<>();
+
+        reportService.createLabelValuePairForReport(ccaData, cca, layoutObject, ccaMap, "CHDrawerView");
+
+        sect.setContents(ccaData);
+
+        if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
+            LayoutViewDTO excludeView = layoutObject.getLayoutViewByName("CHDrawerView");
+            List<Long>  excludeCustom = reportService.getCustomId(excludeView);
+            if (excludeCustom != null && !excludeCustom.isEmpty() && ccaCustRec != null && !ccaCustRec.isEmpty()) {
+                List<Long> finalExcludeCustom = excludeCustom;
+                List<UiElemRecDTO> elist = ccaCustRec.stream().filter(cr -> (finalExcludeCustom.contains(cr.getElementId()))).collect(Collectors.toList());
+                if (elist != null ) {
+                    ccaCustRec.removeAll(elist);
+                }
+            }
+        }
+
+        List<CustomReportFieldDTO> chCcaCustomData = new ArrayList<>();
+        reportService.buildCustFields(chRecord.getBusinessUnit(), ccaCustRec, chCcaCustomData, attachMgr, "CH", req.isPrintAttach());
+
+        sect.setCustomData(chCcaCustomData);
+
+        return dto;
+    }
+
+    private ProcessReportDTO fillClosureData(ChClosure close, ChIdentification chRecord, Map<String,String> closeMap, LayoutObjectDTO layoutObject, AttachmentManager attachMgr, ChProcessReportRequestDTO req, List<UiElemRecDTO> closeCustRec) throws SQLException {
+        ProcessReportDTO dto = new ProcessReportDTO();
+        dto.setLetter(close.getChLetter());
+        ProcessRepSectDTO sect = new ProcessRepSectDTO();
+        dto.setSectContent1(sect);
+
+        List<LabelValuePairDTO> closeData = new ArrayList<>();
+
+        reportService.createLabelValuePairForReport(closeData, close, layoutObject, closeMap, "CHDrawerView");
+
+        sect.setContents(closeData);
+
+        if (layoutObject != null && layoutObject.getViews() != null && !layoutObject.getViews().isEmpty()) {
+            LayoutViewDTO excludeView = layoutObject.getLayoutViewByName("CHDrawerView");
+            List<Long>  excludeCustom = reportService.getCustomId(excludeView);
+            if (excludeCustom != null && !excludeCustom.isEmpty() && closeCustRec != null && !closeCustRec.isEmpty()) {
+                List<Long> finalExcludeCustom = excludeCustom;
+                List<UiElemRecDTO> elist = closeCustRec.stream().filter(cr -> (finalExcludeCustom.contains(cr.getElementId()))).collect(Collectors.toList());
+                if (elist != null ) {
+                    closeCustRec.removeAll(elist);
+                }
+            }
+        }
+
+        List<CustomReportFieldDTO> chCloseCustomData = new ArrayList<>();
+        reportService.buildCustFields(chRecord.getBusinessUnit(), closeCustRec, chCloseCustomData, attachMgr, "CH", req.isPrintAttach());
+
+        sect.setCustomData(chCloseCustomData);
+
+        return dto;
+    }
+
+    private JasperPrint fillChProcessReport (String compiledReportFilePath, ChProcessReportRequestDTO req,
+                             Long chsn, ChProcessReportFullDTO rptTemplate, AttachmentManager attachMgr) throws Exception {
+
+        ChRecordGetRequestDTO aRequest = new ChRecordGetRequestDTO();
+        aRequest.setChsn(chsn);
+        aRequest.setBusinessUnit(req.getBusinessUnit());
+        ComplaintHandlingDTO chData = complaintHandlingService.getChRecord(aRequest);
+
+        ChIdentification chRecord = chData.getChRecord();
+
+        String webAppContextPath = context.getRealPath("");
+        String fileForLabels =
+                webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator +
+                        "chProcess" + File.separator + "chProcess.properties";
+        Map<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
+
+        // get assigned custom data elements
+        List<UiElemRecDTO> custRec = customElementDAO.getChCustomElementsByType(chRecord.getChType(),
+                chRecord.getChTypeRev(), chRecord.getBusinessUnit());
+
+        DeepCopyViaJackson deepCopy = new DeepCopyViaJackson();
+
+        //CH Identification Data
+        List<UiElemRecDTO> identCustRec = new ArrayList<>();
+        if ( custRec != null && !custRec.isEmpty()) {
+            List<UiElemRecDTO> identTemp = custRec.stream().filter(item -> "chIdentification".equals(item.getScreenName())).collect(Collectors.toList());
+            if (identTemp != null && !identTemp.isEmpty()) {
+                List<Long> elemList = identTemp.stream().map(item -> (item.getElementId())).collect(Collectors.toList());
+                for (UiElemRecDTO item : identTemp) {
+                    UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
+                    identCustRec.add(copy);
+                }
+                List<ChCustomData> custData = customElementDAO.getChCustomElementsData(chRecord.getChsn(),
+                        null, "chIdentification", elemList, chRecord.getBusinessUnit());
+                mergeCustDatatoCustRec(identCustRec, custData);
+            }
+        }
+
+        List<ProcessReportDTO> response = new ArrayList<>();
+        fillIdentificationData(response, chRecord, reportLabels, attachMgr, req, identCustRec);
+        List<ProcessReportExpandDTO> chIdentData = new ArrayList<>();
+        for (ProcessReportDTO item : response) {
+            ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
+            chIdentData.add(exp);
+        }
+        JRBeanCollectionDataSource chIdentDataSource = new JRBeanCollectionDataSource(chIdentData);
+
+        // product/complaint data
+        List<ChProductComplaintDTO> prodCompList = chData.getChProductComplaint();
+        List<ChSerialProduct> serialProducts = chData.getSerialProduct();
+
+        LayoutObjectDTO productLayout = null;
+        LayoutObjectDTO complaintLayout = null;
+        LayoutObjectDTO layoutObject = uiLayoutService.loadLayoutObject("chProductComplaint", chRecord.getChType(),
+                chRecord.getChTypeRev(), chRecord.getBusinessUnit());
+        if (layoutObject != null) {
+            productLayout = new LayoutObjectDTO();
+            productLayout.getViews().add(layoutObject.getLayoutViewByName("generalView"));
+            productLayout.getViews().add(layoutObject.getLayoutViewByName("productInfoView"));
+            productLayout.getViews().add(layoutObject.getLayoutViewByName("productCommentView"));
+
+            complaintLayout = new LayoutObjectDTO();
+            complaintLayout.getViews().add(layoutObject.getLayoutViewByName("complaintView"));
+            complaintLayout.getViews().add(layoutObject.getLayoutViewByName("problemDescriptionView"));
+        }
+
+        List<UiElemRecDTO> pcTemp = null;
+        List<UiElemRecDTO> productRec = null;
+        List<UiElemRecDTO> complaintRec = null;
+        List<Long> productInclude = null;
+        List<Long> complaintInclude = null;
+        if ( custRec != null && !custRec.isEmpty()) {
+            pcTemp = custRec.stream().filter(item -> "chProductComplaint".equals(item.getScreenName())).collect(Collectors.toList());
+
+            if (pcTemp != null && !pcTemp.isEmpty()) {
+
+
+                productInclude = reportService.getCustomId(productLayout, null);
+                complaintInclude = reportService.getCustomId(complaintLayout, null);
+
+                List<Long> finalProductInclude = productInclude;
+                productRec = pcTemp.stream().filter(t -> (finalProductInclude.contains(t.getElementId()))).collect(
+                        Collectors.toList());
+                List<Long> finalComplaintInclude = complaintInclude;
+                complaintRec = pcTemp.stream().filter(t -> (finalComplaintInclude.contains(t.getElementId()))).collect(
+                        Collectors.toList());
+            }
+        }
+
+
+        //CH Product
+        JRBeanCollectionDataSource chProductDataSource = null;
+        if ("T".equals(rptTemplate.getShowProduct()) && prodCompList != null && !prodCompList.isEmpty()) {
+
+            Map<String,String> prodMap = reportService.getLabels(reportLabels, "product");
+            List<ProcessReportDTO> productData = new ArrayList<>();
+
+            for (ChProductComplaintDTO pc : prodCompList) {
+                ChProductDTO prod = pc.getProduct();
+
+                List<UiElemRecDTO> prodCustRec = new ArrayList<>();
+                for (UiElemRecDTO item : productRec) {
+                    UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
+                    prodCustRec.add(copy);
+                }
+
+                List<ChCustomData> custData = customElementDAO.getChCustomElementsData(prod.getChsn(),
+                        prod.getChLetter(), "chProductComplaint", productInclude, prod.getBusinessUnit());
+                mergeCustDatatoCustRec(prodCustRec, custData);
+
+
+                ProcessReportDTO dto = fillProductData(prod, chRecord, prodMap, layoutObject, attachMgr, req, prodCustRec);
+
+                ProcessRepSectDTO sect1 = dto.getSectContent1();
+
+                sect1.setDescriptionText(StringHelper.filterHtmlAddBodyHtml(prod.getCommentsText()));
+
+                if (!isNull(prod.getAttachmentGrp()) && (prod.getAttachmentGrp() > 0)) {
+                    List<String> list = reportService.getAttachmentList(attachMgr,
+                            new AttachmentRequestDTO("CH", "A", prod.getAttachmentGrp(), prod.getBusinessUnit()),
+                            req.isPrintAttach());
+                    sect1.setAttachmentNames(list);
+                }
+
+
+                if (serialProducts != null && !serialProducts.isEmpty()) {
+                    List<String> serialList = serialProducts.stream().filter( s -> ( prod.getChLetter().equals(s.getChLetter()))).map( s -> (s.getSn())).collect(
+                            Collectors.toList());
+                    String serials = String.join(", ", serialList);
+
+                    ProcessRepSectDTO sect2 = new ProcessRepSectDTO();
+                    dto.setSectContent2(sect2);
+
+                    sect2.setDescriptionText(serials);
+                }
+
+                productData.add(dto);
+            }
+
+            List<ProcessReportExpandDTO> chProdData = new ArrayList<>();
+            for (ProcessReportDTO item : productData) {
+                ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
+                chProdData.add(exp);
+            }
+            chProductDataSource = new JRBeanCollectionDataSource(chProdData);
+        }
+
+        //CH Complaint
+        JRBeanCollectionDataSource chComplaintDataSource = null;
+        if ("T".equals(rptTemplate.getShowComplaint())) {
+            Map<String,String> complaintMap = reportService.getLabels(reportLabels, "complaint");
+            List<ProcessReportDTO> complaintData = new ArrayList<>();
+
+            for (ChProductComplaintDTO pc : prodCompList) {
+                ChComplaintDTO complaint = pc.getComplaint();
+
+                List<UiElemRecDTO> complaintCustRec = new ArrayList<>();
+                for (UiElemRecDTO item : complaintRec) {
+                    UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
+                    complaintCustRec.add(copy);
+                }
+
+                List<ChCustomData> custData = customElementDAO.getChCustomElementsData(complaint.getChsn(),
+                        complaint.getChLetter(), "chProductComplaint", complaintInclude, complaint.getBusinessUnit());
+                mergeCustDatatoCustRec(complaintCustRec, custData);
+
+
+                ProcessReportDTO dto = fillComplaintData(complaint, chRecord, complaintMap, layoutObject, attachMgr, req, complaintCustRec);
+
+                ProcessRepSectDTO sect = dto.getSectContent1();
+
+                sect.setDescriptionText(StringHelper.filterHtmlAddBodyHtml(complaint.getEventProblemDescription()));
+
+                if (!isNull(complaint.getAttachmentGrp()) && (complaint.getAttachmentGrp() > 0)) {
+                    List<String> list = reportService.getAttachmentList(attachMgr,
+                            new AttachmentRequestDTO("CH", "A", complaint.getAttachmentGrp(), complaint.getBusinessUnit()),
+                            req.isPrintAttach());
+                    sect.setAttachmentNames(list);
+                }
+
+                complaintData.add(dto);
+            }
+
+            List<ProcessReportExpandDTO> chComplaintData = new ArrayList<>();
+            for (ProcessReportDTO item : complaintData) {
+                ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
+                chComplaintData.add(exp);
+            }
+            chComplaintDataSource = new JRBeanCollectionDataSource(chComplaintData);
+        }
+
+        //CH Evaluation
+        JRBeanCollectionDataSource chEvalDataSource = null;
+        if ("T".equals(rptTemplate.getShowEvaluation())) {
+            Map<String,String> evalMap = reportService.getLabels(reportLabels, "evaluation");
+            List<ProcessReportDTO> evalData = new ArrayList<>();
+
+            List<ChEvaluationDTO> evalList = chData.getChEvaluation();
+            List<ChSerialEvaluation> serEvalList = chData.getSerialEvaluations();
+
+            layoutObject = uiLayoutService.loadLayoutObject("chEvaluation", chRecord.getChType(),
+                    chRecord.getChTypeRev(), chRecord.getBusinessUnit());
+
+            for (ChEvaluationDTO eval : evalList) {
+
+                List<UiElemRecDTO> evalCustRec = new ArrayList<>();
+                if ( custRec != null && !custRec.isEmpty()) {
+                    List<UiElemRecDTO> identTemp = custRec.stream().filter(item -> "chEvaluation".equals(item.getScreenName())).collect(Collectors.toList());
+                    if (identTemp != null && !identTemp.isEmpty()) {
+                        List<Long> elemList = identTemp.stream().map(item -> (item.getElementId())).collect(Collectors.toList());
+                        for (UiElemRecDTO item : identTemp) {
+                            UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
+                            evalCustRec.add(copy);
+                        }
+                        List<ChCustomData> custData = customElementDAO.getChCustomElementsData(chRecord.getChsn(),
+                                eval.getChLetter(), "chEvaluation", elemList, chRecord.getBusinessUnit());
+                        mergeCustDatatoCustRec(evalCustRec, custData);
+                    }
+                }
+
+                ProcessReportDTO dto = fillEvaluationData(eval, chRecord, evalMap, layoutObject, attachMgr, req, evalCustRec);
+
+                ProcessRepSectDTO sect1 = dto.getSectContent1();
+                sect1.setDescriptionText(StringHelper.filterHtmlAddBodyHtml(eval.getCommentsText()));
+
+                if (!isNull(eval.getAttachmentGrp()) && (eval.getAttachmentGrp() > 0)) {
+                    List<String> list = reportService.getAttachmentList(attachMgr,
+                            new AttachmentRequestDTO("CH", "A", eval.getAttachmentGrp(), eval.getBusinessUnit()),
+                            req.isPrintAttach());
+                    sect1.setAttachmentNames(list);
+                }
+
+
+                if (serEvalList != null && !serEvalList.isEmpty()) {
+                    List<String> serialList = serEvalList.stream().filter( s -> ( eval.getChLetter().equals(s.getChLetter()))).map( s -> (s.getSn())).collect(
+                            Collectors.toList());
+                    String serials = String.join(", ", serialList);
+
+                    ProcessRepSectDTO sect2 = new ProcessRepSectDTO();
+                    dto.setSectContent2(sect2);
+                    sect2.setDescriptionText(serials);
+                }
+
+                evalData.add(dto);
+            }
+
+            List<ProcessReportExpandDTO> chEvalData = new ArrayList<>();
+            for (ProcessReportDTO item : evalData) {
+                ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
+                chEvalData.add(exp);
+            }
+            chEvalDataSource = new JRBeanCollectionDataSource(chEvalData);
+        }
+
+        //CH cause/corrective action Data
+        JRBeanCollectionDataSource chCcaDataSource = null;
+        if ("T".equals(rptTemplate.getShowCauseCa())) {
+            Map<String,String> ccaMap = reportService.getLabels(reportLabels, "cca");
+            List<ProcessReportDTO> ccaData = new ArrayList<>();
+
+            List<ChCca> ccaList = chData.getCauseCorrectiveActions();
+
+            layoutObject = uiLayoutService.loadLayoutObject("chCauseCorrectiveAction", chRecord.getChType(),
+                    chRecord.getChTypeRev(), chRecord.getBusinessUnit());
+
+            for (ChCca cca : ccaList) {
+
+                List<UiElemRecDTO> ccaCustRec = new ArrayList<>();
+                if (custRec != null && !custRec.isEmpty()) {
+                    List<UiElemRecDTO> identTemp = custRec.stream().filter(item -> "chCauseCorrectiveAction".equals(item.getScreenName())).collect(
+                            Collectors.toList());
+                    if (identTemp != null && !identTemp.isEmpty()) {
+                        List<Long> elemList = identTemp.stream().map(item -> (item.getElementId())).collect(Collectors.toList());
+                        for (UiElemRecDTO item : identTemp) {
+                            UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
+                            ccaCustRec.add(copy);
+                        }
+                        List<ChCustomData> custData = customElementDAO.getChCustomElementsData(chRecord.getChsn(),
+                                cca.getChLetter(), "chCauseCorrectiveAction", elemList, chRecord.getBusinessUnit());
+                        mergeCustDatatoCustRec(ccaCustRec, custData);
+                    }
+                }
+
+                ProcessReportDTO dto = fillCcaData(cca, chRecord, ccaMap, layoutObject, attachMgr, req, ccaCustRec);
+
+                ProcessRepSectDTO sect1 = dto.getSectContent1();
+
+                // Cause Comments
+                sect1.setDescriptionText(StringHelper.filterHtmlAddBodyHtml(cca.getCauseDescription()));
+
+                if (!isNull(cca.getAttachGrpCause()) && (cca.getAttachGrpCause() > 0)) {
+                    List<String> list = reportService.getAttachmentList(attachMgr,
+                            new AttachmentRequestDTO("CH", "A", cca.getAttachGrpCause(), cca.getBusinessUnit()),
+                            req.isPrintAttach());
+                    sect1.setAttachmentNames(list);
+                }
+
+                ProcessRepSectDTO sect2 = new ProcessRepSectDTO();
+                dto.setSectContent2(sect2);
+
+                sect2.setDescriptionText(StringHelper.filterHtmlAddBodyHtml(cca.getCorrectiveActionDescription()));
+                //"Corrective Action Comments"
+
+                if (!isNull(cca.getAttachGrpCorr()) && (cca.getAttachGrpCorr() > 0)) {
+                    List<String> list = reportService.getAttachmentList(attachMgr,
+                            new AttachmentRequestDTO("CH", "A", cca.getAttachGrpCorr(), cca.getBusinessUnit()),
+                            req.isPrintAttach());
+                    sect2.setAttachmentNames(list);
+                }
+
+                ProcessRepSectDTO sect3 = new ProcessRepSectDTO();
+                dto.setSectContent3(sect3);
+
+                sect3.setDescriptionText(StringHelper.filterHtmlAddBodyHtml(cca.getPreventiveActionDescription()));
+                //"Preventative Action Comments",
+
+                if (!isNull(cca.getAttachGrpPrev()) && (cca.getAttachGrpPrev() > 0)) {
+                    List<String> list = reportService.getAttachmentList(attachMgr,
+                            new AttachmentRequestDTO("CH", "A", cca.getAttachGrpPrev(), cca.getBusinessUnit()),
+                            req.isPrintAttach());
+                    sect3.setAttachmentNames(list);
+                }
+
+                ccaData.add(dto);
+            }
+
+            List<ProcessReportExpandDTO> chCcaData = new ArrayList<>();
+            for (ProcessReportDTO item : ccaData) {
+                ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
+                chCcaData.add(exp);
+            }
+            chEvalDataSource = new JRBeanCollectionDataSource(chCcaData);
+        }
+
+        //CH Approval Data
+        JRBeanCollectionDataSource chApprovalDataSource = null;
+        ProcessReportDTO approvalData = new ProcessReportDTO();
+        if ("T".equals(rptTemplate.getShowApprovals())) {
+            List<ChAppr> chApprList = chData.getChApprovals();
+
+            ProcessRepSectDTO sect = new ProcessRepSectDTO();
+            approvalData.setSectContent1(sect);
+
+            sect.setDescriptionText(StringHelper.filterHtmlAddBodyHtml(chRecord.getApprovalText()));
+
+            if (!isNull(chRecord.getAttachGrpAppr()) && (chRecord.getAttachGrpAppr() > 0)) {
+                List<String> list = reportService.getAttachmentList(attachMgr, new AttachmentRequestDTO("CA", "A",
+                                chRecord.getAttachGrpAppr(), chRecord.getBusinessUnit()),
+                        req.isPrintAttach());
+                sect.setAttachmentNames(list);
+            }
+
+            if ("T".equals(rptTemplate.getShowBlankApproval()) && (isNull(chApprList) || chApprList.size() == 0)) {
+                ChAppr showBlankAppr = new ChAppr();
+                chApprList.add(showBlankAppr);
+            }
+            chApprovalDataSource = new JRBeanCollectionDataSource(chApprList);
+        }
+
+        //CH Closure Data
+        JRBeanCollectionDataSource chClosureDataSource = null;
+        if ( "T".equals(rptTemplate.getShowClosure())) {
+            Map<String,String> closeMap = reportService.getLabels(reportLabels, "closure");
+            List<ProcessReportDTO> closeData = new ArrayList<>();
+
+            List<ChClosure> closeList = chData.getChClosures();
+
+            layoutObject = uiLayoutService.loadLayoutObject("chClosure", chRecord.getChType(),
+                    chRecord.getChTypeRev(), chRecord.getBusinessUnit());
+
+            for (ChClosure close : closeList) {
+
+                List<UiElemRecDTO> closeCustRec = new ArrayList<>();
+                if ( custRec != null && !custRec.isEmpty()) {
+                    List<UiElemRecDTO> identTemp = custRec.stream().filter(item -> "chClosure".equals(item.getScreenName())).collect(Collectors.toList());
+                    if (identTemp != null && !identTemp.isEmpty()) {
+                        List<Long> elemList = identTemp.stream().map(item -> (item.getElementId())).collect(Collectors.toList());
+                        for (UiElemRecDTO item : identTemp) {
+                            UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
+                            closeCustRec.add(copy);
+                        }
+                        List<ChCustomData> custData = customElementDAO.getChCustomElementsData(chRecord.getChsn(),
+                                close.getChLetter(), "chClosure", elemList, chRecord.getBusinessUnit());
+                        mergeCustDatatoCustRec(closeCustRec, custData);
+                    }
+                }
+
+                ProcessReportDTO dto = fillClosureData(close, chRecord, closeMap, layoutObject, attachMgr, req, closeCustRec);
+
+                ProcessRepSectDTO sect = dto.getSectContent1();
+
+                sect.setDescriptionText(StringHelper.filterHtmlAddBodyHtml(close.getClsCommentsText()));
+
+                if (!isNull(close.getAttachmentGrp()) && (close.getAttachmentGrp() > 0)) {
+                    List<String> list = reportService.getAttachmentList(attachMgr,
+                            new AttachmentRequestDTO("CH", "A", close.getAttachmentGrp(), close.getBusinessUnit()),
+                            req.isPrintAttach());
+                    sect.setAttachmentNames(list);
+                }
+
+                closeData.add(dto);
+            }
+
+            List<ProcessReportExpandDTO> chCloseData = new ArrayList<>();
+            for (ProcessReportDTO item : closeData) {
+                ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
+                chCloseData.add(exp);
+            }
+
+            chClosureDataSource = new JRBeanCollectionDataSource(chCloseData);
+        }
+
+        //CH Action History Data
+        List<ChAging> actionList = complaintHandlingDAO.reportActionHistory(chRecord.getChsn(), chRecord.getBusinessUnit());
+        JRBeanCollectionDataSource chActionHistoryDataSource = new JRBeanCollectionDataSource(actionList);
+
+        // params for report
+        Map parameters = new HashMap();
+        byte dearr[] = userInfo.getReportHeaderImage();
+        if (dearr != null && req.isHeaderImage()) {
+            InputStream companyLogoStream = new ByteArrayInputStream(dearr);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
+        //
+        parameters.put("addPageFooter", rptTemplate.getAddPageFooter());
+        parameters.put("addPageHeader", rptTemplate.getAddPageHeader());
+        parameters.put("attention", rptTemplate.getAttention());
+        parameters.put("author", rptTemplate.getAuthor());
+        parameters.put("authorTitle", rptTemplate.getAuthorTitle());
+        parameters.put("businessUnit", rptTemplate.getBusinessUnit());
+        parameters.put("chProcessReportPk", rptTemplate.getChProcessReportPk());
+        parameters.put("closingText", rptTemplate.getClosingText());
+        parameters.put("introduction", rptTemplate.getIntroductionText());
+        parameters.put("pageFooter", rptTemplate.getPageFooterText());
+        parameters.put("pageHeader", rptTemplate.getPageHeaderText());
+        parameters.put("reportStyle", rptTemplate.getReportStyle());
+        parameters.put("reportTitle", rptTemplate.getReportTitle());
+        parameters.put("showActionHist", rptTemplate.getShowActionHist());
+        parameters.put("showApprovals", rptTemplate.getShowApprovals());
+        parameters.put("showAttention", rptTemplate.getShowAttention());
+        parameters.put("showAuthor", rptTemplate.getShowAuthor());
+        parameters.put("showAuthorTitle", rptTemplate.getShowAuthorTitle());
+        parameters.put("showBlankApproval", rptTemplate.getShowBlankApproval());
+        parameters.put("showBlankCauseCa", rptTemplate.getShowBlankCauseCa());
+        parameters.put("showBlankClosure", rptTemplate.getShowBlankClosure());
+        parameters.put("showBlankComplaint", rptTemplate.getShowBlankComplaint());
+        parameters.put("showBlankEvaluation", rptTemplate.getShowBlankEvaluation());
+        parameters.put("showBlankProduct", rptTemplate.getShowBlankProduct());
+        parameters.put("showCauseCa", rptTemplate.getShowCauseCa());
+        parameters.put("showClosing", rptTemplate.getShowClosing());
+        parameters.put("showClosure", rptTemplate.getShowClosure());
+        parameters.put("showComplaint", rptTemplate.getShowComplaint());
+        parameters.put("showEvaluation", rptTemplate.getShowEvaluation());
+        parameters.put("showIdentification", rptTemplate.getShowIdentification());
+        parameters.put("showIntroduction", rptTemplate.getShowIntroduction());
+        parameters.put("showProduct", rptTemplate.getShowProduct());
+        parameters.put("showReportTitle", rptTemplate.getShowReportTitle());
+
+        //
+        parameters.put("chNumber", chRecord.getChnumber());
+        parameters.put("revision", chRecord.getChRev());
+        parameters.put("assignedTo", chRecord.getChWhoResp());
+        parameters.put("status", chRecord.getChStatus());
+        parameters.put("businessUnit", chRecord.getBusinessUnit());
+
+        //
+        parameters.put("chIdentDataSource", chIdentDataSource);
+
+        parameters.put("chProductDataSource", chProductDataSource);
+
+        parameters.put("chComplaintDataSource", chComplaintDataSource);
+
+        parameters.put("chEvalDataSource", chEvalDataSource);
+
+        parameters.put("chCcaDataSource", chCcaDataSource);
+
+        parameters.put("chApprovalsDataSource", chApprovalDataSource);
+        if (approvalData != null) {
+            parameters.put("chApprovalAttachments", approvalData.getSectContent1().getAttachmentNames());
+            parameters.put("chApprovalText", approvalData.getSectContent1().getDescriptionText());
+        } else {
+            parameters.put("chApprovalAttachments", null);
+            parameters.put("chApprovalText", null);
+        }
+        //
+        parameters.put("chClosureDataSource", chClosureDataSource);
+
+        parameters.put("chActionHistoryDataSource", chActionHistoryDataSource);
+
+        //create blank lines -- Currently no other way to make blank lines other then subreports
+        List<BaseDTO> headerLines = new ArrayList<>();
+        if (rptTemplate.getDfltLinesHeader() != null) {
+            for (int i = 0; i < rptTemplate.getDfltLinesHeader(); i++) {
+                headerLines.add(new BaseDTO());
+            }
+        }
+        JRBeanCollectionDataSource headerLinesDataSource = new JRBeanCollectionDataSource(headerLines);
+        parameters.put("headerLines", headerLinesDataSource);
+
+        List<BaseDTO> bodyLines = new ArrayList<>();
+        if (rptTemplate.getDfltLinesBody() != null) {
+            for (int i = 0; i < rptTemplate.getDfltLinesBody(); i++) {
+                bodyLines.add(new BaseDTO());
+            }
+        }
+        JRBeanCollectionDataSource bodyLinesDataSource = new JRBeanCollectionDataSource(bodyLines);
+        parameters.put("bodyLines", bodyLinesDataSource);
+
+        List<BaseDTO> footerLines = new ArrayList<>();
+        if (rptTemplate.getDfltLinesFooter() != null) {
+            for (int i = 0; i < rptTemplate.getDfltLinesFooter(); i++) {
+                footerLines.add(new BaseDTO());
+            }
+        }
+        JRBeanCollectionDataSource footerLinesDataSource = new JRBeanCollectionDataSource(footerLines);
+        parameters.put("footerLines", footerLinesDataSource);
+
+        parameters.put("summary", chRecord.getChSummary());
+
+        //
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,
+                new JREmptyDataSource());
+
+        return jasperPrint;
+    }
+
+    private ReportResponseDTO fillChProcessListReport(String compiledReportFilePath, ChProcessReportRequestDTO req) throws Exception {
+
+        Map params = new HashMap();
+
+        byte imageHeader[] = userInfo.getReportHeaderImage();
+        if (req.isHeaderImage() && imageHeader != null) {
+            InputStream companyLogoStream = new ByteArrayInputStream(imageHeader);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            params.put("companyLogo", image);
+        } else {
+            params.put("companyLogo", null);
+        }
+
+        StringBuilder sb = null;
+        if (req.isShowSql()) {
+            sb = new StringBuilder(768);
+        }
+
+        List<ChProcessListResultDTO> chList = complaintHandlingDAO.getChProcessListResults(req.getBusinessUnit(), req.getChList(), sb);
+        JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(chList);
+
+        if (sb != null) {
+            params.put("reportSql", sb.toString());
+        } else {
+            params.put("reportSql", "");
+        }
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, params, chSource);
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "ChProcessListReport.pdf");
+        return response;
+    }
+
+    private long processReportList(long key, String type, List<String> tlist, Map<Long,List<String>> keyMap, Map<String,Long> typeMap) {
+        Long found = null;
+        for ( Map.Entry<Long,List<String>> entry : keyMap.entrySet() ) {
+            if (entry.getValue().equals(tlist)) {
+                found = entry.getKey();
+            }
+        }
+        if (found != null) {
+            typeMap.put(type, found);
+        } else {
+            key++;
+            keyMap.put(key, tlist);
+            typeMap.put(type, key);
+        }
+        return key;
+    }
+
+    public ChTypeReportListsResponseDTO getTypeReportLists(BusinessUnitOnlyRequestDTO req) {
+        ChTypeReportListsResponseDTO response = new ChTypeReportListsResponseDTO();
+
+        List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+
+        List<ChProcessReportFullDTO> temp = complaintHandlingDAO.getChProcessReportList(null, buList);
+        List<String> alllist = temp.stream().map(item -> (item.getChRptType())).collect(Collectors.toList());
+        response.setAlllist(alllist);
+
+        List<Pair<String,String>> rawList = complaintHandlingDAO.getTypeReportLists(buList);
+
+        Map<Long,List<String>> keyMap = new HashMap<>();
+        Map<String,Long> typeMap = new HashMap<>();
+
+        long key = 0;
+        String lastType = "";
+        List<String> tlist = null;
+
+        for (int i = 0; i < rawList.size(); i++) {
+            Pair<String,String> pair = rawList.get(i);
+            if (!lastType.equals(pair.getLeft())) {
+                if (tlist != null) {
+                    key = processReportList(key, lastType, tlist, keyMap, typeMap);
+                }
+                tlist = new ArrayList<>();
+                lastType = pair.getLeft();
+            }
+            tlist.add(pair.getRight());
+        }
+        if (tlist != null) {
+            key = processReportList(key, lastType, tlist, keyMap, typeMap);
+        }
+
+        List<Pair<String,List<String>>> keylist = new ArrayList<>();
+        for ( Map.Entry<Long,List<String>> entry : keyMap.entrySet() ) {
+            Pair<String,List<String>> pair = new Pair<>(entry.getKey().toString(),entry.getValue());
+            keylist.add(pair);
+        }
+        response.setKeylist(keylist);
+
+        List<Pair<String,String>> typelist = new ArrayList<>();
+        for ( Map.Entry<String,Long> entry : typeMap.entrySet() ) {
+            Pair<String,String> pair = new Pair<>(entry.getKey(), entry.getValue().toString());
+            typelist.add(pair);
+        }
+        response.setTypelist(typelist);
+
+        return response;
+    }
+
+    private String getCurrentLocalDateTimeStamp() throws SQLException {
+        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
     }
 }

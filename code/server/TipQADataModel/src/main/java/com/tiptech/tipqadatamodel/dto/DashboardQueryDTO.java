@@ -1,4 +1,4 @@
-// LINT_TAG D9676FED157816423433A811A88AA74725605A0F491F37C3FC8038E2743CC1A9
+// LINT_TAG 8C8249BB4DC5D360CCE990E79ADCED0A346D902EF1B9883440D73441644EB56
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,6 +64,9 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
     private long pointsToPlot;
     private String isDefined;
     public String drillDownTable;
+
+    private Long highAlertNotiTemplatePk;
+    private Long lowAlertNotiTemplatePk;
 
 
     public Long getgDashboardChartPK() {
@@ -399,6 +402,22 @@ public class DashboardQueryDTO extends BaseDTO implements Serializable {
 
     public void setDrillDownTable(String drillDownTable) {
         this.drillDownTable = drillDownTable;
+    }
+
+    public Long getHighAlertNotiTemplatePk() {
+        return highAlertNotiTemplatePk;
+    }
+
+    public void setHighAlertNotiTemplatePk(Long highAlertNotiTemplatePk) {
+        this.highAlertNotiTemplatePk = highAlertNotiTemplatePk;
+    }
+
+    public Long getLowAlertNotiTemplatePk() {
+        return lowAlertNotiTemplatePk;
+    }
+
+    public void setLowAlertNotiTemplatePk(Long lowAlertNotiTemplatePk) {
+        this.lowAlertNotiTemplatePk = lowAlertNotiTemplatePk;
     }
 
     @Override
