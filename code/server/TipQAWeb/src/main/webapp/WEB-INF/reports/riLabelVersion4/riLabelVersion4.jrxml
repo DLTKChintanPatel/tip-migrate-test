@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2020-08-08T14:57:27 -->
+<!-- 2020-08-10T13:13:44 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="RiLabelVersion4" pageWidth="360" pageHeight="288" whenNoDataType="AllSectionsNoDetail" columnWidth="360" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="4bce79e6-f8d1-4770-828f-475b51cc8992">
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -59,11 +59,11 @@
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement positionType="Float" x="0" y="13" width="360" height="12" isRemoveLineWhenBlank="true" uuid="0648eba4-09e7-425e-a111-18fd798e2744">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="13" width="360" height="12" isRemoveLineWhenBlank="true" uuid="0648eba4-09e7-425e-a111-18fd798e2744">
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{partNumber}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
@@ -86,11 +86,11 @@
 				<text><![CDATA[Receiver Number]]></text>
 			</staticText>
 			<componentElement>
-				<reportElement positionType="Float" x="0" y="62" width="360" height="12" isRemoveLineWhenBlank="true" uuid="fb0f219d-612d-40e1-a228-5f9a228a31e1">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="62" width="360" height="12" isRemoveLineWhenBlank="true" uuid="fb0f219d-612d-40e1-a228-5f9a228a31e1">
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{receiverNum}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
@@ -104,12 +104,12 @@
 				<textFieldExpression><![CDATA[$F{receiverNum}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement positionType="Float" x="0" y="87" width="100" height="12" isRemoveLineWhenBlank="true" uuid="10660c38-597c-4892-924e-5546fdb6d176">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="87" width="100" height="12" isRemoveLineWhenBlank="true" uuid="10660c38-597c-4892-924e-5546fdb6d176">
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{qty}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
@@ -193,11 +193,11 @@
 				<text><![CDATA[Site Code]]></text>
 			</staticText>
 			<componentElement>
-				<reportElement positionType="Float" x="0" y="38" width="360" height="12" isRemoveLineWhenBlank="true" uuid="e8160c60-89bf-411a-8135-bb2a0f628083">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="38" width="360" height="12" isRemoveLineWhenBlank="true" uuid="e8160c60-89bf-411a-8135-bb2a0f628083">
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{partRevision}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
@@ -222,12 +222,12 @@
 				<textFieldExpression><![CDATA[$F{lotQty}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement positionType="Float" x="100" y="87" width="110" height="12" isRemoveLineWhenBlank="true" uuid="93591c12-8751-4956-b1a7-d8d6cd3b6d86">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="100" y="87" width="110" height="12" isRemoveLineWhenBlank="true" uuid="93591c12-8751-4956-b1a7-d8d6cd3b6d86">
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{lotQty}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
@@ -252,12 +252,12 @@
 				<textFieldExpression><![CDATA[$F{acceptedQty}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement positionType="Float" x="210" y="87" width="140" height="12" isRemoveLineWhenBlank="true" uuid="073c7693-fb00-4a98-b939-dfb0536b40c1">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="210" y="87" width="140" height="12" isRemoveLineWhenBlank="true" uuid="073c7693-fb00-4a98-b939-dfb0536b40c1">
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{lotQty}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
@@ -267,7 +267,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{supplier}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
@@ -302,12 +302,12 @@
 				<textFieldExpression><![CDATA[$F{inspectedBy}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement positionType="Float" x="160" y="148" width="150" height="12" isRemoveLineWhenBlank="true" uuid="229bfec1-3c4a-4bde-9ea4-ddf2a18e36da">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="160" y="148" width="150" height="12" isRemoveLineWhenBlank="true" uuid="229bfec1-3c4a-4bde-9ea4-ddf2a18e36da">
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{inspectedBy}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
@@ -332,7 +332,7 @@
 				<textFieldExpression><![CDATA[$F{lotQty}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement style="Detail" x="200" y="99" width="150" height="10" uuid="80b1da34-5c22-4b39-af85-71d392f45194">
+				<reportElement style="Detail" x="210" y="99" width="150" height="10" uuid="80b1da34-5c22-4b39-af85-71d392f45194">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
 				</reportElement>
@@ -352,7 +352,7 @@
 				<textFieldExpression><![CDATA[$F{inspectedBy}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="170" width="100" height="13" uuid="2bf69620-2c64-4ffe-b3e9-048288f0d8d6">
+				<reportElement stretchType="RelativeToTallestObject" x="0" y="170" width="100" height="13" uuid="2bf69620-2c64-4ffe-b3e9-048288f0d8d6">
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
 				</reportElement>
@@ -382,12 +382,12 @@
 				<textFieldExpression><![CDATA[$F{dateCompleted}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement positionType="Float" x="0" y="183" width="100" height="12" isRemoveLineWhenBlank="true" uuid="90ef6faf-a505-4de1-b067-82ee8371f0a3">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="0" y="183" width="100" height="12" isRemoveLineWhenBlank="true" uuid="90ef6faf-a505-4de1-b067-82ee8371f0a3">
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code128" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[new java.text.SimpleDateFormat("MM/dd/yyyy").format($F{qty})]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
