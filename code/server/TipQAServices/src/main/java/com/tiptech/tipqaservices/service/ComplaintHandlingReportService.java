@@ -1,4 +1,4 @@
-// LINT_TAG 88420AC9502A3EE1DF7CA16F71BCAADADC5FA8B5F441F4D200543770C60DED8D
+// LINT_TAG 19195547272DC005E7364298CE6E2FB61A62909F361D67009A61AE37322E811A
 package com.tiptech.tipqaservices.service;
 
 
@@ -972,15 +972,17 @@ public class ComplaintHandlingReportService {
                 ChProductDTO prod = pc.getProduct();
 
                 List<UiElemRecDTO> prodCustRec = new ArrayList<>();
-                for (UiElemRecDTO item : productRec) {
-                    UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
-                    prodCustRec.add(copy);
+                if (productRec != null && !productRec.isEmpty()) {
+                    for (UiElemRecDTO item : productRec) {
+                        UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
+                        prodCustRec.add(copy);
+                    }
                 }
 
-                List<ChCustomData> custData = customElementDAO.getChCustomElementsData(prod.getChsn(),
-                        prod.getChLetter(), "chProductComplaint", productInclude, prod.getBusinessUnit());
-                mergeCustDatatoCustRec(prodCustRec, custData);
-
+                if (productInclude != null && !productInclude.isEmpty()) {
+                    List<ChCustomData> custData = customElementDAO.getChCustomElementsData(prod.getChsn(), prod.getChLetter(), "chProductComplaint", productInclude, prod.getBusinessUnit());
+                    mergeCustDatatoCustRec(prodCustRec, custData);
+                }
 
                 ProcessReportDTO dto = fillProductData(prod, chRecord, prodMap, layoutObject, attachMgr, req, prodCustRec);
 
@@ -1028,15 +1030,18 @@ public class ComplaintHandlingReportService {
                 ChComplaintDTO complaint = pc.getComplaint();
 
                 List<UiElemRecDTO> complaintCustRec = new ArrayList<>();
-                for (UiElemRecDTO item : complaintRec) {
-                    UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
-                    complaintCustRec.add(copy);
+                if (complaintRec != null && !complaintRec.isEmpty()) {
+                    for (UiElemRecDTO item : complaintRec) {
+                        UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
+                        complaintCustRec.add(copy);
+                    }
                 }
 
-                List<ChCustomData> custData = customElementDAO.getChCustomElementsData(complaint.getChsn(),
-                        complaint.getChLetter(), "chProductComplaint", complaintInclude, complaint.getBusinessUnit());
-                mergeCustDatatoCustRec(complaintCustRec, custData);
-
+                if (complaintInclude != null && !complaintInclude.isEmpty()) {
+                    List<ChCustomData> custData = customElementDAO.getChCustomElementsData(complaint.getChsn(),
+                            complaint.getChLetter(), "chProductComplaint", complaintInclude, complaint.getBusinessUnit());
+                    mergeCustDatatoCustRec(complaintCustRec, custData);
+                }
 
                 ProcessReportDTO dto = fillComplaintData(complaint, chRecord, complaintMap, layoutObject, attachMgr, req, complaintCustRec);
 
@@ -1412,9 +1417,6 @@ public class ComplaintHandlingReportService {
         }
 
         StringBuilder sb = null;
-        if (req.isShowSql()) {
-            sb = new StringBuilder(768);
-        }
 
         List<ChProcessListResultDTO> chList = complaintHandlingDAO.getChProcessListResults(req.getBusinessUnit(), req.getChList(), sb);
         JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(chList);
