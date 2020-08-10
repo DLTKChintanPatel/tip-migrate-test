@@ -1,5 +1,5 @@
 
-// LINT_TAG 6141B307D112CE7E421345C9C65E58581084E80EC9C3CDEE08D2A3BAA73D658E
+// LINT_TAG 70513659482CC9AFFBA750B4ECBDE753D80241242C2C63A06179B72923AF02C2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8962,6 +8962,10 @@ class DataService {
 
     applyUpdatePersonnelToSkillRelationRecords(params) {
         return this.doPut('tm/updatePersonnelToSkillRecords', params);
+    }
+
+    getSfeInstructionDataForGroupManagement(params) {
+        return this.doPut('sf/getInstructionDataForGroupManagement', params);
     }
 
     static factory($q, $http, restService) {
