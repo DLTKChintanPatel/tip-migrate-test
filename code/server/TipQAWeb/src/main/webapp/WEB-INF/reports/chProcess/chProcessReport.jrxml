@@ -127,8 +127,9 @@
 					<textFieldExpression><![CDATA[$P{introduction}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement positionType="Float" x="1" y="5" width="62" height="13" uuid="ea2fd384-8f5f-465a-9dcd-85af1dcb9913">
+					<reportElement positionType="Float" x="0" y="5" width="64" height="13" uuid="ea2fd384-8f5f-465a-9dcd-85af1dcb9913">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Right">
 						<font isBold="true"/>
@@ -157,8 +158,9 @@
 					<textFieldExpression><![CDATA[$P{chNumber}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="185" y="5" width="46" height="13" uuid="213a03d8-96fc-48b5-8a0e-e705d2896af2">
+					<reportElement x="182" y="5" width="49" height="13" uuid="213a03d8-96fc-48b5-8a0e-e705d2896af2">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Right">
 						<font isBold="true"/>
@@ -172,8 +174,9 @@
 					<textFieldExpression><![CDATA[$P{revision}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="301" y="5" width="34" height="13" uuid="33d112a6-4f21-46da-8407-2657721b8ae7">
+					<reportElement x="298" y="5" width="37" height="13" uuid="33d112a6-4f21-46da-8407-2657721b8ae7">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Right">
 						<font isBold="true"/>
