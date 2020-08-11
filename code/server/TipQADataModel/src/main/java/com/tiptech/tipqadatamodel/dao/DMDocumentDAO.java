@@ -1240,6 +1240,10 @@ public class DMDocumentDAO extends BaseDAO {
             if (released != null && "T".equals(released.getDocSuperseded())) {
                 hist.setDocSuperseded("T");
             }
+
+            if (released != null && "T".equals(hist.getAlwReleaseSecdOnly())) {
+                hist.setFilename(released.getFilename());
+            }
         }
         
         return histList;
@@ -2657,11 +2661,15 @@ public class DMDocumentDAO extends BaseDAO {
         return isSuccess;
     }
     
-    public Boolean saveDmReleasedRecord ( DmDocument doc ) throws Exception {
+    public Boolean saveDmReleasedRecord ( DmDocument doc) throws Exception {
         Transaction tx = null;
         DmRepository dmRepo = getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
         DmReleased dmReleased = new DmReleased();
         org.apache.commons.beanutils.BeanUtils.copyProperties(dmReleased, doc);
+        if (doc.getAlwReleaseSecdOnly().equals("T")) {
+            dmReleased.setDmrsn(doc.getDmrsnSecondary());
+            dmReleased.setFilename(doc.getFilenameSecondary());
+        }
         if(!isNull(dmRepo)){
            dmReleased.setDocumentStoredAs(dmRepo.getDocumentStoredAs());
         }

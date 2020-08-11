@@ -754,18 +754,12 @@ public class AttachmentsDAO extends BaseDAO {
         
         sql.append("select * ");
         sql.append(" from DM_REPOSITORY ");
-        sql.append(" where ((DMRSN = (select DMRSN from DM_DOCUMENT where ");
-        sql.append(" DMSN = :DMSN "); 
+        sql.append(" where (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where ");
+        sql.append(" DMSN = :DMSN ");
         if(!isNullorEmpty(docRev)) {
             sql.append(" AND DOC_REV = :DOC_REV ");
         }
         sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT))");
-        sql.append(" or (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where ");
-        sql.append(" DMSN = :DMSN "); 
-        if(!isNullorEmpty(docRev)) {
-            sql.append(" AND DOC_REV = :DOC_REV ");
-        }
-        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT)))");
         sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
         
 //        sql.append("select * ");
@@ -792,6 +786,29 @@ public class AttachmentsDAO extends BaseDAO {
         query.setParameter("BUSINESS_UNIT", busUnit);
                 
         List<DmRepository> resultList = query.list();
+
+        if (resultList.isEmpty()) {
+            sql = new StringBuilder(200);
+            sql.append("select * ");
+            sql.append(" from DM_REPOSITORY ");
+            sql.append(" where (DMRSN = (select DMRSN from DM_DOCUMENT where ");
+            sql.append(" DMSN = :DMSN ");
+            if(!isNullorEmpty(docRev)) {
+                sql.append(" AND DOC_REV = :DOC_REV ");
+            }
+            sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT))");
+            sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
+            NativeQuery query2 = session.createNativeQuery(sql.toString());
+            query2.addEntity(DmRepository.class);
+            query2.setParameter("DMSN", dmsn);
+
+            if(!isNullorEmpty(docRev)) {
+                query2.setParameter("DOC_REV", docRev);
+            }
+            query2.setParameter("BUSINESS_UNIT", busUnit);
+
+            resultList = query2.list();
+        }
 
         return resultList;
     }
