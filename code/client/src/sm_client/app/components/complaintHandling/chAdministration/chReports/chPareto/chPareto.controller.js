@@ -3,6 +3,8 @@
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+import {openDepartmentFindForm} from "../../../../common/departmentFindForm/departmentFindForm.controller";
+import {openCustomerFindForm} from "../../../../common/customerFindForm/customerFindForm.controller";
 
 class chParetoController extends chReportsController {
     constructor(chParetoService, dataService, $state, chreportsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {

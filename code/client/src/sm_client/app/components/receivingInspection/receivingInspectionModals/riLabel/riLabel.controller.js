@@ -1,4 +1,4 @@
-// LINT_TAG 80E9D48A7AB0A66474D180C743026D9EE25242ECC558894EA18BCEEC5B077192
+// LINT_TAG CB566DDD6140CFDDF2360C87C71CFB8A235EF1F69B79CD74D2F61342DC5B95FD
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController, { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';
@@ -43,7 +43,7 @@ class riLabelController extends ReceivingInspectionController {
         this.form.lotQty = this.domain.modifiedRiIdentRec.riRecord.lotQty;
         if (this.domain.modifiedRiIdentRec.riRecord.qtyAccepted != 1) {
             this.form.qtyAccepted = this.domain.modifiedRiIdentRec.riRecord.qtyAccepted;
-            this.form.completeLabelCount = this.domain.modifiedRiIdentRec.riRecord.qtyAccepted;
+            this.form.completeLabelCount = null;
             this.form.qtyPerLabel = 1;
             this.form.oddLabelQty = 0;
             angular.element('#riqtyperlabelmodal').modal('show');
@@ -60,33 +60,18 @@ class riLabelController extends ReceivingInspectionController {
         if (this.form.qtyAccepted > this.form.lotQty) {
             this.form.qtyAccepted = this.form.lotQty;
         } else if (this.form.qtyAccepted < 0) {
-            this.form.qtyAccepted = 1;
+            this.form.qtyAccepted = null;
         }
-        if (this.form.qtyAccepted > 0) {
-            if (this.form.completeLabelCount > 0) {
-                this.form.qtyPerLabel = Math.floor(this.form.qtyAccepted / this.form.completeLabelCount);
-                this.form.oddLabelQty = Math.max(0, this.form.qtyAccepted - (this.form.completeLabelCount * this.form.qtyPerLabel));
-            } else {
-                if (this.form.qtyPerLabel < 1) {
-                    this.form.qtyPerLabel = 1;
-                }
-                this.form.completeLabelCount = Math.floor(this.form.qtyAccepted / this.form.qtyPerLabel);
-                this.form.oddLabelQty = Math.max(0, this.form.qtyAccepted - (this.form.completeLabelCount * this.form.qtyPerLabel));
-            }
-        } else {
-            this.form.completeLabelCount = 0;
-            this.form.qtyPerLabel = 1;
-            this.form.oddLabelQty = 0;
+        if (this.form.qtyAccepted && this.form.completeLabelCount && this.form.qtyAccepted > 0 && this.form.completeLabelCount > 0 && this.form.qtyAccepted >= this.form.completeLabelCount) {
+            this.form.qtyPerLabel = Math.floor(this.form.qtyAccepted / this.form.completeLabelCount);
+            this.form.oddLabelQty = Math.max(0, this.form.qtyAccepted - (this.form.completeLabelCount * this.form.qtyPerLabel));
         }
     }
 
     updatedCompleteLabelCount () {
-        if (this.form.completeLabelCount > this.form.qtyAccepted) {
-            this.form.completeLabelCount = this.form.qtyAccepted;
-        } else if (this.form.completeLabelCount < 1) {
-            this.form.completeLabelCount = 1;
-        }
-        if (this.form.completeLabelCount > 0) {
+        if (this.form.completeLabelCount < 1) {
+            this.form.completeLabelCount = null;
+        } else if (this.form.qtyAccepted && this.form.completeLabelCount && this.form.qtyAccepted > 0 && this.form.completeLabelCount > 0 && this.form.qtyAccepted >= this.form.completeLabelCount) {
             this.form.qtyPerLabel = Math.floor(this.form.qtyAccepted / this.form.completeLabelCount);
             this.form.oddLabelQty = Math.max(0, this.form.qtyAccepted - (this.form.completeLabelCount * this.form.qtyPerLabel));
         }
@@ -94,10 +79,11 @@ class riLabelController extends ReceivingInspectionController {
 
     updatedQtyPerLabel () {
         if (this.form.qtyPerLabel < 1) {
-            this.form.qtyPerLabel = 1;
+            this.form.qtyPerLabel = null;
+        } else if (this.form.qtyAccepted && this.form.qtyPerLabel && this.form.qtyAccepted > 0 && this.form.qtyPerLabel > 0) {
+            this.completeLabelCount = Math.floor(this.form.qtyAccepted / this.form.qtyPerLabel);
+            this.form.oddLabelQty = Math.max(0, this.form.qtyAccepted - (this.form.completeLabelCount * this.form.qtyPerLabel));
         }
-        this.completeLabelCount = Math.floor(this.form.qtyAccepted / this.form.qtyPerLabel);
-        this.form.oddLabelQty = Math.max(0, this.form.qtyAccepted - (this.form.completeLabelCount * this.form.qtyPerLabel));
     }
 
     qtyPerLabelOk () {
