@@ -1,4 +1,4 @@
-// LINT_TAG DD23C3968B3D0086C59D51E70C840D3CEFFC2D1C6386430FBA94D5A9DC94B0BE
+// LINT_TAG 3743153071DEF890D7611885951F5512C86908D440D1281A64750CD2C2A1BC91
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11879,7 +11879,7 @@ class ShopFloorExecutionController extends ComponentController {
             if (e.selectedRowsData.length > 0) {
                 self.domain.selectedGroupManagementWoTabListingRow = e.selectedRowsData[0];
                 self.domain.groupManagementWoTabListingSelectedIdx = self.domain.groupManagementWoGridData.indexOf(e.selectedRowsData[0]);
-                if (!this.domain.groupInfoSet) {
+                if (!this.domain.groupInfoSet && e.currentDeselectedRowKeys.length > 0) {
                     self.setGroupInfo();
                 }
             }
@@ -12032,7 +12032,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.recordIsViewOnly = this.domain.sfeViewOnly;
         //Load custom data capture elements
         let instructionData = this.domain.instructionDataList[this.domain.groupManagementWoTabListingSelectedIdx];
-        if (instructionData.instructionData.length > 1) {
+        if (instructionData.instructionData && instructionData.instructionData.length > 1) {
             this.domain.showSpecInstIdx = -1;
         } else {
             this.domain.showSpecInstIdx = 0;
@@ -12773,8 +12773,8 @@ class ShopFloorExecutionController extends ComponentController {
         this.instructionAttachSettings.attachmentGrp = 0;
         this.instructionAttachSettings.attachmentGrpList = 0;
 
-        if (instructionData.instructionData.length > 0) {
-            if (this.currentIndex == -1) {
+        if (instructionData.instructionData && instructionData.instructionData.length > 0) {
+            if (this.domain.showSpecInstIdx == -1) {
                 this.memoText = instructionData.instructionConcatenated.memoText;
                 this.instructionImage = instructionData.instructionConcatenated.visableAttatchment;
                 this.instructionAttachSettings.attachmentGrp = 0;
@@ -12784,7 +12784,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.memoHeight = 735;
                 }
             } else {
-                let thisInstruction = instructionData.instructionData[this.currentIndex];
+                let thisInstruction = instructionData.instructionData[this.domain.showSpecInstIdx];
                 if (thisInstruction) {
                     if (thisInstruction.attatchment) {
                         this.instructionImage.push(thisInstruction.attatchment);
@@ -12805,16 +12805,16 @@ class ShopFloorExecutionController extends ComponentController {
                 document.getElementById('opInstDivGroupManagement').innerHTML = "";
                 document.getElementById('opInstDivGroupManagement').appendChild(div);
             }
-            this.customDataCaptureInstView = instructionData.instructionData[this.currentIndex] ? instructionData.instructionData[this.currentIndex].customElementsData : [];
-            this.customRecordDetail = instructionData.instructionData[this.currentIndex] ? instructionData.instructionData[this.currentIndex].customRecordDetail : null;
-            this.buildCustomDataElements(instructionData, groupManagementInfo);
+            this.customDataCaptureInstView = instructionData.instructionData[this.domain.showSpecInstIdx] ? instructionData.instructionData[this.domain.showSpecInstIdx].customElementsData : [];
+            this.customRecordDetail = instructionData.instructionData[this.domain.showSpecInstIdx] ? instructionData.instructionData[this.domain.showSpecInstIdx].customRecordDetail : null;
+            // this.buildCustomDataElements(instructionData, groupManagementInfo);
         } else {
             this.memoHeight = 735;
         }
     }
 
     buildCustomDataElements(instructionData, groupManagementInfo) {
-        this.setSpecificInstructions(instructionData);
+        //this.setSpecificInstructions(instructionData);
         if (this.customDataCaptureInstView != null) {
             this.customDataCaptureInstView.forEach(element => {
                 element.embeddedHtml = true;
@@ -13036,7 +13036,7 @@ class ShopFloorExecutionController extends ComponentController {
                     let element = document.getElementById(fillElements[n].id);
                     element = angular.element(element);
                     element.append(html);
-                    html = self.$compile(html)(self.$scope);
+                    html = self.$compile(html)(self.scope);
                 }
             }
             //this.domain.customElementsUpdated = false;
@@ -13054,6 +13054,144 @@ class ShopFloorExecutionController extends ComponentController {
                 });
             }
         }
+    }
+
+    extraElementArguments() {
+        let string = `
+        <div class="row" style="margin-bottom: 10px;" ng-show="element.elementType === 'customDataCalculation'" >
+            <div class='col-sm-3 text-left'>
+                <label>{{vm.vari[0].CUSTOM_DATA_CALCULATION}}</label>
+            </div>
+            <div class="col-sm-3">
+                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" readonly ng-model="element.label"  name="none" autocomplete="off"/>
+                    </div>
+                </div>
+            </div>
+            <div class = "col-sm-3">
+                <button class="btn btn-md btn-sm btn-primary" ng-hide = "!vm.hideAcceptForMachine(element) || element.elementType != 'customDataCalculation'" ng-disabled="vm.isMachineDisabled(element)" ng-click="vm.machine(element)"> {{ vm.vari[0].MACHINE }}</button>
+                <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine(element)" ng-click="vm.acceptPolingValueForMachineFunction(element)"> {{ vm.vari[0].ACCEPT }}</button>
+            </div>
+            <div class="col-sm-3">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="vm.disableBackCustom(element)" ng-click="vm.goFirstCustom(element)">
+                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="vm.disableBackCustom(element)" ng-click="vm.goBackCustom(element)">
+                    <i class="glyphicon glyphicon-backward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="vm.disableForwardCustom(element)" ng-click="vm.goForwardCustom(element)">
+                    <i class="glyphicon glyphicon-forward noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="vm.disableForwardCustom(element)" ng-click="vm.goLastCustom(element)">
+                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                </button>
+                <button class="btn" title="Save" ng-disabled="!vm.editCustomDataRow[element.id] ||vm.objectIsEmpty(vm.currentSelectedBatch)" ng-click="vm.saveCustomDataChanges(element)"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-disabled="!vm.editCustomDataRow[element.id] ||vm.objectIsEmpty(vm.currentSelectedBatch)" ng-click="vm.cancelCustomDataChanges(element)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <!-- <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].OK }}" ng-click = "vm.customModalClickOk()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].OK }}</div></button> -->
+            </div>
+        </div>
+        <div class="row margin-btn-rows" ng-show="element.elementType === 'customDataCalculation'" >
+            <div class='col-xs-12 margin-btn-rows' style="height: 400px">
+                    <tipgrid gridcontainer="vm.customDataCalcGridContainer + element.id"
+                    gridconfig="vm.customDataCalcGridConfig"
+                    results="vm.customDataCalcGridData[element.id]"
+                    lang= "vm.vari[0]"
+                    pagescope= "vm"></tipgrid>
+            </div>
+        </div>
+        <div class="margin-btn-rows" style="margin:5px;" ng-if="element.elementType === 'timeLapseEvent'">
+            <div class="row">
+                <div class="col-sm-9">
+                    <h3><strong>{{vm.vari[0].TIME_LAPSE_EVENT}}</strong></h3>
+                </div>
+                <div class="col-sm-3">
+                    <div class="row">
+                        <label>{{vm.vari[0].BATCH_NUMBER}}</label>
+                    </div>
+                    <div class="row">
+                        <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.opCollectionBatchNumber" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <label ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
+                </div>
+                <div class="col-sm-3" style="padding: 0px">
+                    <div class="col-sm-6">
+                        <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
+                    </div>
+                    <div class="col-sm-6">
+                        <label>{{vm.vari[0].SUB_DASH_STEP_ORDER}}</label>
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <label>{{vm.vari[0].SEGMENT_NAME}}</label>
+                </div>
+                <div class="col-sm-3">
+                    <label>{{vm.vari[0].COMPLETION_DATE_TIME}}</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-3">
+                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.operationCode" />
+                </div>
+                <div class="col-sm-3" style="padding: 0px">
+                    <div class="col-sm-6">
+                        <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.stepOrder" />
+                    </div>
+                    <div class="col-sm-6">
+                        <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.subStepOrder" />
+                    </div>
+                </div>
+                <div class="col-sm-3">
+                    <input class="col-sm-12" type="text" ng-readonly="true" ng-model="element.dateTimeRow.segmentName" />
+                </div>
+                <div class="col-sm-3">
+                    <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-readonly="true" ng-model="element.dateTimeRow.completionDate" />
+                </div>
+            </div>
+            <hr class="sqm-hr">
+            <div class="row">
+                <div class="col-sm-8">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label ng-mouseenter="vm.openHelpInfo('End_Time', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].END_TIME}}</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <input class="col-sm-12" type="datetime-local" placeholder="dd/mm/yy hh:mm:ss AM/PM" ng-model="vm.customElementInstData[element.id]" />
+                        </div>
+                        <div class="col-sm-1">
+                            <button class="btn btn-default btn-sm" ng-if="!vm.customElementInstData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
+                                {{vm.vari[0].STAMP}}
+                            </button>
+                            <button class="btn btn-default btn-sm" ng-if="vm.customElementInstData[element.id]" ng-disabled="vm.isTimeLapseEndTimeStampDisabled()" ng-click="element.startStampClickEvent(element)">
+                                {{vm.vari[0].UN_STAMP}}
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row" style="padding-top: 5px;">
+                <div class='col-xs-12 col-sm-12 margin-btn-rows'>
+                    <!--+ element.id-->
+                    <tipgrid 
+                        gridcontainer="vm.sfeTimeLapseInfoGridContainer + element.id"
+                        gridconfig="vm.timeLapseInfoGridConfig"
+                        results="vm.timeLapseInfoGridDataCollection[element.id]" 
+                        gridcanedit="false"
+                        stategenericname="vm.sfeTimeLapseInfoGridGenericName" 
+                        lang="vm.vari[0]" 
+                        pagescope="vm">
+                    </tipgrid>
+                </div>
+            </div>
+        </div>`;
+        return string;
     }
 
     getSavedElementsInstData(snTransHistSn, groupManagementInfo) {
@@ -13126,7 +13264,7 @@ class ShopFloorExecutionController extends ComponentController {
                             this.buildCustomDataElements();
                             this.updateInstView(data.customElementsData, snTransHistSn, this.currentSelectedBatch);
                         }
-                        //this.updateInstView(this.instructionData.instructionData[this.currentIndex].customElementsData);
+                        //this.updateInstView(this.instructionData.instructionData[this.domain.showSpecInstIdx].customElementsData);
                     }
                 }
             });
