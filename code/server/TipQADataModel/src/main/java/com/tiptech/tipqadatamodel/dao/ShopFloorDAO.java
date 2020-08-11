@@ -727,7 +727,10 @@ public class ShopFloorDAO extends BaseDAO {
             cr.add(Restrictions.eq("alterNate", req.getAlternate()));
         }
         if(!isNullorEmpty(req.getRouteCode())) {
-            cr.add(Restrictions.eq("routeCode", req.getRouteCode()));
+            cr.add(Restrictions.disjunction()
+                    .add(Restrictions.eq("routeCode", req.getRouteCode()))
+                    .add(Restrictions.isNull("routeCode"))
+            );
         }
     }
     
@@ -740,6 +743,91 @@ public class ShopFloorDAO extends BaseDAO {
         Criteria cr = session.createCriteria( SnSpecInstructions.class );
         
         updateCriteriaForSpecificInstructions(cr, req, businessUnits, activeOnly);
+        List<SnSpecInstructions> snSpecInstructionsList = cr.list();
+        return snSpecInstructionsList;
+    }
+
+    private void updateCriteriaForSpecificInstructionsRoute(Criteria cr, SFEInstructionDataRequestDTO req, List<String> businessUnits, boolean activeOnly) {
+        if (!isNullorEmpty(req.getOperationCode())) {
+            cr.add(Restrictions.eq("operationCode", req.getOperationCode()));
+        }
+        if (!isNullorEmpty(req.getPartNumber())) {
+            cr.add(Restrictions.disjunction()
+                    .add(Restrictions.eq("partNumber", req.getPartNumber()))
+                    .add(Restrictions.eq("partNumber", "N/A"))
+            );
+        }
+        if (!isNullorEmpty(req.getPartRevision())) {
+            cr.add(Restrictions.disjunction()
+                    .add(Restrictions.eq("partRevision", req.getPartRevision()))
+                    .add(Restrictions.eq("partRevision", "N/A"))
+            );
+        }
+        if (!isNullorEmpty(req.getWorkOrder())) {
+            cr.add(Restrictions.disjunction()
+                    .add(Restrictions.eq("workOrder", req.getWorkOrder()))
+                    .add(Restrictions.eq("workOrder", "N/A"))
+            );
+        }
+
+//        if (!Long.valueOf(0L).equals(req.getPlanNumber())) {
+//            cr.add(Restrictions.disjunction()
+//                    .add(Restrictions.eq("planNumber", req.getPlanNumber()))
+//                    .add(Restrictions.eq("planNumber", "N/A"))
+//            );
+//        }
+//
+//        if (!Long.valueOf(0L).equals(req.getPlanRevision())) {
+//            cr.add(Restrictions.disjunction()
+//                    .add(Restrictions.eq("planRevision", req.getPlanRevision()))
+//                    .add(Restrictions.eq("planRevision", "N/A"))
+//            );
+//        }
+
+        if (activeOnly) {
+            cr.add(Restrictions.eq("RStatus", "A"));
+        }
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        if (req.getStepOrder() != null) {
+            cr.add(Restrictions.disjunction()
+                    .add(Restrictions.eq("stepOrder", req.getStepOrder()))
+                    .add(Restrictions.isNull("stepOrder"))
+                    .add(Restrictions.eq("stepOrder", 0L))
+            );
+        }
+        if (req.getSubStepOrder() != null) {
+            cr.add(Restrictions.disjunction()
+                    .add(Restrictions.eq("stepOrderSub", req.getSubStepOrder()))
+                    .add(Restrictions.isNull("stepOrderSub"))
+                    .add(Restrictions.eq("stepOrderSub", 0L))
+            );
+        }
+        if (req.getSpecInstSn() != null) {
+            cr.add(Restrictions.eq("specInstSn", req.getSpecInstSn()));
+        }
+        if (req.getSpecInstRev() != null) {
+            cr.add(Restrictions.eq("specInstRev", req.getSpecInstRev()));
+        }
+        if (!isNullorEmpty(req.getMrpRouteRev())) {
+            cr.add(Restrictions.eq("mrpRouteRev", req.getMrpRouteRev()));
+        }
+        if (!isNullorEmpty(req.getAlternate())) {
+            cr.add(Restrictions.eq("alterNate", req.getAlternate()));
+        }
+        if(!isNullorEmpty(req.getRouteCode())) {
+            cr.add(Restrictions.eq("routeCode", req.getRouteCode()));
+        }
+    }
+
+    public List<SnSpecInstructions> getSpecificInstructionsRoute (SFEInstructionDataRequestDTO req, List<String> businessUnits) {
+        return getSpecificInstructionsRoute(req, businessUnits, true);
+    }
+
+    public List<SnSpecInstructions> getSpecificInstructionsRoute (SFEInstructionDataRequestDTO req, List<String> businessUnits, boolean activeOnly ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnSpecInstructions.class );
+
+        updateCriteriaForSpecificInstructionsRoute(cr, req, businessUnits, activeOnly);
         List<SnSpecInstructions> snSpecInstructionsList = cr.list();
         return snSpecInstructionsList;
     }

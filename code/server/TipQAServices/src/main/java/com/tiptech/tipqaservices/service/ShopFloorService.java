@@ -1,4 +1,4 @@
-// LINT_TAG AE091454A2A3D6C4B1DD2DB1FE9EC7D03D8A0E93F434EF7105F96836C316D4B3
+// LINT_TAG C3A1CDF9C83BDC2CD0B2C60AB4EB7C7B887E77D28AB4629063C1C8BEC346D178
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1110,7 +1110,10 @@ public class ShopFloorService {
             if(instructions.isEmpty()){
                 instructions = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getSubStepOrder(), buList, req.getRouteCode(), req.getRouteNumber());
                 if(instructions.isEmpty()) {
-                    instructions = shopFloorDAO.getSpecificInstructions( req, buList );
+                    instructions = shopFloorDAO.getSpecificInstructionsRoute(req, buList);
+                    if (instructions.isEmpty()) {
+                        instructions = shopFloorDAO.getSpecificInstructions(req, buList);
+                    }
                 }
             }
         }
