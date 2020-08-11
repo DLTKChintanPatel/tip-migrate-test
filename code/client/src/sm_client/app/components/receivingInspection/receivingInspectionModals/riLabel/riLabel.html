@@ -111,7 +111,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.form.completeLabelCount == null || isNan(vm.form.completeLabelCount)" ng-attr-title="{{vm.vari[0].OK}}" data-dismiss="modal" ng-click="vm.qtyPerLabelOk()">{{vm.vari[0].OK}}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-disabled="vm.form.completeLabelCount == null || isNan(vm.form.completeLabelCount) || vm.form.qtyAccepted == null || isNan(vm.form.qtyAccepted) || vm.form.qtyPerLabel == null || isNan(vm.form.qtyPerLabel) || vm.form.completeLabelCount > vm.form.qtyAccepted" ng-attr-title="{{vm.vari[0].OK}}" data-dismiss="modal" ng-click="vm.qtyPerLabelOk()">{{vm.vari[0].OK}}</button>
                 <button type="button" class="btn btn-sm btn-default" ng-attr-title="{{vm.vari[0].CANCEL}}" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
