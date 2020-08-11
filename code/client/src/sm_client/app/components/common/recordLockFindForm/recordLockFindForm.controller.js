@@ -47,7 +47,7 @@ class RecordLockFindFormController {
     }
 
     initialize() {
-        $('#recordLockFind').find('.modal-content').resizable();
+        $('#recordLockFind').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#recordLockFind').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#recordLockFind').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

@@ -20,7 +20,7 @@ class ContractFindFormController {
     }
 
     initialize() {
-        $('#contractQuery').find('.modal-content').resizable({});
+        $('#contractQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#contractQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#contractQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

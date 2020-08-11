@@ -20,7 +20,7 @@ class PoNumberFindFormController {
     }
 
     initialize () {
-        $('#poNumberQuery').find('.modal-content').resizable();
+        $('#poNumberQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#poNumberQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#poNumberQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

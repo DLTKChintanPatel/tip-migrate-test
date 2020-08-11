@@ -18,7 +18,7 @@ class ManufacturerFindFormController {
     }
 
     initialize() {
-        $('#manufacturerQuery').find('.modal-content').resizable({});
+        $('#manufacturerQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#manufacturerQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#manufacturerQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

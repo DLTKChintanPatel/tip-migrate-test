@@ -28,7 +28,7 @@ class ProcedureCodeFindFormController {
     }
 
     initialize() {
-        $('#ProcedureCodeQuery').find('.modal-content').resizable();
+        $('#ProcedureCodeQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#ProcedureCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#ProcedureCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

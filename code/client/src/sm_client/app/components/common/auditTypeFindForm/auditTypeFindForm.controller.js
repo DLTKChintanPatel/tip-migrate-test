@@ -18,7 +18,7 @@ class AuditTypeFindFormController {
     }
 
     initialize() {
-        $('#auditTypeQuery').find('.modal-content').resizable({});
+        $('#auditTypeQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#auditTypeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#auditTypeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

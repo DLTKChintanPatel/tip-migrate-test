@@ -60,7 +60,7 @@ class ConditionFormatController extends ComponentController {
 
     activate() {
         if (this.initialSetup) {
-            $('#conditionFormatModal').find('.modal-content').resizable({});
+            $('#conditionFormatModal').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
             $('#conditionFormatModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
             $('#conditionFormatModal').on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({

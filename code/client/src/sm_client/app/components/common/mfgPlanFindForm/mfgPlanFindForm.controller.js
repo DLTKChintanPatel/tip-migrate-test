@@ -20,7 +20,7 @@ class MfgPlanFindFormController extends ComponentController {
         this.setupDone = false;
         ffo = this;
         //this.initialize();
-        $('#mfgPlanQuery').find('.modal-content').resizable({});
+        $('#mfgPlanQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#mfgPlanQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#mfgPlanQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

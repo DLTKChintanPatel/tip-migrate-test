@@ -25,7 +25,7 @@ class ReceiverFindFormController {
     }
 
     initialize () {
-        $('#receiverQuery').find('.modal-content').resizable();
+        $('#receiverQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#receiverQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#receiverQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

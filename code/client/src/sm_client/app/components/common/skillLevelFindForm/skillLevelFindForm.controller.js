@@ -20,7 +20,7 @@ class SkillLevelFindFormController {
     }
 
     initialize() {
-        $('#skillLevelQuery').find('.modal-content').resizable();
+        $('#skillLevelQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#skillLevelQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#skillLevelQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

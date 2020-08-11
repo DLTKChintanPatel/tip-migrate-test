@@ -17,7 +17,7 @@ class SubscriptionIdentifierFindFormController {
     }
 
     initialize() {
-        $('#subscriptionIdentifierFind').find('.modal-content').resizable();
+        $('#subscriptionIdentifierFind').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#subscriptionIdentifierFind').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#subscriptionIdentifierFind').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

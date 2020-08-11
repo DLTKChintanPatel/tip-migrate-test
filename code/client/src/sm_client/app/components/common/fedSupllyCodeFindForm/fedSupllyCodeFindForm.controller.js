@@ -25,7 +25,7 @@ class FedSupplyCodeFindFormController {
     }
 
     initialize() {
-        $('#fedSupplyCodeFindFormQuery').find('.modal-content').resizable({});
+        $('#fedSupplyCodeFindFormQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#fedSupplyCodeFindFormQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#fedSupplyCodeFindFormQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

@@ -16,7 +16,7 @@ class ModelNumberInfoFormController {
         this.loginIdListGridConfig = this.getLoginIdListGridConfig(this.vari);
         this.modelNumberInfo = {};
         globalThis = this;
-        $('#modelNumberInfoModal').find('.modal-content').resizable({});
+        $('#modelNumberInfoModal').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#modelNumberInfoModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#modelNumberInfoModal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

@@ -20,7 +20,7 @@ class SkillClassificationFindFormController {
     }
 
     initialize() {
-        $('#skillClassificationQuery').find('.modal-content').resizable();
+        $('#skillClassificationQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#skillClassificationQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#skillClassificationQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

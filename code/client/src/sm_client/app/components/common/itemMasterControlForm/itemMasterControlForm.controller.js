@@ -18,7 +18,7 @@ class ItemMasterControlFormController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.initAttachmentBars();
         this.clearData();
-        $('#itemMasterControlModal').find('.modal-content').resizable({});
+        $('#itemMasterControlModal').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#itemMasterControlModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#itemMasterControlModal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

@@ -24,7 +24,7 @@ class BinLocationFindFormController {
     }
 
     initialize () {
-        $('#binLocationQuery').find('.modal-content').resizable({});
+        $('#binLocationQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#binLocationQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#binLocationQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

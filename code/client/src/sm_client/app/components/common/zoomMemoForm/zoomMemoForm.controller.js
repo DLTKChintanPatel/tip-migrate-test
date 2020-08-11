@@ -20,7 +20,7 @@ class ZoomMemoFormController extends ComponentController {
     }
 
     initModal() {
-        $('#zoomMemo').find('.modal-content').resizable();
+        $('#zoomMemo').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#zoomMemo').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#zoomMemo').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
