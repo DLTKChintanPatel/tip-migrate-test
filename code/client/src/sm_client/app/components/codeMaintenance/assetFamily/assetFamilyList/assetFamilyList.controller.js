@@ -1,4 +1,4 @@
-// LINT_TAG B5CA38DD88107F58F456D3C7FB1619EA0E8F3DFB51F37F3139492FCA81F664CD
+// LINT_TAG 781BA0FCEFA250EFFEC12B60F084C30E939DACB131AFA795F6C1AA56CC8FA856
 'use strict';
 
 import $log from 'hlog';
@@ -91,38 +91,23 @@ class AssetFamilyListController extends AssetFamilyController {
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     e.component.selectRowsByIndexes(0);
-                    self.assetFamilyRowData = e.component.getSelectedRowsData()[0];
-                    if (self.assetFamilyRowData) {
-                        this.domain.currentSelectedRecord = self.assetFamilyRowData;
-                    }
-                } else if (lastSelectedRow) {
-                    this.changeSelectedRow();
+                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
                 }
 
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.currentAssetFamilyGridResults = self.mapSource.store()._array;
+                self.domain.currentAssetFamilyGridResults = self.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.mapSource.load()
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
                             self.domain.currentAssetFamilyGridResults = items;
-                            if (!self.domain.firstLoad) {
-                                const newCurrentRecordIndex = items.indexOf(self.domain.currentSelectedRecord);
-                                if (newCurrentRecordIndex === -1) {
-                                    self.domain.currentRecordIndex = 0;
-                                    self.setRecord(self.domain.currentAssetFamilyGridResults[self.domain.currentRecordIndex]);
-                                    self.changeSelectedRow();
-                                } else {
-                                    self.domain.currentRecordIndex = newCurrentRecordIndex;
-                                }
-                            } else {
-                                self.domain.firstLoad = false;
-                            }
-                            self.changeMovementFlags();
+                            self.domain.currentRecordIndex = self.domain.currentAssetFamilyGridResults.indexOf(self.domain.currentSelectedRecord);
                         });
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentAssetFamilyGridResults.indexOf(self.domain.currentSelectedRecord);
                 }
             }
         };
@@ -140,7 +125,7 @@ class AssetFamilyListController extends AssetFamilyController {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.headerAssetFamily = e.data.toolFamily;
                 this.domain.headerAssetFamilyDesc = e.data.toolFamilyDesc;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
                 this.changeMovementFlags();
                 this.changeSelectedRow();
             }

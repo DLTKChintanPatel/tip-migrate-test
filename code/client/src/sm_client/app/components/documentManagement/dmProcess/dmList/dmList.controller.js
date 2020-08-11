@@ -1,4 +1,4 @@
-// LINT_TAG 1BF971CAA30BB1FFC2338130E408884B61D8C57FFE7FFB5CA602B82C7699C4A1
+// LINT_TAG 6BA13316B1B4F7410E66B8C330516C54AFF9CB8CADFA0C982D4A59157DCD332
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -148,10 +148,6 @@ class dmListController extends dmProcessController {
                     // } else {
                     //     $('#chDisposition').show();
                     // }
-                } else if (lastSelectedRow) {
-                    self.changeSelectedRow();
-                    self.listGridSelect(lastSelectedRow, false);
-                    //self.scope.$emit("DM_Record_Selected", lastSelectedRow, false);
                 }
 
                 if (self.mapSource) {
@@ -167,6 +163,8 @@ class dmListController extends dmProcessController {
                             self_.domain.setCurrentGridResults(items);
                             self_.domain.currentDmRecordIndex = items.indexOf(self.domain.selectedListRow);
                         });
+                    } else {
+                        self.domain.currentDmRecordIndex = self.domain.getCurrentGridResults().indexOf(self.domain.selectedListRow);
                     }
                 }
 
