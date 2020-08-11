@@ -929,14 +929,14 @@ public class NotificationTemplateService {
 
     @Transactional
     public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, boolean isProcessing, String taskCode, String taskDescription) throws Exception {
+                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing, String taskCode, String taskDescription) throws Exception {
         boolean res = false;
         Transaction tx = null;
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
 
-            res = writeEmailRecordForCa(session, caRecord, templateDescription, comments, escalation, toId, ccLoginId, taskAssignee, isProcessing, taskCode, taskDescription);
+            res = writeEmailRecordForCa(session, caRecord, templateDescription, comments, escalation, toId, ccLoginId, taskAssignee, taskAssignedTo, isProcessing, taskCode, taskDescription);
 
             tx.commit();
         } catch (Exception e) {
@@ -1133,7 +1133,7 @@ public class NotificationTemplateService {
 
     public boolean writeEmailRecordForCa(org.hibernate.Session session, Correct caRecord, String templateDescription,
                                          String comments, boolean escalation, String toId,
-                                         String ccLoginId, boolean taskAssignee, boolean isProcessing, String taskCode, String taskDescription) throws Exception {
+                                         String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing, String taskCode, String taskDescription) throws Exception {
         boolean result = false;
         if (caRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -1178,7 +1178,7 @@ public class NotificationTemplateService {
                     String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
                     nameByLogin.put(toId, fullName);
 
-                    if (escalation && !updateCCForEscalation(session, ccLogins, caRecord.getCaWhoResp(), toId,
+                    if (escalation && !updateCCForEscalation(session, ccLogins, !taskAssignee ? caRecord.getCaWhoResp() : taskAssignedTo, toId,
                             caRecord.getBusinessUnit(), emailByLogin, nameByLogin, 0, MODULE_NAME.CA)) {
                         return true;
                     }
@@ -1446,7 +1446,7 @@ public class NotificationTemplateService {
         } else {
             acIdsBum = businessUnitDAO.getAcIdsBum(currentLogin, businessUnit);
         }
-        if (!StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+        if (acIdsBum != null && !StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
             return updateCCForEscalation(session, ccLogins, acIdsBum.getSupervisor(), uptoLogin, businessUnit, emailByLogin,
                     nameByLogin, level + 1, moduleName);
         } else {
@@ -1907,14 +1907,14 @@ public class NotificationTemplateService {
     }
 
     public EmailResponseDTO writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments,
-                                                  boolean escalation, boolean sendToSupervisor, String taskAssignee, boolean isTaskNotification, String taskCode, String taskCodeDesc) throws Exception {
+                                                  boolean escalation, boolean sendToSupervisor, String taskAssignee, String lastTaskEscalationId, boolean isTaskNotification, String taskCode, String taskCodeDesc) throws Exception {
         Boolean response = false;
         AcIds acIds = null;
         EmailResponseDTO emailResponse = new EmailResponseDTO();
         emailResponse.setSentSuccess(false);
         String toId = "";
         if (sendToSupervisor) {
-            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(isTaskNotification ? taskAssignee : caRecord.getLastEscLoginid() , caRecord.getBusinessUnit());
+            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(isTaskNotification ? lastTaskEscalationId : caRecord.getLastEscLoginid() , caRecord.getBusinessUnit());
             if (acIdsBums != null) {
                 toId = acIdsBums.getSupervisor();
             }
@@ -1922,7 +1922,7 @@ public class NotificationTemplateService {
             toId = isTaskNotification ? taskAssignee : caRecord.getCaWhoResp();
         }
         if (!StringHelper.isNullorEmpty(toId)) {
-            response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "", isTaskNotification, false, taskCode, taskCodeDesc);
+            response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "", isTaskNotification, taskAssignee, false, taskCode, taskCodeDesc);
         } else {
             emailResponse.setSupervisorNotFound(
                     true); // 39589: if there is no AC_IDS_BUM.SUPERVISOR then the email and date next escalation
