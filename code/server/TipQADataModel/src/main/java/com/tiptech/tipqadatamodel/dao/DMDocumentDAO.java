@@ -2666,7 +2666,7 @@ public class DMDocumentDAO extends BaseDAO {
         DmRepository dmRepo = getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
         DmReleased dmReleased = new DmReleased();
         org.apache.commons.beanutils.BeanUtils.copyProperties(dmReleased, doc);
-        if (doc.getAlwReleaseSecdOnly().equals("T")) {
+        if (doc.getAlwReleaseSecdOnly().equals("T") && doc.getFilenameSecondary() != null && doc.getDmrsnSecondary() != 0) {
             dmReleased.setDmrsn(doc.getDmrsnSecondary());
             dmReleased.setFilename(doc.getFilenameSecondary());
         }
