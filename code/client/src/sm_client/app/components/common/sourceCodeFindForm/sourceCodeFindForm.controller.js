@@ -18,7 +18,7 @@ class SourceCodeFindFormController {
     }
 
     initialize() {
-        $('#sourceCodeQuery').find('.modal-content').resizable();
+        $('#sourceCodeQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#sourceCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#sourceCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

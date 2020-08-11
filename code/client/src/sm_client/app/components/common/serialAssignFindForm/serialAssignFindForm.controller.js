@@ -21,7 +21,7 @@ class SerialAssignFindFormController {
     }
 
     initialize () {
-        $('#serialAssignQuery').find('.modal-content').resizable();
+        $('#serialAssignQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#serialAssignQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#serialAssignQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

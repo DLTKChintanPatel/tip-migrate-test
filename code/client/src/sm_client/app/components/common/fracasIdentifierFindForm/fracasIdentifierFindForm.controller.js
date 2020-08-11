@@ -18,7 +18,7 @@ class FracasIdentifierFindFormController {
     }
 
     initialize() {
-        $('#fracasIdentifierQuery').find('.modal-content').resizable({});
+        $('#fracasIdentifierQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#fracasIdentifierQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#fracasIdentifierQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

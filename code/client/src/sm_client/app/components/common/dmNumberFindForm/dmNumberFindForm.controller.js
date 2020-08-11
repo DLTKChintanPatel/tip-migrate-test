@@ -17,7 +17,7 @@ class openDmNumberFindFormController {
     }
 
     initialize() {
-        $('#dmNumberQuery').find('.modal-content').resizable({});
+        $('#dmNumberQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#dmNumberQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#dmNumberQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

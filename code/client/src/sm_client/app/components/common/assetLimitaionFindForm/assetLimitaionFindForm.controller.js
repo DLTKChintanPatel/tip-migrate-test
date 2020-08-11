@@ -20,7 +20,7 @@ class AssetLimitaionFindFormController {
     }
 
     initialize() {
-        $('#assetLimitaionQuery').find('.modal-content').resizable({});
+        $('#assetLimitaionQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#assetLimitaionQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetLimitaionQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

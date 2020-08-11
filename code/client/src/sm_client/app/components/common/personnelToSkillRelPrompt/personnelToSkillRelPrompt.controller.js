@@ -18,7 +18,7 @@ class PersonnelToSkillRelPrompt {
     }
 
     initialize() {
-        $('#personnelToSkillRelationRelUpdatePrompt').find('.modal-content').resizable();
+        $('#personnelToSkillRelationRelUpdatePrompt').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#personnelToSkillRelationRelUpdatePrompt').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#personnelToSkillRelationRelUpdatePrompt').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

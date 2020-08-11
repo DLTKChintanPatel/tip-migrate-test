@@ -21,7 +21,7 @@ class DMCategoryFindFormController {
     }
 
     initialize() {
-        $('#dmCategoryQuery').find('.modal-content').resizable({});
+        $('#dmCategoryQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#dmCategoryQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#dmCategoryQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

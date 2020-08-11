@@ -24,7 +24,7 @@ class CaStdTextsFindFormController {
     }
 
     initialize() {
-        $('#caStdTextsQuery').find('.modal-content').resizable({});
+        $('#caStdTextsQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#caStdTextsQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#caStdTextsQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

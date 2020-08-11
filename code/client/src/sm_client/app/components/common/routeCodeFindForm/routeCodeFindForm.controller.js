@@ -22,7 +22,7 @@ class RouteCodeFindFormController {
     }
 
     initialize() {
-        $('#routeCodeQuery').find('.modal-content').resizable();
+        $('#routeCodeQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#routeCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#routeCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

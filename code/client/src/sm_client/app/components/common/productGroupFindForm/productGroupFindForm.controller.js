@@ -21,7 +21,7 @@ class ProductGroupFindFormController {
     }
 
     initialize() {
-        $('#productGroupQuery').find('.modal-content').resizable();
+        $('#productGroupQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#productGroupQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#productGroupQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

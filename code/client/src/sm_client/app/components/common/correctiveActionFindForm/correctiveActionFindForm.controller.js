@@ -32,7 +32,7 @@ class CorrectiveActionFindFormController {
     }
 
     initialize() {
-        $('#correctiveActionQuery').find('.modal-content').resizable({});
+        $('#correctiveActionQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#correctiveActionQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#correctiveActionQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

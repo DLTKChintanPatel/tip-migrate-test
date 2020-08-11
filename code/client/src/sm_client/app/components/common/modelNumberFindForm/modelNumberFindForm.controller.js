@@ -17,7 +17,7 @@ class ModelNumberFindFormController {
     }
 
     initialize() {
-        $('#modelNumberQuery').find('.modal-content').resizable({});
+        $('#modelNumberQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#modelNumberQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#modelNumberQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

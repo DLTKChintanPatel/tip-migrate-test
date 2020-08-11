@@ -21,7 +21,7 @@ class ProjectFindFormController {
     }
 
     initialize() {
-        $('#projectQuery').find('.modal-content').resizable();
+        $('#projectQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#projectQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#projectQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

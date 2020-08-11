@@ -23,7 +23,7 @@ class MachineCodeFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         childScope = this;
-        $('#machineQuery').find('.modal-content').resizable({});
+        $('#machineQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#machineQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#machineQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

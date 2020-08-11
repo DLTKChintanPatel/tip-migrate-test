@@ -17,7 +17,7 @@ class WorkShiftFindFormController {
     }
 
     initialize() {
-        $('#workShiftFind').find('.modal-content').resizable();
+        $('#workShiftFind').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#workShiftFind').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#workShiftFind').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

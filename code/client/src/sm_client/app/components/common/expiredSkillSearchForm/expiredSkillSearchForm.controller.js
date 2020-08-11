@@ -18,7 +18,7 @@ class ExpiredSkillSearchFormController {
         this.vari = this.dataService.returnLanguage();
         this.modalHeading = this.vari[0].FIND_PERSONNEL_WITH_EXPIRED_SKILL;
         currentScope = this;
-        $('#expiredSkillSearchQuery').find('.modal-content').resizable({});
+        $('#expiredSkillSearchQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#expiredSkillSearchQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#expiredSkillSearchQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

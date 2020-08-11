@@ -19,7 +19,7 @@ class CourseTemplateFindFormController {
     }
 
     initialize() {
-        $('#courseTemplateQuery').find('.modal-content').resizable({});
+        $('#courseTemplateQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#courseTemplateQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#courseTemplateQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

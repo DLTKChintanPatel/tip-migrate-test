@@ -85,7 +85,7 @@ class AssetNumberFindFormController {
     }
 
     initialize() {
-        $('#assetNumberQuery').find('.modal-content').resizable({});
+        $('#assetNumberQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#assetNumberQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetNumberQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
