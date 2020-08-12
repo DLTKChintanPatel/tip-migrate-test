@@ -1,4 +1,4 @@
-// LINT_TAG 1A6436F06DFDAEAB57C5E28F5751AF915C4000C9733CBE3B81E78CC8AD56AE37
+// LINT_TAG 85E57B3DE1F286601B7356639EFC0A13514F411D6988231C04362968ECF2C8BD
 package com.tiptech.tipqaservices.service;
 
 
@@ -356,7 +356,7 @@ public class ComplaintHandlingReportService {
                             }
                         } else {
                             //TODO
-                            throw new IOException("No write permission");
+                            throw new IOException("No write permission: " + insideFolder.getAbsolutePath());
                         }
                     }
                 }
