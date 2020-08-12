@@ -15,12 +15,12 @@
             <div class="col-sm-3">
                 <div class="row">
                     <div ng-hide="vm.domain.workInstructions.queryType == 'routing'" class="col-sm-12  has-feedback">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
+                        <label >{{vm.vari[0].WORK_ORDER}}</label>
                         <button class="btn btn-md" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">
                             {{vm.vari[0].HEADER}}
                         </button>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" ng-disabled="true" list="workOrderMRUList" ng-model="vm.domain.workInstructions.header.workOrder" capitalize="true" name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input" ng-disabled="true" list="workOrderMRUList" ng-model="vm.domain.workInstructions.header.workOrder" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].WORK_ORDER, 'Work_Order', vm)"/>
                             <!-- <datalist id="workOrderMRUList">
                                 <option ng-repeat="workOrderMRUData in vm.workOrderMRUValues" value="{{workOrderMRUData}}"></option>
                             </datalist>
@@ -30,12 +30,12 @@
                         </div>
                     </div>
                     <div ng-hide="vm.domain.workInstructions.queryType != 'routing'" class="col-sm-12  has-feedback">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Route_Code', vm)" >{{vm.vari[0].ROUTE_CODE}}</label>
+                        <label >{{vm.vari[0].ROUTE_CODE}}</label>
                         <button class="btn btn-md" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">
                             {{vm.vari[0].HEADER}}
                         </button>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType != 'routing'" list="routeCodeMRUList" ng-model="vm.domain.workInstructions.header.routeCode" capitalize="true" name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType != 'routing'" list="routeCodeMRUList" ng-model="vm.domain.workInstructions.header.routeCode" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ROUTE_CODE, 'Route_Code', vm)"/>
                             <datalist id="routeCodeMRUList">
                                 <option ng-repeat="routeCodeMRUData in vm.routeCodeMRUValues" value="{{routeCodeMRUData}}"></option>
                             </datalist>
@@ -52,9 +52,9 @@
                         </span>
                     </div>
                     <div ng-if="vm.displayDetail" class="col-sm-12  has-feedback">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
+                        <label >{{vm.vari[0].PART_NUMBER}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType != 'routing'" list="partNumberMRUList" ng-model="vm.domain.workInstructions.header.partNumber" capitalize="true" name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input" ng-disabled="vm.domain.workInstructions.queryType != 'routing'" list="partNumberMRUList" ng-model="vm.domain.workInstructions.header.partNumber" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)"/>
                             <datalist id="partNumberMRUList">
                                 <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                             </datalist>
@@ -104,9 +104,9 @@
                 </div>
                 <div ng-hide="vm.domain.workInstructions.queryType != 'routing'" class="row" style="margin-top: 10px; margin-bottom: 10px;">
                     <div class="col-sm-4">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Routing_Number', vm)" >{{vm.vari[0].ROUTING_NUMBER}}</label>
+                        <label >{{vm.vari[0].ROUTING_NUMBER}}</label>
                         <div>
-                            <input type="text" validate-number class="form-control input" id="routingNumber"  ng-disabled="vm.domain.workInstructions.queryType != 'routing'" ng-model="vm.domain.workInstructions.header.routingNumber" />
+                            <input type="text" validate-number class="form-control input" id="routingNumber"  ng-disabled="vm.domain.workInstructions.queryType != 'routing'" ng-model="vm.domain.workInstructions.header.routingNumber" ng-focus="vm.helpModaListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', vm)"/>
                         </div>
                     </div>
                 </div>
@@ -246,40 +246,40 @@
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Serial_Number_Global', vm)" >{{vm.vari[0].SERIAL_NUMBER}}</label>
-                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.serialNumber" ng-readonly="true"/>
+                                    <label >{{vm.vari[0].SERIAL_NUMBER}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.serialNumber" ng-readonly="true" ng-focus="vm.helpModaListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', vm)"/>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
-                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.partNumber" ng-readonly="true"/>
+                                    <label >{{vm.vari[0].PART_NUMBER}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.partNumber" ng-readonly="true" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)"/>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Revision', vm)" >{{vm.vari[0].PART_REVISION}}</label>
-                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.partRevision" ng-readonly="true"/>
+                                    <label >{{vm.vari[0].PART_REVISION}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.partRevision" ng-readonly="true" ng-focus="vm.helpModaListener(vm.vari[0].PART_REVISION, 'Part_Revision', vm)"/>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
-                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.workOrder" ng-readonly="true"/>
+                                    <label >{{vm.vari[0].WORK_ORDER}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.workOrder" ng-readonly="true" ng-focus="vm.helpModaListener(vm.vari[0].WORK_ORDER, 'Work_Order', vm)"/>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Center', vm)" >{{vm.vari[0].WORK_CENTER}}</label>
-                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.workCenter" ng-readonly="true"/>
+                                    <label >{{vm.vari[0].WORK_CENTER}}</label>
+                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.workCenter" ng-readonly="true" ng-focus="vm.helpModaListener(vm.vari[0].WORK_CENTER, 'Work_Center', vm)"/>
                                 </div>
                             </div>
                         </div>

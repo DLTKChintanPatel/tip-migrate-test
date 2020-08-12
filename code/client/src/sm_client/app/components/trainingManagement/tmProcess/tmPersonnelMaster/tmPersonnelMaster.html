@@ -25,18 +25,18 @@
     </div>
     <div class="row">
         <div class="col-md-3 col-sm-10">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PERSONNEL_ID}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Personnel_ID', vm)" >{{vm.vari[0].PERSONNEL_ID}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PERSONNEL_ID}}" >{{vm.vari[0].PERSONNEL_ID}}</label>
             <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentSelectedRecord.personnelId"
-                readonly name="none" autocomplete="off">
+                readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PERSONNEL_ID, 'Personnel_ID', vm)">
         </div>
         <div class="col-md-6 col-sm-12">
             <input type="text" maxlength="60" style="margin-top: 19px;" class="form-control" ng-model="vm.domain.currentSelectedRecord.pisn"
                 readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-3 col-sm-12">
-            <label class="wrap-lablel" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label class="wrap-lablel" >{{vm.vari[0].BUSINESS_UNIT}}</label>
             <input type="text" maxlength="3" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit"
-                readonly name="none" autocomplete="off">
+                readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)">
         </div>
     </div>
     <div id="print-view-container">
@@ -121,7 +121,7 @@
                 </div>
                 <div class="row margin-btn-rows" ng-if="vm.commentSectionShow">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{ vm.vari[0].COMMENTS }}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', vm)" >{{ vm.vari[0].COMMENTS }}</label>
                         <div id="commentAuditContainer" dx-html-editor="vm.getEditorConfig()"></div>
                     </div>
                 </div>

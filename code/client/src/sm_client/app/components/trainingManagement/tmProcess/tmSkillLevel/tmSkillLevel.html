@@ -3,18 +3,18 @@
         <div class="col-md-7 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skill_Level', vm)" >{{ vm.vari[0].SKILL_LEVEL}}</label>
+                    <label >{{ vm.vari[0].SKILL_LEVEL}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 ">
-                    <input type="text" ng-model="vm.domain.selectedListRow.skillLevel" class="form-control" ng-disabled="true" name="none" autocomplete="off">
+                    <input type="text" ng-model="vm.domain.selectedListRow.skillLevel" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', vm)">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{ vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label >{{ vm.vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 ">
-                    <input type="text" ng-model="vm.domain.selectedListRow.businessUnit" class="form-control" ng-disabled="true" name="none" autocomplete="off">
+                    <input type="text" ng-model="vm.domain.selectedListRow.businessUnit" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)">
                 </div>
             </div>
         </div>

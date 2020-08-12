@@ -161,25 +161,25 @@
                         </div>
                         <div class="row">
                             <div class="pull-left">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Certificate_Required', vm)" >{{vm.vari[0].CERTIFICATE_REQUIRED}}</label>
+                                <label >{{vm.vari[0].CERTIFICATE_REQUIRED}}</label>
                                 <!-- <div id="certificateReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.certificateReq"></div> -->
-                                    <input type="checkbox" ng-model="vm.record.certificateReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
+                                    <input type="checkbox" ng-model="vm.record.certificateReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModaListener(vm.vari[0].CERTIFICATE_REQUIRED, 'Certificate_Required', vm)">
                             </div>
                         </div>
                         <div class="row">
                             <div class="pull-left">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Grade_Required', vm)" >{{vm.vari[0].GRADE_REQUIRED}}</label>
+                                <label >{{vm.vari[0].GRADE_REQUIRED}}</label>
                                 <!-- <div id="gradeReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.gradeReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.gradeReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
+                                <input type="checkbox" ng-model="vm.record.gradeReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModaListener(vm.vari[0].GRADE_REQUIRED, 'Grade_Required', vm)">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-3 col-sm-6">
                                 <div class="equal-margin">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GRADE_PARAMETERS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Grade_Parameters', vm)" >{{vm.vari[0].GRADE_PARAMETERS}}</label>
-                                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.gradeParams" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GRADE_PARAMETERS}}" >{{vm.vari[0].GRADE_PARAMETERS}}</label>
+                                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.gradeParams" ng-disabled ="vm.isScreenReadOnly()" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].GRADE_PARAMETERS, 'Grade_Parameters', vm)">
                                 </div>
                             </div>
                         </div>
@@ -187,10 +187,10 @@
                     <fieldset class="scheduler-border">
                         <div class="row">
                             <div class="pull-left">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Refresher_Course_Only', vm)" >{{vm.vari[0].REFRESHER_COURSE_ONLY}}</label>
+                                <label >{{vm.vari[0].REFRESHER_COURSE_ONLY}}</label>
                                 <!-- <div id="refresherCourseOnlyChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.refresherCourseOnly"></div> -->
-                                <input type="checkbox" ng-model="vm.record.refresherCourseOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
+                                <input type="checkbox" ng-model="vm.record.refresherCourseOnly" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModaListener(vm.vari[0].REFRESHER_COURSE_ONLY, 'Refresher_Course_Only', vm)">
                             </div>
                         </div>
                     </fieldset>
@@ -208,14 +208,14 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CLASS_BUDGET_COSTS }}">{{vm.vari[0].CLASS_BUDGET_COSTS}}</legend>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUDGET}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Class_Budget_Costs_GB', vm)" >{{vm.vari[0].BUDGET}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUDGET}}" ng-focus="vm.helpModaListener(vm.vari[0].BUDGET, 'Class_Budget_Costs_GB', vm)" >{{vm.vari[0].BUDGET}}</label>
                                 <input type="text" validate-number  class="form-control" ng-model="vm.record.courseBudget"
                                     ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Class_Budget_Costs_GB', vm)" >{{vm.vari[0].BUDGET_APPROVED}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].BUDGET_APPROVED, 'Class_Budget_Costs_GB', vm)" >{{vm.vari[0].BUDGET_APPROVED}}</label>
                                 <!-- <div id="budgetApprovedChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.budgetApproved"></div> -->
                                 <input type="checkbox" ng-model="vm.record.budgetApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
@@ -223,7 +223,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACTUAL_COST}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Class_Budget_Costs_GB', vm)" >{{vm.vari[0].ACTUAL_COST}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACTUAL_COST}}" ng-focus="vm.helpModaListener(vm.vari[0].ACTUAL_COST, 'Class_Budget_Costs_GB', vm)" >{{vm.vari[0].ACTUAL_COST}}</label>
                                 <input type="text" validate-number  class="form-control" ng-model="vm.record.actualCost"
                                     ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
                             </div>
@@ -235,29 +235,29 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SURVEY }}">{{vm.vari[0].SURVEY}}</legend>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Survey_Required', vm)" >{{vm.vari[0].SURVEY_REQUIRED}}</label>
+                                <label >{{vm.vari[0].SURVEY_REQUIRED}}</label>
                                 <!-- <div id="surveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.surveyReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.surveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
+                                <input type="checkbox" ng-model="vm.record.surveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModaListener(vm.vari[0].SURVEY_REQUIRED, 'Survey_Required', vm)">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Follow_Up_Survey_Req', vm)" >{{vm.vari[0].FOLLOW_UP_SURVEY_REQ }}</label>
+                                <label >{{vm.vari[0].FOLLOW_UP_SURVEY_REQ }}</label>
                                 <!-- <div id="followupSurveyReqChkBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}"
                                     ng-model="vm.record.followupSurveyReq"></div> -->
-                                <input type="checkbox" ng-model="vm.record.followupSurveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled="vm.record.surveyReq != 'T' || vm.isScreenReadOnly()" >
+                                <input type="checkbox" ng-model="vm.record.followupSurveyReq" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valChanged()" ng-disabled="vm.record.surveyReq != 'T' || vm.isScreenReadOnly()" ng-focus="vm.helpModaListener(vm.vari[0].FOLLOW_UP_SURVEY_REQ, 'Follow_Up_Survey_Req', vm)">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-10 col-sm-10">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FOLLOWUP_FREQUENCY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Follow_Up_Frequency', vm)" >{{vm.vari[0].FOLLOWUP_FREQUENCY}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FOLLOWUP_FREQUENCY}}" >{{vm.vari[0].FOLLOWUP_FREQUENCY}}</label>
                                 <!-- <input type="text" maxlength="30" class="form-control" ng-model="vm.record.surveyFreq" readonly> -->
                                 <select class="form-control" 
                                     ng-model="vm.record.surveyFreq" 
                                     ng-change="vm.valChanged()"
                                     ng-options="x for x in vm.domain.followUpFrequencyList"
-                                    ng-disabled="vm.record.surveyReq != 'T' || vm.record.followupSurveyReq != 'T' || vm.isScreenReadOnly()">
+                                    ng-disabled="vm.record.surveyReq != 'T' || vm.record.followupSurveyReq != 'T' || vm.isScreenReadOnly()" ng-focus="vm.helpModaListener(vm.vari[0].FOLLOWUP_FREQUENCY, 'Follow_Up_Frequency', vm)">
                                     <option value="" ></option>
                                 </select>
                             </div>
@@ -269,28 +269,28 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION }}">{{vm.vari[0].REVISION}}</legend>
                         <div class="row">
                             <div class="col-md-5 col-sm-5">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label>
-                                <input type="text" maxlength="30" class="form-control" ng-model="vm.record.revision" readonly name="none" autocomplete="off">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}" >{{vm.vari[0].REVISION}}</label>
+                                <input type="text" maxlength="30" class="form-control" ng-model="vm.record.revision" readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-5 col-sm-5">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
-                                <input type="date" maxlength="30" class="form-control" ng-model="vm.record.dateModified" readonly>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" >{{vm.vari[0].DATE_REVISED}}</label>
+                                <input type="date" maxlength="30" class="form-control" ng-model="vm.record.dateModified" readonly ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-5 col-sm-5">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
-                                <input type="text" maxlength="8" class="form-control" ng-model="vm.record.whoModified" readonly name="none" autocomplete="off">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" >{{vm.vari[0].REVISED_BY}}</label>
+                                <input type="text" maxlength="8" class="form-control" ng-model="vm.record.whoModified" readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)">
                             </div>
                         </div>
                     </fieldset>
                 </div>
                 <div class="row">
                     <div class="col-md-3 col-sm-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Completed', vm)" >{{vm.vari[0].DATE_COMPLETED}}</label>
-                        <input type="date" class="form-control" ng-model="vm.record.dateCompleted" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}" >{{vm.vari[0].DATE_COMPLETED}}</label>
+                        <input type="date" class="form-control" ng-model="vm.record.dateCompleted" ng-change="vm.valChanged()" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModaListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', vm)">
                     </div>
                     <div class="pull-left" style="margin-top: 19px;">
                         <label>{{vm.vari[0].UPDATE_PERSONNEL_TO_SKILL_REL}}</label>
