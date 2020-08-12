@@ -624,7 +624,7 @@ public class NotificationTemplateService {
                     nameByLogin.put(toId, fullName);
                     if (escalation && !updateCCForEscalation(session, ccLogins,
                             ncTaskPlanAssignTo == null ? ncRecord.getNcWhoResp() : ncTaskPlanAssignTo, toId,
-                            ncRecord.getBusinessUnit(), emailByLogin, nameByLogin, 0, MODULE_NAME.NC)) {
+                            ncRecord.getBusinessUnit(), emailByLogin, nameByLogin, 0, null, MODULE_NAME.NC)) {
                         return true;
                     }
                 }
@@ -1010,7 +1010,7 @@ public class NotificationTemplateService {
                     nameByLogin.put(toId, fullName);
 
                     if (escalation && !updateCCForEscalation(session, ccLogins, dmRecord.getWhoResp(), toId,
-                            dmRecord.getBusinessUnit(), emailByLogin, nameByLogin, 0, MODULE_NAME.DM)) {
+                            dmRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.DM)) {
                         return true;
                     }
                 }
@@ -1179,7 +1179,7 @@ public class NotificationTemplateService {
                     nameByLogin.put(toId, fullName);
 
                     if (escalation && !updateCCForEscalation(session, ccLogins, !taskAssignee ? caRecord.getCaWhoResp() : taskAssignedTo, toId,
-                            caRecord.getBusinessUnit(), emailByLogin, nameByLogin, 0, MODULE_NAME.CA)) {
+                            caRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.CA)) {
                         return true;
                     }
                 }
@@ -1404,7 +1404,7 @@ public class NotificationTemplateService {
     // the escalation chain
     public boolean updateCCForEscalation(org.hibernate.Session session, Set<String> ccLogins, String currentLogin,
                                       String uptoLogin, String businessUnit, Map<String, String> emailByLogin,
-                                      Map<String, String> nameByLogin, long level, MODULE_NAME moduleName) {
+                                      Map<String, String> nameByLogin, Boolean sendCC, long level, MODULE_NAME moduleName) throws Exception {
         GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(businessUnit);
         long escLevelLimit = !isNull(gBusinessUnit.getEscLevelLimit()) ? gBusinessUnit.getEscLevelLimit() : 0L;
         AcIds acIds;
@@ -1429,7 +1429,23 @@ public class NotificationTemplateService {
                 return (escLevelLimit < 1 || level < escLevelLimit);
             }
         }
-        ccLogins.add(currentLogin);
+        if(sendCC == null) {
+            AgentInfoDTO agentInfoEscalation = interfaceDAO.getAgentInfo(session, businessUnit, "CRONS", "ESCALATION", "CRONS");
+            TEscalationOptions escalationOptions = new TEscalationOptions();
+            if (agentInfoEscalation != null && agentInfoEscalation.getAgentOptions() != null && agentInfoEscalation.getAgentOptions().tEscalationOptions != null) {
+                escalationOptions = agentInfoEscalation.getAgentOptions().tEscalationOptions;
+            }
+            if(agentInfoEscalation != null && "false".equals(escalationOptions.sendCC)){
+                sendCC = false;
+            } else {
+                sendCC = true;
+            }
+        }
+
+        if(!sendCC){
+            return (escLevelLimit < 1 || level < escLevelLimit);
+        }
+		ccLogins.add(currentLogin);
         if (session != null) {
             acIds = businessUnitDAO.getAcIds(session, currentLogin);
         } else {
@@ -1448,7 +1464,7 @@ public class NotificationTemplateService {
         }
         if (acIdsBum != null && !StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
             return updateCCForEscalation(session, ccLogins, acIdsBum.getSupervisor(), uptoLogin, businessUnit, emailByLogin,
-                    nameByLogin, level + 1, moduleName);
+                    nameByLogin, sendCC, level + 1, moduleName);
         } else {
             if(escLevelLimit > 0 && level == escLevelLimit) {
                 if (!TipUtils.isApprovalGroup(gBusinessUnit.getEscLimitExcContact())) {
@@ -2097,7 +2113,7 @@ public class NotificationTemplateService {
                     nameByLogin.put(toId, fullName);
 
                     if (escalation && !updateCCForEscalation(session, ccLogins, chRecord.getChWhoResp(), toId,
-                            chRecord.getBusinessUnit(), emailByLogin, nameByLogin, 0, MODULE_NAME.CH)) {
+                            chRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.CH)) {
                         return true;
                     }
                 }
@@ -2603,7 +2619,7 @@ public class NotificationTemplateService {
                         String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
                         nameByLogin.put(toId, fullName);
                         if (escalation && !updateCCForEscalation(session, ccLogins, amRecord.getAssignedTo(), toId,
-                                amRecord.getBusinessUnit(), emailByLogin, nameByLogin, 0, MODULE_NAME.AM)) {
+                                amRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.AM)) {
                             return true;
                         }
                     }
@@ -2876,7 +2892,7 @@ public class NotificationTemplateService {
                 String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
                 nameByLogin.put(toId, fullName);
                 if (escalation && !updateCCForEscalation(session, ccLogins, record.getStatusCodeLogin(), toId,
-                        record.getBusinessUnit(), emailByLogin, nameByLogin, 0, MODULE_NAME.GT)) {
+                        record.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.GT)) {
                     return true;
                 }
             }
