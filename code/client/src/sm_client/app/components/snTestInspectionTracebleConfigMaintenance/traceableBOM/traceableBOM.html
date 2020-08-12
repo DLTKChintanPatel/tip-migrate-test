@@ -6,21 +6,21 @@
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <button class="btn" title="Beginning" 
-                    ng-disabled="!vm.domain.traceableBOMUpperListGridData.length || vm.domain.currentRecordIndex === 0 || vm.domain.lowerRelDataEdited" 
+                    ng-disabled="!vm.domain.traceableBOMUpperListGridData.length || 1 > vm.domain.currentRecordIndex || vm.domain.lowerRelDataEdited" 
                     ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
                 <button class="btn" title="Back" 
-                    ng-disabled="!vm.domain.traceableBOMUpperListGridData.length || vm.domain.currentRecordIndex === 0 || vm.domain.lowerRelDataEdited" 
+                    ng-disabled="!vm.domain.traceableBOMUpperListGridData.length || 1 > vm.domain.currentRecordIndex || vm.domain.lowerRelDataEdited" 
                     ng-click="vm.prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
                 <button class="btn" title="Forward" 
-                    ng-disabled="!vm.domain.traceableBOMUpperListGridData.length || vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperListGridData.length - 1 || vm.domain.lowerRelDataEdited" 
+                    ng-disabled="!vm.domain.traceableBOMUpperListGridData.length || vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperGridResults.length - 1 || vm.domain.lowerRelDataEdited" 
                     ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
                 <button class="btn" title="End" 
-                    ng-disabled="!vm.domain.traceableBOMUpperListGridData.length || vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperListGridData.length - 1 || vm.domain.lowerRelDataEdited" 
+                    ng-disabled="!vm.domain.traceableBOMUpperListGridData.length || vm.domain.currentRecordIndex === vm.domain.traceableBOMUpperGridResults.length - 1 || vm.domain.lowerRelDataEdited" 
                     ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>

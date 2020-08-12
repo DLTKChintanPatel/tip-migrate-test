@@ -44,7 +44,7 @@ class ComplaintFindFormController {
     }
 
     initialize() {
-        $('#complaintFindFormQuery').find('.modal-content').resizable({});
+        $('#complaintFindFormQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#complaintFindFormQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#complaintFindFormQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

@@ -54,7 +54,7 @@ class DataSegmentFindFormController {
     }
 
     setup() {
-        $('#dataSegmentQuery').find('.modal-content').resizable({});
+        $('#dataSegmentQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#dataSegmentQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#dataSegmentQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

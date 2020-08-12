@@ -21,7 +21,7 @@ class CauseCodeFindFormController {
     }
 
     initialize() {
-        $('#causeCodeQuery').find('.modal-content').resizable({});
+        $('#causeCodeQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#causeCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#causeCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

@@ -23,7 +23,7 @@ class AlternatePartFindFormController {
         this.$compile = $compile;
         ffo = this;
 
-        $('#alternatePartQuery').find('.modal-content').resizable({});
+        $('#alternatePartQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#alternatePartQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#alternatePartQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

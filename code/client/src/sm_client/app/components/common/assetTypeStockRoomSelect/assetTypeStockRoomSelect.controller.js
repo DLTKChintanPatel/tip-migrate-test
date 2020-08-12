@@ -26,7 +26,7 @@ class AssetTypeStockRoomSelectController {
     }
 
     initialize() {
-        $('#assetTypeStockRoomSelect').find('.modal-content').resizable({});
+        $('#assetTypeStockRoomSelect').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#assetTypeStockRoomSelect').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetTypeStockRoomSelect').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

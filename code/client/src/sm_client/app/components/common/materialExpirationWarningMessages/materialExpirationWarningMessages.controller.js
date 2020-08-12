@@ -18,7 +18,7 @@ class MaterialExpirationWarningMessagesController {
     }
 
     initialize() {
-        $('#materialExpirationWarningMessagesId').find('.modal-content').resizable({});
+        $('#materialExpirationWarningMessagesId').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#materialExpirationWarningMessagesId').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#materialExpirationWarningMessagesId').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

@@ -194,14 +194,15 @@ class dmReleaseController extends dmProcessController {
     setDocumentAsPerDmSetUp() {
         this.domain.dmData.dmRecord.dateModified = this.dateToFrmtDate(this.domain.dmData.dmRecord.dateModified);
         this.domain.dmData.dmRecord.docReviewDate = this.frmtDateToDate(this.domain.dmData.dmRecord.docReviewDate);
-        if (this.domain.dmTypeInDM) {
-            if (this.domain.dmTypeInDM.forcePriorRevSuperseded === "T") {
+        if (this.domain.dmData.dmType) {
+            if (this.domain.dmData.dmType.forcePriorRevSuperseded === "T") {
                 this.domain.dmData.dmRecord.revSupersedesPreRev = 'T';
             }
 
-            if (this.domain.dmTypeInDM.alwReleaseSecdOnly === "T") {
-                this.domain.dmData.dmRecord.alwReleaseSecdOnly = 'T';
-            }
+            // if (this.domain.dmData.dmType.alwReleaseSecdOnly === "T") {
+            //     this.domain.dmData.dmRecord.alwReleaseSecdOnly = 'T';
+            // }
+
         }
     }
 

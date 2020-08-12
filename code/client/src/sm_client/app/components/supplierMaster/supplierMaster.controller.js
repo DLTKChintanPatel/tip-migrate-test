@@ -1,4 +1,4 @@
-// LINT_TAG 7954BCC8E5A3B12541583621AD7C1CADD4C353DD9A8B5428C519A51088E1F515
+// LINT_TAG 58DBED83748169ED484337934D5D448B2643F4705BC1D955DBABE6C2B68A094E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -98,8 +98,8 @@ class SupplierMasterController extends ComponentController {
         if ( this.currentSupplier === undefined) {
             return 0;
         }
-        this.suppliers = this.domain.getSupplierList();
-        return this.domain.supplierList.indexOf(this.currentSupplier);
+        // this.suppliers = this.domain.getSupplierList();
+        return this.domain.currentGridResults.indexOf(this.currentSupplier);
     }
 
     selectSupplierByIndex(index) {

@@ -1,7 +1,7 @@
-// LINT_TAG EB07D2D14BBB70DDCAC3C0167F7614DC8A620370432341A08FA789BC6FEBD551
+// LINT_TAG 69300013CB27A7E3F79BC2E278876E3B4CF9A2159E7F4A131F844E16234E1E21
 'use strict';
 import $log from 'hlog';
-import AssetStatusController from '../assetStatus.controller'
+import AssetStatusController from '../assetStatus.controller';
 /*import { timingSafeEqual } from 'crypto';*/
 
 class AssetStatusQueryController extends AssetStatusController {
@@ -17,26 +17,26 @@ class AssetStatusQueryController extends AssetStatusController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-    } 
-    clearQuery(){
+    }
+    clearQuery () {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData () {
         $log.info( 'queryData' );
         let params = {
-            gtStatusCode: this.domain.queryData.gtStatusCode,
-            statusDesc: this.domain.queryData.statusDesc,
-            preventModUsage : this.convertCheckbox(this.domain.queryData.preventModUsage),
-            businessUnit: this.userData.businessUnit,
-            preventTransChkOut : this.convertCheckbox(this.domain.queryData.preventTransChkOut),
-            recalcCalDueChkOutEmp : this.convertCheckbox(this.domain.queryData.recalcCalDueChkOutEmp),
-            recalcCalDueChkOutSup : this.convertCheckbox(this.domain.queryData.recalcCalDueChkOutSup),
-            recalcCalDueTransOut : this.convertCheckbox(this.domain.queryData.recalcCalDueTransOut),
-            status: this.domain.active == true ? "A" : "I",
-            preventToolsFromReport : this.convertCheckbox(this.domain.queryData.preventToolsFromReport),
-            isNew : this.domain.isNew
+            "gtStatusCode":           this.domain.queryData.gtStatusCode,
+            "statusDesc":             this.domain.queryData.statusDesc,
+            "preventModUsage":        this.convertCheckbox(this.domain.queryData.preventModUsage),
+            "businessUnit":           this.userData.businessUnit,
+            "preventTransChkOut":     this.convertCheckbox(this.domain.queryData.preventTransChkOut),
+            "recalcCalDueChkOutEmp":  this.convertCheckbox(this.domain.queryData.recalcCalDueChkOutEmp),
+            "recalcCalDueChkOutSup":  this.convertCheckbox(this.domain.queryData.recalcCalDueChkOutSup),
+            "recalcCalDueTransOut":   this.convertCheckbox(this.domain.queryData.recalcCalDueTransOut),
+            "status":                 this.domain.active == true ? "A" : "I",
+            "preventToolsFromReport": this.convertCheckbox(this.domain.queryData.preventToolsFromReport),
+            "isNew":                  this.domain.isNew
 
         };
         this.listAssetStatus( params )
@@ -47,6 +47,9 @@ class AssetStatusQueryController extends AssetStatusController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.originalGridData = data.gtAssetStatusQueryScreen;
+                    for (let item of this.domain.originalGridData) {
+                        item.dateRevised = this.frmtDateToDate(item.dateRevised);
+                    }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

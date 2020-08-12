@@ -17,7 +17,7 @@ class PersonnelTypeFindFormController {
     }
 
     initialize() {
-        $('#personnelTypeQueryModal').find('.modal-content').resizable();
+        $('#personnelTypeQueryModal').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#personnelTypeQueryModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#personnelTypeQueryModal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

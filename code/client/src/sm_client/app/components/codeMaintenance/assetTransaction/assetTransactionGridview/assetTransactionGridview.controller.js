@@ -1,4 +1,4 @@
-// LINT_TAG D36419D4DE71E52EF13F10BF6AF26BC9B97B7AE8269052A8E520FCEFE38EB2E2
+// LINT_TAG 142623347943388BAA14E225E3E019197C029CAAE52E3147D16A1DDA438148A9
 'use strict';
 import $log from 'hlog';
 import AssetTransactionController from '../assetTransaction.controller';
@@ -44,9 +44,11 @@ class AssetTransactionGridViewController extends AssetTransactionController {
 
         $scope.$on('RECORD_CHANGED', function () {
             self.updateGridRow();
+            $scope.$apply();
         });
         $scope.$on('DELETE_DATA', function () {
             self.updateGridRow();
+            $scope.$apply();
         });
 
         $scope.$on('SEND_QB_PREP', function (event, arg) {
@@ -81,10 +83,6 @@ class AssetTransactionGridViewController extends AssetTransactionController {
                 let sortOptions = e.component.getDataSource() ? e.component.getDataSource().sort() : null;
                 if (keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes(0);
-                    self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.currentRecordIndex);
                     self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
                 }
 
@@ -95,8 +93,10 @@ class AssetTransactionGridViewController extends AssetTransactionController {
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {
                         self.domain.currentGridResults = items;
-                        self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
+                        self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
                     });
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
                 }
             }
         };
