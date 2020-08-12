@@ -10239,6 +10239,7 @@ CH_LETTER_REPORT = CH Letter Report
 CH_LISTING_REPORT = CH Listing Report
 CH_TO_CA_RELATION_REPORT = CH to CA Relation Report
 CH_TO_NC_RELATION_REPORT = CH to NC Relation Report
+CH_PARETO_REPORT = CH Pareto Report
 APPLY_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_WARN_MESSAGE = You are about to update Personnel to Skill Relation Records, for all Attendees who were Present for this class and have records that satisfy the Testing Requirements. Click Yes, to continue. Click No to Cancel and be returned to the screen.
 FOLLOWING_PERSONNEL_IDS_NOT_UPDATED = The following Personnel ID records were not updated, due to set up and/or failing to meet Testing requirements: %1%
 SYSTEM_UPDATED_FROM_CLASS_SCHEDULING_SCREEN = System updated from Class Scheduling screen.
