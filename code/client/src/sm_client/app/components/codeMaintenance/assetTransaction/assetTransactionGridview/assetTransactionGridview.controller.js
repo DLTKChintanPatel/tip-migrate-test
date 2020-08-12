@@ -1,4 +1,4 @@
-// LINT_TAG 142623347943388BAA14E225E3E019197C029CAAE52E3147D16A1DDA438148A9
+// LINT_TAG DB908C6FFBC421CE05477DC37E785EC217285B0C310A86428B42B5FFF4749695
 'use strict';
 import $log from 'hlog';
 import AssetTransactionController from '../assetTransaction.controller';
@@ -44,11 +44,9 @@ class AssetTransactionGridViewController extends AssetTransactionController {
 
         $scope.$on('RECORD_CHANGED', function () {
             self.updateGridRow();
-            $scope.$apply();
         });
         $scope.$on('DELETE_DATA', function () {
             self.updateGridRow();
-            $scope.$apply();
         });
 
         $scope.$on('SEND_QB_PREP', function (event, arg) {
@@ -137,6 +135,13 @@ class AssetTransactionGridViewController extends AssetTransactionController {
                     angular.element('#warningAssetTransList').modal('show');
                 } else {
                     this.domain.originalGridData = data.records;
+                    for (let item of this.domain.originalGridData) {
+                        item.outDate = this.frmtDateToDate(item.outDate);
+                        item.inDate = this.frmtDateToDate(item.inDate);
+                        item.dueDate = this.frmtDateToDate(item.dueDate);
+                        item.contractAuthDate = this.frmtDateToDate(item.contractAuthDate);
+                        item.contractDate = this.frmtDateToDate(item.contractDate);
+                    }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.routingListGridData = this.domain.originalGridData;
