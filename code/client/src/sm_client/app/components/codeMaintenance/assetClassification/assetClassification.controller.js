@@ -1,4 +1,4 @@
-// LINT_TAG 573ED49A7E79E37AB30D914DF61739FA330CDEFD91BAEE571B0B20AB97F7654
+// LINT_TAG CFEA7A8E9C28AC5D22FE2F446D1E43A4C4252EFA74158ED5023B7BB318546007
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -69,16 +69,11 @@ class AssetClassificationController extends CodeMaintenanceController {
                         this.domain.currentGridResults.push(data);
                         this.domain.currentRecordIndex = (this.domain.currentGridResults.length - 1);
                         this.domain.currentSelectedRecord = data;
-                    } else {
-                        // this.domain.originalGridData[this.domain.currentRecordIndex].toolClass   = data.toolClass;
-                        // this.domain.originalGridData[this.domain.currentRecordIndex].toolClassDesc   = data.toolClassDesc;
-                        // this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy   = data.revisedBy;
-                        // this.domain.originalGridData[this.domain.currentRecordIndex].dateRevised   = data.dateRevised;
                     }
                     this.domain.currentSelectedRecord.toolClass = data.toolClass;
                     this.domain.currentSelectedRecord.toolClassDesc = data.toolClassDesc;
                     this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
-                    this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
+                    this.domain.currentSelectedRecord.dateRevised = this.frmtDateToDate(data.dateRevised);
                     //this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');

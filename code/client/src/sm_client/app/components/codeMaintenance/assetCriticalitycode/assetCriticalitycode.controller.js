@@ -1,4 +1,4 @@
-// LINT_TAG 875AA8BAEA0285F68C3BE25370F470973A710EA29AB49896996806CB1F66E8DF
+// LINT_TAG 85911F2D43450BB266D6A3D757340C85A243D61117E701410CE844CCD9E8368
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -71,14 +71,10 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
                         this.domain.currentSelectedRecord = data;
                     } else {
                         this.domain.currentSelectedRecord.toolCriticalityDesc = data.toolCriticalityDesc;
-                        // this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
-                        // this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
                     }
-                    // this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                    // this.domain.currentSelectedRecord.toolCriticalityCode = data.toolCriticalityCode;
-                    // this.domain.currentSelectedRecord.toolCriticalityDesc = data.toolCriticalityDesc;
+
                     this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
-                    this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
+                    this.domain.currentSelectedRecord.dateRevised = this.frmtDateToDate(data.dateRevised);
 
                     this.domain.currentSelectedRecord.isDefault = data.isDefault == "T" ? "T" : "F";
                     //this.domain.currentSelectedRecord.isDefault = data.isDefault;

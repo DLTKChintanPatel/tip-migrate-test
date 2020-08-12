@@ -1,4 +1,4 @@
-// LINT_TAG C4E1E2CE6217EFD8B0978EC9A2B89BB8C8B05CB4A4BFB537D126705B08D639AA
+// LINT_TAG 1381037AC6A0E9A489A9579A319802AF33133F9809DE850859941606D4038E2B
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -73,6 +73,27 @@ class GTMasterController extends CodeMaintenanceController {
     triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
+
+    // formatDates (data) {
+    //     for (let item of data) {
+    //         item.dateModified = self.dateToFrmtDate(item.dateModified);
+    //         item.lastActivityDate = self.dateToFrmtDate(item.lastActivityDate);
+    //         item.lastCalDate = self.dateToFrmtDate(item.lastCalDate);
+    //         item.calDueDate = self.dateToFrmtDate(item.calDueDate);
+    //         item.purchaseDate  = self.dateToFrmtDate(item.purchaseDate);
+    //         item.contractAuthDate = self.dateToFrmtDate(item.contractAuthDate);
+    //         item.contractPostDate = self.dateToFrmtDate(item.contractPostDate);
+    //         item.invDate = self.dateToFrmtDate(item.invDate);
+    //         item.invRefDocDate = self.dateToFrmtDate(item.invRefDocDate);
+    //         item.invPostDate = self.dateToFrmtDate(item.invPostDate);
+    //         item.dateService = self.dateToFrmtDate(item.dateService);
+    //         item.dueDate = self.dateToFrmtDate(item.dueDate);
+    //         item.freqChangeDate = self.dateToFrmtDate(item.freqChangeDate);
+    //         item.recalcCalDue = self.dateToFrmtDate(item.recalcCalDue);
+    //         item.recalcCalStatusDate = self.dateToFrmtDate(item.recalcCalStatusDate);
+    //         item.pmDueDate = self.dateToFrmtDate(item.pmDueDate);
+    //     }
+    // }
 
     // saveData(record) {
 
@@ -616,6 +637,7 @@ class GTMasterController extends CodeMaintenanceController {
             gtMasterParams.dateService = this.dateToFrmtDate(gtMasterParams.dateService);
             gtMasterParams.recalcCalStatusDate = this.dateToFrmtDate(gtMasterParams.recalcCalStatusDate);
             gtMasterParams.dateConfirmed = this.dateToFrmtDate(gtMasterParams.dateConfirmed);
+            gtMasterParams.dateModified = this.dateToFrmtDate(gtMasterParams.dateModified);
             gtMasterParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             gtMasterParams.isNew = this.domain.newRecord;
             if (!cleanup || !gMasterParams.newRecord) {

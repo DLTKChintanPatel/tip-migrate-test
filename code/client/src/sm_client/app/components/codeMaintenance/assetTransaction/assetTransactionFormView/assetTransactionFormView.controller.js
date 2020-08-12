@@ -1,4 +1,4 @@
-// LINT_TAG 450314E5C4395A3F0E326ABB552EEEA59F45EA1FD5CD8CDF7B06BAB74A72DD12
+// LINT_TAG D78541BD0EBD79534168497CD63CAEC9717C1A1B218A35198184AE9E436D019F
 'use strict';
 import AssetTransactionController from '../assetTransaction.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
@@ -99,6 +99,8 @@ class AssetTransactionFormViewController extends AssetTransactionController {
     }
 
     updateDateFormatsToJSFormat(selfRef) {
+        selfRef.record.outDate = this.frmtDateToDate(selfRef.record.outDate);
+        selfRef.record.inDate = this.frmtDateToDate(selfRef.record.inDate);
         selfRef.record.contractAuthDate = selfRef.frmtDateToDate(selfRef.record.contractAuthDate);
         selfRef.record.contractDate = selfRef.frmtDateToDate(selfRef.record.contractDate);
         selfRef.record.dueDate = selfRef.frmtDateToDate(selfRef.record.dueDate);
@@ -237,6 +239,8 @@ class AssetTransactionFormViewController extends AssetTransactionController {
     }
 
     updateDateToFrmtDate(selfRef) {
+        selfRef.record.outDate = selfRef.dateToFrmtDate(selfRef.record.outDate);
+        selfRef.record.inDate = selfRef.dateToFrmtDate(selfRef.record.inDate);
         selfRef.record.contractAuthDate = selfRef.dateToFrmtDate(selfRef.record.contractAuthDate);
         selfRef.record.contractDate = selfRef.dateToFrmtDate(selfRef.record.contractDate);
         selfRef.record.dueDate = selfRef.dateToFrmtDate(selfRef.record.dueDate);

@@ -1,4 +1,4 @@
-// LINT_TAG 56A6D7898682D85ADE4A55A745421630EC44A89A982C9F5C3DD21E5389F91B26
+// LINT_TAG CD20EEB774BEF3988C72074033E30CD8A754ED7018D60BDFAFCF427E179A3A66
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -213,8 +213,10 @@ class GTMasterGridViewController extends GTMasterController {
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(function (items) {
                         self.domain.currentGridResults = items;
-                        self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
+                        self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
                     });
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
                 }
             }
         };
@@ -283,6 +285,23 @@ class GTMasterGridViewController extends GTMasterController {
                 } else {
                     this.loadGTAssetTransData(params);
                     self.domain.originalGridData = data.gtMasterResponseList;
+                    for (let item of self.domain.originalGridData) {
+                        item.dateModified = self.frmtDateToDate(item.dateModified);
+                        item.lastActivityDate = self.frmtDateToDate(item.lastActivityDate);
+                        item.lastCalDate = self.frmtDateToDate(item.lastCalDate);
+                        item.calDueDate = self.frmtDateToDate(item.calDueDate);
+                        item.purchaseDate  = self.frmtDateToDate(item.purchaseDate);
+                        item.contractAuthDate = self.frmtDateToDate(item.contractAuthDate);
+                        item.contractPostDate = self.frmtDateToDate(item.contractPostDate);
+                        item.invDate = self.frmtDateToDate(item.invDate);
+                        item.invRefDocDate = self.frmtDateToDate(item.invRefDocDate);
+                        item.invPostDate = self.frmtDateToDate(item.invPostDate);
+                        item.dateService = self.frmtDateToDate(item.dateService);
+                        item.dueDate = self.frmtDateToDate(item.dueDate);
+                        item.freqChangeDate = self.frmtDateToDate(item.freqChangeDate);
+                        item.recalcCalStatusDate = self.frmtDateToDate(item.recalcCalStatusDate);
+                        item.pmDueDate = self.frmtDateToDate(item.pmDueDate);
+                    }
                     self.domain.currentRecordIndex = null;
                     self.domain.currentSelectedRecord = null;
                     self.routingListGridData = this.domain.originalGridData;
@@ -720,12 +739,12 @@ class GTMasterGridViewController extends GTMasterController {
                 "alignment": 'center',
                 "dataField": 'recalcCalDue',
                 "caption":   lang.RECALCULATED_CALIBRATION_DUE_DATE_ON_OUT_TRANSACT,
-                "dataType":  'date'
             },
             {
                 "alignment": 'center',
                 "dataField": 'recalcCalStatusDate',
-                "caption":   lang.RECALCULATED_CALIBRATION_STATUS_DATE
+                "caption":   lang.RECALCULATED_CALIBRATION_STATUS_DATE,
+                "dataType":  'date'
             },
             {
                 "alignment": 'center',

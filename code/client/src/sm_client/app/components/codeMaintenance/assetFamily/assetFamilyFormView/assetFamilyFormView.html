@@ -31,7 +31,7 @@
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label ng-mouseenter="vm.openHelpInfo('Date_Last_Cron_Run', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
-                <input  type="text" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtCronRunDateValue" readonly name="none" autocomplete="off">
+                <input  type="text" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtCronRunDate" readonly name="none" autocomplete="off">
             </div>
         </div>
     </div>
@@ -119,7 +119,7 @@
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback form-group">
                 <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.dateModifiedValue" readonly name="none" autocomplete="off">
+                <input type="datetime" class="form-control" ng-model="vm.record.dateModified" readonly name="none" autocomplete="off">
             </div>
         </div>
         <div class="col-md-2 col-sm-6">
