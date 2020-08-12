@@ -1,4 +1,4 @@
-// LINT_TAG 8E30FCA599EBCB6B940E90F011603EFC93C115E17788B8B01AB7FA03C598F6A1
+// LINT_TAG 5D176748801DDEB5D268CEC0AA552E07D12A23D75D5A70679D7AFFE1ED32265D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11042,14 +11042,12 @@ class ShopFloorExecutionController extends ComponentController {
 
     disableSelectSerialOp() {
         let orderQuantity;
-        if (!this.objectIsEmpty(groupManagementInfo)) {
-            orderQuantity = groupManagementInfo.workOrderQty;
-        } else {
-            orderQuantity = this.orderQty;
-        }
         let groupManagementAdditionalCond = false;
         if (!this.objectIsEmpty(this.domain.selectedGroupManagementWoTabListingRow)) {
+            orderQuantity = this.domain.selectedGroupManagementWoTabListingRow.workOrderQty;
             groupManagementAdditionalCond = !this.isNewBatch;
+        } else {
+            orderQuantity = this.orderQty;
         }
         return (this.enableCustomDataCapture && (this.objectIsEmpty(this.currentSelectedBatch) || this.currentSelectedBatch.status == 'C')) || groupManagementAdditionalCond || orderQuantity == 1;
     }
