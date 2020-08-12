@@ -1,4 +1,4 @@
-// LINT_TAG DCABC9E4B69A033C9F8B53AD5A0751BE27F0A077736B56BF4D9B961FC1FFD056
+// LINT_TAG ED90E916E66EC4190AC9C274934E35255E00B8F850C2A2E9A332D66F7D74EDB2
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -411,7 +411,7 @@ class GtProcessListController extends GtProcessController {
         $log.info('listGridSelect', rowData);
         if (rowData) {
             self = this;
-            if (this.domain.currentGtGridResults && this.domain.currentGtGridResults > 0) {
+            if (this.domain.currentGtGridResults && this.domain.currentGtGridResults.length > 0) {
                 this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.indexOf(rowData);
             }
             this.domain.gtSelectRow = rowData;
