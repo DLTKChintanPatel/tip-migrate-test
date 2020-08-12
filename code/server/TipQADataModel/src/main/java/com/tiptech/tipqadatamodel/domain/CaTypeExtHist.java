@@ -1,4 +1,4 @@
-// LINT_TAG C203D3E5D3D67C233F7EC34B56FD34050C59C41BE4595DBD7BE7E80490F78316
+// LINT_TAG AB688740B43ED48ACC9A992BF4CE35BE7AE2823F81B248CE85C3A5DF3B9C4984
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -22,6 +22,7 @@ public class CaTypeExtHist {
     private String sendTaskEmailAssigned;
     private String sendTaskEmailApproved;
     private String sendTaskEmailPrior;
+    private String notiTempltAssigned;
     @JsonIgnore
     private CaTypeHist caTypeHist;
 
@@ -141,5 +142,13 @@ public class CaTypeExtHist {
 
     public void setSendTaskEmailPrior(String sendTaskEmailPrior) {
         this.sendTaskEmailPrior = sendTaskEmailPrior;
+    }
+
+    public String getNotiTempltAssigned() {
+        return notiTempltAssigned;
+    }
+
+    public void setNotiTempltAssigned(String notiTempltAssigned) {
+        this.notiTempltAssigned = notiTempltAssigned;
     }
 }
