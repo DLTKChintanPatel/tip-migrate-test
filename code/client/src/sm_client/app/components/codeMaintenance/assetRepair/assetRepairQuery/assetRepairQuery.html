@@ -8,7 +8,8 @@
                         </div>
                     </div> -->
             <div class="pull-right">
-            <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
+            <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div>
+            <label ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -17,16 +18,22 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Asset_Number', vm)" >{{vm.vari[0].ASSET_NUMBER}}</label>
-                <input type="text"  class="form-control" ng-model="vm.record.toolNum" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openToolNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                <input type="text"  class="form-control" ng-model="vm.record.toolNum" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openToolNumberFindForm()"
+                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"
+                ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)" >
+                <i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.workOrder" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.workOrder" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindForm()"
+                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"
+                ng-focus="vm.helpModaListener(vm.vari[0].WORK_ORDER, 'Work_Order', vm)" >
+                <i class="fa fa-ellipsis-v"></i></span>
                 <!-- <select class="form-control" ng-model="vm.record.workOrder" capitalize="true"><option></option></select><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
             </div>
         </div>
@@ -35,88 +42,102 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_STARTED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Repair_Started', vm)" >{{vm.vari[0].DATE_REPAIR_STARTED}}</label>
-                <input type="date" class="form-control" ng-model="vm.record.repairStartDate" >
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_STARTED}}">{{vm.vari[0].DATE_REPAIR_STARTED}}</label>
+                <input type="date" class="form-control" ng-model="vm.record.repairStartDate" ng-focus="vm.helpModaListener(vm.vari[0].DATE_REPAIR_STARTED, 'Date_Repair_Started', vm)" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_HOURS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Repair_Hours', vm)" >{{vm.vari[0].REPAIR_HOURS}}</label>
-                <input type="text" validate-number  maxlength="4" class="form-control" ng-model="vm.record.repairHrs" id="repairHrs">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_HOURS}}" >{{vm.vari[0].REPAIR_HOURS}}</label>
+                <input type="text" validate-number  maxlength="4" class="form-control" ng-model="vm.record.repairHrs" id="repairHrs"
+                ng-focus="vm.helpModaListener(vm.vari[0].REPAIR_HOURS, 'Repair_Hours', vm)">
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_COMPLETED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Repair_Completed', vm)" >{{vm.vari[0].DATE_REPAIR_COMPLETED}}</label>
-                <input type="date" class="form-control" ng-model="vm.record.repairEndDate" >
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_COMPLETED}}">{{vm.vari[0].DATE_REPAIR_COMPLETED}}</label>
+                <input type="date" class="form-control" ng-model="vm.record.repairEndDate"
+                ng-focus="vm.helpModaListener(vm.vari[0].DATE_REPAIR_COMPLETED, 'Date_Repair_Completed', vm)" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_COST}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Repair_Cost', vm)" >{{vm.vari[0].REPAIR_COST}}</label>
-                <input type="text" validate-number class="form-control" ng-model="vm.record.repairCost" id="repairCost">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_COST}}">{{vm.vari[0].REPAIR_COST}}</label>
+                <input type="text" validate-number class="form-control" ng-model="vm.record.repairCost" id="repairCost"
+                ng-focus="vm.helpModaListener(vm.vari[0].REPAIR_COST, 'Repair_Cost', vm)" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Repair_Code', vm)" >{{vm.vari[0].REPAIR_CODE}}</label>
-                <input type="text" validate-number class="form-control" ng-model="vm.record.repairCode" id="repairCode">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_CODE}}">{{vm.vari[0].REPAIR_CODE}}</label>
+                <input type="text" validate-number class="form-control" ng-model="vm.record.repairCode" id="repairCode"
+                ng-focus="vm.helpModaListener(vm.vari[0].REPAIR_CODE, 'Repair_Code', vm)" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Login_ID', vm)" >{{vm.vari[0].LOGIN_ID}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.loginid" tolowercase="true" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.loginid" tolowercase="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].LOGIN_ID, 'Login_ID', vm)" >
+                <span ng-click="vm.openLoginIdFindForm()"style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIRED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Repaired_By', vm)" >{{vm.vari[0].REPAIRED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.repairedBy" id="toolClassDesc" name="toolClassDesc" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIRED_BY}}">{{vm.vari[0].REPAIRED_BY}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.repairedBy" id="toolClassDesc" name="toolClassDesc" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].REPAIRED_BY, 'Repaired_By', vm)" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'NC_Number', vm)" >{{vm.vari[0].NC_NUMBER}}</label>
-                <input type="text" validate-number class="form-control" ng-model="vm.record.ncsn" >
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
+                <input type="text" validate-number class="form-control" ng-model="vm.record.ncsn"
+                ng-focus="vm.helpModaListener(vm.vari[0].NC_NUMBER, 'NC_Number', vm)" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Category_Code', vm)" >{{vm.vari[0].CATEGORY_CODE}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.categoryCode" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCaCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.categoryCode" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].CATEGORY_CODE, 'Category_Code', vm)" >
+                <span ng-click="vm.openCaCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Number', vm)" >{{vm.vari[0].PO_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.purchaseOrder" id="poNumber" name="poNumber" autocomplete="off"><span ng-click="vm.openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.purchaseOrder" id="poNumber" name="poNumber" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].PO_NUMBER, 'PO_Number', vm)" >
+                <span ng-click="vm.openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACED_BY_TOOLNUM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Replaced_By_Tool_Number', vm)" >{{vm.vari[0].REPLACED_BY_TOOL_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.replaceByToolNum" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACED_BY_TOOLNUM}}">{{vm.vari[0].REPLACED_BY_TOOL_NUMBER}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.replaceByToolNum" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].REPLACED_BY_TOOL_NUMBER, 'Replaced_By_Tool_Number', vm)" >
+                <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
@@ -131,7 +152,7 @@
             <div class="row equal-margin form-group-checkbox">
                 <div id="replaceActionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                     ng-model="vm.record.replaceAction"></div>&nbsp;
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACEMENT_ACTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Replacement_Action', vm)" >{{vm.vari[0].REPLACEMENT_ACTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACEMENT_ACTION}}" ng-focus="vm.helpModaListener(vm.vari[0].REPLACEMENT_ACTION, 'Replacement_Action', vm)" >{{vm.vari[0].REPLACEMENT_ACTION}}</label>
             </div>
         </fieldset>
         </div>

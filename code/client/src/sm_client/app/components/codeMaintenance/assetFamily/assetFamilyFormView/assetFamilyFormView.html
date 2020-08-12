@@ -9,8 +9,10 @@
         </div>
         <div class="col-md-5 col-sm-8">
             <div class="equal-margin has-feedback form-group">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                <input id="AFD" type="text" class="form-control" maxlength="120" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"  class="form-control" ng-model="vm.record.toolFamilyDesc" ng-change="vm.valueChanged()" autocomplete="off">
+                <label>{{vm.vari[0].DESCRIPTION}}</label>
+                <input id="AFD" type="text" class="form-control" maxlength="120" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
+                class="form-control" ng-model="vm.record.toolFamilyDesc" ng-change="vm.valueChanged()" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)">
             </div>
         </div>
     </div>
@@ -19,9 +21,10 @@
     <div class="row">
         <div class="col-md-7 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Activate_Freq_Adjustment', vm)" >
+                <label>
                     {{vm.vari[0].ACTIVATE_FREQUENCY_ADJUSTMENT}}
-                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" ng-change="vm.valueChanged()" ng-model="vm.record.activateFreqAdj">
+                    <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
+                    ng-change="vm.valueChanged()" ng-model="vm.record.activateFreqAdj"  ng-focus="vm.helpModaListener(vm.vari[0].ACTIVATE_FREQUENCY_ADJUSTMENT, 'Activate_Freq_Adjustment', vm)" >
                 </label>
             </div>        
         </div>
@@ -30,8 +33,9 @@
     <div class="row">
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Last_Cron_Run', vm)" >{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
-                <input  type="text" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtCronRunDateValue" readonly name="none" autocomplete="off">
+                <label>{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
+                <input type="text" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control"
+                ng-model="vm.record.gtCronRunDateValue" readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DATE_LAST_CRON_RUN, 'Date_Last_Cron_Run', vm)" >
             </div>
         </div>
     </div>
@@ -39,8 +43,10 @@
     <div class="row">
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Number_of_In_Tolerance', vm)" >{{vm.vari[0].IN_TOL_CAL}}</label>
-                <input type="text" validate-number class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtGoodCal" ng-change="vm.valueChanged()" autocomplete="off">
+                <label>{{vm.vari[0].IN_TOL_CAL}}</label>
+                <input type="text" validate-number class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
+                class="form-control" ng-model="vm.record.gtGoodCal" ng-change="vm.valueChanged()" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].IN_TOL_CAL, 'Number_of_In_Tolerance', vm)" >
             </div>
         </div>
     </div>
@@ -48,8 +54,10 @@
     <div class="row">
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Number_of_Out_Tolerance', vm)" >{{vm.vari[0].OUT_TOL_CAL}}</label>
-                <input type="text" validate-number class="form-control" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtBadCal" ng-change="vm.valueChanged()" autocomplete="off">
+                <label>{{vm.vari[0].OUT_TOL_CAL}}</label>
+                <input type="text" validate-number class="form-control" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
+                class="form-control" ng-model="vm.record.gtBadCal" ng-change="vm.valueChanged()" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].OUT_TOL_CAL, 'Number_of_Out_Tolerance', vm)" >
             </div>
         </div>
     </div>
@@ -57,8 +65,10 @@
     <div class="row">
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Percentage_reduce_current_freq', vm)" >{{vm.vari[0].PERCENTAGE_TO_REDUCE}}</label>
-                <input type="text" validate-number class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.prcntGoodFreq" ng-change="vm.valueChanged()" autocomplete="off">
+                <label>{{vm.vari[0].PERCENTAGE_TO_REDUCE}}</label>
+                <input type="text" validate-number class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
+                class="form-control" ng-model="vm.record.prcntGoodFreq" ng-change="vm.valueChanged()" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].PERCENTAGE_TO_REDUCE, 'Percentage_reduce_current_freq', vm)" >
             </div>
         </div>
     </div>
@@ -66,8 +76,10 @@
     <div class="row">
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Percentage_tighten_current_freq', vm)" >{{vm.vari[0].PERCENTAGE_TO_TIGHTEN}}</label>
-                <input type="text" validate-number class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.prcntBadFreq" ng-change="vm.valueChanged()" autocomplete="off">
+                <label>{{vm.vari[0].PERCENTAGE_TO_TIGHTEN}}</label>
+                <input type="text" validate-number class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
+                class="form-control" ng-model="vm.record.prcntBadFreq" ng-change="vm.valueChanged()" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].PERCENTAGE_TO_TIGHTEN, 'Percentage_tighten_current_freq', vm)" >
             </div>
         </div>
     </div>
@@ -75,8 +87,10 @@
     <div class="row">
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Max_freq_tool_can_have', vm)" >{{vm.vari[0].MAX_FREQUENCY_TOOL_ALLOWED}}</label>
-                <input type="text" validate-number class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.maxFreq" ng-change="vm.valueChanged()" autocomplete="off">
+                <label>{{vm.vari[0].MAX_FREQUENCY_TOOL_ALLOWED}}</label>
+                <input type="text" validate-number class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
+                class="form-control" ng-model="vm.record.maxFreq" ng-change="vm.valueChanged()" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].MAX_FREQUENCY_TOOL_ALLOWED, 'Max_freq_tool_can_have', vm)" >
             </div>
         </div>
     </div>
@@ -84,8 +98,10 @@
     <div class="row">
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Min_freq_tool_can_have', vm)" >{{vm.vari[0].MIN_FREQUENCY_TOOL_ALLOWED}}</label>
-                <input type="text" validate-number class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.minFreq" ng-change="vm.valueChanged()" autocomplete="off">
+                <label>{{vm.vari[0].MIN_FREQUENCY_TOOL_ALLOWED}}</label>
+                <input type="text" validate-number class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"
+                class="form-control" ng-model="vm.record.minFreq" ng-change="vm.valueChanged()" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].MIN_FREQUENCY_TOOL_ALLOWED, 'Min_freq_tool_can_have', vm)" >
             </div>
         </div>
     </div>
@@ -102,8 +118,9 @@
     <div class="row">
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off">
+                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" >
             </div>
         </div>
     </div>
@@ -112,20 +129,23 @@
     <div class="row">
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback form-group">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.revision" readonly name="none" autocomplete="off">
+                <label>{{vm.vari[0].REVISION}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.revision" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)" >
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback form-group">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.dateModifiedValue" readonly name="none" autocomplete="off">
+                <label>{{vm.vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.dateModifiedValue" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
             </div>
         </div>
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback form-group">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.whoModified" readonly name="none" autocomplete="off">
+                <label>{{vm.vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.whoModified" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
             </div>
         </div>
     </div>

@@ -14,20 +14,22 @@
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Process_Code', vm)" >{{ vm.vari[0].PROCESS}}</label>
+                    <label>{{ vm.vari[0].PROCESS}}</label>
                 </div>    
                 <div class="col-md-5">
-                    <input type="text"  class="form-control" ng-model="vm.domain.getCurrentProcessCodeData().processCode" readonly name="none" autocomplete="off">
+                    <input type="text"  class="form-control" ng-model="vm.domain.getCurrentProcessCodeData().processCode" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].PROCESS, 'Process_Code', vm)" >
                 </div>
             </div>
         </div>
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{ vm.vari[0].DESCRIPTION}}</label>
+                    <label >{{ vm.vari[0].DESCRIPTION}}</label>
                 </div>    
                 <div class="col-md-7"><!--ng-model=""-->
-                    <input type="text" class="form-control" ng-model="vm.domain.getCurrentProcessCodeData().processDesc" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.getCurrentProcessCodeData().processDesc" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
                 </div >
             </div>
         </div>

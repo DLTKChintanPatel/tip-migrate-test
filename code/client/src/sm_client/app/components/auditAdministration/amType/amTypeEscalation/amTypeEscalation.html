@@ -10,7 +10,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-12">
                                     <div class="col-md-6 col-sm-8">
-                                        <label ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Assigned_To', vm)" >{{vm.vari[0].ASSIGNED_TO }}</label>
+                                        <label ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO }}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
                                         <input type="text" validate-number class="form-control" step="any" max="999" 
@@ -18,6 +18,7 @@
                                             ng-disabled="vm.isScreenReadOnly" 
                                             ng-model="vm.domain.currentSelectedRecord.assigneeDelay" 
                                             ng-change="vm.dataChanged()"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].ASSIGNED_TO, 'Assigned_To', vm)" 
                                         />
                                     </div>
                                     <div class="col-md-12 col-sm-12 has-feedback">
@@ -34,7 +35,7 @@
                             <div class="col-md-6 col-sm-12">
 
                                     <div class="col-md-6 col-sm-8">
-                                        <label ng-attr-title="{{vm.vari[0].TO_BE_AUDITED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'To_Be_Audited', vm)" >{{vm.vari[0].TO_BE_AUDITED }}</label>
+                                        <label ng-attr-title="{{vm.vari[0].TO_BE_AUDITED}}">{{vm.vari[0].TO_BE_AUDITED }}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
                                             <input type="text" validate-number class="form-control" step="any" max="999"
@@ -42,6 +43,7 @@
                                             ng-disabled="vm.isScreenReadOnly" 
                                             ng-model="vm.domain.currentSelectedRecord.auditedDelay"
                                             ng-change="vm.dataChanged()"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].TO_BE_AUDITED, 'To_Be_Audited', vm)" 
                                         />
                                     </div>
 
@@ -61,7 +63,7 @@
                     </fieldset>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label class="wrap-lablel col-sm-12" ng-attr-title="{{vm.vari[0].FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation_local_AM', vm)" >
+                    <label class="wrap-lablel col-sm-12" ng-attr-title="{{vm.vari[0].FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED}}" ng-focus="vm.helpModaListener(vm.vari[0].ESCALATION_FOR_OVERDUE_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION, 'Escalation_local_AM', vm)" >
                         {{vm.vari[0].ESCALATION_FOR_OVERDUE_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION }}
                     </label>
                     <fieldset class="scheduler-border" style="border: none !important">
@@ -69,7 +71,7 @@
                             <div class="col-md-6 col-sm-12">
 
                                     <div class="col-md-6 col-sm-8">
-                                        <label ng-attr-title="{{vm.vari[0].WARN_USER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User', vm)" >{{vm.vari[0].WARN_USER}}</label>
+                                        <label ng-attr-title="{{vm.vari[0].WARN_USER}}">{{vm.vari[0].WARN_USER}}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
                                         <input type="text" validate-number class="form-control" step="any" max="999"
@@ -77,6 +79,7 @@
                                             ng-disabled="vm.isScreenReadOnly" 
                                             ng-model="vm.domain.currentSelectedRecord.escNotify" 
                                             ng-change="vm.dataChanged()"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].WARN_USER, 'Warn_User', vm)" 
                                         />
                                     </div>
 
@@ -96,7 +99,7 @@
                             <div class="col-md-6 col-sm-12">
 
                                     <div class="col-md-6 col-sm-8">
-                                        <label ng-attr-title="{{vm.vari[0].ESCALATION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation', vm)" >{{vm.vari[0].ESCALATION }}</label>
+                                        <label ng-attr-title="{{vm.vari[0].ESCALATION}}" >{{vm.vari[0].ESCALATION }}</label>
                                     </div>
                                     <div class="col-md-6 col-sm-6">
                                         <input type="text" validate-number class="form-control" step="any" max="999"
@@ -104,6 +107,7 @@
                                             ng-disabled="vm.isScreenReadOnly" 
                                             ng-model="vm.domain.currentSelectedRecord.escOverdue"
                                             ng-change="vm.dataChanged()"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].ESCALATION, 'Escalation', vm)"
                                         />
                                     </div>
 
@@ -124,7 +128,7 @@
                     </fieldset>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label class="wrap-lablel col-sm-10 text-right" ng-attr-title="{{vm.vari[0].FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'When_reassigning_doc_Reset_Escalation', vm)" >
+                    <label class="wrap-lablel col-sm-10 text-right" ng-attr-title="{{vm.vari[0].FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED}}">
                         {{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION }}
                     </label>
                     <div class="col-sm-2">
@@ -134,6 +138,7 @@
                             ng-false-value="'F'"
                             ng-change="vm.dataChanged()"
                             ng-model="vm.domain.currentSelectedRecord.resetEscIfReassign"
+                            ng-focus="vm.helpModaListener(vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_reassigning_doc_Reset_Escalation', vm)" 
                         />     
                     </div>
                 </div>

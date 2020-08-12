@@ -21,34 +21,37 @@
                 <div class="row">
                     <div class="col-md-3">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Authorizing_Document_Number', vm)" >{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}">{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}</label>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="equal-margin has-feedback">
-                            <input type="text" maxlength="20" class="form-control uppercase" class="form-control uppercase" ng-model="vm.assetDocumentNumber" capitalize="true" name="none" autocomplete="off">
+                            <input type="text" maxlength="20" class="form-control uppercase" class="form-control uppercase" ng-model="vm.assetDocumentNumber" capitalize="true"
+                            name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER, 'Authorizing_Document_Number', vm)" >
                         </div>
                     </div>
                     <div class="col-md-3 ">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_INVENTORY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_of_Inventory', vm)" >{{vm.vari[0].DATE_OF_INVENTORY}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_INVENTORY}}">{{vm.vari[0].DATE_OF_INVENTORY}}</label>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="equal-margin has-feedback">
-                            <input type="date" class="form-control uppercase" class="form-control uppercase" ng-class="{'required-field': true}" ng-model="vm.dateOfInventory">
+                            <input type="date" class="form-control uppercase" class="form-control uppercase" ng-class="{'required-field': true}" ng-model="vm.dateOfInventory"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_OF_INVENTORY, 'Date_of_Inventory', vm)" >
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-3">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_of_Authorizing_Document', vm)" >{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHORIZING_DOCUMENT_NUMBER}}">{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
                         </div>
                     </div>
                     <div class="col-md-3">
                         <div class="equal-margin has-feedback">
-                            <input type="date" class="form-control uppercase" class="form-control uppercase" ng-model="vm.dateofAuthorizing">
+                            <input type="date" class="form-control uppercase" class="form-control uppercase" ng-model="vm.dateofAuthorizing"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', vm)" >
                         </div>
                     </div>
                     <div class="col-md-6 col-sm-6">

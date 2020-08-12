@@ -81,32 +81,37 @@
                                             <div class="panel-body">
                                                     <div class="row audit-result-accordian-internal-margin" >
                                                         <div class="col-md-12 col-sm-12" >
-                                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Total_Possible_Score', vm)" >{{vm.vari[0].TOTAL_POSSIBLE_SCORE}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalPossible" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
+                                                            <label>{{vm.vari[0].TOTAL_POSSIBLE_SCORE}}</label>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalPossible" ng-readonly="true" class="form-control" name="none" autocomplete="off"
+                                                            ng-focus="vm.helpModaListener(vm.vari[0].TOTAL_POSSIBLE_SCORE, 'Total_Possible_Score', vm)" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin" >
                                                         <div class="col-md-12 col-sm-12" >
-                                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Total_Score', vm)" >{{vm.vari[0].TOTAL_SCORE}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalScore" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
+                                                            <label>{{vm.vari[0].TOTAL_SCORE}}</label>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalScore" ng-readonly="true" class="form-control" name="none" autocomplete="off"
+                                                            ng-focus="vm.helpModaListener(vm.vari[0].TOTAL_SCORE, 'Total_Score', vm)" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Total_Possible_Weighted_Score', vm)" >{{vm.vari[0].TOTAL_POSSIBLE_WEIGHTED_SCORE}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalPosWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
+                                                            <label>{{vm.vari[0].TOTAL_POSSIBLE_WEIGHTED_SCORE}}</label>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalPosWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"
+                                                            ng-focus="vm.helpModaListener(vm.vari[0].TOTAL_POSSIBLE_WEIGHTED_SCORE, 'Total_Possible_Weighted_Score', vm)" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Total_Weighted_Score', vm)" >{{vm.vari[0].TOTAL_WEIGHTED_SCORE}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
+                                                            <label>{{vm.vari[0].TOTAL_WEIGHTED_SCORE}}</label>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"
+                                                            ng-focus="vm.helpModaListener(vm.vari[0].TOTAL_WEIGHTED_SCORE, 'Total_Weighted_Score', vm)" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Percent_Quality_Passed', vm)" >{{vm.vari[0].PERCENT_QUANTITY_PASSED}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.qtyPassedPercent" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
+                                                            <label>{{vm.vari[0].PERCENT_QUANTITY_PASSED}}</label>
+                                                            <input type="text" ng-model="vm.uiDataSource.qtyPassedPercent" ng-readonly="true" class="form-control" name="none" autocomplete="off"
+                                                            ng-focus="vm.helpModaListener(vm.vari[0].PERCENT_QUANTITY_PASSED, 'Percent_Quality_Passed', vm)" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
@@ -117,14 +122,16 @@
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Total_Passed', vm)" >{{vm.vari[0].TOTAL_PASSED}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalPassed" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
+                                                            <label>{{vm.vari[0].TOTAL_PASSED}}</label>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalPassed" ng-readonly="true" class="form-control" name="none" autocomplete="off"
+                                                            ng-focus="vm.helpModaListener(vm.vari[0].TOTAL_PASSED, 'Total_Passed', vm)" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Total_Failed', vm)" >{{vm.vari[0].TOTAL_FAILED}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalFailed" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
+                                                            <label>{{vm.vari[0].TOTAL_FAILED}}</label>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalFailed" ng-readonly="true" class="form-control" name="none" autocomplete="off"
+                                                            ng-focus="vm.helpModaListener(vm.vari[0].TOTAL_FAILED, 'Total_Failed', vm)" />
                                                         </div>
                                                     </div>
                                             </div>
@@ -315,16 +322,19 @@
                 <div ng-hide="vm.insertCriteriaObj.insertCommon != true">  
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Common_Criteria_Code', vm)" >{{vm.vari[0].COMMON_CRITERIA }}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"/><span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <label>{{vm.vari[0].COMMON_CRITERIA }}</label>
+                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', vm)" />
+                            <span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                 </div>
                 <div ng-hide="vm.insertCriteriaObj.insertBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"/>
+                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
                         </div> 
                     </div>
                 </div>
@@ -332,20 +342,22 @@
                 <div ng-hide="vm.insertCriteriaObj.editBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"/>
+                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)"/>
                         </div> 
                     </div>
                 </div>
                 <div ng-hide="vm.insertCriteriaObj.editInstructions != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Instructions', vm)" >{{vm.vari[0].INSTRUCTIONS}}</label>
+                            <label>{{vm.vari[0].INSTRUCTIONS}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="resultInstructionsContainer">
-                            <textarea id="instructionsMemo" ng-readonly='false' ng-model="vm.insertCriteriaObj.blankInstructions" class="form-control textarea-smaller" rows="5"></textarea>
+                            <textarea id="instructionsMemo" ng-readonly='false' ng-model="vm.insertCriteriaObj.blankInstructions" class="form-control textarea-smaller" rows="5"
+                            ng-focus="vm.helpModaListener(vm.vari[0].INSTRUCTIONS, 'Instructions', vm)" ></textarea>
                         </div>
                     </div>
                     <!-- <div class="row">
