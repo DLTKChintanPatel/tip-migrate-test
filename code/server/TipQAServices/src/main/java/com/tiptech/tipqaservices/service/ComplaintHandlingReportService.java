@@ -1,4 +1,4 @@
-// LINT_TAG 6D131D082C92BF310C84E63C91B713F702147B6D83203E78EBA93B405E7A3A71
+// LINT_TAG 1A6436F06DFDAEAB57C5E28F5751AF915C4000C9733CBE3B81E78CC8AD56AE37
 package com.tiptech.tipqaservices.service;
 
 
@@ -415,7 +415,7 @@ public class ComplaintHandlingReportService {
         params.put("authorTitle", let.getAuthorTitle());
         params.put("complimentaryClose", let.getComplimentaryClose());
         params.put("salutation", let.getSalutation());
-        if ("T".equals(let.getShowClosing()) && let.getClosingMtsn() > 0) {
+        if ("T".equals(let.getShowClosing()) && !isNull(let.getClosingMtsn()) && let.getClosingMtsn() > 0) {
             MemoRequestDTO mreq = new MemoRequestDTO("CH", null, let.getClosingMtsn());
             MemoResponseDTO dto = memoService.getMemoText(mreq, let.getBusinessUnit());
             params.put("closing", s + dto.getMemoHtml() + e);
