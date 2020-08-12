@@ -5,7 +5,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</legend>
                 <div class="row">
                     <div class="col-md-4 col-sm-6 col-xs-12 ">
-                        <label ng-mouseenter="vm.openHelpInfo('Activate_Skip_Lot_Control', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACTIVATE_SKIP_LOT_CONTROL}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Activate_Skip_Lot_Control', vm)" >{{vm.vari[0].ACTIVATE_SKIP_LOT_CONTROL}}</label>
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.skipactive"/>
                     </div>
                     <div class="col-md-4 col-sm-6 col-xs-12 ">

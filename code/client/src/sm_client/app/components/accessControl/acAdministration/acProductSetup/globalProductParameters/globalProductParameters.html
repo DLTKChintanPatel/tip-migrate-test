@@ -5,16 +5,16 @@
                 <label>{{vm.vari[0].GLOBAL_PRODUCT_PARAMETERS}}</label>
             </div>
             <div class="col-md-3">
-                <label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.gsetupSn" readonly name="none" autocomplete="off">
+                <label>{{vm.vari[0].REVISION}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.gsetupSn" readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', 100)">
             </div>
             <div class="col-md-3">
-                <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.revisionDate" readonly name="none" autocomplete="off">
+                <label>{{vm.vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.revisionDate" readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 101)">
             </div>
             <div class="col-md-3">
-                <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.revisedBy" readonly name="none" autocomplete="off">
+                <label>{{vm.vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.revisedBy" readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 102)">
             </div>
         </div>
         <div class="col-md-4">

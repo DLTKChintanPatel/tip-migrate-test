@@ -21,7 +21,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="120" class="form-control input-sm" ng-model="vm.domain.queryData.assetFamilyDesc" name="none" autocomplete="off"/>
             </div>
         </div>

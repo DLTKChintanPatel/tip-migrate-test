@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERVAL_TYPE}}" ng-mouseenter="vm.openHelpInfo('Interval_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERVAL_TYPE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERVAL_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Interval_Type', vm)" >{{vm.vari[0].INTERVAL_TYPE}}</label>
                 <input type="text" maxlength="10" id="intervalType" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
                     class="form-control" ng-model="vm.record.intervalType" ng-change="vm.domain.recordIsEdited()"
                     capitalize="true" name="intervalType" autocomplete="off">
@@ -13,7 +13,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="60" class="form-control" ng-model="vm.record.intervalDesc" ng-change="vm.domain.recordIsEdited()"
                         id="intervalDesc" name="intervalDesc" autocomplete="off">
                 </div>
@@ -22,7 +22,7 @@
         <div class="row">
             <div class="col-md-6 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off">
                 </div>
             </div>
@@ -35,13 +35,13 @@
                                         <!-- <div id="alwInterQtyCheckInUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                             ng-model="vm.record.alwInterQtyCheckInUpdate" ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}">{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}</label> -->
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Current_Interval_Check_In_Screen', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" id="alwInterQtyCheckInUpdate" ng-model="vm.record.alwInterQtyCheckInUpdate" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Current_Interval_Check_In_Screen', vm)" ><input type="checkbox" id="alwInterQtyCheckInUpdate" ng-model="vm.record.alwInterQtyCheckInUpdate" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}</label>
                                     </div>
                                     <div class="row equal-margin form-group-checkbox">
                                             <!-- <div id="alwInterQtyPmUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                                 ng-model="vm.record.alwInterQtyPmUpdate" ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
                                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}">{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}</label> -->
-                                            <label ng-mouseenter="vm.openHelpInfo('Allow_Current_Interval_PM_Results_Screen', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" id="alwInterQtyPmUpdate" ng-model="vm.record.alwInterQtyPmUpdate" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].ALW_CUR_INTR_PM_SCR}}</label>
+                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Current_Interval_PM_Results_Screen', vm)" ><input type="checkbox" id="alwInterQtyPmUpdate" ng-model="vm.record.alwInterQtyPmUpdate" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].ALW_CUR_INTR_PM_SCR}}</label>
                                         </div>
                         </div>
     
@@ -51,13 +51,13 @@
             <div class="row">
                 <div class="col-md-3 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
                         <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
                         <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off">
                     </div>
                 </div>

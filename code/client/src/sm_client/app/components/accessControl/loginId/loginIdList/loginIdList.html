@@ -34,7 +34,7 @@
                 <div class="row">
                     <div class="col-md-4"></div>
                     <div style="border: 1px solid #e2e0e1; padding: 10px;" class="col-md-8">
-                        <label class="wrap-label equal-margin" ng-attr-title="{{vm.vari[0].SHOW_PART_COST}}" ng-mouseenter="vm.openHelpInfo('Show_Part_Cost', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_PART_COST}}</label>
+                        <label class="wrap-label equal-margin" ng-attr-title="{{vm.vari[0].SHOW_PART_COST}}" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_PART_COST, 'Show_Part_Cost', vm)" >{{vm.vari[0].SHOW_PART_COST}}</label>
                         <div class="row">
                             <div class="col-sm-8 col-md-8 text-right">
                                 <div dx-check-box="{value: false}" ng-model="vm.massUpdateWhenViewingScreen"></div>
@@ -49,20 +49,22 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-4">
-                        <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Department_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DEPARTMENT_NUMBER }}</label>
+                        <label class="pull-right">{{ vm.vari[0].DEPARTMENT_NUMBER }}</label>
                     </div>
                     <div class="col-md-8 col-sm-8 has-feedback">
-                        <input type="text" class="form-control" maxlength="20" ng-model="vm.massUpdateDepartmentNumber"  name="none" autocomplete="off"><span
+                        <input type="text" class="form-control" maxlength="20" ng-model="vm.massUpdateDepartmentNumber"  name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', vm)" ><span
                             ng-click="vm.openDepartmentFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-4">
-                        <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Supervisor', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUPERVISOR }}</label>
+                        <label class="pull-right">{{ vm.vari[0].SUPERVISOR }}</label>
                     </div>
                     <div class="col-md-8 col-sm-8 has-feedback">
-                        <input type="text" class="form-control" maxlength="8" ng-model="vm.massUpdateSupervisor"  name="none" autocomplete="off"><span
+                        <input type="text" class="form-control" maxlength="8" ng-model="vm.massUpdateSupervisor"  name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].SUPERVISOR, 'Supervisor', vm)" ><span
                             ng-click="vm.openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -70,7 +72,7 @@
                 <!--
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-4">
-                        <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Job_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].JOB_CODE }}</label>
+                        <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Job_Code', vm)" >{{ vm.vari[0].JOB_CODE }}</label>
                     </div>
                     <div class="col-md-8 col-sm-8 has-feedback">
                         <input type="text" class="form-control" ng-model="vm.massUpdateJobCode" ng-disabled="true"  name="none" autocomplete="off"><span
@@ -80,7 +82,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-4">
-                        <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOCATION_CODE }}</label>
+                        <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Location_Code', vm)" >{{ vm.vari[0].LOCATION_CODE }}</label>
                     </div>
                     <div class="col-md-8 col-sm-8 has-feedback">
                         <input type="text" class="form-control" ng-model="vm.massUpdateLocationCode" ng-disabled="true"  name="none" autocomplete="off"><span
@@ -90,7 +92,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-4">
-                        <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Work_Center', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].WORK_CENTER }}</label>
+                        <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Center', vm)" >{{ vm.vari[0].WORK_CENTER }}</label>
                     </div>
                     <div class="col-md-8 col-sm-8 has-feedback">
                         <input type="text" class="form-control" ng-model="vm.massUpdateWorkCenter" ng-disabled="true"  name="none" autocomplete="off"><span

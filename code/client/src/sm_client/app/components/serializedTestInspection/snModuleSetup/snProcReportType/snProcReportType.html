@@ -4,7 +4,7 @@
         <div class="col-md-8 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Report_Setup_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REPORT_SETUP_TYPE}}</label>
+                    <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Report_Setup_Type', vm)" >{{ vm.vari[0].REPORT_SETUP_TYPE}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.snRptType" class="form-control" readonly name="none" autocomplete="off">

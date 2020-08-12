@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-xs-10">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Use_DM_Type_to_DM_Category_Relation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_DM_Type_to_DM_Category_Relation', vm)" >
                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('useDmTypeToCatRel', vm.domain.dmType.useDmTypeToCatRel);"
                         ng-model="vm.domain.dmType.useDmTypeToCatRel" />
@@ -10,7 +10,7 @@
                 </label>
             </div>
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Allow_DM_Type_Code_to_be_available', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_DM_Type_Code_to_be_available', vm)" >
                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('appliesToDmViewer', vm.domain.dmType.appliesToDmViewer);"
                         ng-model="vm.domain.dmType.appliesToDmViewer" />
@@ -18,7 +18,7 @@
                 </label>
             </div>
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Documents_To_Be_Used_As_Templates', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Documents_To_Be_Used_As_Templates', vm)" >
                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.setEditedDMType('useAsFillInTemplate', vm.domain.dmType.useAsFillInTemplate);"
                         ng-model="vm.domain.dmType.useAsFillInTemplate" />
@@ -36,28 +36,28 @@
                         <div class="col-xs-5">
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STATUS_WE }}">{{vm.vari[0].STATUS_WE}}</legend>
-                                <label ng-mouseenter="vm.openHelpInfo('Identifier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Identifier', vm)" >
                                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-change="vm.domain.setEditedDMType('identifierValidate', vm.domain.dmType.identifierValidate);"
                                         ng-model="vm.domain.dmType.identifierValidate" />
                                     {{vm.vari[0].IDENTIFIER}}
                                 </label><br>
-                                <label ng-mouseenter="vm.openHelpInfo('Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Title', vm)" >
                                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-change="vm.domain.setEditedDMType('titleValidate', vm.domain.dmType.titleValidate);"
                                         ng-model="vm.domain.dmType.titleValidate" />
                                     {{vm.vari[0].TITLE}}
                                 </label><br>
-                                <label ng-mouseenter="vm.openHelpInfo('Reference_Document', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Reference_Document', vm)" >
                                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-change="vm.domain.setEditedDMType('referencedocValidate', vm.domain.dmType.referencedocValidate);"
                                         ng-model="vm.domain.dmType.referencedocValidate" />
                                     {{vm.vari[0].REFERENCE_DOCUMENT}}
                                 </label><br>
-                                <label ng-mouseenter="vm.openHelpInfo('Document_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Document_Revision', vm)" >
                                     <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                                         ng-change="vm.domain.setEditedDMType('documentrevValidate', vm.domain.dmType.documentrevValidate);"

@@ -8,7 +8,7 @@
                         <div class="row" style="">
                             <div class="col-md-12">
                                 <div>
-                                    <label ng-mouseenter="vm.openHelpInfo('Allow_Entry_of_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Entry_of_Date', vm)" ><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                             ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.editExpirDate" />
                                         {{vm.vari[0].ALLOW_ENTRY_OF_SHELF_LIFE_EXPIRATION_DATE_FIELD}}</label>
                                 </div>
@@ -17,7 +17,7 @@
                         <div class="row" style="">
                             <div class="col-md-12">
                                 <div>
-                                    <label ng-mouseenter="vm.openHelpInfo('Allow_Entry_of_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Entry_of_Date', vm)" ><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                             ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.alwDtEntOnLot" />
                                         {{vm.vari[0].ALLOW_ENTRY_OF_DATE_INSPECTION_STARTED_FIELD}}</label>
                                 </div>
@@ -26,7 +26,7 @@
                         <div class="row" style="">
                             <div class="col-md-12">
                                 <div>
-                                    <label ng-mouseenter="vm.openHelpInfo('Allow_Typeover_of_Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Typeover_of_Part_Revision', vm)" ><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                             ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.allowModPartRev" />
                                         {{vm.vari[0].ALLOW_TYPE_OVER_OF_PART_REVISION}}</label>
                                 </div>
@@ -34,7 +34,7 @@
                         </div>
                         <div class="row" style="">
                             <div class="col-md-12">
-                                <label ng-mouseenter="vm.openHelpInfo('Check_Part_Number_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHECK_PART_NUMBER_REVISION_AGAINST_ITEM_MASTER_ONLY_WHEN_ITS_PART_REVISION_IS_NOT_NULL}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Check_Part_Number_Revision', vm)" >{{vm.vari[0].CHECK_PART_NUMBER_REVISION_AGAINST_ITEM_MASTER_ONLY_WHEN_ITS_PART_REVISION_IS_NOT_NULL}}</label>
                                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.checkPartRev" class="form-control"
                                     ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.nmpOptions"></select>
                             </div>
@@ -42,7 +42,7 @@
                         <div class="row" style="">
                             <div class="col-md-12">
                                 <div>
-                                    <label ng-mouseenter="vm.openHelpInfo('Comments_required_when_editing_RI', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_required_when_editing_RI', vm)" ><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                             ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.forceRiMaintCmnts" />
                                         {{vm.vari[0].COMMENTS_REQUIRED_WHEN_EDITING_RI_MAINTENANCE}}</label>
                                 </div>
@@ -50,14 +50,14 @@
                         </div>
                         <div class="row" style="">
                             <div class="col-md-12">
-                                <label ng-mouseenter="vm.openHelpInfo('Invoke_Traceability_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INVOKE_TRACEABILITY_CONTROL_IN_RECEIVING_INSPECTION}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Invoke_Traceability_Code', vm)" >{{vm.vari[0].INVOKE_TRACEABILITY_CONTROL_IN_RECEIVING_INSPECTION}}</label>
                                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.invokeTraceControl" class="form-control"
                                     ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.nmpOptions"></select>
                             </div>
                         </div>
                         <div class="row" style="">
                             <div class="col-md-12">
-                                <label ng-mouseenter="vm.openHelpInfo('Allow_User_to_enter_duplicate', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_USER_TO_ENTER_DUPLICATE_SERIAL_NUMBER_PART_NUMBER_COMBINATIONS}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_User_to_enter_duplicate', vm)" >{{vm.vari[0].ALLOW_USER_TO_ENTER_DUPLICATE_SERIAL_NUMBER_PART_NUMBER_COMBINATIONS}}</label>
                                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.checkDupPnSn" class="form-control"
                                     ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.nmpOptions"></select>
                             </div>
@@ -65,7 +65,7 @@
                         <div class="row" style="">
                             <div class="col-md-12">
                                 <div>
-                                    <label ng-mouseenter="vm.openHelpInfo('Require_PO_Line_Number_when', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Require_PO_Line_Number_when', vm)" ><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                             ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqPoLineNumSi" />
                                         {{vm.vari[0].REQUIRE_A_PO_LINE_NUMBER_WHEN_CREATING_A_SOURCE_INSPECTION}}</label>
                                 </div>
@@ -77,7 +77,7 @@
                                     <div class="row" style="">
                                         <div class="col-md-12">
                                             <div>
-                                                <label ng-mouseenter="vm.openHelpInfo('Require_One_Atchmnt_Before_Insp_Comp', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()"
+                                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Require_One_Atchmnt_Before_Insp_Comp', vm)" ><input type="checkbox" ng-disabled="vm.isFieldDisabled()"
                                                         ng-readonly="vm.isFieldReadOnly()" ng-true-value="'T'"
                                                         ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqInspectorAttach" />
                                                     {{vm.vari[0].REQUIRE_AT_LEAST_ONE_ATTACHMENT_IN_INSPECTORS_REMARKS_BEFORE_INSPECTION_CAN_BE_COMPLETED}}</label>
@@ -86,7 +86,7 @@
                                     </div>
                                     <div class="row" style="">
                                         <div class="col-md-12">
-                                            <label ng-mouseenter="vm.openHelpInfo('Require_Inspectors_Remarks', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_INSPECTORS_REMARKS_TO_BE_ENTERED_PRIOR_TO_RECEIVER_COMPLETION}}</label>
+                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Require_Inspectors_Remarks', vm)" >{{vm.vari[0].REQUIRE_INSPECTORS_REMARKS_TO_BE_ENTERED_PRIOR_TO_RECEIVER_COMPLETION}}</label>
                                             <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqInspectorRemarks"
                                                 class="form-control" ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.nmpOptions"></select>
                                         </div>
@@ -96,7 +96,7 @@
                         </div>
                         <div class="row" style="">
                             <div class="col-md-12">
-                                <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PURCHASING_DETAIL_INSPECTION_REQUIRED}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].PURCHASING_DETAIL_INSPECTION_REQUIRED}}</label>
                                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.poInspRequiredValidate" class="form-control"
                                     ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.nmpOptions"></select>
                             </div>
@@ -104,7 +104,7 @@
                         <div class="row" style="">
                             <div class="col-md-12">
                                 <div>
-                                    <label ng-mouseenter="vm.openHelpInfo('Lock_Associated_Field', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lock_Associated_Field', vm)" ><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                             ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.lockInspectionRequired" />
                                         {{vm.vari[0].LOCK}}</label>
                                 </div>
@@ -116,7 +116,7 @@
                             <legend class="scheduler-border"> {{vm.vari[0].TOOL_USAGE_CONTROL}} </legend>
                             <div class="row" style="">
                                 <div class="col-md-12">
-                                    <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOOL_NUMBER}}</label>
+                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].TOOL_NUMBER}}</label>
                                     <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.gageValidate" class="form-control"
                                         ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.validateOptions"></select>
                                 </div>
@@ -124,7 +124,7 @@
 
                             <div class="row" style="">
                                 <div class="col-md-12">
-                                    <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].VALIDATE_NUMBER_OF_TOOLS_ENTERED}}</label>
+                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].VALIDATE_NUMBER_OF_TOOLS_ENTERED}}</label>
                                     <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.toolNumbersEntered" class="form-control"
                                         ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.nmpOptions"></select>
                                 </div>

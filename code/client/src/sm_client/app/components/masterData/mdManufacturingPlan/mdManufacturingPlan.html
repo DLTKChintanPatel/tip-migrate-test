@@ -82,7 +82,7 @@
                 readonly>
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}" ng-mouseenter="vm.openHelpInfo('MRP_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MRP_REVISION}}</label><span class="required">*</span>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'MRP_Revision', vm)" >{{vm.vari[0].MRP_REVISION}}</label><span class="required">*</span>
             <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.mrpRouteRev" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
         </div>
         <div class="col-md-3">
@@ -98,21 +98,21 @@
     </div>
     <div class="row">
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
             <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partNumber"
                 readonly>
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}" ng-mouseenter="vm.openHelpInfo('Alternate_Routing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALTERNATE}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Alternate_Routing', vm)" >{{vm.vari[0].ALTERNATE}}</label>
             <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.alternate" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
             <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partDesc"
                 readonly>
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Revision', vm)" >{{vm.vari[0].PART_REVISION}}</label>
             <input type="text" class="form-control input-sm" maxlength = "20" ng-model="vm.domain.currentSelectedRecord.partRevision"
                 readonly>
         </div>

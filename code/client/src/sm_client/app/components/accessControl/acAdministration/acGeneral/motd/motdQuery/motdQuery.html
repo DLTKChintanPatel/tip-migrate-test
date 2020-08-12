@@ -10,8 +10,8 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label ng-mouseenter="vm.openHelpInfo('Title_Summary', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MOTD_TITLE}}</label>
-                <input type="text" maxlength="40" class="form-control input-sm" ng-model="vm.domain.queryData.motdTitle"/>
+                <label>{{vm.vari[0].MOTD_TITLE}}</label>
+                <input type="text" maxlength="40" class="form-control input-sm" ng-model="vm.domain.queryData.motdTitle" ng-focus="vm.helpModaListener(vm.vari[0].MOTD_TITLE, 'Title_Summary', 76)"/>
             </div>
         </div>
     </div>
@@ -19,23 +19,23 @@
         <legend class="scheduler-border">{{ vm.vari[0].MOTD_EXPIRE_DATE}}</legend>
         <div class="row" style="margin-top: 10px !important; margin-bottom: 10px !important;">
             <div class="col-sm-1">
-                <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Date_MOTD_Expires', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_FROM}}</label>
+                <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
             </div>
             <div class="col-sm-5">
-                <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateFrom" ng-blur="vm.dateChanged('expireDateFrom')">
+                <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateFrom" ng-blur="vm.dateChanged('expireDateFrom')" ng-focus="vm.helpModaListener(vm.vari[0].DATE_FROM, 'Date_MOTD_Expires', 77)">
             </div>
             <div class="col-sm-1">
-                <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Date_MOTD_Expires', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_TO}}</label>
+                <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
             </div>
             <div class="col-sm-5" style="padding-left: 0 !important;">
-                <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateTo" ng-blur="vm.dateChanged('expireDateTo')">
+                <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateTo" ng-blur="vm.dateChanged('expireDateTo')" ng-focus="vm.helpModaListener(vm.vari[0].DATE_TO, 'Date_MOTD_Expires', 78)" >
             </div>
         </div>
     </fieldset>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label ng-mouseenter="vm.openHelpInfo('Require_MOTD_to_be', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MOTD_READ_EVERY_LOGIN}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].MOTD_READ_EVERY_LOGIN, 'Require_MOTD_to_be', 79)" >{{vm.vari[0].MOTD_READ_EVERY_LOGIN}}</label>
                 <div id="readEveryLogin" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.readEveryLogin"></div>
             </div>
         </div>
@@ -49,63 +49,63 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ac" ng-mouseenter="vm.openHelpInfo('Modules_MOTD_Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AC_MODULE}}</label>
+                    <label style="width: 30px" for="ac" ng-focus="vm.helpModaListener(vm.vari[0].AC_MODULE, 'Modules_MOTD_Applies_to', 80)" >{{vm.vari[0].AC_MODULE}}</label>
                     <div id="appliesToAc" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToAc"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="am" ng-mouseenter="vm.openHelpInfo('Modules_MOTD_Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AM_MODULE}}</label>
+                    <label style="width: 30px" for="am" ng-focus="vm.helpModaListener(vm.vari[0].AM_MODULE, 'Modules_MOTD_Applies_to', 81)" >{{vm.vari[0].AM_MODULE}}</label>
                     <div id="appliesToAm" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToAm"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ca" ng-mouseenter="vm.openHelpInfo('Modules_MOTD_Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_MODULE}}</label>
+                    <label style="width: 30px" for="ca" ng-focus="vm.helpModaListener(vm.vari[0].CA_MODULE, 'Modules_MOTD_Applies_to', 82)" >{{vm.vari[0].CA_MODULE}}</label>
                     <div id="appliesToCa" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCa"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ch" ng-mouseenter="vm.openHelpInfo('Modules_MOTD_Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_MODULE}}</label>
+                    <label style="width: 30px" for="ch" ng-focus="vm.helpModaListener(vm.vari[0].CH_MODULE, 'Modules_MOTD_Applies_to', 83)" >{{vm.vari[0].CH_MODULE}}</label>
                     <div id="appliesToCh" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCh"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="dm" ng-mouseenter="vm.openHelpInfo('Modules_MOTD_Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_MODULE}}</label>
+                    <label style="width: 30px" for="dm" ng-focus="vm.helpModaListener(vm.vari[0].DM_MODULE, 'Modules_MOTD_Applies_to', 84)" >{{vm.vari[0].DM_MODULE}}</label>
                     <div id="appliesToDm" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToDm"></div>
                 </div>
             </div>
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="gt" ng-mouseenter="vm.openHelpInfo('Modules_MOTD_Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GT_MODULE}}</label>
+                    <label style="width: 30px" for="gt" ng-focus="vm.helpModaListener(vm.vari[0].GT_MODULE, 'Modules_MOTD_Applies_to', 85)" >{{vm.vari[0].GT_MODULE}}</label>
                     <div id="appliesToGt" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToGt"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ip" ng-mouseenter="vm.openHelpInfo('Modules_MOTD_Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IP_MODULE}}</label>
+                    <label style="width: 30px" for="ip" ng-focus="vm.helpModaListener(vm.vari[0].IP_MODULE, 'Modules_MOTD_Applies_to', 86)" >{{vm.vari[0].IP_MODULE}}</label>
                     <div id="appliesToIp" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToIp"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="nc" ng-mouseenter="vm.openHelpInfo('Modules_MOTD_Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_MODULE}}</label>
+                    <label style="width: 30px" for="nc" ng-focus="vm.helpModaListener(vm.vari[0].NC_MODULE, 'Modules_MOTD_Applies_to', 87)" >{{vm.vari[0].NC_MODULE}}</label>
                     <div id="appliesToNc" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToNc"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ri" ng-mouseenter="vm.openHelpInfo('Modules_MOTD_Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RI_MODULE}}</label>
+                    <label style="width: 30px" for="ri" ng-focus="vm.helpModaListener(vm.vari[0].RI_MODULE, 'Modules_MOTD_Applies_to', 88)" >{{vm.vari[0].RI_MODULE}}</label>
                     <div id="appliesToRi" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToRi"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="sn" ng-mouseenter="vm.openHelpInfo('Modules_MOTD_Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_MODULE}}</label>
+                    <label style="width: 30px" for="sn" ng-focus="vm.helpModaListener(vm.vari[0].SN_MODULE, 'Modules_MOTD_Applies_to', 89)" >{{vm.vari[0].SN_MODULE}}</label>
                     <div id="appliesToSn" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSn"></div>
                 </div>
             </div>
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="spc" ng-mouseenter="vm.openHelpInfo('Modules_MOTD_Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPC_MODULE}}</label>
+                    <label style="width: 30px" for="spc" ng-focus="vm.helpModaListener(vm.vari[0].SPC_MODULE, 'Modules_MOTD_Applies_to', 90)" >{{vm.vari[0].SPC_MODULE}}</label>
                     <div id="appliesToSpc" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSpc"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="sr" ng-mouseenter="vm.openHelpInfo('Modules_MOTD_Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SR_MODULE}}</label>
+                    <label style="width: 30px" for="sr" ng-focus="vm.helpModaListener(vm.vari[0].SR_MODULE, 'Modules_MOTD_Applies_to', 91)" >{{vm.vari[0].SR_MODULE}}</label>
                     <div id="appliesToSr" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSr"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="tm" ng-mouseenter="vm.openHelpInfo('Modules_MOTD_Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TM_MODULE}}</label>
+                    <label style="width: 30px" for="tm" ng-focus="vm.helpModaListener(vm.vari[0].TM_MODULE, 'Modules_MOTD_Applies_to', 92)" >{{vm.vari[0].TM_MODULE}}</label>
                     <div id="appliesToTm" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToTm"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="sfe" ng-mouseenter="vm.openHelpInfo('Modules_MOTD_Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SFE_MODULE}}</label>
+                    <label style="width: 30px" for="sfe" ng-focus="vm.helpModaListener(vm.vari[0].SFE_MODULE, 'Modules_MOTD_Applies_to', 93)" >{{vm.vari[0].SFE_MODULE}}</label>
                     <div id="appliesToSfe" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSfe"></div>
                 </div>
                 <!-- <div class="row margin-btn-rows">
@@ -121,11 +121,11 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
-                    <label style="width: 85px" for="ac" ng-mouseenter="vm.openHelpInfo('MOTD_Settings_DM_Viewers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MOTD_DM_VIEWER}}</label>
+                    <label style="width: 85px" for="ac" ng-focus="vm.helpModaListener(vm.vari[0].MOTD_DM_VIEWER, 'MOTD_Settings_DM_Viewers', 94)" >{{vm.vari[0].MOTD_DM_VIEWER}}</label>
                     <div id="appliesToDmv" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToDmv"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 85px" for="am" ng-mouseenter="vm.openHelpInfo('MOTD_Settings_DM_Viewers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UNRESTRICTED}}</label>
+                    <label style="width: 85px" for="am" ng-focus="vm.helpModaListener(vm.vari[0].UNRESTRICTED, 'MOTD_Settings_DM_Viewers', 95)" >{{vm.vari[0].UNRESTRICTED}}</label>
                     <div id="dmvUnrestricted" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.dmvUnrestricted"></div>
                 </div>
             </div>

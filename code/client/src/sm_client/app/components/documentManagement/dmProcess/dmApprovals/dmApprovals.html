@@ -33,7 +33,7 @@
         <div>
             <div class="row">
                 <div class="col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPROVAL_COMMENT}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{vm.vari[0].APPROVAL_COMMENT}}</label>
                 </div>
             </div>
             <div class="row">
@@ -79,7 +79,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-3">
-                            <label ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PASSWORD}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Password', vm)" >{{ vm.vari[0].PASSWORD}}</label>
                         </div>
                         <div class="col-md-9">
                             <input type="password" ng-model="vm.changeAppr.password" class="form-control">

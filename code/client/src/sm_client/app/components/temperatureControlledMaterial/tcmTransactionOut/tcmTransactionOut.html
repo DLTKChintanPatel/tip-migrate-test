@@ -91,7 +91,7 @@
 	</div>
 	<div class="row margin-btn-rows">
         <div class="col-md-offset-4 col-md-4">
-            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label><span>
+            <label class="ng-binding" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label><span>
             </span>
             <select class="form-control" id="partNumberFld"
                 ng-options="type for type in vm.pnList"
@@ -103,7 +103,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-4">
             <div class="equal-margin">
-                <label ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Location_Code', vm)" >{{vm.vari[0].LOCATION_CODE}}</label>
                 <input type="text" class="form-control" ng-model="vm.currentRecord.locationCode"
                     ng-disabled="vm.screenReadOnly"
                     ng-change="vm.valueChanged($event,'locationCode')"  name="none" autocomplete="off"
@@ -112,7 +112,7 @@
         </div>
         <div class="col-md-4">
             <div class="row no-gutters has-feedback">
-                <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+                <label class="ng-binding" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
                 <div class="input-group">
                     <input type="text" id="tcm-workorder" ng-model="vm.currentRecord.workOrder"
                         class="form-control"
@@ -352,14 +352,14 @@
                 <div ng-if="vm.errorMessageShow" style="color: red"><span>{{ vm.getVariMessage(vm.authenticateWarningMessage) }}</span></div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOGIN_ID }}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Login_ID', vm)" >{{ vm.vari[0].LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-3">
                         <input type="text" ng-model="vm.supervisorLoginId" class="form-control">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
-                        <label ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PASSWORD }}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Password', vm)" >{{ vm.vari[0].PASSWORD }}</label>
                     </div>
                     <div class="col-sm-3">
                         <input type="password" ng-model="vm.supervisorPassword" class="form-control">
@@ -399,7 +399,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
                                 <label class="wrap-lablel"
-                                    ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+                                    ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
                             </div>
                             <div class="col-md-7">
                                 <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.workOrder" />
@@ -408,7 +408,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
                                 <label class="wrap-lablel"
-                                    ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                                    ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7">
                                 <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.partNumber" />
@@ -427,7 +427,7 @@
                     <div class="col-sm-4 col-md-4">
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}" ng-mouseenter="vm.openHelpInfo('Project_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Project_Number', vm)" >{{vm.vari[0].PROJECT}}</label>
                             </div>
                             <div class="col-md-7">
                                 <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.project" />
@@ -495,7 +495,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
                                 <label class="wrap-lablel"
-                                    ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                                    ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7">
                                 <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.partNumber" />
@@ -514,7 +514,7 @@
                     <div class="col-sm-4 col-md-4">
                         <div class="row margin-btn-rows">
                             <div class="col-md-5" style="text-align:right; padding-top:8px">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}" ng-mouseenter="vm.openHelpInfo('Project_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Project_Number', vm)" >{{vm.vari[0].PROJECT}}</label>
                             </div>
                             <div class="col-md-7">
                                 <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.project" />

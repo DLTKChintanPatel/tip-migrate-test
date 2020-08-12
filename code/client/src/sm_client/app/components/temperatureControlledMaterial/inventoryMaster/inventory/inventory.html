@@ -6,7 +6,7 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Lot_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_CODE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lot_Code', vm)" >{{vm.vari[0].LOT_CODE}}</label>
                 <span class="required" ng-show="vm.domain.newRecord">*</span>
             </div>
             <div class="row">
@@ -51,7 +51,7 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
                 <!-- <span class="required">*</span> -->
             </div>
             <div class="row">
@@ -68,7 +68,7 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Receiver_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Receiver_Number', vm)" >{{vm.vari[0].RECEIVER_NUMBER}}</label>
             </div>
             <div class="row">
                 <input capitalize="true" id="receiverNumberFld"
@@ -86,7 +86,7 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_NUMBER}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Number', vm)" >{{vm.vari[0].PO_NUMBER}}</label>
                 <span class="required" ng-hide="vm.disablePoNumberFields() || vm.partNumberOnly">*</span>
             </div>
             <div class="row">
@@ -106,7 +106,7 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Release_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_RELEASE_NUMBER}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Release_Number', vm)" >{{vm.vari[0].PO_RELEASE_NUMBER}}</label>
                 <span class="required" ng-hide="vm.disablePoNumberFields()">*</span>
             </div>
             <div class="row">
@@ -119,7 +119,7 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Line_Number', vm)" >{{vm.vari[0].PO_LINE_NUMBER}}</label>
                 <span class="required" ng-hide="vm.disablePoNumberFields()">*</span>
             </div>
             <div class="row">
@@ -146,7 +146,7 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier', vm)" >{{vm.vari[0].SUPPLIER}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.supplier"
@@ -155,7 +155,7 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Supplier_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER_NAME}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier_Name', vm)" >{{vm.vari[0].SUPPLIER_NAME}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.supplierName"
@@ -164,7 +164,7 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Site_Code', vm)" >{{vm.vari[0].SITE_CODE}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.siteCode"
@@ -175,7 +175,7 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Customer', vm)" >{{vm.vari[0].CUSTOMER}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text"
@@ -184,7 +184,7 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Date_of_Inventory', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_INVENTORY}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_of_Inventory', vm)" >{{vm.vari[0].DATE_OF_INVENTORY}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="vm.disableFldBasedOnCondition() || !vm.domain.newRecord" type="date"
@@ -203,7 +203,7 @@
         <div class="row">
             <div class="col-xs-4">
                 <div class="row">
-                    <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
                     <span class="required" ng-hide="!vm.partNumberOnly || (!vm.domain.newRecord && vm.record.partNumber)">*</span>
                 </div>
                 <div class="row">
@@ -220,7 +220,7 @@
             </div>
             <div class="col-xs-4">
                 <div class="row">
-                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="row">
                     <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.partDesc"
@@ -229,7 +229,7 @@
             </div>
             <div class="col-xs-4">
                 <div class="row">
-                    <label ng-mouseenter="vm.openHelpInfo('Buyer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUYER}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Buyer', vm)" >{{vm.vari[0].BUYER}}</label>
                 </div>
                 <div class="row">
                     <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.partBuyer"
@@ -244,7 +244,7 @@
         <div class="row">
             <div class="col-xs-4">
                 <div class="row">
-                    <label ng-mouseenter="vm.openHelpInfo('Planner', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PLANNER}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Planner', vm)" >{{vm.vari[0].PLANNER}}</label>
                 </div>
                 <div class="row">
                     <input class="form-control" type="text" ng-disabled="true" ng-model="vm.record.partPlanner"
@@ -257,7 +257,7 @@
             </div>
             <div class="col-xs-4">
                 <div class="row">
-                    <label ng-mouseenter="vm.openHelpInfo('Shelf_Life_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHELF_LIFE_DAYS}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Shelf_Life_Days', vm)" >{{vm.vari[0].SHELF_LIFE_DAYS}}</label>
                 </div>
                 <div class="row">
                     <input class="form-control" ng-disabled="true" type="text" validate-number ng-model="vm.record.shelfLife"
@@ -306,7 +306,7 @@
         <div class="row">
             <div class="col-xs-4">
                 <div class="row">
-                    <label ng-mouseenter="vm.openHelpInfo('Moisture_Sensitivity_Lvl', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MOISTURE_SENSITIVITY_LEVEL}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Moisture_Sensitivity_Lvl', vm)" >{{vm.vari[0].MOISTURE_SENSITIVITY_LEVEL}}</label>
                 </div>
                 <div class="row">
                     <input class="form-control" ng-disabled="true" type="string" ng-model="vm.record.mslLevel"
@@ -425,7 +425,7 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Inspected_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSPECTED_BY}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Inspected_By', vm)" >{{vm.vari[0].INSPECTED_BY}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.inspectedBy"
@@ -480,10 +480,10 @@
 </div>
 <div class="container">
     <fieldset>
-        <label ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{COMMENTS}}</label>
+        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{COMMENTS}}</label>
         <div class="row mt50">
             <div class="col-md-12">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMENTS}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{vm.vari[0].COMMENTS}}</label>
                 <div id="inventoryTabMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar class="dropup" settings="vm.inventoryMasterAttachSettings"
                                save-parent="vm.saveInventoryMasterAttachments(attachmentGrp)"></attachmentbar>
@@ -495,7 +495,7 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-value="vm.dateToFrmtDateDetailed(vm.record.dateRevised)"
@@ -504,7 +504,7 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.revisedBy"
@@ -517,7 +517,7 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.revision"

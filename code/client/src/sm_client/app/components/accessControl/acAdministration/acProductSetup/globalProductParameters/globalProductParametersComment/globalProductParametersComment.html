@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMENTS}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', 113)" >{{vm.vari[0].COMMENTS}}</label>
                 <div id="htmlEditorContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar class="dropup" settings="vm.globalParamsAttachmentSettings" save-parent="vm.saveGlobalParamsAttachment(attachmentGrp)"></attachmentbar>
             </div>

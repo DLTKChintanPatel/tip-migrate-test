@@ -58,14 +58,14 @@
             <div class="col-sm-9">
                 <div class="row">
                     <div class="col-sm-4 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Audit_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUDIT_TYPE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Audit_Type', vm)" >{{vm.vari[0].AUDIT_TYPE}}</label>
                         <input id="auditType" type="text" class="form-control input" ng-model="vm.domain.headerData.auditType" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true" name="auditType" autocomplete="off"/>
                         <span ng-click="vm.openAuditTypeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-8 form-group has-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
-                        <label ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Location_Code', vm)" >{{vm.vari[0].LOCATION_CODE}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.headerData.location" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true" name="none" autocomplete="off"/>
                         <span ng-click="vm.openLocationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                             <i class="fa fa-ellipsis-v"></i>
@@ -74,25 +74,25 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier', vm)" >{{vm.vari[0].SUPPLIER}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.headerData.supplier" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true" ng-onblur="vm.validateSupplier();" name="none" autocomplete="off"/>
                         <span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-4 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Site_Code', vm)" >{{vm.vari[0].SITE_CODE}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.headerData.siteCode" readonly capitalize="true" ng-if="!vm.domain.recordCreationInProcess" name="none" autocomplete="off"/>
                         <select ng-model="vm.domain.headerData.siteCode" class="form-control" ng-options="x for x in vm.domain.siteCodeList" style="width:auto;" ng-if="vm.domain.recordCreationInProcess"></select>
                     </div>
                     <div class="col-sm-2 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.headerData.businessUnit" ng-readonly="true" capitalize="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.headerData.partNumber" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true" name="none" autocomplete="off"/>
                         <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                             <i class="fa fa-ellipsis-v"></i>

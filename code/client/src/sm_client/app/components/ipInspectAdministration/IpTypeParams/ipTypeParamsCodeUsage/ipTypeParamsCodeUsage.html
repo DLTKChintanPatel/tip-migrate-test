@@ -5,13 +5,13 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6 col-xs-6 ">
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Defect_Code_Entry', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].ALLOW_DEFECT_CODE_ENTRY_DURING_INSPECTIONS}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Defect_Code_Entry', vm)" >{{ vm.vari[0].ALLOW_DEFECT_CODE_ENTRY_DURING_INSPECTIONS}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.allowDefectCode"/>
                     </div>
                     <div class="col-md-4 col-sm-6 col-xs-6 ">
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Cause_Code_Entry', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].ALLOW_CAUSE_CODE_ENTRY_DURING_INSPECTIONS}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Cause_Code_Entry', vm)" >{{ vm.vari[0].ALLOW_CAUSE_CODE_ENTRY_DURING_INSPECTIONS}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.allowCauseCode"/>
@@ -19,14 +19,14 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6 col-xs-6 ">
-                        <label ng-mouseenter="vm.openHelpInfo('Force_Use_Defect_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].FORCE_USE_OF_DEFECT_CODE_ON_FAILED_CRITERIA}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Force_Use_Defect_Code', vm)" >{{ vm.vari[0].FORCE_USE_OF_DEFECT_CODE_ON_FAILED_CRITERIA}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
                         <select class="form-control" ng-model="vm.domain.selectedListRow.frcDefectCodeFailCrit" ng-disabled="vm.domain.selectedListRow.allowDefectCode =='F' || !vm.domain.setScreenAccess()" ng-options="select.id as select.name for select in vm.messageTypeArray"  ng-change="vm.dataChanged()">
                         </select>  
                     </div>
                     <div class="col-md-4 col-sm-6 col-xs-6 ">
-                        <label ng-mouseenter="vm.openHelpInfo('Use_Project_to_Program_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_Project_to_Program_Code', vm)" >{{ vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useProjectToProgram"/>
@@ -39,7 +39,7 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SELECT_ONLY_ONE}}">{{vm.vari[0].SELECT_ONLY_ONE}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-9 col-sm-9 col-xs-9 ">
-                                <label ng-mouseenter="vm.openHelpInfo('Use_Proc_Code_to_Def_Rel', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].USE_PROCESS_CODE_TO_DEFECT_CODE_RELATION}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_Proc_Code_to_Def_Rel', vm)" >{{ vm.vari[0].USE_PROCESS_CODE_TO_DEFECT_CODE_RELATION}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.selectedListRow.useProcessToDefect == 'T'? vm.domain.selectedListRow.useDefectLocRel = 'F': false ;vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.allowDefectCode =='F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useProcessToDefect"/>
@@ -47,7 +47,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-9 col-sm-6 col-xs-9 ">
-                                <label ng-mouseenter="vm.openHelpInfo('Use_Defect_Location_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].USE_DEFECT_LOCATION_TO_DEFECT_CODE_RELATION}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_Defect_Location_to', vm)" >{{ vm.vari[0].USE_DEFECT_LOCATION_TO_DEFECT_CODE_RELATION}}</label>
                             </div>
                             <div class="col-md-1 col-sm-6 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.selectedListRow.useDefectLocRel == 'T'? vm.domain.selectedListRow.useProcessToDefect = 'F': false ;vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.allowDefectCode =='F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useDefectLocRel"/>

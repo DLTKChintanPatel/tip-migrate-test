@@ -2,7 +2,7 @@
     <div id="" class="white-bk">
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-3">
-                <label ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE}}</label>    
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Commodity_Code', vm)" >{{vm.vari[0].COMMODITY_CODE}}</label>    
             </div> 
             <div class="col-md-4 co-md-6">
                 <div class="input-group add-on has-feedback">
@@ -17,7 +17,7 @@
         </div> 
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-4">
-                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>    
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>    
             </div> 
             <div class="col-md-4 co-md-8">
                 <div class="input-group add-on has-feedback">

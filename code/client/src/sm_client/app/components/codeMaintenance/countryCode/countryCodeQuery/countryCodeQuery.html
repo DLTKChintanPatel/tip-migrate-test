@@ -13,7 +13,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Country', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COUNTRY_CODE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Country', vm)" >{{vm.vari[0].COUNTRY_CODE}}</label>
                 <input type="text" maxlength="3" class="form-control input-sm" ng-model="vm.domain.queryData.countryCode" capitalize="true" name="none" autocomplete="off"/>
             </div>
         </div>
@@ -21,7 +21,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COUNTRY_NAME}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].COUNTRY_NAME}}</label>
                 <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.queryData.countryName" name="none" autocomplete="off"/>
             </div>
         </div>

@@ -1,7 +1,7 @@
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-sm-2 text-right">
-            <label ng-mouseenter="vm.openHelpInfo('Filter', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_TYPE_FILTER}}</label>
+            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Filter', vm)" >{{vm.vari[0].CH_TYPE_FILTER}}</label>
         </div>
         <div class="col-sm-2">
             <input type="text" class="form-control" ng-keyup="vm.chTypeFilter()" ng-model="vm.domain.chTypeFilterValue" capitalize="true" name="none" autocomplete="off">

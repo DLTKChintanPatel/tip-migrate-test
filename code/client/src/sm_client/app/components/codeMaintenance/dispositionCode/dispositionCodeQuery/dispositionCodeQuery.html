@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPOSITION_CODE}}" ng-mouseenter="vm.openHelpInfo('Disposition_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPOSITION_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPOSITION_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Disposition_Code', vm)" >{{vm.vari[0].DISPOSITION_CODE}}</label>
                 <input type="text" maxlength="3" class="form-control uppercase" ng-model="vm.domain.queryData.disCode" capitalize="true" name="none" autocomplete="off">
             </div>
         </div>
@@ -19,22 +19,22 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.disLongDesc" name="none" autocomplete="off">
             </div>
         </div>
     </div>
     <div class="row" style="padding-top:6px">
         <div class="col-md-12">
-            <label ng-mouseenter="vm.openHelpInfo('MRP_Disp_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MRP_DISPOSITION_CODE}}</label>
+            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'MRP_Disp_Code', vm)" >{{vm.vari[0].MRP_DISPOSITION_CODE}}</label>
             <select class="form-control" ng-model="vm.domain.queryData.mrpDisCode" ng-options="x for x in ['','A','D','M','P','R','S','T']" style="width:auto; display:inline"></select>
-            <label ng-mouseenter="vm.openHelpInfo('MRP_Disp_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MRP_DISPOSITION_CODE_OPTIONS}}</label>
+            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'MRP_Disp_Code', vm)" >{{vm.vari[0].MRP_DISPOSITION_CODE_OPTIONS}}</label>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-6 col-md-10 col-sm-12">
             <div class="pull-right">
-                <label ng-mouseenter="vm.openHelpInfo('Force_Creation_Failure_Chain', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FORCE_FAILURE_CHAIN_CREATION}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Force_Creation_Failure_Chain', vm)" >{{vm.vari[0].FORCE_FAILURE_CHAIN_CREATION}}</label>
                 <div id="forceFailChain" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forceFailChain"></div> 
             </div>
         </div>
@@ -42,7 +42,7 @@
     <div class="row">
         <div class="col-lg-6 col-md-10 col-sm-12">
             <div class="pull-right">
-                <label ng-mouseenter="vm.openHelpInfo('Force_Pop_Up_if_Associated', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FORCE_POPUP_COMPLETE_WITH_NC_LINE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Force_Pop_Up_if_Associated', vm)" >{{vm.vari[0].FORCE_POPUP_COMPLETE_WITH_NC_LINE}}</label>
                 <div id="forcePopupComplete" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forcePopupComplete"></div> 
             </div>
         </div>
@@ -50,7 +50,7 @@
     <div class="row">
         <div class="col-lg-6 col-md-10 col-sm-12">
             <div class="pull-right">
-                <label ng-mouseenter="vm.openHelpInfo('Prompt_User_for_Traceable', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Prompt_User_for_Traceable', vm)" >{{vm.vari[0].PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE}}</label>
                 <div id="promptForConfigUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.promptForConfigUpdate"></div> 
             </div>
         </div>
@@ -58,7 +58,7 @@
     <div class="row">
         <div class="col-lg-6 col-md-10 col-sm-12">
             <div class="pull-right">
-                <label ng-mouseenter="vm.openHelpInfo('Acceptable_DHE_with_AR', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACCEPTABLE_FOR_DEVICE_HISTORY_EXCEPTION_CHECKING}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Acceptable_DHE_with_AR', vm)" >{{vm.vari[0].ACCEPTABLE_FOR_DEVICE_HISTORY_EXCEPTION_CHECKING}}</label>
                 <div id="deviceHistoryCheck" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.deviceHistoryCheck"></div> 
             </div>
         </div>
@@ -66,7 +66,7 @@
     <div class="row">
         <div class="col-lg-6 col-md-10 col-sm-12">
             <div class="pull-right">
-                <label ng-mouseenter="vm.openHelpInfo('Use_for_Quantifying_Rework', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_FOR_QUANTIFYING_EXCESSIVE_REWORK}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_for_Quantifying_Rework', vm)" >{{vm.vari[0].USE_FOR_QUANTIFYING_EXCESSIVE_REWORK}}</label>
                 <div id="useForRework" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useForRework"></div> 
             </div>
         </div>

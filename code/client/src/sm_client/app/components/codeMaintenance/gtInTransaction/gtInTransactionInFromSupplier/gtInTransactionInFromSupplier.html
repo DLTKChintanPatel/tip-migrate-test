@@ -33,7 +33,7 @@
                     </div></div>
                     <div class="col-md-2 col-sm-2  col-lg-2 col-xs-2">
                             <div class="equal-margin has-feedback form-group">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}" ng-mouseenter="vm.openHelpInfo('Work_Shift', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_SHIFT }}</label>
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Shift', vm)" >{{vm.vari[0].WORK_SHIFT }}</label>
                                     <input type="text" class="form-control  has-feedback" ng-disables="vm.TransSup" ng-model="vm.record.alternateGtLocationContact"
                                             ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                                           
@@ -54,7 +54,7 @@
                         </div>
                         </div>
                         <div class='col-xs-6'>
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Asset_Number', vm)" >{{vm.vari[0].ASSET_NUMBER}}</label>
                                 <input type="text" class="form-control  has-feedback" ng-model="vm.record.toolNum"
                                 ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                                 <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
@@ -94,7 +94,7 @@
         <div class="row">
                 <div class="col-md-12">
                         <div class="equal-margin has-feedback form-group">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-mouseenter="vm.openHelpInfo('Date_Calibration_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Calibration_Due', vm)" >
                             {{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.calDueDate"
                                 id="calDueDate" name="calDueDate" autocomplete="off">
@@ -104,7 +104,7 @@
         <div class="row">
                 <div class="col-md-12">
                         <div class="equal-margin has-feedback form-group">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-mouseenter="vm.openHelpInfo('Calibration_Cost', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Calibration_Cost', vm)" >
                             {{vm.vari[0].CALIBRATION_COST}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.calibrationCost"
                                 id="calibrationCost" name="calibrationCost" autocomplete="off">
@@ -114,7 +114,7 @@
         <div class="row">
                 <div class="col-md-12">
                         <div class="equal-margin has-feedback form-group">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION }}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Stock_Room_Location', vm)" >{{vm.vari[0].STOCK_ROOM_LOCATION }}</label>
                             <input type="text" class="form-control  has-feedback" ng-model="vm.record.inStockRoom"
                             ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                             <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
@@ -134,7 +134,7 @@
                         <div class="row">
                                 <div class="col-md-12">
                                         <div class="equal-margin has-feedback form-group">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-mouseenter="vm.openHelpInfo('Certification_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Certification_Number', vm)" >
                                             {{vm.vari[0].CERTIFICATION_NUMBER}}</label>
                                             <input type="text" maxlength="20" class="form-control" ng-model="vm.record.certificateNum"
                                                 id="certificateNum" name="certificateNum" autocomplete="off">
@@ -144,7 +144,7 @@
                         <div class="row">
                                 <div class="col-md-12">
                                         <div class="equal-margin has-feedback form-group">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-mouseenter="vm.openHelpInfo('Date_Calibration_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Calibration_Due', vm)" >
                                             {{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
                                             <input type="date" maxlength="20" class="form-control" ng-model="vm.record.calDueDate"
                                                 id="calDueDate">
@@ -154,7 +154,7 @@
                         <div class="row">
                                 <div class="col-md-12">
                                         <div class="equal-margin has-feedback form-group">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-mouseenter="vm.openHelpInfo('Date_of_Authorizing_Document', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_of_Authorizing_Document', vm)" >{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
                                             <input type="date" maxlength="20" class="form-control" ng-model="vm.record.contractAuthDoc"
                                                 id="contractAuthDoc">
                                         </div>

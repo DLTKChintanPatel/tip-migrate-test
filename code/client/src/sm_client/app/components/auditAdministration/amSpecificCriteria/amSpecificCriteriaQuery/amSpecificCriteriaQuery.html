@@ -4,7 +4,7 @@
             <div class="col-sm-7">
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Specific_Criteria_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Specific_Criteria_Code', vm)" >{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.query.critCode" capitalize="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
@@ -12,7 +12,7 @@
             <div class="col-sm-5">
                 <div class="row">
                     <div class="pull-right">
-                        <div dx-check-box='{value: true}' ng-model="vm.domain.query.active"></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACTIVE}}</label>
+                        <div dx-check-box='{value: true}' ng-model="vm.domain.query.active"></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Active_Status', vm)" >{{vm.vari[0].ACTIVE}}</label>
                         <button class="btn btn-primary" type="button" ng-click="vm.queryClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
                         <button class="btn btn-primary" type="button" ng-click="vm.queryOk()" ng-attr-title="{{vm.vari[0].OK}}">{{vm.vari[0].OK}}</button>
                     </div>
@@ -21,7 +21,7 @@
             <div class="col-sm-7">
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
                         <input type="text" class="form-control" ng-model="vm.domain.query.partNumber" name="none" autocomplete="off">
                         <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -35,7 +35,7 @@
             <div class="col-sm-7">
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier', vm)" >{{vm.vari[0].SUPPLIER}}</label>
                         <input type="text" class="form-control" ng-blur="vm.updatedSupplier()" ng-model="vm.domain.query.supplierNumber" name="none" autocomplete="off">
                             <span ng-click="vm.openSupplierFind()" list="supplierMRUList" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -49,7 +49,7 @@
             <div class="col-sm-7">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6 equal-margin has-feedback">
-                        <label style="width:170px;" ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
+                        <label style="width:170px;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Site_Code', vm)" >{{vm.vari[0].SITE_CODE}}</label>
                         <select class="form-control" ng-model="vm.domain.query.siteCode"
                             ng-options="item for item in vm.siteCodeList">
                         </select>
@@ -63,7 +63,7 @@
             <div class="col-sm-7">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6 equal-margin has-feedback">
-                        <label style="width:170px;" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
+                        <label style="width:170px;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Location_Code', vm)" >{{vm.vari[0].LOCATION_CODE}}</label>
                         <input type="text" class="form-control" ng-model="vm.domain.query.locationCode" name="none" autocomplete="off">
                             <span ng-click="vm.openLocationFind()" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -74,7 +74,7 @@
             <div class="col-sm-7">
                 <div class="row">
                     <div class="col-sm-6 equal-margin has-feedback">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].AUDIT_TYPE}}" ng-mouseenter="vm.openHelpInfo('Audit_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUDIT_TYPE}}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].AUDIT_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Audit_Type', vm)" >{{vm.vari[0].AUDIT_TYPE}}</label>
                         <input type="text" class="form-control" ng-model="vm.domain.query.auditType" name="none" autocomplete="off">
                             <span ng-click="vm.openAuditTypeFind()" style="pointer-events: auto;cursor:pointer;padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>

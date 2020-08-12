@@ -2,7 +2,7 @@
     <div class="white-bk" style="padding:20px">
         <div class="row">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.query.active"></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.query.active"></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Active_Status', vm)" >{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
             </div>
@@ -15,7 +15,7 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].UPPER_LEVEL}}">{{vm.vari[0].UPPER_LEVEL}}</legend>
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
                             <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.query.ulPartNumber" name="none" autocomplete="off">
                             <span ng-click="vm.openUlPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -27,43 +27,43 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Revision', vm)" >{{vm.vari[0].PART_REVISION}}</label>
                             <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.query.ulPartRevision" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
                             <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.query.ulRevisedBy" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-8 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
                             <input type="date" class="form-control" ng-model="vm.domain.query.ulDateRevised" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BOM_REVISION}}" ng-mouseenter="vm.openHelpInfo('BOM_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BOM_REVISION}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BOM_REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'BOM_Revision', vm)" >{{vm.vari[0].BOM_REVISION}}</label>
                             <input type="text" class="form-control" ng-model="vm.domain.query.ulBomRevision" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ALTERNATE}}" ng-mouseenter="vm.openHelpInfo('Alternate_Routing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALTERNATE}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ALTERNATE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Alternate_Routing', vm)" >{{vm.vari[0].ALTERNATE}}</label>
                             <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.query.ulAlternate" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].HOST_ORG}}" ng-mouseenter="vm.openHelpInfo('Host_Organization', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HOST_ORG}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].HOST_ORG}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Host_Organization', vm)" >{{vm.vari[0].HOST_ORG}}</label>
                             <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.query.ulHostOrg" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
                             <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.query.ulWorkOrder" capitalize="true" name="none" autocomplete="off">
                             <span ng-click="vm.openUlWorkOrderFind()" list="workOrderMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -75,13 +75,13 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BOM_CONFIGURATION_ID}}" ng-mouseenter="vm.openHelpInfo('BOM_Configuration_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BOM_CONFIGURATION_ID}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BOM_CONFIGURATION_ID}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'BOM_Configuration_ID', vm)" >{{vm.vari[0].BOM_CONFIGURATION_ID}}</label>
                             <input type="text" maxlength="11" class="form-control" ng-model="vm.domain.query.ulBomConfigId" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}" ng-mouseenter="vm.openHelpInfo('Part_Criticality', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Criticality', vm)" >{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                             <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.query.ulPartCriticalityCode" name="none" autocomplete="off">
                             <span ng-click="vm.openUlPartCriticalityFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -90,13 +90,13 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLANNER}}" ng-mouseenter="vm.openHelpInfo('Planner', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PLANNER}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLANNER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Planner', vm)" >{{vm.vari[0].PLANNER}}</label>
                             <input type="text" maxlength="12" class="form-control" ng-model="vm.domain.query.ulPlanner" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-10">
-                            <label ng-mouseenter="vm.openHelpInfo('Externally_Managed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Externally_Managed', vm)" >
                                 <!-- <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly" 
                                     ng-true-value="'T'" 
@@ -116,7 +116,7 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].LOWER_LEVEL}}">{{vm.vari[0].LOWER_LEVEL}}</legend>
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
                             <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.query.llPartNumber" name="none" autocomplete="off">
                             <span ng-click="vm.openLlPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -128,20 +128,20 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}" ng-mouseenter="vm.openHelpInfo('Part_Criticality', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Criticality', vm)" >{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                             <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.query.llPartCriticalityCode" name="none" autocomplete="off">
                             <span ng-click="vm.openLlPartCriticalityFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
                         <div class="col-sm-6 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].STEP_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Step_Order_Sub_Step_Order', vm)" >{{vm.vari[0].STEP_ORDER}}</label>
                             <input type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" ng-model="vm.domain.query.stepOrder" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLANNER}}" ng-mouseenter="vm.openHelpInfo('Planner', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PLANNER}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLANNER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Planner', vm)" >{{vm.vari[0].PLANNER}}</label>
                             <input type="text" maxlength="12" class="form-control" ng-model="vm.domain.query.llplanner" name="none" autocomplete="off">
                         </div>
                         <div class="col-sm-6 equal-margin has-feedback">
@@ -150,7 +150,7 @@
                         </div>
                     </div>
                     <div class="row">
-                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_SERIAL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_SERIAL_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Trace_By_group', vm)" >
                             {{vm.vari[0].TRACE_BY_SERIAL_NUMBER }}
                             <div id="llTraceBySerialNumber" 
                                 ng-disabled="vm.screenIsViewOnly" 
@@ -159,7 +159,7 @@
                             >
                             </div>  
                         </label>
-                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_TRACE_CODE}}" ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_TRACE_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Trace_By_group', vm)" >
                             {{vm.vari[0].TRACE_BY_TRACE_CODE }}
                             <div id="llTraceByTraceCode" 
                                 ng-disabled="vm.screenIsViewOnly" 
@@ -170,7 +170,7 @@
                         </label>
                     </div>
                     <div class="row">
-                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_HEAT_CODE}}" ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_HEAT_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Trace_By_group', vm)" >
                             {{vm.vari[0].TRACE_BY_HEAT_CODE }}
                             <div id="llTraceByHeatCode" 
                                 ng-disabled="vm.screenIsViewOnly"
@@ -179,7 +179,7 @@
                             >
                             </div> 
                         </label>
-                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_RECEIVER_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_RECEIVER_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Trace_By_group', vm)" >
                             {{vm.vari[0].TRACE_BY_RECEIVER_NUMBER }}
                             <div id="llTraceByReceiverNumber" 
                                 ng-disabled="vm.screenIsViewOnly"
@@ -190,7 +190,7 @@
                         </label>
                     </div>
                     <div class="row">
-                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_DATE_CODE}}" ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_DATE_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Trace_By_group', vm)" >
                             {{vm.vari[0].TRACE_BY_DATE_CODE }}
                             <div id="llTraceByDateCode" 
                                 ng-disabled="vm.screenIsViewOnly"
@@ -199,7 +199,7 @@
                             >
                             </div> 
                         </label>
-                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_WORK_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Trace_By_group', vm)" >
                             {{vm.vari[0].TRACE_BY_WORK_ORDER }}
                             <div id="llTraceByWorkOrder"
                                 ng-disabled="vm.screenIsViewOnly"
@@ -210,7 +210,7 @@
                         </label>
                     </div>
                     <div class="row">
-                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_LOT_CODE}}" ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_LOT_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Trace_By_group', vm)" >
                             {{vm.vari[0].TRACE_BY_LOT_CODE }}
                             <div id="llTraceByLotCode"
                                 ng-disabled="vm.screenIsViewOnly"
@@ -219,7 +219,7 @@
                             >
                             </div>
                         </label>
-                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_UID}}" ng-mouseenter="vm.openHelpInfo('Trace_By_group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_UID}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Trace_By_group', vm)" >
                             {{vm.vari[0].TRACE_BY_UID }}
                             <div id="llTraceByUid" 
                                 ng-disabled="vm.screenIsViewOnly"
@@ -232,7 +232,7 @@
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SOFTWARE_TYPE}}">{{vm.vari[0].SOFTWARE_TYPE}}</legend>
                         <div class="row">
-                            <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].NA}}" ng-mouseenter="vm.openHelpInfo('Software_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                            <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].NA}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Software_Type', vm)" >
                                 {{vm.vari[0].NA}}
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly" 
@@ -240,7 +240,7 @@
                                     ng-change = "vm.updateSoftwareTypes()"
                                 />  
                             </label>
-                            <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].CSC}}" ng-mouseenter="vm.openHelpInfo('Software_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                            <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].CSC}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Software_Type', vm)" >
                                 {{vm.vari[0].CSC}}
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly"
@@ -248,7 +248,7 @@
                                     ng-change = "vm.updateSoftwareTypes()"
                                 />  
                             </label>
-                            <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].CSCI}}" ng-mouseenter="vm.openHelpInfo('Software_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                            <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].CSCI}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Software_Type', vm)" >
                                 {{vm.vari[0].CSCI}}
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly"
@@ -261,7 +261,7 @@
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ITEM_TYPE}}">{{vm.vari[0].ITEM_TYPE}}</legend>
                         <div class="row">
-                            <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].ENGINEERING}}" ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                            <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].ENGINEERING}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Item_Type_GB', vm)" >
                                 {{vm.vari[0].ENGINEERING}}
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly"
@@ -269,7 +269,7 @@
                                     ng-change = "vm.updateItemTypes()"
                                 />  
                             </label>
-                            <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].MANUFACTURING}}" ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                            <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].MANUFACTURING}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Item_Type_GB', vm)" >
                                 {{vm.vari[0].MANUFACTURING}}
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly"
@@ -277,7 +277,7 @@
                                     ng-change = "vm.updateItemTypes()"
                                 />  
                             </label>
-                            <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].PHANTOM}}" ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                            <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].PHANTOM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Item_Type_GB', vm)" >
                                 {{vm.vari[0].PHANTOM}}
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly"
@@ -289,7 +289,7 @@
                     </fieldset>
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PHANTOM_NEXT_ASSEMBLY}}" ng-mouseenter="vm.openHelpInfo('Phantom_Next_Assy', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PHANTOM_NEXT_ASSEMBLY}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PHANTOM_NEXT_ASSEMBLY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Phantom_Next_Assy', vm)" >{{vm.vari[0].PHANTOM_NEXT_ASSEMBLY}}</label>
                             <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.query.llPhantomNextAssembly" name="none" autocomplete="off">
                             <span ng-click="vm.openPhantomPartNumberFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
@@ -298,13 +298,13 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ECP_NUMBER}}" ng-mouseenter="vm.openHelpInfo('ECP_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ECP_NUMBER}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ECP_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'ECP_Number', vm)" >{{vm.vari[0].ECP_NUMBER}}</label>
                             <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.query.llEcpNumber" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-10">
-                            <label ng-mouseenter="vm.openHelpInfo('Externally_Managed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Externally_Managed', vm)" >
                                 <!-- <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly" 
                                     ng-true-value="'T'" 

@@ -7,7 +7,7 @@
                         <div class="col-md-6 col-sm-6 col-xs-12 ">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Sample_Method', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_SAMPLE_METHOD}}</label>
+                                    <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Sample_Method', vm)" >{{vm.vari[0].DEFAULT_SAMPLE_METHOD}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.sampMthdDflt" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.methodChanged()">
@@ -18,7 +18,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <label style="float: right;" ng-mouseenter="vm.openHelpInfo('AQL', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AQL}}</label>
+                                    <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'AQL', vm)" >{{vm.vari[0].AQL}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
                                     <span>
@@ -29,7 +29,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Inspection_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSPECTION_LEVEL}}</label>
+                                    <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Inspection_Level', vm)" >{{vm.vari[0].INSPECTION_LEVEL}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.inspLevelDflt" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -40,7 +40,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Unit_of_Measure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
+                                    <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Unit_of_Measure', vm)" >{{vm.vari[0].UNIT_OF_MEASURE}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
                                     <input type="text"class="form-control" ng-change="vm.dataChanged()" maxlength="3" ng-model="vm.domain.selectedListRow.defUnits" ng-disabled="!vm.domain.setScreenAccess()" capitalize="true" name="none" autocomplete="off"/>
@@ -48,7 +48,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Skip_Country_of_Origin', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKIP_COUNTRY_OF_ORIGIN_FIELD}}</label>
+                                    <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skip_Country_of_Origin', vm)" >{{vm.vari[0].SKIP_COUNTRY_OF_ORIGIN_FIELD}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
                                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.skipCoOfOrigin" ng-disabled="!vm.domain.setScreenAccess()"/>
@@ -56,7 +56,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Classification_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLASSIFICATION_CODE}}</label>
+                                    <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Classification_Code', vm)" >{{vm.vari[0].CLASSIFICATION_CODE}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.dfltClassification" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
@@ -72,25 +72,25 @@
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltFirstarticle" ng-disabled="!vm.domain.setScreenAccess()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('First_Article', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FIRST_ARTICLE}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'First_Article', vm)" >{{vm.vari[0].FIRST_ARTICLE}}</label>
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltLotByLot" ng-disabled="!vm.domain.setScreenAccess()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Standard_Lot', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STANDARD_LOT}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Standard_Lot', vm)" >{{vm.vari[0].STANDARD_LOT}}</label>
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltRework" ng-disabled="!vm.domain.setScreenAccess()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Rework', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REWORK}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Rework', vm)" >{{vm.vari[0].REWORK}}</label>
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
                                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltEngineering" ng-disabled="!vm.domain.setScreenAccess()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Engineering', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENGINEERING}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Engineering', vm)" >{{vm.vari[0].ENGINEERING}}</label>
                                     </div>
                                 </div>
                             </fieldset>

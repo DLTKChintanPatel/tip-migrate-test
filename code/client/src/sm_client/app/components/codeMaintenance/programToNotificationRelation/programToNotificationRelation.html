@@ -22,13 +22,13 @@
     </div>
     <div class="row" style="margin-top: 5px;">
         <div class="col-md-2 col-sm-4">
-            <label class="pull-right" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}" ng-mouseenter="vm.openHelpInfo('Program_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROGRAM_CODE}}</label>
+            <label class="pull-right" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Program_Code', vm)" >{{vm.vari[0].PROGRAM_CODE}}</label>
         </div>
         <div class="col-md-3 col-sm-6">
             <input type="text" class="form-control" readonly ng-model="vm.domain.selectedProgram.programCode"/>
         </div>
         <div class="col-md-2 col-sm-4">
-            <label class="pull-right" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+            <label class="pull-right" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
         </div>
         <div class="col-md-3 col-sm-6">
             <input type="text" class="form-control" readonly ng-model="vm.domain.selectedProgram.programDesc"/>

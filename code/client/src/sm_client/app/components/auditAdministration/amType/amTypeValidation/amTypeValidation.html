@@ -4,7 +4,7 @@
             <div class="tipitem margin-betn-divs">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Entry_of_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Entry_of_Date', vm)" >
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
@@ -18,7 +18,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Entry_of_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Entry_of_Date', vm)" >
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
@@ -32,7 +32,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Entry_of_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Entry_of_Date', vm)" >
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
@@ -46,13 +46,13 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED}}</label>
                         <select ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-model="vm.domain.currentSelectedRecord.reqPassFail" ng-change="vm.dataChanged()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
                     </div>
                 </div> 
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Require_Supplier_Site_Code_when', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Require_Supplier_Site_Code_when', vm)" >
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
@@ -66,7 +66,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Require_Approval_of_an_Audit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Require_Approval_of_an_Audit', vm)" >
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 

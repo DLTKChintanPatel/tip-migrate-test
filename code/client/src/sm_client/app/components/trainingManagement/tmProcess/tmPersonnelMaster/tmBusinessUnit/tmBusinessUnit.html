@@ -7,15 +7,15 @@
                     <button type="button" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.auditTrailBtnClicked()">{{vm.vari[0].AUDIT_TRAIL}}</button>
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label>
                     <input type="text" maxlength="20" class="form-control" ng-model="vm.record.revision" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
                     <input type="text" maxlength="20" class="form-control" ng-model="vm.record.dateModified" readonly>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
                     <input type="text" maxlength="20" class="form-control" ng-model="vm.record.whoModified" readonly name="none" autocomplete="off">
                 </div>
             </fieldset>
@@ -28,7 +28,7 @@
                     <input type="text" maxlength="20" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Allow_Access_to_Current_Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Access_to_Current_Business_Unit', vm)" >{{vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT}}</label>
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.allowBuAccess" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()">
                 </div>
             </fieldset>
@@ -40,7 +40,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CURRENT_BUSINESS_UNIT}}">{{vm.vari[0].CURRENT_BUSINESS_UNIT}}</legend>
                 <div class="row">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER }}" ng-mouseenter="vm.openHelpInfo('Department_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER }}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Department_Number', vm)" >{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
                         <!-- option.deptNumber as ( option.deptNumber + '   -   ' + option.deptCode + '   -   '+ option.deptName + '   -   ' + option.businessUnit) -->
                         <select ng-model="vm.record.deptNum" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()" class="form-control" ng-options="option.deptNumber as ( option.deptNumber + '   -   ' + option.deptCode + '   -   '+ option.deptName + '   -   ' + option.businessUnit) for option in vm.domain.departmentList"></select>
                     </div>
@@ -51,7 +51,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-5 col-sm-10">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPERVISOR_PERSONNEL_ID }}" ng-mouseenter="vm.openHelpInfo('Supervisor', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPERVISOR_PERSONNEL_ID}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPERVISOR_PERSONNEL_ID }}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supervisor', vm)" >{{vm.vari[0].SUPERVISOR_PERSONNEL_ID}}</label>
                         <input type="text" maxlength="20" class="form-control" ng-model="vm.record.supervisor" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly() || (vm.record.supervisor && !vm.domain.recordEdited)" capitalize="true" name="none" autocomplete="off">
                         <span ng-hide="!vm.record.supervisor" ng-click="vm.showInfoDrilldownFrom(vm.record.supervisor, vm.vari[0].SUPERVISOR_INFORMATION, vm.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR)" style="pointer-events: auto; cursor:pointer; margin-top: 20px" ng-class="{'icon-position-1': vm.domain.accessType != 'E' || vm.isScreenReadOnly() || (vm.record.supervisor && !vm.domain.recordEdited), 'icon-position-2': (vm.domain.accessType == 'E' && vm.domain.recordEdited)  }" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
                         <span ng-hide="vm.domain.accessType != 'E' || vm.isScreenReadOnly() || (vm.record.supervisor && !vm.domain.recordEdited)" style="pointer-events: auto; cursor:pointer; margin-top: 20px" ng-click="!vm.isScreenReadOnly() && vm.personalMasterFindForm()" class="form-control-feedback icon-position-1"><i class="fa fa-ellipsis-v" /></span>
@@ -60,7 +60,7 @@
                 <div class="row">
                     <div class="col-md-4 col-sm-6">
                         <div>
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT }}" ng-mouseenter="vm.openHelpInfo('Work_Shift', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_SHIFT}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT }}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Shift', vm)" >{{vm.vari[0].WORK_SHIFT}}</label>
                         </div>
                         <div>
                             <select ng-model="vm.record.workShift" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()" ng-options="x for x in vm.workShifts"></select>
@@ -69,7 +69,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-8 col-sm-12 has-feedback">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE }}" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE }}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Location_Code', vm)" >{{vm.vari[0].LOCATION_CODE}}</label>
                         <input type="text" maxlength="20" class="form-control" ng-model="vm.record.locationCode" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly()" name="none" autocomplete="off">
                         <span ng-click="!vm.isScreenReadOnly() && vm.openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 45px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -81,11 +81,11 @@
         <div class="col-md-12 col-sm-12">
             <fieldset class="scheduler-border">
                 <div class="col-md-2 col-sm-4 col-xs-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTRUCTOR}}" ng-mouseenter="vm.openHelpInfo('Instructor', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSTRUCTOR}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTRUCTOR}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Instructor', vm)" >{{vm.vari[0].INSTRUCTOR}}</label>
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.record.instructor" ng-change=" vm.instructorChanged()" ng-disabled="vm.isScreenReadOnly()">
                 </div>
                 <div class="col-md-4 col-sm-6 col-xs-12  has-feedback" >
-                    <label ng-mouseenter="vm.openHelpInfo('Instructor_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSTRUCTOR_TYPE}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Instructor_Type', vm)" >{{vm.vari[0].INSTRUCTOR_TYPE}}</label>
                     <select ng-model="vm.record.instructorType" class="form-control" ng-disabled="vm.record.instructor == 'F'" ng-change="vm.instructorTypeChanged()">
                         <option value=''></option>
                         <option value="I">I = {{vm.vari[0].INTERNAL}}</option>
@@ -93,7 +93,7 @@
                     </select>
                 </div> 
                 <div class="col-md-4 col-sm-6 col-xs-12 has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER }}" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER }}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier', vm)" >{{vm.vari[0].SUPPLIER}}</label>
                     <input type="text" maxlength="20" class="form-control" ng-model="vm.record.supplier" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly() || vm.record.instructorType != 'E' ||  vm.record.instructor == 'F'" name="none" autocomplete="off">
                     <span ng-click="!vm.isScreenReadOnly() && vm.record.instructor == 'T' && vm.record.instructorType == 'E' && vm.openSupplierFindForm() " style="pointer-events: auto;cursor:pointer;left: calc(100% - 45px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>

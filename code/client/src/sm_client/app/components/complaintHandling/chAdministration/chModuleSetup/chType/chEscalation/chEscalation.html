@@ -10,7 +10,7 @@
                 <legend class="scheduler-border">{{vm.vari[0].WARN_USER}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Warn_User', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEW_ONLY}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User', vm)" >{{vm.vari[0].NEW_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
                         <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.escNotifyNew" max="999" onkeypress="if(this.value.length == 3) return false;">
@@ -18,7 +18,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Warn_User', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WC_ONLY}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User', vm)" >{{vm.vari[0].WC_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
                         <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.escNotifyWc" max="999" onkeypress="if(this.value.length == 3) return false;">
@@ -26,7 +26,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Warn_User', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WE_ONLY}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User', vm)" >{{vm.vari[0].WE_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
                         <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWeValue" ng-model="vm.domain.currentSelectedRecord.escNotifyWe" max="999" onkeypress="if(this.value.length == 3) return false;">
@@ -34,7 +34,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Warn_User', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WCA_ONLY}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User', vm)" >{{vm.vari[0].WCA_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
                         <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWcaValue" ng-model="vm.domain.currentSelectedRecord.escNotifyWca" max="999" onkeypress="if(this.value.length == 3) return false;">
@@ -42,7 +42,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Warn_User', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WA_ONLY}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User', vm)" >{{vm.vari[0].WA_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
                         <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWaValue" ng-model="vm.domain.currentSelectedRecord.escNotifyWa" max="999" onkeypress="if(this.value.length == 3) return false;">
@@ -50,7 +50,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Warn_User', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WCL_ONLY}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User', vm)" >{{vm.vari[0].WCL_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
                         <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWclValue" ng-model="vm.domain.currentSelectedRecord.escNotifyWcl" max="999" onkeypress="if(this.value.length == 3) return false;">
@@ -77,7 +77,7 @@
                 <legend class="scheduler-border">{{vm.vari[0].ESCALATION}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEW_ONLY}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation', vm)" >{{vm.vari[0].NEW_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
                         <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.escOverdueNew" max="999" onkeypress="if(this.value.length == 3) return false;">
@@ -85,7 +85,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WC_ONLY}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation', vm)" >{{vm.vari[0].WC_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
                         <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.escOverdueWc" max="999" onkeypress="if(this.value.length == 3) return false;">
@@ -93,7 +93,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WE_ONLY}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation', vm)" >{{vm.vari[0].WE_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
                         <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWeValue" ng-model="vm.domain.currentSelectedRecord.escOverdueWe" max="999" onkeypress="if(this.value.length == 3) return false;">
@@ -101,7 +101,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WCA_ONLY}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation', vm)" >{{vm.vari[0].WCA_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
                         <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWcaValue" ng-model="vm.domain.currentSelectedRecord.escOverdueWca" max="999" onkeypress="if(this.value.length == 3) return false;">
@@ -109,7 +109,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WA_ONLY}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation', vm)" >{{vm.vari[0].WA_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
                         <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWaValue" ng-model="vm.domain.currentSelectedRecord.escOverdueWa" max="999" onkeypress="if(this.value.length == 3) return false;">
@@ -117,7 +117,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-4 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WCL_ONLY}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation', vm)" >{{vm.vari[0].WCL_ONLY}}</label>
                     </div>
                     <div class="col-sm-8">
                         <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWclValue" ng-model="vm.domain.currentSelectedRecord.escOverdueWcl" max="999" onkeypress="if(this.value.length == 3) return false;">

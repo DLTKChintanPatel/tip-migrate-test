@@ -15,7 +15,7 @@
         <span class="left-menu-icon">
             <img src="images/icons/black_icons/supplier_management_black.png" title="Supplier Management">
         </span>
-        <label ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}: </label> <span class="blue-text"  style="display: inline-block;">{{vm.domain.currentSupplier.supplier}} - {{vm.domain.currentSupplier.supplierName }}</span>  
+        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier', vm)" >{{vm.vari[0].SUPPLIER}}: </label> <span class="blue-text"  style="display: inline-block;">{{vm.domain.currentSupplier.supplier}} - {{vm.domain.currentSupplier.supplierName }}</span>  
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a> 
         <div style="padding-left:.74em;" ng-show="vm.activateBySiteCode">
             {{vm.vari[0].SITE_CODE}}: <span class="blue-text"  style="width: 400px; display: inline-block;">{{vm.domain.currentSiteCode}}</span> 

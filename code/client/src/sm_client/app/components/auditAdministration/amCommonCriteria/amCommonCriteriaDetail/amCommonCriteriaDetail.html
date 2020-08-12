@@ -1,15 +1,15 @@
 <div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
-            <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}" ng-mouseenter="vm.openHelpInfo('Common_Criteria_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMON_CRITERIA_CODE }}</label>
+            <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Common_Criteria_Code', vm)" >{{vm.vari[0].COMMON_CRITERIA_CODE }}</label>
             <input type="text" id="critCode" ng-disabled="!vm.domain.recordCreationInProcess" ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}" name="critCode" autocomplete="off" maxlength="20"/>
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION }}</label>
+            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION }}</label>
             <input type="text" ng-model="vm.critRecord.critDesc" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" autocomplete="off"  name="none" maxlength="30"/>
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}" ng-mouseenter="vm.openHelpInfo('Skill_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SKILL_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
+            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skill_Level', vm)" >{{ vm.vari[0].SKILL_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
             <div class="row no-gutters">
                 <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="height:5px">
                     <select   ng-change="vm.skillLevelChanged()" ng-model="vm.critRecord.skillLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.skillLevelElementArrayList"
@@ -24,18 +24,18 @@
     </div>
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-mouseenter="vm.openHelpInfo('Display_Order_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER }}</label>
+            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Display_Order_Criteria', vm)" >{{vm.vari[0].DISPLAY_ORDER }}</label>
             <input type="text" validate-number ng-model="vm.critRecord.critCodeOrder" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" onKeyPress="if(this.value.length==10) return false;" ng-class="{'required-field': vm.drawRedBorder}"/>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT }}</label>
+            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT }}</label>
             <input type="text" ng-model="vm.critRecord.businessUnit" class="form-control" readonly  name="none" autocomplete="off" tabindex="32000"/>
         </div>
         <div class="col-md-3">
             <div style="margin-top:14px">
-                <label ng-mouseenter="vm.openHelpInfo('Pass_Fail_CB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Pass_Fail_CB', vm)" >
                     <input type="checkbox" 
                         ng-model="vm.critRecord.passFailRequired" 
                         ng-true-value="'T'" 
@@ -52,7 +52,7 @@
         <div class="col-md-6">
             <div class="row margin-btn-rows">
                 <div class="col-sm-6" style="height:58px;">
-                    <label ng-mouseenter="vm.openHelpInfo('DM_Template_Toolbar', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DM_TEMPLATE_TOOLBAR }}</label><span ng-show="vm.isRequired" class="required">*</span>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'DM_Template_Toolbar', vm)" >{{ vm.vari[0].DM_TEMPLATE_TOOLBAR }}</label><span ng-show="vm.isRequired" class="required">*</span>
                     <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.domain.isScreenReadOnly"></attachmentbar>
                 </div>
             </div>
@@ -60,15 +60,15 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-sm-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED }}</label>
+            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED }}</label>
             <input type="date" ng-model="vm.critDate" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" tabindex="32001" readonly/>                
         </div>
         <div class="col-sm-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY }}</label>
+            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY }}</label>
             <input type="text" ng-model="vm.critRecord.whoModified" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" tabindex="32002" readonly name="none" autocomplete="off"/>                
         </div>
         <div class="col-sm-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION }}</label>
+            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION }}</label>
             <input type="text" ng-model="vm.critRecord.critRev" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" tabindex="32003" readonly name="none" autocomplete="off"/>                
         </div>
         <div class="col-sm-3">
@@ -82,15 +82,15 @@
                 <label class="section-font-size-header">{{ vm.vari[0].SCORING }}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}" ng-mouseenter="vm.openHelpInfo('Minimum_Score', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM }}</label>
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Minimum_Score', vm)" >{{vm.vari[0].MINIMUM }}</label>
                         <input type="text" validate-number ng-model="vm.critRecord.minScore" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" ng-change="vm.dataChanged()"/>                
                     </div>
                     <div class="col-sm-4">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}" ng-mouseenter="vm.openHelpInfo('Maximum_Score', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MAXIMUM }}</label>
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Maximum_Score', vm)" >{{vm.vari[0].MAXIMUM }}</label>
                         <input type="text" validate-number ng-model="vm.critRecord.maxScore" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" ng-change="vm.dataChanged()"/>                
                     </div>
                     <div class="col-sm-4">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Weight_Score', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WEIGHT }}</label>
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].WEIGHT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Weight_Score', vm)" >{{vm.vari[0].WEIGHT }}</label>
                         <input type="text" validate-number ng-model="vm.critRecord.weight" ng-disabled="vm.domain.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}" ng-change="vm.dataChanged()"/>                
                     </div>
                 </div>       
@@ -100,7 +100,7 @@
     <div class="margin-btn-rows">
         <div class="row">
             <div class="col-sm-12">
-                <label ng-mouseenter="vm.openHelpInfo('Criteria_Instructions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Criteria_Instructions', vm)" >{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                 <span ng-show="true" class="required">*</span>
                 <span class="pull-right">
                     <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.changeExpand()">

@@ -42,7 +42,7 @@
                         </label>
                     </div>
                     <div class="col-md-10">
-                        <label class="checkbox-inline" ng-mouseenter="vm.openHelpInfo('Prevent_Transaction_Checkout', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label class="checkbox-inline" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Prevent_Transaction_Checkout', vm)" >
                             <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preventCheckOut" ng-disabled="vm.disabledState.inventoryStatusDesc"/>{{ vm.vari[0].PREVENT_TRANSACTION_CHECKOUT }}
                         </label>
                     </div>
@@ -77,7 +77,7 @@
                 <div class="row">
                     <div class="col-md-10 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DESCRIPTION }}</label>
+                            <label class="ng-binding" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{ vm.vari[0].DESCRIPTION }}</label>
                             <input type="text"
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.desc"
@@ -90,7 +90,7 @@
                 <div class="row">
                     <div class="col-md-10 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].BUSINESS_UNIT }}</label>
+                            <label class="ng-binding" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{ vm.vari[0].BUSINESS_UNIT }}</label>
                             <input type="text"
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.businessUnit"
@@ -103,7 +103,7 @@
                 <div class="row">
                     <div class="col-md-10 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REVISED_BY }}</label>
+                            <label class="ng-binding" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{ vm.vari[0].REVISED_BY }}</label>
                             <input type="text"
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.revisedBy"
@@ -114,7 +114,7 @@
                 <div class="row">
                     <div class="col-md-10 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_REVISED }}</label>
+                            <label class="ng-binding" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{ vm.vari[0].DATE_REVISED }}</label>
                             <input type="text"
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.revisedAt"

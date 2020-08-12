@@ -14,7 +14,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label ng-mouseenter="vm.openHelpInfo('Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Sequence_Number', vm)" >{{vm.vari[0].SEQUENCE_NUMBER}}</label>
                 <input type="text" validate-number maxlength="10" class="form-control input-sm" ng-model="vm.domain.queryData.lockSn"/>
             </div>
         </div>
@@ -30,7 +30,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label ng-mouseenter="vm.openHelpInfo('Locked_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCKED_BY}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Locked_By', vm)" >{{vm.vari[0].LOCKED_BY}}</label>
                 <input type="text" maxlength="8" class="form-control input-sm" ng-model="vm.domain.queryData.lockBy" style="text-transform: lowercase;" name="none" autocomplete="off"/>
             </div>
         </div>
@@ -38,16 +38,16 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div style="border: 1px solid #e2e0e1; padding: 10px; margin: 10px 0px !important">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_LOCKED}}" ng-mouseenter="vm.openHelpInfo('Date_Locked', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_LOCKED}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_LOCKED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Locked', vm)" >{{vm.vari[0].DATE_LOCKED}}</label>
                 <div class="row" style="margin-top: 10px !important; margin-bottom: 10px !important;">
                     <div class="col-sm-1">
-                        <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Date_Locked', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_FROM}}</label>
+                        <label class="wrap-lablel" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Locked', vm)" >{{vm.vari[0].DATE_FROM}}</label>
                     </div>
                     <div class="col-sm-5">
                         <input type="date" class="form-control" ng-model="vm.domain.queryData.lockDateFrom" ng-blur="vm.dateChanged('lockDateFrom')">
                     </div>
                     <div class="col-sm-1">
-                        <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Date_Locked', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_TO}}</label>
+                        <label class="wrap-lablel" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Locked', vm)" >{{vm.vari[0].DATE_TO}}</label>
                     </div>
                     <div class="col-sm-5" style="padding-left: 0 !important;">
                         <input type="date" class="form-control" ng-model="vm.domain.queryData.lockDateTo" ng-blur="vm.dateChanged('lockDateTo')">
@@ -59,7 +59,7 @@
     <div class="row">
         <div class="col-md-3 col-sm-12">
             <div class="equal-margin">
-                <label ng-mouseenter="vm.openHelpInfo('Module', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MODULE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Module', vm)" >{{vm.vari[0].MODULE}}</label>
                 <!-- <input type="text" maxlength="3" class="form-control input-sm" ng-model="vm.domain.queryData.moduleCode" capitalize="true" name="none" autocomplete="off"/> -->
                 <select class="form-control" ng-model="vm.domain.queryData.moduleCode" ng-options="module for module in vm.domain.moduleList"></select>
             </div>
@@ -68,7 +68,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label ng-mouseenter="vm.openHelpInfo('Lock_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCK_STATUS}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lock_Status', vm)" >{{vm.vari[0].LOCK_STATUS}}</label>
                 <div id="recordLockedCheckBox" dx-check-box="{value: true}" ng-model="vm.domain.queryData.recordLocked"></div>
             </div>
         </div>

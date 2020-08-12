@@ -3,31 +3,31 @@
     <div class="row">
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RISK_ASSESSMENT_LEVEL}}" ng-mouseenter="vm.openHelpInfo('Risk_Assessment_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RISK_ASSESSMENT_LEVEL}}<span class="red-color">*</span></label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RISK_ASSESSMENT_LEVEL}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Risk_Assessment_Code', vm)" >{{vm.vari[0].RISK_ASSESSMENT_LEVEL}}<span class="red-color">*</span></label>
                 <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly || !vm.isNew" ng-model="vm.segmentRecord.riskAssessmentLevel"
                     maxlength="20" capitalize="true" ng-change="vm.dataModified();" name="none" autocomplete="off">
             </div>
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.riskAssessmentDescription" maxlength="60"
                     ng-change="vm.dataModified();" name="none" autocomplete="off">
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Display_Order_global', vm)" >{{vm.vari[0].DISPLAY_ORDER}}</label>
                     <input type="text" validate-number oninput="this.value=this.value.slice(0,10)" min="0" max="9999999999" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.displayOrder" ng-change="vm.dataModified();">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" ng-model="vm.segmentRecord.businessUnit" readonly name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.segmentRecord.revisedBy" readonly name="none"/>
                     </div>
                 </div>
@@ -35,7 +35,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.segmentRecord.dateRevised" readonly name="none"/>
                     </div>
                 </div>

@@ -9,7 +9,7 @@
         <div class="col-md-7 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_NUMBER}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{ vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
                     <input type="text" ng-model="vm.domain.selectedListRow.partNumber" class="form-control" capitalize="true"
@@ -21,7 +21,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUPPLIER}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier', vm)" >{{ vm.vari[0].SUPPLIER}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
                     <input type="text" ng-model="vm.domain.selectedListRow.supplier" class="form-control" capitalize="true"
@@ -33,7 +33,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SITE_CODE}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Site_Code', vm)" >{{ vm.vari[0].SITE_CODE}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6" ng-hide="!vm.domain.selectedListRow || vm.domain.selectedListRow.riMasterPk > 0 || vm.domain.supplierSiteCodeDisabled">
                     <select class="form-control" ng-model="vm.domain.selectedListRow.siteCode" >
@@ -46,7 +46,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label ng-mouseenter="vm.openHelpInfo('Part_Family', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_FAMILY}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Family', vm)" >{{ vm.vari[0].PART_FAMILY}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
                     <input type="text" ng-model="vm.domain.selectedListRow.partFamily" class="form-control" capitalize="true"
@@ -56,7 +56,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label ng-mouseenter="vm.openHelpInfo('Part_Criticality', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_CRITICALITY_CODE}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Criticality', vm)" >{{ vm.vari[0].PART_CRITICALITY_CODE}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.partCriticalityCode" capitalize="true"
@@ -81,7 +81,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Manufacturer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].MANUFACTURER}}</label>
+                    <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Manufacturer', vm)" >{{ vm.vari[0].MANUFACTURER}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
                     <input type="text" ng-model="vm.domain.selectedListRow.manufacturer" class="form-control" capitalize="true"
@@ -91,7 +91,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_REVISION}}</label>
+                    <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Revision', vm)" >{{ vm.vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6">
                     <input type="text" maxlength = "20" ng-model="vm.domain.selectedListRow.partRevision"
@@ -100,7 +100,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{ vm.vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.businessUnit" class="form-control" ng-disabled="true" name="none" autocomplete="off">

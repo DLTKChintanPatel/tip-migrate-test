@@ -10,7 +10,7 @@
         <div class="col-md-5 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Serial_Number_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Serial_Number_Global', vm)" >{{vm.vari[0].SERIAL_NUMBER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.serialNumber" capitalize="true" name="none" autocomplete="off">
@@ -18,7 +18,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.partNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -26,7 +26,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.workOrder" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -34,7 +34,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Revision', vm)" >{{vm.vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input type="text" class="form-control" maxlength = "20"  ng-model="vm.domain.queryObject.partRevision" capitalize="true" name="none" autocomplete="off">
@@ -42,7 +42,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LAST_OPERATION}}" ng-mouseenter="vm.openHelpInfo('Last_Operation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LAST_OPERATION}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LAST_OPERATION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Last_Operation', vm)" >{{vm.vari[0].LAST_OPERATION}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.lastOperation" name="none" autocomplete="off"><span ng-click="vm.openOperationFindFormModal('LO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -50,7 +50,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].STEP_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Step_Order_Sub_Step_Order', vm)" >{{vm.vari[0].STEP_ORDER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.stepOrder">
@@ -58,7 +58,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUB_STEP_ORDER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Step_Order_Sub_Step_Order', vm)" >{{vm.vari[0].SUB_STEP_ORDER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.subStepOrder">
@@ -70,13 +70,13 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPERATION_CONTROL}}">{{vm.vari[0].OPERATION_CONTROL}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSPECTION}} <div id="inspection" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.domain.queryObject.insp"></div> </label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Operation_Control_GB', vm)" >{{vm.vari[0].INSPECTION}} <div id="inspection" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.domain.queryObject.insp"></div> </label>
                             </div>
                             <div class="col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MANUFACTURING}} <div id="manufacturing" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.domain.queryObject.manuf"></div> </label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Operation_Control_GB', vm)" >{{vm.vari[0].MANUFACTURING}} <div id="manufacturing" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.domain.queryObject.manuf"></div> </label>
                             </div>
                             <div class="col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OSP}} <div id="osp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.domain.queryObject.osp"></div> </label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Operation_Control_GB', vm)" >{{vm.vari[0].OSP}} <div id="osp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.domain.queryObject.osp"></div> </label>
                             </div>
                         </div>
                     </fieldset>
@@ -84,7 +84,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PASS_OR_FAIL}}" ng-mouseenter="vm.openHelpInfo('Pass_Fail_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PASS_OR_FAIL}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PASS_OR_FAIL}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Pass_Fail_Status', vm)" >{{vm.vari[0].PASS_OR_FAIL}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.passOrFail" capitalize="true" name="none" autocomplete="off">
@@ -92,7 +92,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NEXT_OPERATION}}" ng-mouseenter="vm.openHelpInfo('Next_Operation_Local', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEXT_OPERATION}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NEXT_OPERATION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Next_Operation_Local', vm)" >{{vm.vari[0].NEXT_OPERATION}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.nextOperation"  name="none" autocomplete="off"><span ng-click="vm.openOperationFindFormModal('NO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -100,7 +100,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Step_Order_Sub_Step_Order', vm)" >{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.nextOpStepOrder" >
@@ -108,7 +108,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Step_Order_Sub_Step_Order', vm)" >{{vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.nextOpSubStepOrder" >
@@ -116,7 +116,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}" ng-mouseenter="vm.openHelpInfo('Factory_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FACTORY_CODE}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Factory_Code', vm)" >{{vm.vari[0].FACTORY_CODE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.factoryCode" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -124,7 +124,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Location_Code', vm)" >{{vm.vari[0].LOCATION_CODE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.locationCode" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -132,7 +132,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OPERATOR}}" ng-mouseenter="vm.openHelpInfo('Operator_Local', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATOR}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OPERATOR}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Operator_Local', vm)" >{{vm.vari[0].OPERATOR}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.operator" name="none" autocomplete="off"><span ng-click="vm.openPersonApprovalGroupModalScreen()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -140,7 +140,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_OF_OPERATION_FROM}}" ng-mouseenter="vm.openHelpInfo('Date_of_Operation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_OPERATION_FROM}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_OF_OPERATION_FROM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_of_Operation', vm)" >{{vm.vari[0].DATE_OF_OPERATION_FROM}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateOfOperationFrom">
@@ -148,7 +148,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_OF_OPERATION_TO}}" ng-mouseenter="vm.openHelpInfo('Date_of_Operation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_OPERATION_TO}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_OF_OPERATION_TO}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_of_Operation', vm)" >{{vm.vari[0].DATE_OF_OPERATION_TO}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateOfOperationTo">
@@ -156,7 +156,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NC_SEQUENCE_NUMBER}}" ng-mouseenter="vm.openHelpInfo('NC_Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_SEQUENCE_NUMBER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NC_SEQUENCE_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'NC_Sequence_Number', vm)" >{{vm.vari[0].NC_SEQUENCE_NUMBER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.ncSeqNumber" name="none" autocomplete="off">
@@ -164,7 +164,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_CENTER}}" ng-mouseenter="vm.openHelpInfo('Work_Center', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_CENTER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_CENTER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Center', vm)" >{{vm.vari[0].WORK_CENTER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
                     <input type="text" class="form-control"  ng-model="vm.domain.queryObject.workCenter" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -176,13 +176,13 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ITEM_TYPE}}">{{vm.vari[0].ITEM_TYPE}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4">
-                                <input type="checkbox" ng-model="vm.domain.queryObject.engineering" ng-true-value="'T'" ng-false-value="'F'"> <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENGINEERING}} </label> 
+                                <input type="checkbox" ng-model="vm.domain.queryObject.engineering" ng-true-value="'T'" ng-false-value="'F'"> <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Item_Type_GB', vm)" >{{vm.vari[0].ENGINEERING}} </label> 
                             </div>
                             <div class="col-md-4">
-                                <input type="checkbox" ng-model="vm.domain.queryObject.manufacturing" ng-true-value="'T'" ng-false-value="'F'"><label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MANUFACTURING}} </label> 
+                                <input type="checkbox" ng-model="vm.domain.queryObject.manufacturing" ng-true-value="'T'" ng-false-value="'F'"><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Item_Type_GB', vm)" >{{vm.vari[0].MANUFACTURING}} </label> 
                             </div>
                             <div class="col-md-4">
-                                <input type="checkbox" ng-model="vm.domain.queryObject.phatom" ng-true-value="'T'" ng-false-value="'F'"><label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PHANTOM}} </label> 
+                                <input type="checkbox" ng-model="vm.domain.queryObject.phatom" ng-true-value="'T'" ng-false-value="'F'"><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Item_Type_GB', vm)" >{{vm.vari[0].PHANTOM}} </label> 
                             </div>
                         </div>
                     </fieldset>
@@ -196,7 +196,7 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRACEABILITY}}">{{vm.vari[0].TRACEABILITY}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_CODE}}" ng-mouseenter="vm.openHelpInfo('Date_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CODE}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Code', vm)" >{{vm.vari[0].DATE_CODE}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="text" class="form-control"  ng-model="vm.domain.queryObject.dateCode" capitalize="true" name="none" autocomplete="off">
@@ -204,7 +204,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LOT_CODE}}" ng-mouseenter="vm.openHelpInfo('Lot_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_CODE}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LOT_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lot_Code', vm)" >{{vm.vari[0].LOT_CODE}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="text" class="form-control"  ng-model="vm.domain.queryObject.lotCode" capitalize="true" name="none" autocomplete="off">
@@ -212,7 +212,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].HEAT_CODE}}" ng-mouseenter="vm.openHelpInfo('Heat_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HEAT_CODE}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].HEAT_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Heat_Code', vm)" >{{vm.vari[0].HEAT_CODE}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="text" class="form-control"  ng-model="vm.domain.queryObject.heatCode" capitalize="true" name="none" autocomplete="off">
@@ -220,7 +220,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TRACE_CODE}}" ng-mouseenter="vm.openHelpInfo('Trace_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRACE_CODE}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TRACE_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Trace_Code', vm)" >{{vm.vari[0].TRACE_CODE}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="text" class="form-control"  ng-model="vm.domain.queryObject.traceCode" capitalize="true" name="none" autocomplete="off">
@@ -235,7 +235,7 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WORK_ORDER_FIELDS}}">{{vm.vari[0].WORK_ORDER_FIELDS}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PROJECT}}" ng-mouseenter="vm.openHelpInfo('Project_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PROJECT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Project_Number', vm)" >{{vm.vari[0].PROJECT}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback">
                                 <input type="text" class="form-control"  ng-model="vm.domain.queryObject.project" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -260,7 +260,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PLANNER}}" ng-mouseenter="vm.openHelpInfo('Planner', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PLANNER}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PLANNER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Planner', vm)" >{{vm.vari[0].PLANNER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="text" class="form-control"  ng-model="vm.domain.queryObject.planner" capitalize="true" name="none" autocomplete="off">
@@ -268,7 +268,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_RELEASED_FROM}}" ng-mouseenter="vm.openHelpInfo('Date_Released', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_RELEASED_FROM}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_RELEASED_FROM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Released', vm)" >{{vm.vari[0].DATE_RELEASED_FROM}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateReleasedFrom" >
@@ -276,7 +276,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_RELEASED_TO}}" ng-mouseenter="vm.openHelpInfo('Date_Released', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_RELEASED_TO}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_RELEASED_TO}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Released', vm)" >{{vm.vari[0].DATE_RELEASED_TO}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateReleasedTo" >
@@ -284,7 +284,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_COMP_SCHED_FROM}}" ng-mouseenter="vm.openHelpInfo('Date_Completion_Scheduled', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_COMP_SCHED_FROM}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_COMP_SCHED_FROM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Completion_Scheduled', vm)" >{{vm.vari[0].DATE_COMP_SCHED_FROM}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateCompSchedFrom" >
@@ -292,7 +292,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_COMP_SCHED_TO}}" ng-mouseenter="vm.openHelpInfo('Date_Completion_Scheduled', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_COMP_SCHED_TO}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_COMP_SCHED_TO}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Completion_Scheduled', vm)" >{{vm.vari[0].DATE_COMP_SCHED_TO}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateCompSchedTo" >
@@ -300,7 +300,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER_STATUS}}" ng-mouseenter="vm.openHelpInfo('Work_Order_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER_STATUS}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER_STATUS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order_Status', vm)" >{{vm.vari[0].WORK_ORDER_STATUS}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <select class="form-control" ng-model="vm.domain.queryObject.workOrderStatus">
@@ -310,7 +310,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PRIORITY}}" ng-mouseenter="vm.openHelpInfo('Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PRIORITY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Priority', vm)" >{{vm.vari[0].PRIORITY}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <select class="form-control" ng-model="vm.domain.queryObject.priority">

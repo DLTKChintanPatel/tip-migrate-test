@@ -5,7 +5,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Number_of_Good_Insps', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NUMBER_OF_GOOD_INSP_REQUIRED_FOR_GREATER_CONFIDENCE}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Number_of_Good_Insps', vm)" >{{vm.vari[0].NUMBER_OF_GOOD_INSP_REQUIRED_FOR_GREATER_CONFIDENCE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodRcpts" ng-disabled="!vm.domain.setScreenAccess()"/>
@@ -13,7 +13,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Time_Frame_in_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TIME_FRAME_IN_WHICH_INSPECTIONS_MUST_OCCUR}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Time_Frame_in_Days', vm)" >{{vm.vari[0].TIME_FRAME_IN_WHICH_INSPECTIONS_MUST_OCCUR}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodDays" ng-disabled="!vm.domain.setScreenAccess()"/>
@@ -21,7 +21,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Number_of_NCs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NUMBER_OF_NONCONFORMANCES_REQUIRED_FOR_REDUCED_CONFIDENCE}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Number_of_NCs', vm)" >{{vm.vari[0].NUMBER_OF_NONCONFORMANCES_REQUIRED_FOR_REDUCED_CONFIDENCE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ncBadQty" ng-disabled="!vm.domain.setScreenAccess()"/>
@@ -29,7 +29,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Time_Frame_in_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TIME_FRAME_IN_WHICH_NCS_MUST_OCCUR}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Time_Frame_in_Days', vm)" >{{vm.vari[0].TIME_FRAME_IN_WHICH_NCS_MUST_OCCUR}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ncBadDays" ng-disabled="!vm.domain.setScreenAccess()"/>
@@ -37,7 +37,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Number_of_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NUMBER_OF_DAYS_AFTER_DAYS_REDUCED_CONFIDENCE_BEFORE_A_CHANGE_TO_GREATER_CONFIDENCE_IS_ALLOWED}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Number_of_Days', vm)" >{{vm.vari[0].NUMBER_OF_DAYS_AFTER_DAYS_REDUCED_CONFIDENCE_BEFORE_A_CHANGE_TO_GREATER_CONFIDENCE_IS_ALLOWED}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dayOverrideTight" ng-disabled="!vm.domain.setScreenAccess()"/>
@@ -45,7 +45,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Number_of_Scraps', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NUMBER_OF_SCRAPS_REQRUIED_FOR_REDUCED_CONFIDENCE}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Number_of_Scraps', vm)" >{{vm.vari[0].NUMBER_OF_SCRAPS_REQRUIED_FOR_REDUCED_CONFIDENCE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipScrapRcpts" ng-disabled="!vm.domain.setScreenAccess()"/>
@@ -53,7 +53,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Time_Frame_in_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TIME_FRAME_IN_WHICH_SCRAPS_MUST_OCCUR}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Time_Frame_in_Days', vm)" >{{vm.vari[0].TIME_FRAME_IN_WHICH_SCRAPS_MUST_OCCUR}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipScrapDays" ng-disabled="!vm.domain.setScreenAccess()"/>
@@ -61,7 +61,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Default_Inspection_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_INSPECTION_LEVEL_USED_IF_NONE_ON_FILE}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Default_Inspection_Level', vm)" >{{vm.vari[0].DEFAULT_INSPECTION_LEVEL_USED_IF_NONE_ON_FILE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
@@ -73,7 +73,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Initial_Auto_level_inserted', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INITIAL_AUTOMATIC_LEVEL_TO_BE_INSERTED_FOR_NEW_RECORDS}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Initial_Auto_level_inserted', vm)" >{{vm.vari[0].INITIAL_AUTOMATIC_LEVEL_TO_BE_INSERTED_FOR_NEW_RECORDS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
@@ -85,7 +85,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Date_Last_Cron_Run', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Last_Cron_Run', vm)" >{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="text" class="form-control"  ng-attr-title="{{vm.autoSampRunDate}}" ng-change="vm.dataChanged()" ng-model="vm.autoSampRunDate" readonly/  name="none" autocomplete="off">
@@ -100,7 +100,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].Z1_4_SAMPLING}}">{{vm.vari[0].Z1_4_SAMPLING}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Discontinue_Sampling_if_item_remains', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISCONTINUE_SAMPLING_IF_ITEM_REMAINS_ON_Z1_4T_FOR_SPECIFIED_NUMBER_OF_CONSECUTIVE_INSPECTIONS}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Discontinue_Sampling_if_item_remains', vm)" >{{vm.vari[0].DISCONTINUE_SAMPLING_IF_ITEM_REMAINS_ON_Z1_4T_FOR_SPECIFIED_NUMBER_OF_CONSECUTIVE_INSPECTIONS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.z14StopSampling" ng-disabled="!vm.domain.setScreenAccess()"/>
@@ -108,7 +108,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Number_of_Consecutive_Insp', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NUMBER_OF_CONSECUTIVE_INSPECTIONS_UNDER_Z1_4T_BEFORE_DISCONTINUATION_OF_SAMPLING}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Number_of_Consecutive_Insp', vm)" >{{vm.vari[0].NUMBER_OF_CONSECUTIVE_INSPECTIONS_UNDER_Z1_4T_BEFORE_DISCONTINUATION_OF_SAMPLING}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.z14NumStopSamp" ng-disabled="!vm.domain.setScreenAccess()"/>
@@ -116,7 +116,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Lockout_and_Ignore', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCKOUT_AND_IGNORE_CRITERIA_AQL_FOR_Z1_4}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lockout_and_Ignore', vm)" >{{vm.vari[0].LOCKOUT_AND_IGNORE_CRITERIA_AQL_FOR_Z1_4}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.lockoutZCritAql" ng-disabled="!vm.domain.setScreenAccess()"/>
@@ -124,7 +124,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Lockout_and_Ignore', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCKOUT_AND_IGNORE_CRITERIA_INSPECTION_LEVEL_FOR_Z1_4}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lockout_and_Ignore', vm)" >{{vm.vari[0].LOCKOUT_AND_IGNORE_CRITERIA_INSPECTION_LEVEL_FOR_Z1_4}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.lockoutZCritInspLevel" ng-disabled="!vm.domain.setScreenAccess()"/>
@@ -132,7 +132,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Initial_Sample_Lvl_Z14', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INITIAL_SAMPLE_LEVEL_FOR_Z1_4_SAMPLING}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Initial_Sample_Lvl_Z14', vm)" >{{vm.vari[0].INITIAL_SAMPLE_LEVEL_FOR_Z1_4_SAMPLING}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
@@ -151,7 +151,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SAMPLING_1916}}">{{vm.vari[0].SAMPLING_1916}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Initial_Default_Sample_MIL', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MIL_STD_1916_SAMPLE_METHOD_WITH_MINOR_CRITICALITY}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Initial_Default_Sample_MIL', vm)" >{{vm.vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MIL_STD_1916_SAMPLE_METHOD_WITH_MINOR_CRITICALITY}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
@@ -163,7 +163,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Initial_Default_Sample_MIL', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MIL_STD_1916_SAMPLE_METHOD_WITH_MAJOR_CRITICALITY}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Initial_Default_Sample_MIL', vm)" >{{vm.vari[0].INITIAL_DEFAULT_INSPECTION_LEVEL_FOR_MIL_STD_1916_SAMPLE_METHOD_WITH_MAJOR_CRITICALITY}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
@@ -175,7 +175,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Time_Frame_in_NtR', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TIME_FRAME_NORMAL_TO_REDUCED_STEADY_PRODUCTION}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Time_Frame_in_NtR', vm)" >{{vm.vari[0].TIME_FRAME_NORMAL_TO_REDUCED_STEADY_PRODUCTION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipGoodDays1916" ng-disabled="!vm.domain.setScreenAccess()"/>
@@ -183,7 +183,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-9 col-xs-9 ">
-                        <label style="float: right;" ng-mouseenter="vm.openHelpInfo('Time_Frame_in_RtN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TIME_FRAME_REDUCED_TO_NORMAL_IRREGULAR_PRODUCTION}}</label>
+                        <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Time_Frame_in_RtN', vm)" >{{vm.vari[0].TIME_FRAME_REDUCED_TO_NORMAL_IRREGULAR_PRODUCTION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ipBadDays1916" ng-disabled="!vm.domain.setScreenAccess()"/>

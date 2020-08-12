@@ -31,7 +31,7 @@
                             <div class="row">
                                 <div class="col-md-4 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                                     </div>
                                 </div>
                                 <div class="col-md-8 col-sm-12">
@@ -51,7 +51,7 @@
                             <div class="row">
                                 <div class="col-md-4 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-mouseenter="vm.openHelpInfo('Display_Order_local_GT', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Display_Order_local_GT', vm)" >{{vm.vari[0].DISPLAY_ORDER}}</label>
                                     </div>
                                 </div>
                                 <div class="col-md-8 col-sm-12">
@@ -71,7 +71,7 @@
                             <div class="row">
                                 <div class="col-md-4 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
                                     </div>
                                 </div>
                                 <div class="col-md-8 col-sm-12">
@@ -98,7 +98,7 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
                             <div class="row">
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
-                                    <label ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label><br></div>
+                                    <label ng-attr-title="{{vm.vari[0].REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label><br></div>
                                 <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
                                     <input type="text" maxlength="5" id="typeRev" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I' || vm.domain.newdomain.gtType != true"
                                         class="form-control" ng-model="vm.domain.gtType.typeRev" ng-change="vm.domain.setRecordEdited()"
@@ -107,7 +107,7 @@
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
-                                    <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+                                    <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
                                     <br>
                                 </div>
                                 <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
@@ -124,7 +124,7 @@
     
                             <div class="row equal-margin">
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
-                                    <label ng-attr-title="{{vm.vari[0].REVISED_BY}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label> <br>
+                                    <label ng-attr-title="{{vm.vari[0].REVISED_BY}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label> <br>
                                                                     </div>
                                                                     <div class="
                                         col-xs-8 col-sm-8 col-md-8 col-lg-8">
@@ -165,7 +165,7 @@
                         <div class="row equal-margin">
                             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
                             <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
-                                    <label ng-attr-title="{{vm.vari[0].DEF_NO_DAY_ASSET_CHK_OUT}" ng-mouseenter="vm.openHelpInfo('Default_days_for_tools', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEF_NO_DAY_ASSET_CHK_OUT}}</label>     
+                                    <label ng-attr-title="{{vm.vari[0].DEF_NO_DAY_ASSET_CHK_OUT}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Default_days_for_tools', vm)" >{{vm.vari[0].DEF_NO_DAY_ASSET_CHK_OUT}}</label>     
                             </div>
                             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
                                     <input type="text" validate-number maxlength="5" id="alwChkoutLtZero" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I'"

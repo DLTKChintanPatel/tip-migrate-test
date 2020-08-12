@@ -58,7 +58,7 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SKIP_CONTROL}}">{{vm.vari[0].SKIP_CONTROL}}</legend>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-5 col-sm-8">
-                                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].RECORD_USED_IN_SKIP_LOT_CHECKING}}" ng-mouseenter="vm.openHelpInfo('Record_used_in_Skip_Lot_Checking', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECORD_USED_IN_SKIP_LOT_CHECKING}}</label>
+                                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].RECORD_USED_IN_SKIP_LOT_CHECKING}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Record_used_in_Skip_Lot_Checking', vm)" >{{vm.vari[0].RECORD_USED_IN_SKIP_LOT_CHECKING}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-2">
                                     <div id ="useAsSkipLot" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.massUpdateParams.useAsSkipLot" ></div> 
@@ -66,7 +66,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-5 col-sm-8">
-                                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].ALLOW_AUTOMATIC_FROM_UPDATED_FROM_SKIP_LOT_TEMPLATE}}" ng-mouseenter="vm.openHelpInfo('Allow_Automatic_Updates_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_AUTOMATIC_FROM_UPDATED_FROM_SKIP_LOT_TEMPLATE}}</label>
+                                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].ALLOW_AUTOMATIC_FROM_UPDATED_FROM_SKIP_LOT_TEMPLATE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Automatic_Updates_from', vm)" >{{vm.vari[0].ALLOW_AUTOMATIC_FROM_UPDATED_FROM_SKIP_LOT_TEMPLATE}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-2">
                                     <div id="allowSkipLotTmpl" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.massUpdateParams.allowSkipLotTmpl" ></div> 
@@ -81,7 +81,7 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SKIP_PARAMETERS}}">{{vm.vari[0].SKIP_PARAMETERS}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5 col-sm-4">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SKIP_LOTS}}" ng-mouseenter="vm.openHelpInfo('Skip_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKIP_LOTS}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SKIP_LOTS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skip_Lots', vm)" >{{vm.vari[0].SKIP_LOTS}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6">
                                 <input type="text" validate-number id="skipLotsFld" class="form-control" ng-model="vm.massUpdateParams.skipFrequency"   ng-disabled="vm.isRiMasterViewOnly()">
@@ -89,7 +89,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}" ng-mouseenter="vm.openHelpInfo('Qualifying_Lots_Rqstd', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Qualifying_Lots_Rqstd', vm)" >{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6 ">
                                 <input type="text" validate-number class="form-control" ng-model="vm.massUpdateParams.qualLotsReq"   ng-disabled="vm.isRiMasterViewOnly()">
@@ -97,7 +97,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}" ng-mouseenter="vm.openHelpInfo('Override_Num_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Override_Num_Days', vm)" >{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6 ">
                                     <input type="text" validate-number class="form-control" ng-model="vm.massUpdateParams.overrideDays"   ng-disabled="vm.isRiMasterViewOnly()">
@@ -112,7 +112,7 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LOTS_SKIPPED}}" ng-mouseenter="vm.openHelpInfo('Lot_Skipped', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOTS_SKIPPED}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].LOTS_SKIPPED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lot_Skipped', vm)" >{{vm.vari[0].LOTS_SKIPPED}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6">
                                 <input type="text" validate-number class="form-control" ng-model="vm.massUpdateParams.lotsSkipped"   ng-disabled="vm.isRiMasterViewOnly()">
@@ -120,7 +120,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-5 col-sm-6">
-                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].QUALIFICATION_LOTS}}" ng-mouseenter="vm.openHelpInfo('Qualification_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALIFICATION_LOTS}}</label>
+                                <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].QUALIFICATION_LOTS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Qualification_Lots', vm)" >{{vm.vari[0].QUALIFICATION_LOTS}}</label>
                             </div>
                             <div class="col-md-4 col-sm-6">
                                 <input type="text" validate-number class="form-control" ng-model="vm.massUpdateParams.qualLotsCompl"  ng-disabled="vm.isRiMasterViewOnly()">
@@ -131,7 +131,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-8">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REASON_CHANGED}}" ng-mouseenter="vm.openHelpInfo('Reason_Changed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REASON_CHANGED}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REASON_CHANGED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Reason_Changed', vm)" >{{vm.vari[0].REASON_CHANGED}}</label>
                     </div>
                     <div class="col-md-5 col-sm-2">
                         <input type="text" id="skipChngReasonFld" maxlength="60" class="form-control" ng-model="vm.massUpdateParams.skipChngReason" name="skipChngReasonFld" autocomplete="off">

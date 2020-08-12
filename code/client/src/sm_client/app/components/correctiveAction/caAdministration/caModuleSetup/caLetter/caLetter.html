@@ -1,13 +1,13 @@
 <div class="white-bk" id="reporting">
     <div class="row margin-btn-rows equal-margin">
         <div class="col-sm-2 text-right">
-            <label ng-mouseenter="vm.openHelpInfo('Letter_Setup_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
+            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Letter_Setup_Type', vm)" >{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
         </div>
         <div class="col-sm-2">
             <input type="text" class="form-control" ng-model="vm.currentSelectedRecord.configName" readonly name="none" autocomplete="off">
         </div>
         <div class="col-sm-2 text-right">
-            <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
         </div>
         <div class="col-sm-2">
             <input type="text" class="form-control" ng-model="vm.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off">
@@ -30,7 +30,7 @@
                 <legend class="scheduler-border">{{vm.vari[0].ADDRESS}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Address', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADDRESS_LINE_1}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Address', vm)" >{{vm.vari[0].ADDRESS_LINE_1}}</label>
                     </div>
                     <div class="col-sm-6">
                         <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.addressLine1" name="none" autocomplete="off">
@@ -38,7 +38,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Address', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADDRESS_LINE_2}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Address', vm)" >{{vm.vari[0].ADDRESS_LINE_2}}</label>
                     </div>
                     <div class="col-sm-6">
                         <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.addressLine2" name="none" autocomplete="off">
@@ -46,7 +46,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Address', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADDRESS_LINE_3}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Address', vm)" >{{vm.vari[0].ADDRESS_LINE_3}}</label>
                     </div>
                     <div class="col-sm-6">
                         <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.addressLine3" name="none" autocomplete="off">
@@ -61,19 +61,19 @@
                 <legend class="scheduler-border">{{vm.vari[0].INTRODUCTION}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Attention_Line', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ATTENTION_LINE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Attention_Line', vm)" >{{vm.vari[0].ATTENTION_LINE}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.attention" name="none" autocomplete="off">
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Subject_Line', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUBJECT_LINE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Subject_Line', vm)" >{{vm.vari[0].SUBJECT_LINE}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" maxlength="76" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.subjectLine" name="none" autocomplete="off">
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Salutation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SALUTATION}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Salutation', vm)" >{{vm.vari[0].SALUTATION}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.salutation" name="none" autocomplete="off">
@@ -93,7 +93,7 @@
                 <legend class="scheduler-border">{{vm.vari[0].CLOSING}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Show_Complimentary_Close', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_COMPLIMENTARY_CLOSE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Complimentary_Close', vm)" >{{vm.vari[0].SHOW_COMPLIMENTARY_CLOSE}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength="30" autocomplete="off" ng-model="vm.currentSelectedRecord.compClose" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()"/>
@@ -104,13 +104,13 @@
                         </datalist>
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Author', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTHOR}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Author', vm)" >{{vm.vari[0].AUTHOR}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.author" name="none" autocomplete="off">
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Authors_Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTHORS_TITLE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Authors_Title', vm)" >{{vm.vari[0].AUTHORS_TITLE}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" maxlength="60" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.authTitle" name="none" autocomplete="off">

@@ -3,7 +3,7 @@
         <div class="col-md-6">
             <div style="max-width:500px">
                 <div class="col-sm-12">
-                    <label class="wrap-lablel ng-binding" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" title="Operation Code" ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
+                    <label class="wrap-lablel ng-binding" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" title="Operation Code" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Operation_Code', vm)" >{{vm.vari[0].OPERATION_CODE}}</label>
                     <input type="text" class="form-control ng-pristine ng-valid ng-empty ng-valid-maxlength ng-touched" id="operationCode" style="text-transform:uppercase" ng-model="vm.operationCode" maxlength="15" name="operationCode" autocomplete="off">
                     <span ng-click="vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -12,7 +12,7 @@
             </div>
             <div style="max-width:500px">
                 <div class="col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" class="form-control" ng-model="vm.operationDesc" ng-change="vm.updateField()" name="none" autocomplete="off">
                 </div>
             </div>

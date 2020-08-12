@@ -12,7 +12,7 @@
             <div class="col-sm-6">
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('CH_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_TYPE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'CH_Type', vm)" >{{vm.vari[0].CH_TYPE}}</label>
                         <div class="row">
                             <div class="col-sm-4">
                                 <select class="form-control" ng-model="vm.domain.queryData.chType" ng-options="option.chType as option.chType for option in vm.domain.chTypeList"
@@ -26,23 +26,23 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('CH_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_NUMBER}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'CH_Number', vm)" >{{vm.vari[0].CH_NUMBER}}</label>
                         <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.chnumber" capitalize="true" name="none" autocomplete="off"/>
                         <span ng-click="vm.openComplaintFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}" ng-mouseenter="vm.openHelpInfo('Date_Next_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Next_Escalation', vm)" >{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
                         <div class="row">
                             <div class="col-sm-1">
-                                <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Date_Next_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_FROM}}</label>
+                                <label class="wrap-lablel" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Next_Escalation', vm)" >{{vm.vari[0].DATE_FROM}}</label>
                             </div>
                             <div class="col-sm-5">
                                 <input type="date" class="form-control" ng-model="vm.domain.queryData.nextEscDateFrom" ng-change="vm.dateChanged('nextEscDateFrom')">
                             </div>
                             <div class="col-sm-1">
-                                <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Date_Next_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_TO}}</label>
+                                <label class="wrap-lablel" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Next_Escalation', vm)" >{{vm.vari[0].DATE_TO}}</label>
                             </div>
                             <div class="col-sm-5" style="padding-left: 0 !important;">
                                 <input type="date" class="form-control" ng-model="vm.domain.queryData.nextEscDateTo" ng-change="vm.dateChanged('nextEscDateTo')">
@@ -54,7 +54,7 @@
             <div class="col-sm-6">
                 <div class="row">
                     <div class="col-xs-9 col-sm-9 col-lg-5 col-md-5">
-                        <label for="multipleSelect" ng-mouseenter="vm.openHelpInfo('Status_Selection', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STATUS_SELECTED}}</label><br/>
+                        <label for="multipleSelect" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Status_Selection', vm)" >{{vm.vari[0].STATUS_SELECTED}}</label><br/>
                         <button type="button" class="btn-sm btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenStatus()">{{vm.domain.toggleBtn}}</button>
                         <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.domain.queryData.selectedStatus" style="height: 170px;">
                             <option value="NEW">{{vm.vari[0].CH_STATUS_NEW}}</option>

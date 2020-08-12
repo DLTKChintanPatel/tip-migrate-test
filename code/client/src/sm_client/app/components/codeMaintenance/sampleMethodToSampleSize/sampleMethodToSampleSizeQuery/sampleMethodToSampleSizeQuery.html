@@ -15,19 +15,19 @@
             <div class="col-sm-7">
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Sample_Method', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SAMPLE_METHOD}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Sample_Method', vm)" >{{vm.vari[0].SAMPLE_METHOD}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.query.planCode" capitalize="true" name="none" autocomplete="off">
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.query.planName" name="none" autocomplete="off">
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <div id="appliesToRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.query.appliesToRi"></div><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <div id="appliesToRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.query.appliesToRi"></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >
                             {{vm.vari[0].APPLIES_TO_RI}}</label>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.query.appliesToIp"></div><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.query.appliesToIp"></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >
                             {{vm.vari[0].APPLIES_TO_IP}}</label>
                     </div>
                 </div>

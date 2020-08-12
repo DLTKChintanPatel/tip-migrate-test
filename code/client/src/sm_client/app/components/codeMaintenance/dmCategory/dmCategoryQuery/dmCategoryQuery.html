@@ -3,7 +3,7 @@
         <div class="col-md-12 col-sm-12">
             <div class="pull-right flex-box">
                 <div class="active-box">
-                    <div dx-check-box='{value: true}' ng-model="vm.domain.queryModel.active"></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                    <div dx-check-box='{value: true}' ng-model="vm.domain.queryModel.active"></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
                 </div>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clearQuery()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.queryData()">{{ vm.vari[0].OK }}</button>
@@ -13,11 +13,11 @@
     <div class="row">
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_CATEGORY}}" ng-mouseenter="vm.openHelpInfo('DM_Category_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_CATEGORY}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_CATEGORY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'DM_Category_Code', vm)" >{{vm.vari[0].DM_CATEGORY}}</label>
                 <input type="text" class="form-control" maxlength="30" ng-model="vm.domain.queryModel.dmCategory" capitalize="true" name="none" autocomplete="off">
             </div>
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.queryModel.dmCategoryDesc" maxlength="40" name="none" autocomplete="off">
             </div>
         </div>

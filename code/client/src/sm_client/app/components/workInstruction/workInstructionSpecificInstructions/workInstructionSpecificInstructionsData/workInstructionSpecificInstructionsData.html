@@ -1,25 +1,25 @@
 <div id="reporting" class="white-bk" style="margin-bottom: 100px">
     <div class="row">
         <div class="col-md-4">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
             <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.dateModified" class="form-control" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-4">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
             <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.whoModified" class="form-control" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-2">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label>
             <input type="text" ng-model="vm.domain.workInstructions.specificInstructionsHeader.specInstRev" class="form-control" readonly name="none" autocomplete="off">
         </div>
         <div class="col-md-2">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-mouseenter="vm.openHelpInfo('Display_Order_global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Display_Order_global', vm)" >{{vm.vari[0].DISPLAY_ORDER}}</label>
             <input type="text" validate-number ng-disabled="!vm.canEditOrDeleteSpecificInstruction()" ng-change="vm.editRecord()" ng-model="vm.domain.workInstructions.specificInstructionsHeader.specInstOrder" class="form-control">
         </div>
     </div>
     <div class="row">
         <div class="col-md-4">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].VISIBLE_ATTACHMENT}}" ng-mouseenter="vm.openHelpInfo('Visible_Attachment', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].VISIBLE_ATTACHMENT}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].VISIBLE_ATTACHMENT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Visible_Attachment', vm)" >{{vm.vari[0].VISIBLE_ATTACHMENT}}</label>
             <attachmentbar  settings="vm.visibleAttachSettings" save-parent="vm.saveVisibleAttachments(attachmentGrp)"></attachmentbar>
         </div>
         <div class="col-md-8">
@@ -109,7 +109,7 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].VISIBLE_ATTACHMENT}}" ng-mouseenter="vm.openHelpInfo('Visible_Attachment', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].VISIBLE_ATTACHMENT}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].VISIBLE_ATTACHMENT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Visible_Attachment', vm)" >{{vm.vari[0].VISIBLE_ATTACHMENT}}</label>
                             <attachmentbar class="dropdown" settings="vm.auditTrailVisibleAttachmentSettings"></attachmentbar>
                         </div>
                     </div>
@@ -117,7 +117,7 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" ng-mouseenter="vm.openHelpInfo('Specific_Instructions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Specific_Instructions', vm)" >{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
                             <textarea id="" class="form-control" rows="10" ng-model="vm.specificInstructionAuditTrailSelectedRecord.specificInstruction" ng-readonly="true"></textarea>
                             <attachmentbar class="dropdown" settings="vm.specificInstructionAuditTrailAttachmentSettings"></attachmentbar>
                         </div>

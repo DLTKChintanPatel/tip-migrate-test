@@ -4,7 +4,7 @@
             <div class="row">
                 <div class="col-md-2 col-sm-2  col-lg-2 col-xs-2">
                         <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUESING_EMPLOYEE }}" ng-mouseenter="vm.openHelpInfo('Requesting_Employee_Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUESTING_EMPLOYEE }}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUESING_EMPLOYEE }}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requesting_Employee_Login_ID', vm)" >{{vm.vari[0].REQUESTING_EMPLOYEE }}</label>
                                 <input type="text" class="form-control  has-feedback" ng-model="vm.record.alternateGtLocationContact"
                                         ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                                         <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
@@ -33,7 +33,7 @@
                 </div></div>
                 <div class="col-md-2 col-sm-2  col-lg-2 col-xs-2">
                         <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}" ng-mouseenter="vm.openHelpInfo('Work_Shift', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_SHIFT }}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Shift', vm)" >{{vm.vari[0].WORK_SHIFT }}</label>
                                 <input type="text" class="form-control  has-feedback" ng-disabled="vm.TransEmp" ng-model="vm.record.alternateGtLocationContact"
                                         ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                                       
@@ -54,7 +54,7 @@
                     </div>
                     </div>
                     <div class='col-xs-6'>
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Asset_Number', vm)" >{{vm.vari[0].ASSET_NUMBER}}</label>
                             <input type="text" class="form-control  has-feedback" ng-model="vm.record.toolNum"
                             ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                             <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
@@ -94,7 +94,7 @@
        
                     <div class="col-md-12">
                             <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-mouseenter="vm.openHelpInfo('Date_Next_Calibration_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Next_Calibration_Due', vm)" >{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
                                 <input type="date" maxlength="20" class="form-control" ng-model="vm.record.calDueDate"
                                     id="calDueDate">
                             </div>
@@ -105,7 +105,7 @@
        
             <div class="col-md-12">
                     <div class="equal-margin has-feedback form-group">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION }}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Stock_Room_Location', vm)" >{{vm.vari[0].STOCK_ROOM_LOCATION }}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.record.inStockRoom"
                         ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                         <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
@@ -132,7 +132,7 @@
        
         <div class="col-md-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS }}" ng-mouseenter="vm.openHelpInfo('Tool_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOOL_STATUS }}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS }}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Tool_Status', vm)" >{{vm.vari[0].TOOL_STATUS }}</label>
                 <select class="form-control" ng-model="vm.record.toolNumStatus" ng-change="vm.domain.recordIsEdited()"
                 ng-options="item for item in vm.validationTypes">
                 <option value="{{item}}">{{item}}</option>
@@ -160,7 +160,7 @@
        
         <div class="col-md-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS }}" ng-mouseenter="vm.openHelpInfo('Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY }}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS }}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Priority', vm)" >{{vm.vari[0].PRIORITY }}</label>
                 <select class="form-control" ng-model="vm.record.priority" ng-change="vm.domain.recordIsEdited()"
                 ng-options="item for item in vm.validationTypes">
                 <option value="{{item}}">{{item}}</option>

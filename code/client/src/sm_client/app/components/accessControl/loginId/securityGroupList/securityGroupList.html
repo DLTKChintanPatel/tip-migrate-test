@@ -61,7 +61,7 @@
             <div class="modal-body">
                 <div class="row" style="padding-bottom: 10px;">
                     <div class="col-sm-2 text-right">
-                        <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
+                        <label class="wrap-lablel" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Login_ID', vm)" >{{vm.vari[0].LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-model="vm.domain.currentSelectedLoginIdRecord.loginid"

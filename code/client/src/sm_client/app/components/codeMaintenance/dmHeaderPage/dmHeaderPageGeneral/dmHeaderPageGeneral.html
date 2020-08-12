@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-3 col-lg-4">
             <div class="form-group">
-                <label class="control-label" ng-mouseenter="vm.openHelpInfo('Document_Header_Page', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DOCUMENT_HEADER_PAGE}}</label>
+                <label class="control-label" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Document_Header_Page', vm)" >{{vm.vari[0].DOCUMENT_HEADER_PAGE}}</label>
                 <input type="text" maxlength="20" class="form-control uppercase"
                        ng-model="vm.domain.currentSelectedRecord.rptHeader" ng-disabled="!vm.domain.newRecord"
                        ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off">
@@ -10,7 +10,7 @@
         </div>
         <div class="col-md-1 col-lg-4">
             <div class="form-group">
-                <label class="control-label" ng-mouseenter="vm.openHelpInfo('Report_Setup_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPORT_SETUP_ORDER}}</label>
+                <label class="control-label" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Report_Setup_Order', vm)" >{{vm.vari[0].REPORT_SETUP_ORDER}}</label>
                 <input type="text" validate-number class="form-control" ng-model="vm.domain.currentSelectedRecord.rptOrder" ng-disabled="vm.domain.isScreenReadOnly"
                        ng-change="vm.dataModified()" max="9999999999"
                        onkeypress="if(this.value.length == 10){return false;
@@ -19,7 +19,7 @@
         </div>
         <div class="col-md-2 col-lg-3">
             <div class="form-group">
-                <label class="control-label" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <label class="control-label" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit"
                        readonly name="none" autocomplete="off">
             </div>
@@ -32,7 +32,7 @@
                 <legend class="scheduler-border">{{vm.vari[0].BLANK_LINES}}</legend>
                 <div class="row">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('In_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IN_HEADER}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'In_Header', vm)" >{{vm.vari[0].IN_HEADER}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" validate-number class="form-control"
@@ -41,7 +41,7 @@
 }">
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('In_Body', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IN_BODY}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'In_Body', vm)" >{{vm.vari[0].IN_BODY}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" validate-number class="form-control"
@@ -50,7 +50,7 @@
 }">
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('In_Footer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IN_FOOTER}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'In_Footer', vm)" >{{vm.vari[0].IN_FOOTER}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" validate-number class="form-control"
@@ -69,7 +69,7 @@
                 <div class="row">
                     <div class="col-md-2 col-lg-2">
                         <div class="form-group">
-                            <label ng-mouseenter="vm.openHelpInfo('Show_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_HEADER}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Header', vm)" >{{vm.vari[0].SHOW_HEADER}}</label>
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                  ng-change="vm.dataModified()"
                                  ng-model="vm.domain.currentSelectedRecord.addPageHeader"></div>
@@ -93,7 +93,7 @@
                 <div class="row">
                     <div class="col-md-4 col-lg-4">
                         <div class="form-group">
-                            <label ng-mouseenter="vm.openHelpInfo('Show_Report_Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_REPORT_TITLE}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Report_Title', vm)" >{{vm.vari[0].SHOW_REPORT_TITLE}}</label>
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                  ng-change="vm.dataModified()"
                                  ng-model="vm.domain.currentSelectedRecord.showReportTitle"></div>
@@ -101,7 +101,7 @@
                     </div>
                     <div class="col-md-8 col-lg-8">
 
-                        <label ng-mouseenter="vm.openHelpInfo('Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TITLE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Title', vm)" >{{vm.vari[0].TITLE}}</label>
                         <textarea rows="6" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.reportTitle" ng-change="vm.dataModified()"></textarea>
                     </div>
                 </div>

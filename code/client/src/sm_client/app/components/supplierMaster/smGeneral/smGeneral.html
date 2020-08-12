@@ -89,7 +89,7 @@
                 <div class="row" ng-show="vm.activateBySiteCode">
                     <div class="col-md-6">
                         <!-- {{vm.vari[0].SITE_CODE}}: <span style="width: 400px; display: inline-block;">{{vm.previewQicData.siteCode}}</span>  -->
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}" ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Site_Code', vm)" >{{vm.vari[0].SITE_CODE}}</label>
                         <input type="text" class="form-control" ng-model="vm.previewQicData.siteCode" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-6">
@@ -117,10 +117,10 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-3 col-md-3 col-xs-3">
-                        <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].TOTAL_SCORE}}" ng-mouseenter="vm.openHelpInfo('Total_Score', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_SCORE}}</label><input type="text" class="form-control" ng-model="vm.previewTotalScore" ng-readonly="true" name="none" autocomplete="off">
+                        <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].TOTAL_SCORE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Total_Score', vm)" >{{vm.vari[0].TOTAL_SCORE}}</label><input type="text" class="form-control" ng-model="vm.previewTotalScore" ng-readonly="true" name="none" autocomplete="off">
                     </div>
                     <div class=" col-sm-3 col-md-3 col-xs-3">
-                        <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].TOTAL_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Total_Weighted_Score', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_WEIGHT}}</label><input type="text" class="form-control" ng-model="vm.previewTotalWeight" ng-readonly="true" name="none" autocomplete="off">
+                        <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].TOTAL_WEIGHT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Total_Weighted_Score', vm)" >{{vm.vari[0].TOTAL_WEIGHT}}</label><input type="text" class="form-control" ng-model="vm.previewTotalWeight" ng-readonly="true" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>

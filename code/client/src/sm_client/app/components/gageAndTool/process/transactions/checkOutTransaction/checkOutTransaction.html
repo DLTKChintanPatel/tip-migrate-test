@@ -6,7 +6,7 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-2">
-            <label ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}" ng-mouseenter="vm.openHelpInfo('Requesting_Employee_Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
+            <label ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requesting_Employee_Login_ID', vm)" >{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
             <span ng-show="vm.domain.gtSetup.employeeValidateTrans == 'T' || vm.domain.gtSetup.employeeValidate == 'V'" class="required">*</span>
         </div>
         <div class="col-md-2 has-feedback"> 
@@ -41,7 +41,7 @@
             </div>
         </div>
         <div class="col-xs-6">
-            <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
+            <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Asset_Number', vm)" >{{vm.vari[0].ASSET_NUMBER}}</label>
             <div>
                 <div class="row">
                     <div class="col-xs-11 col-md-11 col-sm-11 has-feedback ">
@@ -144,7 +144,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-5" align="right">
-                                <label for="password" ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PASSWORD}}</label>
+                                <label for="password" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Password', vm)" >{{vm.vari[0].PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
                                 <input type="password" id="password" ng-model="vm.domain.requestingEmployee.password" />

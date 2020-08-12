@@ -12,7 +12,7 @@
 
 <div class="white-bk">
     <div class="col-sm-12 col-md-6 col-lg-6">
-        <label style="font-size: 18px;" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].WORK_ORDER}}</label>
+        <label style="font-size: 18px;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" > {{vm.vari[0].WORK_ORDER}}</label>
     </div>
     <div class="col-sm-12 col-md-6 col-lg-6">
         <div class="pull-right">
@@ -46,7 +46,7 @@
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-4 col-lg-4">
-            <label for="mdWorkOrder" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+            <label for="mdWorkOrder" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
             <input class="form-control   input-sm" ng-model="vm.domain.selectedListRow.workOrder" ng-disabled="true" capitalize="true">
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">

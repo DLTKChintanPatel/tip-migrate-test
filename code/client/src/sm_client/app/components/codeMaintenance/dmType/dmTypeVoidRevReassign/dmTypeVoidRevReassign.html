@@ -12,14 +12,14 @@
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.promptForCommentsReassign" ng-change="vm.reassignPromptModified();" />
-                                        <label ng-mouseenter="vm.openHelpInfo('When_Reversing_or_Reassigning', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'When_Reversing_or_Reassigning', vm)" >{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.promptForCommentsReassign == 'F'" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.forceReassignComment" ng-change="vm.dataModified();" />
-                                        <label ng-mouseenter="vm.openHelpInfo('Force_Reversal_Reassignment', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Force_Reversal_Reassignment', vm)" >{{vm.vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
@@ -27,21 +27,21 @@
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.reassignResetEscalation == 'F'"
                                             ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.reassignResetEscalation"
                                             ng-change="vm.dataModified();" />
-                                        <label ng-mouseenter="vm.openHelpInfo('When_reassigning_doc_Reset_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'When_reassigning_doc_Reset_Escalation', vm)" >{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.promptForCommentsReverse" ng-change="vm.reversePromptModified();" />
-                                        <label ng-mouseenter="vm.openHelpInfo('When_Reversing_or_Reassigning', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'When_Reversing_or_Reassigning', vm)" >{{vm.vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox"  ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.promptForCommentsReverse == 'F'" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.forceReverseComment" ng-change="vm.dataModified();" />
-                                        <label ng-mouseenter="vm.openHelpInfo('Force_Reversal_Reassignment', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FORCE_REVERSAL_COMMENT}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Force_Reversal_Reassignment', vm)" >{{vm.vari[0].FORCE_REVERSAL_COMMENT}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -59,7 +59,7 @@
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.enableLinkedPc" ng-change="vm.dataModified();" />
-                                        <label ng-mouseenter="vm.openHelpInfo('When_processing_Parent_Doc', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ANY_CHILD_DOCUMENTS_WITH_THE_SAME_STATUS_AS_PARENT}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'When_processing_Parent_Doc', vm)" >{{vm.vari[0].ANY_CHILD_DOCUMENTS_WITH_THE_SAME_STATUS_AS_PARENT}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -76,13 +76,13 @@
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.reasCmntPrmpt == 'F'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.forcePriorRevSuperseded" ng-change="vm.dataModified();" />
-                                        <label ng-mouseenter="vm.openHelpInfo('When_Releasing_a_Doc', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_VALUE_FOR_REVISION_SUPERSEDES_PREVISION_REVISIONS_CHECK_BOX}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'When_Releasing_a_Doc', vm)" >{{vm.vari[0].DEFAULT_VALUE_FOR_REVISION_SUPERSEDES_PREVISION_REVISIONS_CHECK_BOX}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmType.lockSupersededFld" ng-change="vm.dataModified();" />
-                                        <label ng-mouseenter="vm.openHelpInfo('When_Releasing_a_Doc', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCK_THE_REVISION_SUPERSEDES_PREVIOUS_REVISIONS_CHECK_BOX}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'When_Releasing_a_Doc', vm)" >{{vm.vari[0].LOCK_THE_REVISION_SUPERSEDES_PREVIOUS_REVISIONS_CHECK_BOX}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -107,13 +107,13 @@
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.alwRvrsFromObs"
                                             ng-change="vm.dataModified()" />
-                                        <label ng-mouseenter="vm.openHelpInfo('Obsolete_Docs_DM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_REVERSE_FROM_STATUS_OBS}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Obsolete_Docs_DM_Type', vm)" >{{vm.vari[0].ALLOW_REVERSE_FROM_STATUS_OBS}}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.resetObsStatusToWe"
                                             ng-change="vm.dataModified()" />
-                                        <label ng-mouseenter="vm.openHelpInfo('Obsolete_Docs_DM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESET_REVERSED_STATUS_REVISION_TO_WE}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Obsolete_Docs_DM_Type', vm)" >{{vm.vari[0].RESET_REVERSED_STATUS_REVISION_TO_WE}}</label>
                                     </div>
                                 </div>
                         </fieldset>
@@ -127,25 +127,25 @@
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.alwVdFromWe"
                                             ng-change="vm.dataModified()" />
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Void_From_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WE}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Void_From_Status', vm)" >{{vm.vari[0].WE}}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.alwVdFromApp"
                                             ng-change="vm.dataModified()" />
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Void_From_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WA}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Void_From_Status', vm)" >{{vm.vari[0].WA}}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.alwVdFromWrel"
                                             ng-change="vm.dataModified()" />
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Void_From_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WR}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Void_From_Status', vm)" >{{vm.vari[0].WR}}</label>
                                     </div>
                                     <div>
                                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                             ng-false-value="'F'" ng-model="vm.domain.dmType.alwVdFromRel"
                                             ng-change="vm.dataModified()" />
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Void_From_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REL}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Void_From_Status', vm)" >{{vm.vari[0].REL}}</label>
                                     </div>
                                 </div>
                         </fieldset>
@@ -161,22 +161,22 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EVALUATION_TAB}}">{{vm.vari[0].EVALUATION_TAB}}</legend>
                     <div class="row">
-                        <label class="col-md-12 col-sm-12 col-xs-12" ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].THIS_PARAMETER_APPLIES_TO_DM_STATUS_WA_WR_REL_ONLY}}</label>
+                        <label class="col-md-12 col-sm-12 col-xs-12" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].THIS_PARAMETER_APPLIES_TO_DM_STATUS_WA_WR_REL_ONLY}}</label>
                         <div class="col-xs-12 col-sm-6 col-md-6">
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editCommentsWoReverse" ng-change="vm.dataModified()" />
-                                <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMENTS}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].COMMENTS}}</label>
                             </div>
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editKeywordsWoReverse" ng-change="vm.dataModified()" />
-                                <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].KEYWORD}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].KEYWORD}}</label>
                             </div>
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editParentdocWoReverse" ng-change="vm.dataModified()" />
-                                <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PARENT_DOCUMENT}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].PARENT_DOCUMENT}}</label>
                             </div>
 
                         </div>
@@ -185,27 +185,27 @@
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editTitleWoReverse" ng-change="vm.dataModified()" />
-                                <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TITLE}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].TITLE}}</label>
                             </div>
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editIdentifierWoReverse" ng-change="vm.dataModified()" />
-                                <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IDENTIFIER}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].IDENTIFIER}}</label>
                             </div>
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editAuthorWoReverse" ng-change="vm.dataModified()" />
-                                <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTHOR}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].AUTHOR}}</label>
                             </div>
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editOwnerWoReverse" ng-change="vm.dataModified()" />
-                                <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OWNER}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].OWNER}}</label>
                             </div>
                              <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
                                     ng-false-value="'F'" ng-model="vm.domain.dmType.editDocRevisionWoReverse" ng-change="vm.dataModified()" />
-                                <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DOCUMENT_REVISION}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].DOCUMENT_REVISION}}</label>
                             </div> 
                         </div>
                     </div>

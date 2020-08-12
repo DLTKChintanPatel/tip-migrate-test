@@ -1,7 +1,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4 form-inline">
-            <label ng-mouseenter="vm.openHelpInfo('Letter_Setup_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LETTER_SETUP_TYPE}}</label>
+            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Letter_Setup_Type', vm)" >{{ vm.vari[0].LETTER_SETUP_TYPE}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.chLetterType" capitalize="true" ng-disabled="true"  name="none" autocomplete="off"/>
         </div>
         <div class="col-md-8 col-sm-8">

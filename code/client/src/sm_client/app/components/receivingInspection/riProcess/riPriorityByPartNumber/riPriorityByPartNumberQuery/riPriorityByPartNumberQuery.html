@@ -3,7 +3,7 @@
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-md-6">
-                    <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.domain.query.partNumber" capitalize="true" name="none" autocomplete="off"/>
                         <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
@@ -17,7 +17,7 @@
             </div>
             <div class="row equal-margin">
                 <div class="col-md-4">
-                    <label ng-mouseenter="vm.openHelpInfo('Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Priority', vm)" >{{vm.vari[0].PRIORITY}}</label>
                     <select ng-model="vm.domain.query.inspPriority" class="form-control" ng-options="item for item in vm.domain.priorityComboList" style="width: 100px;"></select>
                 </div>
             </div>

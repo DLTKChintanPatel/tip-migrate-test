@@ -19,11 +19,11 @@
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_CREATED}}</legend>
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" ng-mouseenter="vm.openHelpInfo('Date_Created', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FROM}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Created', vm)" >{{vm.vari[0].FROM}}</label>
                                         <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom">
                                     </div>
                                     <div class="col-md-6">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" ng-mouseenter="vm.openHelpInfo('Date_Created', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TO}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Created', vm)" >{{vm.vari[0].TO}}</label>
                                         <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo">
                                     </div>
                                 </div>
@@ -35,62 +35,62 @@
                             <div class="tipitem margin-betn-divs">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Asset_Number', vm)" >{{vm.vari[0].ASSET_NUMBER}}</label>
                                         <input type="text" class="form-control" name="none" autocomplete="off" ng-model="vm.record.toolNum">
                                         <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                                         <input type="text" class="form-control" ng-model="vm.record.toolNumDesc" name="none" autocomplete="off">
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CATEGORY_CODE}}" ng-mouseenter="vm.openHelpInfo('Category_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROCESS_CATEGORY_CODE}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CATEGORY_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Category_Code', vm)" >{{vm.vari[0].PROCESS_CATEGORY_CODE}}</label>
                                         <input type="text" class="form-control" ng-model="vm.record.category" name="none" autocomplete="off">
                                         <span ng-click="vm.openCategoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Stock_Room_Location', vm)" >{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                                         <input type="text" class="form-control" ng-model="vm.record.location" name="none" autocomplete="off">
                                         <span ng-click="vm.openStockRoomLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS}}" ng-mouseenter="vm.openHelpInfo('Tool_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOOL_STATUS}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Tool_Status', vm)" >{{vm.vari[0].TOOL_STATUS}}</label>
                                         <input type="text" class="form-control" ng-model="vm.record.gtStatusCode" name="none" autocomplete="off">
                                         <span ng-click="vm.openAssetStatusFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}" ng-mouseenter="vm.openHelpInfo('Procedure_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROCEDURE_CODE}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Procedure_Code', vm)" >{{vm.vari[0].PROCEDURE_CODE}}</label>
                                         <input type="text" class="form-control" ng-model="vm.record.commRefNum" name="none" autocomplete="off">
                                         <span ng-click="vm.openProcedureCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}" ng-mouseenter="vm.openHelpInfo('Work_Center', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_CENTER}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Center', vm)" >{{vm.vari[0].WORK_CENTER}}</label>
                                         <input type="text" class="form-control" ng-model="vm.record.workCenter" name="none" autocomplete="off">
                                         <span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Location_Code', vm)" >{{vm.vari[0].LOCATION_CODE}}</label>
                                         <input type="text" class="form-control" ng-model="vm.record.locationCode" name="none" autocomplete="off">
                                         <span ng-click="vm.openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <label ng-mouseenter="vm.openHelpInfo('Use_Tool_Status_Filters', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_TOOL_STATUS_FILTER}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_Tool_Status_Filters', vm)" >{{vm.vari[0].USE_TOOL_STATUS_FILTER}}</label>
                                         <input type="checkbox" ng-model="vm.record.useToolFilter"/>
                                     </div>
                                 </div>
@@ -108,7 +108,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Stock_Room_Global', vm)" >{{vm.vari[0].STOCK_ROOM}}</label>
                             <input type="text" class="form-control" ng-model="vm.record.stockRoom" name="none" autocomplete="off">
                             <span ng-click="vm.openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
@@ -121,49 +121,49 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterArticle" />
-                                        <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEW_ARTICLE}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PM_Type', vm)" >{{vm.vari[0].NEW_ARTICLE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterWeekly" />
-                                        <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WEEKLY}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PM_Type', vm)" >{{vm.vari[0].WEEKLY}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterMonthly" />
-                                        <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MONTHLY}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PM_Type', vm)" >{{vm.vari[0].MONTHLY}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterQuarterly" />
-                                        <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUARTERLY}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PM_Type', vm)" >{{vm.vari[0].QUARTERLY}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterSemiAnnual" />
-                                        <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SEMI_ANNUAL}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PM_Type', vm)" >{{vm.vari[0].SEMI_ANNUAL}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterAnnual" />
-                                        <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ANNUAL}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PM_Type', vm)" >{{vm.vari[0].ANNUAL}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterUses" />
-                                        <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USES}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PM_Type', vm)" >{{vm.vari[0].USES}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterInterval" />
-                                        <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERVAL}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PM_Type', vm)" >{{vm.vari[0].INTERVAL}}</label>
                                     </div>
                                 </div>
                             </fieldset>
@@ -176,13 +176,13 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.reportSelection" value="D"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Report_Selection', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_SCHEDULED}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Report_Selection', vm)" >{{vm.vari[0].DATE_SCHEDULED}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.reportSelection" value="P"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Report_Selection', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PM_SCHEDULE_OVERDUE}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Report_Selection', vm)" >{{vm.vari[0].PM_SCHEDULE_OVERDUE}}</label>
                                     </div>
                                 </div>
                             </fieldset>
@@ -195,19 +195,19 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.reportOption" value="P"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALL_GAGES_ASSETS}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Report_Option', vm)" >{{vm.vari[0].ALL_GAGES_ASSETS}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.reportOption" value="E"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GT_CALIBRATED_EXT}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Report_Option', vm)" >{{vm.vari[0].GT_CALIBRATED_EXT}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.reportOption" value="I"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GT_CALIBRATED_INT}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Report_Option', vm)" >{{vm.vari[0].GT_CALIBRATED_INT}}</label>
                                     </div>
                                 </div>
                             </fieldset>
@@ -220,19 +220,19 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.orderBy" value="D"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Order_By_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CALIBRATION_DUE}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Order_By_GB', vm)" >{{vm.vari[0].DATE_CALIBRATION_DUE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.orderBy" value="A"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Order_By_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Order_By_GB', vm)" >{{vm.vari[0].ASSET_NUMBER}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.orderBy" value="G"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Order_By_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GT_LOGIN_ID}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Order_By_GB', vm)" >{{vm.vari[0].GT_LOGIN_ID}}</label>
                                     </div>
                                 </div>
                             </fieldset>

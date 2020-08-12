@@ -1,25 +1,25 @@
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label ng-mouseenter="vm.openHelpInfo('Skill_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKILL_LEVEL}}</label>
+            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skill_Level', vm)" >{{vm.vari[0].SKILL_LEVEL}}</label>
             <input type="text" class="form-control" ng-model="vm.record.skillLevel" readonly name="none" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
+            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Login_ID', vm)" >{{vm.vari[0].LOGIN_ID}}</label>
             <input type="text" class="form-control" ng-model="vm.record.loginid" readonly tolowercase="true" name="none" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label ng-mouseenter="vm.openHelpInfo('Date_Next_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
+            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Next_Escalation', vm)" >{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
             <input type="date" class="form-control" ng-model="vm.record.nextEscDateObject" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12 has-feedback">
-            <label ng-mouseenter="vm.openHelpInfo('Last_Escalation_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LAST_ESCALATION_ID}}</label>
+            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Last_Escalation_ID', vm)" >{{vm.vari[0].LAST_ESCALATION_ID}}</label>
             <input type="text" class="form-control" maxlength="8" ng-model="vm.record.lastEscLoginid" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()" tolowercase="true" name="none" autocomplete="off"/>
             <span ng-click="!vm.domain.isScreenReadOnly && vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>

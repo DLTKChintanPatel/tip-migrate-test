@@ -91,7 +91,7 @@
             <div class="modal-body" >
                 <div class="row margin-btn-rows">   
                     <div class="col-md-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Serial_Number_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Serial_Number_Global', vm)" >{{vm.vari[0].SERIAL_NUMBER}}</label>
                     </div>
                     <div class="col-md-8">
                         <input type="text" class="form-control" ng-model="vm.newSn" ng-change="vm.recordChanged('S',vm.newSn)" name="none" autocomplete="off">
@@ -99,7 +99,7 @@
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-8 has-feedback">
                         <input type="text" class="form-control" ng-model="vm.newPn" ng-change="vm.recordChanged('P',vm.newPn)" name="none" autocomplete="off"><span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -107,7 +107,7 @@
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
                     </div>
                     <div class="col-md-8 has-feedback">
                         <input type="text" class="form-control" ng-model="vm.newWo" ng-change="vm.recordChanged('W',vm.newWo)" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>

@@ -83,7 +83,7 @@
                 <div class="row">
                     <div class="col-md-2" style="padding-top:8px">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].CREATED_DATE}}" ng-mouseenter="vm.openHelpInfo('Date_Created', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CREATED_DATE}}</label>
+                            ng-attr-title="{{vm.vari[0].CREATED_DATE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Created', vm)" >{{vm.vari[0].CREATED_DATE}}</label>
                     </div>
                     <div class="col-md-4">
                         <input class="form-control" type="datetime" ng-disabled="true"
@@ -91,7 +91,7 @@
                     </div>
                     <div class="col-md-2" style="padding-top:8px">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].SENT_DATE}}" ng-mouseenter="vm.openHelpInfo('Date_Sent', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SENT_DATE}}</label>
+                            ng-attr-title="{{vm.vari[0].SENT_DATE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Sent', vm)" >{{vm.vari[0].SENT_DATE}}</label>
                     </div>
                     <div class="col-md-4">
                         <input class="form-control" type="datetime" ng-disabled="true"

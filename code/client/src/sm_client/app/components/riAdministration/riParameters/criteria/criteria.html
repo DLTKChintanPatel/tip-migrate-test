@@ -5,7 +5,7 @@
             <div class="col-md-6">
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <div><label ng-mouseenter="vm.openHelpInfo('Use_Default_Criteria_Indicator', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_Default_Criteria_Indicator', vm)" >
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.useDefIfnoCrit" />
                             {{vm.vari[0].USE_DEFAULT_CRITERIA_IF_NONE_IS_ON_FILE_FOR_A_PART_NUMBER}}</label>
@@ -14,7 +14,7 @@
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Comments_When_No_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_When_No_Criteria', vm)" >{{vm.vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                             maxlength="60" ng-model="vm.domain.currentSelectedRevision.noCritCmnt1" ng-change="vm.valueChanged()"
                             style="margin-bottom:5px"  name="none" autocomplete="off"/>
@@ -28,14 +28,14 @@
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Auto_Fill_Receiving_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTO_FILL_RECEIVING_CRITERIA_WITH_MATCHING_SOURCE_INSPECTION_CRITERIA}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Auto_Fill_Receiving_Criteria', vm)" >{{vm.vari[0].AUTO_FILL_RECEIVING_CRITERIA_WITH_MATCHING_SOURCE_INSPECTION_CRITERIA}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autofillRcvrCrit" class="form-control"
                             ng-options="type.option as type.label for type in vm.autofillRcvrCritOptions" style="width: 33%;"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <div><label ng-mouseenter="vm.openHelpInfo('Require_Criteria_Status_Field', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Require_Criteria_Status_Field', vm)" >
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.statusRequired" />
                             {{vm.vari[0].REQUIRE_CRITERIA_STATUS_TO_BE_FILLED_IN_BEFORE_COMPLETING_INSPECTION}}</label>
@@ -44,21 +44,21 @@
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULT_FIELD}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULT_FIELD}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqResultText" class="form-control"
                             ng-options="type.option as type.label for type in vm.reqResultTextOptions" style="width: 40%;"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_PASS_OR_FAIL_TOTAL_TO_BE_GREATER_THAN_OR_EQUAL_TO_THE_RECOMMENDED_SAMPLE_SIZE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].REQUIRE_PASS_OR_FAIL_TOTAL_TO_BE_GREATER_THAN_OR_EQUAL_TO_THE_RECOMMENDED_SAMPLE_SIZE}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqPassFail" class="form-control"
                             ng-options="type.option as type.label for type in vm.reqPassFailOptions" style="width: 40%;"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Pass_or_Fail_Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_PASS_OR_FAIL_QUANTITY_EDIT_AFTER_MEASUREMENT_RESULTS_ARE_ENTERED}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Pass_or_Fail_Quantity', vm)" >{{vm.vari[0].ALLOW_PASS_OR_FAIL_QUANTITY_EDIT_AFTER_MEASUREMENT_RESULTS_ARE_ENTERED}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.alwPfEdAftMeas" class="form-control"
                             ng-options="type.option as type.label for type in vm.alwPfEdAftMeasOptions" style="width: 40%;"></select>
                     </div>
@@ -67,14 +67,14 @@
             <div class="col-md-6">
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Use_certif_value_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CERTIFICATION_FROM}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_certif_value_from', vm)" >{{vm.vari[0].USE_CERTIFICATION_FROM}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.useSupOrPnCert" class="form-control"
                             ng-options="type.option as type.label for type in vm.useSupOrPnCertOptions" style="width: 33%;"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <div><label ng-mouseenter="vm.openHelpInfo('Require_entering_serial_numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Require_entering_serial_numbers', vm)" >
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.requireSerialMeasurements" />
                             {{vm.vari[0].REQUIRE_ENTERING_SERIAL_NUMBERS_WHEN_RECORDING_MEASUREMENTS_ON_SERIALIZED_INSPECTIONS}}</label>
@@ -83,7 +83,7 @@
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <div><label ng-mouseenter="vm.openHelpInfo('Ignore_Criteria_Applies_To', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Ignore_Criteria_Applies_To', vm)" >
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.ignoreCritCert" />
                             {{vm.vari[0].IGNORE_CRITERIA_APPLIES_TO_CERTIFIED_FLAG_WHEN_PERFORMING_SOURCE_INSPECTION}}</label>
@@ -92,7 +92,7 @@
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <div><label ng-mouseenter="vm.openHelpInfo('Update_RI_Planning_Req', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Update_RI_Planning_Req', vm)" >
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePlanningCheck" />
                             {{vm.vari[0].UPDATE_RI_PLANNING_REQUIRED_FOR_ITEM_MASTER_WHEN_CRITERIA_RELATIONS_CHANGE}}</label>
@@ -101,26 +101,26 @@
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Set_Default_Criteria_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SET_DEFAULT_CRITERIA_STATUS}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Set_Default_Criteria_Status', vm)" >{{vm.vari[0].SET_DEFAULT_CRITERIA_STATUS}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.dfltCritStatus" class="form-control"
                             ng-options="type.status as type.label for type in vm.dfltCritStatusOptions" style="width: 66%;"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Display_Order_Specific_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER_OF_SPECIFIC_CRITERIA}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Display_Order_Specific_Criteria', vm)" >{{vm.vari[0].DISPLAY_ORDER_OF_SPECIFIC_CRITERIA}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.specGrpOrd" class="form-control" ng-options="type for type in vm.specGrpOrdOptions" style="width: 15%;"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Display_Order_Commodity_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER_OF_COMMODITY_CRITERIA}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Display_Order_Commodity_Criteria', vm)" >{{vm.vari[0].DISPLAY_ORDER_OF_COMMODITY_CRITERIA}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.commGrpOrd" class="form-control" ng-options="type for type in vm.commGrpOrdOptions" style="width: 15%;"></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Display_Order_Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER_OF_PART_GROUP_CRITERIA}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Display_Order_Part_Group', vm)" >{{vm.vari[0].DISPLAY_ORDER_OF_PART_GROUP_CRITERIA}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.pgrpGrpOrd" class="form-control" ng-options="type for type in vm.pgrpGrpOrdOptions" style="width: 15%;"></select>
                     </div>
                 </div>
@@ -148,7 +148,7 @@
                     <legend class="scheduler-border">{{vm.vari[0].CRITERIA_REVIEW_APPROVAL}}</legend>
                     <div class="row" style="">
                         <div class="col-md-12">
-                            <div><label ng-mouseenter="vm.openHelpInfo('Criteria_Review_Approval_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                            <div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Criteria_Review_Approval_GB', vm)" >
                                 <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                     ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqCritApproval" />
                                 {{vm.vari[0].REQUIRE_APPROVAL_OF_CRITERIA_CHANGES_PRIOR_TO_USE_IN_PROCESSING_INSPECTIONS}}</label>
@@ -157,7 +157,7 @@
                     </div>
                     <div class="row" style="">
                         <div class="col-md-12">
-                            <div><label ng-mouseenter="vm.openHelpInfo('Criteria_Review_Approval_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                            <div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Criteria_Review_Approval_GB', vm)" >
                                 <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.reqCritApproval == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                     ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqApprovalDiff" />
                                 {{vm.vari[0].REQUIRE_REVISED_BY_AND_APPROVED_BY_USERS_TO_BE_DIFFERENT}}</label>
@@ -166,7 +166,7 @@
                     </div>
                     <div class="row has-feedback" style="">
                         <div class="col-md-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Approval_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEWAPPROVE_CRITERIA}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Approval_Group', vm)" >{{vm.vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEWAPPROVE_CRITERIA}}</label>
                             <div class="input-group add-on">
                                 <input type="text" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.reqCritApproval == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                     class="form-control" max-length="8" ng-model="vm.domain.currentSelectedRevision.approvalGroup"

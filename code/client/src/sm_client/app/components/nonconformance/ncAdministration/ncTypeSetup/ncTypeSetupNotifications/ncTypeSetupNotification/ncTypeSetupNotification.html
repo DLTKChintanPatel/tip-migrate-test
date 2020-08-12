@@ -16,7 +16,7 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_NC_REASSIGNMENTS}}" ng-mouseenter="vm.openHelpInfo('Send_Email_with_NC_reassignments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_NC_REASSIGNMENTS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Send_Email_with_NC_reassignments', vm)" >
                         <input type="checkbox" ng-model="vm.domain.ncType.useEmailForNc"
                         ng-true-value="'T'" ng-false-value="'F'"
                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"/>

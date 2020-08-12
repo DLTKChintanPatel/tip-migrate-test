@@ -3,10 +3,10 @@
         <!-- <tipadminuidrawer  sortable-obptions="vm.sortableOptionsSMDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
         <div class="row">
             <div class="col-sm-4 col-md-4 col-xs-4" style="margin-bottom:8px">
-                <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}} </label><input type="text" class="form-control" ng-model="vm.selectedRow.revisedBy" ng-readonly="true" name="none" autocomplete="off">
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}} </label><input type="text" class="form-control" ng-model="vm.selectedRow.revisedBy" ng-readonly="true" name="none" autocomplete="off">
             </div>
             <div class=" col-sm-3 col-md-3 col-xs-3" style="margin-bottom:8px">
-                <label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}} </label><input type="text" class="form-control" ng-model="vm.selectedRow.revision" ng-readonly="true" name="none" autocomplete="off">
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}} </label><input type="text" class="form-control" ng-model="vm.selectedRow.revision" ng-readonly="true" name="none" autocomplete="off">
             </div>
             <div class="row col-sm-5 col-md-5 col-xs-5" >
                 <div style="margin-top:23px" class="col-sm-6 col-md-6 col-xs-6">
@@ -37,13 +37,13 @@
         </div>
         <div class="row">
             <div class="col-sm-3 col-md-3 col-xs-3">
-                <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].TOTAL_SCORE}}" ng-mouseenter="vm.openHelpInfo('Total_Score', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_SCORE}}</label><input type="text" class="form-control" ng-model="vm.totalScore" ng-readonly="true" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].TOTAL_SCORE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Total_Score', vm)" >{{vm.vari[0].TOTAL_SCORE}}</label><input type="text" class="form-control" ng-model="vm.totalScore" ng-readonly="true" name="none" autocomplete="off">
             </div>
             <div class=" col-sm-3 col-md-3 col-xs-3">
-                <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].TOTAL_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Total_Weighted_Score', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_WEIGHT}}</label><input type="text" class="form-control" ng-model="vm.totalWeight" ng-readonly="true" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].TOTAL_WEIGHT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Total_Weighted_Score', vm)" >{{vm.vari[0].TOTAL_WEIGHT}}</label><input type="text" class="form-control" ng-model="vm.totalWeight" ng-readonly="true" name="none" autocomplete="off">
             </div>
             <div class=" col-sm-6 col-md-6 col-xs-6">
-                <label ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].COMMENTS }}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{ vm.vari[0].COMMENTS }}</label>
             <textarea id="commentArea" class="form-control" rows="4" ng-model="vm.selectedRow.commentText" ng-change="vm.memoChanged()"></textarea>
             <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" ng-disabled="vm.isSmQualitativeViewOnly"></attachmentbar>
             </div>
@@ -120,7 +120,7 @@
                 </div>
                 <div class='row'>
                     <div class=" col-sm-12 col-md-12 col-xs-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].COMMENTS }}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{ vm.vari[0].COMMENTS }}</label>
                         <textarea id="commentArea" class="form-control" rows="4" ng-readonly="true" ng-model="vm.selectedRowAudit.commentText"></textarea>
                     </div>
                 </div>

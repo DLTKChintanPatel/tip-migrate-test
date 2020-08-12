@@ -4,7 +4,7 @@
             <div class="tipitem margin-betn-divs">
                 <label class="section-font-size-header">{{ vm.vari[0].AUDIT_CRITERIA_TAB }}</label>
                 <div class="row margin-btn-rows">
-                    <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER_OF_AUDIT_TYPE_CRITERIA}}" ng-mouseenter="vm.openHelpInfo('Display_Order_Audit_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER_OF_AUDIT_TYPE_CRITERIA}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Display_Order_Audit_Criteria', vm)" >
                         {{vm.vari[0].DISPLAY_ORDER_OF_AUDIT_TYPE_CRITERIA }}
                     </label>
                     <div class="col-sm-2">
@@ -18,7 +18,7 @@
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER_OF_PROCESS_CODE_CRITERIA}}" ng-mouseenter="vm.openHelpInfo('Display_Order_Process_Codes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER_OF_PROCESS_CODE_CRITERIA}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Display_Order_Process_Codes', vm)" >
                         {{vm.vari[0].DISPLAY_ORDER_OF_PROCESS_CODE_CRITERIA }}
                     </label>
                     <div class="col-sm-2">
@@ -32,7 +32,7 @@
                     </div>
                 </div> 
                 <div class="row margin-btn-rows">
-                    <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER_OF_PART_GROUP_CRITERIA}}" ng-mouseenter="vm.openHelpInfo('Display_Order_Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER_OF_PART_GROUP_CRITERIA}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Display_Order_Part_Group', vm)" >
                         {{vm.vari[0].DISPLAY_ORDER_OF_PART_GROUP_CRITERIA }}
                     </label>
                     <div class="col-sm-2">
@@ -46,7 +46,7 @@
                     </div>
                 </div> 
                 <div class="row margin-btn-rows">
-                    <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER_OF_COMMODITY_CRITERIA}}" ng-mouseenter="vm.openHelpInfo('Display_Order_Commodity_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER_OF_COMMODITY_CRITERIA}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Display_Order_Commodity_Criteria', vm)" >
                         {{vm.vari[0].DISPLAY_ORDER_OF_COMMODITY_CRITERIA }}
                     </label>
                     <div class="col-sm-2">
@@ -60,7 +60,7 @@
                     </div>
                 </div> 
                 <div class="row margin-btn-rows">
-                    <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER_OF_SPECIFIC_CRITERIA}}" ng-mouseenter="vm.openHelpInfo('Display_Order_Specific_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER_OF_SPECIFIC_CRITERIA}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Display_Order_Specific_Criteria', vm)" >
                         {{vm.vari[0].DISPLAY_ORDER_OF_SPECIFIC_CRITERIA }}
                     </label>
                     <div class="col-sm-2">
@@ -79,9 +79,9 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <div class="tipitem margin-betn-divs">
-                <label class="section-font-size-header" ng-mouseenter="vm.openHelpInfo('Required_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REQUIRED_FIELDS }}</label>
+                <label class="section-font-size-header" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Required_Fields_GB', vm)" >{{ vm.vari[0].REQUIRED_FIELDS }}</label>
                 <div class="row margin-btn-rows">
-                    <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_IN_BEFORE_COMPLETING_AUDIT}}" ng-mouseenter="vm.openHelpInfo('Require_Criteria_Status_Field', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_IN_BEFORE_COMPLETING_AUDIT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Require_Criteria_Status_Field', vm)" >
                         {{vm.vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_IN_BEFORE_COMPLETING_AUDIT }}
                     </label>
                     <div class="col-sm-2">

@@ -7,7 +7,7 @@
                     <div class="col-md-12 col-sm-12 col-xs-12 ">
                         <div class="row margin-btn-rows">
                             <div class="col-md-10 col-sm-10 col-xs-10">
-                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Prevent_Insp_Completed_NCR_is', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREVENT_INSPECTION_COMPLETE_IF_DISPOSITION_QUANTITYNCR_IS_GREATER_THAN_ZERO}}</label>
+                                <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Prevent_Insp_Completed_NCR_is', vm)" >{{vm.vari[0].PREVENT_INSPECTION_COMPLETE_IF_DISPOSITION_QUANTITYNCR_IS_GREATER_THAN_ZERO}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.prvntCmpltOnNcr"/>
@@ -15,7 +15,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-10 col-sm-10 col-xs-10">
-                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Prevent_Inspection_comp_if_Total_Disp', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREVENT_INSPECTION_COMPLETE_IF_THE_TOTAL_DISPOSITION_QUUANTITY_IS_NOT_EQUAL_TO_THE_INSPECTION_QUANTITY}}</label>
+                                <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Prevent_Inspection_comp_if_Total_Disp', vm)" >{{vm.vari[0].PREVENT_INSPECTION_COMPLETE_IF_THE_TOTAL_DISPOSITION_QUUANTITY_IS_NOT_EQUAL_TO_THE_INSPECTION_QUANTITY}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.prvntInspCmplt"/>
@@ -23,7 +23,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-10 col-sm-10 col-xs-10">
-                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Is_NC_Trace_Used_within_GT_mod', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IS_NC_BEING_USED_WITHIN_IP}}</label>
+                                <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Is_NC_Trace_Used_within_GT_mod', vm)" >{{vm.vari[0].IS_NC_BEING_USED_WITHIN_IP}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.usingNcTrace"/>
@@ -31,7 +31,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-10 col-sm-10 col-xs-10">
-                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Prevent_Insp_Comp_with_Failed_Crit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREVENT_AN_INSPECTION_FROM_BEING_COMPLETED_WITH_FAILED_CRITERIA_AND_NO_NC_LINKED_TO_THE_INSPECTION}}</label>
+                                <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Prevent_Insp_Comp_with_Failed_Crit', vm)" >{{vm.vari[0].PREVENT_AN_INSPECTION_FROM_BEING_COMPLETED_WITH_FAILED_CRITERIA_AND_NO_NC_LINKED_TO_THE_INSPECTION}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.preventCompleteWoNc"/>
@@ -39,7 +39,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-10 col-sm-10 col-xs-10">
-                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Use_Serial_Numbers_from_SN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_SERIAL_NUMBERS_FROM_SERIAL_NUMBER_ASSIGNMENT}}</label>
+                                <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_Serial_Numbers_from_SN', vm)" >{{vm.vari[0].USE_SERIAL_NUMBERS_FROM_SERIAL_NUMBER_ASSIGNMENT}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useSerialFromSn"/>
@@ -47,7 +47,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-10 col-sm-10 col-xs-10">
-                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Force_use_serial_numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FORCE_THE_USE_OF_SERIAL_NUMBERS_IF_SERIAL_NUMBERS_HAVE_BEEN_ASSIGNED_TO_THE_WORK_ORDER}}</label>
+                                <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Force_use_serial_numbers', vm)" >{{vm.vari[0].FORCE_THE_USE_OF_SERIAL_NUMBERS_IF_SERIAL_NUMBERS_HAVE_BEEN_ASSIGNED_TO_THE_WORK_ORDER}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.forceWoSn"/>
@@ -55,7 +55,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-10 col-sm-10 col-xs-10">
-                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_Generation_of_NC_Quantities_Greater', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_GENERATION_OF_NONCONFORMANCES_FOR_QUANTITIES_GREATER_THAN_THE_CURRENT_QUALITY_NC_FIELD}}</label>
+                                <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Generation_of_NC_Quantities_Greater', vm)" >{{vm.vari[0].ALLOW_GENERATION_OF_NONCONFORMANCES_FOR_QUANTITIES_GREATER_THAN_THE_CURRENT_QUALITY_NC_FIELD}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.allowNcWoMrb"/>
@@ -73,7 +73,7 @@
                     <div class="col-md-12 col-sm-12 col-xs-12 ">
                         <div class="row margin-btn-rows">
                             <div class="col-md-10 col-sm-10 col-xs-10">
-                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Transfer_Crit_Instr_When_Gen_NC', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRANSFER_CRITERIA_INSPECTIONTION_TEXT_WHEN_GENERATING_A_NONCONFORMANCE}}</label>
+                                <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Transfer_Crit_Instr_When_Gen_NC', vm)" >{{vm.vari[0].TRANSFER_CRITERIA_INSPECTIONTION_TEXT_WHEN_GENERATING_A_NONCONFORMANCE}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.allowDefectCode == 'F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critInstToNc"/>
@@ -81,7 +81,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-10 col-sm-10 col-xs-10">
-                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Include_a_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INCLUDE_A_HEADER_WHEN_INSTRUCTIONS_FLOW_OVER}}</label>
+                                <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Include_a_Header', vm)" >{{vm.vari[0].INCLUDE_A_HEADER_WHEN_INSTRUCTIONS_FLOW_OVER}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled=" vm.domain.selectedListRow.allowDefectCode == 'F' || vm.domain.selectedListRow.critInstToNc == 'F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critInstHeaderToNc"/>
@@ -89,7 +89,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-10 col-sm-10 col-xs-10">
-                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Transfer_Crit_Instr_When_Gen_NC', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRANSFER_CRITERIA_REMARKS_TEXT_WHEN_GENERATING_A_NONCONFORMANCE}}</label>
+                                <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Transfer_Crit_Instr_When_Gen_NC', vm)" >{{vm.vari[0].TRANSFER_CRITERIA_REMARKS_TEXT_WHEN_GENERATING_A_NONCONFORMANCE}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled=" vm.domain.selectedListRow.allowDefectCode == 'F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critRmrkToNc"/>
@@ -97,7 +97,7 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-10 col-sm-10 col-xs-10">
-                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Include_a_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INCLUDE_A_HEADER_WHEN_CRITERIA_REMARKS_FLOW_OVER}}</label>
+                                <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Include_a_Header', vm)" >{{vm.vari[0].INCLUDE_A_HEADER_WHEN_CRITERIA_REMARKS_FLOW_OVER}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.allowDefectCode == 'F' || vm.domain.selectedListRow.critRmrkToNc == 'F'  || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critRmrkHeaderToNc"/>
@@ -115,7 +115,7 @@
                     <div class="col-md-12 col-sm-12 col-xs-12 ">
                         <div class="row margin-btn-rows">
                             <div class="col-md-9 col-sm-9 col-xs-9">
-                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHECK_FOR_OPEN_NONCONFORMANCES_THAT_MATCH_THE_PART_NUMBER_SERIAL_NUMBER_WHEN_COMPLETING_AN_INSPECTION}}</label>
+                                <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].CHECK_FOR_OPEN_NONCONFORMANCES_THAT_MATCH_THE_PART_NUMBER_SERIAL_NUMBER_WHEN_COMPLETING_AN_INSPECTION}}</label>
                             </div>
                             <div class="col-md-3 col-sm-3 col-xs-3 ">
                                 <select class="form-control" ng-model="vm.domain.selectedListRow.checkForOpenNc" ng-disabled="!vm.domain.setScreenAccess()" ng-options="select.id as select.name for select in vm.messageTypeArray" ng-change="vm.dataChanged()">
@@ -136,7 +136,7 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CREATE_TRANSACTION_RECORDS}}">{{vm.vari[0].CREATE_TRANSACTION_RECORDS}}</legend>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-9 col-sm-9 col-xs-9">
-                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Create_SN_Trans_Record', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIALIZED_IP_INSPECTION}}</label>
+                                    <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Create_SN_Trans_Record', vm)" >{{vm.vari[0].SERIALIZED_IP_INSPECTION}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-3 col-xs-3 ">
                                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.createSnTransRecord"/>                            
@@ -144,7 +144,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-9 col-sm-9 col-xs-9">
-                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Create_SN_Trans_Record', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_HEAT_LOT_CODE_TRACERABLE_INSPECTIONS}}</label>
+                                    <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Create_SN_Trans_Record', vm)" >{{vm.vari[0].DATE_HEAT_LOT_CODE_TRACERABLE_INSPECTIONS}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-3 col-xs-3 ">
                                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.createTraceableTransRecord"/>                            
@@ -152,7 +152,7 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-9 col-sm-9 col-xs-9">
-                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Create_SN_Trans_Record', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER_INSPECTIONS}}</label>
+                                    <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Create_SN_Trans_Record', vm)" >{{vm.vari[0].WORK_ORDER_INSPECTIONS}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-3 col-xs-3 ">
                                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.createWorkorderTransRecord"/>                             
@@ -161,7 +161,7 @@
                         </fieldset>
                         <div class="row margin-btn-rows">
                             <div class="col-md-9 col-sm-9 col-xs-9">
-                                <label style="float:right" ng-mouseenter="vm.openHelpInfo('Enable_Config_Updates_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENABLE_CONFIGURATION_UPDATES_FROM_INSPECTION_TRANSACTIONS}}</label>
+                                <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Enable_Config_Updates_from', vm)" >{{vm.vari[0].ENABLE_CONFIGURATION_UPDATES_FROM_INSPECTION_TRANSACTIONS}}</label>
                             </div>
                             <div class="col-md-3 col-sm-3 col-xs-3 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.enableConfigUpdate"/>                         

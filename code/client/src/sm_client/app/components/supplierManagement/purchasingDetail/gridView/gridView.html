@@ -30,13 +30,13 @@
         <div class="modal-content">
             <div class="modal-body">
                 <div class="col-sm-6">
-                    <label for="routeCode" ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_CODE}}</label>
+                    <label for="routeCode" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Route_Code', vm)" >{{vm.vari[0].ROUTE_CODE}}</label>
                     <!-- TODO: Add autocomplete text box.  The autocomplete results do not display very well in the modal window -->
                     <!-- <input type="text" class="form-control input-sm ui-autocomplete" id="routeCode" ng-model="vm.routeCode">   -->
                     <select type="text" class="form-control input-sm" id="routeCode" ng-model="vm.routeCode" ng-options="routeCode for routeCode in vm.routeCodeList"></select>
                 </div>
                 <div class="col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Inspection_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Inspection_Required', vm)" >
                         <input type="checkbox" 
                             id="inspectionRequired" 
                             ng-disabled="!vm.pdService.userCanEdit || vm.pdService.riSetupData.poInspRequiredValidate=='P' || vm.pdService.riSetupData.lockInspectionRequired=='T' " 

@@ -2,14 +2,14 @@
     <div class="row">
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('CH_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_NUMBER}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'CH_Number', vm)" >{{vm.vari[0].CH_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.chnumber" ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
         </div>
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Source_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SOURCE_CODE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Source_Code', vm)" >{{vm.vari[0].SOURCE_CODE}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.sourceCode"
                     ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
@@ -17,7 +17,7 @@
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Customer', vm)" >{{vm.vari[0].CUSTOMER}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.customerNumber"
                     ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
@@ -25,7 +25,7 @@
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Customer_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER_TYPE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Customer_Type', vm)" >{{vm.vari[0].CUSTOMER_TYPE}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.customerType"
                     ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
@@ -33,7 +33,7 @@
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.partNumber"
                     ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
@@ -41,7 +41,7 @@
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Model_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MODEL_NUMBER}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Model_Number', vm)" >{{vm.vari[0].MODEL_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.productModelNum"
                     ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
@@ -49,7 +49,7 @@
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Lot_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_CODE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lot_Code', vm)" >{{vm.vari[0].LOT_CODE}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.lotNumber"
                     ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
@@ -57,7 +57,7 @@
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Serial_Number_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Serial_Number_Global', vm)" >{{vm.vari[0].SERIAL_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.serialNum"
                     ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
@@ -65,7 +65,7 @@
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Date_Aware', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_AWARE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Aware', vm)" >{{vm.vari[0].DATE_AWARE}}</label>
                 <input type="date" class="form-control" ng-model="vm.domain.currentSelectedRecord.chDateAware"
                     ng-disabled='true' />
             </div>
@@ -73,7 +73,7 @@
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Date_Incident', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_INCIDENT}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Incident', vm)" >{{vm.vari[0].DATE_OF_INCIDENT}}</label>
                 <input type="date" class="form-control" ng-model="vm.domain.currentSelectedRecord. dateOfIncident"
                     ng-disabled='true' />
             </div>
@@ -81,14 +81,14 @@
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('NC_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_NUMBER}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'NC_Number', vm)" >{{vm.vari[0].NC_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.ncsn" ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
         </div>
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('CA_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_NUMBER}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'CA_Number', vm)" >{{vm.vari[0].CA_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.casn" ng-disabled='true'  name="none" autocomplete="off"/>
             </div>
         </div>

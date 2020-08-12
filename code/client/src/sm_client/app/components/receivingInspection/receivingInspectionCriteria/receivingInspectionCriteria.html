@@ -48,7 +48,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Instructions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].INSTRUCTIONS }}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Instructions', vm)" >{{ vm.vari[0].INSTRUCTIONS }}</label>
                     <div id="instructionsContainer" dx-html-editor="vm.getEditorConfigForIns()"></div>
                 </div>
             </div>
@@ -61,7 +61,7 @@
 
             <div class="row" ng-hide="vm.instructionsExpanded">
                 <div class="col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Results', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].RESULT }}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Results', vm)" >{{ vm.vari[0].RESULT }}</label>
                     <div id="resultRemarksContainer" dx-html-editor="vm.getEditorConfigForResult()"></div>
                 </div>
             </div>
@@ -75,7 +75,7 @@
             <div ng-hide="vm.domain.riSetup.activateFaiRslt == 'F' || vm.instructionsExpanded">
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Result_Traceability_No', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Result_Traceability_No', vm)" >{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
                     </div>
                 </div>
                 <div class="row">
@@ -133,7 +133,7 @@
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-mouseenter="vm.openHelpInfo('Part_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_TYPE}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Type', vm)" >{{vm.vari[0].PART_TYPE}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <select readonly ng-model="vm.domain.riFirstArticle.partType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiPartTypes"></select>
@@ -142,7 +142,7 @@
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-mouseenter="vm.openHelpInfo('FAI_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FAI_TYPE}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'FAI_Type', vm)" >{{vm.vari[0].FAI_TYPE}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <select readonly ng-model="vm.domain.riFirstArticle.faiType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiFaiTypes"></select>
@@ -160,7 +160,7 @@
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Site_Code', vm)" >{{vm.vari[0].SITE_CODE}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input readonly ng-model="vm.domain.riFirstArticle.siteCode" class="form-control"></select>
@@ -169,7 +169,7 @@
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_NUMBER}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Number', vm)" >{{vm.vari[0].PO_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input readonly type="text" class="form-control" ng-model="vm.domain.riFirstArticle.poNumber" maxlength="20">
@@ -178,7 +178,7 @@
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Line_Number', vm)" >{{vm.vari[0].PO_LINE_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input readonly type="text" validate-number class="form-control" ng-model="vm.domain.riFirstArticle.poLine" maxlength="20">
@@ -187,7 +187,7 @@
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-mouseenter="vm.openHelpInfo('Reason_for_Partial_FAI', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Reason_for_Partial_FAI', vm)" >{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input readonly id="faiPartialReason" type="text" class="form-control" ng-model="vm.domain.riFirstArticle.reason"
@@ -257,7 +257,7 @@
                 <div ng-hide="vm.insertCriteriaObj.insertCommon != true">
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
-                            <label ng-mouseenter="vm.openHelpInfo('Common_Criteria_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMON_CRITERIA }}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Common_Criteria_Code', vm)" >{{vm.vari[0].COMMON_CRITERIA }}</label>
                             <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control"  name="none" autocomplete="off"/><span
                                 ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v" /></span>
@@ -267,7 +267,7 @@
                 <div ng-hide="vm.insertCriteriaObj.insertBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                             <input type="text" maxlength="30" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"/>
                         </div>
                     </div>
@@ -276,7 +276,7 @@
                 <div ng-hide="vm.insertCriteriaObj.editBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                             <input type="text" maxlength="30" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"/>
                         </div>
                     </div>
@@ -284,7 +284,7 @@
                 <div ng-hide="vm.insertCriteriaObj.editInstructions != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Instructions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSTRUCTIONS}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Instructions', vm)" >{{vm.vari[0].INSTRUCTIONS}}</label>
                         </div>
                     </div>
                     <div class="row">
@@ -327,7 +327,7 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label for="txtToolNumber" ng-mouseenter="vm.openHelpInfo('Tool_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOOL_NUMBER }}:</label>
+                        <label for="txtToolNumber" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Tool_Number', vm)" >{{vm.vari[0].TOOL_NUMBER }}:</label>
                     </div>
                     <div class="col-sm-5">
                         <input type="text" class="form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated" capitalize="true" name="txtToolNumber" autocomplete="off"><span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -459,7 +459,7 @@
                         <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].CUSTOM_DATA_CALCULATION }}"><div class="fixed-length">{{ vm.vari[0].CUSTOM_DATA_CALCULATION }}</div></h4>
                     </div>
                     <div class = "col-md-2">
-                        <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                         <div class="row">
                             <div class="col-sm-12">
                                 <input type="text" class="form-control" readonly ng-model="vm.critCodeDesc"  name="none" autocomplete="off"/>

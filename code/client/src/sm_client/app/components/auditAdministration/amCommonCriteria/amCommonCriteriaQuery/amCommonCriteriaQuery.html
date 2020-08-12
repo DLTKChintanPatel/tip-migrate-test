@@ -4,11 +4,11 @@
             <div class="col-sm-7">
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Common_Criteria_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Common_Criteria_Code', vm)" >{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.query.critCode" capitalize="true" name="none" autocomplete="off"/>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.query.critDesc" autocomplete="off"  name="none"/>
                     </div>
                 </div>

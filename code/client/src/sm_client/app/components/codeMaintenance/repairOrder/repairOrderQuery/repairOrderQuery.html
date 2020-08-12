@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Repair_Number_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPAIR_NUMBER}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Repair_Number_Order', vm)" >{{vm.vari[0].REPAIR_NUMBER}}</label>
                 <input type="text" maxlength="30" class="form-control uppercase" ng-model="vm.domain.queryData.repairNumber" ng-change="vm.domain.domain.queryDataIsEdited()" capitalize="true" name="none" autocomplete="off">
             </div>
         </div>
@@ -20,7 +20,7 @@
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" maxlength="50" class="form-control input" ng-model="vm.domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off">
                         <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback">
@@ -33,7 +33,7 @@
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Revision', vm)" >{{vm.vari[0].PART_REVISION}}</label>
                     <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.partRevision" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
@@ -41,7 +41,7 @@
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Serial_Number_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Serial_Number_Global', vm)" >{{vm.vari[0].SERIAL_NUMBER}}</label>
                     <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.serialNumber" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
@@ -49,7 +49,7 @@
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROBLEM_DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROBLEM_DESCRIPTION}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROBLEM_DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].PROBLEM_DESCRIPTION}}</label>
                     <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.problemDescription" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
@@ -57,7 +57,7 @@
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER_NUMBER}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Customer', vm)" >{{vm.vari[0].CUSTOMER_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" maxlength="50" class="form-control input" ng-model="vm.domain.queryData.customerNumber" ng-disabled="vm.userData.restrictCustomer" capitalize="true" name="none" autocomplete="off">
                         <span ng-click="vm.openCustomerFind()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback">
@@ -70,7 +70,7 @@
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERVICE_REQUEST_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Service_Request_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERVICE_REQUEST_NUMBER}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERVICE_REQUEST_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Service_Request_Number', vm)" >{{vm.vari[0].SERVICE_REQUEST_NUMBER}}</label>
                     <input type="text" maxlength="64" class="form-control" ng-model="vm.domain.queryData.serviceRequestNumber" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
@@ -78,7 +78,7 @@
         <div class="row">
             <div class="col-lg-8 col-md-12 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUEST_TYPE}}" ng-mouseenter="vm.openHelpInfo('Request_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUEST_TYPE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUEST_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Request_Type', vm)" >{{vm.vari[0].REQUEST_TYPE}}</label>
                     <input type="text" maxlength="90" class="form-control" ng-model="vm.domain.queryData.requestType" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
@@ -86,7 +86,7 @@
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CREATED}}" ng-mouseenter="vm.openHelpInfo('Date_Created', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CREATED}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CREATED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Created', vm)" >{{vm.vari[0].DATE_CREATED}}</label>
                     <input type="date" class="form-control" ng-model="vm.domain.queryData.dateCreated">
                 </div>
             </div>
@@ -94,7 +94,7 @@
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CLOSED}}" ng-mouseenter="vm.openHelpInfo('Date_Closed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CLOSED}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CLOSED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Closed', vm)" >{{vm.vari[0].DATE_CLOSED}}</label>
                     <input type="date" class="form-control" ng-model="vm.domain.queryData.dateClosed">
                 </div>
             </div>
@@ -102,7 +102,7 @@
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RESOLVE_BY_DATE}}" ng-mouseenter="vm.openHelpInfo('Resolve_By_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESOLVE_BY_DATE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RESOLVE_BY_DATE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Resolve_By_Date', vm)" >{{vm.vari[0].RESOLVE_BY_DATE}}</label>
                     <input type="date" class="form-control" ng-model="vm.domain.queryData.resolveByDate">
                 </div>
             </div>
@@ -110,7 +110,7 @@
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROMISE_DATE}}" ng-mouseenter="vm.openHelpInfo('Promise_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROMISE_DATE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROMISE_DATE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Promise_Date', vm)" >{{vm.vari[0].PROMISE_DATE}}</label>
                     <input type="date" class="form-control" ng-model="vm.domain.queryData.promiseDate">
                 </div>
             </div>
@@ -118,7 +118,7 @@
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}" ng-mouseenter="vm.openHelpInfo('Unit_of_Measure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Unit_of_Measure', vm)" >{{vm.vari[0].UNIT_OF_MEASURE}}</label>
                     <input type="text" maxlength="3" class="form-control" ng-model="vm.domain.queryData.unitOfMeasure" name="none" autocomplete="off">
                 </div>
             </div>
@@ -126,7 +126,7 @@
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}" ng-mouseenter="vm.openHelpInfo('Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Quantity', vm)" >{{vm.vari[0].QUANTITY}}</label>
                     <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.quantity">
                 </div>
             </div>
@@ -134,7 +134,7 @@
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_RECEIVED}}" ng-mouseenter="vm.openHelpInfo('Quantity_Received', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_RECEIVED}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_RECEIVED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Quantity_Received', vm)" >{{vm.vari[0].QUANTITY_RECEIVED}}</label>
                     <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.qtyReceived">
                 </div>
             </div>
@@ -142,7 +142,7 @@
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_SHIPPED}}" ng-mouseenter="vm.openHelpInfo('Quantity_Shipped', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_SHIPPED}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_SHIPPED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Quantity_Shipped', vm)" >{{vm.vari[0].QUANTITY_SHIPPED}}</label>
                     <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.qtyShipped">
                 </div>
             </div>
@@ -150,7 +150,7 @@
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_IN_WIP}}" ng-mouseenter="vm.openHelpInfo('Quantity_WIP', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_IN_WIP}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_IN_WIP}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Quantity_WIP', vm)" >{{vm.vari[0].QUANTITY_IN_WIP}}</label>
                     <input type="text" validate-number class="form-control" ng-model="vm.domain.queryData.qtyInWip">
                 </div>
             </div>
@@ -158,7 +158,7 @@
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.queryData.businessUnit" readonly name="none" autocomplete="off">
                 </div>
             </div>

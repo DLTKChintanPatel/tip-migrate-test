@@ -5,68 +5,68 @@
                     <div class="col-md-12">
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}" ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_CODE}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Route_Code', vm)" >{{vm.vari[0].ROUTE_CODE}}</label>
                                 <input id="routeCode" capitalize="true" type="text" class="form-control" maxlength="32" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || !vm.domain.newRecord" ng-change="vm.startedEditing()" ng-model="vm.routeCode.routeCode" name="routeCode" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                                 <input type="text" class="form-control"  ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" maxlength="60" ng-change="vm.startedEditing()" ng-model="vm.routeCode.routeDesc"  name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_NUMBER}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Routing_Number', vm)" >{{vm.vari[0].ROUTING_NUMBER}}</label>
                                 <input id="routeNumber" type="text" validate-number class="form-control" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || !vm.domain.newRecord" max="9999999999" ng-change="vm.startedEditing()" ng-model="vm.routeCode.routeNumber">
                             </div>
                             <div class="col-md-6" style="padding-top: 20px" ng-hide="vm.isBUOracleERPIntegrated">
                                 <input type="checkbox" ng-change="vm.startedEditing()"
                                 ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly"
                                 ng-model="vm.routeCode.routeReleased" ng-true-value="'T'" ng-false-value="'F'"><label
-                                ng-mouseenter="vm.openHelpInfo('Routing_Released_CB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ROUTING_RELEASED}}</label>
+                                ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Routing_Released_CB', vm)" > {{vm.vari[0].ROUTING_RELEASED}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}" ng-mouseenter="vm.openHelpInfo('NC_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_NUMBER}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'NC_Number', vm)" >{{vm.vari[0].NC_NUMBER}}</label>
                                 <input type="text" class="form-control"  ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || !vm.domain.newRecord" maxlength="10" ng-change="vm.startedEditing()" ng-model="vm.routeCode.ncnumber" name="none" autocomplete="off">
                             </div>
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
                                 <input type="text" class="form-control" ng-model="vm.routeCode.businessUnit" readonly name="none" autocomplete="off">
                             </div>
                         </div>
-                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}" ng-mouseenter="vm.openHelpInfo('Routing_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_TYPE}}</label>
+                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Routing_Type', vm)" >{{vm.vari[0].ROUTING_TYPE}}</label>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-model="vm.routeCode.routeType" value="P"><label ng-mouseenter="vm.openHelpInfo('Routing_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].PRIMARY}}</label>
+                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-model="vm.routeCode.routeType" value="P"><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Routing_Type', vm)" > {{vm.vari[0].PRIMARY}}</label>
                             </div>
                             <div class="col-md-6">
-                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-model="vm.routeCode.routeType" value="S"><label ng-mouseenter="vm.openHelpInfo('Routing_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].STANDARD}}</label>
+                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-model="vm.routeCode.routeType" value="S"><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Routing_Type', vm)" > {{vm.vari[0].STANDARD}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-model="vm.routeCode.routeType" value="R"><label ng-mouseenter="vm.openHelpInfo('Routing_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].REWORK}}</label>
+                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-model="vm.routeCode.routeType" value="R"><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Routing_Type', vm)" > {{vm.vari[0].REWORK}}</label>
                             </div>
                             <div class="col-md-6">
-                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-model="vm.routeCode.routeType" value="O"><label ng-mouseenter="vm.openHelpInfo('Routing_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].OTHER}}</label>
+                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-model="vm.routeCode.routeType" value="O"><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Routing_Type', vm)" > {{vm.vari[0].OTHER}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
                                 <input type="text" class="form-control" ng-model="vm.routeCode.dateModifiedValue"  readonly name="none" autocomplete="off">
                             </div>
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
                                 <input type="text" class="form-control" ng-model="vm.routeCode.whoModified"  readonly name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label>
                                 <input type="text" class="form-control" ng-model="vm.routeCode.routeRev"  readonly name="none" autocomplete="off">
                             </div>
                             <div class="col-md-6">

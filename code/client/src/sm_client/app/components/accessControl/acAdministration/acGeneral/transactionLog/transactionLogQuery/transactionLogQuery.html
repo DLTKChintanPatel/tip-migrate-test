@@ -31,11 +31,11 @@
     <div class="row">
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
                 <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.loginId"
                                    name="none" autocomplete="off"><span ng-click="vm.lookupAssignedTo()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
-                                    class="form-control-feedback">
+                                    class="form-control-feedback" ng-focus="vm.helpModaListener(vm.vari[0].LOGIN_ID, 'Login_ID', 96)">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
             </div>
@@ -44,9 +44,9 @@
     <div class="row">
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TRANSACTION_TYPE}}" ng-mouseenter="vm.openHelpInfo('Transaction_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRANSACTION_TYPE
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TRANSACTION_TYPE}}">{{vm.vari[0].TRANSACTION_TYPE
                     }}</label>
-                <select class="form-control" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.userType">
+                <select class="form-control" ng-disabled="vm.isScreenReadOnly" ng-model="vm.queryData.userType" ng-focus="vm.helpModaListener(vm.vari[0].TRANSACTION_TYPE, 'Transaction_Type', 97)" >
                     <option ng-repeat="select in vm.transactionType" value="{{select}}">{{select}}</option>
                 </select>
             </div>

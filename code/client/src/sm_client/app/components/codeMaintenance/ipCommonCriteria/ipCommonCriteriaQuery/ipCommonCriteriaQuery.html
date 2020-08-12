@@ -4,14 +4,14 @@
             <div class="col-sm-7">
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Common_Criteria_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Common_Criteria_Code', vm)" >{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
                         <div class="input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critCode" capitalize="true" name="none" autocomplete="off" maxlength="20"/>
                             <span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Skill_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKILL_LEVEL}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skill_Level', vm)" >{{vm.vari[0].SKILL_LEVEL}}</label>
                         <div class="input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input" maxlength="10" list="skillLevelMRUList" ng-model="vm.ipcommoncriteriadomain.query.skillLevel" capitalize="true"  name="none" autocomplete="off"/>
                             <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;"class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -21,18 +21,18 @@
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Classification_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLASSIFICATION_CODE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Classification_Code', vm)" >{{vm.vari[0].CLASSIFICATION_CODE}}</label>
                         <div class="input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.classification" capitalize="true"  name="none" autocomplete="off"/>
                             <span ng-click="vm.openCriteriaClassCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                         <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critDesc" capitalize="true" name="none" autocomplete="off"/>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Defect_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_LOCATION}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Defect_Location', vm)" >{{vm.vari[0].DEFECT_LOCATION}}</label>
                         <div class="input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.ipcommoncriteriadomain.query.defectLocation" capitalize="true"  name="none" autocomplete="off"/>
                             <span ng-click="vm.openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -42,27 +42,27 @@
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Reference_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REFERENCE_LOCATION}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Reference_Location', vm)" >{{vm.vari[0].REFERENCE_LOCATION}}</label>
                         <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.referenceLocation" capitalize="true"  name="none" autocomplete="off"/>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
                         <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critDate" />
                     </div>
                     <!-- <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
                     </div> -->
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
                         <div class="input-group add-on" style="width: 100%;">
                             <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.whoModified" name="none" autocomplete="off"/>
                             <span ng-click="vm.openLoginIdForm('whoModified')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
-                        <div id="revisionRequired" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.revisionRequired" ></div><label ng-mouseenter="vm.openHelpInfo('Revision_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].REVISION_REQUIRED}}</label>
+                        <div id="revisionRequired" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.revisionRequired" ></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision_Required', vm)" > {{vm.vari[0].REVISION_REQUIRED}}</label>
                     </div>
                     <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
-                        <div id="prvntIfPriorCritIncmp" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.prvntIfPriorCritIncmp" ></div><label ng-mouseenter="vm.openHelpInfo('Prevent_Processing_if_Prior_Ops', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label>
+                        <div id="prvntIfPriorCritIncmp" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.prvntIfPriorCritIncmp" ></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Prevent_Processing_if_Prior_Ops', vm)" > {{vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label>
                     </div>
                     <div class="col-sm-12 tipitem margin-betn-divs" style="margin-left: 5px; margin-right: 5px;">
                         <div class="row">
@@ -70,35 +70,35 @@
                                 <label>{{vm.vari[0].CRITERIA_APPROVAL}}</label>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label ng-mouseenter="vm.openHelpInfo('Criteria_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CRITERIA_STATUS}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Criteria_Status', vm)" >{{vm.vari[0].CRITERIA_STATUS}}</label>
                                 <select class="form-control" ng-model="vm.ipcommoncriteriadomain.query.critStatus">
                                     <option ng-repeat="select in vm.critStatusArray" value="{{select}}">{{select}}</option>
                                 </select>  
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label ng-mouseenter="vm.openHelpInfo('Date_Approved', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_APPROVED}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Approved', vm)" >{{vm.vari[0].DATE_APPROVED}}</label>
                                 <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.dateApproved"/>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label ng-mouseenter="vm.openHelpInfo('Approved_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPROVED_BY}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Approved_By', vm)" >{{vm.vari[0].APPROVED_BY}}</label>
                                 <div class="input-group add-on" style="width: 100%;">
                                     <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.approvedBy" name="none" autocomplete="off"/>
                                     <span ng-click="vm.openLoginIdForm('approvedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label ng-mouseenter="vm.openHelpInfo('Date_Completed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_COMPLETED}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Completed', vm)" >{{vm.vari[0].DATE_COMPLETED}}</label>
                                 <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.dateCompleted"/>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label ng-mouseenter="vm.openHelpInfo('Completed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMPLETED_BY}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Completed_By', vm)" >{{vm.vari[0].COMPLETED_BY}}</label>
                                 <div class="input-group add-on" style="width: 100%;">
                                     <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.completedBy" name="none" autocomplete="off"/>
                                     <span ng-click="vm.openLoginIdForm('completedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <div id="approved" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.approved" ></div><label ng-mouseenter="vm.openHelpInfo('Approved', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].APPROVED}}</label>
+                                <div id="approved" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.approved" ></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Approved', vm)" > {{vm.vari[0].APPROVED}}</label>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <div id="completed" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.completed" ></div><label> {{vm.vari[0].COMPLETED}}</label>

@@ -3,15 +3,15 @@
         <div class="col-md-8">
             <div class="row">
                 <div class="col-md-5">
-                    <label ng-mouseenter="vm.openHelpInfo('Department_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Department_Number', vm)" >{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.deptNumber" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-md-5">
-                    <label ng-mouseenter="vm.openHelpInfo('Department_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEPARTMENT_CODE}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Department_Code', vm)" >{{vm.vari[0].DEPARTMENT_CODE}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.deptCode" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-md-2">
-                    <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off">
                 </div>
             </div>

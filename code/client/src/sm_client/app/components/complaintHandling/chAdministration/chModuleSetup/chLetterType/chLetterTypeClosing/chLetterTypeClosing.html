@@ -8,7 +8,7 @@
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label ng-mouseenter="vm.openHelpInfo('Complimentary_Close', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMPLIMENTARY_CLOSE}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Complimentary_Close', vm)" >{{vm.vari[0].COMPLIMENTARY_CLOSE}}</label>
                     <input type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength='60' autocomplete="off" ng-model="vm.domain.modifiedRecord.complimentaryClose" ng-disabled="vm.isFieldReadOnly()" ng-change="vm.valueChanged()"/>
                     <datalist id="complimentaryClose">
                         <option value="Sincerely">Sincerely</option>
@@ -25,7 +25,7 @@
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label ng-mouseenter="vm.openHelpInfo('Author', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTHOR}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Author', vm)" >{{vm.vari[0].AUTHOR}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.author" ng-disabled='vm.isFieldReadOnly()'
                         ng-change="vm.valueChanged()" maxlength='40'  name="none" autocomplete="off"/>
                 </div>
@@ -38,7 +38,7 @@
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label ng-mouseenter="vm.openHelpInfo('Authors_Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTHORS_TITLE}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Authors_Title', vm)" >{{vm.vari[0].AUTHORS_TITLE}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.authorTitle" ng-disabled='vm.isFieldReadOnly()'
                         ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/>
                 </div>

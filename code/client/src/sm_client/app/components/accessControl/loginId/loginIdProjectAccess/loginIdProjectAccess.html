@@ -1,15 +1,16 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="row col-md-4">
-            <label ng-mouseenter="vm.openHelpInfo('Project_Access_Privilege', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT_ACCESS}}</label>
+            <label>{{vm.vari[0].PROJECT_ACCESS}}</label>
             <select class="form-control col-md-2" id="allow-deny"
                 ng-disabled="vm.domain.isScreenReadOnly || !vm.loginIdProjectAccessGridData.length"
                 ng-change="vm.projectAccessChanged()"
-                ng-model="vm.domain.currentBusinessUnitDetail.projectAccess">
+                ng-model="vm.domain.currentBusinessUnitDetail.projectAccess"
+                ng-focus="vm.helpModaListener(vm.vari[0].PROJECT_ACCESS, 'Project_Access_Privilege', vm)">
                 <option value = "A">A</option>
                 <option value = "D">D</option>
             </select>
-            <label class="col-md-10" for="allow-deny" ng-mouseenter="vm.openHelpInfo('Project_Access_Privilege', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+            <label class="col-md-10" for="allow-deny" ng-focus="vm.helpModaListener(vm.vari[0].PROJECT_ACCESS, 'Project_Access_Privilege', vm)" >
                 <p>
                     A = {{vm.vari[0].ALLOW_ACCESS_TO_ONLY_THESE_PROJECTS}}<br>
                     D = {{vm.vari[0].DENY_ACCESS_TO_THESE_PROJECTS}}

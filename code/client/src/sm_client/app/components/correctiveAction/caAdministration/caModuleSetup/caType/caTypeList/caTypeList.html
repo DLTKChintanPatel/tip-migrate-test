@@ -1,7 +1,7 @@
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-sm-2 text-right">
-            <label ng-mouseenter="vm.openHelpInfo('CA_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">CA Type Filter</label>
+            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'CA_Type', vm)" >CA Type Filter</label>
         </div>
         <div class="col-sm-2">
             <input type="text" class="form-control" ng-keyup="vm.caTypeFilter()" ng-model="vm.domain.caTypeFilterValue" capitalize="true" name="none" autocomplete="off">

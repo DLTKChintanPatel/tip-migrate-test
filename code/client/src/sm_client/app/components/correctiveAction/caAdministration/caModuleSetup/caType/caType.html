@@ -3,7 +3,7 @@
         <div class="col-md-8 col-sm-8">
             <div class="row" style="margin-bottom: 10px !important;">
                 <div class="col-sm-2">
-                    <label ng-mouseenter="vm.openHelpInfo('CA_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_TYPE}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'CA_Type', vm)" >{{vm.vari[0].CA_TYPE}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.type" readonly name="none" autocomplete="off">
@@ -12,7 +12,7 @@
                     <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off">
@@ -20,19 +20,19 @@
             </div>
             <div class="row">
                 <div class="col-sm-2">
-                    <label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.typeRev" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-1 text-right">
-                    <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-sm-2">
                     <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.whoModified" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
                 </div>
                 <div class="col-sm-4">
                     <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.revDateText" readonly name="none" autocomplete="off">

@@ -4,13 +4,13 @@
             <div class="col-sm-6">
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Source_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SOURCE_CODE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Source_Code', vm)" >{{vm.vari[0].SOURCE_CODE}}</label>
                         <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.sourceCode" capitalize="true" name="none" autocomplete="off"/>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                         <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.sourceDesc" name="none" autocomplete="off"/>
                     </div>
                 </div>

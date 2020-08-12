@@ -3,7 +3,7 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.domain.activeQuery"></div>                
-                <label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <!-- <button class="btn btn-md btn-primary" ng-click="alert();">{{vm.vari[0].OK}}</button> -->
                 <button class="btn btn-md btn-primary" ng-click="vm.runQuery()">{{vm.vari[0].OK}}</button>
@@ -13,7 +13,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PASS_OR_FAIL_CODE}}" ng-mouseenter="vm.openHelpInfo('Pass_or_Fail_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PASS_OR_FAIL_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PASS_OR_FAIL_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Pass_or_Fail_Code', vm)" >{{vm.vari[0].PASS_OR_FAIL_CODE}}</label>
                 <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.pfCodeQuery"
                     capitalize="true" name="none" autocomplete="off">
             </div>
@@ -22,14 +22,14 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.pfCodeDescQuery"  autocomplete="off" name="none"/>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
-            <label ng-mouseenter="vm.openHelpInfo('Pass_Fail_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STATUS}}</label>
+            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Pass_Fail_Status', vm)" >{{vm.vari[0].STATUS}}</label>
             <select class="form-control input-sm" ng-model="vm.domain.pfCodeStatQuery"  ng-options="x.id as x.name for x in vm.statusOptions" style="width:80px; display:inline-block"></select>
         </div>
     </div>

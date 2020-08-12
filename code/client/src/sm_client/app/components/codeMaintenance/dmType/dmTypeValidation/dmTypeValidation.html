@@ -8,19 +8,19 @@
                 <div class="row equal-margin">
                     <div class="col-xs-9">
                         <div>
-                            <label ng-attr-title="{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label>
+                            <label ng-attr-title="{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label>
                         </div>
                         <div>
-                            <label ng-attr-title="{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
+                            <label ng-attr-title="{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
                         </div>
                         <div>
-                            <label ng-attr-title="{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
+                            <label ng-attr-title="{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
                         </div>
                         <div>
-                            <label ng-attr-title="{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label>
+                            <label ng-attr-title="{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label>
                         </div>
                         <div>
-                            <label ng-attr-title="{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}</label>
+                            <label ng-attr-title="{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}</label>
                         </div>
                     </div>
                 </div>
@@ -33,7 +33,7 @@
                 <legend class="scheduler-border" style="text-align:right !important" ng-attr-title="{{vm.vari[0].LOCK_ASSOCIATED_FIELD}}">{{vm.vari[0].LOCK_ASSOCIATED_FIELD}}</legend>            
                 <div class="row equal-margin">
                         <div class="col-xs-7">
-                            <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                            <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-xs-3">
                             <select class="form-control pull-right" ng-model="vm.domain.dmType.pnValidate" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedDMType('pnValidate', vm.domain.dmType.pnValidate);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.partNumTypes"/>
@@ -41,7 +41,7 @@
                     </div>
                 <div class="row equal-margin">
                     <div class="col-xs-7">
-                        <label ng-attr-title="{{vm.vari[0].CONTRACT}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTRACT}}</label>
+                        <label ng-attr-title="{{vm.vari[0].CONTRACT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].CONTRACT}}</label>
                     </div>
                     <div class="col-xs-3">
                         <select class="form-control pull-right" ng-model="vm.domain.dmType.contractValidate" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedDMType('contractValidate', vm.domain.dmType.contractValidate);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
@@ -53,7 +53,7 @@
                 </div>
                 <div class="row equal-margin">
                     <div class="col-xs-7">
-                        <label ng-attr-title="{{vm.vari[0].PROJECT}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT}}</label>
+                        <label ng-attr-title="{{vm.vari[0].PROJECT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].PROJECT}}</label>
                     </div>
                     <div class="col-xs-3">
                         <select class="form-control pull-right" ng-model="vm.domain.dmType.projectValidate" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.validationTypes"/>
@@ -65,7 +65,7 @@
                 </div>
                 <div class="row equal-margin">
                         <div class="col-xs-7">
-                            <label ng-attr-title="{{vm.vari[0].PRIORITY_RATING}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY_RATING}}</label>
+                            <label ng-attr-title="{{vm.vari[0].PRIORITY_RATING}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].PRIORITY_RATING}}</label>
                         </div>
                         <div class="col-xs-3">
                             <select class="form-control pull-right" ng-model="vm.domain.dmType.priorityValidate" ng-disabled="vm.screenIsViewOnly" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.priorityRatingTypes"/>
@@ -77,7 +77,7 @@
                     </div>
                 <div class="row equal-margin">
                     <div class="col-xs-7">
-                        <label ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
+                        <label ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].DM_CATEGORY_CODE}}</label>
                     </div>
                     <div class="col-xs-3">
                         <select class="form-control pull-right" ng-model="vm.domain.dmType.categoryValidate" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedDMType('categoryValidate', vm.domain.dmType.categoryValidate);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.codeTypes"/>
@@ -85,7 +85,7 @@
                 </div>
                 <div class="row equal-margin">
                         <div class="col-xs-7">
-                            <label ng-attr-title="{{vm.vari[0].FACTORY_CODE}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FACTORY_CODE}}</label>
+                            <label ng-attr-title="{{vm.vari[0].FACTORY_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].FACTORY_CODE}}</label>
                         </div>
                         <div class="col-xs-3">
                             <select class="form-control pull-right" ng-model="vm.domain.dmType.factoryValidate" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedDMType('factoryValidate', vm.domain.dmType.factoryValidate);" style="min-width:53px; max-width:60px;" ng-options="x for x in vm.codeTypes"/>

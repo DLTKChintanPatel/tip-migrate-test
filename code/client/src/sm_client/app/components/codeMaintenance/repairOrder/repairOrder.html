@@ -4,11 +4,11 @@
             <h4>{{ vm.vari[0].REPAIR_ORDER}}</h4>
         </div>
         <div class="col-md-2 col-sm-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Repair_Number_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPAIR_NUMBER}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Repair_Number_Order', vm)" >{{vm.vari[0].REPAIR_NUMBER}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.repairNumber" readonly  name="none" autocomplete="off"/>
         </div>
         <div class="col-md-2 col-sm-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
             <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit" readonly  name="none" autocomplete="off"/>
         </div>
         <div class="col-md-6 col-sm-4">

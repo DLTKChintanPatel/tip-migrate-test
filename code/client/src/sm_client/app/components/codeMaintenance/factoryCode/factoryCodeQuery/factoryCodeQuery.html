@@ -2,7 +2,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -11,7 +11,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}" ng-mouseenter="vm.openHelpInfo('Factory_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FACTORY_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Factory_Code', vm)" >{{vm.vari[0].FACTORY_CODE}}</label>
                 <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.factoryCode"
                     capitalize="true" name="none" autocomplete="off">
             </div>
@@ -20,7 +20,7 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="120" class="form-control" ng-model="vm.domain.queryData.factoryDesc" name="none" autocomplete="off">
             </div>
         </div>
@@ -33,7 +33,7 @@
                     <div class="col-xs-12 col-sm-12  col-md-12">
                         <div class="row equal-margin">
                             <div class="col-md-1 col-sm-1">
-                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">AM</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >AM</label>
                             </div>
                             <div class="col-md-1 col-sm-1">
                                 <div id="appliesToAm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
@@ -42,7 +42,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-md-1 col-sm-1">
-                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">CA</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >CA</label>
                             </div>
                             <div class="col-md-1 col-sm-1">
                                 <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
@@ -51,7 +51,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-md-1 col-sm-1">
-                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">DM</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >DM</label>
                             </div>
                             <div class="col-md-1 col-sm-1">
                                 <div id="appliesToDm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
@@ -60,7 +60,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-md-1 col-sm-1">
-                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">IP</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >IP</label>
                             </div>
                             <div class="col-md-1 col-sm-1">
                                 <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
@@ -69,7 +69,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-md-1 col-sm-1">
-                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">NC</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >NC</label>
                             </div>
                             <div class="col-md-1 col-sm-1">
                                 <div id="appliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
@@ -78,7 +78,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-md-1 col-sm-1">
-                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">RI</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >RI</label>
                             </div>
                             <div class="col-md-1 col-sm-1">
                                 <div id="appliesToRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'

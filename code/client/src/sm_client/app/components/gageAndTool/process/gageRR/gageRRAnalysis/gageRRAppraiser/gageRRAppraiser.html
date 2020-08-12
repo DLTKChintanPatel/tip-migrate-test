@@ -2,7 +2,7 @@
     <fieldset class="scheduler-border">
         <div class="row">
             <div class="col-md-1">
-                <label ng-mouseenter="vm.openHelpInfo('Appraiser', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPRAISER}} A</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Appraiser', vm)" >{{vm.vari[0].APPRAISER}} A</label>
             </div>
             <div class="col-md-5">
                 <input type="text" class="form-control input-width" ng-model="vm.domain.details[0].loginid" ng-change="vm.markChanged()" ng-disabled="vm.domain.viewOnly" name="none" autocomplete="off"/>
@@ -210,7 +210,7 @@
         </div>
         <div class="row">
             <div class="col-md-1">
-                <label ng-mouseenter="vm.openHelpInfo('Range_local_GT', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RANGE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Range_local_GT', vm)" >{{vm.vari[0].RANGE}}</label>
             </div>
             <div class="col-md-1">
                 <input type="text" validate-number ng-model="vm.domain.details[0].range1" readonly>
@@ -250,7 +250,7 @@
     <fieldset class="scheduler-border">
         <div class="row">
             <div class="col-md-1">
-                <label ng-mouseenter="vm.openHelpInfo('Appraiser', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPRAISER}} B</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Appraiser', vm)" >{{vm.vari[0].APPRAISER}} B</label>
             </div>
             <div class="col-md-5">
                 <input type="text" class="form-control input-width" ng-model="vm.domain.details[1].loginid" ng-change="vm.markChanged()" ng-disabled="vm.domain.viewOnly" name="none" autocomplete="off"/>
@@ -258,7 +258,7 @@
                                             ng-click="vm.openLoginFind(1)"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="col-md-1">
-                <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART}}</label>
             </div>
             <div class="col-md-5">
                 <input type="text" class="form-control input-width" ng-model="vm.domain.details[1].partNumber" ng-change="vm.markChanged()" ng-disabled="vm.domain.viewOnly" name="none" autocomplete="off"/>
@@ -458,7 +458,7 @@
         </div>
         <div class="row">
             <div class="col-md-1">
-                <label ng-mouseenter="vm.openHelpInfo('Range_local_GT', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RANGE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Range_local_GT', vm)" >{{vm.vari[0].RANGE}}</label>
             </div>
             <div class="col-md-1">
                 <input type="text" validate-number ng-model="vm.domain.details[1].range1" readonly>
@@ -498,7 +498,7 @@
     <fieldset class="scheduler-border">
         <div class="row">
             <div class="col-md-1">
-                <label ng-mouseenter="vm.openHelpInfo('Appraiser', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPRAISER}} C</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Appraiser', vm)" >{{vm.vari[0].APPRAISER}} C</label>
             </div>
             <div class="col-md-5">
                 <input type="text" class="form-control input-width" ng-model="vm.domain.details[2].loginid" ng-change="vm.markChanged()" ng-disabled="vm.domain.viewOnly" name="none" autocomplete="off"/>
@@ -506,7 +506,7 @@
                                             ng-click="vm.openLoginFind(2)"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="col-md-1">
-                <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART}}</label>
             </div>
             <div class="col-md-5">
                 <input type="text" class="form-control input-width" ng-model="vm.domain.details[2].partNumber" ng-change="vm.markChanged()" ng-disabled="vm.domain.viewOnly" name="none" autocomplete="off"/>
@@ -706,7 +706,7 @@
         </div>
         <div class="row">
             <div class="col-md-1">
-                <label ng-mouseenter="vm.openHelpInfo('Range_local_GT', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RANGE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Range_local_GT', vm)" >{{vm.vari[0].RANGE}}</label>
             </div>
             <div class="col-md-1">
                 <input type="text" validate-number ng-model="vm.domain.details[2].range1" readonly>

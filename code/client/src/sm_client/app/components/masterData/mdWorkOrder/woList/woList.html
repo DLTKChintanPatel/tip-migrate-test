@@ -30,13 +30,13 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-8">
-                        <label class="wrap-label equal-margin" ng-attr-title="{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}" ng-mouseenter="vm.openHelpInfo('Work_Order_Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}</label>
+                        <label class="wrap-label equal-margin" ng-attr-title="{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order_Priority', vm)" >{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}</label>
                         <select id="sfeWoPriorityId" ng-model="vm.sfeWoPriority" ng-change="vm.updatePrioritySeq()" ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"    
                                 class="form-control">
                         </select>
                     </div>
                     <div class="col-md-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Clear_Existing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLEAR_EXISTING}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Clear_Existing', vm)" >{{vm.vari[0].CLEAR_EXISTING}}</label>
                         <div dx-check-box="{value: false}" ng-model="vm.clearExisting" ng-change="vm.clearExistingValues()"></div>
                     </div>
                 </div>

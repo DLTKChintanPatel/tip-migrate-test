@@ -5,7 +5,7 @@
                 <label class="section-font-size-header">{{ vm.vari[0].GENERAL }}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3">
-                        <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].AUDIT_TYPE}}" ng-mouseenter="vm.openHelpInfo('Audit_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUDIT_TYPE }}</label>
+                        <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].AUDIT_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Audit_Type', vm)" >{{vm.vari[0].AUDIT_TYPE }}</label>
                         <input type="text" id="auditType" capitalize="true" class="form-control"
                             ng-class="{'required-field': vm.element.drawRedBorder}"
                             ng-disabled="!vm.domain.newRecord" 
@@ -14,7 +14,7 @@
                          name="auditType" autocomplete="off" maxlength="10" />
                     </div>
                     <div class="col-md-3">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION }}</label>
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION }}</label>
                         <input type="text" class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.typeDesc"
                             ng-disabled="vm.isScreenReadOnly"
@@ -23,7 +23,7 @@
                          name="none"/>
                     </div>
                     <div class="col-md-3">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-mouseenter="vm.openHelpInfo('Display_Order_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPLAY_ORDER }}</label>
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Display_Order_Criteria', vm)" >{{vm.vari[0].DISPLAY_ORDER }}</label>
                         <input type="text" validate-number class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.typeOrder"
                             ng-disabled="vm.isScreenReadOnly"
@@ -32,7 +32,7 @@
                         />
                     </div>
                     <div class="col-md-3">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}" ng-mouseenter="vm.openHelpInfo('Administrator', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADMINISTRATOR }}</label>
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Administrator', vm)" >{{vm.vari[0].ADMINISTRATOR }}</label>
                         <input type="text" class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.typeAdmin"
                             ng-disabled="vm.isScreenReadOnly"
@@ -47,10 +47,10 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <div class="tipitem margin-betn-divs">
-                <label class="section-font-size-header" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REVISION }}</label>
+                <label class="section-font-size-header" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{ vm.vari[0].REVISION }}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED }}</label>
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED }}</label>
                         <input type="text" class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.revDate"
                             ng-disabled="vm.isScreenReadOnly"
@@ -59,7 +59,7 @@
                          name="none" autocomplete="off"/>                
                     </div>
                     <div class="col-sm-3">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY }}</label>
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY }}</label>
                         <input type="text" class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.whoModified"
                             ng-disabled="vm.isScreenReadOnly"
@@ -68,7 +68,7 @@
                          name="none" autocomplete="off"/>                
                     </div>
                     <div class="col-sm-3">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION }}</label>
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION }}</label>
                         <input type="text" class="form-control" 
                             ng-model="vm.domain.currentSelectedRecord.typeRev"
                             ng-disabled="vm.isScreenReadOnly"
@@ -86,7 +86,7 @@
                 <label class="section-font-size-header">{{ vm.vari[0].SHOW_SUB_TAB_FOR }}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Process_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Process_Code', vm)" >
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
@@ -98,7 +98,7 @@
                         </label>
                     </div>
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Commodity_Code', vm)" >
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
@@ -110,7 +110,7 @@
                         </label>
                     </div>
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Group', vm)" >
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
@@ -122,7 +122,7 @@
                         </label>
                     </div>
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
@@ -143,7 +143,7 @@
                 <label class="section-font-size-header">{{ vm.vari[0].AUDIT_SCHEDULING }}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AUDIT_FREQUENCY}}" ng-mouseenter="vm.openHelpInfo('Audit_Frequency', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUDIT_FREQUENCY }}</label>
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AUDIT_FREQUENCY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Audit_Frequency', vm)" >{{vm.vari[0].AUDIT_FREQUENCY }}</label>
                         <input type="text" validate-number class="form-control" 
                             ng-model="vm.domain.currentSelectedRecord.freqNumber"
                             ng-change="vm.dataChanged()"
@@ -153,7 +153,7 @@
                         />                
                     </div>
                     <div class="col-sm-6">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].FREQUENCY_TYPE}}" ng-mouseenter="vm.openHelpInfo('Frequency_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FREQUENCY_TYPE }}</label>
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].FREQUENCY_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Frequency_Type', vm)" >{{vm.vari[0].FREQUENCY_TYPE }}</label>
                         <select class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.freqType"
                             ng-change="vm.dataChanged()"
@@ -163,7 +163,7 @@
                         </select>               
                     </div>
                     <div class="col-sm-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].NEXT_SCHEDULED_DATE_IS_BASED_OFF_TODAY_OR_CURRENT_DUE_DATE}}" ng-mouseenter="vm.openHelpInfo('Next_Scheduled_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEXT_SCHEDULED_DATE_IS_BASED_OFF_TODAY_OR_CURRENT_DUE_DATE }}</label>
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].NEXT_SCHEDULED_DATE_IS_BASED_OFF_TODAY_OR_CURRENT_DUE_DATE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Next_Scheduled_Date', vm)" >{{vm.vari[0].NEXT_SCHEDULED_DATE_IS_BASED_OFF_TODAY_OR_CURRENT_DUE_DATE }}</label>
                         <select class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.schedDateRelTo"
                             ng-change="vm.dataChanged()"
@@ -174,7 +174,7 @@
                         </select>               
                     </div>
                     <div class="col-sm-3">
-                        <label ng-mouseenter="vm.openHelpInfo('Activate_Scheduled_Comments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Activate_Scheduled_Comments', vm)" >
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
@@ -192,11 +192,11 @@
     <div class="row margin-btn-rows">
         <div class="col-md-6">
             <div class="tipitem margin-betn-divs">
-                <label class="section-font-size-header" ng-mouseenter="vm.openHelpInfo('Scheduled_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SCHEDULED_FIELDS }}</label>
+                <label class="section-font-size-header" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Scheduled_Fields_GB', vm)" >{{ vm.vari[0].SCHEDULED_FIELDS }}</label>
                 <p>{{ vm.vari[0].CLEAR_THE_FOLLOWING_FIELD_VALUE_WHEN_INSERTING_THE_NEXT_SCHEDULED_AUDIT }}</p>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Scheduled_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Scheduled_Fields_GB', vm)" >
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
@@ -208,7 +208,7 @@
                         </label>
                     </div>
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Scheduled_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Scheduled_Fields_GB', vm)" >
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
@@ -220,7 +220,7 @@
                         </label>
                     </div>
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Scheduled_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Scheduled_Fields_GB', vm)" >
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
@@ -232,7 +232,7 @@
                         </label>
                     </div>
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Scheduled_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Scheduled_Fields_GB', vm)" >
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 
@@ -244,7 +244,7 @@
                         </label>
                     </div>
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Scheduled_Fields_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Scheduled_Fields_GB', vm)" >
                             <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                 ng-disabled="vm.isScreenReadOnly" 
                                 ng-true-value="'T'" 

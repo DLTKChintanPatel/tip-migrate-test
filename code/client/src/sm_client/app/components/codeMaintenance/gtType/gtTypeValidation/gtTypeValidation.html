@@ -30,7 +30,7 @@
                     <div class="form-group">
                         <div class="row equal-margin  ">
                             <div class="col-xs-4 col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
                                 <select class="form-control" ng-model="vm.domain.gtType.woValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
@@ -41,7 +41,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-xs-4 col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ISSUED_TO_LOCATION}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].ISSUED_TO_LOCATION}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
                                 <select class="form-control" ng-model="vm.domain.gtType.issuedToValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
@@ -52,7 +52,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-xs-4 col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTRACT}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].CONTRACT}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
                                 <select class="form-control" ng-model="vm.domain.gtType.contractValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
@@ -63,7 +63,7 @@
                         </div>
                         <div class="row equal-margin  ">
                             <div class="col-xs-4 col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION}} </label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].STOCK_ROOM_LOCATION}} </label>
                             </div>
                             <div class="col-xs-8 col-md-8">
                                 <select class="form-control" ng-model="vm.domain.gtType.defaultStockRoom" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
@@ -80,7 +80,7 @@
                     <form class="form-inline" action="">
                         <div class="row equal-margin  ">
                             <div class="col-xs-4 col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_NUMBER}} </label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].PO_NUMBER}} </label>
                             </div>
                             <div class="col-xs-8 col-md-8">
                                 <select class="form-control" ng-model="vm.domain.gtType.poValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
@@ -91,7 +91,7 @@
                         </div>
                         <div class="row equal-margin  ">
                             <div class="col-xs-4 col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EMPLOYEE}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].EMPLOYEE}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
                                 <select class="form-control" ng-model="vm.domain.gtType.employeeValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
@@ -102,7 +102,7 @@
                         </div>
                         <div class="row equal-margin  ">
                             <div class="col-xs-4 col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STANDARD_TOOL_NUMBER}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].STANDARD_TOOL_NUMBER}}</label>
                             </div>
                             <div class="col-xs-8 col-md-8">
                                 <select class="form-control" ng-model="vm.domain.gtType.calStdValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
@@ -145,7 +145,7 @@
                 <div class="col-sm-4 col-md-4 col-lg-4">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].MAINTENANCE_SCREEN}}">{{vm.vari[0].MAINTENANCE_SCREEN}}</legend>
-                        <label style="padding-left: 10px;" ng-mouseenter="vm.openHelpInfo('Lock_Field_Maintenance_', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_CALIBRATION_INSPECTION_DUE}}</label>
+                        <label style="padding-left: 10px;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lock_Field_Maintenance_', vm)" >{{vm.vari[0].DATE_NEXT_CALIBRATION_INSPECTION_DUE}}</label>
                         <div class="col-xs-1">
                             <input type="checkbox" id="inpectiosDue" class="ng-pristine ng-untouched ng-valid ng-empty"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockCalDueMaint" ng-disabled="vm.domain.screenIsViewOnly"
@@ -159,7 +159,7 @@
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CALIBRATION_LOT_RESULT}}">{{vm.vari[0].CALIBRATION_LOT_RESULT}}</legend>
                             <div class="col-sm-4 col-md-4 col-lg-4">
-                                <label style="padding-left: 10px;" ng-mouseenter="vm.openHelpInfo('Lock_Date_Calib_Started', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CALIBRATION_STARTED}}</label>
+                                <label style="padding-left: 10px;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lock_Date_Calib_Started', vm)" >{{vm.vari[0].DATE_CALIBRATION_STARTED}}</label>
                                 <div class="col-xs-1">
 
                                     <input type="checkbox" id="calibrationStarted" class="ng-pristine ng-untouched ng-valid ng-empty"
@@ -168,7 +168,7 @@
                                 </div>
                             </div>
                             <div class="col-sm-4 col-md-4 col-lg-4">
-                                <label style="padding-left: 10px;" ng-mouseenter="vm.openHelpInfo('Lock_Date_Calib_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CALIBRATION_DUE}} </label>
+                                <label style="padding-left: 10px;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lock_Date_Calib_Due', vm)" >{{vm.vari[0].DATE_CALIBRATION_DUE}} </label>
                                 <div class="col-xs-1">
                                     <input type="checkbox" id="lockCalDueRslt" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockCalDueRslt" ng-disabled="vm.domain.screenIsViewOnly"
@@ -176,7 +176,7 @@
                                 </div>
                             </div>
                             <div class="col-sm-4 col-md-4 col-lg-4">
-                                <label style="padding-left: 10px;" ng-mouseenter="vm.openHelpInfo('Lock_Date_Next_Calib_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}} </label>
+                                <label style="padding-left: 10px;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lock_Date_Next_Calib_Due', vm)" >{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}} </label>
                                 <div class="col-xs-1">
                                     <input type="checkbox" id="lockNextCalDate" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockNextCalDate" ng-disabled="vm.domain.screenIsViewOnly"
@@ -191,7 +191,7 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRANSACTIONS_IN_FORM_SUPPLIER}}">
                                 {{vm.vari[0].TRANSACTIONS_IN_FROM_SUPPLIER}}</legend>
                             <div class="col-sm-6 col-md-6 col-lg-6">
-                                <label style="padding-left: 10px;" ng-mouseenter="vm.openHelpInfo('Lock_Field_Transactions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CALIBRATION_COMPLETED}} </label>
+                                <label style="padding-left: 10px;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lock_Field_Transactions', vm)" >{{vm.vari[0].DATE_CALIBRATION_COMPLETED}} </label>
                                 <div class="col-xs-1">
                                     <input type="checkbox" id="lockInDateCompleted" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockInDateCompleted" ng-disabled="vm.domain.screenIsViewOnly"
@@ -199,7 +199,7 @@
                                 </div>
                             </div>
                             <div class="col-sm-6 col-md-6 col-lg-6">
-                                <label style="padding-left: 10px;" ng-mouseenter="vm.openHelpInfo('Lock_Field_Transactions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                                <label style="padding-left: 10px;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lock_Field_Transactions', vm)" >{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
                                 <div class="col-xs-1">
                                     <input type="checkbox" id="lockCalDueInSup" class="ng-pristine ng-untouched ng-valid ng-empty"
                                         ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.lockCalDueInSup" ng-disabled="vm.domain.screenIsViewOnly"
@@ -222,46 +222,46 @@
                             ng-options="item.id as item.name for item in vm.nmpOptions">
                             <option value="{{item}}">{{item}}</option>
                         </select>
-                        <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRED_DATE_NEXT_FROM_CALIBRATION_DUE}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].REQUIRED_DATE_NEXT_FROM_CALIBRATION_DUE}}</label>
                     </div>
                     <div class="row">
                         <select class="form-control" ng-model="vm.domain.gtType.certificateReq" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                             ng-options="item.id as item.name for item in vm.nmpOptions">
                             <option value="{{item}}">{{item}}</option>
                         </select>
-                        <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_FROM_CERTIFICATION_NUMBER}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].REQUIRE_FROM_CERTIFICATION_NUMBER}}</label>
                     </div>
                     <div class="row">
                         <input type="checkbox" id="rrEmployeeField" class="ng-pristine ng-untouched ng-valid ng-empty"
                             ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.employeeValidateTrans" ng-disabled="vm.domain.screenIsViewOnly"
                             ng-change="vm.domain.setRecordEdited()" />
 
-                        <label ng-mouseenter="vm.openHelpInfo('Require_Requesting_Employee_Field', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUIRE_REQUESTING_EMPLOYEE_FIELD}} </label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Require_Requesting_Employee_Field', vm)" >{{vm.vari[0].REQUIRE_REQUESTING_EMPLOYEE_FIELD}} </label>
                     </div>
                     <div class="row">
                         <div class="form-group">
-                            <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].WARN_IF_TOOL_IS_PART}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" > {{vm.vari[0].WARN_IF_TOOL_IS_PART}}</label>
                             <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitEmployee" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].TO_SUPPLIER}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" > {{vm.vari[0].TO_SUPPLIER}}</label>
                             <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitSupplier" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].TRANSFER_OUT}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" > {{vm.vari[0].TRANSFER_OUT}}</label>
                             <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitTransfer" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].CUSTOMER_OUT}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" > {{vm.vari[0].CUSTOMER_OUT}}</label>
                             <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitCustomer" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
@@ -273,38 +273,38 @@
                                 ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
-                            <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].WARN_IF_TOOL_BEING_DELETED_IS_CHECKED_OUT_TRANSFERRED_OUT}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" > {{vm.vari[0].WARN_IF_TOOL_BEING_DELETED_IS_CHECKED_OUT_TRANSFERRED_OUT}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <input type="checkbox" id="allowModDtTaken" class="ng-pristine ng-untouched ng-valid ng-empty"
                         ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.allowModDtTaken" 
                             ng-change="vm.domain.setRecordEdited()" />
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Modification_Date_Taken', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ALLOW_MODIFICATION_OF_DATE_TAKEN_ON_CHECK}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Modification_Date_Taken', vm)" > {{vm.vari[0].ALLOW_MODIFICATION_OF_DATE_TAKEN_ON_CHECK}}</label>
                     </div>
                     <div class="row">
                         <input type="checkbox" id="allowNullDateOfReturn" class="ng-pristine ng-untouched ng-valid ng-empty"
                         ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.allowNullDateOfReturn"
                             ng-change="vm.domain.setRecordEdited()" />
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Date_of_Return_to_be_Null', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ALLOW_DATE_OF_RETURN_SCREENS}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Date_of_Return_to_be_Null', vm)" > {{vm.vari[0].ALLOW_DATE_OF_RETURN_SCREENS}}</label>
                     </div>
                     <div class="row">
                         <input type="checkbox" id="editCompleteDate" class="ng-pristine ng-untouched ng-valid ng-empty"
                         ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editCompleteDate"
                             ng-change="vm.domain.setRecordEdited()" />
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_Date_Calib_Completed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ALLOW_EDIT_OF_DATE_CALIBRATION_COMPLETED}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_Date_Calib_Completed', vm)" > {{vm.vari[0].ALLOW_EDIT_OF_DATE_CALIBRATION_COMPLETED}}</label>
                     </div>
                     <div class="row">
                         <input type="checkbox" id="promptPasswd" class="ng-pristine ng-untouched ng-valid ng-empty"
                         ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.promptPasswd"
                             ng-change="vm.domain.setRecordEdited()" />
-                        <label ng-mouseenter="vm.openHelpInfo('Prompt_for_Password_if_Requested', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].PROMPT_PASSWORD_IF_THE_REQUESTING_EMPLOYEE_IS_DIFFERENT_THAN_THE_CURRENTLY_LOGGED_IN_USER}}</label> 
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Prompt_for_Password_if_Requested', vm)" > {{vm.vari[0].PROMPT_PASSWORD_IF_THE_REQUESTING_EMPLOYEE_IS_DIFFERENT_THAN_THE_CURRENTLY_LOGGED_IN_USER}}</label> 
                     </div>
                     <div class="row">
                         <input type="checkbox" id="toolMfgOnly" class="ng-pristine ng-untouched ng-valid ng-empty"
                         ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.toolMfgOnly"
                             ng-change="vm.domain.setRecordEdited()" />
-                        <label ng-mouseenter="vm.openHelpInfo('Limit_the_Supplier_To_Tool', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].LIMIT_THE_SUPPLIER_TO_TOOL_MANUFACTURING_SUPPLIERS_ONLY}}</label> 
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Limit_the_Supplier_To_Tool', vm)" > {{vm.vari[0].LIMIT_THE_SUPPLIER_TO_TOOL_MANUFACTURING_SUPPLIERS_ONLY}}</label> 
                     </div>
                         <!-- over 5 -->
                         <!-- The following are not in requirements. -->
@@ -312,13 +312,13 @@
                         <input type="checkbox" id="editProject" class="ng-pristine ng-untouched ng-valid ng-empty"
                             ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editProject"
                             ng-change="vm.domain.setRecordEdited()" />
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_Project', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ALLOW_EDIT_OF_PROJECT}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_Project', vm)" > {{vm.vari[0].ALLOW_EDIT_OF_PROJECT}}</label>
                     </div>
                     <div class="row">
                         <input type="checkbox" id="editContract" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
                             ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.editContract"
                             ng-change="vm.domain.setRecordEdited()" />
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_Contract', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ALLOW_EDIT_OF_CONTRACT}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_Contract', vm)" > {{vm.vari[0].ALLOW_EDIT_OF_CONTRACT}}</label>
                     </div>
                         
                         <!-- over2 form-group-->
@@ -326,7 +326,7 @@
                         <input type="checkbox" id="useProjectToProgram" class="ng-pristine ng-untouched ng-valid ng-empty"
                             ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.useProjectToProgram" ng-disabled="vm.domain.screenIsViewOnly"
                             ng-change="vm.domain.setRecordEdited()" />
-                        <label ng-mouseenter="vm.openHelpInfo('Use_Project_to_Program_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_Project_to_Program_Code', vm)" > {{vm.vari[0].USE_PROJECT_TO_PROGRAM_CODE_RELATION}}</label>
                     </div>
                 </fieldset>
             </form>
@@ -339,7 +339,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TOOL_USAGE_CONTROL}}">{{vm.vari[0].TOOL_USAGE_CONTROL}}</legend>
                 <form class="form-inline" action="">
                     <div class="form-group">
-                        <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ASSET_NUMBER}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" > {{vm.vari[0].ASSET_NUMBER}}</label>
                         <select class="form-control" ng-model="vm.domain.gtType.gageValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                             ng-options="item.id as item.name for item in vm.validationTypes2">
                             <option value="{{select}}">{{select}}</option>
@@ -347,7 +347,7 @@
                     </div>
                     <br>
                     <div class="form-group">
-                        <label ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].VALIDATE_NUMBER_OF_TOOL_ENTERED}}</label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" > {{vm.vari[0].VALIDATE_NUMBER_OF_TOOL_ENTERED}}</label>
                         <select class="form-control" ng-model="vm.domain.gtType.toolNumbersEntered" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                             ng-options="item.id as item.name for item in vm.nmpOptions">
                             <option value="{{select}}">{{select}}</option>
@@ -355,7 +355,7 @@
                     </div>
                     <br>
                     <div class="form-group">
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Partial_TestStation_Transactions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ALLOW_PARTIAL_TEST_STATION_TRANSACTION}} </label>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Partial_TestStation_Transactions', vm)" > {{vm.vari[0].ALLOW_PARTIAL_TEST_STATION_TRANSACTION}} </label>
                         <select class="form-control" ng-model="vm.domain.gtType.alwPartialTstStationTrans" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
                             ng-options="item.id as item.name for item in vm.nmpOptions">
                             <option value="{{select}}">{{select}}</option>

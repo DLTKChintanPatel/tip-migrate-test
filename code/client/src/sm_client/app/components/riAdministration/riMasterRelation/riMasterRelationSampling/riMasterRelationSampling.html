@@ -54,13 +54,13 @@
             <div class="modal-body" >
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.partNumber" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-2">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}" ng-mouseenter="vm.openHelpInfo('Manufacturer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].MANUFACTURER }}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Manufacturer', vm)" >{{ vm.vari[0].MANUFACTURER }}</label>
                     </div>
                     <div class="col-md-3 col-sm-4">
                         <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.manufacturer" readonly name="none" autocomplete="off">
@@ -68,13 +68,13 @@
                 </div>
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Revision', vm)" >{{vm.vari[0].PART_REVISION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <input type="text" class="form-control" maxlength = "20" ng-model="vm.domain.selectedListRow.partRevision" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SUPPLIER}}" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUPPLIER }}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SUPPLIER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier', vm)" >{{ vm.vari[0].SUPPLIER }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.supplier" readonly name="none" autocomplete="off">
@@ -82,13 +82,13 @@
                 </div>
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SITE_CODE}}" ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SITE_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Site_Code', vm)" >{{vm.vari[0].SITE_CODE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.siteCode" readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('replace', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REVISION }}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'replace', vm)" >{{ vm.vari[0].REVISION }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.revision" readonly>
@@ -96,13 +96,13 @@
                 </div>
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].STATUS}}" ng-mouseenter="vm.openHelpInfo('Status_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STATUS}}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].STATUS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Status_Code', vm)" >{{vm.vari[0].STATUS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.rstatus" readonly name="none" autocomplete="off"> 
                     </div>
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}" ng-mouseenter="vm.openHelpInfo('Assigned_To', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].ASSIGNED_TO }}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Assigned_To', vm)" >{{ vm.vari[0].ASSIGNED_TO }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
                         <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.frstRcptWhoMod" readonly>

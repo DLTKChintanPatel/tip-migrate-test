@@ -4,13 +4,13 @@
         <div class="col-md-8 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Common_Criteria_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].COMMON_CRITERIA_CODE}}</label>
+                    <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Common_Criteria_Code', vm)" >{{ vm.vari[0].COMMON_CRITERIA_CODE}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.critCode" class="form-control" ng-disabled="true" name="none" autocomplete="off">
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DESCRIPTION}}</label>
+                    <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{ vm.vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.critDesc" class="form-control" ng-disabled="true"  name="none" autocomplete="off">

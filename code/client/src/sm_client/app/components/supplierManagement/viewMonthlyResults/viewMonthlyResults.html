@@ -15,7 +15,7 @@
         <div class="col-sm-9" >
             <div class="row" >
                 <div class="col-sm-2">
-                    <label for="supplier" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
+                    <label for="supplier" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier', vm)" >{{vm.vari[0].SUPPLIER}}</label>
                 </div>
                 <div class="col-sm-3">
                     <input type="text" class="form-control " id="supplier" readonly ng-model="vm.service.resultsFilters.supplierHeader" name="supplier" name="supplier" autocomplete="off">

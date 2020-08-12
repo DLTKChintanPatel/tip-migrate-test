@@ -2,7 +2,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
             <div class="col-md-3">
-                <label ng-mouseenter="vm.openHelpInfo('Warehouse', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WAREHOUSE}}</label>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warehouse', vm)" >{{vm.vari[0].WAREHOUSE}}</label>
             </div>
             <div class="col-md-5">
                 <input type="text" class="form-control" readonly ng-value="vm.domain.newRecord ? '' : vm.domain.currentSelectedRecord.warehouse" name="none" autocomplete="off">

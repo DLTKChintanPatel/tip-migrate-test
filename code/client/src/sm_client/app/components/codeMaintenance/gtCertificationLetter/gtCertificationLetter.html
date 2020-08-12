@@ -13,14 +13,14 @@
         <div class="col-md-6 col-lg-6">  
             <div class="row">
                 <div class="col-md-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION_SEQ_NUM}}" ng-mouseenter="vm.openHelpInfo('Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CALIBRATION_SEQ_NUM}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION_SEQ_NUM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Sequence_Number', vm)" >{{vm.vari[0].CALIBRATION_SEQ_NUM}}</label>
                     <input type="text" validate-number min="0" class="form-control" ng-model="vm.record.gtsn">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12">
                     <fieldset class="scheduler-border">
-                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE}}" ng-mouseenter="vm.openHelpInfo('Include_Graphic_Image_on_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE}}
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Include_Graphic_Image_on_Header', vm)" >{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE}}
                         <input type="checkbox" ng-model="vm.record.showImage"/>
                         </legend>
                     </fieldset>

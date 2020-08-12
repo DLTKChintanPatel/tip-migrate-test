@@ -161,7 +161,7 @@
             </div>
             <div class="modal-body">
                 <div class="row" id="commentSection">
-                    <label ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].COMMENTS_ON_WHY_THE_DATE_EXTENDED_IS_BEING_CHANGED }}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{ vm.vari[0].COMMENTS_ON_WHY_THE_DATE_EXTENDED_IS_BEING_CHANGED }}</label>
                     <div class="col-sm-12 ">
                         <textarea id="commentsTextArea" ng-model="vm.dateExtendedComments" class="form-control"></textarea>
                     </div>

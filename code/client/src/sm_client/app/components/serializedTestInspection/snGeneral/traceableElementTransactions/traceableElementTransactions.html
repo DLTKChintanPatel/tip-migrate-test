@@ -31,27 +31,27 @@
                     </div> -->
                     <div class="row margin-btn-rows">
                         <div class="col-md-4">
-                            <label ng-mouseenter="vm.openHelpInfo('Serial_Number_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Serial_Number_Global', vm)" >{{vm.vari[0].SERIAL_NUMBER}}</label>
                             <input type="text" class="form-control" ng-model="vm.domain.selectedGridRow.serialnum" readonly name="none" autocomplete="off">
                         </div>
                         <div class="col-md-4">
-                            <label ng-mouseenter="vm.openHelpInfo('Lot_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_CODE}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lot_Code', vm)" >{{vm.vari[0].LOT_CODE}}</label>
                             <input type="text" class="form-control" ng-model="vm.domain.selectedGridRow.lotCode" readonly name="none" autocomplete="off">
                         </div>
                         <div class="col-md-4">
-                            <label ng-mouseenter="vm.openHelpInfo('Date_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CODE}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Code', vm)" >{{vm.vari[0].DATE_CODE}}</label>
                             <input type="text" class="form-control" ng-model="vm.domain.selectedGridRow.dateCode" readonly name="none" autocomplete="off">
                         </div>
                         <div class="col-md-4">
-                            <label ng-mouseenter="vm.openHelpInfo('Heat_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HEAT_CODE}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Heat_Code', vm)" >{{vm.vari[0].HEAT_CODE}}</label>
                             <input type="text" class="form-control" ng-model="vm.domain.selectedGridRow.heatCode" readonly name="none" autocomplete="off">
                         </div>
                         <div class="col-md-4">
-                            <label ng-mouseenter="vm.openHelpInfo('Trace_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRACE_CODE}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Trace_Code', vm)" >{{vm.vari[0].TRACE_CODE}}</label>
                             <input type="text" class="form-control" ng-model="vm.domain.selectedGridRow.traceCode" readonly name="none" autocomplete="off">
                         </div>
                         <div class="col-md-4">
-                            <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
                             <input type="text" class="form-control" ng-model="vm.domain.selectedGridRow.partNumber" readonly name="none" autocomplete="off">
                         </div>
                     </div>

@@ -82,7 +82,7 @@
                             <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelInstCustomElementsData()" ng-disabled="vm.disableSaveInstDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                         </div>
                         <div class="col-md-2">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}" ng-mouseenter="vm.openHelpInfo('Work_Order_Qty', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WO_QUANTITY}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order_Qty', vm)" >{{vm.vari[0].WO_QUANTITY}}</label>
                             <input type="text" id="woQty" class="form-control" ng-model="vm.orderQty" readonly/>
                         </div>
                         <div class="col-md-2">

@@ -4,19 +4,19 @@
         <div class="col-md-9 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REVISION}}</label>
+                    <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{ vm.vari[0].REVISION}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.snsetupSn" class="form-control" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_REVISED}}</label>
+                    <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{ vm.vari[0].DATE_REVISED}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.revisionDateString" class="form-control" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REVISED_BY}}</label>
+                    <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{ vm.vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.revisedBy" class="form-control" readonly name="none" autocomplete="off">
