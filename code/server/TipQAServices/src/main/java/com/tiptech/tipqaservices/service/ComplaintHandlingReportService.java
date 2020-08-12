@@ -1,4 +1,4 @@
-// LINT_TAG 19195547272DC005E7364298CE6E2FB61A62909F361D67009A61AE37322E811A
+// LINT_TAG 6D131D082C92BF310C84E63C91B713F702147B6D83203E78EBA93B405E7A3A71
 package com.tiptech.tipqaservices.service;
 
 
@@ -1354,7 +1354,7 @@ public class ComplaintHandlingReportService {
         parameters.put("chCcaDataSource", chCcaDataSource);
 
         parameters.put("chApprovalsDataSource", chApprovalDataSource);
-        if (approvalData != null) {
+        if (approvalData != null && approvalData.getSectContent1() != null) {
             parameters.put("chApprovalAttachments", approvalData.getSectContent1().getAttachmentNames());
             parameters.put("chApprovalText", approvalData.getSectContent1().getDescriptionText());
         } else {
