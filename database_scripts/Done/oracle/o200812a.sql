@@ -43,12 +43,6 @@ BEGIN
 		WHEN column_exists THEN
 		  NULL;
 	  END;
-
-      Execute Immediate
-	  'UPDATE CA_TYPE_EXT SET NOTI_TEMPLT_ASSIGNED = ''Default CA Escalation Template'' WHERE NOTI_TEMPLT_ASSIGNED IS NULL';
-
-      Execute Immediate
-	  'UPDATE CA_TYPE_EXT_HIST SET NOTI_TEMPLT_ASSIGNED = ''Default CA Escalation Template'' WHERE NOTI_TEMPLT_ASSIGNED IS NULL';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

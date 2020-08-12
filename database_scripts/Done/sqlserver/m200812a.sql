@@ -29,18 +29,14 @@ Begin
 	set @ex = dbo.columnExists('CA_TYPE_EXT', 'NOTI_TEMPLT_ASSIGNED');
 	if @ex < 1
 	begin
-		ALTER TABLE CA_TYPE_EXT ADD NOTI_TEMPLT_ASSIGNED NVARCHAR(100) DEFAULT 'Default CA Escalation Template';
+		ALTER TABLE CA_TYPE_EXT ADD NOTI_TEMPLT_ASSIGNED NVARCHAR(100) DEFAULT 'Default CA Escalation Template' WITH VALUES;
 	end;
 
 	set @ex = dbo.columnExists('CA_TYPE_EXT_HIST', 'NOTI_TEMPLT_ASSIGNED');
 	if @ex < 1
 	begin
-		ALTER TABLE CA_TYPE_EXT_HIST ADD NOTI_TEMPLT_ASSIGNED NVARCHAR(100) DEFAULT 'Default CA Escalation Template';
+		ALTER TABLE CA_TYPE_EXT_HIST ADD NOTI_TEMPLT_ASSIGNED NVARCHAR(100) DEFAULT 'Default CA Escalation Template' WITH VALUES;
 	end;
-
-    UPDATE CA_TYPE_EXT SET NOTI_TEMPLT_ASSIGNED = 'Default CA Escalation Template' WHERE NOTI_TEMPLT_ASSIGNED IS NULL;
-
-    UPDATE CA_TYPE_EXT_HIST SET NOTI_TEMPLT_ASSIGNED = 'Default CA Escalation Template' WHERE NOTI_TEMPLT_ASSIGNED IS NULL;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
