@@ -1,4 +1,4 @@
-// LINT_TAG 5F533A1BA0322334D7899C304C6F6DD5C3FC31E5D1B312D29D61847FF0021857
+// LINT_TAG C60A11CABE6A6EFAE91F7E5C46A3FDB1B3FFAD00D8D3AFD2431CB18BA100BD4C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1323,6 +1323,23 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
+            {
+                "id":                      "owner",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "OWNER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "owner",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openOwnerFindForm",
+                "maxlength":               8,
+                "isLockIconVisible":       true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
+            }
         ];
         if (this.isViewOnlyUIConfig()) {
             this.disableValidationIcons(this.adminDrawerView);
@@ -2549,13 +2566,20 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     openLoginIdFindForm() {
+        this.findFormLoaded.workSupervisor = true;
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this);
     }
 
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
-        this.caRecord.workSupervisor = rows[0].loginId;
+        if (this.findFormLoaded.workSupervisor) {
+            this.caRecord.workSupervisor = rows[0].loginId;
+            this.findFormLoaded.workSupervisor = false;
+        } else if (this.findFormLoaded.owner) {
+            this.caRecord.owner = rows[0].loginId;
+            this.findFormLoaded.owner = false;
+        }
         this.dataModified();
     }
 
@@ -4040,6 +4064,14 @@ class CaIdentificationController extends CorrectiveActionController {
                 showInfoDrilldown(this, caption, params);
             }, 0);
         }
+    }
+
+    openOwnerFindForm() {
+        this.findFormLoaded.owner = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }, 0);
     }
 }
 

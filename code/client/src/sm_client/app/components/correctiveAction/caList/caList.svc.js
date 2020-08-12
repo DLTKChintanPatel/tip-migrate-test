@@ -1,4 +1,4 @@
-// LINT_TAG F78464FBCEBB7C34E561ADE3C580271720B69067BA42BBE5AB7FB25D7F446E1
+// LINT_TAG 361E7959DF6A857BDCEC6DDF981CCCBE8DF9F336CACE4B469E0184CF4F6C0B08
 'use strict';
 
 class caListService {
@@ -940,6 +940,12 @@ class caListService {
                 "dataField": 'caTypeClass',
                 "dataType":  'string',
                 "caption":   lang.TYPE_CLASSIFICATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'owner',
+                "dataType":  'string',
+                "caption":   lang.OWNER
             }
         ];
     }

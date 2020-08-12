@@ -1,4 +1,4 @@
-// LINT_TAG B710F99AEC30653F34234CBCDCAD3899D32659ACC1988BF7044F21214D49ABD9
+// LINT_TAG 29E2A57BEFBF6F0C796526949F433E515C22E05CB27A7BC5ACCBC5CBC6C4F9A2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3882,6 +3882,25 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "lotNumber",
             "ngChangeEventName": "dataModified"
+        },
+        {
+            "id":                      "owner",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "OWNER",
+            "isVisible":               true,
+            "drawRedBorder":           true,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "owner",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openOwnerFindForm",
+            "isDrilldown":             true,
+            "maxlength":               8,
+            "isLockIconVisible":       true,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true
         }
         ];
     }
@@ -5127,7 +5146,13 @@ class NcIdentificationController extends NonconformanceController {
 
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
-        this.ncRecord.workSupervisor = rows[0].loginId;
+        if (this.findFormLoaded.workSupervisor) {
+            this.ncRecord.workSupervisor = rows[0].loginId;
+            this.findFormLoaded.workSupervisor = false;
+        } else if (this.findFormLoaded.owner) {
+            this.ncRecord.owner = rows[0].loginId;
+            this.findFormLoaded.owner = false;
+        }
         this.dataModified();
     }
 
@@ -7007,6 +7032,14 @@ class NcIdentificationController extends NonconformanceController {
         } else {
             return true;
         }
+    }
+
+    openOwnerFindForm() {
+        this.findFormLoaded.owner = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }, 0);
     }
 }
 
