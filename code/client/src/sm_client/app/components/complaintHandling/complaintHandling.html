@@ -412,6 +412,7 @@
                     <div class="col-sm-12">
                         <div class=" pull-right">
                             <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                            <button type="button" class="btn-sm btn-default" ng-click="vm.setProcessParamsWithDefaults()">{{vm.vari[0].CLEAR}}</button>
                             <button type="button" class="btn-sm btn-primary" ng-disabled="!vm.canPrintProcess()" ng-click="vm.printProcessReport()">{{vm.vari[0].PRINT}}</button>
                         </div>
                     </div>
@@ -422,7 +423,7 @@
                             <p>{{vm.vari[0].REPORT_OPTION}}</p>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.changeReportOption()" ng-disabled="vm.rowCount > 1 || vm.rowCount == 0" ng-model="vm.processParams.reportOption" value="selectedCh"/>
+                                    <input type="radio" ng-change="vm.changeReportOption()" ng-disabled="vm.domain.rowCount > 1 || vm.domain.rowCount == 0" ng-model="vm.processParams.reportOption" value="selectedCh"/>
                                     <label>{{vm.vari[0].PRINT_CURRENTLY_SELECTED_CH_DOC}}</label>
                                 </div>
                             </div>
@@ -440,7 +441,7 @@
                             </div>
                             <div class="row" style="margin-bottom:5px">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.changeReportOption()" ng-disabled="vm.rowCount == 1 || vm.rowCount == 0" ng-model="vm.processParams.reportOption" value="allSelected"/>
+                                    <input type="radio" ng-change="vm.changeReportOption()" ng-disabled="vm.domain.rowCount == 1 || vm.domain.rowCount == 0" ng-model="vm.processParams.reportOption" value="allSelected"/>
                                     <label>{{vm.vari[0].PRINT_SELECTED_CH_DOCS}}</label>
                                 </div>
                             </div>
