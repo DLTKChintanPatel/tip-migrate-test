@@ -1,4 +1,4 @@
-// LINT_TAG FE5FE70B70C684CCB4BCB0F34B435F8187D666FEA89AF5863B415FC2C3677EBF
+// LINT_TAG EEAE013C777D64ABA7A0FD6E20B0082B6DA57D650B0E357FFE0384A1FDFE368E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1060,6 +1060,10 @@ public class DMDocumentService {
             saveDocument.setDateCreate(dateUtils.getCurrentDBDate());
             saveDocument.setNextEscDate(setDmEscDate("WE",dmType.getDmTypeCode(),saveDocument.getBusinessUnit()));
             saveDocument.setDmrsn(req.getUploadedAttachment().getDmrsn());
+
+            if(dmType.getAlwReleaseSecdOnly().equals("T")) {
+                saveDocument.setAlwReleaseSecdOnly("T");
+            }
             
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
                 req.setDmsn(saveDocument.getDmsn());

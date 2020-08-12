@@ -1,4 +1,4 @@
-// LINT_TAG 9E1E41BEF2E41437C52B7F8196DD949BCC9977065C491D22586EBF6A710E2FEF
+// LINT_TAG 541CD74816F8FC2C8D69A023B32B3B60C711FA8B58A1D8F6F5FC431A5FC26EF3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -754,18 +754,12 @@ public class AttachmentsDAO extends BaseDAO {
         
         sql.append("select * ");
         sql.append(" from DM_REPOSITORY ");
-        sql.append(" where ((DMRSN = (select DMRSN from DM_DOCUMENT where ");
-        sql.append(" DMSN = :DMSN "); 
+        sql.append(" where (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where ");
+        sql.append(" DMSN = :DMSN ");
         if(!isNullorEmpty(docRev)) {
             sql.append(" AND DOC_REV = :DOC_REV ");
         }
         sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT))");
-        sql.append(" or (DMRSN = (select MAX(DMRSN) as DMRSN from DM_RELEASED where ");
-        sql.append(" DMSN = :DMSN "); 
-        if(!isNullorEmpty(docRev)) {
-            sql.append(" AND DOC_REV = :DOC_REV ");
-        }
-        sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT)))");
         sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
         
 //        sql.append("select * ");
@@ -792,6 +786,29 @@ public class AttachmentsDAO extends BaseDAO {
         query.setParameter("BUSINESS_UNIT", busUnit);
                 
         List<DmRepository> resultList = query.list();
+
+        if (resultList.isEmpty()) {
+            sql = new StringBuilder(200);
+            sql.append("select * ");
+            sql.append(" from DM_REPOSITORY ");
+            sql.append(" where (DMRSN = (select DMRSN from DM_DOCUMENT where ");
+            sql.append(" DMSN = :DMSN ");
+            if(!isNullorEmpty(docRev)) {
+                sql.append(" AND DOC_REV = :DOC_REV ");
+            }
+            sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT))");
+            sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
+            NativeQuery query2 = session.createNativeQuery(sql.toString());
+            query2.addEntity(DmRepository.class);
+            query2.setParameter("DMSN", dmsn);
+
+            if(!isNullorEmpty(docRev)) {
+                query2.setParameter("DOC_REV", docRev);
+            }
+            query2.setParameter("BUSINESS_UNIT", busUnit);
+
+            resultList = query2.list();
+        }
 
         return resultList;
     }

@@ -10268,5 +10268,6 @@ RESULT_CODE = Result Code
 MAKING_CHANGES_TO_A_CLASS_WHICH_HAS_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_APPLIED = You are making changes to a Class which has Update Personnel to Skill Relation records applied.  Any new changes made will not be reflected until the parameter is re-checked, and the Apply button has been re-submitted. You can only re-check this parameter and Apply if you have edit rights to the Personnel to Skill Relation screen.
 THE_CLASS_CANNOT_BE_CLOSED = The Class cannot be closed (Date Completed filled in) before each scheduled person on the Scheduling tab that attended has had all their testing fields filled in (Date Class Taken, Test Score, Date Tested and Test Results).
 NC_DESCRIPTION_TASK_PLAN = Please refer to the Task Planning window for additional information associated with this Nonconformance Document.
+NO_INFO_IN_HELP = To view the help information, please press the more information button.
 SR_CATEGORY = SR Category
 SR_CATEGORY_LIST = SR Category List

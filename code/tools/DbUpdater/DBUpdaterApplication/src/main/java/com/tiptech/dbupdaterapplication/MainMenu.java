@@ -285,7 +285,7 @@ public class MainMenu extends JFrame {
 
     public String checkVersion(boolean showErrorMessage, boolean showDirectoryWarning) {
         boolean hasTipQADirectory = DbUpdaterHelper.checkTipQADirectory(this, "versionCheck", showDirectoryWarning);
-        if(hasTipQADirectory) {
+        if(hasTipQADirectory && checkConnection()) {
             String databaseVersion = getSQLUpdateVersion();
             String tipqaVersion = getTipQaVersion();
             if (tipqaVersion != null && (databaseVersion == null || Utils.compareVersion(databaseVersion, tipqaVersion) < 0)) {
@@ -302,10 +302,13 @@ public class MainMenu extends JFrame {
                 }
             } else {
                 updateDatabaseButton.setText("Update");
-                updateDatabaseButton.setEnabled(false);
+                updateDatabaseButton.setEnabled(true);
             }
             return tipqaVersion;
+        }else {
+            updateDatabaseButton.setEnabled(false);
         }
+
         return null;
     }
 

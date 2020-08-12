@@ -103,6 +103,9 @@
         <property name="autoCloseBelowExtendedCost" type="big_decimal">
             <column name="AUTO_CLOSE_BELOW_EXTENDED_COST" precision="15" scale="4"/>
         </property>
+        <property name="editCustomerWoReverse" type="string">
+            <column length="1" name="EDIT_CUSTOMER_WO_REVERSE" not-null="true" default="'F'"/>
+        </property>
     </class>
 
   <database-object>

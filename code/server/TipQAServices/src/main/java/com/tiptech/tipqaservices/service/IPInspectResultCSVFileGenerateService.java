@@ -1,4 +1,4 @@
-// LINT_TAG 79E790C39B0B2D83A7EA0FB7A729E71A8868EC0586A1BB16E2666E1BFBE2E6C6
+// LINT_TAG 31C2482B3BE016FDEF6653CE6753A3801F063BB6F1E27B532DB0C759963FE536
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.IPInspectResultCSVGenerateRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectResultSerialDTO;
 import com.tiptech.tipqaservices.dto.IpLabelRequestDTO;
@@ -141,9 +142,11 @@ public class IPInspectResultCSVFileGenerateService {
         }
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy hh:mm:ss a");
         String strDate = df.format(req.getInspectDate());
-        Map parameters = new HashMap();
+        Map parameters = new HashMap(11);
         parameters.put("workOrder", req.getWorkOrder());
+        parameters.put("workOrderBar", StringHelper.strToExt39(req.getWorkOrder()));
         parameters.put("partNumber", req.getPartNumber());
+        parameters.put("partNumberBar", StringHelper.strToExt39(req.getPartNumber()));
         parameters.put("qtyAccept", req.getQtyAccept().toString());
         parameters.put("qtyLot", req.getQtyLot().toString());
         parameters.put("inspectDate", strDate);
@@ -160,6 +163,12 @@ public class IPInspectResultCSVFileGenerateService {
         } else {
             parameters.put("project", req.getProject());
         }
+        String temp = (String) parameters.get("project");
+        if (temp != null) {
+            temp = temp.toUpperCase();
+            temp = StringHelper.strToExt39(temp);
+        }
+        parameters.put("projectBar", temp);
 
         List<String> noContent = new ArrayList<>();
         JRBeanCollectionDataSource empty = new JRBeanCollectionDataSource(noContent);

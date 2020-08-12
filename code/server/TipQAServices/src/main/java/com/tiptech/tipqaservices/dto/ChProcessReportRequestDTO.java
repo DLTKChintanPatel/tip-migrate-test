@@ -1,4 +1,4 @@
-// LINT_TAG 3DE6E52563985F8E59136B3F122B19637A85E690113D4E766C3A1078F915ED34
+// LINT_TAG D9D3036BAA2BB802D5CB965844D67A3B5F0577DB1EBEC413DD42F0147A8D1707
 package com.tiptech.tipqaservices.dto;
 
 import java.util.List;
@@ -11,7 +11,6 @@ public class ChProcessReportRequestDTO {
     private String reportType;
     private boolean printAttach;
     private boolean headerImage;
-    private boolean showSql;
 
     public ChProcessReportRequestDTO() {
     }
@@ -62,13 +61,5 @@ public class ChProcessReportRequestDTO {
 
     public void setHeaderImage(boolean headerImage) {
         this.headerImage = headerImage;
-    }
-
-    public boolean isShowSql() {
-        return showSql;
-    }
-
-    public void setShowSql(boolean showSql) {
-        this.showSql = showSql;
     }
 }

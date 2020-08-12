@@ -1,4 +1,4 @@
-// LINT_TAG F9BD1F74636B31B827DA7F111807ED7CB5BEAA3C54569070CD68FCCB5A65833A
+// LINT_TAG 41A3A54B42E85D39D8E36FE557DB37A61211971CC25420CB86C4BC94051C159B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1239,6 +1239,10 @@ public class DMDocumentDAO extends BaseDAO {
             DmReleased released = getDmReleased(hist.getBusinessUnit(), hist.getDmsn(), hist.getDocRev());
             if (released != null && "T".equals(released.getDocSuperseded())) {
                 hist.setDocSuperseded("T");
+            }
+
+            if (released != null && "T".equals(hist.getAlwReleaseSecdOnly())) {
+                hist.setFilename(released.getFilename());
             }
         }
         
@@ -2657,11 +2661,15 @@ public class DMDocumentDAO extends BaseDAO {
         return isSuccess;
     }
     
-    public Boolean saveDmReleasedRecord ( DmDocument doc ) throws Exception {
+    public Boolean saveDmReleasedRecord ( DmDocument doc) throws Exception {
         Transaction tx = null;
         DmRepository dmRepo = getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
         DmReleased dmReleased = new DmReleased();
         org.apache.commons.beanutils.BeanUtils.copyProperties(dmReleased, doc);
+        if (doc.getAlwReleaseSecdOnly().equals("T") && doc.getFilenameSecondary() != null && doc.getDmrsnSecondary() != 0) {
+            dmReleased.setDmrsn(doc.getDmrsnSecondary());
+            dmReleased.setFilename(doc.getFilenameSecondary());
+        }
         if(!isNull(dmRepo)){
            dmReleased.setDocumentStoredAs(dmRepo.getDocumentStoredAs());
         }

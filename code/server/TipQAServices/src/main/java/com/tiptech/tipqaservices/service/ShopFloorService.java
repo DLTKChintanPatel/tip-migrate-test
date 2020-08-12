@@ -1,4 +1,4 @@
-// LINT_TAG 407CEE588DDB0A6A2CBB7549BBFB66F97AED829F9856E81345A5A7393640F2BF
+// LINT_TAG 5220D1A759A006267FE7E0F6FF88DA4E2BE3FAE2706299E1C55B02F5C8C3CD73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -211,6 +211,8 @@ import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberListDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
+import com.tiptech.tipqaservices.dto.SfeInstructinoDataForGroupManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.SfeInstructionDataForGroupManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityBatchCreateInfoDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityResponseDTO;
@@ -1065,6 +1067,20 @@ public class ShopFloorService {
         return changeEvent;
     }
 
+    public SfeInstructinoDataForGroupManagementResponseDTO getInstructionDataForGroupManagement(SfeInstructionDataForGroupManagementRequestDTO req) throws  SQLException {
+        SfeInstructinoDataForGroupManagementResponseDTO response = new SfeInstructinoDataForGroupManagementResponseDTO();
+        List<SFEInstructionDataResponseDTO> responseDTOS = new ArrayList<>();
+        List<SFEInstructionDataRequestDTO> requestDTOS = req.getRequestDTOs();
+        if(requestDTOS != null && requestDTOS.size() > 0) {
+            for(SFEInstructionDataRequestDTO requestDTO : requestDTOS) {
+                SFEInstructionDataResponseDTO responseDTO = getInstructionData(requestDTO);
+                responseDTOS.add(responseDTO);
+            }
+        }
+        response.setResponseDTOList(responseDTOS);
+        return response;
+    }
+
     public SFEInstructionDataResponseDTO getInstructionData ( SFEInstructionDataRequestDTO req ) throws SQLException {
         SFEInstructionDataResponseDTO response = new SFEInstructionDataResponseDTO();
 
@@ -1094,7 +1110,10 @@ public class ShopFloorService {
             if(instructions.isEmpty()){
                 instructions = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getSubStepOrder(), buList, req.getRouteCode(), req.getRouteNumber());
                 if(instructions.isEmpty()) {
-                    instructions = shopFloorDAO.getSpecificInstructions( req, buList );
+                    instructions = shopFloorDAO.getSpecificInstructionsRoute(req, buList);
+                    if (instructions.isEmpty()) {
+                        instructions = shopFloorDAO.getSpecificInstructions(req, buList);
+                    }
                 }
             }
         }
