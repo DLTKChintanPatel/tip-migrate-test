@@ -1,7 +1,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{ vm.vari[0].CH_LISTING_REPORT}}</h4>
+            <h4>{{ vm.vari[0].CH_PARETO_REPORT}}</h4> <!-- change label to pareto report-->
         </div>
     </div>
     <div class="row pull-right">
@@ -61,7 +61,7 @@
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <input ng-model="vm.groupBy" value="contract" type="radio" name="group-type">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTACT}}">{{vm.vari[0].CONTACT}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <input ng-model="vm.groupBy" value="productGroup" type="radio" name="group-type">
