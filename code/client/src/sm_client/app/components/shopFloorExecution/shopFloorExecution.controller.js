@@ -1,4 +1,4 @@
-// LINT_TAG 3743153071DEF890D7611885951F5512C86908D440D1281A64750CD2C2A1BC91
+// LINT_TAG 975158614DC3D36557C87C9D588659CEF8F6F3A2979E0386922CB15FD79CDA2E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2254,8 +2254,8 @@ class ShopFloorExecutionController extends ComponentController {
             row.inventoryItemNumber = this.selectedInventoryItemNumber;
             row.lotCode = fromTransact ? row.lotCode : inventoryItem.lotCode;
             row.container = inventoryItem.container;
-            row.shelfLifeExpirationDate = inventoryItem.shelfLifeExpirationDate;
-            row.shelfLifeWipExpirationDate = inventoryItem.shelfLifeWipExpirationDate;
+            row.shelfLifeExpiration = inventoryItem.shelfLifeExpirationDate;
+            row.shelfLifeWipExpiration = inventoryItem.shelfLifeWipExpirationDate;
             row.isModified = true;
             this.traceabilityEdited = true;
         }
@@ -10034,7 +10034,9 @@ class ShopFloorExecutionController extends ComponentController {
         if (this.currentSelectedTransactionModalRecord) {
             lowerRecord.lotCode = this.currentSelectedTransactionModalRecord.lotNumber ? this.currentSelectedTransactionModalRecord.lotNumber : lowerRecord.lotCode;
             lowerRecord.llSerialNumber = this.currentSelectedTransactionModalRecord.serialnum ? this.currentSelectedTransactionModalRecord.serialnum : lowerRecord.llSerialNumber;
-            lowerRecord.shelfLifeExpiration = this.currentSelectedTransactionModalRecord.expirationDate ? this.currentSelectedTransactionModalRecord.expirationDate : lowerRecord.shelfLifeExpiration;
+            if (!this.appliedThroughInventoryItemNumber) {
+                lowerRecord.shelfLifeExpiration = this.currentSelectedTransactionModalRecord.expirationDate ? this.currentSelectedTransactionModalRecord.expirationDate : lowerRecord.shelfLifeExpiration;
+            }
         }
         lowerRecord.isModified = true;
     }
@@ -10050,8 +10052,10 @@ class ShopFloorExecutionController extends ComponentController {
                     this.domain.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     if (data.itemMaster && data.itemMaster.traceByInventoryItemNumber == 'T') {
+                        this.appliedThroughInventoryItemNumber = true;
                         this.openInventoryItemNumberPrompt();
                     } else {
+                        this.appliedThroughInventoryItemNumber = false;
                         this.applyTraceability(this.currentSelectedTransactionModalRecord);
                         this.transactMaterialModalClickTransactMain();
                     }
