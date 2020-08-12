@@ -3,7 +3,8 @@
         <div class="col-md-12">
             <div class="pull-right flex-box">
                 <div class="active-box">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.queryData.active"></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.queryData.active"></div>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
                 </div>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
@@ -13,13 +14,14 @@
     <div class="row">
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Task_Code', vm)" >{{vm.vari[0].TASK_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}">{{vm.vari[0].TASK_CODE}}</label>
                 <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.domain.queryData.taskCode"
-                    capitalize="true" name="none" autocomplete="off">
+                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].TASK_CODE, 'Task_Code', vm)" >
             </div>
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.taskDesc" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.taskDesc" name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
             </div>
         </div>
     </div>
@@ -27,7 +29,7 @@
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin form-group-checkbox pl128 active-box">
                 <div id="appliesToDmViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDM"></div>&nbsp;<label
-                    ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_DM}}</label>
+                    ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}" ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_DM, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_DM}}</label>
             </div>
         </div>
     </div>
@@ -39,12 +41,14 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="row" id="radioset">
                             <div class="col-md-6 col-sm-6">
-                                <input type="radio" id="radio1" name="radio" ng-model="vm.domain.queryData.exportType"
-                                    value="P"><label for="radio1" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Task_Completion', vm)" >{{vm.vari[0].PRE_APPROVAL}}</label>
+                                <input type="radio" id="radio1" name="radio" ng-model="vm.domain.queryData.exportType" value="P"
+                                ng-focus="vm.helpModaListener(vm.vari[0].PRE_APPROVAL, 'Task_Completion', vm)">
+                                <label for="radio1">{{vm.vari[0].PRE_APPROVAL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="radio" id="radio2" name="radio" ng-model="vm.domain.queryData.exportType"
-                                    value="T"><label for="radio1" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Task_Completion', vm)" >{{vm.vari[0].POST_APPROVAL}}</label>
+                                <input type="radio" id="radio2" name="radio" ng-model="vm.domain.queryData.exportType" value="T"
+                                ng-focus="vm.helpModaListener(vm.vari[0].POST_APPROVAL, 'Task_Completion', vm)">
+                                <label for="radio1">{{vm.vari[0].POST_APPROVAL}}</label>
                             </div>
                         </div>
                     </div>

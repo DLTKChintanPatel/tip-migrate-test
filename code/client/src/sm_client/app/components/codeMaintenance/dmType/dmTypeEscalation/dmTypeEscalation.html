@@ -13,11 +13,11 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User', vm)" >{{vm.vari[0].WE}} <span>*</span></label>
+                                            <label>{{vm.vari[0].WE}} <span>*</span></label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
-                                                <input type="text" validate-number class="form-control" ng-change="vm.domain.setEditedDMType('escNotifyWe', vm.domain.dmType.escNotifyWe);" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escNotifyWe"  />
+                                                <input type="text" validate-number class="form-control" ng-change="vm.domain.setEditedDMType('escNotifyWe', vm.domain.dmType.escNotifyWe);"
+                                                ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.dmType.escNotifyWe" ng-focus="vm.helpModaListener(vm.vari[0].WE, 'Warn_User', vm)" />
                                         </div>
                                     </div>
                                 </div>
@@ -26,11 +26,11 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User', vm)" >{{vm.vari[0].WA_APP}}</label>
+                                            <label>{{vm.vari[0].WA_APP}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                                 <input type="text" validate-number class="form-control" ng-change="vm.domain.setEditedDMType('escNotifyWa', vm.domain.dmType.escNotifyWa);" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escNotifyWa"  />
+                                                ng-model="vm.domain.dmType.escNotifyWa" ng-focus="vm.helpModaListener(vm.vari[0].WA_APP, 'Warn_User', vm)" />
                                         </div>
                                     </div>
                                 </div>
@@ -40,11 +40,11 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User', vm)" >{{vm.vari[0].WR}} <span>*</span></label>
+                                            <label>{{vm.vari[0].WR}} <span>*</span></label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                                 <input type="text" validate-number class="form-control" ng-change="vm.domain.setEditedDMType('escNotifyWr', vm.domain.dmType.escNotifyWr);" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escNotifyWr"  />
+                                                ng-model="vm.domain.dmType.escNotifyWr" ng-focus="vm.helpModaListener(vm.vari[0].WR, 'Warn_User', vm)" />
                                         </div>
                                     </div>
                                 </div>
@@ -53,11 +53,11 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User', vm)" >{{vm.vari[0].REL}}</label>
+                                            <label>{{vm.vari[0].REL}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                                 <input type="text" validate-number class="form-control" ng-change="vm.domain.setEditedDMType('escNotifyRel', vm.domain.dmType.escNotifyRel);" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escNotifyRel"  />
+                                                ng-model="vm.domain.dmType.escNotifyRel" ng-focus="vm.helpModaListener(vm.vari[0].REL, 'Warn_User', vm)"/>
                                         </div>
                                     </div>
                                 </div>
@@ -76,11 +76,11 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation', vm)" >{{vm.vari[0].WE}}  </label>
+                                            <label>{{vm.vari[0].WE}}  </label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                                 <input type="text" validate-number class="form-control" ng-change="vm.domain.setEditedDMType('escOverdueWe', vm.domain.dmType.escOverdueWe);" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escOverdueWe"  />
+                                                ng-model="vm.domain.dmType.escOverdueWe" ng-focus="vm.helpModaListener(vm.vari[0].WE, 'Escalation', vm)" />
                                         </div>
                                     </div>
                                 </div>
@@ -89,11 +89,11 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation', vm)" >{{vm.vari[0].WA_APP}}</label>
+                                            <label>{{vm.vari[0].WA_APP}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                                 <input type="text" validate-number class="form-control" ng-change="vm.domain.setEditedDMType('escOverdueWa', vm.domain.dmType.escOverdueWa);" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escOverdueWa"  />
+                                                ng-model="vm.domain.dmType.escOverdueWa" ng-focus="vm.helpModaListener(vm.vari[0].WA_APP, 'Escalation', vm)" />
                                         </div>
                                     </div>
                                 </div>
@@ -102,11 +102,11 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation', vm)" >{{vm.vari[0].WR}} </label>
+                                            <label>{{vm.vari[0].WR}} </label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                                 <input type="text" validate-number class="form-control" ng-change="vm.domain.setEditedDMType('escOverdueWr', vm.domain.dmType.escOverdueWr);" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escOverdueWr"  />
+                                                ng-model="vm.domain.dmType.escOverdueWr" ng-focus="vm.helpModaListener(vm.vari[0].WR, 'Escalation', vm)" />
                                         </div>
                                     </div>
                                 </div>
@@ -115,11 +115,11 @@
                                 <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows">
                                         <div class="col-md-4 col-sm-6">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation', vm)" >{{vm.vari[0].REL}}</label>
+                                            <label>{{vm.vari[0].REL}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                                 <input type="text" validate-number class="form-control" ng-change="vm.domain.setEditedDMType('escOverdueRel', vm.domain.dmType.escOverdueRel);" ng-disabled="vm.screenIsViewOnly"
-                                                ng-model="vm.domain.dmType.escOverdueRel"  />
+                                                ng-model="vm.domain.dmType.escOverdueRel" ng-focus="vm.helpModaListener(vm.vari[0].REL, 'Escalation', vm)" />
                                         </div>
                                     </div>
                                 </div>
@@ -139,12 +139,13 @@
 
                     <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User_Notifications', vm)" >{{vm.vari[0].REL}}</label>
+                                <label>{{vm.vari[0].REL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="text" validate-number class="form-control"
                                     ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.activateApp == 'F'" ng-model="vm.domain.dmType.escNotifyRelViewNoti"
-                                    ng-change="vm.domain.setEditedDMType('escNotifyRelViewNoti', vm.domain.dmType.escNotifyRelViewNoti);" />
+                                    ng-change="vm.domain.setEditedDMType('escNotifyRelViewNoti', vm.domain.dmType.escNotifyRelViewNoti);"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].REL, 'Warn_User_Notifications', vm)" />
                             </div>
                         </div>
 
@@ -176,12 +177,13 @@
                     <div class="col-md-6 col-sm-12">
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation_Notifications', vm)" >{{vm.vari[0].REL}}</label>
+                                <label>{{vm.vari[0].REL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="text" validate-number class="form-control" min="1"
                                     ng-disabled="vm.screenIsViewOnly || vm.domain.dmType.activateApp == 'F'" ng-model="vm.domain.dmType.escOverdueRelViewNoti"
-                                     ng-change="vm.domain.setEditedDMType('escOverdueRelViewNoti', vm.domain.dmType.escOverdueRelViewNoti);" />
+                                     ng-change="vm.domain.setEditedDMType('escOverdueRelViewNoti', vm.domain.dmType.escOverdueRelViewNoti);"
+                                     ng-focus="vm.helpModaListener(vm.vari[0].REL, 'Escalation_Notifications', vm)" />
                             </div>
                         </div>
                     </div>

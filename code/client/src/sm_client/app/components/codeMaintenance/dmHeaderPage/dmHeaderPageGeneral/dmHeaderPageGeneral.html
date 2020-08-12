@@ -2,26 +2,27 @@
     <div class="row">
         <div class="col-md-3 col-lg-4">
             <div class="form-group">
-                <label class="control-label" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Document_Header_Page', vm)" >{{vm.vari[0].DOCUMENT_HEADER_PAGE}}</label>
+                <label class="control-label">{{vm.vari[0].DOCUMENT_HEADER_PAGE}}</label>
                 <input type="text" maxlength="20" class="form-control uppercase"
                        ng-model="vm.domain.currentSelectedRecord.rptHeader" ng-disabled="!vm.domain.newRecord"
-                       ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off">
+                       ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"
+                       ng-focus="vm.helpModaListener(vm.vari[0].DOCUMENT_HEADER_PAGE, 'Document_Header_Page', vm)" >
             </div>
         </div>
         <div class="col-md-1 col-lg-4">
             <div class="form-group">
-                <label class="control-label" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Report_Setup_Order', vm)" >{{vm.vari[0].REPORT_SETUP_ORDER}}</label>
+                <label class="control-label">{{vm.vari[0].REPORT_SETUP_ORDER}}</label>
                 <input type="text" validate-number class="form-control" ng-model="vm.domain.currentSelectedRecord.rptOrder" ng-disabled="vm.domain.isScreenReadOnly"
                        ng-change="vm.dataModified()" max="9999999999"
-                       onkeypress="if(this.value.length == 10){return false;
-}">
+                       onkeypress="if(this.value.length == 10){return false;}"
+                       ng-focus="vm.helpModaListener(vm.vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', vm)" >
             </div>
         </div>
         <div class="col-md-2 col-lg-3">
             <div class="form-group">
-                <label class="control-label" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <label class="control-label">{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit"
-                       readonly name="none" autocomplete="off">
+                       readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)">
             </div>
         </div>
     </div>
@@ -32,31 +33,31 @@
                 <legend class="scheduler-border">{{vm.vari[0].BLANK_LINES}}</legend>
                 <div class="row">
                     <div class="col-sm-2 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'In_Header', vm)" >{{vm.vari[0].IN_HEADER}}</label>
+                        <label>{{vm.vari[0].IN_HEADER}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" validate-number class="form-control"
                                ng-model="vm.domain.currentSelectedRecord.dfltLinesHeader" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                               max="9" onkeypress="if(this.value.length == 1){return false;
-}">
+                               max="9" onkeypress="if(this.value.length == 1){return false;}"
+                               ng-focus="vm.helpModaListener(vm.vari[0].IN_HEADER, 'In_Header', vm)" >
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'In_Body', vm)" >{{vm.vari[0].IN_BODY}}</label>
+                        <label>{{vm.vari[0].IN_BODY}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" validate-number class="form-control"
                                ng-model="vm.domain.currentSelectedRecord.dfltLinesBody" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                               max="9" onkeypress="if(this.value.length == 1){return false;
-}">
+                               max="9" onkeypress="if(this.value.length == 1){return false;}"
+                               ng-focus="vm.helpModaListener(vm.vari[0].IN_BODY, 'In_Body', vm)" >
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'In_Footer', vm)" >{{vm.vari[0].IN_FOOTER}}</label>
+                        <label>{{vm.vari[0].IN_FOOTER}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" validate-number class="form-control"
                                ng-model="vm.domain.currentSelectedRecord.dfltLinesFooter" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
-                               max="9" onkeypress="if(this.value.length == 1){return false;
-}">
+                               max="9" onkeypress="if(this.value.length == 1){return false;}"
+                               ng-focus="vm.helpModaListener(vm.vari[0].IN_FOOTER, 'In_Footer', vm)">
                     </div>
                 </div>
             </fieldset>
@@ -69,7 +70,7 @@
                 <div class="row">
                     <div class="col-md-2 col-lg-2">
                         <div class="form-group">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Header', vm)" >{{vm.vari[0].SHOW_HEADER}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SHOW_HEADER, 'Show_Header', vm)" >{{vm.vari[0].SHOW_HEADER}}</label>
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                  ng-change="vm.dataModified()"
                                  ng-model="vm.domain.currentSelectedRecord.addPageHeader"></div>
@@ -93,16 +94,16 @@
                 <div class="row">
                     <div class="col-md-4 col-lg-4">
                         <div class="form-group">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Report_Title', vm)" >{{vm.vari[0].SHOW_REPORT_TITLE}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SHOW_REPORT_TITLE, 'Show_Report_Title', vm)" >{{vm.vari[0].SHOW_REPORT_TITLE}}</label>
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                  ng-change="vm.dataModified()"
                                  ng-model="vm.domain.currentSelectedRecord.showReportTitle"></div>
                         </div>
                     </div>
                     <div class="col-md-8 col-lg-8">
-
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Title', vm)" >{{vm.vari[0].TITLE}}</label>
-                        <textarea rows="6" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.reportTitle" ng-change="vm.dataModified()"></textarea>
+                        <label>{{vm.vari[0].TITLE}}</label>
+                        <textarea rows="6" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.reportTitle"
+                        ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].TITLE, 'Title', vm)" ></textarea>
                     </div>
                 </div>
             </fieldset>
