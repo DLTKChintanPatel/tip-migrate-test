@@ -2564,17 +2564,17 @@
                             <div style="display:inline-block; margin-bottom:2px">
                                 <div class="row">
                                     <!--TODO: need to update ng-properties according to prev implementation-->
-                                    <div class="col-md-5" style="margin-top: 20px">
+                                    <div class="col-md-3" style="margin-top: 20px">
                                         <button class="btn" title="New" ng-click="vm.createBatchClicked(vm.domain.selectedGroupManagementWoTabListingRow)" ng-disabled="vm.isBatchRecordEdited || (vm.domain.selectedGroupManagementWoTabListingRow && vm.domain.selectedGroupManagementWoTabListingRow.batchNumber)"
                                         ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                        <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementDataFrmGroupMangement()"    ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                                        <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelChangesFromGroupManagement()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                                     </div>
-                                    <div class="col-md-2">
+                                    <div class="col-md-3">
                                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}" ng-mouseenter="vm.openHelpInfo('Work_Order_Qty', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WO_QUANTITY}}</label>
                                         <input type="text" id="woQty" class="form-control" ng-model="vm.domain.selectedGroupManagementWoTabListingRow.workOrderQty" readonly/>
                                     </div>
-                                    <div class="col-md-2">
+                                    <div class="col-md-3">
                                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].WORKING_QUANTITY}}</label>
                                         <input type="number" id="workingQty" class="form-control" ng-model="vm.currentSelectedBatch.quantity" ng-disabled="vm.disableBatchWorkingQuantity(vm.domain.selectedGroupManagementWoTabListingRow)" ng-change="vm.batchRecordChanged()" />
                                     </div>
