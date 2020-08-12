@@ -1,32 +1,37 @@
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="col-sm-2">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Cost_Work_Type', vm)" >{{vm.vari[0].COST_WORK_TYPE}}</label>
-            <input type="text" maxlength="10" class="form-control" ng-model="vm.record.costWorkType" ng-disabled="!vm.domain.newRecord || vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"/>
+            <label>{{vm.vari[0].COST_WORK_TYPE}}</label>
+            <input type="text" maxlength="10" class="form-control" ng-model="vm.record.costWorkType" ng-disabled="!vm.domain.newRecord || vm.domain.isScreenReadOnly"
+            ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].COST_WORK_TYPE, 'Cost_Work_Type', vm)"/>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" maxlength="40" class="form-control" ng-model="vm.record.costWorkTypeDesc" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" autocomplete="off" name="none"/>
+            <label>{{vm.vari[0].DESCRIPTION}}</label>
+            <input type="text" maxlength="40" class="form-control" ng-model="vm.record.costWorkTypeDesc" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
+            autocomplete="off" name="none" ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"/>
+            <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.record.revisedBy" readonly name="none"/>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+            <input type="text" class="form-control input-sm" ng-model="vm.record.revisedBy" readonly name="none"
+            ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
-            <input type="text" class="form-control input-sm" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"/>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+            <input type="text" class="form-control input-sm" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"
+            ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" />
         </div>
     </div>
 </div>
