@@ -1,4 +1,4 @@
-// LINT_TAG C3A1CDF9C83BDC2CD0B2C60AB4EB7C7B887E77D28AB4629063C1C8BEC346D178
+// LINT_TAG 97BE69694C3EA2601FECE5F1321F56336594E18B5EF0FEA60503C91E5BCD8E03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4684,6 +4684,7 @@ public class ShopFloorService {
                         GWorkOrders workOrderData = workOrderDAO.getActiveWorkOrder(operationStep.getWorkOrder(), buList);
                         if(workOrderData != null) {
                             GItemMaster partDetail = itemDAO.getItemMaster(workOrderData.getPartNumber(), workOrderData.getBusinessUnit());
+                            GItemMasterExt partDetailExt = partDetail != null ? itemDAO.getItemMasterExtByPk(partDetail.getGItemMasterPk()) :  null;
                             OperationStepBatchDTO batchDto = new OperationStepBatchDTO();
                             batchDto.setWorkOrder(workOrderData.getWorkOrder());
                             batchDto.setPartNumber(workOrderData.getPartNumber());
@@ -4691,6 +4692,7 @@ public class ShopFloorService {
                             batchDto.setPlanRevision(workOrderData.getPlanRevision());
                             batchDto.setPartDesc(partDetail != null ? partDetail.getPartDesc() : null);
                             batchDto.setPartRevision(partDetail != null ? partDetail.getPartRevision() : null);
+                            batchDto.setManufacturingPlanRequired(partDetailExt != null ? partDetailExt.getManufacturingPlanRequired() : null);
                             batchDto.setWorkOrderQty(workOrderData.getOrderQty());
                             batchDto.setTemplateRouteNumberUsed(workOrderData.getTemplateRouteNumberUsed());
                             batchDto.setTemplateRouterCodeUsed(workOrderData.getTemplateRouteCodeUsed());
