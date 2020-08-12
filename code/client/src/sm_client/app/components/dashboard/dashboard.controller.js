@@ -1,4 +1,4 @@
-// LINT_TAG D80B021000AECB1DFAE314325C06A0E4FDE4291123D433B4CB53C8DA6E11D932
+// LINT_TAG 8B668A0D4F422C8871B0C54E442D147715A122017DAA8EF4A17348CCA81EA70D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1634,6 +1634,13 @@ class DashboardController extends ComponentController {
     emailCheckboxChanged() {
         this.noEmailCheckBoxValue = (this.emailOnAlertHighCheckBoxValue == 'T' || this.emailOnAlertLowCheckBoxValue == 'T')
             ? 'F' : this.noEmailCheckBoxValue;
+    }
+
+    reRenderChart() {
+        //this.dashboardLayout;
+        for (var i = 0; i < this.dashboardLayout.length; i++) {
+            $("#dashboardChart-" + this.dashboardLayout[i].chartId + "").data("dxChart").refresh();
+        }
     }
 }
 export default DashboardController;
