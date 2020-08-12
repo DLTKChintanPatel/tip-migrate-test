@@ -317,7 +317,7 @@ public class TmCodeMaintService {
                 potentiallyUpdatedTmSetup.setCommentsMtsn(memoService.saveMemoHtml("TM", potentiallyUpdatedTmSetup.getBusinessUnit(), potentiallyUpdatedTmSetup.getCommentsText(), potentiallyUpdatedTmSetup.getCommentsMtsn()));
             }
             potentiallyUpdatedTmSetup.setRevisedBy(userInfo.getLoginId());
-            potentiallyUpdatedTmSetup.setTmsetupSn(potentiallyUpdatedTmSetup.getTmsetupSn() + 1);
+            potentiallyUpdatedTmSetup.setTmsetupSn(tmSetupFromDb.getTmsetupSn() + 1);
             tmCodeMaintDAO.saveTmSetup(potentiallyUpdatedTmSetup);
             response.setTmSetupRecord(potentiallyUpdatedTmSetup);
         }

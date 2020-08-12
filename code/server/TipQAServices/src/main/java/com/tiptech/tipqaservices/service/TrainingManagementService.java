@@ -1246,6 +1246,10 @@ public class TrainingManagementService {
         }else{
             tmPersonnelDTO.setRevision(1);
         }
+
+        if(isNullorEmpty(tmPersonnelDTO.getInstructor())) {
+            tmPersonnelDTO.setInstructor("F");
+        }
         
         TmPersonnel personnel = tmPersonnelDAO.getTmPersonnelToCheckValidation(tmPersonnelDTO.getPersonnelId(), tmPersonnelDTO.getLoginid());
         if(personnel != null && (request.isIsNew() || personnel.getTmPersonnelPk() != tmPersonnelDTO.getTmPersonnelPk())) {
