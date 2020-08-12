@@ -2,7 +2,8 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -11,16 +12,18 @@
     <div class="row">
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Defect_Code', vm)" >{{vm.vari[0].DEFECT_CODE}}</label>
-                <input type="text" maxlength="8" class="form-control uppercase" ng-model="vm.domain.queryData.defectCode" capitalize="true" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].DEFECT_CODE}}</label>
+                <input type="text" maxlength="8" class="form-control uppercase" ng-model="vm.domain.queryData.defectCode" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].DEFECT_CODE, 'Defect_Code', vm)" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.defLongDesc"  autocomplete="off" name="none"/>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.defLongDesc"  autocomplete="off" name="none"
+                ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
             </div>
         </div>
     </div>
@@ -31,7 +34,7 @@
                 <div class="row">
                     <div class="col-md-12"> 
                         <div class="pull-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_SPR}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_SPR, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_SPR}}</label>
                             <div id="appliesToSprChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSpr"></div> 
                         </div>
                     </div>
@@ -39,7 +42,7 @@
                 <div class="row">
                     <div class="col-md-12"> 
                         <div class="pull-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_IP}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_IP, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_IP}}</label>
                             <div id="appliesToIpChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIp"></div> 
                         </div>
                     </div>
@@ -47,7 +50,7 @@
                 <div class="row">
                     <div class="col-md-12"> 
                         <div class="pull-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_CH}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_CH, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_CH}}</label>
                             <div id="appliesToChChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCh"></div>
                         </div>
                     </div>
@@ -60,7 +63,7 @@
                 <div class="row">
                     <div class="col-md-12"> 
                         <div class="pull-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'NC_Specific_GB', vm)" >{{vm.vari[0].APPLIES_TO_NC}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_NC, 'NC_Specific_GB', vm)" >{{vm.vari[0].APPLIES_TO_NC}}</label>
                             <div id="appliesToNcChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNc"></div>
                         </div>
                     </div>
@@ -68,7 +71,7 @@
                 <div class="row">
                     <div class="col-md-12"> 
                         <div class="pull-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'NC_Specific_GB', vm)" >{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_FRACAS, 'NC_Specific_GB', vm)" >{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
                             <div id="appliesToFracasChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToFracas"></div>
                         </div>
                     </div>
@@ -76,7 +79,7 @@
                 <div class="row">
                     <div class="col-md-12"> 
                         <div class="pull-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'NC_Specific_GB', vm)" >{{vm.vari[0].EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS, 'NC_Specific_GB', vm)" >{{vm.vari[0].EXCLUDE_THIS_DEFECT_FROM_CALCULATIONS}}</label>
                             <div id="excludeFromDpmChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.excludeFromDpm"></div>
                         </div>
                     </div>
@@ -93,7 +96,7 @@
                         <div class="row">
                             <div class="col-md-12"> 
                                 <div class="pull-right">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'SN_Specific_GB', vm)" >{{vm.vari[0].APPLIES_TO_SN}}</label>
+                                    <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_SN, 'SN_Specific_GB', vm)" >{{vm.vari[0].APPLIES_TO_SN}}</label>
                                     <div id="appliesToSnChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSn"></div>
                                 </div>
                             </div>
@@ -101,7 +104,7 @@
                         <div class="row">
                             <div class="col-md-12"> 
                                 <div class="pull-right">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'SN_Specific_GB', vm)" >{{vm.vari[0].FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION}}</label>
+                                    <label ng-focus="vm.helpModaListener(vm.vari[0].FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION, 'SN_Specific_GB', vm)" >{{vm.vari[0].FORCE_CREATION_OF_FAILURE_CHAIN_TRANSACTION}}</label>
                                     <div id="forceFailChainChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forceFailChain"></div>
                                 </div>
                             </div>
@@ -109,7 +112,7 @@
                         <div class="row">
                             <div class="col-md-12"> 
                                 <div class="pull-right">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'SN_Specific_GB', vm)" >{{vm.vari[0].FORCE_NC_CREATION}}</label>
+                                    <label ng-focus="vm.helpModaListener(vm.vari[0].FORCE_NC_CREATION, 'SN_Specific_GB', vm)" >{{vm.vari[0].FORCE_NC_CREATION}}</label>
                                     <div id="forceNcCreationChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forceNcCreation"></div>
                                 </div>
                             </div>
@@ -117,7 +120,7 @@
                         <div class="row">
                             <div class="col-md-12"> 
                                 <div class="pull-right">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'SN_Specific_GB', vm)" >{{vm.vari[0].DEFECT_TOWARDS_EXCESSIVE_REWORK}}</label>
+                                    <label ng-focus="vm.helpModaListener(vm.vari[0].DEFECT_TOWARDS_EXCESSIVE_REWORK, 'SN_Specific_GB', vm)" >{{vm.vari[0].DEFECT_TOWARDS_EXCESSIVE_REWORK}}</label>
                                     <div id="useForExcessiveReworkChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.useForExcessiveRework"></div>
                                 </div>
                             </div>
@@ -125,7 +128,7 @@
                         <div class="row">
                             <div class="col-md-12"> 
                                 <div class="pull-right">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'SN_Specific_GB', vm)" >{{vm.vari[0].DEFECT_TOWARDS_EXCESSIVE_DELIDDING}}</label>
+                                    <label ng-focus="vm.helpModaListener(vm.vari[0].DEFECT_TOWARDS_EXCESSIVE_DELIDDING, 'SN_Specific_GB', vm)" >{{vm.vari[0].DEFECT_TOWARDS_EXCESSIVE_DELIDDING}}</label>
                                     <div id="useForExcessiveDeliddingChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.useForExcessiveDelidding"></div>
                                 </div>
                             </div>
@@ -133,7 +136,7 @@
                         <div class="row">
                             <div class="col-md-12"> 
                                 <div class="pull-right">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'SN_Specific_GB', vm)" >{{vm.vari[0].FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS}}</label>
+                                    <label ng-focus="vm.helpModaListener(vm.vari[0].FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS, 'SN_Specific_GB', vm)" >{{vm.vari[0].FORCE_ENTRY_OF_COMPONENT_PARTS_FOR_DEFECTS}}</label>
                                     <div id="forceCompDetailsChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' style="float:right" ng-model="vm.domain.queryData.forceCompDetails"></div>
                                 </div>
                             </div>
@@ -147,7 +150,7 @@
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'SN_Specific_GB', vm)" >{{vm.vari[0].COMPONENT}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].COMPONENT, 'SN_Specific_GB', vm)" >{{vm.vari[0].COMPONENT}}</label>
                                         <div id="componentDefectChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.componentDefect"></div>
                                     </div>
                                 </div>
@@ -155,7 +158,7 @@
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'SN_Specific_GB', vm)" >{{vm.vari[0].ASSEMBLY}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].ASSEMBLY, 'SN_Specific_GB', vm)" >{{vm.vari[0].ASSEMBLY}}</label>
                                         <div id="assemblyChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.assembly"></div>
                                     </div>
                                 </div>
@@ -163,7 +166,7 @@
                             <div class="row">
                                 <div class="col-md-12"> 
                                     <div class="pull-right">
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'SN_Specific_GB', vm)" >{{vm.vari[0].OPERATOR}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].OPERATOR, 'SN_Specific_GB', vm)" >{{vm.vari[0].OPERATOR}}</label>
                                         <div id="operErrorDefectChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.operErrorDefect"></div>
                                     </div>
                                 </div>

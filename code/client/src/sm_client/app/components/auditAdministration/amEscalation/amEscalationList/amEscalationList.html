@@ -2,8 +2,9 @@
     <div id="" class="white-bk">
         <div class="row">
             <div class="col-md-6">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Audit_Type', vm)" >{{vm.vari[0].AUDIT_TYPE}}</label>&nbsp;
-                <input id="desc" type="text" class="form-control" ng-model="vm.domain.auditTypeQuery" name="desc" autocomplete="off">
+                <label >{{vm.vari[0].AUDIT_TYPE}}</label>&nbsp;
+                <input id="desc" type="text" class="form-control" ng-model="vm.domain.auditTypeQuery" name="desc" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].AUDIT_TYPE, 'Audit_Type', vm)">
                 <span ng-click="vm.openAuditTypeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px; margin-top: 6px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 <!-- <button class="btn btn-sm btn-default" style="margin-left: -4px;margin-top: -2px;line-height: 1.3;" ng-click="vm.openAuditTypeFind()">
                     <i class="fa fa-ellipsis-v noMargin"></i>
@@ -19,14 +20,15 @@
         </div>
         <div class="row">
             <div class="col-md-6">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Sequence_Number', vm)" >{{vm.vari[0].SEQUENCE_NUMBER}}</label>&nbsp;
-                <input type="text" validate-number class="form-control" ng-model="vm.domain.sequenceQuery">
+                <label>{{vm.vari[0].SEQUENCE_NUMBER}}</label>&nbsp;
+                <input type="text" validate-number class="form-control" ng-model="vm.domain.sequenceQuery"
+                ng-focus="vm.helpModaListener(vm.vari[0].SEQUENCE_NUMBER, 'Sequence_Number', vm)" >
             </div>
         </div>
         <div class="row">
             <div class="col-md-3">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Next_Escalation', vm)" >{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>&nbsp;
-                <input type="date" class="form-control" ng-model="vm.domain.fromQuery">
+                <label >{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>&nbsp;
+                <input type="date" class="form-control" ng-model="vm.domain.fromQuery" ng-focus="vm.helpModaListener(vm.vari[0].DATE_NEXT_ESCALATION_DUE, 'Date_Next_Escalation', vm)">
             </div>
             <div class="col-md-3">
                 <label>&nbsp;</label>

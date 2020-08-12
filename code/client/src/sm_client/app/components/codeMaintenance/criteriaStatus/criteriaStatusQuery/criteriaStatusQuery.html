@@ -3,14 +3,16 @@
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-sm-12">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Criteria_Status', vm)" >{{vm.vari[0].CRITERIA_STATUS}}</label>
-                    <input type="text" maxlength="6" class="form-control" ng-model="vm.domain.queryData.statusCode" capitalize="true" name="none" autocomplete="off"/>
+                    <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
+                    <input type="text" maxlength="6" class="form-control" ng-model="vm.domain.queryData.statusCode" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].CRITERIA_STATUS, 'Criteria_Status', vm)" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.statusCodeDesc" autocomplete="off" name="none"/>
+                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.statusCodeDesc" autocomplete="off" name="none"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
                 </div>
             </div>
             <div class="row equal-margin">
@@ -30,7 +32,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-8">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_MODULE}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_MODULE, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_MODULE}}</label>
                             </div>
                             <div class="col-sm-1">
                                 <div id="queryTabCheckBox1" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToAmValue" class="dx-check-box-font-fix"></div>
@@ -47,7 +49,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-8">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Is_Operation_Complete', vm)" >{{vm.vari[0].IS_OPERATION_COMPLETE}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].IS_OPERATION_COMPLETE, 'Is_Operation_Complete', vm)" >{{vm.vari[0].IS_OPERATION_COMPLETE}}</label>
                             </div>
                             <div class="col-sm-1">
                                 <div id="queryTabCheckBox5" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.amCompleteValue" class="dx-check-box-font-fix"></div>
@@ -64,7 +66,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-8">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Exclude_Associated_Criteria', vm)" >{{vm.vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED, 'Exclude_Associated_Criteria', vm)" >{{vm.vari[0].EXCLUDE_ASSOCIATED_CRITERIA_ON_PROCESS_REPORTS_WHEN_USED}}</label>
                             </div>
                             <div class="col-sm-1">
                                 <div id="queryTabCheckBox9" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.excludeCriteriaReportsAmValue" class="dx-check-box-font-fix"></div>
@@ -81,7 +83,7 @@
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-8">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Suppress_Req_Crit_Measurements', vm)" >{{vm.vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED, 'Suppress_Req_Crit_Measurements', vm)" >{{vm.vari[0].SUPPRESS_REQUIRED_CRITERIA_MEASUREMENTS_WHEN_USED}}</label>
                             </div>
                             <div class="col-sm-offset-2 col-sm-1">
                                 <div id="queryTabCheckBox13" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.suppressCriteriaMeasureIpValue" class="dx-check-box-font-fix"></div>

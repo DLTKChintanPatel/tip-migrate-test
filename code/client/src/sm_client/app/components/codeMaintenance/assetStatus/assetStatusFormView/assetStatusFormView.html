@@ -11,16 +11,18 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.statusDesc" ng-change="vm.domain.recordIsEdited()" id="statusDesc"  autocomplete="off" name="statusDesc"/>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.statusDesc" ng-change="vm.domain.recordIsEdited()" id="statusDesc"  autocomplete="off" name="statusDesc"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" >
                 </div>
             </div>
         </div>
@@ -38,7 +40,11 @@
                             <!-- <div id="preventTransChkOut" ng-change="vm.domain.recordIsEdited()" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.preventTransChkOut"></div>&nbsp;
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}">{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label> -->
 
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Prevent_Transaction_Checkout', vm)" ><input type="checkbox" ng-model="vm.record.preventTransChkOut" id="preventTransChkOut" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label>
+                                <label>
+                                    <input type="checkbox" ng-model="vm.record.preventTransChkOut" id="preventTransChkOut" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].PREVENT_TRANSACTION_CHECKOUT, 'Prevent_Transaction_Checkout', vm)" >
+                                    {{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}
+                                </label>
                         </div>
                         <div class="row equal-margin form-group-checkbox">
                             <label><input type="checkbox" ng-model="vm.record.preventCalib" id="preventCalib" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].PREVENT_CALIBRATION}}</label>
@@ -56,16 +62,28 @@
                             <div class="equal-margin form-group-checkbox pl10">
                                 <!-- <div id="recalcCalDueChkOutEmp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueChkOutEmp"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}">{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label> -->
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Recalculate_CalDueDate', vm)" ><input type="checkbox" ng-model="vm.record.recalcCalDueChkOutEmp" id="recalcCalDueChkOutEmp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label>
+                                <label>
+                                    <input type="checkbox" ng-model="vm.record.recalcCalDueChkOutEmp" id="recalcCalDueChkOutEmp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS, 'Recalculate_CalDueDate', vm)" >
+                                    {{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}
+                                </label>
                             </div>
                             <div class="equal-margin form-group-checkbox pl10">
                                 <!-- <div id="recalcCalDueChkOutSup" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueChkOutSup"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}">{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>                               -->
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Recalculate_CalDueDate', vm)" ><input type="checkbox" ng-model="vm.record.recalcCalDueChkOutSup" id="recalcCalDueChkOutSup" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>
+                                <label>
+                                    <input type="checkbox" ng-model="vm.record.recalcCalDueChkOutSup" id="recalcCalDueChkOutSup" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS, 'Recalculate_CalDueDate', vm)" >
+                                    {{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}
+                                </label>
                             </div>
                             <div class="equal-margin form-group-checkbox pl10">
                                     <!-- <div id="recalcCalDueTransOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueTransOut"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANS_OUT_TRANSACTION}}">{{vm.vari[0].TRANS_OUT_TRANSACTION}}</label> -->
-                                     <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Recalculate_CalDueDate', vm)" ><input type="checkbox" ng-model="vm.record.recalcCalDueTransOut" id="recalcCalDueTransOut" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].TRANS_OUT_TRANSACTION}}</label>
+                                     <label>
+                                         <input type="checkbox" ng-model="vm.record.recalcCalDueTransOut" id="recalcCalDueTransOut" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
+                                         ng-focus="vm.helpModaListener(vm.vari[0].TRANS_OUT_TRANSACTION, 'Recalculate_CalDueDate', vm)" >
+                                         {{vm.vari[0].TRANS_OUT_TRANSACTION}}
+                                    </label>
                                 
                             </div>
                         </div>
@@ -78,7 +96,11 @@
                 <div class="equal-margin form-group-checkbox pl10">
                         <!-- <div id="preventToolsFromReport" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.preventToolsFromReport"  ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}">{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}</label> -->
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Filter_Tools_with', vm)" ><input type="checkbox" ng-model="vm.record.preventToolsFromReport" id="preventToolsFromReport" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}</label>
+                        <label>
+                            <input type="checkbox" ng-model="vm.record.preventToolsFromReport" id="preventToolsFromReport" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
+                            ng-focus="vm.helpModaListener(vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS, 'Filter_Tools_with', vm)" >
+                            {{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}
+                        }</label>
                   
                 </div>
             </div>
@@ -86,14 +108,16 @@
         <div class="row">
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                    <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
                 </div>
             </div>
         </div>

@@ -2,7 +2,7 @@
     <div class="margin-btn-rows">
         <div class="row">
             <div class="col-sm-12">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{ vm.vari[0].COMMENTS }}</label>
+                <label>{{ vm.vari[0].COMMENTS }}</label>
                 <div id="commentsMemo" dx-html-editor="vm.getEditorConfig()"></div>
             </div>
         </div>
@@ -11,7 +11,8 @@
                 <attachmentbar class="dropdown" 
                     settings="vm.commentsAttachSettings" 
                     save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)" 
-                    ng-disabled="vm.isScreenReadOnly">
+                    ng-disabled="vm.isScreenReadOnly"
+                    ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', vm)" >
                 </attachmentbar>
             </div>
         </div>

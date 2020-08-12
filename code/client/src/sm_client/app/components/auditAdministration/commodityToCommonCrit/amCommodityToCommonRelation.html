@@ -6,13 +6,15 @@
     </div>
     <div class="row white-bk" style="margin:0">
         <div class="col-sm-2 col-xs-1">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Commodity_Code', vm)" >Commodity Code</label>
+            <label>Commodity Code</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" id="commodityCode" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commRefNum" readonly name="commodityCode" name="commodityCode" autocomplete="off">
+            <input type="text" id="commodityCode" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commRefNum" readonly name="commodityCode" name="commodityCode"
+            autocomplete="off" ng-focus="vm.helpModaListener('Commodity Code', 'Commodity_Code', vm)" >
         </div>
         <div class="col-sm-2">
-            <input type="text" id="commCodeDesc" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commCodeDesc" readonly name="commCodeDesc" name="commCodeDesc" autocomplete="off">
+            <input type="text" id="commCodeDesc" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commCodeDesc" readonly name="commCodeDesc" name="commCodeDesc"
+            autocomplete="off" ng-focus="vm.helpModaListener('Commodity Code', 'Commodity_Code', vm)" >
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>

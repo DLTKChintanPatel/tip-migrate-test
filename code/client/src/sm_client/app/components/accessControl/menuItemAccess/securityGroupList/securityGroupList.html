@@ -37,15 +37,19 @@
             </div>
             <div class="modal-body">
                 <div class="col-sm-12">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Copy_Wizard_Button', vm)" >{{vm.vari[0].COPY_FROM}}</label>
-                    <select class="form-control" ng-model="vm.copySource" ng-options="secGroup.securityGroup for secGroup in vm.domain.securityGroupGridData"></select>
+                    <label>{{vm.vari[0].COPY_FROM}}</label>
+                    <select class="form-control" ng-model="vm.copySource" ng-options="secGroup.securityGroup for secGroup in vm.domain.securityGroupGridData"
+                    ng-focus="vm.helpModaListener(vm.vari[0].COPY_FROM, 'Copy_Wizard_Button', vm)" >
+                </select>
                 </div>
                 <div class="col-sm-12">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Copy_Wizard_Button', vm)" >{{vm.vari[0].COPY_TO}}</label>
-                    <select class="form-control" ng-model="vm.copyTarget" ng-options="secGroup.securityGroup for secGroup in vm.domain.securityGroupGridData" ng-change="vm.copyWizardCheck()"></select>
+                    <label>{{vm.vari[0].COPY_TO}}</label>
+                    <select class="form-control" ng-model="vm.copyTarget" ng-options="secGroup.securityGroup for secGroup in vm.domain.securityGroupGridData"
+                    ng-change="vm.copyWizardCheck()" ng-focus="vm.helpModaListener(vm.vari[0].COPY_TO, 'Copy_Wizard_Button', vm)" >
+                </select>
                 </div>
                 <div class="col-sm-12">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Copy_Wizard_Button', vm)" >{{vm.vari[0].COPY_WIZARD_DIALOG_TEXT}}</label>
+                    <label ng-focus="vm.helpModaListener(vm.vari[0].COPY_WIZARD_DIALOG_TEXT, 'Copy_Wizard_Button', vm)" >{{vm.vari[0].COPY_WIZARD_DIALOG_TEXT}}</label>
                 </div>
             </div>
             <div class="modal-footer">

@@ -4,8 +4,9 @@
             <div class="col-lg-8 col-md-12">
                 <div class="equal-margin-forms">
                     <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].AUDIT_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Audit_Type', vm)" >{{vm.vari[0].AUDIT_TYPE}}</label>&nbsp;
-                    <input type="text" ng-disabled="true" ng-model="vm.domain.currentEscRecord.auditType" name="none" autocomplete="off">
+                        ng-attr-title="{{vm.vari[0].AUDIT_TYPE}}"></label>{{vm.vari[0].AUDIT_TYPE}}</label>&nbsp;
+                    <input type="text" ng-disabled="true" ng-model="vm.domain.currentEscRecord.auditType" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].AUDIT_TYPE, 'Audit_Type', vm)" >
                 </div>
             </div>
         </div>
@@ -13,18 +14,19 @@
             <div class="col-lg-8 col-md-12">
                 <div class="equal-margin-forms">
                     <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Sequence_Number', vm)" >{{vm.vari[0].SEQUENCE_NUMBER}}</label>&nbsp;
+                        ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>&nbsp;
                     <input type="text" validate-number ng-change="vm.domain.markChanged();" ng-disabled="vm.domain.readOnly"
-                           ng-model="vm.domain.currentEscRecord.amsn">
+                           ng-model="vm.domain.currentEscRecord.amsn"  ng-focus="vm.helpModaListener(vm.vari[0].SEQUENCE_NUMBER, 'Sequence_Number', vm)" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-lg-8 col-md-12">
                 <div class="equal-margin-forms">
-                    <label ng-attr-title="{{vm.vari[0].AUDIT_STATUS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Audit_Status', vm)" >{{vm.vari[0].AUDIT_STATUS}}</label>&nbsp;
+                    <label ng-attr-title="{{vm.vari[0].AUDIT_STATUS}}">{{vm.vari[0].AUDIT_STATUS}}</label>&nbsp;
                     <input type="text" ng-change="vm.domain.markChanged();" ng-disabled="vm.domain.readOnly"
-                           ng-model="vm.domain.currentEscRecord.auditStatus" name="none" autocomplete="off">
+                           ng-model="vm.domain.currentEscRecord.auditStatus" name="none" autocomplete="off"
+                           ng-focus="vm.helpModaListener(vm.vari[0].AUDIT_STATUS, 'Audit_Status', vm)" >
                 </div>
             </div>
         </div>
@@ -32,18 +34,20 @@
             <div class="col-lg-8 col-md-12">
                 <div class="equal-margin-forms">
                     <label class="wrap-lablel" style="float:left;margin-right:8px;"
-                        ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Next_Escalation', vm)" >{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>&nbsp;
+                        ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}">{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>&nbsp;
                     <input type="date" class="form-control input-sm" ng-disabled="vm.domain.readOnly" ng-change="vm.domain.markChanged();"
-                        ng-model="vm.domain.currentEscRecord.nextEscDate" style="width: 200px;float:left;">
+                        ng-model="vm.domain.currentEscRecord.nextEscDate" style="width: 200px;float:left;"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', vm)" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-lg-8 col-md-12">
                 <div class="equal-margin-forms">
-                    <label ng-attr-title="{{vm.vari[0].LAST_ESC_ID}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Last_Escalation_ID', vm)" >{{vm.vari[0].LAST_ESC_ID}}</label>&nbsp;
+                    <label ng-attr-title="{{vm.vari[0].LAST_ESC_ID}}">{{vm.vari[0].LAST_ESC_ID}}</label>&nbsp;
                     <input type="text" class="lowercase" ng-disabled="vm.domain.readOnly" ng-change="vm.domain.markChanged();" maxlength="8"
-                        ng-model="vm.domain.currentEscRecord.lastEscLoginid" name="none" autocomplete="off">
+                        ng-model="vm.domain.currentEscRecord.lastEscLoginid" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].LAST_ESC_ID, 'Last_Escalation_ID', vm)" >>
                     <button ng-click="vm.openLoginFindForm()" ng-disabled="vm.domain.readOnly"  style="margin-left: -4px;margin-top: -2px;line-height: 1.25;"
                             class="btn btn-sm btn-default">
                         <i class="fa fa-ellipsis-v"></i>

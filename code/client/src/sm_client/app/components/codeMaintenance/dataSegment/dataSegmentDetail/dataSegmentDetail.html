@@ -2,8 +2,9 @@
     <div class="row">   
         <div class="col-md-5 col-sm-5">
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-model="vm.segmentRecord.dateModified" readonly name="none" autocomplete="off">    
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" ng-model="vm.segmentRecord.dateModified" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)">    
             </div>
             <div>
                 <div class="equal-margin">
@@ -49,8 +50,9 @@
                     </div>
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
-                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DURATION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Duration', vm)" >{{vm.vari[0].DURATION}}</label><span class="required">*</span>
-                    <input type="text" validate-number class="form-control" ng-model="vm.segmentRecord.duration" ng-disabled="vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();">    
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DURATION}}">{{vm.vari[0].DURATION}}</label><span class="required">*</span>
+                    <input type="text" validate-number class="form-control" ng-model="vm.segmentRecord.duration" ng-disabled="vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewElement();"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DURATION, 'Duration', vm)" >    
                 </div>
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'timeControlled'">
                     <label>{{vm.vari[0].MINIMUM_DURATION}}</label>
@@ -73,42 +75,42 @@
                     <div class="row">
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToAM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToAM"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >AM</label>
+                            <label ng-focus="vm.helpModaListener('AM', 'Applies_to', vm)" >AM</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToCA" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToCA"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >CA</label>
+                            <label ng-focus="vm.helpModaListener('CA', 'Applies_to', vm)" >CA</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToCH" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToCH"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >CH</label>
+                            <label ng-focus="vm.helpModaListener('CH', 'Applies_to', vm)" >CH</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToDM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToDM"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >DM</label>
+                            <label ng-focus="vm.helpModaListener('DM', 'Applies_to', vm)" >DM</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToGT" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToGT"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >GT</label>
+                            <label ng-focus="vm.helpModaListener('GT', 'Applies_to', vm)" >GT</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToIP" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToIP"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >IP</label>
+                            <label ng-focus="vm.helpModaListener('IP', 'Applies_to', vm)" >IP</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToNC" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToNC"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >NC</label>
+                            <label ng-focus="vm.helpModaListener('NC', 'Applies_to', vm)" >NC</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
                             <div id="appliesToRI" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToRI"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >RI</label>
+                            <label ng-focus="vm.helpModaListener('RI', 'Applies_to', vm)" >RI</label>
                         </div>
                     </div>
                     <hr style="background: #ddd; height: 1.5px; margin: 5px 0;">
                     <div class="row">
                         <div class="col-sm-4 col-md-4">
                             <div id="appliesToOperation" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isNotAppliesToOperation() || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToOperation"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >Operation</label>
+                            <label ng-focus="vm.helpModaListener('Operation', 'Applies_to', vm)" >Operation</label>
                         </div>
                     </div>
                 </fieldset>
@@ -116,16 +118,18 @@
         </div>
         <div class="col-md-4 col-sm-4">  
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.segmentRecord.whoModified" readonly name="none" autocomplete="off">    
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" ng-model="vm.segmentRecord.whoModified" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >    
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
                 <div class="row">
                     <div class="col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.segmentRecord.revision" readonly>    
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}">{{vm.vari[0].REVISION}}</label>
+                        <input type="text" validate-number class="form-control" ng-model="vm.segmentRecord.revision" readonly
+                        ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)" >    
                     </div>
                     <div class="col-md-6" style="padding-top: 20px">
                         <button class="btn btn-md btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-disabled="!vm.segmentRecord.guiElementsPk || vm.segmentRecord.guiElementsPk==0" ng-click="vm.openAuditTrailModal()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
@@ -196,8 +200,9 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ASSET_FAMILY_SELECT}}">{{vm.vari[0].ASSET_FAMILY_SELECT}}</legend>
                     <div class="col-sm-4">
-                        <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetNumber" ng-disabled="vm.domain.viewOnly" ng-change="vm.assetInputTypeChanged()"/>
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Asset_Number', vm)" >{{vm.vari[0].ASSET_NUMBER}}</label>
+                        <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetNumber" ng-disabled="vm.domain.viewOnly" ng-change="vm.assetInputTypeChanged()"
+                        ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)" />
+                        <label>{{vm.vari[0].ASSET_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4">
                         <input type="radio" ng-model="vm.segmentRecord.assetInputType" value="assetFamily" ng-disabled="vm.domain.viewOnly" ng-change="vm.assetInputTypeChanged()"/>
@@ -400,38 +405,44 @@
             <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
                 <div class="col-sm-6">
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
-                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].MINIMUM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Minimum_Measurement', vm)" >{{vm.vari[0].MINIMUM}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
-                        <input type="text" validate-number class="form-control" id="spcMinimum" ng-model="vm.segmentRecord.minimum" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();">
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
+                        <input type="text" validate-number class="form-control" id="spcMinimum" ng-model="vm.segmentRecord.minimum" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();"
+                        ng-focus="vm.helpModaListener(vm.vari[0].MINIMUM, 'Minimum_Measurement', vm)" >
                     </div>
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
-                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].TARGET_}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Target', vm)" >{{vm.vari[0].TARGET_}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
-                        <input type="text" validate-number class="form-control" id="spcTarget" ng-model="vm.segmentRecord.target" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();">
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].TARGET_}}">{{vm.vari[0].TARGET_}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
+                        <input type="text" validate-number class="form-control" id="spcTarget" ng-model="vm.segmentRecord.target" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();"
+                        ng-focus="vm.helpModaListener(vm.vari[0].TARGET_, 'Target', vm)" >
                     </div>
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
-                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].MINIMUM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Maximum_Measurement', vm)" >{{vm.vari[0].MAXIMUM}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
-                        <input type="text" validate-number class="form-control" id="spcMaximum" ng-model="vm.segmentRecord.maximum" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();">
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MAXIMUM}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
+                        <input type="text" validate-number class="form-control" id="spcMaximum" ng-model="vm.segmentRecord.maximum" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();"
+                        ng-focus="vm.helpModaListener(vm.vari[0].MAXIMUM, 'Maximum_Measurement', vm)" >
                     </div>
                 </div>
                 <div class="col-sm-6">
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
-                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Unit_of_Measure', vm)" >{{vm.vari[0].UNIT_OF_MEASURE}}</label>
-                        <input type="text" maxlength="4" class="form-control" id="spcUnits2" ng-model="vm.segmentRecord.units2" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();" name="spcUnits2" autocomplete="off">
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].UNIT_OF_MEASURE}}">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
+                        <input type="text" maxlength="4" class="form-control" id="spcUnits2" ng-model="vm.segmentRecord.units2" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();" name="spcUnits2" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', vm)" >
                     </div>
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
-                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].SAMPLE_METHOD}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Sample_Method', vm)" >{{vm.vari[0].SAMPLE_METHOD}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].SAMPLE_METHOD}}">{{vm.vari[0].SAMPLE_METHOD}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
                         <div class="row no-gutters">
                             <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
                                 <select ng-model="vm.segmentRecord.method" ng-disabled="vm.isScreenReadOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent(); vm.methodChanged();"
-                                    class="form-control" ng-options="method for method in vm.methods"></select>
+                                    class="form-control" ng-options="method for method in vm.methods" ng-focus="vm.helpModaListener(vm.vari[0].SAMPLE_METHOD, 'Sample_Method', vm)" ></select>
                             </div>
                             <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                                <input type="text" class="form-control" ng-model="vm.methodDesc" ng-disabled="true"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control" ng-model="vm.methodDesc" ng-disabled="true"  name="none" autocomplete="off"
+                                ng-focus="vm.helpModaListener(vm.vari[0].SAMPLE_METHOD, 'Sample_Method', vm)" />
                             </div>
                         </div>
                      </div>
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
-                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].SAMPLE_SIZE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Sample_Size', vm)" >{{vm.vari[0].SAMPLE_SIZE}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
-                        <input type="text" validate-number step="1" min="0"class="form-control" id="spcSampleSize" ng-model="vm.segmentRecord.sampleSize" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();">
+                        <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].SAMPLE_SIZE}}">{{vm.vari[0].SAMPLE_SIZE}}<span class="required" ng-hide="vm.screenIsViewOnly">*</span></label>
+                        <input type="text" validate-number step="1" min="0"class="form-control" id="spcSampleSize" ng-model="vm.segmentRecord.sampleSize" ng-disabled="vm.screenIsViewOnly || vm.domain.viewOnly" ng-change="vm.dataModified(); vm.updatePreviewEvent();"
+                        ng-focus="vm.helpModaListener(vm.vari[0].SAMPLE_SIZE, 'Sample_Size', vm)">
                     </div>
                     <div class="equal-margin" ng-show="vm.selectedElementType.id == 'spcDataEntry'">
                         <label class="wrap-lable1" style="width:170px;" ng-attr-title="{{vm.vari[0].CRITERIA_CODE_SEQUENCE}}">{{vm.vari[0].CRITERIA_CODE_SEQUENCE}}</label>

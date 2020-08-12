@@ -38,26 +38,28 @@
             <div class="row">
                 <div class="col-md-7 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTITUTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Institution', vm)" >{{vm.vari[0].INSTITUTION}}</label>
-                        <input type="text" maxlength="40" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.institution" name="none" autocomplete="off">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSTITUTION}}">{{vm.vari[0].INSTITUTION}}</label>
+                        <input type="text" maxlength="40" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.institution"
+                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].INSTITUTION, 'Institution', vm)">
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-8 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NAME_2}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Customer_Name', vm)" >{{vm.vari[0].CUSTOMER_NAME_2}}</label>
-                        <input type="text" maxlength="80" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.customerName2" name="none" autocomplete="off">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NAME_2}}">{{vm.vari[0].CUSTOMER_NAME_2}}</label>
+                        <input type="text" maxlength="80" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.customerName2"
+                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER_NAME_2, 'Customer_Name', vm)" >
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-10 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADDRESS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Address', vm)" >{{vm.vari[0].ADDRESS}}</label><span
-                            class="required">*</span>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADDRESS}}">{{vm.vari[0].ADDRESS}}</label>
+                        <span class="required">*</span>
                         <input type="text" maxlength="240" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.address1"
-                            required name="none" autocomplete="off">
+                            required name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ADDRESS, 'Address', vm)" >
                     </div>
                 </div>
             </div>
@@ -101,20 +103,23 @@
                     <div class="row">
                         <div class="col-md-5 col-sm-12">
                             <div class="equal-margin">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CITY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'City', vm)" >{{vm.vari[0].CITY}}</label>
-                                <input type="text" maxlength="60" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.city" name="none" autocomplete="off">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CITY}}">{{vm.vari[0].CITY}}</label>
+                                <input type="text" maxlength="60" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.city" name="none"
+                                autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CITY, 'City', vm)" >
                             </div>
                         </div>
                         <div class="col-md-3 col-sm-12">
                             <div class="equal-margin">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'State', vm)" >{{vm.vari[0].STATE}}</label>
-                                <input type="text" maxlength="60" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.state" name="none" autocomplete="off" capitalize="true">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATE}}">{{vm.vari[0].STATE}}</label>
+                                <input type="text" maxlength="60" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.state" name="none"
+                                autocomplete="off" capitalize="true" ng-focus="vm.helpModaListener(vm.vari[0].STATE, 'State', vm)" >
                             </div>
                         </div>
                         <div class="col-md-4 col-sm-12">
                             <div class="equal-margin">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ZIP_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Zip', vm)" >{{vm.vari[0].ZIP_CODE}}</label>
-                                <input type="text" maxlength="60" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.postalCode" name="none" autocomplete="off">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ZIP_CODE}}">{{vm.vari[0].ZIP_CODE}}</label>
+                                <input type="text" maxlength="60" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.postalCode"
+                                name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ZIP_CODE, 'Zip', vm)" >
                             </div>
                         </div>
                     </div>
@@ -125,16 +130,18 @@
                     <div class="row">
                         <div class="col-md-5 col-sm-12">
                             <div class="equal-margin">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'County', vm)" >{{vm.vari[0].COUNTY}}</label>
-                                <input type="text" maxlength="60" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.county" name="none" autocomplete="off">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTY}}">{{vm.vari[0].COUNTY}}</label>
+                                <input type="text" maxlength="60" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.county"
+                                name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].COUNTY, 'County', vm)" >
                             </div>
                         </div>
                         <div class="col-md-2 col-sm-12">
                         </div>
                         <div class="col-md-5 col-sm-12">
                             <div class="equal-margin">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROVINCE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Province', vm)" >{{vm.vari[0].PROVINCE}}</label>
-                                <input type="text" maxlength="60" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.province" name="none" autocomplete="off">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROVINCE}}">{{vm.vari[0].PROVINCE}}</label>
+                                <input type="text" maxlength="60" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.province"
+                                name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PROVINCE, 'Province', vm)" >
                             </div>
                         </div>
                     </div>
@@ -143,51 +150,55 @@
             <div class="row">
                 <div class="col-md-5 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTRY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Country', vm)" >{{vm.vari[0].COUNTRY}}</label><span
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTRY}}">{{vm.vari[0].COUNTRY}}</label><span
                             class="required">*</span>
                         <input type="text" maxlength="60" class="form-control " ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.country"
-                            required name="none" autocomplete="off">
+                            required name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].COUNTRY, 'Country', vm)" >
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PHONE_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Phone', vm)" >{{vm.vari[0].PHONE_NUMBER}}</label>
-                        <input type="text" maxlength="25" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.phoneNumber" name="none" autocomplete="off">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PHONE_NUMBER}}">{{vm.vari[0].PHONE_NUMBER}}</label>
+                        <input type="text" maxlength="25" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.phoneNumber"
+                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PHONE_NUMBER, 'Phone', vm)" >
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FAX_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Fax', vm)" >{{vm.vari[0].FAX_NUMBER}}</label>
-                        <input type="text" maxlength="25" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.faxNumber" name="none" autocomplete="off">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FAX_NUMBER}}">{{vm.vari[0].FAX_NUMBER}}</label>
+                        <input type="text" maxlength="25" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.faxNumber" name="none"
+                        autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].FAX_NUMBER, 'Fax', vm)" >
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-8 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EMAIL}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Email_Address', vm)" >{{vm.vari[0].EMAIL}}</label>
-                        <input type="text" maxlength="240" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.emailAddress" name="none" autocomplete="off">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EMAIL}}">{{vm.vari[0].EMAIL}}</label>
+                        <input type="text" maxlength="240" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.emailAddress"
+                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].EMAIL, 'Email_Address', vm)" >
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_ADDRESS_ID}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Host_Address_ID', vm)" >{{vm.vari[0].HOST_ADDRESS_ID}}</label>
-                        <input type="text" maxlength="20" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.hostAddressId" name="none" autocomplete="off">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_ADDRESS_ID}}">{{vm.vari[0].HOST_ADDRESS_ID}}</label>
+                        <input type="text" maxlength="20" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.hostAddressId" name="none"
+                        autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].HOST_ADDRESS_ID, 'Host_Address_ID', vm)" >
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].USE_FOR_COMPLAINT_REPORT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_for_CH', vm)" >{{vm.vari[0].USE_FOR_COMPLAINT_REPORT}}</label>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].USE_FOR_COMPLAINT_REPORT}}">{{vm.vari[0].USE_FOR_COMPLAINT_REPORT}}</label>
                         <input type="checkbox" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.useForComplaintReport"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenViewOnly">
+                            ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenViewOnly" ng-focus="vm.helpModaListener(vm.vari[0].USE_FOR_COMPLAINT_REPORT, 'Use_for_CH', vm)">
                     </div>
                 </div>
             </div>

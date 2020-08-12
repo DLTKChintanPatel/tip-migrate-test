@@ -3,14 +3,16 @@
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-sm-4">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Cost_Work_Type', vm)" >{{vm.vari[0].COST_WORK_TYPE}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.costWorkType" capitalize="true" name="none" autocomplete="off"/>
+                    <label>{{vm.vari[0].COST_WORK_TYPE}}</label>
+                    <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.costWorkType" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].COST_WORK_TYPE, 'Cost_Work_Type', vm)" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.costWorkTypeDesc" autocomplete="off" name="none"/>
+                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.costWorkTypeDesc" autocomplete="off" name="none"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
                 </div>
             </div>
         </div>
