@@ -36,11 +36,11 @@
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_OPTION}}">{{vm.vari[0].REPORT_OPTION}}</legend>
                 <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.reportOption" value="report" type="radio" name="group-type">
+                    <input ng-model="vm.reportOption" value="report" type="radio" name="report-type">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].VIEW_REPORT}}">{{vm.vari[0].VIEW_REPORT}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.reportOption" value="chart" type="radio" name="group-type">
+                    <input ng-model="vm.reportOption" value="chart" type="radio" name="report-type">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].VIEW_CHART}}">{{vm.vari[0].VIEW_CHART}}</label>
                 </div>
                 
@@ -60,7 +60,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.groupBy" value="contact" type="radio" name="group-type">
+                    <input ng-model="vm.groupBy" value="contract" type="radio" name="group-type">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTACT}}">{{vm.vari[0].CONTACT}}</label>
                 </div>
                 <div class="col-md-6 col-sm-12">
@@ -86,10 +86,6 @@
                 <div class="col-md-6 col-sm-12">
                     <input ng-model="vm.groupBy" value="customer" type="radio" name="group-type">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                </div>
-                <div class="col-md-6 col-sm-12">
-                    <input ng-model="vm.groupBy" value="defectLocation" type="radio" name="group-type">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION}}</label>
                 </div>
             </fieldset>
         </div>

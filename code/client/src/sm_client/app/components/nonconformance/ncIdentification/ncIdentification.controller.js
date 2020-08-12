@@ -1,4 +1,4 @@
-// LINT_TAG FD8440E1579FA710A9BD0CC0FC074FC82761E19CFE9C927C3473C4FE0191B07D
+// LINT_TAG DF91482B912FFCEF185008DCBAA8288E1701453DB334EA3291EFA056D6C79DD2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2189,11 +2189,12 @@ class NcIdentificationController extends NonconformanceController {
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 this.setAccess();
                 this.enableDisableFields();
-                // TWJ-576
-                for (let i = 0; i < this.criticalView.length; i++) {
-                    if (this.criticalView[i].id == "dueDate") {
-                        this.criticalView[i].isReadOnly = this.isDueDateReadOnly();
-                        break;
+                if (!this.isFromNcUIConfig) {
+                    if (this.ncType.lockCustomerNumber != 'T') {
+                        this.lookUpUIElementById['customerNumber'].isReadOnly = this.isCustomerReadOnly();
+                    }
+                    if (this.ncType.lockDueDate != 'T') {
+                        this.lookUpUIElementById['dueDate'].isReadOnly = this.isDueDateReadOnly();
                     }
                 }
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
@@ -3430,7 +3431,7 @@ class NcIdentificationController extends NonconformanceController {
             "displayLabelID":          "CUSTOMER",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              true,
+            "isReadOnly":              this.isCustomerReadOnly(),
             "dataSourceName":          "ncRecord",
             "bindValue":               "customerNumber",
             "ngClickEventName":        "openCustomerFindForm",
@@ -6994,6 +6995,15 @@ class NcIdentificationController extends NonconformanceController {
             } else {
                 return false;
             }
+        } else {
+            return true;
+        }
+    }
+
+    isCustomerReadOnly() {
+        if (this.ncRecord && this.ncType) {
+            let notAllowed = [ 'WA', 'WCL', 'CLS', 'VD' ];
+            return (!notAllowed.includes(this.ncRecord.ncStatus) && this.ncPwAdmin.alwEditWoRev == 'T' && this.ncType.editCustomerWoReverse == 'T') ? false : true;
         } else {
             return true;
         }

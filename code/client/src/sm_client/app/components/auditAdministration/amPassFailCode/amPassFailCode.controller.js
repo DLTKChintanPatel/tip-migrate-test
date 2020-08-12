@@ -1,4 +1,4 @@
-// LINT_TAG BFC64861EB154325B85D51FBF0856B877758AE64D5478500DC03EEF1AC6303
+// LINT_TAG 29E2393ED9C3BC79149D7047D674FE80235346E1D90DD44EB335BB2FE10DE10A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -76,25 +76,25 @@ class AmPassFailCodeController extends ComponentController {
     }
 
     firstRecord() {
-        if (this.domain.amPfListGridData && this.domain.amPfListGridData.length) {
+        if (this.domain.amPfMapList && this.domain.amPfMapList.length) {
             this.domain.currentRecordIndex = 0;
-            this.setRecord(this.domain.amPfListGridData[this.domain.currentRecordIndex]);
+            this.setRecord(this.domain.amPfMapList[this.domain.currentRecordIndex]);
         }
     }
 
     lastRecord() {
-        if (this.domain.amPfListGridData && this.domain.amPfListGridData.length) {
-            this.domain.currentRecordIndex = this.domain.amPfListGridData.length - 1;
-            this.setRecord(this.domain.amPfListGridData[this.domain.currentRecordIndex]);
+        if (this.domain.amPfMapList && this.domain.amPfMapList.length) {
+            this.domain.currentRecordIndex = this.domain.amPfMapList.length - 1;
+            this.setRecord(this.domain.amPfMapList[this.domain.currentRecordIndex]);
         }
     }
 
     allowPrev() {
-        return this.domain.amPfListGridData && this.domain.amPfListGridData.length && this.domain.currentRecordIndex > 0 && !this.domain.recordChanged;
+        return this.domain.amPfMapList && this.domain.amPfMapList.length && this.domain.currentRecordIndex > 0 && !this.domain.recordChanged;
     }
 
     allowNext() {
-        return this.domain.amPfListGridData && this.domain.amPfListGridData.length && this.domain.currentRecordIndex < (this.domain.amPfListGridData.length - 1) && !this.domain.recordChanged;
+        return this.domain.amPfMapList && this.domain.amPfMapList.length && this.domain.currentRecordIndex < (this.domain.amPfMapList.length - 1) && !this.domain.recordChanged;
     }
 
     createNewPfCode() {
@@ -122,12 +122,16 @@ class AmPassFailCodeController extends ComponentController {
     }
 
     deleteCurrentRow(self) {
-        self.domain.amPfListGridData.splice(self.domain.currentRecordIndex, 1);
-        if (self.domain.amPfListGridData.length == self.domain.currentRecordIndex) {
+        let index = self.domain.amPfListGridData.indexOf(self.domain.origAmPfRecord);
+        if (index != -1) {
+            self.domain.amPfListGridData.splice(index, 1);
+        }
+        self.domain.amPfMapList.splice(self.domain.currentRecordIndex, 1);
+        if (self.domain.amPfMapList.length == self.domain.currentRecordIndex) {
             self.domain.currentRecordIndex--;
         }
         if (self.domain.currentRecordIndex > -1) {
-            self.domain.setCurrentAmPf(self.domain.amPfListGridData[self.domain.currentRecordIndex], self.userData.businessUnit);
+            self.domain.setCurrentAmPf(self.domain.amPfMapList[self.domain.currentRecordIndex], self.userData.businessUnit);
         } else {
             self.domain.clearCurrent(self.userData.businessUnit);
         }

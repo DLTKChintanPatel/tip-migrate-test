@@ -1,4 +1,4 @@
-// LINT_TAG CDB0E10417A95BEDEF4B6E8DB7BCDFCC9ABBD93A9A080CE42176FA29018553EB
+// LINT_TAG 5B54B3D8F1AF0BCF2BCA531144F2F1F4924514EF1EFB6A30DB24A441A873376A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -54,7 +54,7 @@ class DataSegmentFindFormController {
     }
 
     setup() {
-        $('#dataSegmentQuery').find('.modal-content').resizable({});
+        $('#dataSegmentQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#dataSegmentQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#dataSegmentQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

@@ -1,4 +1,4 @@
-// LINT_TAG 68BBAF65CC09C149EF41D4B42A6E6F9A5C1E31F4A9B1469C947D2844E25E4530
+// LINT_TAG EE230621882B0AA9A1C7F5E2AD47C665B547CCB6DC0260EA012EFCAF7E4AF00E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -20,7 +20,7 @@ class ZoomMemoFormController extends ComponentController {
     }
 
     initModal() {
-        $('#zoomMemo').find('.modal-content').resizable();
+        $('#zoomMemo').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#zoomMemo').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#zoomMemo').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

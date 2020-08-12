@@ -1,4 +1,4 @@
-// LINT_TAG 4F0F79CB2F0975AB1E1CF64FF21E383CB685B48AC5F9E824FC5BC320CC053506
+// LINT_TAG 7741E3A82E837E0E809E954851A156FE0AB8D879FE6ACC975D84D20B2A8B9782
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -77,7 +77,7 @@ class DmTaskCodeFindFormController {
     }
 
     initialize() {
-        $('#dmTaskCodeQuery').find('.modal-content').resizable({});
+        $('#dmTaskCodeQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#dmTaskCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#dmTaskCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

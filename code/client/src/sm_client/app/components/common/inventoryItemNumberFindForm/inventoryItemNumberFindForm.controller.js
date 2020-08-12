@@ -1,4 +1,4 @@
-// LINT_TAG 2CCCC5B7734D0DFB684BB27514E696F89133C585E48623DEC2C21830C73A167F
+// LINT_TAG 3706225A42E86A8CBE6BC8AAB3DE2CBEB9FE298B8F9FB83A5AAE02ADC90BD2F8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -33,7 +33,7 @@ class InventoryItemNumberFindFormController extends ComponentController {
     }
 
     init() {
-        $('#InventoryItemNumberFind').find('.modal-content').resizable({});
+        $('#InventoryItemNumberFind').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#InventoryItemNumberFind').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#InventoryItemNumberFind').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

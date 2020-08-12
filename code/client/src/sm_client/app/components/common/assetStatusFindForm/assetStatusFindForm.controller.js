@@ -1,4 +1,4 @@
-// LINT_TAG C6ED27A79499FE2E6D5D36B0A2E91124DA9B2463CA8CD8825DBE51B2DF4F3C4F
+// LINT_TAG 65943192805CFB286FA3F3B8906D129CA3A4AB191A6E00938B8A01373D91C845
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,7 +21,7 @@ class AssetStatusFindFormController {
     }
 
     initialize() {
-        $('#assetStatusQuery').find('.modal-content').resizable({});
+        $('#assetStatusQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#assetStatusQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetStatusQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

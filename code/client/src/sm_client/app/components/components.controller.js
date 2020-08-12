@@ -1,4 +1,4 @@
-// LINT_TAG DE6371A673CB8F8744826476589A2F875567F40C7DDD106911282F5C57E34D13
+// LINT_TAG 94B4DFB9FF3D49C3E8692B79D7777CA50297006161A86C6D335F94279A3DA0A
 /**
  * Base controller class
  */
@@ -10,10 +10,12 @@ import { getTreeListInstance } from './treeList/treeList.controller';
 import GridController from './grid/grid.controller';
 import Enums from './common/enums';
 import { showInfoDrilldown } from './common/infoDrilldownForm/infoDrilldownForm.controller';
+import { showHelpForm } from './common/modalHelpDoc/helpForm.controller';
 
 /** Contains the USER information */
 const USER = new WeakMap();
 const MYSCOPE = new WeakMap();
+var currentElementID = "";      //Used in helpModaListener() to hold the current listener. Used to check with a local var, so only one listen runs at once.
 class ComponentController {
     constructor(name, dataService, $state, $q, $scope, domain) {
         USER.set(this, dataService.getUser());
@@ -139,7 +141,7 @@ class ComponentController {
     }
 
     initModal() {
-        $('div.modal').find('.modal-content').resizable();
+        $('div.modal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('div.modal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('div.modal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -147,7 +149,7 @@ class ComponentController {
             });
         });
 
-        $('div.modal2').find('.modal-content').resizable();
+        $('div.modal2').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('div.modal2').find('.modal-dialog').draggable({ "handle": '.modal-header, .modal-footer' });
         $('div.modal2').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -155,7 +157,7 @@ class ComponentController {
             });
         });
 
-        $('div.modal3').find('.modal-content').resizable();
+        $('div.modal3').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('div.modal3').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('div.modal3').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -2155,6 +2157,48 @@ class ComponentController {
 
     isNullOrUndefined(field) {
         return (field == null || field == undefined);
+    }
+
+    //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
+    helpModaListener(name, helpPage, element) {
+        let scope = MYSCOPE.get(this);      //The current scope.
+
+        currentElementID = element;         //The checker for only the last thing in focus and only one modal.
+
+        var map = { "18": false, "112": false };    //The keys Alt and F1.
+
+        function helpEventListener(e) {
+            if (currentElementID == element) {      //If false then the user clicked on more then one thing.
+                if (e.keyCode in map) {
+                    map[e.keyCode] = true;
+
+                    if (map[18] && map[112]) {
+                        showHelpForm(this, name, helpPage, scope, element);
+
+                        scope.$apply();
+
+                        map[e.keyCode] = false;
+                    }
+                }
+            } else {
+                document.removeEventListener("keydown", helpEventListener);
+            }
+        }
+
+        function helpEventListenerKeyup(e) {    //Resets the keys to false when they are not currently pussed down.
+            map[e.keyCode] = false;
+        }
+
+        document.addEventListener("keydown", helpEventListener);
+        document.addEventListener("keyup", helpEventListenerKeyup);
+
+        if (scope) {
+            scope.$on('$destroy', () => {       //Destroy any listeners when a new page is loaded.
+                document.removeEventListener("keydown", helpEventListener);
+                document.removeEventListener("keyup", helpEventListenerKeyup);
+                map = null;
+            });
+        }
     }
 }
 

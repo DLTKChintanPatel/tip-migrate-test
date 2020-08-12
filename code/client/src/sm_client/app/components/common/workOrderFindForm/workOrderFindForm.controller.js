@@ -1,4 +1,4 @@
-// LINT_TAG 764B4F73FAD8115342B63093701570D6B3DCC3C4DF5A5CC2F2F052D336AD5EBF
+// LINT_TAG D74B2A67C741677690A9482DE2B679AA59AB86E62CEEAE8F2F5885734DECC2F1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,7 +38,7 @@ class WorkOrderFindFormController extends ComponentController {
         this.getWorkOrderTypeList();
     }
     init() {
-        $('#WorkOrderFind').find('.modal-content').resizable();
+        $('#WorkOrderFind').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#WorkOrderFind').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#WorkOrderFind').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

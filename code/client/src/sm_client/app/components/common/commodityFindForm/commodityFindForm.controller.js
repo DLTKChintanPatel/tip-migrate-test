@@ -1,4 +1,4 @@
-// LINT_TAG F46FC9CB2194E0A8D9DE9F60BE2611BD3CE997395431B0376188BF9A8DD178EA
+// LINT_TAG 64AFCFF67F5D3F15EAEADAABE0773E11310F5CE31ACFB5A821CCD033356A8129
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,7 +21,7 @@ class CommodityFindFormController {
     }
 
     initialize () {
-        $('#commodityQuery').find('.modal-content').resizable({});
+        $('#commodityQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#commodityQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#commodityQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

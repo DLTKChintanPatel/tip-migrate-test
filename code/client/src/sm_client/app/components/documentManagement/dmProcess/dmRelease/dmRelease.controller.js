@@ -1,4 +1,4 @@
-// LINT_TAG CF64EE4F9C611679A5567BB72579BE7D4DD23DC07FFD47FFA8B3A7C197FAE407
+// LINT_TAG 1E1B793DF403C80AD23060AD8035B67E508641EC620745E10ACDFA19D0AA3B1C
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -194,14 +194,14 @@ class dmReleaseController extends dmProcessController {
     setDocumentAsPerDmSetUp() {
         this.domain.dmData.dmRecord.dateModified = this.dateToFrmtDate(this.domain.dmData.dmRecord.dateModified);
         this.domain.dmData.dmRecord.docReviewDate = this.frmtDateToDate(this.domain.dmData.dmRecord.docReviewDate);
-        if (this.domain.dmTypeInDM) {
-            if (this.domain.dmTypeInDM.forcePriorRevSuperseded === "T") {
+        if (this.domain.dmData.dmType) {
+            if (this.domain.dmData.dmType.forcePriorRevSuperseded === "T") {
                 this.domain.dmData.dmRecord.revSupersedesPreRev = 'T';
             }
 
-            if (this.domain.dmTypeInDM.alwReleaseSecdOnly === "T") {
-                this.domain.dmData.dmRecord.alwReleaseSecdOnly = 'T';
-            }
+            // if (this.domain.dmData.dmType.alwReleaseSecdOnly === "T") {
+            //     this.domain.dmData.dmRecord.alwReleaseSecdOnly = 'T';
+            // }
         }
     }
 

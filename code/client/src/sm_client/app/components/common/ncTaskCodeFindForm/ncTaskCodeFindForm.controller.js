@@ -1,4 +1,4 @@
-// LINT_TAG 72401A631CBE28E5F3DB60FBA3333D933A402699A983A76FE45C58733BC0B125
+// LINT_TAG F1EBC498A5320C63D0423D9E212D84EFDA7DB9E98D5C725E3773F05EB57A606B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -46,7 +46,7 @@ class NcTaskCodeFindFormController {
     }
 
     initialize() {
-        $('#taskCodeQuery').find('.modal-content').resizable();
+        $('#taskCodeQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#taskCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#taskCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

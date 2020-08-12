@@ -1,4 +1,4 @@
-// LINT_TAG B7CB9D2BA048CD9E021120F16CCF54478DA701CCEFDD3042E4A8B77145E2E424
+// LINT_TAG 27AB55DC8E40C277086D83FED3293D00CFB27E1BD8161A933AB1DFD9F5D2F900
 'use strict';
 import {
     cloneDeep,
@@ -33,7 +33,7 @@ class NotificationTemplateFindFormController {
             '#editTemplateModalFindForm',
         ];
         for (let id of ids) {
-            $(id).find('.modal-content').resizable();
+            $(id).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
             $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
             $(id).on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({

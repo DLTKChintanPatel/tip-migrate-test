@@ -1,5 +1,5 @@
 
-// LINT_TAG 4458CA66B75E84A358EE029B7D7AEC36F2222199F805FFE98FA67BC0E11ED839
+// LINT_TAG 67170F06D7A32B4635C6D79929A3CAE102AAFE185141AB68097062B590B8C148
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8962,6 +8962,10 @@ class DataService {
 
     applyUpdatePersonnelToSkillRelationRecords(params) {
         return this.doPut('tm/updatePersonnelToSkillRecords', params);
+    }
+
+    getSfeInstructionDataForGroupManagement(params) {
+        return this.doPut('sf/getInstructionDataForGroupManagement', params);
     }
 
     getSavedCustomElementDataForSr(params) {

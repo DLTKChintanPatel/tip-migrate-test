@@ -1,4 +1,4 @@
-// LINT_TAG 9EBFAABF705ECCDFFBD7F40A670A839604A08A777ACC24F44EC776C6AF1382D2
+// LINT_TAG CB7312B02CF8E41E3C6BD03F678AFC2C83E23C51ED4E563B7732ED395CA67F0F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,7 +19,7 @@ class PartCriticalityFindFormController {
     }
 
     initialize() {
-        $('#partCriticalityQuery').find('.modal-content').resizable();
+        $('#partCriticalityQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#partCriticalityQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#partCriticalityQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

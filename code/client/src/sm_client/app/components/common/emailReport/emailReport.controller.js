@@ -1,4 +1,4 @@
-// LINT_TAG 75CB2DDA59258D21B797B886644C56499D1F3D44C3D93999F1015EC596C1FF84
+// LINT_TAG 18BD62534055DEA7B2034CB0BFD3E9A5768A21D7A7C2C08DE5E697C81EDAADF0
 'use strict';
 import $log from 'hlog';
 var parentScope = {};
@@ -16,7 +16,7 @@ class EmailReportController {
         this.vari = this.dataService.returnLanguage();
         this.emailData = {};
         controller = this;
-        $('#emailReport').find('.modal-content').resizable({});
+        $('#emailReport').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#emailReport').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#emailReport').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

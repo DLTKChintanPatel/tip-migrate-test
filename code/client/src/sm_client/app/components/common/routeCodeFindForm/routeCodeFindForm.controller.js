@@ -1,4 +1,4 @@
-// LINT_TAG A2AF2C8685A60EC0DAA378106C6CFBC859A37E046919C4BCBA463C62B5CF0B99
+// LINT_TAG 333A7ED2B8F3C020CD2CB30AD5802FCBF94BFD085A23CA08C521EE3EEDC5E057
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,7 +22,7 @@ class RouteCodeFindFormController {
     }
 
     initialize() {
-        $('#routeCodeQuery').find('.modal-content').resizable();
+        $('#routeCodeQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#routeCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#routeCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

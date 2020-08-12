@@ -1,4 +1,4 @@
-// LINT_TAG 1C97D8C499B9FB59796FD93C4D04CB81C1F85E27FA784D182640511070DE1D81
+// LINT_TAG BEE8ABAFB34CF6744427EE032B459150087E1CA3FFDFC68071BAE7E75E4A4306
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -28,7 +28,7 @@ class StandardTextFindFormController extends ComponentController {
     }
 
     initModal() {
-        $('#standardTextQuery').find('.modal-content').resizable();
+        $('#standardTextQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#standardTextQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#standardTextQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

@@ -1,4 +1,4 @@
-// LINT_TAG 5B5D3576A8D2BFD0B2BB14B6D84AC0D9C35165DD0037AEE740ED08E2260AAF36
+// LINT_TAG 676BBE6C9CC8637E00EEE78EF9EBA4A4A84C3605EBE5686B2614958D703AF2F0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,7 +19,7 @@ class CourseTemplateFindFormController {
     }
 
     initialize() {
-        $('#courseTemplateQuery').find('.modal-content').resizable({});
+        $('#courseTemplateQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#courseTemplateQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#courseTemplateQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

@@ -1,4 +1,4 @@
-// LINT_TAG 8F49BBF5B7852FB4206A6184A59C5F6D5935BE64D82C8C36039A5D8A94728B81
+// LINT_TAG E7C86EAB932A3E98185ED123C2FCE8B4169C160F5A64BB44D1365FAE6AEA1920
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -30,7 +30,7 @@ class AuditFindFormController {
     }
 
     initialize() {
-        $('#auditQuery').find('.modal-content').resizable({});
+        $('#auditQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#auditQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#auditQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

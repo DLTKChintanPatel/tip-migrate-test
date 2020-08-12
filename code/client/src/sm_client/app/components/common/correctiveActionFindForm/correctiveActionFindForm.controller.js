@@ -1,4 +1,4 @@
-// LINT_TAG C7D0CAFB67E16A6DAC17FA76A6349D49444096DB96D3DFBE7145B7BB12FA0B26
+// LINT_TAG 6EA0FEA742D156F131DEAA9FDA3D22A8DF740064C1E3B58CB64F1F01EF05CA09
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -32,7 +32,7 @@ class CorrectiveActionFindFormController {
     }
 
     initialize() {
-        $('#correctiveActionQuery').find('.modal-content').resizable({});
+        $('#correctiveActionQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#correctiveActionQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#correctiveActionQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

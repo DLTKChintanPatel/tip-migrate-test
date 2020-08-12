@@ -1,4 +1,4 @@
-// LINT_TAG 779109996473330AE72E2724BAEE745B399542DD06DC3E2D8C3238F758D25595
+// LINT_TAG 332D4DB886188814253FA36C098FCDE10547FABD14EF1B078D47DBD9B451CAFE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -80,7 +80,7 @@ class GaApprovalsController extends ComponentController {
             '#approvalCommentsModel'
         ];
         for (let id of ids) {
-            $(id).find('.modal-content').resizable({});
+            $(id).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
             $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
             $(id).on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({

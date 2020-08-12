@@ -1,4 +1,4 @@
-// LINT_TAG 5B54B8BE983FB006DA5AAE0BEC790ED05FF90307FB77D83CC3C586B18AB4D97C
+// LINT_TAG CE2156E1334E66694B98C1F34E42224B96E51609F5580E40CBF7D70952870C76
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -138,7 +138,7 @@ class SupplierQueryController extends SupplierMasterController {
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length == 0 && self.domain.currentRecordIndex == null) {
+            if (keys.length == 0 && self.domain.getCurrentSupplier() == null) {
                 e.component.selectRowsByIndexes(0);
                 self.smRowData = e.component.getSelectedRowsData(0)[0];
                 if (self.smRowData) {
@@ -184,7 +184,10 @@ class SupplierQueryController extends SupplierMasterController {
                 if (filter || sortOptions) {
                     self.mapSource.load().done(function (items) {
                         self.domain.currentGridResults = items;
+                        self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(this.domain.getCurrentSupplier());
                     });
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(this.domain.getCurrentSupplier());
                 }
             }
         };

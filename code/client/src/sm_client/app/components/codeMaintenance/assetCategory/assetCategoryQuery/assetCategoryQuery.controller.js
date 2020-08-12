@@ -1,7 +1,7 @@
-// LINT_TAG ACD798B5CDD1C461194CF02C3290F4F30CE579BE8B692595F382D3E8E9673C47
+// LINT_TAG 6A866FC919DEA406251C43315DB5B38C0BDE755F03F89823E81C8F607500EFBC
 'use strict';
 import $log from 'hlog';
-import AssetCategoryController from '../assetCategory.controller'
+import AssetCategoryController from '../assetCategory.controller';
 
 class AssetCategoryQueryController extends AssetCategoryController {
     constructor(assetCategoryQueryService, dataService, $state, assetcategorydomain, $stateParams, $q, $scope, $location, $timeout, assetcategoryservice) {
@@ -17,20 +17,20 @@ class AssetCategoryQueryController extends AssetCategoryController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-    } 
-    clearQuery(){
+    }
+    clearQuery () {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData () {
         $log.info( 'queryData' );
         let params = {
-            category: this.domain.queryData.category,
-            categoryDesc: this.domain.queryData.categoryDesc,
-            status: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-           
+            "category":     this.domain.queryData.category,
+            "categoryDesc": this.domain.queryData.categoryDesc,
+            "status":       this.domain.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+
         };
         this.listAssetCategory( params )
             .then( data => {
@@ -40,6 +40,9 @@ class AssetCategoryQueryController extends AssetCategoryController {
                     angular.element('#warningMessAssetCategoryQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.gtCategoryList;
+                    for (let item of this.domain.originalGridData) {
+                        item.dateRevised = this.frmtDateToDate(item.dateRevised);
+                    }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

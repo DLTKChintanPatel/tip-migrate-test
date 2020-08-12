@@ -1,4 +1,4 @@
-// LINT_TAG B1FBD55BC79AA92A94AA0E3EE7B6B1BFE49155841EDA1D4BD2541254D0E7CAE1
+// LINT_TAG 8322172B259CE0A200870BE2DF3D7D2926A298BCF2494D96D4F48B106955E237
 'use strict';
 import $log from 'hlog';
 import AssetCategoryController from '../assetCategory.controller';
@@ -64,11 +64,8 @@ class AssetCategoryListController extends AssetCategoryController {
 
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes(0);
-                    self.domain.currentRecordIndex = 0;
-                } else {
-                    e.component.selectRowsByIndexes(self.domain.currentRecordIndex);
+                    self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
                 }
-                self.domain.currentSelectedRecord = e.component.getSelectedRowsData()[0];
 
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
@@ -77,15 +74,17 @@ class AssetCategoryListController extends AssetCategoryController {
                 if (filter || sortOptions) {
                     self.domain.mapSource.load().done(items => {
                         self.domain.currentGridResults = items;
-                        self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentRecordIndex];
+                        self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
                     });
+                } else {
+                    self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(self.domain.currentSelectedRecord);
                 }
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
+            self.domain.currentRecordIndex = self.domain.currentGridResults.indexOf(e.selectedRowsData[0]);
+            self.domain.currentSelectedRecord = self.domain.currentGridResults[self.domain.currentGridResults.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -93,7 +92,7 @@ class AssetCategoryListController extends AssetCategoryController {
                 self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
             }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.gridListGenericName);

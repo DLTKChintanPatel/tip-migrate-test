@@ -1,4 +1,4 @@
-// LINT_TAG 2A4710D7AD4982785396C1FA8D3DCAF5C5642B91AFE21365EFE254E0723CCA5A
+// LINT_TAG 8AD57EDFA02FC63E6F634499FDFCC9DA4D36252369A14DE991A77A5DE73413D8
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -46,7 +46,7 @@ class StandardDispositionFindFormController {
     }
 
     initialize() {
-        $('#dispositionDataQuery').find('.modal-content').resizable();
+        $('#dispositionDataQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#dispositionDataQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#dispositionDataQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

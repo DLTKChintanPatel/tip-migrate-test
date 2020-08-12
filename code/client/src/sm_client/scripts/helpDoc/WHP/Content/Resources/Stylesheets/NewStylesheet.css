@@ -115,3 +115,12 @@ div
 	font-size: 0.83em;
 }
 
+h1.T1
+{
+	color: #808080;
+	font-weight: normal;
+	font-style: normal;
+	font-size: 12pt;
+	font-family: 'Times New Roman';
+}
+

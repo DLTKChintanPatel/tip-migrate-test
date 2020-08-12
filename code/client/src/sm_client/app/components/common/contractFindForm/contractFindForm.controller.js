@@ -1,4 +1,4 @@
-// LINT_TAG 153C6D9E394E9968D789DDA5E1DD6B1F5FB416E4EDBAF75C2D8C19B6E9BE86C8
+// LINT_TAG 753C627AE679153D1BA8ADDB531DA7A1123D663D769726D6F995E5FC9AA5B763
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -20,7 +20,7 @@ class ContractFindFormController {
     }
 
     initialize() {
-        $('#contractQuery').find('.modal-content').resizable({});
+        $('#contractQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#contractQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#contractQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

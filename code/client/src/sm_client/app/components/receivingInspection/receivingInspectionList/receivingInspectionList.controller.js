@@ -1,4 +1,4 @@
-// LINT_TAG 6E1E0BE0C262A9D1F12340031F6D29E989CD0FB0CB17A38BCF401818BAB567FE
+// LINT_TAG B42156281851511A3D2EEF7CEF3557C4EAE286468B7559A0869F387AEDD1BC39
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -221,23 +221,22 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                         self.domain.currentRIIndex = 0;
                         self.initializeRiIdentificationFields();
                     }
-                } else if (lastSelectedRow) {
-                    self.changeSelectedRow();
                 }
 
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array;
+                self.domain.currentReceivingInspectionGridResults = self.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.mapSource.load().done(function (items) {
                         $log.info('My filtered datasource', items);
                         self.domain.currentReceivingInspectionGridResults = items;
-                        self.domain.currentSelectedRI = self.domain.currentReceivingInspectionGridResults[self.domain.currentRIIndex];
-                        self.changeSelectedRow();
+                        self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.currentSelectedRI);
                         self.initializeRiIdentificationFields();
                     });
+                } else {
+                    self.domain.currentRIIndex = self.domain.currentReceivingInspectionGridResults.indexOf(self.domain.currentSelectedRI);
                 }
             }
             e.component.endUpdate();

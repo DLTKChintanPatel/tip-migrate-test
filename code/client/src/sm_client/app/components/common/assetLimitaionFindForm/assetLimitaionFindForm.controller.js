@@ -1,4 +1,4 @@
-// LINT_TAG 6A66093BE24AE3DB9379FC69EC44A0CF57E270EE9B03B8496FFD2DDD4C7BB4B6
+// LINT_TAG D08DCDCE01BA6A887546C233F55C8BBF4710C05D7CCD917ED7D11EDB94E52107
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -20,7 +20,7 @@ class AssetLimitaionFindFormController {
     }
 
     initialize() {
-        $('#assetLimitaionQuery').find('.modal-content').resizable({});
+        $('#assetLimitaionQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#assetLimitaionQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetLimitaionQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

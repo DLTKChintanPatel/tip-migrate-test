@@ -1,4 +1,4 @@
-// LINT_TAG 5A9EC17AC2FACC1754A8C1209DEBDCD8A80FA048413DACD7E2E9ADE9FAEBB773
+// LINT_TAG A3A6A75DF073F4F4F33D61040EFFBD1D7FA6C101AE9DE387D2DDC7FF79B92EAF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,7 +24,7 @@ class CaStdTextsFindFormController {
     }
 
     initialize() {
-        $('#caStdTextsQuery').find('.modal-content').resizable({});
+        $('#caStdTextsQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#caStdTextsQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#caStdTextsQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

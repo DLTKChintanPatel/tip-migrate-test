@@ -1,4 +1,4 @@
-// LINT_TAG 257391EC14587CFF41B0EB9BCCF84F11EBB5DBDBC6A4C494D86BA930BF0A1222
+// LINT_TAG 2C9EF12FD3BAD0CCEAF0EF151BA2B4E9B2F00356CFCE2893CAFF3C7CA67FC347
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,7 +22,7 @@ class ProgramFindFormController {
     }
 
     initialize() {
-        $('#programQuery').find('.modal-content').resizable();
+        $('#programQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#programQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#programQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

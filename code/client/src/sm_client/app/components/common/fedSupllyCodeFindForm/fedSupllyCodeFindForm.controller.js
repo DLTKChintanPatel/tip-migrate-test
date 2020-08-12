@@ -1,4 +1,4 @@
-// LINT_TAG E81B3451C878CEE092B80880BB887F42D48DC2D6048E4C6F381D3A43B0CD74D1
+// LINT_TAG 80B2273BAB1E1CA3628FC25C0F7682CFBDF80D309FE98D4ED6A08039BAC8A156
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,7 +25,7 @@ class FedSupplyCodeFindFormController {
     }
 
     initialize() {
-        $('#fedSupplyCodeFindFormQuery').find('.modal-content').resizable({});
+        $('#fedSupplyCodeFindFormQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#fedSupplyCodeFindFormQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#fedSupplyCodeFindFormQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

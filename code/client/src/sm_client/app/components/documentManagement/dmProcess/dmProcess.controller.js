@@ -1,4 +1,4 @@
-// LINT_TAG E260D2CC50D03835FA313E4C03631A490A90598F9C17EEC21CCF2C7F601A8546
+// LINT_TAG FEF05D3806120B1B03C6B7BA58938EBE65492A9A5434EF804451D11123326DF1
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1208,7 +1208,7 @@ class dmProcessController extends ComponentController {
     }
 
     lastRecord () {
-        this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
+        this.domain.currentDmRecordIndex = this.domain.getCurrentGridResults().length - 1;
         this.selectDMGridRow(this.domain.currentDmRecordIndex);
     }
 

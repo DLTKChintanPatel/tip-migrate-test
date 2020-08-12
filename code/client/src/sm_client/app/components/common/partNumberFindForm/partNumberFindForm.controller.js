@@ -1,4 +1,4 @@
-// LINT_TAG 15F84F58E3E97D73CBC6B20CD207194118752BDA194A4D6B5B04B785C43556BE
+// LINT_TAG C4A48EA19D5C5954BE62D351F1074A5B30C24FE5E14250CBF22EA40BC586CB2C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -65,7 +65,7 @@ class PartNumberFindFormController {
             '#partNumberQueryPrevent',
         ];
         for (let id of ids) {
-            $(id).find('.modal-content').resizable();
+            $(id).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
             $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
             $(id).on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({

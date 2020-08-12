@@ -1,4 +1,4 @@
-// LINT_TAG BABC456F6EC39047549172C1F7A0E810165BB612391483C0F7BEAB5BBB5A97B4
+// LINT_TAG 44F8368817C4B5DB458A7678DAB10249A44B3363703DBF67CFF461378AD69B31
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -101,8 +101,8 @@ class SupplierMasterController extends ComponentController {
         if ( this.currentSupplier === undefined) {
             return 0;
         }
-        this.suppliers = this.domain.getSupplierList();
-        return this.domain.supplierList.indexOf(this.currentSupplier);
+        // this.suppliers = this.domain.getSupplierList();
+        return this.domain.currentGridResults.indexOf(this.currentSupplier);
     }
 
     selectSupplierByIndex(index) {

@@ -1,4 +1,4 @@
-// LINT_TAG 28B447E9C9903F595CFD766685043C62A6DC6D25EE837FDC80FF6DC8B88B86C0
+// LINT_TAG 1416AAB0CE3CD16493701E427D744D264167C6458058174D9DA9E64184547D5A
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -310,41 +310,28 @@ class GtProcessListController extends GtProcessController {
             $log.info( 'filter', filter );
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-            var lastSelectedRow = this.domain.gtSelectRow;
+            var lastSelectedRow = self.domain.gtSelectRow;
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && lastSelectedRow == null ) {
                 e.component.selectRowsByIndexes( 0 );
-                if ( e.component.getSelectedRowsData( 0 )[0] ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    //self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
-                    self.domain.gtSelectRow = e.component.getSelectedRowsData( 0 )[0];
-                    self.domain.currentGtRecordIndex = 0;
-                }
-            } else if ( lastSelectedRow ) {
-                e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
-                //self.setHeaderInfo(lastSelectedRow, this.parentScope);
+                self.domain.gtSelectRow = e.component.getSelectedRowsData( 0 )[0];
             }
 
-            this.domain.gtMapSource.filter( filter ? filter : null );
-            this.domain.gtMapSource.sort( sortOptions ? sortOptions : null );
+            self.domain.gtMapSource.filter( filter ? filter : null );
+            self.domain.gtMapSource.sort( sortOptions ? sortOptions : null );
 
-            this.domain.currentGtGridResults = this.domain.gtMapSource.store()._array;
+            self.domain.currentGtGridResults = self.domain.gtMapSource.store()._array.slice();
 
             if ( filter || sortOptions ) {
-                this.domain.gtMapSource.load()
+                self.domain.gtMapSource.load()
                     .done( function ( items ) {
                         $log.info( 'My filtered datasource', items );
                         self.domain.currentGtGridResults = items;
-                        if ( !self.firstLoad ) {
-                            self.domain.currentGtRecordIndex = 0;
-                            self.domain.gtSelectRow = self.domain.currentGtGridResults[self.domain.currentGtRecordIndex];
-                            self.changeSelectedRow();
-                        } else {
-                            self.firstLoad = false;
-                        }
+                        self.domain.currentGtRecordIndex = self.domain.currentGtGridResults.indexOf(self.domain.gtSelectRow);
                     } );
+            } else {
+                self.domain.currentGtRecordIndex = self.domain.currentGtGridResults.indexOf(self.domain.gtSelectRow);
             }
-            // this.changeProcessChoice();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

@@ -1,4 +1,4 @@
-// LINT_TAG DC0138BB28BC873032DC3DE916EF37AB702CDD300BAE5C844460129B11035711
+// LINT_TAG CAA5706AE75CCD4B848CBDF19C5AC6095C51B2B54D35BA965D0E33C1B40CC9A3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,7 +25,7 @@ class ReceiverFindFormController {
     }
 
     initialize () {
-        $('#receiverQuery').find('.modal-content').resizable();
+        $('#receiverQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#receiverQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#receiverQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

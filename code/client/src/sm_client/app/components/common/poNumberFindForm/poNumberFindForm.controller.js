@@ -1,4 +1,4 @@
-// LINT_TAG C79DEB9DA9FB616168466677C528FFF0E3F5A6BBF1918AD922EE061FECEE8C2D
+// LINT_TAG DBFAB51BEDD281AAA9E15B5B810215C2F4EFB6E152A8BF91615EC2CEBAC773B5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -20,7 +20,7 @@ class PoNumberFindFormController {
     }
 
     initialize () {
-        $('#poNumberQuery').find('.modal-content').resizable();
+        $('#poNumberQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#poNumberQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#poNumberQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

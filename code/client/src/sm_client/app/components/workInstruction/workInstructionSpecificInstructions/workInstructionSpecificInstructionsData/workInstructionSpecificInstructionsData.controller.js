@@ -1,4 +1,4 @@
-// LINT_TAG 729D839E9F68E0C14A29E6656BA7AAE461C9668BBD1A5CD74B47023D54E160FE
+// LINT_TAG 3E4BC7C18CF179AC94325F4EF998E466324C47BF1BB5186585945D1B90A2377F
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -217,7 +217,7 @@ class WorkInstructionSpecificInstructionsDataController extends WorkInstructionS
                     this.domain.workInstructions.recordEdited = false;
                 }, 500);
             } else {
-                this.customDataCaptureView = angular.copy(this.domain.customDataCaptureView);
+                this.customDataCaptureView = this.domain.customDataCaptureView ? angular.copy(this.domain.customDataCaptureView) : [];
                 setTimeout(() => {
                     this.assignUILayoutDataSources(this.customDataCaptureView);
                     this.buildCustomDataElements();

@@ -1,4 +1,4 @@
-// LINT_TAG 374060CF6107DA3B19600D960C44B7EA755FBD4811448E553BCBB90094259E46
+// LINT_TAG A2CF78A59A832EEB4A4E0C5F77E9228F7FF287B137A9E1CB8547FC5BF1B7741C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,7 +25,7 @@ class LinkedNcCreationPromptController {
             '#letterSelectForNc'
         ];
         for (let id of ids) {
-            $(id).find('.modal-content').resizable({});
+            $(id).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
             $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
             $(id).on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({

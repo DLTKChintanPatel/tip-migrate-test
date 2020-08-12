@@ -1,4 +1,4 @@
-// LINT_TAG 7781056EFBEB7C6F27CB4EA97E68D2D3B98BFF326CF01E3FBB4F0291419FE9BE
+// LINT_TAG C77FEC4DCD2B2C67A6409B97985BCEBBBB356A8AFF1A4CA43CE8207B62BFF4BA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,7 +18,7 @@ class SourceCodeFindFormController {
     }
 
     initialize() {
-        $('#sourceCodeQuery').find('.modal-content').resizable();
+        $('#sourceCodeQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#sourceCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#sourceCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

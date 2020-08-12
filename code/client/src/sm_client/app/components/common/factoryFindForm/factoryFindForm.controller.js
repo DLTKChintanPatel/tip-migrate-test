@@ -1,4 +1,4 @@
-// LINT_TAG 5CB414653D866CB59D573FFC09BB318E932CD23B953ECA6029B0621D4022E384
+// LINT_TAG 6BA90B1A9A8DF01E9184D4E9FE0E1F762A8EA4D973B2B29238234557D3DD9367
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,7 +21,7 @@ class FactoryFindFormController {
     }
 
     initialize () {
-        $('#factoryQuery').find('.modal-content').resizable({});
+        $('#factoryQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#factoryQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#factoryQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

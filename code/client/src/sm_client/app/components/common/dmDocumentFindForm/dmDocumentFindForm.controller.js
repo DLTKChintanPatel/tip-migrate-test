@@ -1,4 +1,4 @@
-// LINT_TAG 7FB536EBC92398BDB3CA4841F57B87CA35B04C18980FE4F005BCA6D25787A2A3
+// LINT_TAG 87200844961716A1C55578AB516C348A4319171F57E66016992AF050DC8B29E0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -39,7 +39,7 @@ class DmDocumentFindFormController extends ComponentController {
         this.findDmDocumentQuery = true;
         this.findDmDocumentQueryResult = false;
         dmTemp = this;
-        $('#dmDocumentFindFormModal').find('.modal-content').resizable({});
+        $('#dmDocumentFindFormModal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#dmDocumentFindFormModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#dmDocumentFindFormModal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

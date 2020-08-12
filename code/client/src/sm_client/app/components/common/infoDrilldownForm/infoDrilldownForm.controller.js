@@ -1,4 +1,4 @@
-// LINT_TAG 7F444CCC1995B3A0CEF88181A8870189872A255CA8F9A2E71464AF6C69920FA5
+// LINT_TAG C04D7CA849F43A7A6A19C66C0D17882F0D4CBBE7E6EE9EA3F81E7AC17D26E17A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -65,7 +65,7 @@ export function showInfoDrilldown(pageScope, caption, params, id) {
 
     let actualId = id ? id : 'infoDrilldownModal';
 
-    $(actualId).find('.modal-content').resizable({});
+    $(actualId).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
     $(actualId).find('.modal-dialog').draggable({ "handle": '.modal-header' });
     $(actualId).off('show.bs.modal');
     $(actualId).on('show.bs.modal', function () {

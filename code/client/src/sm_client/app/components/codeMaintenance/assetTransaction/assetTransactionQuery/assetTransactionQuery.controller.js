@@ -1,4 +1,4 @@
-// LINT_TAG 7217EF76A37AECFD653265194187B863C8B7A849D1EBEFE75ED7119E50B4F620
+// LINT_TAG 8140FD2D237F8DEFE11E85FFC8AFAB666505C103FDA92CDCF98B972C450D2C17
 'use strict';
 import $log from 'hlog';
 import AssetTransactionController from '../assetTransaction.controller';
@@ -101,6 +101,13 @@ class AssetTransactionQueryController extends AssetTransactionController {
                     angular.element('#warningMessAssetTransactionQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.gtCustTransResposesList;
+                    for (let item of this.domain.originalGridData) {
+                        item.outDate = this.frmtDateToDate(item.outDate);
+                        item.inDate = this.frmtDateToDate(item.inDate);
+                        item.dueDate = this.frmtDateToDate(item.dueDate);
+                        item.contractAuthDate = this.frmtDateToDate(item.contractAuthDate);
+                        item.contractDate = this.frmtDateToDate(item.contractDate);
+                    }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

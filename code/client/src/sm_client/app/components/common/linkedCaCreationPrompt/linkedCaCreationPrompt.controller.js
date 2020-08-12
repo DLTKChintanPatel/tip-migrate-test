@@ -1,4 +1,4 @@
-// LINT_TAG 914F6EA0D8F0A7607859CFE77A6BF864FC2246D45B0219CD2D39B7CE2EA70F22
+// LINT_TAG 1B5A4C6A133F7604075CC4B1C943773ED810FC25E8DF47E7D75337670859EAB8
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,7 +25,7 @@ class LinkedCaCreationPromptController {
             '#letterSelectForCa'
         ];
         for (let id of ids) {
-            $(id).find('.modal-content').resizable({});
+            $(id).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
             $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
             $(id).on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({

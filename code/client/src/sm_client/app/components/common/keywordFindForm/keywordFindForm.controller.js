@@ -1,4 +1,4 @@
-// LINT_TAG 7B7FE2D3582090BAAF747EB3A6D3294CCEC51E6579801AD05A111E0450059B6D
+// LINT_TAG 9034A3BABA9CD71151E36062C8751A8EC45932EEE5EDE21A521A236F0175A9C4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,7 +19,7 @@ class keywordFindFormController {
     }
 
     initialize() {
-        $('#keywordQueryDm').find('.modal-content').resizable({});
+        $('#keywordQueryDm').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#keywordQueryDm').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#keywordQueryDm').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

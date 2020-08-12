@@ -1,4 +1,4 @@
-// LINT_TAG 6CF7472E8618619C5A29EF60C0EE2CA09B8DA7E01C496BEE8134A05248E4B993
+// LINT_TAG D46E4B391F6E146C23180F38A1A94E8484ACFBF31173BA1A89A4C4EEC65690C3
 
 'use strict';
 import $log from 'hlog';
@@ -18,7 +18,7 @@ class ManufacturerFindFormController {
     }
 
     initialize() {
-        $('#manufacturerQuery').find('.modal-content').resizable({});
+        $('#manufacturerQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#manufacturerQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#manufacturerQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

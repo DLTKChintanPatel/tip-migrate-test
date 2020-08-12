@@ -1,4 +1,4 @@
-// LINT_TAG FD6BE6C3B140DB5E50A35989402D50B81B2AA91D371D06875962CB7270306F7C
+// LINT_TAG 757DB35F4C3DB83F181A2AFF2BFCC9B9D7433EF66A4C182098FEB73CFE27A7E7
 import angular from 'angular';
 import 'angular-ui-router';
 import 'gsklee/ngStorage';
@@ -9,6 +9,7 @@ import Components from './components/components';
 import tipSplitter from './components/splitter/splitter';
 import assetTypeStockRoomSelect from './components/common/assetTypeStockRoomSelect/assetTypeStockRoomSelect';
 import domain from './components/transfer/transfer.domain';
+import helpForm from './components/common/modalHelpDoc/helpForm';
 
 function ConfigureHttpProvider ( $httpProvider ) {
     $log.info( 'Configuring httpProvider' );
@@ -27,7 +28,8 @@ let appModule = angular.module( 'app', [
     assetTypeStockRoomSelect.name,
     tipSplitter.name,
     Common.name,
-    Components.name
+    Components.name,
+    helpForm.name
 ] ).factory( 'domain', domain.factory )
 // .config(function($urlRouterProvider){
 //     // when there is an empty route, redirect to /app/dashboard
