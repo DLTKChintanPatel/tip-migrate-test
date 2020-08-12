@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqadatamodel.domain.TEscalationOptions;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -624,7 +625,7 @@ public class NotificationTemplateService {
                     nameByLogin.put(toId, fullName);
                     if (escalation && !updateCCForEscalation(session, ccLogins,
                             ncTaskPlanAssignTo == null ? ncRecord.getNcWhoResp() : ncTaskPlanAssignTo, toId,
-                            ncRecord.getBusinessUnit(), emailByLogin, nameByLogin, 0, null, MODULE_NAME.NC)) {
+                            ncRecord.getBusinessUnit(), emailByLogin, nameByLogin, null, 0, MODULE_NAME.NC)) {
                         return true;
                     }
                 }
@@ -905,8 +906,8 @@ public class NotificationTemplateService {
     }
 
     public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments,
-                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, boolean isProcessing) throws  Exception{
-        return writeEmailRecordForCa(caRecord, templateDescription,  comments, escalation, toId, ccLoginId, taskAssignee, isProcessing, null, null);
+                                         boolean escalation, String toId, String ccLoginId, boolean taskAssignee, String taskAssignedTo, boolean isProcessing) throws  Exception{
+        return writeEmailRecordForCa(caRecord, templateDescription,  comments, escalation, toId, ccLoginId, taskAssignee, taskAssignedTo, isProcessing, null, null);
     }
 
     @Transactional
