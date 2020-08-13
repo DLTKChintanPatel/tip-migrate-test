@@ -1,4 +1,4 @@
-// LINT_TAG D3A88A8D5102ED6FC498D52CC6D36EBF8ED8E6421EDFF3A40A5B9DA6C292601
+// LINT_TAG C2C0E517BBBCE4AED64781A859083E626C083244F91628775E846580E74B8885
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -139,7 +139,7 @@ class SmGeneralController extends SupplierMasterController {
         });
 
         $scope.$on('SR_RECORD_SAVE', function () {
-            self.saveData();
+            self.saveDataForGeneral();
         });
 
         $scope.$on('SR_RECORD_CANCEL', function () {
@@ -211,7 +211,7 @@ class SmGeneralController extends SupplierMasterController {
     removeSrCategoryFromAdminDrawerView() {
         let srCategoryElement = this.adminDrawerView.find(item => item.id === 'srCategory');
         let index = this.adminDrawerView.indexOf(srCategoryElement);
-        if(!this.isNullOrEmpty(srCategoryElement) && index > -1) {
+        if (!this.isNullOrEmpty(srCategoryElement) && index > -1) {
             this.adminDrawerView.splice(index, 1);
             this.criticalView.push(srCategoryElement);
         }
@@ -642,6 +642,73 @@ class SmGeneralController extends SupplierMasterController {
         this.$state.go('app.suppliermaster.smgeneral', params);
     }
 
+    fieldsToBeWipedOut(currentView, newUiLayoutObj) {
+        currentView.forEach(item => {
+            let inCritView = newUiLayoutObj.criticalView.find(ele => ele.id == item.id);
+            let inStadView = newUiLayoutObj.standardView.find(ele => ele.id == item.id);
+            let inQtyView = newUiLayoutObj.quantityView.find(ele => ele.id == item.id);
+            if (this.isNullOrEmpty(inCritView) && this.isNullOrEmpty(inStadView) && this.isNullOrEmpty(inQtyView)) {
+                if (this.lookUpUIElementById[item.id].isCustomElement === true) {
+                    this.customElementData[item.id] = null;
+                } else {
+                    this.smRecord[item.bindValue] = null;
+                }
+            }
+        });
+    }
+
+    getNewUILayout(params) {
+        return super.loadUILayout(params).then(result => {
+            if (result && angular.isString(result.layoutObject)) {
+                let newUiLayoutObj = angular.fromJson(result.layoutObject);
+                this.fieldsToBeWipedOut(this.criticalView, newUiLayoutObj);
+                this.fieldsToBeWipedOut(this.standardView, newUiLayoutObj);
+                this.fieldsToBeWipedOut(this.quantityView, newUiLayoutObj);
+            }
+        });
+    }
+
+    wipeOutDataOfHiddenFields(data) {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   'smGeneral',
+            "typeCode":     data.srCategory,
+            "typeRev":      data.srCategoryRev,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.getNewUILayout(params);
+    }
+
+    saveDataForGeneral() {
+        if (this.domain.isCreating || (this.domain.srSetup.srCategory == this.smLineItem.srCategory)) {
+            this.saveData();
+            return;
+        }
+
+        let message = this.getVariMessage("DO_YOU_WISH_TO_WIPE_OUT_THE_DATA_OR_KEEP_THE_DATA_STORED_FOR_SUPPLIER_CATEGORY");
+        this.messageDialogBoxService
+            .show(message, this.enums.MESSAGE_DIALOG_BOX.WIPEKEEPCANCEL)
+            .then(res => {
+                if (res == this.enums.MESSAGE_DIALOG_BOX.CANCEL) {
+                    this.cancelClick();
+                    this.domain.dataEdited = false;
+                    this.domain.isCreating = false;
+                } else if (res == this.enums.MESSAGE_DIALOG_BOX.WIPE) {
+                    let params = {
+                        "srCategory":   this.smRecord.srCategory,
+                        "businessUnit": this.smRecord.businessUnit
+                    };
+                    this.getSrSetupRecord(params).then(data => {
+                        this.wipeOutDataOfHiddenFields(data).then(() => {
+                            this.saveData();
+                        });
+                    });
+                } else {
+                    this.saveData();
+                }
+            });
+    }
+
     saveData() {
         if (this.validateRequiredField()) {
             if (this.validateSubtierType()) {
@@ -729,6 +796,10 @@ class SmGeneralController extends SupplierMasterController {
                                 this.domain.isCreating = false;
                                 this.domain.setSupplierSelected(true);
                                 this.domain.setSupplierReadOnly(false);
+                                this.getSrSetupRecord(this.smRecord).then(data => {
+                                    this.domain.setSrSetup(data);
+                                    this.loadUILayout();
+                                });
                             });
                         }
                     });
