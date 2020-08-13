@@ -10271,3 +10271,6 @@ NC_DESCRIPTION_TASK_PLAN = Please refer to the Task Planning window for addition
 NO_INFO_IN_HELP = To view the help information, please press the more information button.
 SR_CATEGORY = SR Category
 SR_CATEGORY_LIST = SR Category List
+DO_YOU_WISH_TO_WIPE_OUT_THE_DATA_OR_KEEP_THE_DATA_STORED_FOR_SUPPLIER_CATEGORY = You are attempting to change the Supplier Category which may have a customized UI layout or Custom Data Segments. Do you wish to wipe out the data from fields no longer used, keep the data stored but hidden or cancel this change?
+KEEP = Keep
+WIPE = Wipe
