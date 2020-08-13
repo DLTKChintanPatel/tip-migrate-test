@@ -1,4 +1,4 @@
-// LINT_TAG 19195547272DC005E7364298CE6E2FB61A62909F361D67009A61AE37322E811A
+// LINT_TAG 85E57B3DE1F286601B7356639EFC0A13514F411D6988231C04362968ECF2C8BD
 package com.tiptech.tipqaservices.service;
 
 
@@ -356,7 +356,7 @@ public class ComplaintHandlingReportService {
                             }
                         } else {
                             //TODO
-                            throw new IOException("No write permission");
+                            throw new IOException("No write permission: " + insideFolder.getAbsolutePath());
                         }
                     }
                 }
@@ -415,7 +415,7 @@ public class ComplaintHandlingReportService {
         params.put("authorTitle", let.getAuthorTitle());
         params.put("complimentaryClose", let.getComplimentaryClose());
         params.put("salutation", let.getSalutation());
-        if ("T".equals(let.getShowClosing()) && let.getClosingMtsn() > 0) {
+        if ("T".equals(let.getShowClosing()) && !isNull(let.getClosingMtsn()) && let.getClosingMtsn() > 0) {
             MemoRequestDTO mreq = new MemoRequestDTO("CH", null, let.getClosingMtsn());
             MemoResponseDTO dto = memoService.getMemoText(mreq, let.getBusinessUnit());
             params.put("closing", s + dto.getMemoHtml() + e);
@@ -1354,7 +1354,7 @@ public class ComplaintHandlingReportService {
         parameters.put("chCcaDataSource", chCcaDataSource);
 
         parameters.put("chApprovalsDataSource", chApprovalDataSource);
-        if (approvalData != null) {
+        if (approvalData != null && approvalData.getSectContent1() != null) {
             parameters.put("chApprovalAttachments", approvalData.getSectContent1().getAttachmentNames());
             parameters.put("chApprovalText", approvalData.getSectContent1().getDescriptionText());
         } else {

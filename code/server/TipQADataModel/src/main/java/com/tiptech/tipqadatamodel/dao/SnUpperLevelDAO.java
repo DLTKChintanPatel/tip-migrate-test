@@ -209,4 +209,14 @@ public class SnUpperLevelDAO extends BaseDAO {
 
         return snUpperLevel;
     }
+
+    public List<SnUpperLevel> getSnUpperLevelListByPartSerial(String partNumber, String serialNum, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnUpperLevel.class);
+        cr.add(Restrictions.eq("ulPartNumber", partNumber));
+        cr.add(Restrictions.eq("ulSerialNumber", serialNum));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<SnUpperLevel> snUpperLevelList = cr.list();
+        return snUpperLevelList;
+    }
 }

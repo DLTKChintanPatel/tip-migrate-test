@@ -1,4 +1,4 @@
-// LINT_TAG C3A1CDF9C83BDC2CD0B2C60AB4EB7C7B887E77D28AB4629063C1C8BEC346D178
+// LINT_TAG 5FFF0CB44D65753A3264FA740E6DB6859B1B0FBE52DF867795E71DFD7F2BF9B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1645,6 +1645,15 @@ public class ShopFloorService {
             opRev = assignStep.getOpcodeRevision();
             stepOrder = assignStep.getStepOrder();
             stepOrderSub = assignStep.getStepOrderSub();
+        } else if (!StringHelper.isNullorEmpty(assignName)){
+            GOperation operation = operationDAO.getOperation(assignName, buList);
+            if (!isNull(operation)) {
+                op = operation.getOperationCode();
+                opCtrlIns = operation.getOpControlInspection();
+                opCtrlMfg = operation.getOpControlManufacturing();
+                opCtrlOsp = operation.getOpControlOsp();
+                opRev = operation.getRevision();
+            }
         }
 
         if ( nextStep != null ) {
@@ -4684,6 +4693,7 @@ public class ShopFloorService {
                         GWorkOrders workOrderData = workOrderDAO.getActiveWorkOrder(operationStep.getWorkOrder(), buList);
                         if(workOrderData != null) {
                             GItemMaster partDetail = itemDAO.getItemMaster(workOrderData.getPartNumber(), workOrderData.getBusinessUnit());
+                            GItemMasterExt partDetailExt = partDetail != null ? itemDAO.getItemMasterExtByPk(partDetail.getGItemMasterPk()) :  null;
                             OperationStepBatchDTO batchDto = new OperationStepBatchDTO();
                             batchDto.setWorkOrder(workOrderData.getWorkOrder());
                             batchDto.setPartNumber(workOrderData.getPartNumber());
@@ -4691,6 +4701,7 @@ public class ShopFloorService {
                             batchDto.setPlanRevision(workOrderData.getPlanRevision());
                             batchDto.setPartDesc(partDetail != null ? partDetail.getPartDesc() : null);
                             batchDto.setPartRevision(partDetail != null ? partDetail.getPartRevision() : null);
+                            batchDto.setManufacturingPlanRequired(partDetailExt != null ? partDetailExt.getManufacturingPlanRequired() : null);
                             batchDto.setWorkOrderQty(workOrderData.getOrderQty());
                             batchDto.setTemplateRouteNumberUsed(workOrderData.getTemplateRouteNumberUsed());
                             batchDto.setTemplateRouterCodeUsed(workOrderData.getTemplateRouteCodeUsed());

@@ -2947,7 +2947,7 @@ public class TraceableConfigurationListService {
                 errorMessage = "DUPLICATE_NON_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0012
             }
         } else {
-            snUpperList = snUpperLevelDAO.getSnUpperLevelByTraceability(null, null, null, null, null, null, businessUnit, requestDTO.getUlPartNumber(), requestDTO.getUlSerialNumber());
+            snUpperList = snUpperLevelDAO.getSnUpperLevelListByPartSerial(requestDTO.getUlPartNumber(), requestDTO.getUlSerialNumber(), businessUnit);
             if(snUpperList != null && snUpperList.size() > 0) {
                 errorMessage = "DUPLICATE_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0013
             }
