@@ -1,4 +1,4 @@
-// LINT_TAG 988E34581D35ECBAF217C885D275954767E238E7AE65AE7C51BC5A63D1BC56FA
+// LINT_TAG A4D1713927CBCC7BC0EA9644593733CEEEA7F542C76A806D29CA354676CBB43E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -146,7 +146,6 @@ import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.caSupplierRecoverySaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
-import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
@@ -655,13 +654,14 @@ public class CorrectiveActionService extends BaseDAO {
                     break;
                 case "SHAND_CA_MEMO":
                     sql.append("(");
-                    if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-                        sql.append("CATSEARCH(CA_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
-                    } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-                        sql.append("CONTAINS(CA_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
-                    } else {
-                        sql.append("1 = 1");
-                    }
+                    sql.append("CA_MEMO_TEXT LIKE " + StringHelper.stringToSQLString("%" + curr.getValues().get(0).toString() + "%"));
+//                    if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+//                        sql.append("CATSEARCH(CA_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
+//                    } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+//                        sql.append("CONTAINS(CA_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
+//                    } else {
+//                        sql.append("1 = 1");
+//                    }
                     sql.append(")");
                     criteria.set(critIdx, sql.toString());
                     break;
