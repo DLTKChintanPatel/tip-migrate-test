@@ -1,4 +1,4 @@
-// LINT_TAG 635B18E95AAB5CEE090C56F340040D27A85728C0C91C266806AB041BD5B535BD
+// LINT_TAG B3AD62564C815AE75FA1855663B39D1FDECB9D06887493960973625E788D7235
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -125,15 +125,6 @@ public class NcSQMListDTO {
     private String lotNumber;
     private String productGroup;
     private String productSubgroup;
-    private String owner;
-
-    public String getOwner() {
-        return owner;
-    }
-
-    public void setOwner(String owner) {
-        this.owner = owner;
-    }
 
     public void setNcFailChain(String ncFailChain) {
         this.ncFailChain = ncFailChain;

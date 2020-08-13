@@ -591,11 +591,6 @@
     <property name="salesOrderLineNumber" type="string">
       <column length="10" name="SALES_ORDER_LINE_NUMBER"/>
     </property>
-    <property name="owner" type="string">
-      <column length="8" name="OWNER">
-        <comment>Owner Information for identification</comment>
-      </column>
-    </property>
   </class>
 
   <database-object>
