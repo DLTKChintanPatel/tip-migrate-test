@@ -4,14 +4,16 @@
             <div class="col-sm-6">
                 <div class="row equal-margin">
                     <div class="col-ms-6 col-sm-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Machine_Code', vm)" >{{vm.vari[0].MACHINE}}</label>
-                        <input type="text" maxlength="6" class="form-control" ng-model="vm.domain.queryData.machine" capitalize="true" name="none" autocomplete="off"/>
+                        <label>{{vm.vari[0].MACHINE}}</label>
+                        <input type="text" maxlength="6" class="form-control" ng-model="vm.domain.queryData.machine" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].MACHINE, 'Machine_Code', vm)" />
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-ms-6 col-sm-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control" maxlength="40" ng-model="vm.domain.queryData.machineDesc" name="none" autocomplete="off"/>
+                        <label>{{vm.vari[0].DESCRIPTION}}</label>
+                        <input type="text" class="form-control" maxlength="40" ng-model="vm.domain.queryData.machineDesc" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
                     </div>
                 </div>
             </div>

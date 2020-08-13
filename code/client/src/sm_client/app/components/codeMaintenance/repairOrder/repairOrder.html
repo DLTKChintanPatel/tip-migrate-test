@@ -4,12 +4,14 @@
             <h4>{{ vm.vari[0].REPAIR_ORDER}}</h4>
         </div>
         <div class="col-md-2 col-sm-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Repair_Number_Order', vm)" >{{vm.vari[0].REPAIR_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.repairNumber" readonly  name="none" autocomplete="off"/>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_NUMBER}}">{{vm.vari[0].REPAIR_NUMBER}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.repairNumber" readonly  name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].REPAIR_NUMBER, 'Repair_Number_Order', vm)"/>
         </div>
         <div class="col-md-2 col-sm-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit" readonly  name="none" autocomplete="off"/>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit" readonly  name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" />
         </div>
         <div class="col-md-6 col-sm-4">
             <div class="pull-right">

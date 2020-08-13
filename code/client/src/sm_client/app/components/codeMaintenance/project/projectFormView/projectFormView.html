@@ -2,54 +2,55 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Project_Number', vm)" >{{vm.vari[0].PROJECT}}</label>
+                <label>{{vm.vari[0].PROJECT}}</label>
                 <span class="required">*</span>
                 <input id="project" type="text" class="form-control" capitalize="true" ng-model="vm.record.project" ng-disabled='!vm.domain.newRecord' ng-change="vm.valueChanged()"
-                    maxlength='50'  name="project" autocomplete="off"/>
+                    maxlength='50'  name="project" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PROJECT, 'Project_Number', vm)" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].PROJECT_DESCRIPTION}}</label>
+                <label>{{vm.vari[0].PROJECT_DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.projectDesc" ng-disabled='vm.isFieldReadOnly()' ng-change="vm.valueChanged()"
-                    maxlength='60'  name="none" autocomplete="off"/>
+                    maxlength='60'  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PROJECT_DESCRIPTION, 'Description', vm)" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Contract', vm)" >{{vm.vari[0].CONTRACT}}</label>
+                <label >{{vm.vari[0].CONTRACT}}</label>
                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.contract" ng-disabled='vm.isFieldReadOnly()' ng-change="vm.valueChanged()"
-                    maxlength='130'  name="none" autocomplete="off"/>
+                    maxlength='130'  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CONTRACT, 'Contract', vm)"/>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Priority_Rating', vm)" >{{vm.vari[0].PRIORITY_RATING}}</label>
+                <label>{{vm.vari[0].PRIORITY_RATING}}</label>
                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.priorityRating" ng-disabled='vm.isFieldReadOnly()'
-                    ng-change="vm.valueChanged()" maxlength='30'  name="none" autocomplete="off"/>
+                    ng-change="vm.valueChanged()" maxlength='30'  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PRIORITY_RATING, 'Priority_Rating', vm)" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Contract', vm)" >{{vm.vari[0].CONTRACT_TYPE}}</label>
-                <select class="form-control" ng-model="vm.record.contractType" ng-disabled="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-options="option for option in vm.domain.contractCodeOptions"></select>
+                <label>{{vm.vari[0].CONTRACT_TYPE}}</label>
+                <select class="form-control" ng-model="vm.record.contractType" ng-disabled="vm.isFieldReadOnly()" ng-change="vm.valueChanged()"
+                ng-options="option for option in vm.domain.contractCodeOptions" ng-focus="vm.helpModaListener(vm.vari[0].CONTRACT_TYPE, 'Contract', vm)" ></select>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.valueChanged()"
-                    maxlength='3'  name="none" autocomplete="off"/>
+                    maxlength='3'  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" />
             </div>
         </div>
     </div>
@@ -70,7 +71,8 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.record.whoModified" readonly name="none"/>
+                <input type="text" class="form-control input-sm" ng-model="vm.record.whoModified" readonly name="none"
+                ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'REVISED_BY', vm)" />
             </div>
         </div>
     </div>
@@ -78,7 +80,8 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control input-sm" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateModified)" readonly name="none"/>
+                <input type="text" class="form-control input-sm" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateModified)" readonly name="none"
+                ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'DATE_REVISED', vm)" />
             </div>
         </div>
     </div>

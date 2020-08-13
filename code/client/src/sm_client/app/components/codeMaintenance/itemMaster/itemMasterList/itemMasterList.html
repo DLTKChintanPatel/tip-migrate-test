@@ -72,10 +72,11 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3">
-                        <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Routing_Number', vm)" >{{ vm.vari[0].ROUTING_NUMBER }}</label>
+                        <label class="pull-right">{{ vm.vari[0].ROUTING_NUMBER }}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 ">
-                        <input type="text" class="form-control" ng-model="vm.routeNumber"  name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.routeNumber"  name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', vm)" >
                     </div>
                 </div>
             </div>
@@ -96,62 +97,86 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3">
-                        <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Family', vm)" >{{ vm.vari[0].PART_FAMILY }}</label>
+                        <label class="pull-right">{{ vm.vari[0].PART_FAMILY }}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.partFamily" ng-disabled="vm.clearPartFamily == 'T'" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.clearPartFamily == 'T'" ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.partFamily" ng-disabled="vm.clearPartFamily == 'T'" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PART_FAMILY, 'Part_Family', vm)" >
+                        <span ng-disabled="vm.clearPartFamily == 'T'" ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-3 col-md-8 col-sm-offset-2 col-sm-8">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Clear_Existing', vm)" ><input type="checkbox" ng-model="vm.clearPartFamily"  ng-change="vm.partFamily = ''" ng-true-value="'T'" ng-false-value="'F'"> {{ vm.vari[0].CLEAR_EXISTING_PART_FAMILY }} </label>
+                        <label>
+                            <input type="checkbox" ng-model="vm.clearPartFamily" ng-change="vm.partFamily = ''" ng-true-value="'T'" ng-false-value="'F'"
+                            ng-focus="vm.helpModaListener(vm.vari[0].CLEAR_EXISTING_PART_FAMILY, 'Clear_Existing', vm)">
+                            {{vm.vari[0].CLEAR_EXISTING_PART_FAMILY}}
+                        </label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3">
-                        <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Route_Code', vm)" >{{ vm.vari[0].ROUTE_CODE }}</label>
+                        <label class="pull-right">{{vm.vari[0].ROUTE_CODE}}</label>
                     </div>
                     <div class="col-md-4 col-sm-4 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.routeCode" ng-disabled="vm.clearRouteCode == 'T'" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.clearRouteCode == 'T'" ng-click="vm.openRouteFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.routeCode" ng-disabled="vm.clearRouteCode == 'T'" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].ROUTE_CODE, 'Route_Code', vm)" >
+                        <span ng-disabled="vm.clearRouteCode == 'T'" ng-click="vm.openRouteFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-3 col-md-8 col-sm-offset-2 col-sm-8">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Clear_Existing', vm)" ><input type="checkbox" ng-model="vm.clearRouteCode" ng-change="vm.routeCode = ''" ng-true-value="'T'" ng-false-value="'F'"> {{ vm.vari[0].CLEAR_EXISTING_ROUTE_CODE}} </label>
+                        <label>
+                            <input type="checkbox" ng-model="vm.clearRouteCode" ng-change="vm.routeCode = ''" ng-true-value="'T'" ng-false-value="'F'"
+                            ng-focus="vm.helpModaListener(vm.vari[0].CLEAR_EXISTING_ROUTE_CODE, 'Clear_Existing', vm)">
+                            {{vm.vari[0].CLEAR_EXISTING_ROUTE_CODE}}
+                        </label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3">
-                        <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Group', vm)" >{{ vm.vari[0].PART_GROUP }}</label>
+                        <label class="pull-right">{{vm.vari[0].PART_GROUP}}</label>
                     </div>
                     <div class="col-md-4 col-sm-4 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.partGroup" ng-disabled="vm.clearPartGroup == 'T'" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.clearRouteCode == 'T'" ng-click="vm.openPartGroupForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.partGroup" ng-disabled="vm.clearPartGroup == 'T'" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PART_GROUP, 'Part_Group', vm)">
+                        <span ng-disabled="vm.clearRouteCode == 'T'" ng-click="vm.openPartGroupForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-3 col-md-8 col-sm-offset-2 col-sm-8">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Clear_Existing', vm)" ><input type="checkbox" ng-model="vm.clearPartGroup" ng-change="vm.partGroup = ''" ng-true-value="'T'" ng-false-value="'F'"> {{ vm.vari[0].CLEAR_EXISTING_PART_GROUP}} </label>
+                        <label>
+                            <input type="checkbox" ng-model="vm.clearPartGroup" ng-change="vm.partGroup = ''" ng-true-value="'T'" ng-false-value="'F'"
+                            ng-focus="vm.helpModaListener(vm.vari[0].CLEAR_EXISTING_PART_GROUP, 'Clear_Existing', vm)">
+                            {{vm.vari[0].CLEAR_EXISTING_PART_GROUP}}
+                        </label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3">
-                        <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Country', vm)" >{{ vm.vari[0].COUNTRY_CODE }}</label>
+                        <label class="pull-right">{{vm.vari[0].COUNTRY_CODE}}</label>
                     </div>
                     <div class="col-md-4 col-sm-4 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.countryCode" ng-disabled="vm.clearCountryCode == 'T'" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.clearCountryCode == 'T'" ng-click="vm.openCountryCodeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.countryCode" ng-disabled="vm.clearCountryCode == 'T'" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].COUNTRY_CODE, 'Country', vm)" >
+                        <span ng-disabled="vm.clearCountryCode == 'T'" ng-click="vm.openCountryCodeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-3 col-md-8 col-sm-offset-2 col-sm-8">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Clear_Existing', vm)" ><input type="checkbox" ng-model="vm.clearCountryCode" ng-change="vm.countryCode = ''" ng-true-value="'T'" ng-false-value="'F'"> {{ vm.vari[0].CLEAR_EXISTING_COUNTRY_CODE}} </label>
+                        <label>
+                            <input type="checkbox" ng-model="vm.clearCountryCode" ng-change="vm.countryCode = ''" ng-true-value="'T'" ng-false-value="'F'"
+                            ng-focus="vm.helpModaListener(vm.vari[0].CLEAR_EXISTING_COUNTRY_CODE, 'Clear_Existing', vm)">
+                            {{vm.vari[0].CLEAR_EXISTING_COUNTRY_CODE}}
+                        </label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3">
-                        <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'COTS_Item', vm)" >{{ vm.vari[0].COTS_ITEM }}</label>
+                        <label class="pull-right">{{vm.vari[0].COTS_ITEM}}</label>
                     </div>
                     <div class="col-md-2 col-sm-2">
-                        <select class="form-control" ng-model="vm.cotsItem" >
+                        <select class="form-control" ng-model="vm.cotsItem" ng-focus="vm.helpModaListener(vm.vari[0].COTS_ITEM, 'COTS_Item', vm)">
                             <option ng-repeat="select in vm.cotsItemArray" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>
