@@ -4,15 +4,15 @@
         <div class="row form-inline">
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label for="headerLines" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'In_Header', vm)" >{{vm.vari[0].BLANK_LINES_IN_HEADER}}</label>
+                    <label for="headerLines" >{{vm.vari[0].BLANK_LINES_IN_HEADER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" validate-number class="form-control input-sm" id="headerLines" ng-disabled="vm.headerService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.headerService.commAdminData.dfltLinesHeader" ng-change="vm.updateField()">
+                    <input type="text" validate-number class="form-control input-sm" id="headerLines" ng-disabled="vm.headerService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.headerService.commAdminData.dfltLinesHeader" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].BLANK_LINES_IN_HEADER, 'In_Header', vm)">
                 </div>
             </div>
             <div class="col-sm-12">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Address_Lines', vm)" >
-                    <input type="checkbox" id="showAddressLines" ng-disabled="vm.headerService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.headerService.commAdminData.showAddressMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                <label >
+                    <input type="checkbox" id="showAddressLines" ng-disabled="vm.headerService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.headerService.commAdminData.showAddressMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_ADDRESS_LINES, 'Show_Address_Lines', vm)">
                     {{vm.vari[0].SHOW_ADDRESS_LINES}}
                 </label>
             </div>

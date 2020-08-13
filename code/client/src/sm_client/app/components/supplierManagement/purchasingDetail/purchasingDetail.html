@@ -35,10 +35,10 @@
         <div class="col-sm-6">
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label for="poNumber" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Number', vm)" >{{vm.vari[0].PO_NUMBER}}</label>
+                    <label for="poNumber" >{{vm.vari[0].PO_NUMBER}}</label>
                 </div>
                 <div class="col-sm-6">
-                    <input type="text" class="form-control input-sm" id="poNumber" readonly ng-model="vm.purchaseData.poNumber" name="poNumber" name="poNumber" autocomplete="off">
+                    <input type="text" class="form-control input-sm" id="poNumber" readonly ng-model="vm.purchaseData.poNumber" name="poNumber" name="poNumber" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PO_NUMBER, 'PO_Number', vm)">
                 </div>
                 <!-- <div class="col-sm-3">
                     <button class="btn btn-primary" ng-attr-title=" {{ vm.vari[0].PREVIEW_CRITERIA }}" ng-disabled="!vm.pdService.anyPurchaseOrders || vm.purchaseData.inspRequired=='F'" ng-click="vm.getInspectionPlan()">{{ vm.vari[0].PREVIEW_CRITERIA }}</button>
@@ -46,16 +46,16 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-sm-3">
-                    <label for="poLine" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Line_Number', vm)" >{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                    <label for="poLine" >{{vm.vari[0].PO_LINE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control input-sm" id="poLine" readonly ng-model="vm.purchaseData.poLine" name="poLine" name="poLine" autocomplete="off">
+                    <input type="text" class="form-control input-sm" id="poLine" readonly ng-model="vm.purchaseData.poLine" name="poLine" name="poLine" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', vm)">
                 </div>
                 <div class="col-sm-3">
-                    <label for="releaseNumber" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Release_Number', vm)" >{{vm.vari[0].RELEASE_NUMBER}}</label>
+                    <label for="releaseNumber" >{{vm.vari[0].RELEASE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control input-sm" id="releaseNumber" readonly ng-model="vm.purchaseData.releaseNumber" name="releaseNumber" name="releaseNumber" autocomplete="off">
+                    <input type="text" class="form-control input-sm" id="releaseNumber" readonly ng-model="vm.purchaseData.releaseNumber" name="releaseNumber" name="releaseNumber" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].RELEASE_NUMBER, 'Release_Number', vm)">
                 </div>
             </div>
         </div>

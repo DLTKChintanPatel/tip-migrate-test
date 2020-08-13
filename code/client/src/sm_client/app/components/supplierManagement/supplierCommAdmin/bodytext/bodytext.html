@@ -3,8 +3,8 @@
         <div class="row">
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Trends', vm)" >
-                    <input type="checkbox" id="showTrendsPara" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showTrendsMtsn" ng-true-value="'T'" ng-false-value="'F'">
+                    <label >
+                    <input type="checkbox" id="showTrendsPara" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showTrendsMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_TRENDS_PARAGRAPH, 'Show_Trends', vm)">
                     {{vm.vari[0].SHOW_TRENDS_PARAGRAPH}}
                 </label>
                 </div>
@@ -73,17 +73,17 @@
             <div class="col-sm-12 text-center">&nbsp;</div>
             <div class="col-sm-12">
                 <div class="col-sm-4">
-                    <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Current_Month_Details', vm)" >
+                    <label class="pull-right" >
                         {{vm.vari[0].SHOW_CURRENT_MONTH_DETAIL}}
-                        <input type="checkbox" id="showCurrMonthDetail"  ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showMonthDetail" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showCurrMonthDetail"  ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showMonthDetail" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_CURRENT_MONTH_DETAIL, 'Show_Current_Month_Details', vm)">
                     </label>
                 </div>
                 <div class="col-sm-2">
                 </div>
                 <div class="col-sm-4">
-                    <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Delivery_Window', vm)" >
+                    <label class="pull-right" >
                         {{vm.vari[0].SHOW_DELIVERY_WINDOW}}
-                        <input type="checkbox" id="showDevWindow" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showDelvryWindow" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showDevWindow" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showDelvryWindow" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_DELIVERY_WINDOW, 'Show_Delivery_Window', vm)">
                     </label>
                 </div>
                 <div class="col-sm-2">
@@ -91,19 +91,19 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-4">
-                    <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Year_Month_Range', vm)" >
+                    <label class="pull-right" >
                         {{vm.vari[0].SHOW_YEAR_MONTH_RANGE}}
-                        <input type="checkbox" id="showYearMonth"  ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showYearMonth" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showYearMonth"  ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showYearMonth" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_YEAR_MONTH_RANGE, 'Show_Year_Month_Range', vm)">
                     </label>
                 </div>
                 <div class="col-sm-2">
                     <select type="text" class="form-control input-sm" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.commAdminData.showYearMonth == 'F' || vm.domain.isScreenReadOnlyForAdmin" id='yearMonth' ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.periodsYearMonth"
-                        ng-options="temp for temp in vm.availablePeriods"></select>
+                        ng-options="temp for temp in vm.availablePeriods" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_YEAR_MONTH_RANGE, 'Show_Year_Month_Range', vm)"></select>
                 </div>
                 <div class="col-sm-4">
-                    <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_One_Month_Rating_History', vm)" >
+                    <label class="pull-right" >
                         {{vm.vari[0].SHOW_ONE_MONTH_RATING_HISTORY}}
-                        <input type="checkbox" id="showMonthRating" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.show6MonthTrend" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showMonthRating" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.show6MonthTrend" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_ONE_MONTH_RATING_HISTORY, 'Show_One_Month_Rating_History', vm)">
                     </label>
                 </div>
                 <div class="col-sm-2">
@@ -113,36 +113,36 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-4">
-                    <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_NC_CA_Summary', vm)" >
+                    <label class="pull-right" >
                         {{vm.vari[0].SHOW_CORRECTIVE_ACTION_SUMMARY}}
-                        <input type="checkbox" id="showCorrAction" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showCaSummary" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showCorrAction" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showCaSummary" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_CORRECTIVE_ACTION_SUMMARY, 'Show_NC_CA_Summary', vm)">
                     </label>
                 </div>
                 <div class="col-sm-2">
                     <select type="text" class="form-control input-sm" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.commAdminData.showCaSummary == 'F' || vm.domain.isScreenReadOnlyForAdmin" id='correctAction' ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.periodsCaSummary"
-                        ng-options="temp for temp in vm.availablePeriods"></select>
+                        ng-options="temp for temp in vm.availablePeriods" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_CORRECTIVE_ACTION_SUMMARY, 'Show_NC_CA_Summary', vm)"></select>
                 </div>
                 <div class="col-sm-4">
-                    <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Blended_Rating', vm)" >
+                    <label class="pull-right" >
                         {{vm.vari[0].SHOW_BLENDED_RATING}}
-                        <input type="checkbox" id="showBlendedRating" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin"  ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showBlendedRating" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showBlendedRating" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin"  ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showBlendedRating" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_BLENDED_RATING, 'Show_Blended_Rating', vm)">
                     </label>
                 </div>
                 <div class="col-sm-2">
                     <select type="text" class="form-control input-sm" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.commAdminData.showBlendedRating == 'F' || vm.domain.isScreenReadOnlyForAdmin" id='blendedRating' ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.periodsBlendedRating"
-                        ng-options="temp for temp in vm.availablePeriods"></select>
+                        ng-options="temp for temp in vm.availablePeriods" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_BLENDED_RATING, 'Show_Blended_Rating', vm)"></select>
                 </div>
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-4">
-                    <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_NC_CA_Summary', vm)" >
+                    <label class="pull-right" >
                         {{vm.vari[0].SHOW_NONCONFORMANCE_SUMMARY}}
-                        <input type="checkbox" id="showNonconSumm" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showNcSummary" ng-true-value="'T'" ng-false-value="'F'">
+                        <input type="checkbox" id="showNonconSumm" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showNcSummary" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_NONCONFORMANCE_SUMMARY, 'Show_NC_CA_Summary', vm)">
                     </label>
                 </div>
                 <div class="col-sm-2">
                     <select type="text" class="form-control input-sm" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.bodytextService.commAdminData.showNcSummary == 'F' || vm.domain.isScreenReadOnlyForAdmin" id='nonconSummary' ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.periodsNcSummary"
-                        ng-options="temp for temp in vm.availablePeriods"></select>
+                        ng-options="temp for temp in vm.availablePeriods" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_NONCONFORMANCE_SUMMARY, 'Show_NC_CA_Summary', vm)"></select>
                 </div>
                 <div class="col-sm-6">
                 </div>
@@ -150,8 +150,8 @@
             <div class="col-sm-12">&nbsp;</div>
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Goals', vm)" >
-                    <input type="checkbox" id="addGoals" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showGoalsMtsn" ng-true-value="'T'" ng-false-value="'F'">
+                    <label >
+                    <input type="checkbox" id="addGoals" ng-disabled="vm.bodytextService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-change="vm.updateField()" ng-model="vm.bodytextService.commAdminData.showGoalsMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].GOALS, 'Show_Goals', vm)">
                     {{vm.vari[0].GOALS}}
                 </label>
                 </div>

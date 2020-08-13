@@ -18,25 +18,25 @@
     <div class="row">
         <div class="col-sm-12">
             <div class="col-sm-3">
-                <label for="" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
+                <label for="" >{{vm.vari[0].PART_NUMBER}}</label>
             </div>
             <div class="col-sm-4">
             </div>
             <div class="col-sm-3">
-                <label for="" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Commodity_Code', vm)" >{{vm.vari[0].COMMODITY_CODE}}</label>
+                <label for="" >{{vm.vari[0].COMMODITY_CODE}}</label>
             </div>
         </div>
         <div class="col-sm-12">
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="partnumber" placeholder="" ng-model="vm.partNumber" ng-disabled="vm.isBidCalcViewOnly" ng-blur="vm.findPart()" capitalize="true" name="partnumber" autocomplete="off">
+                <input type="text" class="form-control input-sm" id="partnumber" placeholder="" ng-model="vm.partNumber" ng-disabled="vm.isBidCalcViewOnly" ng-blur="vm.findPart()" capitalize="true" name="partnumber" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)">
                 <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                     ng-click="vm.loadPartNumber()"><i class="fa fa-ellipsis-v" /></span>
             </div>
             <div class="col-sm-4">
-                <input type="text" style="width:100%" class="form-control input-sm" id="pndescription" placeholder="" readonly ng-model="vm.partNumberDescription" name="pndescription" name="pndescription" autocomplete="off">
+                <input type="text" style="width:100%" class="form-control input-sm" id="pndescription" placeholder="" readonly ng-model="vm.partNumberDescription" name="pndescription" name="pndescription" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)">
             </div>
             <div class="col-sm-3">
-                <input type="text" size="25" class="form-control input-sm" id="commoditycode" placeholder="" readonly ng-model="vm.commodityCode" name="commoditycode" name="commoditycode" autocomplete="off">
+                <input type="text" size="25" class="form-control input-sm" id="commoditycode" placeholder="" readonly ng-model="vm.commodityCode" name="commoditycode" name="commoditycode" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', vm)">
             </div>
             <div class="col-sm-2">
                 <button type="button" class="btn-sm btn-primary" ng-click="vm.clearGrid()" ng-disabled="vm.isBidCalcViewOnly">{{vm.vari[0].CLEAR_GRID}}</button>
