@@ -12,77 +12,77 @@
                     <div class="col-sm-12 col-md-6">
                         <div class="col-sm-12 margin-btn-rows">
                             <div class="col-sm-5">
-                                <label for="supplierSearch" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier', vm)" >{{vm.vari[0].SUPPLIER}}</label>
+                                <label for="supplierSearch" >{{vm.vari[0].SUPPLIER}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="supplierSearch" ng-disabled="!vm.userCanEdit" size="30" ng-model="vm.vmrQueryBuildService.supplier" name="supplierSearch" autocomplete="off">
+                                <input type="text" class="form-control input-sm" id="supplierSearch" ng-disabled="!vm.userCanEdit" size="30" ng-model="vm.vmrQueryBuildService.supplier" name="supplierSearch" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER, 'Supplier', vm)">
                                 <span ng-click="vm.openVMRSupplierFindForm(false)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                             </div>
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
                             <div class="col-sm-5">
-                                <label for="supplierNameSeach" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier_Name', vm)" >{{vm.vari[0].SUPPLIER_NAME}}</label>
+                                <label for="supplierNameSeach" >{{vm.vari[0].SUPPLIER_NAME}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="supplierNameSeach" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.supplierName" name="supplierNameSeach" autocomplete="off">
+                                <input type="text" class="form-control input-sm" id="supplierNameSeach" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.supplierName" name="supplierNameSeach" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER_NAME, 'Supplier_Name', vm)">
                             </div>
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
                             <div class="col-sm-5">
-                                <label for="vendorType" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier_Type', vm)" >{{vm.vari[0].SUPPLIER_TYPE}}</label>
+                                <label for="vendorType" >{{vm.vari[0].SUPPLIER_TYPE}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <select type="text" class="form-control input-sm" id="vendorType" ng-options="item as item.vendorType for item in vm.supplierTypeList" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.supplierType"></select>
+                                <select type="text" class="form-control input-sm" id="vendorType" ng-options="item as item.vendorType for item in vm.supplierTypeList" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.supplierType" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER_TYPE, 'Supplier_Type', vm)"></select>
                             </div>    
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
                             <div class="col-sm-5">
-                                <label for="srCatagory" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'SR_Category', vm)" >{{vm.vari[0].SR_CATEGORY}}</label>
+                                <label for="srCatagory" >{{vm.vari[0].SR_CATEGORY}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <select type="text" class="form-control input-sm" id="srCatagory" ng-options="item as item.srCategory for item in vm.supplierCategoryList" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.supplierCatagory"></select>
+                                <select type="text" class="form-control input-sm" id="srCatagory" ng-options="item as item.srCategory for item in vm.supplierCategoryList" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.supplierCatagory" ng-focus="vm.helpModaListener(vm.vari[0].SR_CATEGORY, 'SR_Category', vm)"></select>
                             </div>  
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
                             <div class="col-sm-5">
-                                <label for="city" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'City', vm)" >{{vm.vari[0].CITY}}</label>
+                                <label for="city" >{{vm.vari[0].CITY}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="city" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.city" name="city" autocomplete="off">
+                                <input type="text" class="form-control input-sm" id="city" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.city" name="city" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CITY, 'City', vm)">
                             </div> 
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
                             <div class="col-sm-5">
-                                <label for="state" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'State', vm)" >{{vm.vari[0].STATE}}</label>
+                                <label for="state" >{{vm.vari[0].STATE}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="state" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.state" name="state" autocomplete="off">
+                                <input type="text" class="form-control input-sm" id="state" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.state" name="state" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].STATE, 'State', vm)">
                             </div>  
                         </div>
                     </div> 
                     <div class="col-sm-12 col-md-6">
                         <div class="col-sm-12 margin-btn-rows">
                             <div class="col-sm-5">
-                                <label for="printGroup" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Print_Group', vm)" >{{vm.vari[0].PRINT_GROUP}}</label>
+                                <label for="printGroup" >{{vm.vari[0].PRINT_GROUP}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="printGroup" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.printGroup" name="printGroup" autocomplete="off">
+                                <input type="text" class="form-control input-sm" id="printGroup" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.printGroup" name="printGroup" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PRINT_GROUP, 'Print_Group', vm)">
                             </div>  
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
                             <div class="col-sm-5">
-                                <label for="ratingMonth" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Month', vm)" >{{vm.vari[0].RATE_MONTH}}</label>
+                                <label for="ratingMonth" >{{vm.vari[0].RATE_MONTH}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" validate-number class="form-control input-sm" id="ratingMonth" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.ratingMonth">
+                                <input type="text" validate-number class="form-control input-sm" id="ratingMonth" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.ratingMonth" ng-focus="vm.helpModaListener(vm.vari[0].RATE_MONTH, 'Month', vm)">
                             </div>   
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
                             <div class="col-sm-5">
-                                <label for="ratingYear" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Year', vm)" >{{vm.vari[0].RATE_YEAR}}</label>
+                                <label for="ratingYear" >{{vm.vari[0].RATE_YEAR}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" validate-number class="form-control input-sm" id="ratingYear" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.ratingYear">
+                                <input type="text" validate-number class="form-control input-sm" id="ratingYear" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.ratingYear" ng-focus="vm.helpModaListener(vm.vari[0].RATE_YEAR, 'Year', vm)">
                             </div>  
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
@@ -99,19 +99,19 @@
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
                             <div class="col-sm-5">
-                                <label for="parentSupplierId" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Parent_Supplier_ID', vm)" >{{vm.vari[0].SM_PARENT_SUPPLIER_ID}}</label>
+                                <label for="parentSupplierId" >{{vm.vari[0].SM_PARENT_SUPPLIER_ID}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="parentSupplierId" ng-disabled="!vm.userCanEdit" size="30" ng-model="vm.vmrQueryBuildService.parentSupplierId" name="parentSupplierId" autocomplete="off">
+                                <input type="text" class="form-control input-sm" id="parentSupplierId" ng-disabled="!vm.userCanEdit" size="30" ng-model="vm.vmrQueryBuildService.parentSupplierId" name="parentSupplierId" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SM_PARENT_SUPPLIER_ID, 'Parent_Supplier_ID', vm)" >
                                 <span ng-click="vm.openVMRSupplierFindForm(true)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                             </div>
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
                             <div class="col-sm-5">
-                                <label for="surveyApprovalClass" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Survey_Approval_Class', vm)" >{{vm.vari[0].SURVEY_APPROVAL_CLASS}}</label>
+                                <label for="surveyApprovalClass" >{{vm.vari[0].SURVEY_APPROVAL_CLASS}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="surveyApprovalClass" ng-disabled="!vm.userCanEdit" size="30" ng-model="vm.vmrQueryBuildService.surveyApprovalClass" name="surveyApprovalClass" autocomplete="off">
+                                <input type="text" class="form-control input-sm" id="surveyApprovalClass" ng-disabled="!vm.userCanEdit" size="30" ng-model="vm.vmrQueryBuildService.surveyApprovalClass" name="surveyApprovalClass" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SURVEY_APPROVAL_CLASS, 'Survey_Approval_Class', vm)">
                                 <span ng-click="vm.openSurveyApprovalFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                             </div>  
                         </div>
@@ -120,17 +120,17 @@
 
                 <div class="col-sm-4">
                     <div class="col-sm-12">
-                        <label for="sorting" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Order_By_GB', vm)" >{{vm.vari[0].ORDER_BY}}</label>
+                        <label for="sorting" ng-focus="vm.helpModaListener(vm.vari[0].ORDER_BY, 'Order_By_GB', vm)" >{{vm.vari[0].ORDER_BY}}</label>
                     </div>
                     <div class="col-sm-12">
-                        <label class="radio-inline" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Order_By_GB', vm)" >
-                            <input type="radio" name="sorting" ng-model="vm.vmrQueryBuildService.resultsFilters.orderBy" id="bySupplier" value="S" checked="checked" > 
+                        <label class="radio-inline" >
+                            <input type="radio" name="sorting" ng-model="vm.vmrQueryBuildService.resultsFilters.orderBy" id="bySupplier" value="S" checked="checked" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER, 'Order_By_GB', vm)"> 
                             {{vm.vari[0].SUPPLIER}}
                         </label>
                     </div>
                     <div class="col-sm-12">
-                        <label class="radio-inline" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Order_By_GB', vm)" >
-                            <input type="radio" name="sorting" ng-model="vm.vmrQueryBuildService.resultsFilters.orderBy" id="bySupplierName" value="N"> 
+                        <label class="radio-inline" >
+                            <input type="radio" name="sorting" ng-model="vm.vmrQueryBuildService.resultsFilters.orderBy" id="bySupplierName" value="N" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER_NAME, 'Order_By_GB', vm)"> 
                             {{vm.vari[0].SUPPLIER_NAME}}
                         </label>
                     </div>

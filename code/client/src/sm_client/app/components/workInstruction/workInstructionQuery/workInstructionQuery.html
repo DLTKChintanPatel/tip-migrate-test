@@ -72,12 +72,12 @@
                                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</legend>
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" ng-focus="vm.helpModaListener(vm.vari[0].FROM, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].FROM}}</label>
-                                            <input type="date" class="form-control" ng-model="vm.domain.queryData.dateRevisedFrom">
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" >{{vm.vari[0].FROM}}</label>
+                                            <input type="date" class="form-control" ng-model="vm.domain.queryData.dateRevisedFrom" ng-focus="vm.helpModaListener(vm.vari[0].FROM, 'Date_Revised_or_Date_Reviewed', vm)">
                                         </div>
                                         <div class="col-md-12">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" ng-focus="vm.helpModaListener(vm.vari[0].TO, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].TO}}</label>
-                                            <input type="date" class="form-control" ng-model="vm.domain.queryData.dateRevisedTo">
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" >{{vm.vari[0].TO}}</label>
+                                            <input type="date" class="form-control" ng-model="vm.domain.queryData.dateRevisedTo" ng-focus="vm.helpModaListener(vm.vari[0].TO, 'Date_Revised_or_Date_Reviewed', vm)">
                                         </div>
                                     </div>
                                 </fieldset>
@@ -241,12 +241,12 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}">{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</legend>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" ng-focus="vm.helpModaListener(vm.vari[0].FROM, 'Date_Added_to_System', vm)" >{{vm.vari[0].FROM}}</label>
-                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateAddedToSystemFrom">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" >{{vm.vari[0].FROM}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateAddedToSystemFrom" ng-focus="vm.helpModaListener(vm.vari[0].FROM, 'Date_Added_to_System', vm)">
                                 </div>
                                 <div class="col-md-12">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" ng-focus="vm.helpModaListener(vm.vari[0].TO, 'Date_Added_to_System', vm)" >{{vm.vari[0].TO}}</label>
-                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateAddedToSystemTo">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" >{{vm.vari[0].TO}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateAddedToSystemTo" ng-focus="vm.helpModaListener(vm.vari[0].TO, 'Date_Added_to_System', vm)">
                                 </div>
                             </div>
                         </fieldset>
@@ -256,12 +256,12 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_RELEASED}}">{{vm.vari[0].DATE_RELEASED}}</legend>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" ng-focus="vm.helpModaListener(vm.vari[0].FROM, 'Date_Released', vm)" >{{vm.vari[0].FROM}}</label>
-                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateReleasedFrom">
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" >{{vm.vari[0].FROM}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateReleasedFrom" ng-focus="vm.helpModaListener(vm.vari[0].FROM, 'Date_Released', vm)">
                                 </div>
                                 <div class="col-md-12">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" ng-focus="vm.helpModaListener(vm.vari[0].TO, 'Date_Released', vm)" >{{vm.vari[0].TO}}</label>
-                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateReleasedTo" >
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" >{{vm.vari[0].TO}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateReleasedTo" ng-focus="vm.helpModaListener(vm.vari[0].TO, 'Date_Released', vm)">
                                 </div>
                             </div>
                         </fieldset>
@@ -271,12 +271,12 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_COMPLETION_SCHEDULED}}">{{vm.vari[0].DATE_COMPLETION_SCHEDULED}}</legend>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" ng-focus="vm.helpModaListener(vm.vari[0].FROM, 'Date_Completion_Scheduled', vm)" >{{vm.vari[0].FROM}}</label>
-                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateCompletionScheduledFrom" >
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" >{{vm.vari[0].FROM}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateCompletionScheduledFrom" ng-focus="vm.helpModaListener(vm.vari[0].FROM, 'Date_Completion_Scheduled', vm)">
                                 </div>
                                 <div class="col-md-12">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" ng-focus="vm.helpModaListener(vm.vari[0].TO, 'Date_Completion_Scheduled', vm)" >{{vm.vari[0].TO}}</label>
-                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateCompletionScheduledTo" >
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" >{{vm.vari[0].TO}}</label>
+                                    <input type="date" class="form-control" ng-model="vm.domain.dataObject.mdDateCompletionScheduledTo" ng-focus="vm.helpModaListener(vm.vari[0].TO, 'Date_Completion_Scheduled', vm)">
                                 </div>
                             </div>
                         </fieldset>
@@ -453,7 +453,7 @@
         
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].ROUTING_TYPE, 'Routing_Type', vm)" >{{vm.vari[0].ROUTING_TYPE}}</label>
+                            <label >{{vm.vari[0].ROUTING_TYPE}}</label>
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                         </div>
@@ -463,7 +463,7 @@
                     <form name="myForm" class="grooveBorder">
                         <div class="row">
                             <div class="col-sm-12 col-md-4 col-lg-4">
-                                <input type="radio" value="P" ng-model="vm.domain.dataObject.mdRoutingType" id="P">
+                                <input type="radio" value="P" ng-model="vm.domain.dataObject.mdRoutingType" id="P" ng-focus="vm.helpModaListener(vm.vari[0].ROUTING_TYPE, 'Routing_Type', vm)">
                                 <label class="smallText padLeft" for="P">{{vm.vari[0].PRIMARY}}</label>
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">

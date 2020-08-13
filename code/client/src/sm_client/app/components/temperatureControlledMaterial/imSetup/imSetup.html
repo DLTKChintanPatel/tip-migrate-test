@@ -6,16 +6,16 @@
                     <h4>{{ vm.vari[0].TCM_PARAMETERS}}</h4>
                 </div>
                 <div class="col-md-3">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label>
-                    <input class="form-control" type="text" value="{{vm.domain.currentSelectedRecord.revision}}" readonly name="none" autocomplete="off"/>
+                    <label >{{vm.vari[0].REVISION}}</label>
+                    <input class="form-control" type="text" value="{{vm.domain.currentSelectedRecord.revision}}" readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)"/>
                 </div>
                 <div class="col-md-3">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
-                    <input class="form-control" type="text" value="{{vm.domain.currentSelectedRecord.revisionDate | date:'yyyy/MM/dd'}}" readonly name="none" autocomplete="off"/>
+                    <label >{{vm.vari[0].DATE_REVISED}}</label>
+                    <input class="form-control" type="text" value="{{vm.domain.currentSelectedRecord.revisionDate | date:'yyyy/MM/dd'}}" readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)"/>
                 </div>
                 <div class="col-md-3">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
-                    <input class="form-control" type="text" value="{{vm.domain.currentSelectedRecord.revisedBy}}" readonly name="none" autocomplete="off"/>
+                    <label n>{{vm.vari[0].REVISED_BY}}</label>
+                    <input class="form-control" type="text" value="{{vm.domain.currentSelectedRecord.revisedBy}}" readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)"/>
                 </div>
             </div>
         </div>

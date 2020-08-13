@@ -59,8 +59,8 @@
         </div>
         <div class='row'>
             <div class='col-md-4 col-sm-4 col-xs-12'>
-                <label for="user_lastname" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number_Filter', vm)" >{{vm.vari[0].PART_NUMBER_FILTER}}</label>
-                <input type="text" class="form-control input-sm " list="partNumberMRUList" ng-model="vm.partNumFilter" ng-enter="vm.filterChange()"  name="none" autocomplete="off"/>
+                <label for="user_lastname" >{{vm.vari[0].PART_NUMBER_FILTER}}</label>
+                <input type="text" class="form-control input-sm " list="partNumberMRUList" ng-model="vm.partNumFilter" ng-enter="vm.filterChange()"  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER_FILTER, 'Part_Number_Filter', vm)"/>
                 <datalist id="partNumberMRUList">
                     <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                 </datalist>
