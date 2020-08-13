@@ -42,17 +42,19 @@
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Owning_Contract', vm)" >{{ vm.vari[0].OWINING_CONTRACT }}</label>
+                                <label class="pull-right">{{ vm.vari[0].OWINING_CONTRACT }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
-                                <input type="text" class="form-control" maxlength="130"  ng-disabled="vm.owningContractClean == true" ng-model="vm.massUpdateOwningContract" name="none" autocomplete="off"><span
-                                    ng-click="vm.openContractFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" maxlength="130"  ng-disabled="vm.owningContractClean == true" ng-model="vm.massUpdateOwningContract" name="none"
+                                autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].OWINING_CONTRACT, 'Owning_Contract', vm)">
+                                <span ng-click="vm.openContractFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.contractValidate == 'V'" ng-model="vm.owningContractClean"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Clear_Existing', vm)" >{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', vm)" >{{vm.vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
@@ -61,72 +63,79 @@
                                 <label class="pull-right">{{ vm.vari[0].CONTRACT_AUTH_DOCUMENT }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8">
-                                <input type="text" class="form-control" ng-disabled="vm.contractAuthDocClean == true" maxlength="64" ng-model="vm.massUpdateContractAuthDoc" name="none" autocomplete="off">
+                                <input type="text" class="form-control" ng-disabled="vm.contractAuthDocClean == true" maxlength="64" ng-model="vm.massUpdateContractAuthDoc" name="none"
+                                autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CONTRACT_AUTH_DOCUMENT, 'CONTRACT_AUTH_DOCUMENT', vm)" >
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div dx-check-box="{value: false}" ng-model="vm.contractAuthDocClean"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Clear_Existing', vm)" >{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', vm)" >{{vm.vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_of_Authorizing_Document', vm)" >{{ vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT }}</label>
+                                <label class="pull-right">{{ vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8">
-                                <input type="date" class="form-control"  ng-disabled="vm.dateAuthDocClean == true" ng-model="vm.massUpdateContractAuthDate">
+                                <input type="date" class="form-control"  ng-disabled="vm.dateAuthDocClean == true" ng-model="vm.massUpdateContractAuthDate"
+                                ng-focus="vm.helpModaListener(vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', vm)" >
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div dx-check-box="{value: false}" ng-model="vm.dateAuthDocClean"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Clear_Existing', vm)" >{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', vm)" >{{vm.vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Customer', vm)" >{{ vm.vari[0].CUSTOMER }}</label>
+                                <label class="pull-right">{{ vm.vari[0].CUSTOMER }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
-                                <input type="text" class="form-control" maxlength="76" ng-disabled="vm.customerClean == true" ng-model="vm.massUpdateOwningOrganization" name="none" autocomplete="off"><span
-                                    ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" maxlength="76" ng-disabled="vm.customerClean == true" ng-model="vm.massUpdateOwningOrganization" name="none"
+                                autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER, 'Customer', vm)" >
+                                <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div dx-check-box="{value: false}" ng-model="vm.customerClean"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Clear_Existing', vm)" >{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', vm)" >{{vm.vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Stock_Room_Location', vm)" >{{ vm.vari[0].STOCK_ROOM_LOCATION }}</label>
+                                <label class="pull-right">{{ vm.vari[0].STOCK_ROOM_LOCATION }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
-                                <input type="text" class="form-control" ng-disabled="vm.stockRoomLocationClean == true" maxlength="8" ng-model="vm.massUpdateLocation" name="none" autocomplete="off">
+                                <input type="text" class="form-control" ng-disabled="vm.stockRoomLocationClean == true" maxlength="8" ng-model="vm.massUpdateLocation" name="none"
+                                autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', vm)" >
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.locValidate == 'V'" ng-model="vm.stockRoomLocationClean"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Clear_Existing', vm)" >{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', vm)" >{{vm.vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{ vm.vari[0].PART_NUMBER }}</label>
+                                <label class="pull-right">{{ vm.vari[0].PART_NUMBER }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
-                                <input type="text" class="form-control" maxlength="42" ng-disabled="vm.partNumClean == true" ng-model="vm.massUpdatePartNumber" name="none" autocomplete="off"><span
-                                    ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" maxlength="42" ng-disabled="vm.partNumClean == true" ng-model="vm.massUpdatePartNumber" name="none"
+                                autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" >
+                                <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.pnValidate" ng-model="vm.partNumClean"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Clear_Existing', vm)" >{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', vm)" >{{vm.vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
@@ -135,14 +144,16 @@
                                 <label class="pull-right">{{ vm.vari[0].ASSET_FAMILY }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
-                                <input type="text" class="form-control" maxlength="42" ng-disabled="vm.assetFamilyClean == true" ng-model="vm.massUpdateAssetFamily" name="none" autocomplete="off"><span
-                                    ng-click="vm.openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" maxlength="42" ng-disabled="vm.assetFamilyClean == true" ng-model="vm.massUpdateAssetFamily" name="none"
+                                autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ASSET_FAMILY, 'ASSET_FAMILY', vm)" >
+                                <span ng-click="vm.openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
                             </div>
                         </div>
                         <div class="col-md-4">
                             <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.toolFamilyValidate" ng-model="vm.assetFamilyClean"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Clear_Existing', vm)" >{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', vm)" >{{vm.vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                 </div>

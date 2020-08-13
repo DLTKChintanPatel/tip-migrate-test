@@ -2,8 +2,11 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Factory_Code', vm)" >{{vm.vari[0].FACTORY_CODE}}</label><span class="red-color" ng-hide="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true">*</span>
-                <input type="text" maxlength="10" id="factoryCode" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.factoryCode" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="factoryCode" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
+                <span class="red-color" ng-hide="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true">*</span>
+                <input type="text" maxlength="10" id="factoryCode" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true"
+                class="form-control" ng-model="vm.record.factoryCode" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="factoryCode" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', vm)" >
             </div>
         </div>
     </div>
@@ -11,16 +14,18 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.factoryDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.factoryDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" >
                 </div>
             </div>
         </div>
@@ -32,50 +37,56 @@
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <div class="row equal-margin has-feedback">
                                 <div class="col-md-1 col-sm-1">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >AM</label>
+                                    <label>AM</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToAm"/>
-                                </div>
-                            </div>
-                            <div class="row equal-margin has-feedback">
-                                <div class="col-md-1 col-sm-1">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >CA</label>
-                                </div>
-                                <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCa"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToAm"
+                                    ng-focus="vm.helpModaListener('AM', 'Applies_to', vm)" />
                                 </div>
                             </div>
                             <div class="row equal-margin has-feedback">
                                 <div class="col-md-1 col-sm-1">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >DM</label>
+                                    <label>CA</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToDm"/>
-                                </div>
-                            </div>
-                            <div class="row equal-margin has-feedback">
-                                <div class="col-md-1 col-sm-1">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >IP</label>
-                                </div>
-                                <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToIp"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCa"
+                                    ng-focus="vm.helpModaListener('CA', 'Applies_to', vm)" />
                                 </div>
                             </div>
                             <div class="row equal-margin has-feedback">
                                 <div class="col-md-1 col-sm-1">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >NC</label>
+                                    <label>DM</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToNc"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToDm"
+                                    ng-focus="vm.helpModaListener('DM', 'Applies_to', vm)" />
                                 </div>
                             </div>
                             <div class="row equal-margin has-feedback">
                                 <div class="col-md-1 col-sm-1">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >RI</label>
+                                    <label>IP</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToRi"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToIp"
+                                    ng-focus="vm.helpModaListener('IP', 'Applies_to', vm)" />
+                                </div>
+                            </div>
+                            <div class="row equal-margin has-feedback">
+                                <div class="col-md-1 col-sm-1">
+                                    <label>NC</label>
+                                </div>
+                                <div class="col-md-1 col-sm-1">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToNc"
+                                    ng-focus="vm.helpModaListener('NC', 'Applies_to', vm)" />
+                                </div>
+                            </div>
+                            <div class="row equal-margin has-feedback">
+                                <div class="col-md-1 col-sm-1">
+                                    <label>RI</label>
+                                </div>
+                                <div class="col-md-1 col-sm-1">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToRi"
+                                    ng-focus="vm.helpModaListener('RI', 'Applies_to', vm)" />
                                 </div>
                             </div>
                         </div>
@@ -86,20 +97,18 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none"
-                        autocomplete="off">
+                        autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                     <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"
-                    autocomplete="off">
+                        autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
                 </div>
             </div>
         </div>

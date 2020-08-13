@@ -11,12 +11,13 @@
                                 <!-- <div class="col-md-6 col-sm-12"> 
                                     <div class="row margin-btn-rows">-->
                                         <div class="col-md-6 col-sm-6">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User_local_GT', vm)" >{{vm.vari[0].CALIBRATION}}</label>
+                                            <label>{{vm.vari[0].CALIBRATION}}</label>
                                         </div>
                                         <div class="col-md-5 col-sm-5">
                                             <input type="text" validate-number class="form-control" max="999"
                                             ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateApp == 'F'"
-                                                ng-model="vm.domain.gtType.escNotifyCalib" ng-change="vm.dataModified()" />
+                                                ng-model="vm.domain.gtType.escNotifyCalib" ng-change="vm.dataModified()"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].CALIBRATION, 'Warn_User_local_GT', vm)" />
                                         </div>
                                   <!--  </div>
                                  </div> --> 
@@ -25,12 +26,13 @@
                                 <!-- <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows"> -->
                                         <div class="col-md-6 col-sm-6">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User_local_GT', vm)" >{{vm.vari[0].TRANSACTION}}</label>
+                                            <label>{{vm.vari[0].TRANSACTION}}</label>
                                         </div>
                                         <div class="col-md-5 col-sm-5">
                                             <input type="text" validate-number class="form-control" max="999"
                                             ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateNca == 'F'"
-                                                ng-model="vm.domain.gtType.escNotifyTran" ng-change="vm.dataModified()" />
+                                                ng-model="vm.domain.gtType.escNotifyTran" ng-change="vm.dataModified()"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].TRANSACTION, 'Warn_User_local_GT', vm)" />
                                         </div>
                                     <!-- </div>
                                 </div> -->
@@ -39,12 +41,13 @@
                                 <!-- <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows"> -->
                                         <div class="col-md-6 col-sm-6">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User_local_GT', vm)" >{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
+                                            <label>{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
                                         </div>
                                         <div class="col-md-5 col-sm-5">
                                             <input type="text" validate-number class="form-control" max="999"
                                             ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'"
-                                                ng-model="vm.domain.gtType.escNotifyPm" ng-change="vm.dataModified()" />
+                                                ng-model="vm.domain.gtType.escNotifyPm" ng-change="vm.dataModified()"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].PREVENTIVE_MAINTENANCE, 'Warn_User_local_GT', vm)" />
                                         </div>
                                     <!-- </div>
                                 </div> -->
@@ -53,11 +56,12 @@
                                 <!-- <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows"> -->
                                         <div class="col-sm-12">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warn_User_local_GT', vm)" >{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                            <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                                         </div>
                                         <div class="col-sm-12">
                                             <input type="text" maxlength="100" class="form-control" ng-model="vm.domain.gtType.gtTypeExt.notiTempltWarnUser"
-                                                ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'"/>
+                                                ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Warn_User_local_GT', vm)" />
                                             <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
                                                 ng-hide="vm.domain.isScreenReadOnly"
                                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -75,12 +79,13 @@
                                 <!-- <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows"> -->
                                         <div class="col-md-4 col-sm-6">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation_local_GT', vm)" >{{vm.vari[0].CALIBRATION}}</label>
+                                            <label>{{vm.vari[0].CALIBRATION}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                             <input type="text" validate-number class="form-control" max="999"
                                             ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateApp == 'F'"
-                                                ng-model="vm.domain.gtType.escOverdueCalib" ng-change="vm.dataModified()" />
+                                                ng-model="vm.domain.gtType.escOverdueCalib" ng-change="vm.dataModified()"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].CALIBRATION, 'Escalation_local_GT', vm)" />
                                         </div>
                                     <!-- </div>
                                 </div> -->
@@ -89,12 +94,13 @@
                                 <!-- <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows"> -->
                                         <div class="col-md-4 col-sm-6">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation_local_GT', vm)" >{{vm.vari[0].TRANSACTION}}</label>
+                                            <label>{{vm.vari[0].TRANSACTION}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                             <input type="text" validate-number class="form-control" max="999"
                                             ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateNca == 'F'"
-                                                ng-model="vm.domain.gtType.escOverdueTran" ng-change="vm.dataModified()" />
+                                                ng-model="vm.domain.gtType.escOverdueTran" ng-change="vm.dataModified()"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].TRANSACTION, 'Escalation_local_GT', vm)" />
                                         </div>
                                     <!-- </div>
                                 </div> -->
@@ -103,12 +109,13 @@
                                 <!-- <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows"> -->
                                         <div class="col-md-4 col-sm-6">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation_local_GT', vm)" >{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
+                                            <label>{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
                                         </div>
                                         <div class="col-md-6 col-sm-6">
                                             <input type="text" validate-number class="form-control" max="999"
                                             ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'"
-                                                ng-model="vm.domain.gtType.escOverduePm" ng-change="vm.dataModified()" />
+                                                ng-model="vm.domain.gtType.escOverduePm" ng-change="vm.dataModified()"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].PREVENTIVE_MAINTENANCE, 'Escalation_local_GT', vm)" />
                                         </div>
                                     <!-- </div>
                                 </div> -->
@@ -117,11 +124,12 @@
                                 <!-- <div class="col-md-6 col-sm-12">
                                     <div class="row margin-btn-rows"> -->
                                         <div class="col-sm-12">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Escalation_local_GT', vm)" >{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                            <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                                         </div>
                                         <div class="col-sm-12">
                                             <input type="text" class="form-control" maxlength="100" ng-model="vm.domain.gtType.gtTypeExt.notiTempltEscalation"
-                                            ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'" />
+                                            ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Escalation_local_GT', vm)" />
                                             <span ng-click="vm.openNotificationTemplateFindForm('notiTempltEscalation')"
                                                 ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -217,11 +225,12 @@
                         <div class="col-md-12 col-sm-12">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12 col-sm-6">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Inactive_Tools_GB', vm)" >
+                                    <label>
                                         <div class="active-box" style="display: inline-block;">
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
                                                 ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                                ng-model="vm.domain.gtType.clearCalEscDue" ng-change="vm.domain.setEditedGTType('clearCalEscDue', vm.domain.gtType.clearCalEscDue);" />
+                                                ng-model="vm.domain.gtType.clearCalEscDue" ng-change="vm.domain.setEditedGTType('clearCalEscDue', vm.domain.gtType.clearCalEscDue);"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].CLEAR_DATE_NEST_CAL_OM_CAL_DUE_TO_INACTIVE, 'Inactive_Tools_GB', vm)" />
                                         </div>
                                         {{vm.vari[0].CLEAR_DATE_NEST_CAL_OM_CAL_DUE_TO_INACTIVE}}
                                     </label>
@@ -234,11 +243,12 @@
                         <div class="col-md-12 col-sm-12">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-12 col-sm-12">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Inactive_Tools_GB', vm)" >
+                                    <label>
                                         <div class="active-box" style="display: inline-block;">
                                             <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty"
                                                 ng-disabled="vm.domain.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                                                ng-model="vm.domain.gtType.clearTransEscDue" ng-change="vm.domain.setEditedGTType('clearTransEscDue', vm.domain.gtType.clearTransEscDue);" />
+                                                ng-model="vm.domain.gtType.clearTransEscDue" ng-change="vm.domain.setEditedGTType('clearTransEscDue', vm.domain.gtType.clearTransEscDue);"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].CLEAR_NEXT_TRANSACT_ESC_DUE_TO_INACTIVE, 'Inactive_Tools_GB', vm)" />
                                         </div> {{vm.vari[0].CLEAR_NEXT_TRANSACT_ESC_DUE_TO_INACTIVE}}
                                     </label>
     

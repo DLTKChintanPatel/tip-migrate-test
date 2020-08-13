@@ -23,12 +23,14 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_REVISED}}</legend>
                     <div class="row">
                         <div class="col-md-6">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].FROM}}</label>
-                            <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                            <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom"
+                            ng-focus="vm.helpModaListener(vm.vari[0].FROM, 'Date_Revised_or_Date_Reviewed', vm)" >
                         </div>
                         <div class="col-md-6">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].TO}}</label>
-                            <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                            <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo"
+                            ng-focus="vm.helpModaListener(vm.vari[0].TO, 'Date_Revised_or_Date_Reviewed', vm)">
                         </div>
                     </div>
                 </fieldset>
@@ -41,14 +43,16 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.gtype" capitalize="true" name="none" autocomplete="off">
+                                <input type="text" class="form-control" ng-model="vm.record.gtype" capitalize="true" name="none" autocomplete="off"
+                                ng-focus="vm.helpModaListener(vm.vari[0].ASSET_TYPE, 'ASSET_TYPE', vm)" >
                                 <span ng-click="vm.openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Stock_Room_Global', vm)" >{{vm.vari[0].STOCK_ROOM}}</label>
-                                <input type="text" class="form-control" capitalize="true" maxlength="2" ng-model="vm.record.stockRoom" name="none" autocomplete="off">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
+                                <input type="text" class="form-control" capitalize="true" maxlength="2" ng-model="vm.record.stockRoom" name="none" autocomplete="off"
+                                ng-focus="vm.helpModaListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', vm)" >
                                 <span ng-click="vm.openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -64,15 +68,15 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="pull-right">
-                            <label style="margin-left:5px;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Active_Status', vm)" >{{vm.vari[0].ACTIVE_STATUS}}</label>
+                            <label style="margin-left:5px;" ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE_STATUS, 'Active_Status', vm)" >{{vm.vari[0].ACTIVE_STATUS}}</label>
                             <div id="activeStatus" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.activeStatus" style="padding-right: 10px;"></div>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_SQL_Query', vm)" >{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
-                        <input type="checkbox" ng-model="vm.record.showQuery" />
+                        <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                        <input type="checkbox" ng-model="vm.record.showQuery" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', vm)"/>
                     </div>
                 </div>
             </div>

@@ -4,32 +4,66 @@
         <div class="col-md-4 col-sm-12">
             <div class="row">
                 <div class="col-xs-3 col-sm-3 col-lg-12 col-md-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'DM_Number', vm)" >{{vm.vari[0].DM_NUMBER}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_NUMBER}}">{{vm.vari[0].DM_NUMBER}}</label>
                 </div>
                 <div class="row no-gutters col-sm-12 col-md-12">
                     <div class="col-xs-8 col-sm-8 col-lg-4 col-md-4">
-                        <input type="text" class="form-control" ng-model="vm.domain.queryData.dmsn" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.domain.queryData.dmsn" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DM_NUMBER, 'DM_Number', vm)">
                         <span ng-click="vm.openDMNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 54px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-10">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TITLE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Title', vm)" >{{vm.vari[0].TITLE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.queryData.docTitle" name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TITLE}}">{{vm.vari[0].TITLE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryData.docTitle" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].TITLE, 'Title', vm)" >
                 </div><br />
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-10">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DOCUMENT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Document', vm)" >{{vm.vari[0].DOCUMENT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.queryData.filename" name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DOCUMENT}}">{{vm.vari[0].DOCUMENT}}</label>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryData.filename" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DOCUMENT, 'Document', vm)" >
                 </div><br />
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-10">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'DM_Category_Code', vm)" >{{vm.vari[0].DM_CATEGORY_CODE}}</label>
-                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.dmCategory" name="none" autocomplete="off"><span
-                        ng-click="vm.openDMCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
+                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.dmCategory" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DM_CATEGORY_CODE, 'DM_Category_Code', vm)" >
+                    <span ng-click="vm.openDMCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-lg-8 col-md-10">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
+                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.deptNumber" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', vm)" >
+                    <span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-lg-8 col-md-10">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}}</label>
+                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.whoResp" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].ASSIGNED_TO, 'Assigned_To', vm)">
+                    <span ng-click="vm.openReassignModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-xs-12 col-sm-12 col-lg-8 col-md-10">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHOR}}">{{vm.vari[0].AUTHOR}}</label>
+                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.docAuthor" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].AUTHOR, 'Author', vm)" >
+                    <span ng-click="vm.lookupAssignedTo('docAuthor')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -37,9 +71,10 @@
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-10">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Department_Number', vm)" >{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.deptNumber" name="none" autocomplete="off"><span
-                        ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OWNER}}">{{vm.vari[0].OWNER}}</label>
+                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.owner" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].OWNER, 'Owner', vm)">
+                    <span ng-click="vm.lookupAssignedTo('owner')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -47,38 +82,9 @@
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-8 col-md-10">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Assigned_To', vm)" >{{vm.vari[0].ASSIGNED_TO}}</label>
-                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.whoResp" name="none" autocomplete="off"><span
-                        ng-click="vm.openReassignModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
-                        class="form-control-feedback">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </span>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-8 col-md-10">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTHOR}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Author', vm)" >{{vm.vari[0].AUTHOR}}</label>
-                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.docAuthor" name="none" autocomplete="off"><span
-                        ng-click="vm.lookupAssignedTo('docAuthor')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
-                        class="form-control-feedback">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </span>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-8 col-md-10">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OWNER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Owner', vm)" >{{vm.vari[0].OWNER}}</label>
-                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.owner" name="none" autocomplete="off"><span
-                        ng-click="vm.lookupAssignedTo('owner')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
-                        class="form-control-feedback">
-                        <i class="fa fa-ellipsis-v"></i>
-                    </span>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-xs-12 col-sm-12 col-lg-8 col-md-10">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IDENTIFIER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Identifier', vm)" >{{vm.vari[0].IDENTIFIER}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.queryData.documentIdentifier" name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].IDENTIFIER}}">{{vm.vari[0].IDENTIFIER}}</label>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryData.documentIdentifier" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].IDENTIFIER, 'Identifier', vm)" >
                 </div><br />
             </div><br/>
             
