@@ -6,13 +6,13 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lot_Code', vm)" >{{vm.vari[0].LOT_CODE}}</label>
+                <label >{{vm.vari[0].LOT_CODE}}</label>
                 <span class="required" ng-show="vm.domain.newRecord">*</span>
             </div>
             <div class="row">
                 <input id="lotCodeInput" class="form-control" ng-class="{'required-field': vm.domain.newRecord}"  capitalize="true" ng-disabled="!vm.domain.newRecord || vm.domain.copyRecordWIP"
                        type="text" maxlength="50"
-                       ng-model="vm.record.lotCode" style="width:80%" name="lotCodeInput" autocomplete="off">
+                       ng-model="vm.record.lotCode" style="width:80%" name="lotCodeInput" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].LOT_CODE, 'Lot_Code', vm)">
             </div>
         </div>
         <div class="col-xs-4">
@@ -51,7 +51,7 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
+                <label >{{vm.vari[0].WORK_ORDER}}</label>
                 <!-- <span class="required">*</span> -->
             </div>
             <div class="row">
@@ -59,7 +59,7 @@
                         ng-change="vm.dataChanged();vm.clearWorkOrderFields();" class="form-control" type="text"
                         ng-model="vm.record.workOrder"  maxlength="50"
                         ng-blur="vm.findWoOnBlur()"
-                        style="width:80%" name="woInput" autocomplete="off"><span
+                        style="width:80%" name="woInput" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].WORK_ORDER, 'Work_Order', vm)"><span
                 ng-hide="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged"
                 ng-click="vm.openWorkOrderFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
@@ -68,7 +68,7 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Receiver_Number', vm)" >{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                <label >{{vm.vari[0].RECEIVER_NUMBER}}</label>
             </div>
             <div class="row">
                 <input capitalize="true" id="receiverNumberFld"
@@ -76,7 +76,7 @@
                         class="form-control" type="text"
                         ng-blur="vm.findReceiverOnBlur()" maxlength="50"
                         ng-change="vm.clearReveiverFields();"
-                        ng-model="vm.record.receiverNumber" style="width:80%" name="none" autocomplete="off">
+                        ng-model="vm.record.receiverNumber" style="width:80%" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', vm)">
                         <span
                             ng-hide="vm.disableFldBasedOnConditionForReceiver() || vm.record.workOrder || vm.poNumChanged"
                             ng-click="vm.openRecNumberFindForm()"
@@ -86,7 +86,7 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Number', vm)" >{{vm.vari[0].PO_NUMBER}}</label>
+                <label >{{vm.vari[0].PO_NUMBER}}</label>
                 <span class="required" ng-hide="vm.disablePoNumberFields() || vm.partNumberOnly">*</span>
             </div>
             <div class="row">
@@ -95,7 +95,7 @@
                        ng-model="vm.record.poNumber" maxlength="50"
                        ng-blur="vm.getDataByPoNumber()"
                        style="width:80%" name="poNumberInput" autocomplete="off"
-                       ng-class="{'required-field': !vm.disablePoNumberFields() && !vm.isPoNumberFieldsEmpty()}"><span
+                       ng-class="{'required-field': !vm.disablePoNumberFields() && !vm.isPoNumberFieldsEmpty()}" ng-focus="vm.helpModaListener(vm.vari[0].PO_NUMBER, 'PO_Number', vm)"><span
                 ng-hide="vm.disablePoNumberFields()"
                 ng-click="vm.openPoNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
@@ -106,7 +106,7 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Release_Number', vm)" >{{vm.vari[0].PO_RELEASE_NUMBER}}</label>
+                <label >{{vm.vari[0].PO_RELEASE_NUMBER}}</label>
                 <span class="required" ng-hide="vm.disablePoNumberFields()">*</span>
             </div>
             <div class="row">
@@ -114,12 +114,12 @@
                         ng-change="vm.dataChanged()" type="text" validate-number ng-model="vm.record.poReleaseNum"
                         ng-blur="vm.getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%"
-                        ng-class="{'required-field': !vm.disablePoNumberFields() && !vm.isPoNumberFieldsEmpty()}">
+                        ng-class="{'required-field': !vm.disablePoNumberFields() && !vm.isPoNumberFieldsEmpty()}" ng-focus="vm.helpModaListener(vm.vari[0].PO_RELEASE_NUMBER, 'Release_Number', vm)">
             </div>
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Line_Number', vm)" >{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                <label >{{vm.vari[0].PO_LINE_NUMBER}}</label>
                 <span class="required" ng-hide="vm.disablePoNumberFields()">*</span>
             </div>
             <div class="row">
@@ -127,7 +127,7 @@
                         class="form-control" ng-change="vm.dataChanged()" type="text" validate-number ng-model="vm.record.poLine"
                         ng-blur="vm.getDataByPoNumber()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
                         style="width:80%"
-                        ng-class="{'required-field': !vm.disablePoNumberFields() && !vm.isPoNumberFieldsEmpty()}">
+                        ng-class="{'required-field': !vm.disablePoNumberFields() && !vm.isPoNumberFieldsEmpty()}" ng-focus="vm.helpModaListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', vm)">
             </div>
         </div>
         <div class="col-xs-4">
@@ -146,49 +146,49 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier', vm)" >{{vm.vari[0].SUPPLIER}}</label>
+                <label >{{vm.vari[0].SUPPLIER}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.supplier"
-                        style="width:80%" name="none" autocomplete="off">
+                        style="width:80%" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER, 'Supplier', vm)">
             </div>
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier_Name', vm)" >{{vm.vari[0].SUPPLIER_NAME}}</label>
+                <label >{{vm.vari[0].SUPPLIER_NAME}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.supplierName"
-                        style="width:80%" name="none" autocomplete="off">
+                        style="width:80%" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER_NAME, 'Supplier_Name', vm)">
             </div>
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Site_Code', vm)" >{{vm.vari[0].SITE_CODE}}</label>
+                <label >{{vm.vari[0].SITE_CODE}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.siteCode"
-                       style="width:80%" name="none" autocomplete="off">
+                       style="width:80%" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SITE_CODE, 'Site_Code', vm)">
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Customer', vm)" >{{vm.vari[0].CUSTOMER}}</label>
+                <label >{{vm.vari[0].CUSTOMER}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text"
-                        ng-model="vm.record.customerId" style="width:80%">
+                        ng-model="vm.record.customerId" style="width:80%" ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER, 'Customer', vm)">
             </div>
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_of_Inventory', vm)" >{{vm.vari[0].DATE_OF_INVENTORY}}</label>
+                <label >{{vm.vari[0].DATE_OF_INVENTORY}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="vm.disableFldBasedOnCondition() || !vm.domain.newRecord" type="date"
-                       ng-model="vm.record.dateOfInventory" style="width:80%">
+                       ng-model="vm.record.dateOfInventory" style="width:80%" ng-focus="vm.helpModaListener(vm.vari[0].DATE_OF_INVENTORY, 'Date_of_Inventory', vm)">
             </div>
         </div>
         <div class="col-xs-4">
@@ -203,12 +203,12 @@
         <div class="row">
             <div class="col-xs-4">
                 <div class="row">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
+                    <label >{{vm.vari[0].PART_NUMBER}}</label>
                     <span class="required" ng-hide="!vm.partNumberOnly || (!vm.domain.newRecord && vm.record.partNumber)">*</span>
                 </div>
                 <div class="row">
                     <input class="form-control" ng-disabled="!vm.partNumberOnly || (!vm.domain.newRecord && vm.record.partNumber)" capitalize="true" type="text" ng-model="vm.record.partNumber" ng-change="vm.clearPartNumberFields();"  ng-blur="vm.findPartNumberOnBlur()" id="partNumberInput" list="partNumberMRUList" style="width:80%" name="none" autocomplete="off"
-                    ng-class="{'required-field': vm.partNumberOnly && (vm.domain.newRecord || !vm.record.partNumber)}">
+                    ng-class="{'required-field': vm.partNumberOnly && (vm.domain.newRecord || !vm.record.partNumber)}" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)">
                         <datalist id="partNumberMRUList" ng-disabled="vm.disableFldBasedOnCondition() || !vm.partNumberOnly">
                                 <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                         </datalist>
@@ -220,20 +220,20 @@
             </div>
             <div class="col-xs-4">
                 <div class="row">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
+                    <label >{{vm.vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="row">
                     <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.partDesc"
-                        style="width:80%" name="none" autocomplete="off">
+                        style="width:80%" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)">
                 </div>
             </div>
             <div class="col-xs-4">
                 <div class="row">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Buyer', vm)" >{{vm.vari[0].BUYER}}</label>
+                    <label >{{vm.vari[0].BUYER}}</label>
                 </div>
                 <div class="row">
                     <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.partBuyer"
-                        style="width:80%" name="none" autocomplete="off">
+                        style="width:80%" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].BUYER, 'Buyer', vm)">
                         <span
                             ng-click="vm.drilldownInfoOpen('BUYER')"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
@@ -244,11 +244,11 @@
         <div class="row">
             <div class="col-xs-4">
                 <div class="row">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Planner', vm)" >{{vm.vari[0].PLANNER}}</label>
+                    <label >{{vm.vari[0].PLANNER}}</label>
                 </div>
                 <div class="row">
                     <input class="form-control" type="text" ng-disabled="true" ng-model="vm.record.partPlanner"
-                        style="width:80%" name="none" autocomplete="off">
+                        style="width:80%" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PLANNER, 'Planner', vm)">
                         <span
                             ng-click="vm.drilldownInfoOpen('PLANNER')"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
@@ -257,11 +257,11 @@
             </div>
             <div class="col-xs-4">
                 <div class="row">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Shelf_Life_Days', vm)" >{{vm.vari[0].SHELF_LIFE_DAYS}}</label>
+                    <label >{{vm.vari[0].SHELF_LIFE_DAYS}}</label>
                 </div>
                 <div class="row">
                     <input class="form-control" ng-disabled="true" type="text" validate-number ng-model="vm.record.shelfLife"
-                        style="width:80%">
+                        style="width:80%" ng-focus="vm.helpModaListener(vm.vari[0].SHELF_LIFE_DAYS, 'Shelf_Life_Days', vm)">
                 </div>
             </div>
             <div class="col-xs-4">
@@ -306,11 +306,11 @@
         <div class="row">
             <div class="col-xs-4">
                 <div class="row">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Moisture_Sensitivity_Lvl', vm)" >{{vm.vari[0].MOISTURE_SENSITIVITY_LEVEL}}</label>
+                    <label >{{vm.vari[0].MOISTURE_SENSITIVITY_LEVEL}}</label>
                 </div>
                 <div class="row">
                     <input class="form-control" ng-disabled="true" type="string" ng-model="vm.record.mslLevel"
-                        style="width:80%">
+                        style="width:80%" ng-focus="vm.helpModaListener(vm.vari[0].MOISTURE_SENSITIVITY_LEVEL, 'Moisture_Sensitivity_Lvl', vm)">
                 </div>
             </div>
             <div class="col-xs-4">
@@ -425,11 +425,11 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Inspected_By', vm)" >{{vm.vari[0].INSPECTED_BY}}</label>
+                <label >{{vm.vari[0].INSPECTED_BY}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.inspectedBy"
-                        style="width:80%" name="none" autocomplete="off">
+                        style="width:80%" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].INSPECTED_BY, 'Inspected_By', vm)">
                     <span
                         ng-click="vm.drilldownInfoOpen('INSPECTED_BY')"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
@@ -480,13 +480,13 @@
 </div>
 <div class="container">
     <fieldset>
-        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{COMMENTS}}</label>
+        <label ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', vm)" >{{COMMENTS}}</label>
         <div class="row mt50">
             <div class="col-md-12">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{vm.vari[0].COMMENTS}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}" >{{vm.vari[0].COMMENTS}}</label>
                 <div id="inventoryTabMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar class="dropup" settings="vm.inventoryMasterAttachSettings"
-                               save-parent="vm.saveInventoryMasterAttachments(attachmentGrp)"></attachmentbar>
+                               save-parent="vm.saveInventoryMasterAttachments(attachmentGrp)" ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', vm)"></attachmentbar>
             </div>
         </div>
     </fieldset>
@@ -495,20 +495,20 @@
     <div class="row">
         <div class="col-xs-4">
             <div class="row">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
+                <label >{{vm.vari[0].DATE_REVISED}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-value="vm.dateToFrmtDateDetailed(vm.record.dateRevised)"
-                       style="width:80%" name="none" autocomplete="off">
+                       style="width:80%" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)">
             </div>
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
+                <label >{{vm.vari[0].REVISED_BY}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.revisedBy"
-                       style="width:80%" name="none" autocomplete="off">
+                       style="width:80%" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)">
                     <span
                        ng-click="vm.drilldownInfoOpen('REVISED_BY')"
                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
@@ -517,11 +517,11 @@
         </div>
         <div class="col-xs-4">
             <div class="row">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label>
+                <label >{{vm.vari[0].REVISION}}</label>
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.revision"
-                       style="width:80%" name="none" autocomplete="off">
+                       style="width:80%" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)">
             </div>
         </div>
     </div>
