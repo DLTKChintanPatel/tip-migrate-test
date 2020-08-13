@@ -1,12 +1,13 @@
 /*
-   Quality Database Modification Oracle Script
+   Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 08/12/2020
+       date: 08/13/2020
    versions: 10.0.0.14
       issue: TWJ-847
-       desc: Add Owner Field in NONCONFORM and CORRECT table.
+       desc: Add Owner Validation Field in NC TYPE and CA TYPE table.
 */
+
 
 DECLARE 
   filename varchar(10);
@@ -14,7 +15,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200812a';
+  filename := 'o200813c';
   res := update_begin_step(filename, '10.0.0.14');
   if res = 1 then
     Begin
@@ -27,9 +28,11 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+
 	  BEGIN
 		Execute Immediate
-		'ALTER TABLE NONCONFORM ADD OWNER VARCHAR2(8 CHAR)';
+		'ALTER TABLE CA_TYPE ADD OWNER_VALIDATE VARCHAR2(1 CHAR) DEFAULT(''O'') NOT NULL;';
+		
 	  EXCEPTION
 		WHEN column_exists THEN
 		  NULL;
@@ -37,29 +40,12 @@ BEGIN
 
 	  BEGIN
 		Execute Immediate
-		'ALTER TABLE NONCONFORM_HIST ADD OWNER VARCHAR2(8 CHAR)';
+		'ALTER TABLE NC_TYPE ADD OWNER_VALIDATE VARCHAR2(1 CHAR) DEFAULT(''O'') NOT NULL;'
 	  EXCEPTION
 		WHEN column_exists THEN
 		  NULL;
 	  END;
 	  
-	  BEGIN
-		Execute Immediate
-		'ALTER TABLE CORRECT ADD OWNER VARCHAR2(8 CHAR)';
-	  EXCEPTION
-		WHEN column_exists THEN
-		  NULL;
-	  END;
-
-	  BEGIN
-		Execute Immediate
-		'ALTER TABLE CORRECT_HIST ADD OWNER VARCHAR2(8 CHAR)';
-	  EXCEPTION
-		WHEN column_exists THEN
-		  NULL;
-	  END;
-	  
-	  	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

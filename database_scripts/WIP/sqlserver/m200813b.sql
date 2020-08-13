@@ -2,7 +2,7 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
-       date: 12/08/2020
+       date: 13/08/2020
    versions: 10.0.0.14
       issue: TWJ-847
        desc: Add new opotion to query by Owner for NC and CA module
@@ -13,7 +13,7 @@ DECLARE @res int
 DECLARE @ex int
 DECLARE @maxOrder int
 DECLARE @maxId int
-select @filename = 'm200812b'
+select @filename = 'm200813b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.14';
 if @res = 1

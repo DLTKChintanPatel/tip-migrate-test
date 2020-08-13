@@ -2,7 +2,7 @@
    Quality Database ModIFication SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
-       date: 12/08/2020
+       date: 13/08/2020
    versions: 10.0.0.14
       issue: TWJ-847
        desc: Add new opotion to query by Owner for NC and CA module
@@ -17,7 +17,7 @@ DECLARE
   column_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200812b';
+  filename := 'o200813b';
   res := update_BEGIN_step(filename, '10.0.0.14');
   IF res = 1 then
     BEGIN

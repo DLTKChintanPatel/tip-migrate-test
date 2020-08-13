@@ -2,17 +2,17 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 08/12/2020
+       date: 08/13/2020
    versions: 10.0.0.14
       issue: TWJ-847
-       desc: Add Owner Field in NONCONFORM and CORRECT table.
+       desc: Add Owner Validation Field in NC TYPE and CA TYPE table.
 */
 
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm200812a'
+select @filename = 'm200813c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.14';
 if @res = 1
@@ -26,33 +26,21 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	set @ex = dbo.columnExists('NONCONFORM', 'OWNER');
+	set @ex = dbo.columnExists('NC_TYPE', 'OWNER_VALIDATE');
 	if @ex < 1
 	begin
-		ALTER TABLE NONCONFORM ADD OWNER nvarchar(8);
+		ALTER TABLE NC_TYPE ADD OWNER_VALIDATE nvarchar(1) NOT NULL DEFAULT 'O';
 	end;
 
-	set @ex = dbo.columnExists('NONCONFORM_HIST', 'OWNER');
+	set @ex = dbo.columnExists('CA_TYPE', 'OWNER_VALIDATE');
 	if @ex < 1
 	begin
-		ALTER TABLE NONCONFORM_HIST ADD OWNER nvarchar(8);
-	end;
-	
-	set @ex = dbo.columnExists('CORRECT', 'OWNER');
-	if @ex < 1
-	begin
-		ALTER TABLE CORRECT ADD OWNER nvarchar(8);
-	end;
-
-	set @ex = dbo.columnExists('CORRECT_HIST', 'OWNER');
-	if @ex < 1
-	begin
-		ALTER TABLE CORRECT_HIST ADD OWNER nvarchar(8);
+		ALTER TABLE CA_TYPE ADD OWNER_VALIDATE nvarchar(1) NOT NULL DEFAULT 'O';
 	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
-  execute update_end_step @p_update_filename = @filename;
+--  execute update_end_step @p_update_filename = @filename;
 end
 go
