@@ -42,22 +42,24 @@
             <div class="col-md-4 col-sm-2">
                 <div class="row">
                     <div class="col-md-3">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Operation_Code', vm)" >{{ vm.vari[0].OPERATION_CODE}}</label>
+                        <label>{{ vm.vari[0].OPERATION_CODE}}</label>
                     </div>
                     <div class="col-md-4">
                         <input type="text" ng-model="vm.domain.currentSelectedOperationRecord.operationCode"
-                            class="form-control" readonly name="none" autocomplete="off">
+                            class="form-control" readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', vm)" >
                     </div>
                 </div>
             </div>
             <div class="col-md-3 col-sm-4">
                 <div class="row">
                     <div class="col-md-3">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{ vm.vari[0].DESCRIPTION}}</label>
+                        <label>{{ vm.vari[0].DESCRIPTION}}</label>
                     </div>
                     <div class="col-md-7">
                         <input type="text" ng-model="vm.domain.currentSelectedOperationRecord.operationDesc"
-                            class="form-control" readonly name="none" autocomplete="off">
+                            class="form-control" readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
                     </div>
                 </div>
             </div>

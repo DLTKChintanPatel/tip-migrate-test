@@ -1,32 +1,38 @@
 <div class=" white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Machine_Code', vm)" >{{vm.vari[0].MACHINE}}</label>
-            <input type="text" maxlength="6" class="form-control" ng-model="vm.record.machine" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord' ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"/>
+            <label>{{vm.vari[0].MACHINE}}</label>
+            <input type="text" maxlength="6" class="form-control" ng-model="vm.record.machine" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord'
+            ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].MACHINE, 'Machine_Code', vm)" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control" maxlength="40" ng-model="vm.record.machineDesc" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()" name="none" autocomplete="off"/>
+            <label>{{vm.vari[0].DESCRIPTION}}</label>
+            <input type="text" class="form-control" maxlength="40" ng-model="vm.record.machineDesc" ng-disabled='vm.domain.isScreenReadOnly' ng-change="vm.dataModified()" name="none"
+            autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-2 col-sm-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.dataModified()" name="none" autocomplete="off"/>
+            <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.dataModified()" name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-3 col-sm-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.dateRevised" ng-disabled='true'  name="none" autocomplete="off"/>
+            <label>{{vm.vari[0].DATE_REVISED}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.dateRevised" ng-disabled='true'  name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-2 col-sm-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.revisedBy" ng-disabled='true'  name="none" autocomplete="off"/>
+            <label>{{vm.vari[0].REVISED_BY}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.revisedBy" ng-disabled='true'  name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)"/>
         </div>
     </div>
 </div>

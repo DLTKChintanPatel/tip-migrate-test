@@ -2,7 +2,8 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div>
+                <label ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -11,17 +12,18 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Procedure_Code', vm)" >{{vm.vari[0].PROCEDURE_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}">{{vm.vari[0].PROCEDURE_CODE}}</label>
                 <input type="text" maxlength="81" class="form-control" ng-model="vm.domain.queryData.commRefNum"
-                    capitalize="true" name="none" autocomplete="off">
+                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PROCEDURE_CODE, 'Procedure_Code', vm)" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="120" class="form-control" ng-model="vm.domain.queryData.commDesc" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="120" class="form-control" ng-model="vm.domain.queryData.commDesc" name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
             </div>
         </div>
     </div>
@@ -35,12 +37,12 @@
 
                             <div id="appliesToCalibration" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.queryData.appliesToCalibration"></div>&nbsp;
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >{{vm.vari[0].CALIBRATION}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION}}" ng-focus="vm.helpModaListener(vm.vari[0].CALIBRATION, 'Applies_to', vm)" >{{vm.vari[0].CALIBRATION}}</label>
                         </div>
                         <div class="equal-margin form-group-checkbox pl10">
                             <div id="appliesToPm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.queryData.appliesToPm"></div>&nbsp;
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENTIVE_MAINTENANCE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Applies_to', vm)" >{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENTIVE_MAINTENANCE}}" ng-focus="vm.helpModaListener(vm.vari[0].PREVENTIVE_MAINTENANCE, 'Applies_to', vm)" >{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
                         </div>
 
                     </div>

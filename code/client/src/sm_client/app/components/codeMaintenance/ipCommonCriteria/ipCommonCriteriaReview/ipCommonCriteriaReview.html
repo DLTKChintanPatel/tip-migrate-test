@@ -6,34 +6,38 @@
                 <button class="btn btn-md btn-primary" ng-click="vm.readyForApproval()" ng-disabled="vm.isScreenReadOnly || (vm.ipcommoncriteriadomain.ipSetup.reqNewCritReadyAppr == 'F' && vm.ipcommoncriteriadomain.ipSetup.reqCritApproval == 'T')  || !vm.critRecord || vm.critRecord.critStatus =='W' || vm.critRecord.critStatus =='A'">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
             </div>
             <div class="col-sm-3">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Completed', vm)" >{{ vm.vari[0].DATE_COMPLETED }}</label>
-                <input type="text" class="form-control" ng-model="vm.dateCompleted" readonly name="none" autocomplete="off">
+                <label>{{ vm.vari[0].DATE_COMPLETED }}</label>
+                <input type="text" class="form-control" ng-model="vm.dateCompleted" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', vm)" >
             </div>
             <div class="col-sm-3">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Completed_By', vm)" >{{ vm.vari[0].COMPLETED_BY }}</label>
-                <input type="text" class="form-control" ng-model="vm.critRecord.completedBy" readonly name="none" autocomplete="off">
+                <label>{{ vm.vari[0].COMPLETED_BY }}</label>
+                <input type="text" class="form-control" ng-model="vm.critRecord.completedBy" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].COMPLETED_BY, 'Completed_By', vm)" >
             </div>
         </div>
     </div>
     <div class="tipitem margin-betn-divs">
-        <label class="section-font-size-header" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Approval_Group', vm)" >{{ vm.vari[0].APPROVAL }}</label>
+        <label class="section-font-size-header" ng-focus="vm.helpModaListener(vm.vari[0].APPROVAL, 'Approval_Group', vm)" >{{ vm.vari[0].APPROVAL }}</label>
         <div class="row margin-btn-rows">   
             <div class="col-sm-3">
                 <button class="btn btn-md btn-primary" ng-click="vm.markAsApproved()" ng-disabled="vm.isScreenReadOnly || !vm.critRecord || vm.critRecord.critStatus !='W' ">{{vm.vari[0].MARK_AS_APPROVED}}</button>
             </div>
             <div class="col-sm-3">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Approved', vm)" >{{ vm.vari[0].DATE_APPROVED }}</label>
-                <input type="text" class="form-control" ng-model="vm.dateApproved" readonly name="none" autocomplete="off">
+                <label>{{ vm.vari[0].DATE_APPROVED }}</label>
+                <input type="text" class="form-control" ng-model="vm.dateApproved" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].DATE_APPROVED, 'Date_Approved', vm)">
             </div>
             <div class="col-sm-3">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Approved_By', vm)" >{{ vm.vari[0].APPROVED_BY }}</label>
-                <input type="text" class="form-control" ng-model="vm.critRecord.approvedBy" readonly name="none" autocomplete="off">
+                <label>{{ vm.vari[0].APPROVED_BY }}</label>
+                <input type="text" class="form-control" ng-model="vm.critRecord.approvedBy" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].APPROVED_BY, 'Approved_By', vm)" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{ vm.vari[0].REVIEW_APPROVAL_COMMENTS }}</label>
+            <label ng-focus="vm.helpModaListener(vm.vari[0].REVIEW_APPROVAL_COMMENTS, 'Comments_Global', vm)" >{{ vm.vari[0].REVIEW_APPROVAL_COMMENTS }}</label>
             <div id="reviewApprovalComments" dx-html-editor="vm.getEditorConfig()"></div>
         </div>
     </div>

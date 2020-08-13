@@ -76,10 +76,11 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-2">
-                        <label for="partNumber" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
+                        <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input type="text" class="form-control input-sm" size="20"  id="partNumber" readonly ng-model="vm.currentAuditRecord.partNumber" name="partNumber" name="partNumber" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="20"  id="partNumber" readonly ng-model="vm.currentAuditRecord.partNumber" name="partNumber"
+                        name="partNumber" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" >
                     </div>
                     <div class="col-sm-4">
                         <div class="checkbox">
@@ -178,40 +179,45 @@
 
                 <div class="row">
                     <div class="col-sm-2">
-                        <label for="revision" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label>
+                        <label for="revision">{{vm.vari[0].REVISION}}</label>
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
-                        <input type="text" class="form-control input-sm" size="10" id="revision" readonly ng-model="vm.currentAuditRecord.revision" name="revision" name="revision" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" id="revision" readonly ng-model="vm.currentAuditRecord.revision" name="revision" name="revision" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)" >
                     </div>
                     <div class="col-md-2">
-                        <label for="whoModified" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
+                        <label for="whoModified">{{vm.vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
-                        <input type="text" class="form-control input-sm" size="10" id="whoModified" readonly ng-model="vm.currentAuditRecord.whoModified" name="whoModified" name="whoModified" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" id="whoModified" readonly ng-model="vm.currentAuditRecord.whoModified" name="whoModified" name="whoModified"
+                        autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 42px);" ng-click="vm.drilldownRevisedBy()">
                             <i class="glyphicon glyphicon-info-sign" />
                         </span>
                     </div>
                     <div class="col-md-2">
-                        <label for="dateModified" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
+                        <label for="dateModified">{{vm.vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
-                        <input type="text" class="form-control input-sm" size="10" id="dateModified" readonly ng-model="vm.dateModified" name="dateModified" name="dateModified" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" id="dateModified" readonly ng-model="vm.dateModified" name="dateModified" name="dateModified" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
                     </div>
                 </div>
 
                 <div class="row">
                     <div class="col-sm-2">
-                        <label for="businessUnit" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <label for="businessUnit">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
-                        <input type="text" class="form-control input-sm" size="10" id="businessUnit" readonly ng-model="vm.currentAuditRecord.businessUnit" name="businessUnit" name="businessUnit" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" id="businessUnit" readonly ng-model="vm.currentAuditRecord.businessUnit" name="businessUnit" name="businessUnit"
+                        autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)">
                     </div>
                     <div class="col-sm-2">
                         <label for="whoHeld">{{vm.vari[0].HELD_BY}}</label>
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
-                        <input type="text" class="form-control input-sm" size="10" id="whoHeld" readonly ng-model="vm.currentAuditRecord.whoHeld" name="whoHeld" name="whoHeld" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" id="whoHeld" readonly ng-model="vm.currentAuditRecord.whoHeld" name="whoHeld" name="whoHeld" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].HELD_BY, 'HELD_BY', vm)" >
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 42px);" ng-click="vm.drilldownHeldBy()">
                             <i class="glyphicon glyphicon-info-sign" />
                         </span>
@@ -220,7 +226,8 @@
                         <label for="dateHeld">{{vm.vari[0].DATE_HELD}}</label>
                     </div>
                     <div class="col-sm-2 " style="padding-left:0">
-                        <input type="text" class="form-control input-sm" size="10" id="dateHeld" readonly ng-model="vm.dateHeld" name="dateHeld" name="dateHeld" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" id="dateHeld" readonly ng-model="vm.dateHeld" name="dateHeld" name="dateHeld" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_HELD, 'DATE_HELD', vm)" >
                     </div>
                 </div>
 
@@ -235,16 +242,18 @@
                         <label for="whoReleased">{{vm.vari[0].RELEASED_BY}}</label>
                     </div>
                     <div class="col-sm-2 " style="padding-left:0">
-                        <input type="text" class="form-control input-sm" size="10" id="whoReleased" readonly ng-model="vm.currentAuditRecord.whoReleased" name="whoReleased" name="whoReleased" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" id="whoReleased" readonly ng-model="vm.currentAuditRecord.whoReleased" name="whoReleased" name="whoReleased"
+                        autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].RELEASED_BY, 'RELEASED_BY', vm)" >
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 42px);" ng-click="vm.drilldownReleasedBy()">
                             <i class="glyphicon glyphicon-info-sign" />
                         </span>
                     </div>
                     <div class="col-sm-2">
-                        <label for="dateReleased" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Released', vm)" >{{vm.vari[0].DATE_RELEASED}}</label>
+                        <label for="dateReleased">{{vm.vari[0].DATE_RELEASED}}</label>
                     </div>
                     <div class="col-sm-2 " >
-                        <input type="text" class="form-control input-sm" size="10" id="dateReleased" readonly ng-model="vm.dateReleased" name="dateReleased" name="dateReleased" autocomplete="off">
+                        <input type="text" class="form-control input-sm" size="10" id="dateReleased" readonly ng-model="vm.dateReleased" name="dateReleased" name="dateReleased" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_RELEASED, 'Date_Released', vm)" >
                     </div>
                 </div>
 

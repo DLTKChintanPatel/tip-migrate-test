@@ -4,62 +4,80 @@
             <div class="col-sm-7">
                 <div class="row">
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Common_Criteria_Code', vm)" >{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
+                        <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critCode" capitalize="true" name="none" autocomplete="off" maxlength="20"/>
-                            <span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critCode" capitalize="true" name="none" autocomplete="off"
+                            maxlength="20" ng-focus="vm.helpModaListener(vm.vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', vm)" />
+                            <span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skill_Level', vm)" >{{vm.vari[0].SKILL_LEVEL}}</label>
+                        <label>{{vm.vari[0].SKILL_LEVEL}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" maxlength="10" list="skillLevelMRUList" ng-model="vm.ipcommoncriteriadomain.query.skillLevel" capitalize="true"  name="none" autocomplete="off"/>
-                            <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;"class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" class="form-control input" maxlength="10" list="skillLevelMRUList" ng-model="vm.ipcommoncriteriadomain.query.skillLevel"
+                            capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', vm)"/>
+                            <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;"class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                             <datalist id="skillLevelMRUList">
                                 <option ng-repeat="mruData in vm.skillLevelMRUValues" value="{{mruData}}"></option>
                             </datalist>
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Classification_Code', vm)" >{{vm.vari[0].CLASSIFICATION_CODE}}</label>
+                        <label>{{vm.vari[0].CLASSIFICATION_CODE}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.classification" capitalize="true"  name="none" autocomplete="off"/>
-                            <span ng-click="vm.openCriteriaClassCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.classification" capitalize="true"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].CLASSIFICATION_CODE, 'Classification_Code', vm)" />
+                            <span ng-click="vm.openCriteriaClassCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critDesc" capitalize="true" name="none" autocomplete="off"/>
+                        <label>{{vm.vari[0].DESCRIPTION}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critDesc" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Defect_Location', vm)" >{{vm.vari[0].DEFECT_LOCATION}}</label>
+                        <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.ipcommoncriteriadomain.query.defectLocation" capitalize="true"  name="none" autocomplete="off"/>
-                            <span ng-click="vm.openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.ipcommoncriteriadomain.query.defectLocation" capitalize="true"
+                            name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DEFECT_LOCATION, 'Defect_Location', vm)" />
+                            <span ng-click="vm.openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                             <datalist id="defectLocationMRUList">
                                 <option ng-repeat="mruData in vm.defectLocationMRUValues" value="{{mruData}}"></option>
                             </datalist>
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Reference_Location', vm)" >{{vm.vari[0].REFERENCE_LOCATION}}</label>
-                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.referenceLocation" capitalize="true"  name="none" autocomplete="off"/>
+                        <label>{{vm.vari[0].REFERENCE_LOCATION}}</label>
+                        <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.referenceLocation" capitalize="true"  name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].REFERENCE_LOCATION, 'Reference_Location', vm)"/>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critDate" />
+                        <label>{{vm.vari[0].DATE_REVISED}}</label>
+                        <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.critDate"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)"/>
                     </div>
                     <!-- <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
                     </div> -->
                     <div class="col-sm-6 form-group has-feedback">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
+                        <label>{{vm.vari[0].REVISED_BY}}</label>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.whoModified" name="none" autocomplete="off"/>
-                            <span ng-click="vm.openLoginIdForm('whoModified')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.whoModified" name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" />
+                            <span ng-click="vm.openLoginIdForm('whoModified')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                <i class="fa fa-ellipsis-v"></i>
+                            </span>
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
-                        <div id="revisionRequired" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.revisionRequired" ></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision_Required', vm)" > {{vm.vari[0].REVISION_REQUIRED}}</label>
+                        <div id="revisionRequired" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.revisionRequired"></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision_Required', vm)" > {{vm.vari[0].REVISION_REQUIRED}}</label>
                     </div>
                     <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
                         <div id="prvntIfPriorCritIncmp" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.prvntIfPriorCritIncmp" ></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Prevent_Processing_if_Prior_Ops', vm)" > {{vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label>
@@ -70,42 +88,53 @@
                                 <label>{{vm.vari[0].CRITERIA_APPROVAL}}</label>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Criteria_Status', vm)" >{{vm.vari[0].CRITERIA_STATUS}}</label>
-                                <select class="form-control" ng-model="vm.ipcommoncriteriadomain.query.critStatus">
+                                <label>{{vm.vari[0].CRITERIA_STATUS}}</label>
+                                <select class="form-control" ng-model="vm.ipcommoncriteriadomain.query.critStatus"
+                                ng-focus="vm.helpModaListener(vm.vari[0].CRITERIA_STATUS, 'Criteria_Status', vm)" >
                                     <option ng-repeat="select in vm.critStatusArray" value="{{select}}">{{select}}</option>
                                 </select>  
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Approved', vm)" >{{vm.vari[0].DATE_APPROVED}}</label>
-                                <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.dateApproved"/>
+                                <label>{{vm.vari[0].DATE_APPROVED}}</label>
+                                <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.dateApproved"
+                                ng-focus="vm.helpModaListener(vm.vari[0].DATE_APPROVED, 'Date_Approved', vm)"/>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Approved_By', vm)" >{{vm.vari[0].APPROVED_BY}}</label>
+                                <label>{{vm.vari[0].APPROVED_BY}}</label>
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.approvedBy" name="none" autocomplete="off"/>
-                                    <span ng-click="vm.openLoginIdForm('approvedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.approvedBy" name="none" autocomplete="off"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].APPROVED_BY, 'Approved_By', vm)"/>
+                                    <span ng-click="vm.openLoginIdForm('approvedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
                                 </div>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Completed', vm)" >{{vm.vari[0].DATE_COMPLETED}}</label>
-                                <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.dateCompleted"/>
+                                <label>{{vm.vari[0].DATE_COMPLETED}}</label>
+                                <input type="date" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.dateCompleted"
+                                ng-focus="vm.helpModaListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', vm)" />
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Completed_By', vm)" >{{vm.vari[0].COMPLETED_BY}}</label>
+                                <label>{{vm.vari[0].COMPLETED_BY}}</label>
                                 <div class="input-group add-on" style="width: 100%;">
-                                    <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.completedBy" name="none" autocomplete="off"/>
-                                    <span ng-click="vm.openLoginIdForm('completedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.completedBy" name="none" autocomplete="off"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].COMPLETED_BY, 'Completed_By', vm)"/>
+                                    <span ng-click="vm.openLoginIdForm('completedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
+                                        <i class="fa fa-ellipsis-v"></i>
+                                    </span>
                                 </div>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <div id="approved" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.approved" ></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Approved', vm)" > {{vm.vari[0].APPROVED}}</label>
+                                <div id="approved" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.approved"></div>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].APPROVED, 'Approved', vm)">{{vm.vari[0].APPROVED}}</label>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <div id="completed" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.completed" ></div><label> {{vm.vari[0].COMPLETED}}</label>
+                                <div id="completed" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.completed"></div>
+                                <label>{{vm.vari[0].COMPLETED}}</label>
                             </div>
 			                <div class="col-sm-6 form-group has-feedback">
                                 <label>{{vm.vari[0].DEVICE_ID}}</label>
-                                <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.deviceId"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control input" ng-model="vm.ipcommoncriteriadomain.query.deviceId" name="none" autocomplete="off"/>
                             </div>
                         </div>
                     </div>

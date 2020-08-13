@@ -10,48 +10,59 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAMPLING_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Sampling_Type', vm)" >{{vm.vari[0].SAMPLING_TYPE}}
-                <select ng-model="vm.qData.sampleType" ng-options="x for x in vm.typeOptions"></select></label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAMPLING_TYPE}}">{{vm.vari[0].SAMPLING_TYPE}}
+                    <select ng-model="vm.qData.sampleType" ng-options="x for x in vm.typeOptions" ng-focus="vm.helpModaListener(vm.vari[0].SAMPLING_TYPE, 'Sampling_Type', vm)" ></select>
+                </label>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTOMATIC_LEVEL}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Automatic_Level', vm)" >{{vm.vari[0].AUTOMATIC_LEVEL}}
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.qData.autoLevel" capitalize="true"></label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTOMATIC_LEVEL}}">{{vm.vari[0].AUTOMATIC_LEVEL}}
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.qData.autoLevel" capitalize="true" 
+                    ng-focus="vm.helpModaListener(vm.vari[0].AUTOMATIC_LEVEL, 'Automatic_Level', vm)" >
+                </label>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}
-                <input type="text" maxlength="60" class="form-control" ng-model="vm.qData.autoLevelDesc"></label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}
+                    <input type="text" maxlength="60" class="form-control" ng-model="vm.qData.autoLevelDesc"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
+                </label>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAMPLE_METHOD}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Sample_Method', vm)" >{{vm.vari[0].SAMPLE_METHOD}}
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.qData.planCode"></label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAMPLE_METHOD}}">{{vm.vari[0].SAMPLE_METHOD}}
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.qData.planCode"
+                    ng-focus="vm.helpModaListener(vm.vari[0].SAMPLE_METHOD, 'Sample_Method', vm)" >
+                </label>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSPECTION_LEVEL}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Inspection_Level', vm)" >{{vm.vari[0].INSPECTION_LEVEL}}
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.qData.inspectionLevel"></label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSPECTION_LEVEL}}">{{vm.vari[0].INSPECTION_LEVEL}}
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.qData.inspectionLevel"
+                    ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION_LEVEL, 'Inspection_Level', vm)">
+                </label>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AQL}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'AQL', vm)" >{{vm.vari[0].AQL}}
-                <input type="text" validate-number  class="form-control" ng-model="vm.qData.aql"></label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL}}
+                    <input type="text" validate-number  class="form-control" ng-model="vm.qData.aql"
+                    ng-focus="vm.helpModaListener(vm.vari[0].AQL, 'AQL', vm)" >
+                </label>
             </div>
         </div>
     </div>

@@ -2,8 +2,9 @@
     <div class="row margin-btn-rows">
         <div class="col-md-6 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Group', vm)" >{{vm.vari[0].PART_GROUP}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.partGroup" readonly  name="none" autocomplete="off"/>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}"></label>{{vm.vari[0].PART_GROUP}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.partGroup" readonly  name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].PART_GROUP, 'Part_Group', vm)"/>
             </div>
         </div>
         <div class="col-md-6 col-sm-6">
