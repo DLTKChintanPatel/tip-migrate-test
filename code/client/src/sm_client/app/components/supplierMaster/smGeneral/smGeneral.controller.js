@@ -1,4 +1,4 @@
-// LINT_TAG 83A075D0A9B3CAFC2271E1B383098277F3CD2AB12E39FD0593570653D2A3ADDB
+// LINT_TAG D3A88A8D5102ED6FC498D52CC6D36EBF8ED8E6421EDFF3A40A5B9DA6C292601
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -189,6 +189,7 @@ class SmGeneralController extends SupplierMasterController {
 
     updateSMGeneral(self) {
         console.log('updateSMGeneral');
+        this.removeSrCategoryFromAdminDrawerView();
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let quantityView = this.getViewWithoutDataSources(this.quantityView);
         let standardView = this.getViewWithoutDataSources(this.standardView);
@@ -205,6 +206,15 @@ class SmGeneralController extends SupplierMasterController {
         self.supplierCategoryDomain.generalUILayoutChanged = true;
         self.supplierCategoryDomain.dataModified();
         self.supplierCategoryDomain.setOriginalSrCategorySpecificData(self.supplierCategoryDomain.srCategorySpecificData);
+    }
+
+    removeSrCategoryFromAdminDrawerView() {
+        let srCategoryElement = this.adminDrawerView.find(item => item.id === 'srCategory');
+        let index = this.adminDrawerView.indexOf(srCategoryElement);
+        if(!this.isNullOrEmpty(srCategoryElement) && index > -1) {
+            this.adminDrawerView.splice(index, 1);
+            this.criticalView.push(srCategoryElement);
+        }
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -926,10 +936,8 @@ class SmGeneralController extends SupplierMasterController {
     /** Save UI layout configuration into the database */
     saveConfiguration() {
         this.updateRecordsToElementsRelation();
-        let srCategoryFromUIConfig = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
-        let srCategoryRevFromUIConfig = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
-        let srCategory = srCategoryFromUIConfig;
-        let typeRev = srCategoryRevFromUIConfig;
+        let srCategory = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategory');
+        let typeRev = lodash.get(this.supplierCategoryDomain, 'srCategorySpecificData.supplierCategory.srCategoryRev');
 
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let quantityView = this.getViewWithoutDataSources(this.quantityView);
