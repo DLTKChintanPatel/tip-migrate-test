@@ -1,26 +1,30 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Export_License', vm)" >{{vm.vari[0].EXPORT_LICENSE}}</label>
-            <input type="text" maxlength="20" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicense" ng-disabled="vm.isScreenReadOnly" capitalize="true" name="none" autocomplete="off">
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}">{{vm.vari[0].EXPORT_LICENSE}}</label>
+            <input type="text" maxlength="20" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicense"
+            ng-disabled="vm.isScreenReadOnly" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].EXPORT_LICENSE, 'Export_License', vm)" >
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-8 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" maxlength="60" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicenseDesc" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+            <input type="text" maxlength="60" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicenseDesc"
+            ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none" ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Issuing_Agency_Code', vm)" >{{vm.vari[0].ISSUING_AGENCY}}</label>
-            <input type="text" maxlength="15" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportAgency" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY}}">{{vm.vari[0].ISSUING_AGENCY}}</label>
+            <input type="text" maxlength="15" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportAgency"
+            ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none" ng-focus="vm.helpModaListener(vm.vari[0].ISSUING_AGENCY, 'Issuing_Agency_Code', vm)" />
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESTINATION_COUNTRY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Destination_Country', vm)" >{{vm.vari[0].DESTINATION_COUNTRY}}</label>
-            <input type="text" maxlength="3" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDestCountry" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESTINATION_COUNTRY}}">{{vm.vari[0].DESTINATION_COUNTRY}}</label>
+            <input type="text" maxlength="3" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDestCountry"
+            ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none" ng-focus="vm.helpModaListener(vm.vari[0].DESTINATION_COUNTRY, 'Destination_Country', vm)" />
         </div>
     </div>
     <div class="row">
@@ -53,14 +57,16 @@
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_PREPARED }}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Prepared', vm)" >{{vm.vari[0].DATE_PREPARED}}</label>
-            <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.exportDatePrepared" ng-disabled="vm.isScreenReadOnly" autocomplete="off" />
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_PREPARED }}">{{vm.vari[0].DATE_PREPARED}}</label>
+            <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.exportDatePrepared" ng-disabled="vm.isScreenReadOnly" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].DATE_PREPARED, 'Date_Prepared', vm)" />
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LICENSE_VALID_UNTIL}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'License_Valid_Until', vm)" >{{vm.vari[0].LICENSE_VALID_UNTIL}}</label>
-            <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.exportDateValid" ng-disabled="vm.isScreenReadOnly" autocomplete="off" />
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LICENSE_VALID_UNTIL}}">{{vm.vari[0].LICENSE_VALID_UNTIL}}</label>
+            <input type="date" class="form-control input-sm" ng-change="vm.dataModified()" ng-model="vm.exportDateValid" ng-disabled="vm.isScreenReadOnly" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].LICENSE_VALID_UNTIL, 'License_Valid_Until', vm)" />
         </div>
     </div>
     <!-- License Type Fieldset -->
@@ -86,15 +92,16 @@
     </div>
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PM_DDTC_App_Registrant_Code', vm)" >{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}</label>
-            <input type="text" maxlength="10" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pmddtcCode" ng-disabled="vm.isScreenReadOnly" name="none" autocomplete="off">
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}">{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}</label>
+            <input type="text" maxlength="10" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pmddtcCode"
+            ng-disabled="vm.isScreenReadOnly" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE, 'PM_DDTC_App_Registrant_Code', vm)" >
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
             <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.businessUnit"
-                readonly name="none" autocomplete="off">
+                readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" >
         </div>
     </div>
     <div class="row">
@@ -102,29 +109,31 @@
             <button class="btn btn-md  btn-primary" ng-click="vm.auditTrail()" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vm.vari[0].AUDIT_TRAIL }}</button>
         </div>
         <div class="equal-margin col-md-3 col-sm-6">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
             <input type="text" class="form-control"  ng-model="vm.domain.currentSelectedRecord.revision"
-                readonly name="none" autocomplete="off">
+                readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)" >
         </div>
         <div class="equal-margin col-md-4 col-sm-6">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
-            <input type="text" class="form-control" ng-model="vm.dateModified"
-                readonly name="none" autocomplete="off">
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+            <input type="text" class="form-control" ng-model="vm.dateModified" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
         </div>
         <div class="equal-margin col-md-3 col-sm-6 has-feedback">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
             <input type="text" class="form-control"  ng-model="vm.domain.currentSelectedRecord.whoModified"
-                readonly name="none" autocomplete="off">
+                readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
             <span ng-click="vm.showInfoDrilldownFrom(vm.domain.currentSelectedRecord.whoModified, vm.vari[0].REVISED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
         </div>
     </div>
     <div class="row">
         <div class="slimAttachmentBar col-md-12 col-sm-12">
             <span>
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{vm.vari[0].COMMENTS}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
             </span>
-            <textarea class="form-control form-control-static" rows="5" ng-change="vm.commentModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.memoText"></textarea>
-            <attachmentbar class="dropdown" settings="vm.exportLicenseFormViewAttachSettings" save-parent="vm.updateExportLicesnseAttachentGrp(attachmentGrp)"></attachmentbar>
+            <textarea class="form-control form-control-static" rows="5" ng-change="vm.commentModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.memoText"
+            ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', vm)"></textarea>
+            <attachmentbar class="dropdown" settings="vm.exportLicenseFormViewAttachSettings" save-parent="vm.updateExportLicesnseAttachentGrp(attachmentGrp)"
+            ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', vm)"></attachmentbar>
         </div>
     </div>
 </div>
@@ -140,14 +149,14 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Export_License', vm)" >{{ vm.vari[0].EXPORT_LICENSE}}</label>
+                        <label>{{ vm.vari[0].EXPORT_LICENSE}}</label>
                         <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.exportLicense"
-                            readonly name="none" autocomplete="off">
+                            readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].EXPORT_LICENSE, 'Export_License', vm)" >
                     </div>
                     <div class="col-md-3 col-sm-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{ vm.vari[0].REVISION}}</label>
+                        <label>{{ vm.vari[0].REVISION}}</label>
                         <input type="text" class="form-control" ng-model="vm.currentSelecteAuditExportLicenseRecord.revision"
-                            readonly name="none" autocomplete="off">
+                            readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)" >
                     </div>
                     <div class="col-md-5 col-sm-12 pull-right">
                         <button class="btn" title="Beginning" ng-disabledd="!vm.allowPrev()" ng-click="vm.firstRecord()"><i
