@@ -1,4 +1,4 @@
-// LINT_TAG C60A11CABE6A6EFAE91F7E5C46A3FDB1B3FFAD00D8D3AFD2431CB18BA100BD4C
+// LINT_TAG 569D87BCD2E35D5FA138FB635B4EE8E2518A6FB1A7F99D632609389C016DFB3F
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -77,6 +77,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
         //child Scope
         this.identScope = $scope;
+        this.isOwnerValid = true;
 
         if (this.$state.current.name.includes('catypeuiconfig')) {
             this.isFromCaUIConfig = true;
@@ -1333,8 +1334,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 "bindValue":               "owner",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openOwnerFindForm",
+                "ngBlurEventName":         "lookUpOwner",
                 "maxlength":               8,
-                "isLockIconVisible":       true,
+                "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
@@ -1909,6 +1911,13 @@ class CaIdentificationController extends CorrectiveActionController {
             return false;
         }
 
+        if (!this.isOwnerValid) {
+            this.validData = false;
+            let warningMessage = this.getVariMessage("INVALID_OWNER");
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+
         if (this.caRecord.caExtension && this.caRecord.caDateReq && this.caRecord.caExtension.getTime() < this.caRecord.caDateReq.getTime()) {
             this.warningMessage = this.vari[0].DATE_RESPONSE_DUE_MUST_BE_LESS_THAN_OR_EQUAL_TO_DATE_EXTENDED;
             angular.element('#warningMessCaIdent').modal('show');
@@ -2276,6 +2285,9 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("caLn", this.caType.lockPoLineFld, this.caType.poNumberValidate, "F");
             this.setElementState("releaseNum", this.caType.lockPoFld, this.caType.poNumberValidate, "F");
 
+            //Owner validate
+            this.setElementState("owner", this.caType.lockOwner, this.caType.ownerValidate, "F");
+
             //  Per discussion w/Jim on clarifying the requirements for Site Code:
             //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
             //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
@@ -2339,6 +2351,7 @@ class CaIdentificationController extends CorrectiveActionController {
             self.caType.forceInspectQty = self.lookUpUIElementById.caQtyInsp.forceRequired ? "T" : "F";
             self.caType.forceNcQty = self.lookUpUIElementById.caQtyNc.forceRequired ? "T" : "F";
             self.caType.poNumberValidate = self.lookUpUIElementById.caPo.validationType;
+            self.caType.ownerValidate = self.lookUpUIElementById.owner.validationType;
             self.caTypeDomain.recordEdited = true;
             self.caTypeDomain.saveDataDisable = false;
             if (self.caType.poNumberValidate === 'V') {
@@ -2579,6 +2592,7 @@ class CaIdentificationController extends CorrectiveActionController {
         } else if (this.findFormLoaded.owner) {
             this.caRecord.owner = rows[0].loginId;
             this.findFormLoaded.owner = false;
+            this.isOwnerValid = true;
         }
         this.dataModified();
     }
@@ -4072,6 +4086,22 @@ class CaIdentificationController extends CorrectiveActionController {
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this);
         }, 0);
+    }
+
+    lookUpOwner() {
+        this.isOwnerValid = true;
+        let params = {
+            "loginId":      this.caRecord.owner || '',
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getLoginIdForValidation( params ).then( result => result.data ).then(data => {
+            if (data.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.isOwnerValid = false;
+            }
+        });
+        return this.isOwnerValid;
     }
 }
 
