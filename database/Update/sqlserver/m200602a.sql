@@ -51,19 +51,34 @@ Begin
         ALTER TABLE G_UI_RECORDS_TO_ELEMENTS ADD ELEMENT_SPEC_INPUT_VALUE nvarchar(20);
     end;
 	
-	UPDATE G_UI_RECORDS_TO_ELEMENTS SET ELEMENT_SPEC_INPUT_TYPE = 'N/A' WHERE ELEMENT_SPEC_INPUT_TYPE IS NULL;
-	UPDATE G_UI_RECORDS_TO_ELEMENTS SET ELEMENT_SPEC_INPUT_VALUE = 'N/A' WHERE ELEMENT_SPEC_INPUT_VALUE IS NULL;
-	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+end
+go
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+DECLARE @ex int
+select @filename = 'm200602a'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.13';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
 	set @ex = dbo.columnExists('G_UI_RECORDS_TO_ELEMENTS', 'ELEMENT_SPEC_INPUT_TYPE');
 	if @ex > 0
 	begin
-		ALTER TABLE G_UI_RECORDS_TO_ELEMENTS ALTER COLUMN ELEMENT_SPEC_INPUT_TYPE nvarchar(20) NOT NULL;
+		ALTER TABLE G_UI_RECORDS_TO_ELEMENTS ALTER COLUMN ELEMENT_SPEC_INPUT_TYPE nvarchar(20);
 	end;
 	
 	set @ex = dbo.columnExists('G_UI_RECORDS_TO_ELEMENTS', 'ELEMENT_SPEC_INPUT_VALUE');
 	if @ex > 0
 	begin
-		ALTER TABLE G_UI_RECORDS_TO_ELEMENTS ALTER COLUMN ELEMENT_SPEC_INPUT_VALUE nvarchar(20) NOT NULL;
+		ALTER TABLE G_UI_RECORDS_TO_ELEMENTS ALTER COLUMN ELEMENT_SPEC_INPUT_VALUE nvarchar(20);
 	end;
 	
 	set @ex = dbo.indexExists('G_UI_RECORDS_TO_ELEMENTS', 'G_UI_RECORDS_TO_ELEMENTS001');
