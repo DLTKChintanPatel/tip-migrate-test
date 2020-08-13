@@ -1,4 +1,4 @@
-// LINT_TAG 56C229B5306550563694BF889C696A88D091A1F20B6C562BF37D1C43D64BD6D4
+// LINT_TAG A62C1FB3610D2A90E6A2F9DD66208831EFBB31D13D6366C5E1E0BA6D8736F3CA
 'use strict';
 import $log from 'hlog';
 import AssetClassificationController from '../assetClassification.controller';
@@ -40,6 +40,9 @@ class AssetClassificationQueryController extends AssetClassificationController {
                     angular.element('#warningMesslistAssetClassificationQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.gtToolClassList;
+                    for (let item of this.domain.originalGridData) {
+                        item.dateRevised = this.frmtDateToDate(item.dateRevised);
+                    }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

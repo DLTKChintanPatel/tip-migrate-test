@@ -1,7 +1,7 @@
-// LINT_TAG F298F94CFD3932966549D06C17C7B7E0FD0E8D668BDAD1EFF9A5F48F0599D7A1
+// LINT_TAG 683C2546DF27C25ADAB9E8609453EBB06123194D4C61AD789F879429D9839BED
 'use strict';
 import $log from 'hlog';
-import AssetLimitationController from '../assetLimitation.controller'
+import AssetLimitationController from '../assetLimitation.controller';
 
 class AssetLimitationQueryController extends AssetLimitationController {
     constructor(assetLimitationQueryService, dataService, $state, assetlimitationdomain, $stateParams, $q, $scope, $location, $timeout, assetlimitationservice) {
@@ -17,20 +17,20 @@ class AssetLimitationQueryController extends AssetLimitationController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-    } 
-    clearQuery(){
+    }
+    clearQuery () {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
-    
-    queryData(){
+
+    queryData () {
         $log.info( 'queryData' );
         let params = {
-            toolLimitationCode: this.domain.queryData.toolLimitationCode,
-            toolLimitationDesc: this.domain.queryData.toolLimitationDesc,
-            status: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-           
+            "toolLimitationCode": this.domain.queryData.toolLimitationCode,
+            "toolLimitationDesc": this.domain.queryData.toolLimitationDesc,
+            "status":             this.domain.active == true ? "A" : "I",
+            "businessUnit":       this.userData.businessUnit,
+
         };
         this.listAssetLimitation( params )
             .then( data => {
@@ -40,6 +40,9 @@ class AssetLimitationQueryController extends AssetLimitationController {
                     angular.element('#warningMessAssetLimitationQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.gtToolLimitationsList;
+                    for (let item of this.domain.originalGridData) {
+                        item.dateRevised = this.frmtDateToDate(item.dateRevised);
+                    }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

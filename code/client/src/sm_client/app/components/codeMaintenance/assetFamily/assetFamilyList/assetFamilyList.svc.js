@@ -1,4 +1,4 @@
-// LINT_TAG 52900C68AA58940422FC44B4FD1C9E5D64933FDC07BE0A4F25742700E29DB34A
+// LINT_TAG 4B680A88C88EBA8191BCD5DDA0E924C406F8D3FB92346FA7C1E3CCA5F9642F7E
 'use strict';
 
 class AssetFamilyListService {
@@ -25,9 +25,9 @@ class AssetFamilyListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'dateModifiedValue',
+                "dataField": 'dateModified',
                 "caption":   lang.DATE_REVISED,
-                "dataType":  'date'
+                "dataType":  'datetime'
             },
             {
                 "alignment": 'center',

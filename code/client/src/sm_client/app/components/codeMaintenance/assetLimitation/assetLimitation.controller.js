@@ -1,4 +1,4 @@
-// LINT_TAG 57195DCCF55B5B74C2DBEA0EAF65CAB469102C208B1CA4F99200B5EDDE1A91FD
+// LINT_TAG D06B7164597645870A81504A28022889418B4B2EC8CE5438D9D15010BE23F4F1
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -71,11 +71,11 @@ class AssetLimitationController extends CodeMaintenanceController {
                         this.domain.currentSelectedRecord = data;
                     } else {
                         this.domain.currentSelectedRecord.toolLimitationDesc   = data.toolLimitationDesc;
-                        this.domain.currentSelectedRecord.revisedBy   = data.revisedBy;
-                        this.domain.currentSelectedRecord.dateRevised   = data.dateRevised;
                     }
-                    // this.domain.currentSelectedRecord.toolLimitationCode = data.toolLimitationCode;
-                    // this.domain.currentSelectedRecord.toolLimitationDesc = data.toolLimitationDesc;
+
+                    this.domain.currentSelectedRecord.revisedBy   = data.revisedBy;
+                    this.domain.currentSelectedRecord.dateRevised   = this.frmtDateToDate(data.dateRevised);
+
                     // this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');

@@ -1,4 +1,4 @@
-// LINT_TAG 5B5A9C2258DD1E1C39BA5747B26415D1B2F6BC6D6015A011B15C1E9364A706B1
+// LINT_TAG A27B67B812E762AE7F8BDBD06B54F730A8D81870179673BE7632DC21BE95CE87
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -1071,6 +1071,23 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isDrilldown":             true,
                 "drilldownClickEventName": "partNumberDrillDownOpen",
                 "maxlength":               "50"
+            },
+            {
+                "id":                      "partRevision",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PART_REVISION",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "partRevision",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "maxlength":               "20"
             },
             {
                 "id":                      "modelNum",

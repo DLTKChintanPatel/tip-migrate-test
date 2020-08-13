@@ -1,4 +1,4 @@
-// LINT_TAG D362D8B197DD783E12DBBE9A977FCE2B436BD7C562F9FE0168D0A95EC617E0B9
+// LINT_TAG 344BE67C4782466D795E419FD26367A83F94A3BCD001DB3403C681AB9C570096
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../assetInventory.controller';
@@ -61,6 +61,10 @@ class AssetInventoryQueryController extends AssetInventoryController {
                     angular.element('#warningMesslistAssetInventoryQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.inventoryList;
+                    for (let item of this.domain.originalGridData) {
+                        item.invDate = this.frmtDateToDate(item.invDate);
+                        item.invRefDocDate = this.frmtDateToDate(item.invRefDocDate);
+                    }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
