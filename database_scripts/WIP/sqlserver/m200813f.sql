@@ -1,11 +1,11 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
-    mods by: Enosis
-       date: 08/06/2020
+    mods by: tab
+       date: 08/13/2020
    versions: 10.0.0.14
-      issue: TWJ-791
-       desc: Add all missing outbound agent for DELTEK ERP
+      issue: TWJ-554
+       desc: Add CA and NC memo text search fields in QueryBuilder/QuickFind
 */
 
 DECLARE @filename varchar(10)

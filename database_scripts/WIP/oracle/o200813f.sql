@@ -1,11 +1,11 @@
 /*
-   Quality Database Modification SQL Script
+   Quality Database Modification Oracle Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
-    mods by: Enosis
-       date: 08/06/2020
+    mods by: tab
+       date: 08/13/2020
    versions: 10.0.0.14
-      issue: TWJ-791
-       desc: Add all missing outbound agents for DELTEK ERP
+      issue: TWJ-554
+       desc: Add CA and NC memo text search fields in QueryBuilder/QuickFind
 */
 
 DECLARE 
@@ -35,7 +35,7 @@ BEGIN
         INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
         VALUES (902, 'CA_MEMO', 'CA_INFO_GROUP', 'text', 'SHAND_CA_MEMO', 'F');
         INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-        VALUES ('CA', 902, 107, 'text', NULL, NULL);
+        VALUES ('CA', 902, 107, NULL, 'text', NULL, NULL);
         INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
         VALUES ('CA', 902, 17, NULL, NULL, NULL);
 			END IF;
@@ -47,7 +47,7 @@ BEGIN
         INSERT INTO Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
         VALUES (903, 'NC_MEMO', 'NC_INFO_GROUP', 'text', 'SHAND_NC_MEMO', 'F');
         INSERT INTO Q_TYPE_FIELDS (Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-        VALUES ('NC', 903, 130, 'text', NULL, NULL);
+        VALUES ('NC', 903, 130, NULL, 'text', NULL, NULL);
         INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
         VALUES ('NC', 903, 21, NULL, NULL, NULL);
 			END IF;
