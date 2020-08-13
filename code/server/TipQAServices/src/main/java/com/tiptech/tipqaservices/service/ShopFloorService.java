@@ -1,4 +1,4 @@
-// LINT_TAG 97BE69694C3EA2601FECE5F1321F56336594E18B5EF0FEA60503C91E5BCD8E03
+// LINT_TAG 5FFF0CB44D65753A3264FA740E6DB6859B1B0FBE52DF867795E71DFD7F2BF9B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1645,6 +1645,15 @@ public class ShopFloorService {
             opRev = assignStep.getOpcodeRevision();
             stepOrder = assignStep.getStepOrder();
             stepOrderSub = assignStep.getStepOrderSub();
+        } else if (!StringHelper.isNullorEmpty(assignName)){
+            GOperation operation = operationDAO.getOperation(assignName, buList);
+            if (!isNull(operation)) {
+                op = operation.getOperationCode();
+                opCtrlIns = operation.getOpControlInspection();
+                opCtrlMfg = operation.getOpControlManufacturing();
+                opCtrlOsp = operation.getOpControlOsp();
+                opRev = operation.getRevision();
+            }
         }
 
         if ( nextStep != null ) {
