@@ -4,9 +4,10 @@
             <div class="row">
                 <div class="col-md-2 col-sm-2  col-lg-2 col-xs-2">
                         <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUESING_EMPLOYEE }}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requesting_Employee_Login_ID', vm)" >{{vm.vari[0].REQUESING_EMPLOYEE }}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUESING_EMPLOYEE }}">{{vm.vari[0].REQUESING_EMPLOYEE }}</label>
                                 <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
-                                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
+                                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"
+                                        ng-focus="vm.helpModaListener(vm.vari[0].REQUESING_EMPLOYEE, 'Requesting_Employee_Login_ID', vm)">
                                         <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                         class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
@@ -33,9 +34,10 @@
                 </div></div>
                 <div class="col-md-2 col-sm-2  col-lg-2 col-xs-2">
                         <div class="equal-margin has-feedback form-group">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Shift', vm)" >{{vm.vari[0].WORK_SHIFT }}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT }}</label>
                                 <input type="text" class="form-control  has-feedback" ng-disabled="vm.TransOut" ng-model="vm.domain.queryData.alternateGtLocationContact"
-                                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
+                                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"
+                                        ng-focus="vm.helpModaListener(vm.vari[0].WORK_SHIFT, 'Work_Shift', vm)" >
                                       
                 </div>
                 </div>
@@ -61,11 +63,13 @@
                                             <div class="equal-margin has-feedback form-group">
                     
                                                 <form>
-                                                    <label class="radio-inline" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Asset_Number', vm)" >
-                                                      <input type="radio" name="optradio" checked>{{vm.vari[0].ASSET_NUMBER}}
-                                                    </label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Consumable_Item_Number', vm)" >
                                                     <label class="radio-inline">
-                                                      <input type="radio" name="optradio">{{vm.vari[0].CONSUMABLE_ITEM_NUMBER}}
+                                                      <input type="radio" name="optradio" checked ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)" >
+                                                      {{vm.vari[0].ASSET_NUMBER}}
+                                                    </label>
+                                                    <label class="radio-inline">
+                                                      <input type="radio" name="optradio" ng-focus="vm.helpModaListener(vm.vari[0].CONSUMABLE_ITEM_NUMBER, 'Consumable_Item_Number', vm)">
+                                                      {{vm.vari[0].CONSUMABLE_ITEM_NUMBER}}
                                                     </label>
                                                      
                                                   </form>
@@ -75,9 +79,9 @@
 
                                             
                                             <div class='col-xs-4'>
-                                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Asset_Number', vm)" >{{vm.vari[0].ASSET_NUMBER}}</label>
+                                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                                                     <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
-                                                    ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
+                                                    ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)" >
                                                     <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                                     class="form-control-feedback">
                                                     <i class="fa fa-ellipsis-v"></i>
@@ -118,9 +122,9 @@
                                
                                             <div class="col-md-3">
                                                     <div class="equal-margin has-feedback form-group">
-                                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Stock_Room_Location', vm)" >{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                                                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
-                                                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
+                                                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', vm)" >
                                                         <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                                         class="form-control-feedback">
                                                         <i class="fa fa-ellipsis-v"></i>
@@ -130,16 +134,16 @@
 
                                                 <div class="col-md-3">
                                                         <div class="equal-margin has-feedback form-group">
-                                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Quantity', vm)" >{{vm.vari[0].QUANTITY}}</label>
+                                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}">{{vm.vari[0].QUANTITY}}</label>
                                                             <input type="date" maxlength="20" class="form-control" ng-model="vm.domain.queryData.categoryDesc"
-                                                                id="ncStatus">
+                                                                id="ncStatus" ng-focus="vm.helpModaListener(vm.vari[0].QUANTITY, 'Quantity', vm)" >
                                                         </div>
                                                     </div>
                                                     <div class="col-md-3">
                                                             <div class="equal-margin has-feedback form-group">
-                                                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_TRANSFERRED_IN}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Transferred', vm)" >{{vm.vari[0].DATE_TRANSFERRED_IN}}</label>
+                                                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_TRANSFERRED_IN}}">{{vm.vari[0].DATE_TRANSFERRED_IN}}</label>
                                                                 <input type="date" maxlength="20" class="form-control" ng-model="vm.domain.queryData.categoryDesc"
-                                                                    id="ncStatus">
+                                                                    id="ncStatus" ng-focus="vm.helpModaListener(vm.vari[0].DATE_TRANSFERRED_IN, 'Date_Transferred', vm)" >
                                                             </div>
                                                         </div>
                                                         <div class="col-md-3">

@@ -31,13 +31,14 @@
                             <div class="row">
                                 <div class="col-md-4 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
-                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
+                                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                                     </div>
                                 </div>
                                 <div class="col-md-8 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
                                         <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.gtType.gtypeDesc" ng-disabled="vm.domain.screenIsViewOnly"
-                                            ng-change="vm.domain.setRecordEdited()" id="gtypeDesc" name="gtypeDesc" autocomplete="off">
+                                            ng-change="vm.domain.setRecordEdited()" id="gtypeDesc" name="gtypeDesc" autocomplete="off"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
                                     </div>
                                 </div>
                                 <!-- <div class="col-md-6 col-sm-12">
@@ -51,13 +52,13 @@
                             <div class="row">
                                 <div class="col-md-4 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Display_Order_local_GT', vm)" >{{vm.vari[0].DISPLAY_ORDER}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
                                     </div>
                                 </div>
                                 <div class="col-md-8 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
                                             <input type="text" validate-number class="form-control" ng-model="vm.domain.gtType.typeOrder" ng-disabled="vm.domain.screenIsViewOnly"
-                                            ng-change="vm.domain.setRecordEdited()" id="typeOrder">
+                                            ng-change="vm.domain.setRecordEdited()" id="typeOrder" ng-focus="vm.helpModaListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_local_GT', vm)" >
                                     </div>
                                 </div>
                                 <!-- <div class="col-md-6 col-sm-12">
@@ -71,12 +72,13 @@
                             <div class="row">
                                 <div class="col-md-4 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                                     </div>
                                 </div>
                                 <div class="col-md-8 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
-                                        <input type="text" class="form-control" ng-model="vm.domain.gtType.businessUnit" readonly name="none" autocomplete="off">
+                                        <input type="text" class="form-control" ng-model="vm.domain.gtType.businessUnit" readonly name="none" autocomplete="off"
+                                        ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" >
                                     </div>
                                 </div>
                                 <!-- <div class="col-md-6 col-sm-6">
@@ -98,16 +100,16 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
                             <div class="row">
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
-                                    <label ng-attr-title="{{vm.vari[0].REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label><br></div>
+                                    <label ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label><br></div>
                                 <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
                                     <input type="text" maxlength="5" id="typeRev" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I' || vm.domain.newdomain.gtType != true"
                                         class="form-control" ng-model="vm.domain.gtType.typeRev" ng-change="vm.domain.setRecordEdited()"
-                                        capitalize="true" name="typeRev" autocomplete="off">
+                                        capitalize="true" name="typeRev" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)" >
                                 </div>
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
-                                    <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
+                                    <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                                     <br>
                                 </div>
                                 <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
@@ -117,20 +119,21 @@
                                         capitalize="true"> -->
                                     <input type="text" id="revDate"
                                         ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I' || vm.domain.newdomain.gtType != true"
-                                        class="form-control" ng-model="vm.domain.gtType.revDate" ng-change="vm.domain.setRecordEdited()"s name="revDate" name="revDate" autocomplete="off">
+                                        class="form-control" ng-model="vm.domain.gtType.revDate" ng-change="vm.domain.setRecordEdited()"s name="revDate" name="revDate" autocomplete="off"
+                                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
                                 </div>
     
                             </div>
     
                             <div class="row equal-margin">
                                 <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
-                                    <label ng-attr-title="{{vm.vari[0].REVISED_BY}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label> <br>
+                                    <label ng-attr-title="{{vm.vari[0].REVISED_BY}">{{vm.vari[0].REVISED_BY}}</label> <br>
                                                                     </div>
                                                                     <div class="
                                         col-xs-8 col-sm-8 col-md-8 col-lg-8">
                                         <input type="text" maxlength="5" id="whoModified" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I' || vm.domain.newdomain.gtType != true"
                                             class="form-control" ng-model="vm.domain.gtType.whoModified" ng-change="vm.domain.setRecordEdited()"
-                                            capitalize="true" name="whoModified" autocomplete="off">
+                                            capitalize="true" name="whoModified" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
                                 </div>
     
                             </div>
@@ -165,12 +168,11 @@
                         <div class="row equal-margin">
                             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
                             <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
-                                    <label ng-attr-title="{{vm.vari[0].DEF_NO_DAY_ASSET_CHK_OUT}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Default_days_for_tools', vm)" >{{vm.vari[0].DEF_NO_DAY_ASSET_CHK_OUT}}</label>     
+                                    <label ng-attr-title="{{vm.vari[0].DEF_NO_DAY_ASSET_CHK_OUT}">{{vm.vari[0].DEF_NO_DAY_ASSET_CHK_OUT}}</label>     
                             </div>
                             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
                                     <input type="text" validate-number maxlength="5" id="alwChkoutLtZero" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I'"
-                                    class="form-control" ng-model="vm.domain.gtType.dfltNumDysCkO" ng-change="vm.domain.setRecordEdited()"
-                                    >
+                                    class="form-control" ng-model="vm.domain.gtType.dfltNumDysCkO" ng-change="vm.domain.setRecordEdited()" ng-focus="vm.helpModaListener(vm.vari[0].DEF_NO_DAY_ASSET_CHK_OUT, 'Default_days_for_tools', vm)">
                             </div>
                             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
                             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>

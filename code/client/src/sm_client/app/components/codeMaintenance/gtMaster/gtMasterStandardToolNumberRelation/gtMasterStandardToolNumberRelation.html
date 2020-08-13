@@ -1,8 +1,9 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtMaster.calStandard" ng-disabled="vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly " ng-change="vm.dataModified()"><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Standard_Tool_Number', vm)" >
-            {{vm.vari[0].STANDARD_TOOL_NUMBER}}</label>
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtMaster.calStandard" ng-disabled="vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly "
+            ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].STANDARD_TOOL_NUMBER, 'Standard_Tool_Number', vm)" >
+            <label>{{vm.vari[0].STANDARD_TOOL_NUMBER}}</label>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
             <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(vm.relationDataEdited == true) || vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly " ng-click="vm.openAssetNumberFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>

@@ -2,9 +2,9 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtMaster.useAsTstStation" ng-disabled="vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly " ng-change="vm.dataModified()"><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_as_Test_Station', vm)" >
-                {{vm.vari[0].USE_AS_A_TEST_STATION}}</label>
-                
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtMaster.useAsTstStation" ng-disabled="vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly "
+            ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].USE_AS_A_TEST_STATION, 'Use_as_Test_Station', vm)" >
+            <label>{{vm.vari[0].USE_AS_A_TEST_STATION}}</label>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
             <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(vm.relationDataEdited == true) || vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly " ng-click="vm.openAssetNumberFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
@@ -88,18 +88,18 @@
             <div class="modal-body">
                 <div class="row" style="padding-bottom: 10px;">
                     <div class="col-sm-2 text-right">
-                        <label class="wrap-lablel" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Tool_Number', vm)" >{{vm.vari[0].TOOL_NUMBER}}</label>
+                        <label class="wrap-lablel">{{vm.vari[0].TOOL_NUMBER}}</label>
                     </div>
                     <div class="col-sm-4">
                         <input type="text" class="form-control" ng-attr-title="{{vm.vari[0].TOOL_NUMBER}}" ng-model="vm.domain.currentSelectedRecord.toolNum"
-                            readonly name="none" autocomplete="off">
+                            readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].TOOL_NUMBER, 'Tool_Number', vm)" >
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label class="wrap-lablel" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
+                        <label class="wrap-lablel">{{vm.vari[0].DESCRIPTION}}</label>
                     </div>
                     <div class="col-sm-4">
                         <input type="text" class="form-control" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-model="vm.domain.currentSelectedRecord.toolNumDesc"
-                            readonly name="none" autocomplete="off">
+                            readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

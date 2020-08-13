@@ -14,8 +14,9 @@
         <div class="col-md-8 col-sm-12">
             <div class="row">
                 <div class="col-md-6 col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Asset_Number', vm)" >{{vm.vari[0].ASSET_NUMBER}}</label>
-                    <input type="text" class="form-control" name="none" autocomplete="off" ng-model="vm.record.toolNum" capitalize="true">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                    <input type="text" class="form-control" name="none" autocomplete="off" ng-model="vm.record.toolNum" capitalize="true"
+                    ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)" >
                     <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
@@ -23,14 +24,16 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRANSACTION}}">{{vm.vari[0].TRANSACTION}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.transaction" value="E"/>
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Transaction_Type', vm)" >{{vm.vari[0].BY_EMPLOYEE}}</label>
+                                <input type="radio" ng-model="vm.record.transaction" value="E"
+                                ng-focus="vm.helpModaListener(vm.vari[0].BY_EMPLOYEE, 'Transaction_Type', vm)" />
+                                <label>{{vm.vari[0].BY_EMPLOYEE}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.transaction" value="T"/>
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Transaction_Type', vm)" >{{vm.vari[0].TRANSFER}}</label>
+                                <input type="radio" ng-model="vm.record.transaction" value="T"
+                                ng-focus="vm.helpModaListener(vm.vari[0].TRANSFER, 'Transaction_Type', vm)" />
+                                <label>{{vm.vari[0].TRANSFER}}</label>
                             </div>
                         </div>
                     </fieldset>
@@ -39,15 +42,18 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EMPLOYEE}}">{{vm.vari[0].EMPLOYEE}}</label>
-                    <input type="text" style="text-transform: lowercase" class="form-control" ng-model="vm.record.loginId" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" style="text-transform: lowercase" class="form-control" ng-model="vm.record.loginId" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].EMPLOYEE, 'EMPLOYEE', vm)" >
+                    <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-6">
-                            <input type="checkbox" ng-model="vm.record.showSqlQuery"/>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_SQL_Query', vm)" >{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                            <input type="checkbox" ng-model="vm.record.showSqlQuery"
+                            ng-focus="vm.helpModaListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', vm)"/>
+                            <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                         </div>
                     </div>
                 </div>
