@@ -1,4 +1,4 @@
-// LINT_TAG CCF916F703763EED8510E4691DECAFF94E8C79BAB8B30E5D4FD324AF42D1B3E7
+// LINT_TAG 3D4ECA2A881D7A694039A7386852EA73810922FE267AB4028875CEAFF3CE0167
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -184,7 +184,6 @@ public class CorrectHist  extends DomainBase {
      private String salesOrderNumber;
      private String salesOrderLineNumber;
      private Long correctPk;
-    private String owner;
 
     public CorrectHist() {
     }
@@ -332,15 +331,7 @@ public class CorrectHist  extends DomainBase {
        this.salesOrderLineNumber = salesOrderLineNumber;
        this.correctPk = correctPk;
     }
-
-    public String getOwner() {
-        return owner;
-    }
-
-    public void setOwner(String owner) {
-        this.owner = owner;
-    }
-
+   
     public long getCorrectHistPk() {
         return this.correctHistPk;
     }

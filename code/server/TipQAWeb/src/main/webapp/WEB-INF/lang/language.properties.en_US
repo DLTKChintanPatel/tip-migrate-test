@@ -10270,4 +10270,3 @@ MAKING_CHANGES_TO_A_CLASS_WHICH_HAS_UPDATE_PERSONNEL_TO_SKILL_RELATION_RECORDS_A
 THE_CLASS_CANNOT_BE_CLOSED = The Class cannot be closed (Date Completed filled in) before each scheduled person on the Scheduling tab that attended has had all their testing fields filled in (Date Class Taken, Test Score, Date Tested and Test Results).
 NC_DESCRIPTION_TASK_PLAN = Please refer to the Task Planning window for additional information associated with this Nonconformance Document.
 NO_INFO_IN_HELP = To view the help information, please press the more information button.
-INVALID_OWNER=Please enter a valid Owner before continuing
