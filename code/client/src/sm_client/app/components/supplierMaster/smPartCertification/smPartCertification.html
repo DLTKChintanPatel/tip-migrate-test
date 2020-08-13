@@ -64,26 +64,26 @@
             <div class="modal-body">
                 <div class="row" ng-if="vm.isMassInsert">
                     <div class="col-sm-4">
-                        <label for="hostOrganization" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Host_Organization', vm)" >{{vm.vari[0].HOST_ORGANIZATION}}</label><span class="required" ng-if="vm.buRecord.hostOrganizationAslEnabled == 'T'">*</span>
+                        <label for="hostOrganization" >{{vm.vari[0].HOST_ORGANIZATION}}</label><span class="required" ng-if="vm.buRecord.hostOrganizationAslEnabled == 'T'">*</span>
                     </div>
                     <div class="col-sm-8">
-                        <select class="input-sm" id="hostOrganization" ng-model="vm.selectedHostOrganization" ng-options="option.name for option in vm.hostOrganizationList"></select>
+                        <select class="input-sm" id="hostOrganization" ng-model="vm.selectedHostOrganization" ng-options="option.name for option in vm.hostOrganizationList" ng-focus="vm.helpModaListener(vm.vari[0].HOST_ORGANIZATION, 'Host_Organization', vm)" ></select>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-4">
-                        <label for="routeCode" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Certified', vm)" >{{vm.vari[0].CERTIFIED}}</label>
+                        <label for="routeCode">{{vm.vari[0].CERTIFIED}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <select class="input-sm" id="routeCode" ng-model="vm.selectedCertFlag" ng-options="option.key for option in vm.certificationFlagOptions"></select>
+                        <select class="input-sm" id="routeCode" ng-model="vm.selectedCertFlag" ng-options="option.key for option in vm.certificationFlagOptions" ng-focus="vm.helpModaListener(vm.vari[0].CERTIFIED, 'Certified', vm)" ></select>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-4">
-                        <label for="routeCode" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Cert_Rev_Code', vm)" >{{vm.vari[0].CERT_REV_CODE}}</label>
+                        <label for="routeCode" >{{vm.vari[0].CERT_REV_CODE}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" class="input-sm" ng-model="vm.certRevCode"  name="none" autocomplete="off"/>
+                        <input type="text" class="input-sm" ng-model="vm.certRevCode"  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CERT_REV_CODE, 'Cert_Rev_Code', vm)" />
                     </div>
                 </div>
                 <div class="row">
