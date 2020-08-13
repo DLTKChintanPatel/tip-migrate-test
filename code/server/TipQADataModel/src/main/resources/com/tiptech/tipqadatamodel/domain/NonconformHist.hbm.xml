@@ -554,11 +554,6 @@
                 <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
             </column>
         </property>
-        <property name="owner" type="string">
-            <column length="8" name="OWNER">
-                <comment>Owner Information for identification</comment>
-            </column>
-        </property>
     </class>
 
     <database-object>

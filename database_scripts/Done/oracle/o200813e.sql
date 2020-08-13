@@ -1,21 +1,18 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
+   Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
-       date: 08/13/2020
+       date: 13/08/2020
    versions: 10.0.0.14
-      issue: TWJ-847
-       desc: Add Owner Validation Field in NC TYPE and CA TYPE table.
+      issue: TWJ-912
+       desc: update values of column IS_DEFAULT in table GT_TOOL_CRITICALITY
 */
-
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  column_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200813c';
+  filename := 'o200813e';
   res := update_begin_step(filename, '10.0.0.14');
   if res = 1 then
     Begin
@@ -28,24 +25,21 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-	  BEGIN
-		Execute Immediate
-		'ALTER TABLE CA_TYPE ADD OWNER_VALIDATE VARCHAR2(1 CHAR) DEFAULT(''O'') NOT NULL;';
-		
-	  EXCEPTION
-		WHEN column_exists THEN
-		  NULL;
-	  END;
-
-	  BEGIN
-		Execute Immediate
-		'ALTER TABLE NC_TYPE ADD OWNER_VALIDATE VARCHAR2(1 CHAR) DEFAULT(''O'') NOT NULL;'
-	  EXCEPTION
-		WHEN column_exists THEN
-		  NULL;
-	  END;
-	  
+	  Execute Immediate
+	   'UPDATE GT_TOOL_CRITICALITY
+      SET IS_DEFAULT = ''T''
+      WHERE
+        GT_TOOL_CRITICALITY_PK = (
+          SELECT max(GT_TOOL_CRITICALITY_PK)
+          FROM GT_TOOL_CRITICALITY GTSUB
+          WHERE GTSUB.BUSINESS_UNIT = GT_TOOL_CRITICALITY.BUSINESS_UNIT
+          GROUP BY GTSUB.BUSINESS_UNIT)
+        AND NOT EXISTS (
+          SELECT 1
+          FROM GT_TOOL_CRITICALITY TR
+          WHERE
+            TR.BUSINESS_UNIT = GT_TOOL_CRITICALITY.BUSINESS_UNIT
+            AND IS_DEFAULT = ''T'')';
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

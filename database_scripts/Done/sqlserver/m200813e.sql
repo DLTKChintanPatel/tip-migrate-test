@@ -2,17 +2,16 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 08/13/2020
+       date: 13/08/2020
    versions: 10.0.0.14
-      issue: TWJ-847
-       desc: Add Owner Validation Field in NC TYPE and CA TYPE table.
+      issue: TWJ-912
+       desc: update values of column IS_DEFAULT in table GT_TOOL_CRITICALITY
 */
-
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm200813c'
+select @filename = 'm200813e'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.14';
 if @res = 1
@@ -26,21 +25,23 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	set @ex = dbo.columnExists('NC_TYPE', 'OWNER_VALIDATE');
-	if @ex < 1
-	begin
-		ALTER TABLE NC_TYPE ADD OWNER_VALIDATE nvarchar(1) NOT NULL DEFAULT 'O';
-	end;
-
-	set @ex = dbo.columnExists('CA_TYPE', 'OWNER_VALIDATE');
-	if @ex < 1
-	begin
-		ALTER TABLE CA_TYPE ADD OWNER_VALIDATE nvarchar(1) NOT NULL DEFAULT 'O';
-	end;
-	
+	UPDATE GT_TOOL_CRITICALITY 
+	SET IS_DEFAULT = 'T'
+	WHERE
+		GT_TOOL_CRITICALITY_PK = (
+			SELECT max(GT_TOOL_CRITICALITY_PK)
+			FROM GT_TOOL_CRITICALITY GTSUB
+			WHERE GTSUB.BUSINESS_UNIT = GT_TOOL_CRITICALITY.BUSINESS_UNIT
+			GROUP BY GTSUB.BUSINESS_UNIT)
+		AND NOT EXISTS (
+			SELECT 1
+			FROM GT_TOOL_CRITICALITY TR
+			WHERE
+				TR.BUSINESS_UNIT = GT_TOOL_CRITICALITY.BUSINESS_UNIT
+				AND IS_DEFAULT = 'T');
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
---  execute update_end_step @p_update_filename = @filename;
+  execute update_end_step @p_update_filename = @filename;
 end
 go

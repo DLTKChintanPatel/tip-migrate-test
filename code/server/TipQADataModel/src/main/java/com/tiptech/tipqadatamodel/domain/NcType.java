@@ -1,4 +1,4 @@
-// LINT_TAG E075C660B153687E9ED01192E535B12E606427F40B7B367A82AE5B3924148AE
+// LINT_TAG 1341482F38D1518834970F33BDB644502E0A20ECBB10BED458EDAFCF64B40B98
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -378,7 +378,6 @@ public class NcType  extends DomainBase {
      private String binLocationValidate;
      private String suppressMrpDispUpdates;//360
      private String validateOnSubassyAppliesTo;
-     private String ownerValidate;
      // one-to-one
      private NcTypeExt ncTypeExt;
      //Non DB Field
@@ -2982,15 +2981,6 @@ public class NcType  extends DomainBase {
     public void setLimitSpecificOperationSteps(String limitSpecificOperationSteps) {
         this.limitSpecificOperationSteps = limitSpecificOperationSteps;
     }
-
-    public String getOwnerValidate() {
-        return ownerValidate;
-    }
-
-    public void setOwnerValidate(String ownerValidate) {
-        this.ownerValidate = ownerValidate;
-    }
-
 
     @Override
     public String toString() {

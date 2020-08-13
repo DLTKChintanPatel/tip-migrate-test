@@ -1,18 +1,17 @@
 /*
    Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2020
+   Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
-       date: 08/13/2020
+       date: 13/08/2020
    versions: 10.0.0.14
-      issue: TWJ-847
-       desc: Add Owner Field in NONCONFORM and CORRECT table.
+      issue: TWJ-912
+       desc: update values of column IS_DEFAULT in table GT_TOOL_CRITICALITY
 */
-
 
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-select @filename = 'm200813a'
+select @filename = 'm200813d'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.14';
 if @res = 1
@@ -26,30 +25,16 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	set @ex = dbo.columnExists('NONCONFORM', 'OWNER');
-	if @ex < 1
-	begin
-		ALTER TABLE NONCONFORM ADD OWNER nvarchar(8);
-	end;
-
-	set @ex = dbo.columnExists('NONCONFORM_HIST', 'OWNER');
-	if @ex < 1
-	begin
-		ALTER TABLE NONCONFORM_HIST ADD OWNER nvarchar(8);
-	end;
-	
-	set @ex = dbo.columnExists('CORRECT', 'OWNER');
-	if @ex < 1
-	begin
-		ALTER TABLE CORRECT ADD OWNER nvarchar(8);
-	end;
-
-	set @ex = dbo.columnExists('CORRECT_HIST', 'OWNER');
-	if @ex < 1
-	begin
-		ALTER TABLE CORRECT_HIST ADD OWNER nvarchar(8);
-	end;
-	
+	UPDATE GT_TOOL_CRITICALITY
+	SET IS_DEFAULT = 
+	CASE WHEN DATE_REVISED = (
+		SELECT MAX(DATE_REVISED)
+		FROM GT_TOOL_CRITICALITY GTSUB
+		WHERE GT_TOOL_CRITICALITY.BUSINESS_UNIT = GTSUB.BUSINESS_UNIT
+		GROUP BY BUSINESS_UNIT) THEN 'T'
+		
+		ELSE 'F'
+	END;
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

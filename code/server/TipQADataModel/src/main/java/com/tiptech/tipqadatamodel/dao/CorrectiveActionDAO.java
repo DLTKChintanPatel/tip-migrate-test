@@ -1,4 +1,4 @@
-// LINT_TAG 6059914785D0ECD9B2CBB79CE1C87F30703262FA6F2948A6A3434F385C93C5D3
+// LINT_TAG D720A6931F6767F7847EE9351D2170254F224F9D026D4E7471C8209B094CF279
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -713,8 +713,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("SUPREC.RECOVERY_PCT, \n");
             sql.append("G_WORK_CENTER.WC_DESC, \n");
             sql.append("G_ITEM_MASTER.PROPRIETARY, \n");
-            sql.append("G_ITEM_MASTER.COUNTRY_CODE, \n");
-            sql.append("CORRECT.OWNER \n");
+            sql.append("G_ITEM_MASTER.COUNTRY_CODE");
     
             // handle selection additions here
             for(SelectDTO s : selects) {
@@ -938,7 +937,6 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setWorkCenterDesc((String) item[136]);
                 ca.setProprietary((String) item[137]);
                 ca.setCountryCode((String) item[138]);
-                ca.setOwner((String) item[139]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
