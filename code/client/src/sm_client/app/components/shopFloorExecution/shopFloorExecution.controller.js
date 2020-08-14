@@ -60,6 +60,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.getSnSetup();
         this.getSnPwadmin(); // Added from IP Inspect Result
         this.initGrids(); // Added from IP Inspect Result
+        this.initModals();
         this.completionsVisible = false;
         this.viewTimeGridContainer = "viewTimeGridContainer";
         this.skillLevelInfoGridContainer = "skillLevelInfoGridContainer";
@@ -8051,6 +8052,11 @@ class ShopFloorExecutionController extends ComponentController {
         this.selectBOMPartRevContainer = this.enums.SELECT_BOM_PART_REVISION_CONTAINER;
         this.selectBOMPartRev = this.enums.SELECT_BOM_PART_REVISION;
         this.bomPartRevGridConfig = this.getBomPartRevisionGrid( this.vari[0] );
+    }
+
+    initModals () {
+        $('#viewClockedTime').find('.modal-content').resizable({minWidth: 900, handles: 'e'});
+        $('#recordTraceabilityModal').find('.modal-content').resizable({minWidth: 800, handles: 'e'});
     }
 
     getBomPartRevisionGrid ( lang ) {
