@@ -31,7 +31,7 @@ Begin
 	  	BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(902, 'OWNER', 'NC_INFO_GROUP', 'text', 'NONCONFORM.OWNER', 'F');
+            VALUES(904, 'OWNER', 'NC_INFO_GROUP', 'text', 'NONCONFORM.OWNER', 'F');
         END;
         
         select @cnt = count(1) from q_type_fields where q_type = 'NC' and q_field_id = 902;
@@ -39,7 +39,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('NC', 902, 130);
+            VALUES('NC', 904, 130);
         END;
 
         select @cnt = count(1) from q_type_quickfield where q_type = 'NC' and q_field_id = 902;
@@ -47,7 +47,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('NC', 902, 21);
+            VALUES('NC', 904, 22);
         END;
 
         select @cnt = count(1) from q_field where id = 903;
@@ -55,7 +55,7 @@ Begin
         BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(903, 'OWNER', 'CA_INFO_GROUP', 'text', 'CORRECT.OWNER', 'F');
+            VALUES(905, 'OWNER', 'CA_INFO_GROUP', 'text', 'CORRECT.OWNER', 'F');
         END;
         
         select @cnt = count(1) from q_type_fields where q_type = 'CA' and q_field_id = 903;
@@ -63,7 +63,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('CA', 903, 107);
+            VALUES('CA', 905, 107);
         END;
 
         select @cnt = count(1) from q_type_quickfield where q_type = 'CA' and q_field_id = 903;
@@ -71,7 +71,7 @@ Begin
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('CA', 903, 17);
+            VALUES('CA', 905, 18);
         END;
 
 

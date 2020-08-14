@@ -38,7 +38,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('NC', 902, 130);
+            VALUES('NC', 904, 130);
         EXCEPTION
             WHEN DUP_VAL_ON_INDEX THEN
                 null;
@@ -47,7 +47,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('NC', 902, 21);
+            VALUES('NC', 904, 22);
         EXCEPTION
             WHEN DUP_VAL_ON_INDEX THEN
                 null;
@@ -57,7 +57,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(903, 'OWNER', 'CA_INFO_GROUP', 'text', 'CORRECT.OWNER', 'F');
+            VALUES(904, 'OWNER', 'CA_INFO_GROUP', 'text', 'CORRECT.OWNER', 'F');
         EXCEPTION
             WHEN DUP_VAL_ON_INDEX THEN
                 null;
@@ -66,7 +66,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
             (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('CA', 903, 107);
+            VALUES('CA', 905, 107);
         EXCEPTION
             WHEN DUP_VAL_ON_INDEX THEN
                 null;
@@ -75,7 +75,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
             (Q_TYPE, Q_FIELD_ID, Q_ORDER)
-            VALUES('CA', 903, 17);
+            VALUES('CA', 905, 18);
         EXCEPTION
             WHEN DUP_VAL_ON_INDEX THEN
                 null;
