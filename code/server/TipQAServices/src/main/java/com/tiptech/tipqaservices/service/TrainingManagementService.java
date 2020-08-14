@@ -1,4 +1,4 @@
-// LINT_TAG 61158C5CEA4A3428FD0299A5D750D8CF9B18821CB98CF1F36007E8C6DF9AFEC3
+// LINT_TAG 231803EA623F5FB0574F31EF452AAFD0447295ADE56B20C7B05352F07F09F74
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
 import com.habarisoft.scroogexhtml.converter.DocumentType;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -16,7 +17,6 @@ import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.TrainingManagementDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
-import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevelAudit;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
@@ -37,10 +37,10 @@ import com.tiptech.tipqadatamodel.domain.TmSkillToCourseTemplate;
 import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
 import com.tiptech.tipqadatamodel.domain.TmSkillToProc;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
-import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmParametersRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmParametersResponseDTO;
+import com.tiptech.tipqadatamodel.dto.TmValidateDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -93,6 +93,9 @@ import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.TmPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.TmSkillLevelSaveUpdateDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidationResponse;
+import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.io.IOUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -174,6 +177,9 @@ public class TrainingManagementService {
     @Autowired
     private NotificationTemplateService notificationTemplateService;
 
+    @Autowired
+    private ValidationService validationService;
+
     public InspectionSkillLevelResponseDTO getInspSkillLevelQueryResult(InspSkillLevelQueryRequestDTO req){
         InspectionSkillLevelResponseDTO response = new InspectionSkillLevelResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -244,9 +250,9 @@ public class TrainingManagementService {
             // TODO: Validate the data based on requirements
 
 
-            if ( (request.isIsCreating()  || request.isIsUpdating()) && !request.isIsReactivating() && !this.validateSkillClassificationAndTrainingType(businessUnitList, requestData.getTrainingType(), requestData.getSkillClass(), request)) {
-                return request;
-            }
+//            if ( (request.isIsCreating()  || request.isIsUpdating()) && !request.isIsReactivating() && !this.validateSkillClassificationAndTrainingType(businessUnitList, requestData.getTrainingType(), requestData.getSkillClass(), request)) {
+//                return request;
+//            }
 
             if(gInspSkillLevelPk != 0){
                 skillLevelRec.setGInspSkillLevelPk(gInspSkillLevelPk);
@@ -289,6 +295,14 @@ public class TrainingManagementService {
                 inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(skillLevelRec, true);
             }
             else if(request.isIsUpdating()){
+
+                TmValidateDTO tmVal = new TmValidateDTO(requestData.getBusinessUnit(), requestData.getTrainingType(), requestData.getSkillClass());
+                String saveValidation = getValidationMsgSkillLevel(tmVal, request.isUserAcceptedWarnings());
+                if(!isNullorEmpty(saveValidation)){
+                    request.setMessage(saveValidation);
+                    return request;
+                }
+
                 String[] excludedProperties = {"dateModified", "isCommentTextRevised", "isTrainingTextRevised","isAttachmentRevised","GInspSkillLevelPk","commentText","trainingText"};
                 boolean canSave = (PropertyHelper.isModified(skillLevelRec, requestData, false, excludedProperties) ||
                             ("T".equalsIgnoreCase(requestData.getIsCommentTextRevised()))  ||
@@ -331,6 +345,146 @@ public class TrainingManagementService {
             request.setgInspSkillLevel(skillLevelRec);
         }
         return request;   
+    }
+
+    public String getValidationMsgSkillLevel(TmValidateDTO req, boolean userAcceptedWarnings) throws Exception {
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        ResultAndMessage resultPair;
+        List<ValidationResponse> fails = new ArrayList<>();
+        ValidationType validation = ValidationType.Off;
+
+        String validMessage = new String();
+
+        TmSetup tmSetup = tmCodeMaintDAO.getTmSetupRecord(req.getBusinessUnit());
+
+        validation = ValidationType.fromString(tmSetup.getTrainingTypeValidate());
+        resultPair = validationService.validateTrainingType(req.getTrainingType(), req.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("trainingType", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(tmSetup.getSkillClassValidate());
+        resultPair = validationService.validateSkillClassification(req.getSkillClassification(), req.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("skillClassification", validation.getText(), null));
+        }
+
+        if(!fails.isEmpty()) {
+            validMessage = new ObjectMapper().writeValueAsString(fails);
+            return validMessage;
+        }
+
+        return validMessage;
+    }
+
+    public String getValidationMsgPersonnelMaster(TmValidateDTO req, boolean userAcceptedWarnings) throws Exception {
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        ResultAndMessage resultPair;
+        List<ValidationResponse> fails = new ArrayList<>();
+        ValidationType validation = ValidationType.Off;
+
+        String validMessage = new String();
+
+        TmSetup tmSetup = tmCodeMaintDAO.getTmSetupRecord(req.getBusinessUnit());
+
+        validation = ValidationType.fromString(tmSetup.getDeptValidate());
+        resultPair = validationService.validateDeptNumber(req.getDepartmentNumber(), req.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("departmentNumber", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(tmSetup.getWorkCenterValidate());
+        resultPair = validationService.validateWorkCenter(req.getWorkCenter(), req.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("workCenter", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(tmSetup.getLocationValidate());
+        resultPair = validationService.validateLocationCode(req.getLocationCode(), businessUnits, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("locationCode", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(tmSetup.getSupervisorValidate());
+        resultPair = validationService.validateLoginidBum(req.getSupervisor(), req.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("supervisor", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(tmSetup.getPersonnelTypeValidate());
+        resultPair = validationService.validatePersonnelType(req.getPersonnelType(), req.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("personnelType", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(tmSetup.getPersonnelClassValidate());
+        resultPair = validationService.validatePersonnelClass(req.getPersonnelClass(), req.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("personnelClass", validation.getText(), null));
+        }
+
+        validation = ValidationType.fromString(tmSetup.getWorkShiftValidate());
+        resultPair = validationService.validateWorkShift(req.getWorkShift(), req.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("workShift", validation.getText(), null));
+        }
+
+
+        if(!fails.isEmpty()) {
+            validMessage = new ObjectMapper().writeValueAsString(fails);
+            return validMessage;
+        }
+
+        return validMessage;
+    }
+
+    public String getValidationMsgClassSchedule(TmValidateDTO req, boolean userAcceptedWarnings) throws Exception {
+        //List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        ResultAndMessage resultPair;
+        List<ValidationResponse> fails = new ArrayList<>();
+        ValidationType validation = ValidationType.Off;
+
+        String validMessage = new String();
+
+        TmSetup tmSetup = tmCodeMaintDAO.getTmSetupRecord(req.getBusinessUnit());
+
+        if(!isNullorEmpty(req.getTrainingMethod())) {
+            validation = ValidationType.fromString(tmSetup.getTrainingMethodValidate());
+            resultPair = validationService.validateTrainingMethod(req.getTrainingMethod(), req.getBusinessUnit(), validation);
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.add(new ValidationResponse("trainingMethod", validation.getText(), null));
+            }
+        }
+
+        if(!isNullorEmpty(req.getRoomSetup())) {
+            validation = ValidationType.fromString(tmSetup.getRoomSetupValidate());
+            resultPair = validationService.validateRoomSetup(req.getRoomSetup(), req.getBusinessUnit(), validation);
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.add(new ValidationResponse("roomSetup", validation.getText(), null));
+            }
+        }
+
+        if(!isNullorEmpty(req.getSurveyFollowUpFrequency())) {
+            validation = ValidationType.fromString(tmSetup.getSurveyFreqValidate());
+            resultPair = validationService.validateSurveyFreq(req.getSurveyFollowUpFrequency(), req.getBusinessUnit(), validation);
+            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+                fails.add(new ValidationResponse("surveyFreq", validation.getText(), null));
+            }
+        }
+
+        if(!fails.isEmpty()) {
+            validMessage = new ObjectMapper().writeValueAsString(fails);
+            return validMessage;
+        }
+
+        return validMessage;
+    }
+
+    private boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation,
+                                   boolean userAcceptedWarnings) {
+        boolean fail =
+                (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
+        return fail;
     }
     
     private void saveOrDeleteProcedureRecords(List<TmSkillToProc> tmSikllToProcListFromReq, String skillLevel, String businessUnit) throws Exception{
@@ -507,34 +661,34 @@ public class TrainingManagementService {
         }
     }
     
-    private boolean validateSkillClassificationAndTrainingType(List<String> businessUnitList, String trainingType, String skillClassification, TmSkillLevelSaveUpdateDeleteRequestDTO request){
-        boolean isValid = true;
-        if( isNullorEmpty(trainingType)){
-            request.setMessage("INVALID_TRAINING_TYPE");
-            isValid = false;
-        }
-        else{
-            TmTrainingType trainingTypeRecord =  tmCodeMaintDAO.getTrainingType(trainingType, businessUnitList);
-            if(isNull(trainingTypeRecord) || "I".equals(trainingTypeRecord.getRStatus())){
-                request.setMessage("INVALID_TRAINING_TYPE");
-                isValid = false;
-            }
-        }
-
-        if(isValid && isNullorEmpty(skillClassification)){
-            request.setMessage("INVALID_SKILL_CLASS");
-            isValid = false;
-        }
-        else if(isValid){
-            GInspSkillClass skillClassRecord =  tmCodeMaintDAO.getSkillClassification(skillClassification, businessUnitList);
-            if(isNull(skillClassRecord)){
-                request.setMessage("INVALID_SKILL_CLASS");
-                isValid = false;
-            }
-        }
-        
-        return isValid;
-    }
+//    private boolean validateSkillClassificationAndTrainingType(List<String> businessUnitList, String trainingType, String skillClassification, TmSkillLevelSaveUpdateDeleteRequestDTO request){
+//        boolean isValid = true;
+//        if( isNullorEmpty(trainingType)){
+//            request.setMessage("INVALID_TRAINING_TYPE");
+//            isValid = false;
+//        }
+//        else{
+//            TmTrainingType trainingTypeRecord =  tmCodeMaintDAO.getTrainingType(trainingType, businessUnitList);
+//            if(isNull(trainingTypeRecord) || "I".equals(trainingTypeRecord.getRStatus())){
+//                request.setMessage("INVALID_TRAINING_TYPE");
+//                isValid = false;
+//            }
+//        }
+//
+//        if(isValid && isNullorEmpty(skillClassification)){
+//            request.setMessage("INVALID_SKILL_CLASS");
+//            isValid = false;
+//        }
+//        else if(isValid){
+//            GInspSkillClass skillClassRecord =  tmCodeMaintDAO.getSkillClassification(skillClassification, businessUnitList);
+//            if(isNull(skillClassRecord)){
+//                request.setMessage("INVALID_SKILL_CLASS");
+//                isValid = false;
+//            }
+//        }
+//
+//        return isValid;
+//    }
     
     public SkillLevelHistoryResponseDTO getSkillLevelHistoryList(FindFormSkillLevelRequestDTO request){
         SkillLevelHistoryResponseDTO response = new SkillLevelHistoryResponseDTO();
@@ -610,6 +764,14 @@ public class TrainingManagementService {
             PropertyHelper.copyProperties(tmClassScheduleDTO, tmTrainingClass, getNullPropertyNames(tmClassScheduleDTO));
             tmTrainingClass.setWhoModified(userInfo.getLoginId());
             tmTrainingClass.setDateModified(dateUtils.getCurrentDBDate());
+
+            TmValidateDTO tmVal = new TmValidateDTO(tmTrainingClass.getBusinessUnit(), tmTrainingClass.getTrainingMethod(), tmTrainingClass.getRoomSetup(), tmTrainingClass.getSurveyFreq());
+            String saveValidation = getValidationMsgClassSchedule(tmVal, req.isUserAcceptedWarnings());
+            if(!isNullorEmpty(saveValidation)){
+                response.setMessage(saveValidation);
+                return response;
+            }
+
             if(req.isIsNew()){
                 tmTrainingClass.setRevision(1);
                 tmTrainingClass.setRStatus("A");
@@ -1259,6 +1421,14 @@ public class TrainingManagementService {
         }
         
         if(!isNull(tmPersonnelDTO)){
+
+            TmValidateDTO tmVal = new TmValidateDTO(tmPersonnelDTO.getBusinessUnit(), tmPersonnelDTO.getDeptNum(), tmPersonnelDTO.getWorkCenter(), tmPersonnelDTO.getLocationCode(), tmPersonnelDTO.getSupervisor(), tmPersonnelDTO.getPersonnelType(), tmPersonnelDTO.getPersonnelClass(), tmPersonnelDTO.getWorkShift());
+            String saveValidation = getValidationMsgPersonnelMaster(tmVal, request.isUserAcceptedWarnings());
+            if(!isNullorEmpty(saveValidation)){
+                request.setMessage(saveValidation);
+                return request;
+            }
+
             TmPersonnel tmPersonnel = null;
             if(tmPersonnelDTO.getTmPersonnelPk() > 0){
                tmPersonnel =  tmPersonnelDAO.getTmPersonnelRecordByPk(tmPersonnelDTO.getTmPersonnelPk());

@@ -1,4 +1,4 @@
-// LINT_TAG 5A3136C9F8E2576211048B7148F01FEF362AAC597EE7DCC594BEC68E2E8A74AE
+// LINT_TAG 1BC5A3AE99812EB8BC72D8A9609DCBFE2818A1F4BD9745EA447AD59C462805A2
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -9,6 +9,15 @@ package com.tiptech.tipqadatamodel.dto;
 public class TmPersonnelMasterSaveUpdateDTO extends BaseRequestDTO{
     private TmPersonnelDTO tmPersonnelDTO;
     private boolean isNew;
+    private boolean userAcceptedWarnings;
+
+    public boolean isUserAcceptedWarnings() {
+        return userAcceptedWarnings;
+    }
+
+    public void setUserAcceptedWarnings(boolean userAcceptedWarnings) {
+        this.userAcceptedWarnings = userAcceptedWarnings;
+    }
 
     public TmPersonnelDTO getTmPersonnelDTO() {
         return tmPersonnelDTO;

@@ -1,4 +1,4 @@
-// LINT_TAG 912A9AB314024503562D4A7BF8F87B041A82DF3AD082522E16D67ED282865DF5
+// LINT_TAG 42D2FE0566848F50D4A526D18ACA97BAE2B3559A761A9BD74D8B2CF9191A9B9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ChManufacturerSiteDao;
 import com.tiptech.tipqadatamodel.dao.ChSourceDAO;
@@ -16,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GBinLocationCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GDepartmentsDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
@@ -42,6 +44,7 @@ import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
+import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.ToolDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
@@ -59,8 +62,10 @@ import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
+import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
+import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
@@ -99,6 +104,14 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
+import com.tiptech.tipqadatamodel.domain.TmJobCode;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelClass;
+import com.tiptech.tipqadatamodel.domain.TmPersonnelType;
+import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
+import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
+import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
+import com.tiptech.tipqadatamodel.domain.TmTrainingType;
+import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.FindFormLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
@@ -331,6 +344,15 @@ public class ValidationService {
 
     @Autowired
     private DMCategoryDAO dmCategoryDAO;
+
+    @Autowired
+    private TmCodeMaintDAO tmCodeMaintDAO;
+
+    @Autowired
+    private AccessControlDAO accessControlDAO;
+
+    @Autowired
+    private GDepartmentsDAO gDepartmentsDAO;
 
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
@@ -3248,4 +3270,165 @@ public class ValidationService {
         }
         return validPartialTrans;
     }
+
+    public ResultAndMessage validateDeptNumber(String aDeptNumber, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(aDeptNumber, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+           // List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            GDepartments aRecord = gDepartmentsDAO.checkGDepartNumber(aDeptNumber, aBusinessUnit);
+            resultPair.isSuccessful = (!isNull(aRecord) && aDeptNumber.equals(aRecord.getDeptNumber()) && "A".equals(aRecord.getRStatus()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "department number", aDeptNumber);
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validateJobCode(String aJobCode, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(aJobCode, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            TmJobCode aRecord = tmCodeMaintDAO.getJobTypeCode(aJobCode, businessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && aJobCode.equals(aRecord.getJobCode()) && "A".equals(aRecord.getRStatus()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "job code", aJobCode);
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validatePersonnelType(String aPersonnelType, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(aPersonnelType, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            TmPersonnelType aRecord = tmCodeMaintDAO.getPersonnelType(aPersonnelType, businessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && aPersonnelType.equals(aRecord.getPersonnelType()) && "A".equals(aRecord.getRStatus()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "personnel type", aPersonnelType);
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validatePersonnelClass(String aPersonnelClass, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(aPersonnelClass, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            TmPersonnelClass aRecord = tmCodeMaintDAO.getPersonnelClass(aPersonnelClass, businessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && aPersonnelClass.equals(aRecord.getPersonnelClass()) && "A".equals(aRecord.getRStatus()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "personnel class", aPersonnelClass);
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validateTrainingType(String aTrainingType, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(aTrainingType, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            TmTrainingType aRecord = tmCodeMaintDAO.getTrainingType(aTrainingType, businessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && aTrainingType.equals(aRecord.getTrainingType()) && "A".equals(aRecord.getRStatus()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "training type", aTrainingType);
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validateWorkShift(String aWorkShift, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(aWorkShift, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            TmWorkShift aRecord = accessControlDAO.getTmWorkShift(aWorkShift, businessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && aWorkShift.equals(aRecord.getWorkShift()) && "A".equals(aRecord.getRStatus()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "work shift", aWorkShift);
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validateTrainingMethod(String aTrainingMethod, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(aTrainingMethod, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            TmTrainingMethod aRecord = tmCodeMaintDAO.getTrainingMethod(aTrainingMethod, businessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && aTrainingMethod.equals(aRecord.getTrainingMethod()) && "A".equals(aRecord.getRStatus()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "training method", aTrainingMethod);
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validateRoomSetup(String aRoomSetup, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(aRoomSetup, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            TmRoomSetup aRecord = tmCodeMaintDAO.getRoomSetup(aRoomSetup, businessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && aRoomSetup.equals(aRecord.getRoomSetup()) && "A".equals(aRecord.getRStatus()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "room setup", aRoomSetup);
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validateSurveyFreq(String aSurveyFollowUp, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(aSurveyFollowUp, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            TmSurveyFreq aRecord = tmCodeMaintDAO.getSurveyFollowUp(aSurveyFollowUp, businessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && aSurveyFollowUp.equals(aRecord.getSurveyFreq()) && "A".equals(aRecord.getRStatus()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "survey follow up", aSurveyFollowUp);
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validateSkillClassification(String aSkillClassification, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(aSkillClassification, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+            GInspSkillClass aRecord = tmCodeMaintDAO.getSkillClassification(aSkillClassification, businessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && aSkillClassification.equals(aRecord.getSkillClass()) && "A".equals(aRecord.getRStatus()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "skill classification", aSkillClassification);
+            }
+        }
+        return resultPair;
+    }
+
 }

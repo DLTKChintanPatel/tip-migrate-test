@@ -1,4 +1,4 @@
-// LINT_TAG 7EF312A540A752E7BD57C56343C1150F7655CC041CBC014F81D19A5FBA01E0FA
+// LINT_TAG EFDAA9AD98817BA69A2677AFCCD8BA8A684906540094E11B8C7D37549281C606
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -12,6 +12,15 @@ public class SaveClassSchedulingRequestDTO extends BaseRequestDTO{
     private boolean isClassUpdated;
     private String isClassPurposeRevised;
     private String isInstCommentsRevised;
+    private boolean userAcceptedWarnings;
+
+    public boolean isUserAcceptedWarnings() {
+        return userAcceptedWarnings;
+    }
+
+    public void setUserAcceptedWarnings(boolean userAcceptedWarnings) {
+        this.userAcceptedWarnings = userAcceptedWarnings;
+    }
 
     public TmClassScheduleDTO getTmClassScheduleDTO() {
         return tmClassScheduleDTO;
