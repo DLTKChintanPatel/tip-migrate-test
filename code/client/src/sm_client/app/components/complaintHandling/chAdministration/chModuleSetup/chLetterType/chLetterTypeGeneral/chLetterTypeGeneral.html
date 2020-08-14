@@ -2,18 +2,20 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Letter_Setup_Type', vm)" >{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
+                <label>{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.chLetterType" ng-disabled='!vm.domain.newRecord'
-                    ng-change="vm.valueChanged()" maxlength='20'  name="none" autocomplete="off"/>
+                    ng-change="vm.valueChanged()" maxlength='20'  name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', vm)" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Letter_Setup_Order', vm)" >{{vm.vari[0].LETTER_SETUP_ORDER}}</label>
+                <label>{{vm.vari[0].LETTER_SETUP_ORDER}}</label>
                 <input type="text" validate-number class="form-control" ng-model="vm.domain.modifiedRecord.chLetterTypeOrder"
-                    ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('chLetterTypeOrder')"/>
+                    ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('chLetterTypeOrder')"
+                    ng-focus="vm.helpModaListener(vm.vari[0].LETTER_SETUP_ORDER, 'Letter_Setup_Order', vm)" />
             </div>
         </div>
     </div>
@@ -23,18 +25,20 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'In_Header', vm)" >{{vm.vari[0].CH_BLANK_LINES_IN_HEADER}}</label>
+                    <label>{{vm.vari[0].CH_BLANK_LINES_IN_HEADER}}</label>
                     <input type="text" validate-number class="form-control" ng-model="vm.domain.modifiedRecord.dfltLinesHeader"
-                        ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('dfltLinesHeader')"/>
+                        ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('dfltLinesHeader')"
+                        ng-focus="vm.helpModaListener(vm.vari[0].CH_BLANK_LINES_IN_HEADER, 'In_Header', vm)" />
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'In_Footer', vm)" >{{vm.vari[0].CH_BLANK_LINES_IN_FOOTER}}</label>
+                    <label>{{vm.vari[0].CH_BLANK_LINES_IN_FOOTER}}</label>
                     <input type="text" validate-number class="form-control" ng-model="vm.domain.modifiedRecord.dfltLinesFooter"
-                        ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('dfltLinesFooter')"/>
+                        ng-disabled='vm.isFieldReadOnly()' ng-change="vm.onNumberChanged('dfltLinesFooter')"
+                        ng-focus="vm.helpModaListener(vm.vari[0].CH_BLANK_LINES_IN_FOOTER, 'In_Footer', vm)" />
                 </div>
             </div>
         </div>

@@ -2,94 +2,97 @@
     <div class="row">
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'CH_Number', vm)" >{{vm.vari[0].CH_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.chnumber" ng-disabled='true'  name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].CH_NUMBER}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.chnumber" ng-disabled='true'  name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].CH_NUMBER, 'CH_Number', vm)" />
             </div>
         </div>
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Source_Code', vm)" >{{vm.vari[0].SOURCE_CODE}}</label>
+                <label>{{vm.vari[0].SOURCE_CODE}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.sourceCode"
-                    ng-disabled='true'  name="none" autocomplete="off"/>
+                    ng-disabled='true'  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SOURCE_CODE, 'Source_Code', vm)" />
             </div>
         </div>
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Customer', vm)" >{{vm.vari[0].CUSTOMER}}</label>
+                <label>{{vm.vari[0].CUSTOMER}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.customerNumber"
-                    ng-disabled='true'  name="none" autocomplete="off"/>
+                    ng-disabled='true'  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER, 'Customer', vm)" />
             </div>
         </div>
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Customer_Type', vm)" >{{vm.vari[0].CUSTOMER_TYPE}}</label>
+                <label>{{vm.vari[0].CUSTOMER_TYPE}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.customerType"
-                    ng-disabled='true'  name="none" autocomplete="off"/>
+                    ng-disabled='true'  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER_TYPE, 'Customer_Type', vm)" />
             </div>
         </div>
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
+                <label>{{vm.vari[0].PART_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.partNumber"
-                    ng-disabled='true'  name="none" autocomplete="off"/>
+                    ng-disabled='true'  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" />
             </div>
         </div>
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Model_Number', vm)" >{{vm.vari[0].MODEL_NUMBER}}</label>
+                <label>{{vm.vari[0].MODEL_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.productModelNum"
-                    ng-disabled='true'  name="none" autocomplete="off"/>
+                    ng-disabled='true'  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].MODEL_NUMBER, 'Model_Number', vm)" />
             </div>
         </div>
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lot_Code', vm)" >{{vm.vari[0].LOT_CODE}}</label>
+                <label>{{vm.vari[0].LOT_CODE}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.lotNumber"
-                    ng-disabled='true'  name="none" autocomplete="off"/>
+                    ng-disabled='true'  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].LOT_CODE, 'Lot_Code', vm)" />
             </div>
         </div>
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Serial_Number_Global', vm)" >{{vm.vari[0].SERIAL_NUMBER}}</label>
+                <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.serialNum"
-                    ng-disabled='true'  name="none" autocomplete="off"/>
+                    ng-disabled='true'  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', vm)"/>
             </div>
         </div>
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Aware', vm)" >{{vm.vari[0].DATE_AWARE}}</label>
+                <label>{{vm.vari[0].DATE_AWARE}}</label>
                 <input type="date" class="form-control" ng-model="vm.domain.currentSelectedRecord.chDateAware"
-                    ng-disabled='true' />
+                    ng-disabled='true' ng-focus="vm.helpModaListener(vm.vari[0].DATE_AWARE, 'Date_Aware', vm)" />
             </div>
         </div>
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Incident', vm)" >{{vm.vari[0].DATE_OF_INCIDENT}}</label>
+                <label>{{vm.vari[0].DATE_OF_INCIDENT}}</label>
                 <input type="date" class="form-control" ng-model="vm.domain.currentSelectedRecord. dateOfIncident"
-                    ng-disabled='true' />
+                    ng-disabled='true' ng-focus="vm.helpModaListener(vm.vari[0].DATE_OF_INCIDENT, 'Date_Incident', vm)" />
             </div>
         </div>
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'NC_Number', vm)" >{{vm.vari[0].NC_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.ncsn" ng-disabled='true'  name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].NC_NUMBER}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.ncsn" ng-disabled='true'  name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].NC_NUMBER, 'NC_Number', vm)" />
             </div>
         </div>
 
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'CA_Number', vm)" >{{vm.vari[0].CA_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.casn" ng-disabled='true'  name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].CA_NUMBER}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.casn" ng-disabled='true'  name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].CA_NUMBER, 'CA_Number', vm)" />
             </div>
         </div>
     </div>

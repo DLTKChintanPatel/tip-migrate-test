@@ -1,10 +1,11 @@
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-sm-2 text-right">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'CA_Type', vm)" >CA Type Filter</label>
+            <label>CA Type Filter</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" class="form-control" ng-keyup="vm.caTypeFilter()" ng-model="vm.domain.caTypeFilterValue" capitalize="true" name="none" autocomplete="off">
+            <input type="text" class="form-control" ng-keyup="vm.caTypeFilter()" ng-model="vm.domain.caTypeFilterValue" capitalize="true" name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener('CA Type Filte', 'CA_Type', vm)" >
         </div>
     </div>
     <div class="row eqaul-margin">

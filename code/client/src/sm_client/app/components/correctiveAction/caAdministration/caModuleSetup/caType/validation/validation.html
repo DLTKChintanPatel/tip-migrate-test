@@ -6,48 +6,60 @@
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].REQUIRE_DISCREPANCY_DESCRIPTION}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterDiscrepancyDesc" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
+                            <label>{{vm.vari[0].REQUIRE_DISCREPANCY_DESCRIPTION}}</label>
+                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterDiscrepancyDesc" ng-change="vm.dataModified()"
+                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
+                            ng-focus="vm.helpModaListener(vm.vari[0].REQUIRE_DISCREPANCY_DESCRIPTION, 'Requirement_Verification', vm)" ></select>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].REQUIRE_CAUSE_DESCRIPTION}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterCauseDesc" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
+                            <label>{{vm.vari[0].REQUIRE_CAUSE_DESCRIPTION}}</label>
+                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterCauseDesc" ng-change="vm.dataModified()"
+                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
+                            ng-focus="vm.helpModaListener(vm.vari[0].REQUIRE_CAUSE_DESCRIPTION, 'Requirement_Verification', vm)" ></select>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].REQUIRE_CORRECTIVE_ACTION_DESCRIPTION}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterCaDesc" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
+                            <label>{{vm.vari[0].REQUIRE_CORRECTIVE_ACTION_DESCRIPTION}}</label>
+                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterCaDesc" ng-change="vm.dataModified()"
+                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
+                            ng-focus="vm.helpModaListener(vm.vari[0].REQUIRE_CORRECTIVE_ACTION_DESCRIPTION, 'Requirement_Verification', vm)" ></select>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].REQUIRE_PREVENTATIVE_ACTION_DESCRIPTION}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterPaDesc" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
+                            <label>{{vm.vari[0].REQUIRE_PREVENTATIVE_ACTION_DESCRIPTION}}</label>
+                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.mustEnterPaDesc" ng-change="vm.dataModified()"
+                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
+                            ng-focus="vm.helpModaListener(vm.vari[0].REQUIRE_PREVENTATIVE_ACTION_DESCRIPTION, 'Requirement_Verification', vm)" ></select>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].REQUIRE_CUSTOMER_CA_NUMBER}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.requireCanumber" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
+                            <label>{{vm.vari[0].REQUIRE_CUSTOMER_CA_NUMBER}}</label>
+                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.requireCanumber" ng-change="vm.dataModified()"
+                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
+                            ng-focus="vm.helpModaListener(vm.vari[0].REQUIRE_CUSTOMER_CA_NUMBER, 'Requirement_Verification', vm)" ></select>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].REQUIRE_PRIORITY_RATING}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.priorityRatingValidate" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
+                            <label>{{vm.vari[0].REQUIRE_PRIORITY_RATING}}</label>
+                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.priorityRatingValidate" ng-change="vm.dataModified()"
+                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
+                            ng-focus="vm.helpModaListener(vm.vari[0].REQUIRE_PRIORITY_RATING, 'Requirement_Verification', vm)" ></select>
                             <i class="fa fa-lock" ng-attr-title="{{vm.lang.V_TYPE_LOCKED}}" ng-click="vm.domain.currentSelectedRecord.lockPriorityFld = vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin ? vm.domain.currentSelectedRecord.lockPriorityFld : vm.domain.currentSelectedRecord.lockPriorityFld == 'T' ? 'F' : 'T'; vm.dataModified()" ng-class="{'active':vm.domain.currentSelectedRecord.lockPriorityFld == 'T', 'inactive':vm.domain.currentSelectedRecord.lockPriorityFld != 'T'}"></i>
                         </div>
                     </div>
@@ -55,16 +67,20 @@
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].REQUIRE_FOLLOWUP}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.reqFollowupComment" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
+                            <label>{{vm.vari[0].REQUIRE_FOLLOWUP}}</label>
+                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.reqFollowupComment" ng-change="vm.dataModified()"
+                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
+                            ng-focus="vm.helpModaListener(vm.vari[0].REQUIRE_FOLLOWUP, 'Requirement_Verification', vm)" ></select>
                         </div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <div class="pull-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Requirement_Verification', vm)" >{{vm.vari[0].REQUIRE_TASK_PLANNING_FOLLOWUP}}</label>
-                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.reqFollowupCommentTask" ng-change="vm.dataModified()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
+                            <label>{{vm.vari[0].REQUIRE_TASK_PLANNING_FOLLOWUP}}</label>
+                            <select class="form-control" ng-model="vm.domain.currentSelectedRecord.reqFollowupCommentTask" ng-change="vm.dataModified()"
+                            ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"
+                            ng-focus="vm.helpModaListener(vm.vari[0].REQUIRE_TASK_PLANNING_FOLLOWUP, 'Requirement_Verification', vm)" ></select>
                         </div>
                     </div>
                 </div>
@@ -113,14 +129,18 @@
                 </div> -->
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'When_Changing_Value_of', vm)" >{{vm.vari[0].WHEN_CHANGING_THE_VALUE_OF_THE_DATE_EXTENDED_FIELD_PROMPT_THE_USER_FOR_A_COMMENT}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.promptDateExtendedComment"></div>
+                        <label>{{vm.vari[0].WHEN_CHANGING_THE_VALUE_OF_THE_DATE_EXTENDED_FIELD_PROMPT_THE_USER_FOR_A_COMMENT}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.promptDateExtendedComment"
+                        ng-focus="vm.helpModaListener(vm.vari[0].WHEN_CHANGING_THE_VALUE_OF_THE_DATE_EXTENDED_FIELD_PROMPT_THE_USER_FOR_A_COMMENT, 'When_Changing_Value_of', vm)" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin" ng-if="vm.domain.currentSelectedRecord.promptDateExtendedComment">
                     <div class="col-sm-12 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Require_Date_Extended_Comment', vm)" >{{vm.vari[0].REQUIRE_DATE_EXTENDED_COMMENT}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.requireDateExtendedComment"></div>
+                        <label>{{vm.vari[0].REQUIRE_DATE_EXTENDED_COMMENT}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.isWebAdmin'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.requireDateExtendedComment"
+                        ng-focus="vm.helpModaListener(vm.vari[0].REQUIRE_DATE_EXTENDED_COMMENT, 'Require_Date_Extended_Comment', vm)" ></div>
                     </div>
                 </div>
             </fieldset>

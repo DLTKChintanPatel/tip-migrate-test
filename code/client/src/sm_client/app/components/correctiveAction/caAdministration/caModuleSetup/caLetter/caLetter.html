@@ -1,16 +1,18 @@
 <div class="white-bk" id="reporting">
     <div class="row margin-btn-rows equal-margin">
         <div class="col-sm-2 text-right">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Letter_Setup_Type', vm)" >{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
+            <label>{{vm.vari[0].LETTER_SETUP_TYPE}}</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" class="form-control" ng-model="vm.currentSelectedRecord.configName" readonly name="none" autocomplete="off">
+            <input type="text" class="form-control" ng-model="vm.currentSelectedRecord.configName" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', vm)" >
         </div>
         <div class="col-sm-2 text-right">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" class="form-control" ng-model="vm.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off">
+            <input type="text" class="form-control" ng-model="vm.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" >
         </div>
         <div class="col-sm-4">
             <div class="pull-right">
@@ -30,26 +32,29 @@
                 <legend class="scheduler-border">{{vm.vari[0].ADDRESS}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Address', vm)" >{{vm.vari[0].ADDRESS_LINE_1}}</label>
+                        <label>{{vm.vari[0].ADDRESS_LINE_1}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.addressLine1" name="none" autocomplete="off">
+                        <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.addressLine1"
+                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ADDRESS_LINE_1, 'Address', vm)" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Address', vm)" >{{vm.vari[0].ADDRESS_LINE_2}}</label>
+                        <label>{{vm.vari[0].ADDRESS_LINE_2}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.addressLine2" name="none" autocomplete="off">
+                        <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.addressLine2"
+                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ADDRESS_LINE_2, 'Address', vm)" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Address', vm)" >{{vm.vari[0].ADDRESS_LINE_3}}</label>
+                        <label>{{vm.vari[0].ADDRESS_LINE_3}}</label>
                     </div>
                     <div class="col-sm-6">
-                        <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.addressLine3" name="none" autocomplete="off">
+                        <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.addressLine3"
+                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ADDRESS_LINE_3, 'Address', vm)" >
                     </div>
                 </div>
             </fieldset>
@@ -61,22 +66,25 @@
                 <legend class="scheduler-border">{{vm.vari[0].INTRODUCTION}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Attention_Line', vm)" >{{vm.vari[0].ATTENTION_LINE}}</label>
+                        <label>{{vm.vari[0].ATTENTION_LINE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.attention" name="none" autocomplete="off">
+                        <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.attention"
+                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ATTENTION_LINE, 'Attention_Line', vm)" >
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Subject_Line', vm)" >{{vm.vari[0].SUBJECT_LINE}}</label>
+                        <label>{{vm.vari[0].SUBJECT_LINE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="76" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.subjectLine" name="none" autocomplete="off">
+                        <input type="text" maxlength="76" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.subjectLine"
+                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUBJECT_LINE, 'Subject_Line', vm)" >
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Salutation', vm)" >{{vm.vari[0].SALUTATION}}</label>
+                        <label>{{vm.vari[0].SALUTATION}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.salutation" name="none" autocomplete="off">
+                        <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.salutation"
+                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SALUTATION, 'Salutation', vm)" >
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -93,10 +101,11 @@
                 <legend class="scheduler-border">{{vm.vari[0].CLOSING}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Complimentary_Close', vm)" >{{vm.vari[0].SHOW_COMPLIMENTARY_CLOSE}}</label>
+                        <label>{{vm.vari[0].SHOW_COMPLIMENTARY_CLOSE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength="30" autocomplete="off" ng-model="vm.currentSelectedRecord.compClose" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()"/>
+                        <input type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength="30" autocomplete="off" ng-model="vm.currentSelectedRecord.compClose"
+                        ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_COMPLIMENTARY_CLOSE, 'Show_Complimentary_Close', vm)" />
                         <datalist id="complimentaryClose">
                             <option value="Sincerely">Sincerely</option>
                             <option value="Respectfully">Respectfully</option>
@@ -104,16 +113,18 @@
                         </datalist>
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Author', vm)" >{{vm.vari[0].AUTHOR}}</label>
+                        <label>{{vm.vari[0].AUTHOR}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.author" name="none" autocomplete="off">
+                        <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.author"
+                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].AUTHOR, 'Author', vm)" >
                     </div>
                     <div class="col-sm-2 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Authors_Title', vm)" >{{vm.vari[0].AUTHORS_TITLE}}</label>
+                        <label>{{vm.vari[0].AUTHORS_TITLE}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" maxlength="60" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.authTitle" name="none" autocomplete="off">
+                        <input type="text" maxlength="60" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.authTitle"
+                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].AUTHORS_TITLE, 'Authors_Title', vm)" >
                         
                     </div>
                 </div>

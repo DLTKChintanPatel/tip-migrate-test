@@ -33,12 +33,13 @@
         <div>
             <div class="row">
                 <div class="col-sm-12">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{vm.vari[0].APPROVAL_COMMENT}}</label>
+                    <label>{{vm.vari[0].APPROVAL_COMMENT}}</label>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                    <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfig()"
+                    ng-focus="vm.helpModaListener(vm.vari[0].APPROVAL_COMMENT, 'Comments_Global', vm)" ></div>
                 </div>
             </div>
             <div class="row">
@@ -74,15 +75,17 @@
                             <label>{{ vm.vari[0].USER}}</label>
                         </div>
                         <div class="col-md-9">
-                            <input type="text" ng-model="vm.changeAppr.userId" class="form-control" name="none" autocomplete="off">
+                            <input type="text" ng-model="vm.changeAppr.userId" class="form-control" name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].USER, 'USER', vm)" >
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-3">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Password', vm)" >{{ vm.vari[0].PASSWORD}}</label>
+                            <label>{{ vm.vari[0].PASSWORD}}</label>
                         </div>
                         <div class="col-md-9">
-                            <input type="password" ng-model="vm.changeAppr.password" class="form-control">
+                            <input type="password" ng-model="vm.changeAppr.password" class="form-control"
+                            ng-focus="vm.helpModaListener(vm.vari[0].PASSWORD, 'Password', vm)" >
                         </div>
                     </div>
                 </div>

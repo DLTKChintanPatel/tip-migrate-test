@@ -26,9 +26,10 @@
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Salutation', vm)" >{{vm.vari[0].SALUTATION}}</label>
+                    <label>{{vm.vari[0].SALUTATION}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.salutation" ng-disabled='vm.isFieldReadOnly()'
-                        ng-change="vm.valueChanged()" maxlength='30'  name="none" autocomplete="off"/>
+                        ng-change="vm.valueChanged()" maxlength='30'  name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].SALUTATION, 'Salutation', vm)" />
                 </div>
             </div>
         </div>

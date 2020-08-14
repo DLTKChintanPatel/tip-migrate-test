@@ -161,9 +161,10 @@
             </div>
             <div class="modal-body">
                 <div class="row" id="commentSection">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{ vm.vari[0].COMMENTS_ON_WHY_THE_DATE_EXTENDED_IS_BEING_CHANGED }}</label>
+                    <label>{{ vm.vari[0].COMMENTS_ON_WHY_THE_DATE_EXTENDED_IS_BEING_CHANGED }}</label>
                     <div class="col-sm-12 ">
-                        <textarea id="commentsTextArea" ng-model="vm.dateExtendedComments" class="form-control"></textarea>
+                        <textarea id="commentsTextArea" ng-model="vm.dateExtendedComments" class="form-control"
+                        ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS_ON_WHY_THE_DATE_EXTENDED_IS_BEING_CHANGED, 'Comments_Global', vm)"></textarea>
                     </div>
                 </div>
             </div>

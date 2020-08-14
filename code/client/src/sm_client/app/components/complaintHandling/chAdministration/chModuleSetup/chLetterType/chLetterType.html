@@ -1,8 +1,9 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4 form-inline">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Letter_Setup_Type', vm)" >{{ vm.vari[0].LETTER_SETUP_TYPE}}</label>
-            <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.chLetterType" capitalize="true" ng-disabled="true"  name="none" autocomplete="off"/>
+            <label>{{ vm.vari[0].LETTER_SETUP_TYPE}}</label>
+            <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.chLetterType" capitalize="true" ng-disabled="true"  name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', vm)" />
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">

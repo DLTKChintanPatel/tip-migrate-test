@@ -2,8 +2,9 @@
     <div id="NCDiscrepancyParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-5">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Document_Revision', vm)" >{{ vm.vari[0].DOCUMENT_REVISION}}</label>
-                <input type="text" id="docRev" ng-model="vm.domain.dmData.dmRecord.docRev" class="form-control" ng-disabled="true"  name="docRev" autocomplete="off"/>
+                <label>{{ vm.vari[0].DOCUMENT_REVISION}}</label>
+                <input type="text" id="docRev" ng-model="vm.domain.dmData.dmRecord.docRev" class="form-control" ng-disabled="true"  name="docRev" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].DOCUMENT_REVISION, 'Document_Revision', vm)" />
             </div>
             <div class="col-sm-3">
                 <label>&nbsp;</label>
@@ -16,10 +17,11 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
                     <div class="has-feedback col-md-4">
-                        <label for="programCode" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label>
+                        <label for="programCode">{{vm.vari[0].REVISION}}</label>
                         <div class="row">
                             <div class="col-md-6">
-                                <input class="form-control input-sm" ng-disabled="true" ng-model="vm.domain.dmData.dmRecord.revision">
+                                <input class="form-control input-sm" ng-disabled="true" ng-model="vm.domain.dmData.dmRecord.revision"
+                                ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)" >
                             </div>
                             <div class="col-md-6">
                                 <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="" ng-click="vm.showAuditTrail('DM', vm.domain.dmData.dmRecord.dmsn, vm.domain.dmData.dmRecord.businessUnit)">
@@ -30,15 +32,17 @@
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <label for="dateReleased" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
+                        <label for="dateReleased">{{vm.vari[0].REVISED_BY}}</label>
                         <input type="text" class="form-control open-assignTo input-sm" ng-model="vm.domain.dmData.dmRecord.whoModified"
-                            readonly name="none" autocomplete="off"><span ng-click="vm.drilldownAssignedTo(vm.domain.dmData.dmRecord.whoModified)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
+                            readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
+                            <span ng-click="vm.drilldownAssignedTo(vm.domain.dmData.dmRecord.whoModified)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
                             class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-md-4">
-                        <label for="dateReleased" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
+                        <label for="dateReleased">{{vm.vari[0].DATE_REVISED}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.dmData.dmRecord.dateModified"
-                            readonly name="none" autocomplete="off">
+                            readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
                     </div>
                 </fieldset>
             </div>
@@ -49,48 +53,55 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DOCUMENT_REVIEW_REVISION}}">{{vm.vari[0].DOCUMENT_REVIEW_REVISION}}</legend>
                     <div class="col-md-4" style="height: 58px; padding-top: 30px;">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision_Supersedes_Previous', vm)" >
+                        <label>
                             <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.isStatusViewOnly || vm.domain.dmTypeInDM.lockSupersededFld === 'T' || vm.domain.selectedListRow.dmStatus === 'VD'"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmData.dmRecord.revSupersedesPreRev"
-                                ng-change="vm.dataUpdated()" />
+                                ng-change="vm.dataUpdated()"
+                                ng-focus="vm.helpModaListener(vm.vari[0].REVISION_SUPERSEDES_PREVIOUS_REVISIONS, 'Revision_Supersedes_Previous', vm)" />
                             {{vm.vari[0].REVISION_SUPERSEDES_PREVIOUS_REVISIONS}}
                         </label>
                     </div>
                     <div class="col-md-4">
-                        <label for="docReviewDate" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Document_Expires', vm)" >{{vm.vari[0].DATE_PERIODIC_REVIEW_DUE}}</label>
+                        <label for="docReviewDate">{{vm.vari[0].DATE_PERIODIC_REVIEW_DUE}}</label>
                         <input type="date" class="form-control input-sm" ng-disabled="vm.isStatusViewOnly || vm.domain.dmTypeInDM.alwEditPeriodicReview === 'P' || vm.domain.selectedListRow.dmStatus === 'VD'"
-                            ng-model="vm.domain.dmData.dmRecord.docReviewDate" ng-change="vm.dataUpdated()" min="{{vm.currentDate}}">
+                            ng-model="vm.domain.dmData.dmRecord.docReviewDate" ng-change="vm.dataUpdated()" min="{{vm.currentDate}}"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_PERIODIC_REVIEW_DUE, 'Date_Document_Expires', vm)" >
                     </div>
                     <div class="col-md-4" style="height: 58px; padding-top: 30px;" ng-click="vm.verifyNoUpdate()">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Verified', vm)" >
+                        <label>
                             <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.isStatusViewOnly || vm.domain.selectedListRow.dmStatus === 'VD'"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmData.dmRecord.isVerified"
-                                ng-change="vm.dataUpdated()" />
+                                ng-change="vm.dataUpdated()"
+                                ng-focus="vm.helpModaListener(vm.vari[0].VERIFIED_NO_UPDATE_NEEDED, 'Verified', vm)" />
                             {{vm.vari[0].VERIFIED_NO_UPDATE_NEEDED}}
                         </label>
                     </div>
                     <div class="col-md-4">
-                        <label for="verifiedBy" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Verified_By', vm)" >{{vm.vari[0].VERIFIED_BY}}</label>
+                        <label for="verifiedBy">{{vm.vari[0].VERIFIED_BY}}</label>
                         <input type="text" class="form-control open-assignTo input-sm" ng-model="vm.domain.dmData.dmRecord.verifiedBy"
-                            readonly name="none" autocomplete="off"><span ng-click="vm.drilldownAssignedTo(vm.domain.dmData.dmRecord.verifiedBy)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
+                            readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].VERIFIED_BY, 'Verified_By', vm)" >
+                            <span ng-click="vm.drilldownAssignedTo(vm.domain.dmData.dmRecord.verifiedBy)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
                             class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 
                     </div>
                     <div class="col-md-4">
-                        <label for="dateVerified" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Verified', vm)" >{{vm.vari[0].DATE_VERIFIED}}</label>
+                        <label for="dateVerified">{{vm.vari[0].DATE_VERIFIED}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.dmData.dmRecord.dateVerified"
-                            readonly name="none" autocomplete="off">
+                            readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_VERIFIED, 'Date_Verified', vm)" >
                     </div>
                     <div class="col-md-4">
-                        <label for="dateReleased" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Last_Released', vm)" >{{vm.vari[0].DATE_LAST_RELEASED}}</label>
+                        <label for="dateReleased">{{vm.vari[0].DATE_LAST_RELEASED}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.dmData.dmRecord.dateReleased"
-                            readonly name="none" autocomplete="off">
+                            readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_LAST_RELEASED, 'Date_Last_Released', vm)" >
                     </div>
                     <div class="col-md-4">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Document_Viewed_from_Portal', vm)" >
+                        <label>
                             <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.isStatusViewOnly || vm.domain.selectedListRow.dmStatus === 'VD'"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmData.dmRecord.allowViewFromPortal"
-                                ng-change="vm.dataUpdated()" />
+                                ng-change="vm.dataUpdated()"
+                                ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL, 'Allow_Document_Viewed_from_Portal', vm)" />
                             {{vm.vari[0].ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL}}
                         </label>
                     </div>
@@ -98,7 +109,8 @@
                         <label>
                             <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.isStatusViewOnly || vm.domain.dmTypeInDM.lockReleaseSecdOnly === 'T' || vm.domain.selectedListRow.dmStatus === 'VD'"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmData.dmRecord.alwReleaseSecdOnly"
-                                ng-change="vm.dataUpdated()" />
+                                ng-change="vm.dataUpdated()"
+                                ng-focus="vm.helpModaListener(vm.vari[0].RELEASE_THE_SECONDARY_INSTEAD, 'RELEASE_THE_SECONDARY_INSTEAD', vm)" />
                             {{vm.vari[0].RELEASE_THE_SECONDARY_INSTEAD}}
                         </label>
                     </div>
@@ -160,7 +172,8 @@
             <div class=" col-sm-6 col-md-6 col-xs-12">
                 <fieldset class="scheduler-border tipitem">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                    <textarea id="commentArea" class="form-control" rows="4" ng-model="vm.domain.dmData.dmRecord.relStringMtsn" ng-change="vm.commentChanged()" ng-disabled="vm.isStatusViewOnly"></textarea>
+                    <textarea id="commentArea" class="form-control" rows="4" ng-model="vm.domain.dmData.dmRecord.relStringMtsn" ng-change="vm.commentChanged()" ng-disabled="vm.isStatusViewOnly"
+                    ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'COMMENTS', vm)" ></textarea>
                     <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" ng-disabled="vm.isStatusViewOnly"></attachmentbar>
                 </fieldset>
             </div>
