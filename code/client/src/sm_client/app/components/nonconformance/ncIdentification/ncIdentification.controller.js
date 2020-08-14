@@ -1,4 +1,4 @@
-// LINT_TAG B710F99AEC30653F34234CBCDCAD3899D32659ACC1988BF7044F21214D49ABD9
+// LINT_TAG 1714AF9540079498676B42A3C79C1FE6BD44149156C1E168E76ABE493303593B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -133,6 +133,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncIsOnHold = false;
         this.isPoValid = true;
         this.workOrderLotInteg = false;
+        this.isOwnerValid = true;
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setNcType(this.stateParams.ncType);
         //     this.isFrom
@@ -1111,6 +1112,12 @@ class NcIdentificationController extends NonconformanceController {
             self.warningMessage = self.vari[0].NC_SUMMARY_IS_TOO_LONG;
             self.focusId = 'ncSummary';
             angular.element('#warningMessNcIdent').modal('show');
+            defer.resolve(false);
+        }
+
+        if (!this.isOwnerValid) {
+            let warningMessage = this.getVariMessage("INVALID_OWNER");
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             defer.resolve(false);
         }
 
@@ -2400,6 +2407,9 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("releaseNum", this.ncType.lockNcReleaseNum, this.ncType.poNumberValidate, "F");
         this.setElementState("ncLn", this.ncType.lockPoLineFld, this.ncType.poNumberValidate, "F");
 
+        // Owner related fields
+        this.setElementState("owner", this.ncType.lockOwner, this.ncType.ownerValidate, "F");
+
         // Part number related fields use the same Validate rule, only ncPn can be edited
         this.setElementState("ncPn", this.ncType.lockPnFldGen, this.ncType.pnValidate, "F");
         this.setElementState("ncPnDesc", "T", this.ncType.pnValidate, "F");
@@ -2511,6 +2521,7 @@ class NcIdentificationController extends NonconformanceController {
         self.ncType.siteCodeValidate = self.lookUpUIElementById.siteCode.validationType;
         self.ncType.failureChainValidate = self.lookUpUIElementById.ncFailChain.validationType;
         self.ncType.poNumberValidate = self.lookUpUIElementById.ncPo.validationType;
+        self.ncType.ownerValidate = self.lookUpUIElementById.owner.validationType;
         self.ncType.lockPoFld = self.lookUpUIElementById.ncPo.isLocked ? "T" : "F";
         self.ncType.lockPoLineFld = self.lookUpUIElementById.ncLn.isLocked ? "T" : "F";
         self.ncType.pnValidate = self.lookUpUIElementById.ncPn.validationType;
@@ -3882,6 +3893,26 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":    "ncRecord",
             "bindValue":         "lotNumber",
             "ngChangeEventName": "dataModified"
+        },
+        {
+            "id":                      "owner",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "OWNER",
+            "isVisible":               true,
+            "drawRedBorder":           true,
+            "isReadOnly":              false,
+            "dataSourceName":          "ncRecord",
+            "bindValue":               "owner",
+            "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openOwnerFindForm",
+            "ngBlurEventName":         "lookUpOwner",
+            "isDrilldown":             true,
+            "maxlength":               8,
+            "isLockIconVisible":       false,
+            "isRequiredIconVisible":   false,
+            "isLookupIconVisible":     true,
+            "isNullIconVisible":       true,
+            "isValidationIconVisible": true
         }
         ];
     }
@@ -5127,7 +5158,14 @@ class NcIdentificationController extends NonconformanceController {
 
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
-        this.ncRecord.workSupervisor = rows[0].loginId;
+        if (this.findFormLoaded.workSupervisor) {
+            this.ncRecord.workSupervisor = rows[0].loginId;
+            this.findFormLoaded.workSupervisor = false;
+        } else if (this.findFormLoaded.owner) {
+            this.ncRecord.owner = rows[0].loginId;
+            this.findFormLoaded.owner = false;
+            this.isOwnerValid = true;
+        }
         this.dataModified();
     }
 
@@ -7007,6 +7045,30 @@ class NcIdentificationController extends NonconformanceController {
         } else {
             return true;
         }
+    }
+
+    openOwnerFindForm() {
+        this.findFormLoaded.owner = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }, 0);
+    }
+
+    lookUpOwner() {
+        this.isOwnerValid = true;
+        let params = {
+            "loginId":      this.ncRecord.owner || '',
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getLoginIdForValidation( params ).then( result => result.data ).then(data => {
+            if (data.message) {
+                let warningMessage = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.isOwnerValid = false;
+            }
+        });
+        return this.isOwnerValid;
     }
 }
 
