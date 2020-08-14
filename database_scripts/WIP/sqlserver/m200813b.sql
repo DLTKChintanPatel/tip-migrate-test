@@ -11,8 +11,6 @@
 DECLARE @filename varchar(10)
 DECLARE @res int
 DECLARE @ex int
-DECLARE @maxOrder int
-DECLARE @maxId int
 select @filename = 'm200813b'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.14';
@@ -27,51 +25,78 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Set @maxId = (SELECT MAX(ID) FROM Q_FIELD WHERE ID < 100000);
-
 	SET @ex = (Select Count(*) 
 	FROM Q_FIELD
 	Where DISPLAY_KEY='OWNER'
-	AND GROUPING_KEY='NC_INFO_GROUP'
-	AND Q_OP_GROUP_NAME='text'
 	AND DB_FIELD='NONCONFORM.OWNER'
-	AND FORCE_UPPER='F');
+	AND ID = 902);
 
 	if @ex < 1
 	begin
-		SET @maxId = @maxId + 1;
-		SET @maxOrder = (SELECT MAX(Q_ORDER) FROM Q_TYPE_QUICKFIELD WHERE Q_TYPE = 'NC');
-	
 		INSERT INTO Q_FIELD
 		(ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-		VALUES(@maxId, 'OWNER', 'NC_INFO_GROUP', 'text', 'NONCONFORM.OWNER', 'F');
+		VALUES(902, 'OWNER', 'NC_INFO_GROUP', 'text', 'NONCONFORM.OWNER', 'F');
+	end;
 	
+	SET @ex = (Select Count(*) 
+	FROM Q_TYPE_FIELDS
+	Where Q_TYPE='NC'
+	AND Q_FIELD_ID=902);
+
+	if @ex < 1
+	begin
+		INSERT INTO Q_TYPE_FIELDS
+		(Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+		VALUES('NC', 902, 130, 'CA_INFO_GROUP', 'text', NULL, NULL);
+	end;
+	
+	SET @ex = (Select Count(*) 
+	FROM Q_TYPE_QUICKFIELD
+	Where Q_TYPE='NC'
+	AND Q_FIELD_ID=902);
+
+	if @ex < 1
+	begin
 		INSERT INTO Q_TYPE_QUICKFIELD
 		(Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-		VALUES('NC', @maxId, @maxOrder + 1, NULL, NULL, NULL);
+		VALUES('NC', 902, 21, NULL, NULL, NULL);
 	end;
 
 	SET @ex = (Select Count(*) 
 	FROM Q_FIELD
 	Where DISPLAY_KEY='OWNER'
-	AND GROUPING_KEY='CA_INFO_GROUP'
-	AND Q_OP_GROUP_NAME='text'
 	AND DB_FIELD='CORRECT.OWNER'
-	AND FORCE_UPPER='F');
+	AND ID = 903);
 
 	if @ex < 1
 	begin
-		SET @maxId = @maxId + 1;
-		SET @maxOrder = (SELECT MAX(Q_ORDER) FROM Q_TYPE_QUICKFIELD WHERE Q_TYPE = 'CA');
-	
 		INSERT INTO Q_FIELD
 		(ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-		VALUES(@maxId, 'OWNER', 'CA_INFO_GROUP', 'text', 'CORRECT.OWNER', 'F');
+		VALUES(903, 'OWNER', 'CA_INFO_GROUP', 'text', 'CORRECT.OWNER', 'F');
+	end;
 	
+	SET @ex = (Select Count(*) 
+	FROM Q_TYPE_FIELDS
+	Where Q_TYPE='CA'
+	AND Q_FIELD_ID=903);
+
+	if @ex < 1
+	begin
+		INSERT INTO Q_TYPE_FIELDS
+		(Q_TYPE, Q_FIELD_ID, Q_ORDER, GROUPING_KEY, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
+		VALUES('CA', 903, 131, 'CA_INFO_GROUP', 'text', NULL, NULL);
+	end;
+	
+	SET @ex = (Select Count(*) 
+	FROM Q_TYPE_QUICKFIELD
+	Where Q_TYPE='CA'
+	AND Q_FIELD_ID=903);
+
+	if @ex < 1
+	begin
 		INSERT INTO Q_TYPE_QUICKFIELD
 		(Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MRU_NAME, MODAL_NAME)
-		VALUES('CA', @maxId, @maxOrder + 1, NULL, NULL, NULL);
-
+		VALUES('CA', 903, 16, NULL, NULL, NULL);
 	end;
 
 	-- ----------------------------------------------------------------------
