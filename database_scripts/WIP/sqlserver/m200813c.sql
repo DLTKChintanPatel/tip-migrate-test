@@ -5,7 +5,7 @@
        date: 08/13/2020
    versions: 10.0.0.14
       issue: TWJ-847
-       desc: Add Owner Validation Field in NC TYPE and CA TYPE table.
+       desc: Add Owner Validation Field in NC TYPE EXT and CA TYPE EXT table.
 */
 
 
@@ -26,21 +26,33 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	set @ex = dbo.columnExists('NC_TYPE', 'OWNER_VALIDATE');
+	set @ex = dbo.columnExists('NC_TYPE_EXT', 'OWNER_VALIDATE');
 	if @ex < 1
 	begin
-		ALTER TABLE NC_TYPE ADD OWNER_VALIDATE nvarchar(1) NOT NULL DEFAULT 'O';
+		ALTER TABLE NC_TYPE_EXT ADD OWNER_VALIDATE nvarchar(1) NOT NULL DEFAULT 'O';
 	end;
 
-	set @ex = dbo.columnExists('CA_TYPE', 'OWNER_VALIDATE');
+	set @ex = dbo.columnExists('NC_TYPE_EXT_HIST', 'OWNER_VALIDATE');
 	if @ex < 1
 	begin
-		ALTER TABLE CA_TYPE ADD OWNER_VALIDATE nvarchar(1) NOT NULL DEFAULT 'O';
+		ALTER TABLE NC_TYPE_EXT_HIST ADD OWNER_VALIDATE nvarchar(1) NOT NULL DEFAULT 'O';
+	end;
+
+	set @ex = dbo.columnExists('CA_TYPE_EXT', 'OWNER_VALIDATE');
+	if @ex < 1
+	begin
+		ALTER TABLE CA_TYPE_EXT ADD OWNER_VALIDATE nvarchar(1) NOT NULL DEFAULT 'O';
+	end;
+
+	set @ex = dbo.columnExists('CA_TYPE_EXT_HIST', 'OWNER_VALIDATE');
+	if @ex < 1
+	begin
+		ALTER TABLE CA_TYPE_EXT_HIST ADD OWNER_VALIDATE nvarchar(1) NOT NULL DEFAULT 'O';
 	end;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------
---  execute update_end_step @p_update_filename = @filename;
+  execute update_end_step @p_update_filename = @filename;
 end
 go

@@ -60,6 +60,11 @@
         <property name="notiTempltAssigned" type="string">
             <column name="NOTI_TEMPLT_ASSIGNED" length="100" default="'Default CA Escalation Template'"/>
         </property>
+        <property name="ownerValidate" type="string">
+            <column length="1" name="OWNER_VALIDATE" not-null="true" default="O">
+                <comment>To validate owner with values.</comment>
+            </column>
+        </property>
     </class>
 
   <database-object>

@@ -5,7 +5,7 @@
        date: 08/13/2020
    versions: 10.0.0.14
       issue: TWJ-847
-       desc: Add Owner Validation Field in NC TYPE and CA TYPE table.
+       desc: Add Owner Validation Field in NC TYPE EXT and CA TYPE EXT table.
 */
 
 
@@ -31,7 +31,7 @@ BEGIN
 
 	  BEGIN
 		Execute Immediate
-		'ALTER TABLE CA_TYPE ADD OWNER_VALIDATE VARCHAR2(1 CHAR) DEFAULT(''O'') NOT NULL;';
+		'ALTER TABLE CA_TYPE_EXT ADD OWNER_VALIDATE VARCHAR2(1 CHAR) DEFAULT(''O'') NOT NULL';
 		
 	  EXCEPTION
 		WHEN column_exists THEN
@@ -40,7 +40,24 @@ BEGIN
 
 	  BEGIN
 		Execute Immediate
-		'ALTER TABLE NC_TYPE ADD OWNER_VALIDATE VARCHAR2(1 CHAR) DEFAULT(''O'') NOT NULL;'
+		'ALTER TABLE CA_TYPE_EXT_HIST ADD OWNER_VALIDATE VARCHAR2(1 CHAR) DEFAULT(''O'') NOT NULL';
+		
+	  EXCEPTION
+		WHEN column_exists THEN
+		  NULL;
+	  END;
+
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT ADD OWNER_VALIDATE VARCHAR2(1 CHAR) DEFAULT(''O'') NOT NULL';
+	  EXCEPTION
+		WHEN column_exists THEN
+		  NULL;
+	  END;
+
+	  BEGIN
+		Execute Immediate
+		'ALTER TABLE NC_TYPE_EXT_HIST ADD OWNER_VALIDATE VARCHAR2(1 CHAR) DEFAULT(''O'') NOT NULL';
 	  EXCEPTION
 		WHEN column_exists THEN
 		  NULL;

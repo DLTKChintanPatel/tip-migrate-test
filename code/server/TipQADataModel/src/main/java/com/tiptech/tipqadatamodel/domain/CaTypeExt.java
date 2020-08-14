@@ -1,4 +1,4 @@
-// LINT_TAG B73CE37B6D2261DFBB6803EC9634CB637D89D179559C729906145F485449C365
+// LINT_TAG 744D12B92253BFD2C10BFB1EFE8D8E34F5D424A377AF35DCB22B60E4E6A7D5B1
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -23,6 +23,7 @@ public class CaTypeExt {
     private String sendTaskEmailApproved;
     private String sendTaskEmailPrior;
     private String notiTempltAssigned;
+    private String ownerValidate;
     @JsonIgnore
     private CaType caType;
 
@@ -150,5 +151,13 @@ public class CaTypeExt {
 
     public void setNotiTempltAssigned(String notiTempltAssigned) {
         this.notiTempltAssigned = notiTempltAssigned;
+    }
+
+    public String getOwnerValidate() {
+        return ownerValidate;
+    }
+
+    public void setOwnerValidate(String ownerValidate) {
+        this.ownerValidate = ownerValidate;
     }
 }

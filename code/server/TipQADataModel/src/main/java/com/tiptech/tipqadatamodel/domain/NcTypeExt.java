@@ -1,4 +1,4 @@
-// LINT_TAG 3273E14213BD74144DDFD3371771BF93D2AB8ABF1E9BEF2E897633C096ECE9F5
+// LINT_TAG 3B0C8C1D0A7E2C5EC580EFAF3CF44090992A6DF0E6A49FD67965FE1AE0DE5F39
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -42,6 +42,7 @@ public class NcTypeExt {
     private String appliesToShopFloor;
     private BigDecimal autoCloseBelowExtendedCost;
     private String editCustomerWoReverse;
+    private String ownerValidate;
             
     @JsonIgnore
     private NcType ncType;
@@ -322,5 +323,13 @@ public class NcTypeExt {
 
     public void setEditCustomerWoReverse(String editCustomerWoReverse) {
         this.editCustomerWoReverse = editCustomerWoReverse;
+    }
+
+    public String getOwnerValidate() {
+        return ownerValidate;
+    }
+
+    public void setOwnerValidate(String ownerValidate) {
+        this.ownerValidate = ownerValidate;
     }
 }
