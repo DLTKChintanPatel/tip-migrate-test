@@ -90,7 +90,7 @@ class RepairListController extends RepairController {
             {
                 "alignment": 'center',
                 "dataField": 'repairCode',
-                "caption":   lang.REPAIR
+                "caption":   lang.REPAIR_CODE
             },
             {
                 "alignment": 'center',
