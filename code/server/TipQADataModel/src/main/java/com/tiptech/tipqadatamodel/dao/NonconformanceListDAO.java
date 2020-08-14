@@ -1,4 +1,4 @@
-// LINT_TAG 5F167ACCAF34905D13B226A01E45DFCFF6934119295BC7473030336BD2341263
+// LINT_TAG CA8B6307EA599D71F974A2A115E6E96DD7CE61A4C6521D6AB630ABCCBBE6CD76
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -752,7 +752,7 @@ public class NonconformanceListDAO extends BaseDAO {
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 78;
+                    int i = 79;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();
