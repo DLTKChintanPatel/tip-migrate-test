@@ -1,4 +1,4 @@
-// LINT_TAG C80250C21045066CD8F9492601281ABE3C4AAFE5F69AE3E72BDF84625A063395
+// LINT_TAG 684C7F590BC93202A742F4C21AE50BC17442DA1054574BDEFE0515B85118EB97
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -10,8 +10,8 @@ import { openSkillClassificationFindForm }  from '../../../../common/skillClassi
 import { openCourseTemplateFindForm }  from '../../../../common/courseTemplateFindForm/courseTemplateFindForm.controller';
 
 class TmSkillLevelTrainingController extends TmSkillLevelController {
-    constructor(tmSkillLevelTrainingService, dataService, $state, tmskillleveldomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
-        super('tmSkillLevelTraining', dataService, tmskillleveldomain, tmSkillLevelTrainingService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(tmSkillLevelTrainingService, dataService, $state, tmskillleveldomain, $stateParams, $q, $scope, $location, $timeout, $compile, messageDialogBoxService) {
+        super('tmSkillLevelTraining', dataService, tmskillleveldomain, tmSkillLevelTrainingService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;

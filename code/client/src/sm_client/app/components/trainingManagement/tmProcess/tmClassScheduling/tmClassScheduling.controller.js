@@ -1,11 +1,11 @@
-// LINT_TAG 39B8D1C741399A0B58EBD6F1B72CC6659BFA616362C9271449A20EF135F66FD1
+// LINT_TAG AE81F9CA12353206900149C3D977F42E597DC1EFDE66B12AD619FC9CDDC15EB8
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
 import ComponentController from '../../../components.controller';
 
 class TmClassSchedulingController extends ComponentController {
-    constructor ( name, dataService, tmclassschedulingdomain, tmclassschedulingservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, tmclassschedulingdomain, tmclassschedulingservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService ) {
     //constructor(tmclassschedulingservice, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile) {
         //super('tmClassScheduling', dataService, tmclassschedulingdomain, $state, $stateParams, $q, $scope, $compile);
         super( name, dataService, $state, $q, $scope );
@@ -20,9 +20,12 @@ class TmClassSchedulingController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.tmClassSchedulingService = tmclassschedulingservice;
         this.vari = this.dataService.returnLanguage();
-
+        this.messageDialogBoxService = messageDialogBoxService;
         if ( !this.vari ) {
             this.initLanguage( $timeout );
+        }
+        if (!this.domain.tmSetup) {
+            this.getSetupParams();
         }
 
         // if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
@@ -62,7 +65,7 @@ class TmClassSchedulingController extends ComponentController {
     }
 
     saveData(record) {
-        if (record) {
+        if (record && this.validateData(record)) {
             record.classPurpose = this.removeHeadAndBodyTagsFromHTML(record.classPurpose);
             record.instructorComments = this.removeHeadAndBodyTagsFromHTML(record.instructorComments);
             this.convertDateBackToDbCompatible(record);
@@ -79,8 +82,9 @@ class TmClassSchedulingController extends ComponentController {
                 .then( data => {
                     $log.info( 'saveUpdateClassScheduling: ', data );
                     if ( data.message ) {
-                        this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element("#warningMessTmClassScheduling").modal("show");
+                        this.handleValidationErrors(data.data.message, record);
+                        // this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        // angular.element("#warningMessTmClassScheduling").modal("show");
                     } else {
                         let oldIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         this.domain.currentSelectedRecord = data.tmClassScheduleDTO[0];
@@ -93,10 +97,99 @@ class TmClassSchedulingController extends ComponentController {
                             this.domain.originalGridData[oldIndex] = data.tmClassScheduleDTO[0];
                             this.domain.currentGridResults[this.domain.currentRecordIndex] = data.tmClassScheduleDTO[0];
                         }
+                        this.userAcceptedAllWarnings = false;
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('RECORD_CHANGED');
                     }
                 } );
+        }
+    }
+
+    validateData(record) {
+        let isValid = true;
+        this.warningMessage = "";
+        if ((this.domain.tmSetup && this.domain.tmSetup.trainingMethodValidate == 'V' ) && !record.trainingMethod) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_TRAINING_METHOD;
+        } else if ((this.domain.tmSetup && this.domain.tmSetup.roomSetupValidate == 'V' ) && !record.roomSetup) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_ROOM_SETUP;
+        } else if ((this.domain.tmSetup && this.domain.tmSetup.surveyFreqValidate == 'V' ) && !record.surveyFreq) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_SURVEY_FREQUENCY;
+        }
+
+        if (this.warningMessage) {
+            isValid = false;
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+        return isValid;
+    }
+
+    handleValidationErrors(message, record) {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            let savedDataWarningMsgs = [];
+            this.userAcceptedAllWarnings = false;
+
+            let errors = JSON.parse(message);
+            let validData = true;
+            let str = "";
+            let errorMsg = "";
+            for (let i = 0; i < errors.length; i++) {
+                if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
+                    validData = false;
+                    let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
+
+                    // element.drawRedBorder = true;
+                    str = this.vari[0].ENTER_VALID_VARIABLE;
+                    errorMsg += str.replace("%1%", element) + '\n';
+                    // if (this.focusId == "") {
+                    //     this.focusId = errors[i].fieldName;
+                    // }
+                } else {
+                    savedDataWarningMsgs.push( errors[i].fieldName );
+                }
+            }
+
+            if (!validData) {
+                // If there are Errors, user cannot continue.
+                savedDataWarningMsgs = [];
+                this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
+                    this.showNextWarningMessage(savedDataWarningMsgs, record);
+                }
+            }
+        }
+    }
+
+    getElementByBindValueForValidationOnly(bindValue) {
+        if (bindValue == "trainingMethod") {
+            return this.vari[0].TRAINING_METHOD;
+        }
+        if (bindValue == "roomSetup") {
+            return this.vari[0].ROOM_SETUP;
+        }
+        if (bindValue == "surveyFreq") {
+            return this.vari[0].FOLLOWUP_FREQUENCY;
+        }
+        return {};
+    }
+
+    showNextWarningMessage(savedDataWarningMsgs) {
+        if (savedDataWarningMsgs.length) {
+            let fieldName = savedDataWarningMsgs.pop();
+            let errorMsg = this.vari[0].YES_NO_VARIABLE;
+            errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.showNextWarningMessage(savedDataWarningMsgs, record);
+                    }
+                });
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.saveData(record);
         }
     }
 
@@ -302,6 +395,21 @@ class TmClassSchedulingController extends ComponentController {
             isReadOnly = true;
         }
         return isReadOnly;
+    }
+
+    getSetupParams() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getTmParameters(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element("#tmSkillLevelParentWarningModal").modal("show");
+            } else {
+                this.domain.tmSetup = data.data.setup;
+            }
+        });
     }
 }
 

@@ -67,7 +67,7 @@
                         </div>
                         <div class="col-md-8 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRAINING_METHOD}}" ng-mouseenter="vm.openHelpInfo('Training_Method', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRAINING_METHOD}}</label>
-                            <select class="form-control" ng-model="vm.record.trainingMethod" 
+                            <select class="form-control" ng-class="{'required-field': vm.domain.tmSetup.trainingMethodValidate == 'V'}" ng-model="vm.record.trainingMethod" 
                                 ng-change="vm.valChanged()"  
                                 ng-options="x for x in vm.domain.trainingMethodList" ng-disabled ="vm.isScreenReadOnly()">
                                 <option value=""></option>
@@ -90,7 +90,7 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROOM_SETUP}}" ng-mouseenter="vm.openHelpInfo('Room_Setup', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROOM_SETUP}}</label>
                             <select class="form-control" ng-model="vm.record.roomSetup" 
                                 ng-change="vm.valChanged()"
-                                ng-options="x for x in vm.domain.roomSetupList" ng-disabled ="vm.isScreenReadOnly()">
+                                ng-options="x for x in vm.domain.roomSetupList" ng-class="{'required-field': vm.domain.tmSetup.roomSetupValidate == 'V'}" ng-disabled ="vm.isScreenReadOnly()">
                                 <option value=""></option>
                             </select>
                         </div>
@@ -255,6 +255,7 @@
                                 <!-- <input type="text" maxlength="30" class="form-control" ng-model="vm.record.surveyFreq" readonly> -->
                                 <select class="form-control" 
                                     ng-model="vm.record.surveyFreq" 
+                                    ng-class="{'required-field': vm.domain.tmSetup.surveyFreqValidate == 'V'}"
                                     ng-change="vm.valChanged()"
                                     ng-options="x for x in vm.domain.followUpFrequencyList"
                                     ng-disabled="vm.record.surveyReq != 'T' || vm.record.followupSurveyReq != 'T' || vm.isScreenReadOnly()">

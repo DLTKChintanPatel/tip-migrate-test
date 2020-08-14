@@ -1,4 +1,4 @@
-// LINT_TAG 4B7A2F980CBF447BA0F62F802657FB2746961F903A3876AD36471CC1B39697E8
+// LINT_TAG 953690596E9A33DF22122D37508BBD77B9E630F5ADEF3E3E1DE84FBA73522909
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -7,7 +7,7 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 
 class TmSkillLevelController extends ComponentController {
-    constructor ( name, dataService, tmskillleveldomain, tmskilllevelservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, tmskillleveldomain, tmskilllevelservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = tmskillleveldomain;
         if (!this.domain.startMs) {
@@ -23,7 +23,7 @@ class TmSkillLevelController extends ComponentController {
         if (!this.domain.tmSetup) {
             this.getSetupParams();
         }
-
+        this.messageDialogBoxService = messageDialogBoxService;
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -174,14 +174,16 @@ class TmSkillLevelController extends ComponentController {
                 "tmSkillToPrereqSkillList":    this.domain.preqSkillsReqList,
                 "tmSkillToCourseTemplateList": this.domain.courseTempList
             };
-            if (params.isCreating && !this.validateData()) {
+            params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
+            if ((params.isCreating || params.isUpdating) && !this.validateData()) {
                 return;
             }
             this.dataService.saveUpdateDeleteSkillLevelRecord( params ).then( data =>{
                 $log.info( "saveDataToDb result: ", data );
                 if ( data.data.message ) {
-                    this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                    angular.element( "#tmSkillLevelParentWarningModal" ).modal( "show" );
+                    this.handleValidationErrors(data.data.message);
+                    // this.warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    // angular.element( "#tmSkillLevelParentWarningModal" ).modal( "show" );
                 } else {
                     if ( params.isUpdating && !params.isReactivating) {
                         this.domain.tmSkillLevelGridData = this.domain.tmSkillLevelGridData ? this.domain.tmSkillLevelGridData : [];
@@ -210,10 +212,77 @@ class TmSkillLevelController extends ComponentController {
                         this.$state.go( "app.trainingmanagement.tmskilllevel.tmskilllevellist", {},  { "reload": 'app.trainingmanagement.tmskilllevel.tmskilllevellist' } );
                         return;
                     }
-
+                    this.userAcceptedAllWarnings = false;
                     this.setRecord( data.data.gInspSkillLevel, this.Scope );
                 }
             });
+        }
+    }
+
+    handleValidationErrors(message) {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            let savedDataWarningMsgs = [];
+            this.userAcceptedAllWarnings = false;
+
+            let errors = JSON.parse(message);
+            let validData = true;
+            let str = "";
+            let errorMsg = "";
+            for (let i = 0; i < errors.length; i++) {
+                if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
+                    validData = false;
+                    let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
+
+                    // element.drawRedBorder = true;
+                    str = this.vari[0].ENTER_VALID_VARIABLE;
+                    errorMsg += str.replace("%1%", element) + '\n';
+                    // if (this.focusId == "") {
+                    //     this.focusId = errors[i].fieldName;
+                    // }
+                } else {
+                    savedDataWarningMsgs.push( errors[i].fieldName );
+                }
+            }
+
+            if (!validData) {
+                // If there are Errors, user cannot continue.
+                savedDataWarningMsgs = [];
+                this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
+                    this.showNextWarningMessage(savedDataWarningMsgs);
+                }
+            }
+        }
+    }
+
+    getElementByBindValueForValidationOnly(bindValue) {
+        if (bindValue == "trainingType") {
+            return this.vari[0].TRAINING_TYPE;
+        }
+        if (bindValue == "skillClassification") {
+            return this.vari[0].SKILL_CLASSIFICATION;
+        }
+        return {};
+    }
+
+    showNextWarningMessage(savedDataWarningMsgs) {
+        if (savedDataWarningMsgs.length) {
+            let fieldName = savedDataWarningMsgs.pop();
+            let errorMsg = this.vari[0].YES_NO_VARIABLE;
+            errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.showNextWarningMessage(savedDataWarningMsgs);
+                    }
+                });
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.saveDataToDb();
         }
     }
 
@@ -272,9 +341,9 @@ class TmSkillLevelController extends ComponentController {
         this.warningMessage = "";
         if (!this.domain.selectedListRow.skillLevel) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_SKILL_LEVEL;
-        } else if (!this.domain.selectedListRow.trainingType) {
+        } else if ((this.domain.tmSetup && this.domain.tmSetup.trainingTypeValidate == 'V' ) && !this.domain.selectedListRow.trainingType) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_TRAINING_TYPE;
-        } else if (!this.domain.selectedListRow.skillClass) {
+        } else if ((this.domain.tmSetup && this.domain.tmSetup.skillClassValidate == 'V' ) && !this.domain.selectedListRow.skillClass) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_SKILL_CLASSIFICATION;
         }
 

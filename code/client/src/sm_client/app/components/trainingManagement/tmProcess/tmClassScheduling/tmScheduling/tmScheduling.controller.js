@@ -1,4 +1,4 @@
-// LINT_TAG E6990B99165AC67AA311559EFA260210B67284ED80305FDA3805B6EBE0899E4F
+// LINT_TAG 2CA3F1CD89F323C19304AB014A23EF6EEEB5604BDFDCDD34D5AD1F83A3FB9B1C
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -7,8 +7,8 @@ import TmClassSchedulingController from '../tmClassScheduling.controller';
 import GridController, { getGridInstance, getToolBarConfig, gridDeleteRow, gridGetRowIndexByKey, initGridStateStoring } from './../../../../grid/grid.controller';
 
 class TmSchedulingController extends TmClassSchedulingController {
-    constructor ( tmSchedulingService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super( 'tmScheduling', dataService, tmclassschedulingdomain, tmSchedulingService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( tmSchedulingService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
+        super( 'tmScheduling', dataService, tmclassschedulingdomain, tmSchedulingService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService );
         super.activate();
         this.tmSchedulingService = tmSchedulingService;
         this.domain = tmclassschedulingdomain;
