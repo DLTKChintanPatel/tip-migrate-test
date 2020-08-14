@@ -589,6 +589,9 @@ whenever sqlerror exit sql.sqlcode
 @o200808b.sql
 @o200810a.sql
 @o200812a.sql
+@o200813a.sql
+@o200813b.sql
+@o200813c.sql
 @o200813d.sql
 @o200813e.sql
 @o200813f.sql
