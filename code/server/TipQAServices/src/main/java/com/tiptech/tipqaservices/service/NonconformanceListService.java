@@ -1,4 +1,4 @@
-// LINT_TAG 6EB0DE70D5788BE24E26034E247FAE13DBA9F9A5D3E56DB85891C288ACAECD7E
+// LINT_TAG 3CF94393788BB6CD3DEA490B4443FDCE8C0C769AA579880EFACB83A2307B2AF5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -918,7 +918,7 @@ public class NonconformanceListService {
                     break;
                 case "SHAND_NC_MEMO":
                     sql.append("(");
-                    sql.append("NC_MEMO_TEXT LIKE " + StringHelper.stringToSQLString("%" + curr.getValues().get(0).toString() + "%"));
+                    sql.append("NC_MEMO_TEXT.MEMO_TEXT LIKE " + StringHelper.stringToSQLString("%" + curr.getValues().get(0).toString() + "%"));
 //                    if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
 //                        sql.append("CATSEARCH(NC_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
 //                    } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
