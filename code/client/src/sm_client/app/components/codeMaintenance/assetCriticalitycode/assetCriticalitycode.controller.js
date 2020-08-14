@@ -1,4 +1,4 @@
-// LINT_TAG 875AA8BAEA0285F68C3BE25370F470973A710EA29AB49896996806CB1F66E8DF
+// LINT_TAG 93B8DAD3D8D09DEA47443D9C9D3571B3500B3456DEB1C66087CBBEC5C4E80DB4
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -71,19 +71,18 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
                         this.domain.currentSelectedRecord = data;
                     } else {
                         this.domain.currentSelectedRecord.toolCriticalityDesc = data.toolCriticalityDesc;
-                        // this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
-                        // this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
                     }
-                    // this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                    // this.domain.currentSelectedRecord.toolCriticalityCode = data.toolCriticalityCode;
-                    // this.domain.currentSelectedRecord.toolCriticalityDesc = data.toolCriticalityDesc;
+
                     this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
-                    this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
+                    this.domain.currentSelectedRecord.dateRevised = this.frmtDateToDate(data.dateRevised);
 
                     this.domain.currentSelectedRecord.isDefault = data.isDefault == "T" ? "T" : "F";
                     //this.domain.currentSelectedRecord.isDefault = data.isDefault;
                     this.domain.currentSelectedRecord.priority = data.priority;
 
+                    if (this.domain.currentSelectedRecord.isDefault == "T") {
+                        this.getAllCriticalityCodes();
+                    }
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
@@ -165,7 +164,7 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
             "toolCriticalityCode": this.domain.currentSelectedRecord.toolCriticalityCode,
             "toolCriticalityDesc": this.domain.currentSelectedRecord.toolCriticalityDesc,
             "status":              "A",
-            "isDefault":           this.domain.currentSelectedRecord.isDefault,
+            "isDefault":           "F",
             "priority":            this.domain.currentSelectedRecord.priority,
         };
 
@@ -280,6 +279,36 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
                     this.reactivateSegment();
                 }
             });
+    }
+
+    getAllCriticalityCodes() {
+        let params = {
+            "status":       "A",
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.assetCriticalitycodeService.listAssetCriticality(params).then(data => {
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.originalGridData = angular.copy(data.toolCriticalities);
+                for (let item of this.domain.originalGridData) {
+                    item.dateRevised = this.frmtDateToDate(item.dateRevised);
+                }
+                this.domain.currentGridResults = angular.copy(this.domain.originalGridData);
+                this.domain.currentRecordIndex = -1;
+                if (this.domain.currentSelectedRecord) {
+                    for (let i = 0; i < this.domain.currentGridResults.length; ++i) {
+                        if (this.domain.currentGridResults[i].businessUnit == this.domain.currentSelectedRecord.businessUnit &&
+                            this.domain.currentGridResults[i].toolCriticalityCode == this.domain.currentSelectedRecord.toolCriticalityCode) {
+                            this.domain.currentRecordIndex = i;
+                            break;
+                        }
+                    }
+                }
+            }
+        });
     }
 }
 

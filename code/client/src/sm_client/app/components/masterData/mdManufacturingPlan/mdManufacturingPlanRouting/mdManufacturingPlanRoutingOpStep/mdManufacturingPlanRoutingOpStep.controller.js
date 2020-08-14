@@ -1,4 +1,4 @@
-// LINT_TAG E00EB380DDE38F047ECDE5D5A90A2BAE8A5E00486195B7EE260D3977C85C2CA8
+// LINT_TAG B228F48CEDD0680BE3B08FAD7AD007401EBC836F54F723BE28435D3DAAA07C31
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -26,6 +26,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             // this.fillOpCodeDesc();
         }
         this.opRecordedEdited = false;
+        this.domain.recordEdited = false;
         this.recordEdited = false;
         this.opNewRecord = false;
         this.newRec = 0;
@@ -55,6 +56,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 self.selectedStep = {};
             }
             self.opRecordedEdited = false;
+            self.domain.recordEdited = false;
             self.recordEdited = false;
         });
 
@@ -139,6 +141,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
     addStepRelation() {
         var self = this;
         this.opRecordedEdited = true;
+        this.domain.recordEdited = true;
         this.recordEdited = true;
         this.opNewRecord = true;
         this.domain.routeRecordEdited = true;
@@ -215,6 +218,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
     saveStepRelation() {
         if (this.RowValidation(this.selectedStep) == true) {
             this.opRecordedEdited = false;
+            this.domain.recordEdited = false;
             this.recordEdited = true;
             this.opNewRecord = false;
             this.newRec = this.selectedStepIndex;
@@ -259,6 +263,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         }
 
         this.opRecordedEdited = false;
+        this.domain.recordEdited = false;
         this.opNewRecord = false;
         this.clearCommonOperationCheck(this);
     }
@@ -266,6 +271,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
     deleteStepRelation() {
         //this.domain.routeRecordEdited = true;
         this.opRecordedEdited = true;
+        this.domain.recordEdited = true;
         this.recordEdited = true;
         this.opStepListGridData.splice(this.selectedStepIndex, 1);
         if (this.opStepListGridData.length > 0) {
@@ -367,6 +373,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
 
     cancelStepRelation() {
         this.opRecordedEdited = false;
+        this.domain.recordEdited = false;
         this.recordEdited = false;
         this.cancelRouting();
     }
@@ -466,10 +473,15 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     // e.component.columnOption("commonOperation", "allowEditing", false);
                 }
             }
+            let index = self.opStepListGridData.indexOf( e.data );
             if (self.opRecordedEdited == false) {
-                self.newRec = self.opStepListGridData.indexOf( e.data );
+                self.newRec = index;
                 e.component.selectRowsByIndexes( self.newRec );
             } else {
+                if (index >= 0 && index != self.selectedStepIndex) {
+                    this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    angular.element('#generalRoutingOpWarningModal').modal('show');
+                }
                 e.cancel = true;
             }
         };
@@ -549,6 +561,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                                                     options.data.operationCode = e.value ? e.value.toUpperCase() : '';
                                                     self.fillRowOpCodeDesc(options.data);
                                                     self.opRecordedEdited = true;
+                                                    self.domain.recordEdited = true;
                                                 } else {
                                                     this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_MFG_PLAN'), this.enums.MESSAGE_DIALOG_BOX.OK);
                                                     options.setValue(e.previousValue);
@@ -566,6 +579,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                                         options.data.operationCode = e.value ? e.value.toUpperCase() : '';
                                         self.fillRowOpCodeDesc(options.data);
                                         self.opRecordedEdited = true;
+                                        self.domain.recordEdited = true;
                                     }
                                 }
                             });
@@ -600,6 +614,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     options.data.deptCode = e.value ? e.value.toUpperCase() : '';
                                     self.opRecordedEdited = true;
+                                    self.domain.recordEdited = true;
                                 }
                             });
                         let template = "";
@@ -633,6 +648,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     options.data.workCenter = e.value ? e.value.toUpperCase() : '';
                                     self.opRecordedEdited = true;
+                                    self.domain.recordEdited = true;
                                 }
                             });
                         let template = "";
@@ -835,6 +851,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     };
                 }
             }
+            self.domain.recordEdited = self.opRecordedEdited;
         };
 
         gridConfig.onRowUpdating = ( e ) => {
@@ -955,6 +972,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 this.gridKey.planNumber = rows[0].planNumber;
                 this.gridKey.planRevision = rows[0].planRevision;
                 this.opRecordedEdited = true;
+                this.domain.recordEdited = true;
             } else {
                 this.messageDialogBoxService.show(this.getVariMessage('OP_NOT_APPLICABLE_TO_MFG_PLAN'), this.enums.MESSAGE_DIALOG_BOX.OK);
             }
@@ -1017,6 +1035,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             }
             this.gridKey.workCenter = data.workCenter;
             this.opRecordedEdited = true;
+            this.domain.recordEdited = true;
         }
     }
 
@@ -1046,6 +1065,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             }
             this.gridKey.deptCode = rows[0].deptCode;
             this.opRecordedEdited = true;
+            this.domain.recordEdited = true;
         }
     }
 }

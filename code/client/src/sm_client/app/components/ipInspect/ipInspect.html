@@ -647,6 +647,10 @@
                                             ng-change="vm.criteriaCheckboxChnage()"
                                         />
                                     </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS}}</label>
                                         <input type="checkbox"
@@ -654,29 +658,30 @@
                                             ng-disabled="vm.processReport.includeInspectionCriteria == false || vm.processReport.reportOption == 'listOfAllIp'" />
                                     </div>
                                 </div>
-                                <div class="row" style="margin-bottom:60px">
-                                    <div class="col-sm-12">
-                                        <fieldset class="scheduler-border">
-                                            <legend class="scheduler-border">{{vm.vari[0].MEASUREMENTS}}</legend>
-                                            <div class="row" style="margin-bottom:30px">
-                                                <div class="col-sm-12">
-                                                    <input type="radio" ng-model="vm.processReport.measurements"
-                                                        ng-change="vm.measurementOptionChange('criteria')" value="printWithCriteria"
-                                                        ng-disabled="vm.processReport.includeDetailedManagementResult == false || vm.processReport.reportOption == 'listOfAllIp'" />
-                                                    <label>{{vm.vari[0].PRINT_WITH_CRITERIA}}</label>
-                                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:60px">
+                                <div class="col-sm-12">
+                                    <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border">{{vm.vari[0].MEASUREMENTS}}</legend>
+                                        <div class="row" style="margin-bottom:30px">
+                                            <div class="col-sm-12">
+                                                <input type="radio" ng-model="vm.processReport.measurements"
+                                                    ng-change="vm.measurementOptionChange('criteria')" value="printWithCriteria"
+                                                    ng-disabled="vm.processReport.includeDetailedManagementResult == false || vm.processReport.reportOption == 'listOfAllIp'" />
+                                                <label>{{vm.vari[0].PRINT_WITH_CRITERIA}}</label>
                                             </div>
-                                            <div class="row" style="margin-bottom:30px">
-                                                <div class="col-sm-12">
-                                                    <input type="radio" ng-model="vm.processReport.measurements"
-                                                        ng-change="vm.measurementOptionChange('completeList')" value="printAsComplete"
-                                                        ng-disabled="vm.processReport.includeDetailedManagementResult == false || vm.processReport.reportOption == 'listOfAllIp'" />
-                                                    <label>{{vm.vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT}}</label>
-                                                </div>
+                                        </div>
+                                        <div class="row" style="margin-bottom:30px">
+                                            <div class="col-sm-12">
+                                                <input type="radio" ng-model="vm.processReport.measurements"
+                                                    ng-change="vm.measurementOptionChange('completeList')" value="printAsComplete"
+                                                     ng-disabled="vm.processReport.includeDetailedManagementResult == false || vm.processReport.reportOption == 'listOfAllIp'" />
+                                                <label>{{vm.vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT}}</label>
                                             </div>
-                                        </fieldset>
-                                    </div>
+                                        </div>
+                                    </fieldset>
                                 </div>
+                            </div>
                         </fieldset>
                     </div>
                 </div>

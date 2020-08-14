@@ -1,4 +1,4 @@
-// LINT_TAG DCABC9E4B69A033C9F8B53AD5A0751BE27F0A077736B56BF4D9B961FC1FFD056
+// LINT_TAG C7D48205C7E902BD6DF852F82598A2D7C6CCCB1CC12BE72FC705CB97F8822674
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -393,6 +393,14 @@ class GtProcessListController extends GtProcessController {
                 angular.element( '#warningMessGtList' ).modal( 'show' );
             } else {
                 self.domain.gtProcessListGridData = data.records;
+                for (let item of self.domain.gtProcessListGridData) {
+                    item.startDate = self.frmtDateToDate(item.startDate);
+                    item.pmDueDate = self.frmtDateToDate(item.pmDueDate);
+                    item.nextPmDate = self.frmtDateToDate(item.nextPmDate);
+                    item.crCalDueDate = self.frmtDateToDate(item.crCalDueDate);
+                    item.nextCalDate  = self.frmtDateToDate(item.nextCalDate);
+                    item.completeDate = self.frmtDateToDate(item.completeDate);
+                }
                 this.domain.currentProcessChoice = this.domain.processChoice;
                 self.domain.gtMapSource = new DevExpress.data.DataSource( {
                     "store":    self.domain.gtProcessListGridData,
@@ -411,7 +419,7 @@ class GtProcessListController extends GtProcessController {
         $log.info('listGridSelect', rowData);
         if (rowData) {
             self = this;
-            if (this.domain.currentGtGridResults && this.domain.currentGtGridResults > 0) {
+            if (this.domain.currentGtGridResults && this.domain.currentGtGridResults.length > 0) {
                 this.domain.currentGtRecordIndex = this.domain.currentGtGridResults.indexOf(rowData);
             }
             this.domain.gtSelectRow = rowData;

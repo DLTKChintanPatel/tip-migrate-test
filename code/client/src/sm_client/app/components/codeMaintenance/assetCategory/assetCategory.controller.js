@@ -1,4 +1,4 @@
-// LINT_TAG 6F34C7BA736B8D19AA6D935796C12B2FC442213CEA90962D7EDEE76B79B581AA
+// LINT_TAG 8371856184EB805F6C535CC5117DD17368F6C4BC4960ACAB50A0BF8AB44BA25B
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -66,18 +66,14 @@ class AssetCategoryController extends CodeMaintenanceController {
                     if (this.domain.newRecord == true) {
                         //this.domain.originalGridData.push(data.assetRecord);
                         this.domain.originalGridData.push(data);
-                        this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
+                        this.domain.currentGridResults.push(data);
+                        this.domain.currentRecordIndex = (this.domain.currentGridResults.length - 1);
                         this.domain.currentSelectedRecord = data;
-                    } else {
-                        this.domain.originalGridData[this.domain.currentRecordIndex].category   = data.category;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].categoryDesc   = data.categoryDesc;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy   = data.revisedBy;
-                        this.domain.originalGridData[this.domain.currentRecordIndex].dateRevised   = data.dateRevised;
                     }
                     this.domain.currentSelectedRecord.category = data.category;
                     this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;
                     this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
-                    this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
+                    this.domain.currentSelectedRecord.dateRevised = this.frmtDateToDate(data.dateRevised);
                     //this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
