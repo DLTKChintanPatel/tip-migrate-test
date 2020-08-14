@@ -1,26 +1,31 @@
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'CH_Number', vm)" >{{vm.vari[0].CH_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.chnumber" readonly name="none" autocomplete="off"/>
+            <label>{{vm.vari[0].CH_NUMBER}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.chnumber" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].CH_NUMBER, 'CH_Number', vm)" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Status_Code', vm)" >{{vm.vari[0].STATUS}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.chStatus" readonly name="none" autocomplete="off"/>
+            <label>{{vm.vari[0].STATUS}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.chStatus" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].STATUS, 'Status_Code', vm)" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Next_Escalation', vm)" >{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
-            <input type="date" class="form-control" ng-model="vm.record.nextEscDateObject" ng-disabled='vm.domain.isScreenReadOnly || vm.record.chStatus == "CLS" || vm.record.chStatus == "VD"' ng-change="vm.dataModified()"/>
+            <label>{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
+            <input type="date" class="form-control" ng-model="vm.record.nextEscDateObject"
+            ng-disabled='vm.domain.isScreenReadOnly || vm.record.chStatus == "CLS" || vm.record.chStatus == "VD"' ng-change="vm.dataModified()"
+            ng-focus="vm.helpModaListener(vm.vari[0].DATE_NEXT_ESCALATION_DUE, 'Date_Next_Escalation', vm)" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Last_Escalation_ID', vm)" >{{vm.vari[0].LAST_ESCALATION_ID}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.lastEscLoginid" readonly name="none" autocomplete="off"/>
+            <label>{{vm.vari[0].LAST_ESCALATION_ID}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.lastEscLoginid" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].LAST_ESCALATION_ID, 'Last_Escalation_ID', vm)" />
         </div>
     </div>
 </div>

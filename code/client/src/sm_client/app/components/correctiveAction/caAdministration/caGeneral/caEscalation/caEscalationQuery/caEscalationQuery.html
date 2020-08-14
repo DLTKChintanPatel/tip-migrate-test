@@ -3,10 +3,11 @@
         <div class="col-md-8 col-sm-12">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CA_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'CA_Type', vm)" >{{vm.vari[0].CA_TYPE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CA_TYPE}}">{{vm.vari[0].CA_TYPE}}</label>
                 </div>
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 margin-btn-rows" style="margin-bottom: 10px;">
-                    <select multiple class="form-control" ng-model="vm.queryData.caType" ng-options="option.type as option.fullDesc for option in vm.caTypeList"></select>
+                    <select multiple class="form-control" ng-model="vm.queryData.caType" ng-options="option.type as option.fullDesc for option in vm.caTypeList"
+                    ng-focus="vm.helpModaListener(vm.vari[0].CA_TYPE, 'CA_Type', vm)" ></select>
                 </div>
                     <!-- <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
                         <input type="text" class="form-control" ng-model="vm.queryData.typeDesc" readonly  name="none" autocomplete="off"/>
@@ -14,9 +15,10 @@
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CA_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'CA_Number', vm)" >{{vm.vari[0].CA_NUMBER}}</label>
-                    <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.canumber"  name="none" autocomplete="off"><span
-                        ng-click="vm.handleCaSearch()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CA_NUMBER}}">{{vm.vari[0].CA_NUMBER}}</label>
+                    <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.canumber"  name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].CA_NUMBER, 'CA_Number', vm)" >
+                    <span ng-click="vm.handleCaSearch()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -24,15 +26,17 @@
             </div>
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Escalation', vm)" >{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.queryData.nextEscDate" >
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}">{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>
+                    <input type="date" class="form-control" ng-model="vm.queryData.nextEscDate"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Escalation', vm)" >
                 </div><br />
             </div><br/>
             <div class="row">
                 <div class="col-xs-9 col-sm-9 col-lg-5 col-md-5">
-                    <label for="multipleSelect" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Status_Selection', vm)" >{{vm.vari[0].STATUS_SELECTED}}</label><br/>
+                    <label for="multipleSelect">{{vm.vari[0].STATUS_SELECTED}}</label><br/>
                     <button type="button" class="btn-sm btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn}}</button>
-                    <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.queryData.selectedStatus" >
+                    <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.queryData.selectedStatus"
+                    ng-focus="vm.helpModaListener(vm.vari[0].STATUS_SELECTED, 'Status_Selection', vm)">
                         <option value="NEW">{{vm.vari[0].NC_STATUS_NEW}}</option>
                         <option value="WCA">{{vm.vari[0].NC_STATUS_WCA}}</option>
                         <option value="WA">{{vm.vari[0].NC_STATUS_WA}}</option>

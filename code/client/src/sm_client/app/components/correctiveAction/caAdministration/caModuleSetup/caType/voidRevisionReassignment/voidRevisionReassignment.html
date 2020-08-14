@@ -5,38 +5,50 @@
                 <legend class="scheduler-border">{{vm.vari[0].ALLOW_VOID_FROM_STATUS}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Void_From_Status', vm)" >{{vm.vari[0].NEW_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromNewValue"></div>
+                        <label>{{vm.vari[0].NEW_ONLY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.alwVdFromNewValue"
+                        ng-focus="vm.helpModaListener(vm.vari[0].NEW_ONLY, 'Allow_Void_From_Status', vm)" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Void_From_Status', vm)" >{{vm.vari[0].WCA_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromWcaValue"></div>
+                        <label>{{vm.vari[0].WCA_ONLY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.alwVdFromWcaValue"
+                        ng-focus="vm.helpModaListener(vm.vari[0].WCA_ONLY, 'Allow_Void_From_Status', vm)" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Void_From_Status', vm)" >{{vm.vari[0].WA_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromWaValue"></div>
+                        <label>{{vm.vari[0].WA_ONLY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.alwVdFromWaValue"
+                        ng-focus="vm.helpModaListener(vm.vari[0].WA_ONLY, 'Allow_Void_From_Status', vm)" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Void_From_Status', vm)" >{{vm.vari[0].WFL_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromWflValue"></div>
+                        <label>{{vm.vari[0].WFL_ONLY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.alwVdFromWflValue"
+                        ng-focus="vm.helpModaListener(vm.vari[0].WFL_ONLY, 'Allow_Void_From_Status', vm)"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Void_From_Status', vm)" >{{vm.vari[0].WCL_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromWclValue"></div>
+                        <label>{{vm.vari[0].WCL_ONLY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.alwVdFromWclValue"
+                        ng-focus="vm.helpModaListener(vm.vari[0].WCL_ONLY, 'Allow_Void_From_Status', vm)" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-center">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Void_From_Status', vm)" >{{vm.vari[0].CLS_ONLY}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwVdFromClsValue"></div>
+                        <label>{{vm.vari[0].CLS_ONLY}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.alwVdFromClsValue"
+                        ng-focus="vm.helpModaListener(vm.vari[0].CLS_ONLY, 'Allow_Void_From_Status', vm)" ></div>
                     </div>
                 </div>
             </fieldset>
@@ -48,26 +60,34 @@
                         <legend class="scheduler-border">{{vm.vari[0].REVISION}}</legend>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Restrict_Closure_Editing', vm)" >{{vm.vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.restrictClsValue"></div>
+                                <label>{{vm.vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                ng-model="vm.domain.currentSelectedRecord.restrictClsValue"
+                                ng-focus="vm.helpModaListener(vm.vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER, 'Restrict_Closure_Editing', vm)" ></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Reverse_from_Close', vm)" >{{vm.vari[0].ALLOW_REVERSE_FROM_CLOSE}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwRvrsFromClsValue"></div>
+                                <label>{{vm.vari[0].ALLOW_REVERSE_FROM_CLOSE}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                ng-model="vm.domain.currentSelectedRecord.alwRvrsFromClsValue"
+                                ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_REVERSE_FROM_CLOSE, 'Allow_Reverse_from_Close', vm)" ></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'When_Reversing_or_Reassigning', vm)" >{{vm.vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.rvrsCmntPrmptValue"></div>
+                                <label>{{vm.vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                ng-model="vm.domain.currentSelectedRecord.rvrsCmntPrmptValue"
+                                ng-focus="vm.helpModaListener(vm.vari[0].WHEN_REVERSING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', vm)" ></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Force_Reversal_Reassignment', vm)" >{{vm.vari[0].FORCE_REVERSAL_COMMENT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.rvrsCmntPrmptValue'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceReverseCommentValue"></div>
+                                <label>{{vm.vari[0].FORCE_REVERSAL_COMMENT}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.rvrsCmntPrmptValue'}}"
+                                ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceReverseCommentValue"
+                                ng-focus="vm.helpModaListener(vm.vari[0].FORCE_REVERSAL_COMMENT, 'Force_Reversal_Reassignment', vm)" ></div>
                             </div>
                         </div>
                     </fieldset>
@@ -79,26 +99,34 @@
                         <legend class="scheduler-border">{{vm.vari[0].REASSIGNMENT}}</legend>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'When_Reversing_or_Reassigning', vm)" >{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.reasCmntPrmptValueModified()" ng-model="vm.domain.currentSelectedRecord.reasCmntPrmptValue"></div>
+                                <label>{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.reasCmntPrmptValueModified()"
+                                ng-model="vm.domain.currentSelectedRecord.reasCmntPrmptValue"
+                                ng-focus="vm.helpModaListener(vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', vm)" ></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Force_Reversal_Reassignment', vm)" >{{vm.vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.reasCmntPrmptValue'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceReassignCommentValue"></div>
+                                <label>{{vm.vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.reasCmntPrmptValue'}}"
+                                ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.forceReassignCommentValue"
+                                ng-focus="vm.helpModaListener(vm.vari[0].FORCE_REASSIGNMENT_COMMENT, 'Force_Reversal_Reassignment', vm)" ></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'When_reassigning_doc_Reset_Escalation', vm)" >{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.resetEscIfReassignValue"></div>
+                                <label>{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                ng-model="vm.domain.currentSelectedRecord.resetEscIfReassignValue"
+                                ng-focus="vm.helpModaListener(vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_reassigning_doc_Reset_Escalation', vm)" ></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Limit_Ability_Reassign', vm)" >{{vm.vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY}}</label>
-                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.limitReassignToAuthorValue"></div>
+                                <label>{{vm.vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                ng-model="vm.domain.currentSelectedRecord.limitReassignToAuthorValue"
+                                ng-focus="vm.helpModaListener(vm.vari[0].LIMIT_ABILITY_TO_REASSIGN_TO_THE_AUTHOR_ONLY, 'Limit_Ability_Reassign', vm)" ></div>
                             </div>
                         </div>
                     </fieldset>
@@ -118,74 +146,98 @@
                                 <div class="col-sm-6">
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].SUPPLIER_SITE_CODE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editSupplierWoReverseValue"></div>
+                                            <label>{{vm.vari[0].SUPPLIER_SITE_CODE}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editSupplierWoReverseValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER_SITE_CODE, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].SUMMARY}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editSummaryWoReverseValue"></div>
+                                            <label>{{vm.vari[0].SUMMARY}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editSummaryWoReverseValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].SUMMARY, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editPartWoReverseValue"></div>
+                                            <label>{{vm.vari[0].PART_NUMBER}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editPartWoReverseValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].ASSOCIATED_DOCUMENTS}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editAssocDocsWoReverseValue"></div>
+                                            <label>{{vm.vari[0].ASSOCIATED_DOCUMENTS}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editAssocDocsWoReverseValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].ASSOCIATED_DOCUMENTS, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editWorkOrderWoReverseValue"></div>
+                                            <label>{{vm.vari[0].WORK_ORDER}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editWorkOrderWoReverseValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].WORK_ORDER, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].FACTORY_CODE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editFactoryWoReverseValue"></div>
+                                            <label>{{vm.vari[0].FACTORY_CODE}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editFactoryWoReverseValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].FACTORY_CODE, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].WORK_CENTER}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editWorkCenterWoReverseValue"></div>
+                                            <label>{{vm.vari[0].WORK_CENTER}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editWorkCenterWoReverseValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].WORK_CENTER, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].FRACAS_IDENTIFIER}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editFracasWoReverseValue"></div>
+                                            <label>{{vm.vari[0].FRACAS_IDENTIFIER}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editFracasWoReverseValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].FRACAS_IDENTIFIER, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].DATE_RESPONSE_RECEIVED}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editDateRespRecWoReverseValue"></div>
+                                            <label>{{vm.vari[0].DATE_RESPONSE_RECEIVED}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editDateRespRecWoReverseValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_RESPONSE_RECEIVED, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].DATE_RESPONSE_DUE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editDateRespDueWoReverseValue"></div>
+                                            <label>{{vm.vari[0].DATE_RESPONSE_DUE}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editDateRespDueWoReverseValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_RESPONSE_DUE, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].DATE_EXTENDED}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editDateExtendedWoReverseValue"></div>
+                                            <label>{{vm.vari[0].DATE_EXTENDED}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editDateExtendedWoReverseValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_EXTENDED, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].LOCATION_CODE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editLocationCodeWoReverseValue"></div>
+                                            <label>{{vm.vari[0].LOCATION_CODE}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editLocationCodeWoReverseValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].LOCATION_CODE, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                 </div>
@@ -194,32 +246,42 @@
                                         <legend class="scheduler-border">{{vm.vari[0].STATUS_WA_WCL_AND_CLS_ONLY}}</legend>
                                         <div class="row equal-margin">
                                             <div class="col-sm-12 text-right">
-                                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].PRIORITY_RATING}}</label>
-                                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editCaPriorityWoReverseValue"></div>
+                                                <label >{{vm.vari[0].PRIORITY_RATING}}</label>
+                                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                                ng-model="vm.domain.currentSelectedRecord.editCaPriorityWoReverseValue"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].PRIORITY_RATING, 'Allow_Edit_of_these_fields', vm)"></div>
                                             </div>
                                         </div>
                                         <div class="row equal-margin">
                                             <div class="col-sm-12 text-right">
-                                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].ASSOCIATED_PART_NUMBERS}}</label>
-                                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editAssocPartsWoReverseValue"></div>
+                                                <label>{{vm.vari[0].ASSOCIATED_PART_NUMBERS}}</label>
+                                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                                ng-model="vm.domain.currentSelectedRecord.editAssocPartsWoReverseValue"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].ASSOCIATED_PART_NUMBERS, 'Allow_Edit_of_these_fields', vm)" ></div>
                                             </div>
                                         </div>
                                         <div class="row equal-margin">
                                             <div class="col-sm-12 text-right">
-                                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].CUSTOMER_DUE_DATE}}</label>
-                                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editCustDueDateWoReverseValue"></div>
+                                                <label>{{vm.vari[0].CUSTOMER_DUE_DATE}}</label>
+                                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                                ng-model="vm.domain.currentSelectedRecord.editCustDueDateWoReverseValue"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER_DUE_DATE, 'Allow_Edit_of_these_fields', vm)" ></div>
                                             </div>
                                         </div>
                                         <div class="row equal-margin">
                                             <div class="col-sm-12 text-right">
-                                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].DATE_SUBMITTED_TO_CUSTOMER}}</label>
-                                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editDateSubCustWoReverseValue"></div>
+                                                <label>{{vm.vari[0].DATE_SUBMITTED_TO_CUSTOMER}}</label>
+                                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                                ng-model="vm.domain.currentSelectedRecord.editDateSubCustWoReverseValue"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].DATE_SUBMITTED_TO_CUSTOMER, 'Allow_Edit_of_these_fields', vm)" ></div>
                                             </div>
                                         </div>
                                         <div class="row equal-margin">
                                             <div class="col-sm-12 text-right">
-                                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].PROJECT_CONTRACT}}</label>
-                                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editProjContWoReverseValue"></div>
+                                                <label>{{vm.vari[0].PROJECT_CONTRACT}}</label>
+                                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                                ng-model="vm.domain.currentSelectedRecord.editProjContWoReverseValue"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].PROJECT_CONTRACT, 'Allow_Edit_of_these_fields', vm)" ></div>
                                             </div>
                                         </div>
                                     </fieldset>
@@ -233,32 +295,42 @@
                                     <legend class="scheduler-border">{{vm.vari[0].DISCREPANCY_TAB}}</legend>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].CATEGORY_CODE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editCatOnDiscrepTabValue"></div>
+                                            <label>{{vm.vari[0].CATEGORY_CODE}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editCatOnDiscrepTabValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].CATEGORY_CODE, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].PROCESS_CODE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editProcessOnDiscrepTabValue"></div>
+                                            <label>{{vm.vari[0].PROCESS_CODE}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editProcessOnDiscrepTabValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].PROCESS_CODE, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].DEFECT_LOCATION}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editDefLocOnDiscrepTabValue"></div>
+                                            <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editDefLocOnDiscrepTabValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].DEFECT_LOCATION, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].DISCREPANCY_DESCRIPTION}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editDiscDescOnDiscrepTabValue"></div>
+                                            <label>{{vm.vari[0].DISCREPANCY_DESCRIPTION}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editDiscDescOnDiscrepTabValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].DISCREPANCY_DESCRIPTION, 'Allow_Edit_of_these_fields', vm)"></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].POP_UP}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editPopupWoReverseDiscValue"></div>
+                                            <label>{{vm.vari[0].POP_UP}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editPopupWoReverseDiscValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].POP_UP, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                 </fieldset>
@@ -268,38 +340,50 @@
                                     <legend class="scheduler-border">{{vm.vari[0].CAUSE_CORRECTIVE_ACTION_TAB}}</legend>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].CAUSE_CODE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editCauseOnCauseTabValue"></div>
+                                            <label>{{vm.vari[0].CAUSE_CODE}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editCauseOnCauseTabValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].CAUSE_CODE, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].CAUSE_DESCRIPTION}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editCauseDescOnCauseTabValue"></div>
+                                            <label>{{vm.vari[0].CAUSE_DESCRIPTION}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editCauseDescOnCauseTabValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].CAUSE_DESCRIPTION, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].CORRECTIVE_ACTION_CODE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editCaOnCauseTabValue"></div>
+                                            <label>{{vm.vari[0].CORRECTIVE_ACTION_CODE}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editCaOnCauseTabValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].CORRECTIVE_ACTION_CODE, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].CORRECTIVE_ACTION_DESCRIPTION}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editCaDescOnCauseTabValue"></div>
+                                            <label>{{vm.vari[0].CORRECTIVE_ACTION_DESCRIPTION}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editCaDescOnCauseTabValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].CORRECTIVE_ACTION_DESCRIPTION, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].POP_UP}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editPopupWoReverseWcaValue"></div>
+                                            <label>{{vm.vari[0].POP_UP}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editPopupWoReverseWcaValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].POP_UP, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].PREVENTATIVE_ACTION_DESCRIPTION}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editPrevDescOnCauseTabValue"></div>
+                                            <label>{{vm.vari[0].PREVENTATIVE_ACTION_DESCRIPTION}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editPrevDescOnCauseTabValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].PREVENTATIVE_ACTION_DESCRIPTION, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                 </fieldset>
@@ -309,38 +393,50 @@
                                     <legend class="scheduler-border">{{vm.vari[0].FOLLOW_UP_TAB}}</legend>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].FOLLOW_UP_COMMENTS}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editFlwCommOnFlwTabValue"></div>
+                                            <label>{{vm.vari[0].FOLLOW_UP_COMMENTS}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editFlwCommOnFlwTabValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].FOLLOW_UP_COMMENTS, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].DATE_ACTION_DUE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editDateActDueOnFlwTabValue"></div>
+                                            <label>{{vm.vari[0].DATE_ACTION_DUE}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editDateActDueOnFlwTabValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_ACTION_DUE, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].DATE_EFFECTIVE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editDateEffOnFlwTabValue"></div>
+                                            <label>{{vm.vari[0].DATE_EFFECTIVE}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editDateEffOnFlwTabValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_EFFECTIVE, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].QUANTITY_EFFECTIVE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editQtyEffOnFlwTabValue"></div>
+                                            <label>{{vm.vari[0].QUANTITY_EFFECTIVE}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editQtyEffOnFlwTabValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].QUANTITY_EFFECTIVE, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].UNIT_EFFECTIVE}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editUnitEffOnFlwTabValue"></div>
+                                            <label>{{vm.vari[0].UNIT_EFFECTIVE}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editUnitEffOnFlwTabValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].UNIT_EFFECTIVE, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row equal-margin">
                                         <div class="col-sm-12 text-right">
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Edit_of_these_fields', vm)" >{{vm.vari[0].POP_UP}}</label>
-                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.editPopupWoReverseFlwValue"></div>
+                                            <label>{{vm.vari[0].POP_UP}}</label>
+                                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                                            ng-model="vm.domain.currentSelectedRecord.editPopupWoReverseFlwValue"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].POP_UP, 'Allow_Edit_of_these_fields', vm)" ></div>
                                         </div>
                                     </div>
                                 </fieldset>

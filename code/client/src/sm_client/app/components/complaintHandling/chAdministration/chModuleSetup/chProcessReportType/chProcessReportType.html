@@ -1,16 +1,18 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-sm-2 text-right">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Report_Setup_Type', vm)" >{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
+            <label>{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.chRptType" readonly name="none" autocomplete="off">
+            <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.chRptType" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', vm)" >
         </div>
         <div class="col-sm-2 text-right">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
         </div>
         <div class="col-sm-1">
-            <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off">
+            <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" >
         </div>
         <div class="col-sm-5">
             <div class="pull-right">

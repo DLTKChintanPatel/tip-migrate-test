@@ -26,8 +26,9 @@
     </div>
     <div class="row">
         <div class="col-md-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Parent_Document_CB', vm)" >{{vm.vari[0].PARENT_DOCUMENT}}</label>
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.relationIsScreenReadOnly" ng-change="vm.dataUpdated()" ng-model="vm.domain.dmData.dmRecord.parentDocument"/>
+            <label>{{vm.vari[0].PARENT_DOCUMENT}}</label>
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.relationIsScreenReadOnly" ng-change="vm.dataUpdated()"
+            ng-model="vm.domain.dmData.dmRecord.parentDocument" ng-focus="vm.helpModaListener(vm.vari[0].PARENT_DOCUMENT, 'Parent_Document_CB', vm)" />
         </div>
     </div>
     <div class="row">

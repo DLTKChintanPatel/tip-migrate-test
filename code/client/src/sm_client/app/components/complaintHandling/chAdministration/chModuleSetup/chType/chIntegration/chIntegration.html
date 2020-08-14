@@ -5,8 +5,10 @@
                 <legend class="scheduler-border">{{vm.vari[0].GENERAL}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Record_View_from_Portal', vm)" >{{vm.vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.allowPortalViewWoCauseValue"></div>
+                        <label>{{vm.vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.allowPortalViewWoCauseValue"
+                        ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE, 'Allow_Record_View_from_Portal', vm)" ></div>
                     </div>
                 </div>
             </fieldset>
@@ -19,20 +21,26 @@
                 <legend class="scheduler-border">{{vm.vari[0].CORRECTIVE_ACTION}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Generation_of_Linked_CAs', vm)" >{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.usingCaTraceValue"></div>
+                        <label>{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}"
+                        ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.usingCaTraceValue"
+                        ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_GENERATION_OF_LINKED_CORRECTIVE_ACTIONS, 'Allow_Generation_of_Linked_CAs', vm)" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Require_Linked_CA_Closure', vm)" >{{vm.vari[0].REQUIRE_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pventClsWOpnCaValue"></div>
+                        <label>{{vm.vari[0].REQUIRE_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}"
+                        ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pventClsWOpnCaValue"
+                        ng-focus="vm.helpModaListener(vm.vari[0].REQUIRE_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED, 'Require_Linked_CA_Closure', vm)" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_CH_Type', vm)" >{{vm.vari[0].USE_CH_TYPE_TO_CA_TYPE_RELATION}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useTypeToCaTypeRelValue"></div>
+                        <label>{{vm.vari[0].USE_CH_TYPE_TO_CA_TYPE_RELATION}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.userData.masterBusinessUnit == vm.domain.currentSelectedRecord.businessUnit'}}"
+                        ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useTypeToCaTypeRelValue"
+                        ng-focus="vm.helpModaListener(vm.vari[0].USE_CH_TYPE_TO_CA_TYPE_RELATION, 'Use_CH_Type', vm)" ></div>
                     </div>
                 </div>
             </fieldset>
@@ -45,28 +53,36 @@
                 <legend class="scheduler-border">{{vm.vari[0].NONCONFORMANCE}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Generation_of_Linked_NCs', vm)" >{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_NONCONFORMANCES}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.usingNcTraceValue"></div>
+                        <label>{{vm.vari[0].ALLOW_GENERATION_OF_LINKED_NONCONFORMANCES}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.usingNcTraceValue"
+                        ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_GENERATION_OF_LINKED_NONCONFORMANCES, 'Allow_Generation_of_Linked_NCs', vm)" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Require_Linked_NC_Closure', vm)" >{{vm.vari[0].REQUIRE_LINKED_NC_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pventClsWOpnNcValue"></div>
+                        <label>{{vm.vari[0].REQUIRE_LINKED_NC_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.pventClsWOpnNcValue"
+                        ng-focus="vm.helpModaListener(vm.vari[0].REQUIRE_LINKED_NC_TO_BE_CLOSED_BEFORE_COMPLAINT_CAN_BE_CLOSED, 'Require_Linked_NC_Closure', vm)" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Require_Nonconformance_if', vm)" >{{vm.vari[0].REQUIRE_NONCONFORMANCE_IF_VALID_COMPLAINT}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.reqNcIfValidValue"></div>
+                        <label>{{vm.vari[0].REQUIRE_NONCONFORMANCE_IF_VALID_COMPLAINT}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.reqNcIfValidValue"
+                        ng-focus="vm.helpModaListener(vm.vari[0].REQUIRE_NONCONFORMANCE_IF_VALID_COMPLAINT, 'Require_Nonconformance_if', vm)" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-9 text-right">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'NC_Type', vm)" >{{vm.vari[0].NC_TYPE_IF_NC_IS_REQUIRED}}</label>
+                        <label>{{vm.vari[0].NC_TYPE_IF_NC_IS_REQUIRED}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <select ng-model="vm.domain.currentSelectedRecord.ncType" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-options="item for item in vm.domain.ncTypes"></select>
+                        <select ng-model="vm.domain.currentSelectedRecord.ncType" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
+                        ng-options="item for item in vm.domain.ncTypes"
+                        ng-focus="vm.helpModaListener(vm.vari[0].NC_TYPE_IF_NC_IS_REQUIRED, 'NC_Type', vm)" ></select>
                     </div>
                 </div>
             </fieldset>
