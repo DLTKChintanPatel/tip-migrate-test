@@ -1,4 +1,4 @@
-// LINT_TAG 3BDA675DA3D6C009F7D4FE127177D24E388343B44291739D36D5E48B828F359B
+// LINT_TAG BF34EBEE0F83037EE58F3874F2A713338D4FA5E69442A2271661A9A199B76176
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1697,6 +1697,12 @@ public class NonconformanceService {
                 default:  // do nothing
                     break;
             }
+        }
+
+        validation = ValidationType.fromString(aType.getOwnerValidate());
+        resultPair = validationService.validateLoginidBum(aNonconformance.getOwner(), aNonconformance.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("owner", validation.getText());
         }
 
         String tempMessage = "";
