@@ -7,7 +7,7 @@
                    <div class="col-sm-5">
                     <div class="row equal-margin">
                         <div class="col-sm-8 text-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skip_obvious_out_of_range', vm)" >{{vm.vari[0].SKIP_OBVIOUS_OUT_OF_RANGE}}</label>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SKIP_OBVIOUS_OUT_OF_RANGE, 'Skip_obvious_out_of_range', vm)" >{{vm.vari[0].SKIP_OBVIOUS_OUT_OF_RANGE}}</label>
                         </div>
                         <div class="col-sm-4">
                             <div dx-check-box="{bindingOptions: {disabled: '!vm.domain.creatingNewRecord'}}" ng-model="vm.domain.currentSelectedRecord.skipObviousOutValue"></div>
@@ -15,18 +15,18 @@
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-8 text-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'MaxMin_Factor', vm)" >{{vm.vari[0].OUT_OF_RANGE_MAX_MIN_FACTOR}}</label>
+                            <label >{{vm.vari[0].OUT_OF_RANGE_MAX_MIN_FACTOR}}</label>
                         </div>
                         <div class="col-sm-4">
-                            <input type="text" validate-number class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.maxMinFactor" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
+                            <input type="text" validate-number class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.maxMinFactor" max="9999999999" onkeypress="if(this.value.length == 10) return false;" ng-focus="vm.helpModaListener(vm.vari[0].OUT_OF_RANGE_MAX_MIN_FACTOR, 'MaxMin_Factor', vm)">
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-8 text-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Default_Num_of_Subgroups', vm)" >{{vm.vari[0].NUMBER_OF_SUBGROUPS_TO_CHART}}</label>
+                            <label >{{vm.vari[0].NUMBER_OF_SUBGROUPS_TO_CHART}}</label>
                         </div>
                         <div class="col-sm-4">
-                            <input type="text" validate-number class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.defaultSubgroups" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
+                            <input type="text" validate-number class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.defaultSubgroups" max="9999999999" onkeypress="if(this.value.length == 10) return false;" ng-focus="vm.helpModaListener(vm.vari[0].NUMBER_OF_SUBGROUPS_TO_CHART, 'Default_Num_of_Subgroups', vm)">
                         </div>
                     </div>
                    </div>
@@ -35,18 +35,18 @@
                         <legend class="scheduler-border">{{vm.vari[0].FLOW_RESULTS_FROM_MODULES}}</legend>
                         <div class="row equal-margin">
                             <div class="col-sm-8 text-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Flow_Results_from_Modules', vm)" >{{vm.vari[0].REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED}}</label>
+                                <label >{{vm.vari[0].REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromri" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
+                                <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromri" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline" ng-focus="vm.helpModaListener(vm.vari[0].REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED, 'Flow_Results_from_Modules', vm)"></select>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-8 text-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Flow_Results_from_Modules', vm)" >{{vm.vari[0].REMOVE_FROM_IP_RESULTS_IF_FLOWED_IS_DELETED}}</label>
+                                <label >{{vm.vari[0].REMOVE_FROM_IP_RESULTS_IF_FLOWED_IS_DELETED}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromip" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
+                                <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromip" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline" ng-focus="vm.helpModaListener(vm.vari[0].REMOVE_FROM_IP_RESULTS_IF_FLOWED_IS_DELETED, 'Flow_Results_from_Modules', vm)"></select>
                             </div>
                         </div>
                     </fieldset>
@@ -60,26 +60,26 @@
                             <div class="col-sm-5">
                                 <div class="row equal-margin">
                                     <div class="col-sm-12">
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].O_TO_TURN_VALIDATIONS}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].O_TO_TURN_VALIDATIONS, 'Validation', vm)" >{{vm.vari[0].O_TO_TURN_VALIDATIONS}}</label>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].L_TO_TURN_LOOKUPS_ON, 'Validation', vm)" >{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].V_TO_TURN_VALIDATIONS_ON, 'Validation', vm)" >{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].N_TO_TURN_VALIDATIONS_ON, 'Validation', vm)" >{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON}}</label>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Validation', vm)" >{{vm.vari[0].THAT_ALLOW_NULL_VALUES}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].THAT_ALLOW_NULL_VALUES, 'Validation', vm)" >{{vm.vari[0].THAT_ALLOW_NULL_VALUES}}</label>
                                     </div>
                                 </div>
                             </div>
                             <div class="col-sm-7">
                                 <div class="row equal-margin">
                                     <div class="col-sm-8 text-right">
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Machine_Code', vm)" >{{vm.vari[0].MACHINE_CODE}}</label>
+                                        <label ng-focus="vm.helpModaListener(vm.vari[0].MACHINE_CODE, 'Machine_Code', vm)" >{{vm.vari[0].MACHINE_CODE}}</label>
                                     </div>
                                     <div class="col-sm-4">
                                         <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.machValidate" ng-options="x for x in ['O', 'L', 'V', 'N']" style="width:auto; display:inline"></select>

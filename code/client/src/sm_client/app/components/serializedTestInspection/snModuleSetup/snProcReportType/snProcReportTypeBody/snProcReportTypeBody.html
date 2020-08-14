@@ -1,7 +1,7 @@
 <div id="body" class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">   
         <div class="col-md-2 col-sm-2">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Footer', vm)" >{{ vm.vari[0].SHOW_FOOTER}}</label><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.addPageFooter" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()">
+            <label >{{ vm.vari[0].SHOW_FOOTER}}</label><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.addPageFooter" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_FOOTER, 'Show_Footer', vm)">
         </div>
         <div class="col-md-9 col-sm-9">
             <div id="footerTextContainer" dx-html-editor="vm.getEditorConfig()"></div>

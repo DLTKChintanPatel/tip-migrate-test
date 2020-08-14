@@ -73,41 +73,41 @@
             <div class="row ">
                 <div class="col-md-4 col-sm-6 col-xs-12">
                     <div>
-                        <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Scale_Factors', vm)" >{{vm.vari[0].SCALE_FACTOR}}</label>
+                        <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-focus="vm.helpModaListener(vm.vari[0].SCALE_FACTOR, 'Scale_Factors', vm)" >{{vm.vari[0].SCALE_FACTOR}}</label>
                         <hr class="sqm-hr">
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].SR_CATEGORY}}">
-                            <label class="wrap-lablel" style="width:95px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'SR_Category', vm)" >{{vm.vari[0].SR_CATEGORY}}</label>
-                            <input type="text"  id="generalSrCategory" class="form-control uppercase" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.srCategory" ng-change="vm.updateField()" name="generalSrCategory" autocomplete="off">
+                            <label class="wrap-lablel" style="width:95px" >{{vm.vari[0].SR_CATEGORY}}</label>
+                            <input type="text"  id="generalSrCategory" class="form-control uppercase" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.srCategory" ng-change="vm.updateField()" name="generalSrCategory" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SR_CATEGORY, 'SR_Category', vm)">
                         </div>
                         <div class="row ">
                         <div class="col-xs-12">
                         <div ng-attr-title="{{vm.vari[0].DESCRIPTION}}">
                             <span>
-                            <label class="wrap-lablel" style="width:95px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
+                            <label class="wrap-lablel" style="width:95px" >{{vm.vari[0].DESCRIPTION}}</label>
                             <label ng-click="vm.openZoomMemoForm(vm.descElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                            <textarea id="" class="form-control" cols="30" rows="5" ng-model="vm.ta.srCategoryDescription" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></textarea>
+                            <textarea id="" class="form-control" cols="30" rows="5" ng-model="vm.ta.srCategoryDescription" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)"></textarea>
                         </div>
                         </div>
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_Active_Cal_Months', vm)" >{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>
-                            <select ng-options="key as value for (key, value) in vm.activeOrCalendarMonths" class="form-control" ng-model="vm.calcActiveOrCal" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                            <label >{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>
+                            <select ng-options="key as value for (key, value) in vm.activeOrCalendarMonths" class="form-control" ng-model="vm.calcActiveOrCal" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS, 'Use_Active_Cal_Months', vm)"></select>
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].RATINGS_UTILIZE_WORK_DAY_CALENDAR}}">
                             <label>NOTE:{{vm.vari[0].RATINGS_UTILIZE_WORK_DAY_CALENDAR}}</label>
                         </div>
                         <div class="equal-margin">
-                            <label ng-attr-title="{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Consider_a_supplier_dormant', vm)" >{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}</label>
-                            <input type="text" validate-number class="form-control" ng-model="vm.dormantInactiveMonths" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                            <label ng-attr-title="{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}" >{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}</label>
+                            <input type="text" validate-number class="form-control" ng-model="vm.dormantInactiveMonths" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A, 'Consider_a_supplier_dormant', vm)">
                         </div>
                     </div>
                     <div>
-                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:95px" ng-attr-title="{{vm.vari[0].REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label>
+                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:95px" ng-attr-title="{{vm.vari[0].REVISION}}" >{{vm.vari[0].REVISION}}</label>
                         <hr class="sqm-hr">
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].VERSION}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].VERSION}}</label>
-                            <input type="text" class="form-control" ng-readonly="true" ng-disabled="true" ng-model="vm.srCategoryRevision" ng-change="vm.updateField()" name="none" autocomplete="off">
+                            <input type="text" class="form-control" ng-readonly="true" ng-disabled="true" ng-model="vm.srCategoryRevision" ng-change="vm.updateField()" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)">
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].REVISION_BY}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].REVISION_BY}}</label>
@@ -119,8 +119,8 @@
                             </div>
                         </div>
                         <div class="equal-margin">
-                            <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}" class="wrap-lablel" style="width:95px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
-                            <input type="text" class="form-control" ng-readonly="true" ng-disabled="true" ng-model="vm.srCategoryDateRevised" ng-change="vm.updateField()" name="none" autocomplete="off">
+                            <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}" class="wrap-lablel" style="width:95px" >{{vm.vari[0].DATE_REVISED}}</label>
+                            <input type="text" class="form-control" ng-readonly="true" ng-disabled="true" ng-model="vm.srCategoryDateRevised" ng-change="vm.updateField()" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)">
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].INTERNAL_CONTACT}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].INTERNAL_CONTACT}}</label>
@@ -149,55 +149,55 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:112px" ng-attr-title="{{vm.vari[0].BID_CALCULATOR}}">{{vm.vari[0].BID_CALCULATOR}}</label>
                     <hr class="sqm-hr">
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_certif_value_from', vm)" >{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}</label>
-                        <select ng-options="key as value for (key, value) in vm.certValue" class="form-control" ng-model="vm.srCertFromSmPn" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                        <label ng-attr-title="{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}" >{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}</label>
+                        <select ng-options="key as value for (key, value) in vm.certValue" class="form-control" ng-model="vm.srCertFromSmPn" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH, 'Use_certif_value_from', vm)"></select>
                     </div>
                     <div class="row">
                         <div class="col-sm-9">
                             <label class="sr-cat-header-fontsize wrap-lablel" style="width:150px" ng-attr-title="{{vm.vari[0].CREDIT_CERTIFICATION}}">{{vm.vari[0].CREDIT_CERTIFICATION}}</label>
                             <hr class="sqm-hr">
                             <div class="">
-                                <label class="wrap-lablel" style="width:100px" ng-attr-title="{{vm.vari[0].DOLLAR_AMOUNT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Credit_Dollar', vm)" >{{vm.vari[0].DOLLAR_AMOUNT}}</label>
-                                <input type="text" validate-number class="form-control" ng-model="vm.certCreditAmount" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                <label class="wrap-lablel" style="width:100px" ng-attr-title="{{vm.vari[0].DOLLAR_AMOUNT}}" >{{vm.vari[0].DOLLAR_AMOUNT}}</label>
+                                <input type="text" validate-number class="form-control" ng-model="vm.certCreditAmount" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].DOLLAR_AMOUNT, 'Credit_Dollar', vm)">
                             </div>
                             <div >
-                                <label class="wrap-lablel" style="width:95px" ng-attr-title="{{vm.vari[0].PERCENTAGE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Credit_Percentage', vm)" >{{vm.vari[0].PERCENTAGE}}</label>
-                                <input type="text" validate-number class="form-control" ng-model="vm.certCreditPercnt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                <label class="wrap-lablel" style="width:95px" ng-attr-title="{{vm.vari[0].PERCENTAGE}}" >{{vm.vari[0].PERCENTAGE}}</label>
+                                <input type="text" validate-number class="form-control" ng-model="vm.certCreditPercnt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].PERCENTAGE, 'Credit_Percentage', vm)">
                             </div>
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-9">
-                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].USE_RATING_OF}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_Rating_Of', vm)" >{{vm.vari[0].USE_RATING_OF}}</label>
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].USE_RATING_OF}}" >{{vm.vari[0].USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
-                            <select ng-options="key as value for (key, value) in vm.ratingOptions" class="form-control" ng-model="vm.bidcalcUseRate" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                            <select ng-options="key as value for (key, value) in vm.ratingOptions" class="form-control" ng-model="vm.bidcalcUseRate" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].USE_RATING_OF, 'Use_Rating_Of', vm)"></select>
                         </div>
                     </div>
                     <!--<div class="row equal-margin">
                         <div class="col-sm-9">
-                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'If_No_Activity_Receipts', vm)" >{{vm.vari[0].IF_NO_ACTIVITY_IN_PERIOD}}</label>
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-focus="vm.helpModaListener(vm.vari[0].IF_NO_ACTIVITY_IN_PERIOD, 'If_No_Activity_Receipts', vm)" >{{vm.vari[0].IF_NO_ACTIVITY_IN_PERIOD}}</label>
                             <hr class="sqm-hr">
                             <div class="equal-margin">
-                                <label ng-attr-title="{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'If_No_Activity_Receipts', vm)" >{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
-                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoActiv"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.onCarryOverPrevMonthNoActivity()">
+                                <label ng-attr-title="{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}" >{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
+                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoActiv"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.onCarryOverPrevMonthNoActivity()" ng-focus="vm.helpModaListener(vm.vari[0].CARRY_OVER_PREVIOUS_MONTH, 'If_No_Activity_Receipts', vm)">
                             </div>
                             <div class="equal-margin">
-                                <label ng-attr-title="{{vm.vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'If_No_Activity_Receipts', vm)" >{{vm.vari[0].RATING_APPLIED}}</label>
-                                <input type="text" validate-number class="form-control" ng-readonly="vm.carryoverForNoActiv != 'F'" ng-model="vm.valueForNoActiv" ng-change="vm.updateField()">
+                                <label ng-attr-title="{{vm.vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px" >{{vm.vari[0].RATING_APPLIED}}</label>
+                                <input type="text" validate-number class="form-control" ng-readonly="vm.carryoverForNoActiv != 'F'" ng-model="vm.valueForNoActiv" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].RATING_APPLIED, 'If_No_Activity_Receipts', vm)">
                             </div>
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-9">
-                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].IF_NO_ACTIVITY_IN_PERIOD}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'If_No_Activity_Receipts', vm)" >{{vm.vari[0].IF_NO_RECEIPTS_IN_PERIOD}}</label>
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].IF_NO_ACTIVITY_IN_PERIOD}}" ng-focus="vm.helpModaListener(vm.vari[0].IF_NO_RECEIPTS_IN_PERIOD, 'If_No_Activity_Receipts', vm)" >{{vm.vari[0].IF_NO_RECEIPTS_IN_PERIOD}}</label>
                             <hr class="sqm-hr">
                             <div class="equal-margin">
-                                <label ng-attr-title="{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'If_No_Activity_Receipts', vm)" >{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
-                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoRecpt"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.onCarryOverPrevMonthNoReceipt()">
+                                <label ng-attr-title="{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}" >{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
+                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoRecpt"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.onCarryOverPrevMonthNoReceipt()" ng-focus="vm.helpModaListener(vm.vari[0].CARRY_OVER_PREVIOUS_MONTH, 'If_No_Activity_Receipts', vm)">
                             </div>
                             <div class="equal-margin">
-                                <label ng-attr-title="{{vm.vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'If_No_Activity_Receipts', vm)" >{{vm.vari[0].RATING_APPLIED}}</label>
-                                <input type="text" validate-number class="form-control" ng-readonly="vm.carryoverForNoRecpt != 'F'" ng-model="vm.valueForNoRecpt" ng-change="vm.updateField()">
+                                <label ng-attr-title="{{vm.vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px" >{{vm.vari[0].RATING_APPLIED}}</label>
+                                <input type="text" validate-number class="form-control" ng-readonly="vm.carryoverForNoRecpt != 'F'" ng-model="vm.valueForNoRecpt" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].RATING_APPLIED, 'If_No_Activity_Receipts', vm)">
                             </div>
                         </div>
                     </div>-->
@@ -205,7 +205,7 @@
 
                 <div class="col-md-4 col-sm-6 col-xs-12">
                     
-                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:175px" ng-attr-title="{{vm.vari[0].SKIP_LOT_MANAGEMENT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skip_Lot_Management_GB', vm)" >{{vm.vari[0].SKIP_LOT_MANAGEMENT}}</label>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:175px" ng-attr-title="{{vm.vari[0].SKIP_LOT_MANAGEMENT}}" ng-focus="vm.helpModaListener(vm.vari[0].SKIP_LOT_MANAGEMENT, 'Skip_Lot_Management_GB', vm)" >{{vm.vari[0].SKIP_LOT_MANAGEMENT}}</label>
                     <hr class="sqm-hr">
                     <div>
                         <div >
@@ -237,19 +237,19 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-9">
-                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:117px" ng-attr-title="{{vm.vari[0].SKIP_PARAMETERS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'SKIP_PARAMETERS', vm)" >{{vm.vari[0].SKIP_PARAMETERS}}</label>
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:117px" ng-attr-title="{{vm.vari[0].SKIP_PARAMETERS}}" ng-focus="vm.helpModaListener(vm.vari[0].SKIP_PARAMETERS, 'SKIP_PARAMETERS', vm)" >{{vm.vari[0].SKIP_PARAMETERS}}</label>
                             <hr class="sqm-hr">
                             <div>   
-                                <label ng-attr-title="{{vm.vari[0].SKIP_LOTS}}" class="wrap-lablel" style="width:117px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skip_Lots', vm)" >{{vm.vari[0].SKIP_LOTS}}</label>
-                                <input type="text" validate-number class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.skipFrequency" ng-click="alert(vm.skipLotUseRating)" ng-change="vm.updateField()">
+                                <label ng-attr-title="{{vm.vari[0].SKIP_LOTS}}" class="wrap-lablel" style="width:117px" >{{vm.vari[0].SKIP_LOTS}}</label>
+                                <input type="text" validate-number class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.skipFrequency" ng-click="alert(vm.skipLotUseRating)" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].SKIP_LOTS, 'Skip_Lots', vm)">
                             </div>
                             <div class="equal-margin">
-                                <label ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}" class="wrap-lablel" style="width:190px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Qualifying_Lots_Rqstd', vm)" >{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
-                                <input type="text" validate-number  class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.qualLotsReq" ng-change="vm.updateField()">
+                                <label ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}" class="wrap-lablel" style="width:190px" >{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
+                                <input type="text" validate-number  class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.qualLotsReq" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd', vm)">
                             </div>
                             <div >
-                                <label ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}" class="wrap-lablel" style="width:170px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Override_Num_Days', vm)" >{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
-                                <input type="text" validate-number  class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.overrideDays" ng-change="vm.updateField()">
+                                <label ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}" class="wrap-lablel" style="width:170px" >{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
+                                <input type="text" validate-number  class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.overrideDays" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days', vm)">
                             </div>
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}" >{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}</label>
@@ -278,33 +278,33 @@
                         <hr class="sqm-hr">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}" class="wrap-lablel" style="width:405px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Points_Subtracted_for_CAs_Gen', vm)" >{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.caPoints" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}" class="wrap-lablel" style="width:405px" >{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}</label>
+                        <input type="text" validate-number class="form-control" ng-model="vm.caPoints" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED, 'Points_Subtracted_for_CAs_Gen', vm)">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}" class="wrap-lablel" style="width:465px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Points_Subtracted_for_Late_Response', vm)" >{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}</label>
-                        <input type="text" validate-number  class="form-control" ng-model="vm.caLatePoints" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}" class="wrap-lablel" style="width:465px" >{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}</label>
+                        <input type="text" validate-number  class="form-control" ng-model="vm.caLatePoints" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION, 'Points_Subtracted_for_Late_Response', vm)">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}" class="wrap-lablel" style="width:440px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Points_Subtracted_for_Late_Action', vm)" >{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.caLateFlwPnts" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}" class="wrap-lablel" style="width:440px" >{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}</label>
+                        <input type="text" validate-number class="form-control" ng-model="vm.caLateFlwPnts" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION, 'Points_Subtracted_for_Late_Action', vm)">
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}" class="wrap-lablel" style="width:517px">{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}</label>
                         <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.includeLateTasks" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].CA_STATUS_RATE}}" class="wrap-lablel" style="width:440px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Base_rating_CA_Status', vm)" >{{vm.vari[0].CA_STATUS_RATE}}</label>
-						<select ng-options="key as value for (key, value) in vm.caStatusRates" class="form-control" ng-model="vm.caStatusRate" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                        <label ng-attr-title="{{vm.vari[0].CA_STATUS_RATE}}" class="wrap-lablel" style="width:440px" >{{vm.vari[0].CA_STATUS_RATE}}</label>
+						<select ng-options="key as value for (key, value) in vm.caStatusRates" class="form-control" ng-model="vm.caStatusRate" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].CA_STATUS_RATE, 'Base_rating_CA_Status', vm)"></select>
                         <!-- <input type="text" class="form-control" ng-model="vm.caStatusRate" ng-readonly="" ng-change="vm.updateField()" name="none" autocomplete="off"> -->
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}" class="wrap-lablel" style="width:517px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_Cause_Code_from_CCA', vm)" >{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}</label>
-                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useCaCcaCode" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly ">
+                        <label ng-attr-title="{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}" class="wrap-lablel" style="width:517px" >{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}</label>
+                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useCaCcaCode" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly " ng-focus="vm.helpModaListener(vm.vari[0].USE_CAUSE_CODE_FOR_COUNT, 'Use_Cause_Code_from_CCA', vm)">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].TREAT_NEG_TRUE_CA_RATING}}" class="wrap-lablel" style="width:517px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Treat_negative_True_CA_Rating', vm)" >{{vm.vari[0].TREAT_NEG_TRUE_CA_RATING}}</label>
-                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.ncAllowNegative" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly">
+                        <label ng-attr-title="{{vm.vari[0].TREAT_NEG_TRUE_CA_RATING}}" class="wrap-lablel" style="width:517px" >{{vm.vari[0].TREAT_NEG_TRUE_CA_RATING}}</label>
+                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.ncAllowNegative" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly" ng-focus="vm.helpModaListener(vm.vari[0].TREAT_NEG_TRUE_CA_RATING, 'Treat_negative_True_CA_Rating', vm)">
                     </div>
                 </div>
             </div>
@@ -325,26 +325,26 @@
                     <div class="col-sm-12 col-md-12">
                         <div class="col-sm-5 col-md-5">
                             <div class="equal-margin">
-                                <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Scale_Factors', vm)" >{{vm.vari[0].SCALE_FACTOR}}</label> 
+                                <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-focus="vm.helpModaListener(vm.vari[0].SCALE_FACTOR, 'Scale_Factors', vm)" >{{vm.vari[0].SCALE_FACTOR}}</label> 
                                 <hr class="sqm-hr">
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
-                                    <label ng-attr-title="{{vm.vari[0].RATE_METHOD}}" class="wrap-lablel" style="width:105px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Rate_Method', vm)" >{{vm.vari[0].RATE_METHOD}}</label>
-                                    <select  ng-options="key as value for (key, value) in vm.RateMethod" class="form-control" ng-model="vm.winOrScaleDel" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                                    <label ng-attr-title="{{vm.vari[0].RATE_METHOD}}" class="wrap-lablel" style="width:105px" >{{vm.vari[0].RATE_METHOD}}</label>
+                                    <select  ng-options="key as value for (key, value) in vm.RateMethod" class="form-control" ng-model="vm.winOrScaleDel" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].RATE_METHOD, 'Rate_Method', vm)"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
-                                    <label ng-attr-title="{{vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}" class="wrap-lablel" style="width:250px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Exclude_Receivers_with', vm)" >{{vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}</label>
-                                    <input type="text" class="form-control uppercase" ng-model="vm.recPurchaseTypes" ng-attr-title="{{vm.vari[0].ENTER_PURCHASE_SEP_SEMI_S_O}}" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
+                                    <label ng-attr-title="{{vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}" class="wrap-lablel" style="width:250px" >{{vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}</label>
+                                    <input type="text" class="form-control uppercase" ng-model="vm.recPurchaseTypes" ng-attr-title="{{vm.vari[0].ENTER_PURCHASE_SEP_SEMI_S_O}}" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER, 'Exclude_Receivers_with', vm)">
                                 </div>
                             </div>
                             <div class="equal-margin">
-                                <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.qualUsesDateRec" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
-                                <label ng-attr-title="{{vm.vari[0].QUAL_USES_DATE_REC}}" class="wrap-lablel" style="width:517px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Base_Quality_ratings', vm)" >{{vm.vari[0].QUAL_USES_DATE_REC}}</label>
+                                <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.qualUsesDateRec" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].QUAL_USES_DATE_REC, 'Base_Quality_ratings', vm)">
+                                <label ng-attr-title="{{vm.vari[0].QUAL_USES_DATE_REC}}" class="wrap-lablel" style="width:517px" >{{vm.vari[0].QUAL_USES_DATE_REC}}</label>
                             </div>
                             <div class="equal-margin">
-                                <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useWorkDays" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
-                                <label ng-attr-title="{{vm.vari[0].USE_WORK_DAYS_FOR_CALCULATION}}" class="wrap-lablel" style="width:517px" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_Work_Days_for_Calculations', vm)" >{{vm.vari[0].USE_WORK_DAYS_FOR_CALCULATION}}</label>
+                                <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useWorkDays" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].USE_WORK_DAYS_FOR_CALCULATION, 'Use_Work_Days_for_Calculations', vm)">
+                                <label ng-attr-title="{{vm.vari[0].USE_WORK_DAYS_FOR_CALCULATION}}" class="wrap-lablel" style="width:517px" >{{vm.vari[0].USE_WORK_DAYS_FOR_CALCULATION}}</label>
                             </div>
                             <div class="row">
                                 <div class="col-sm-6 col-md-6">

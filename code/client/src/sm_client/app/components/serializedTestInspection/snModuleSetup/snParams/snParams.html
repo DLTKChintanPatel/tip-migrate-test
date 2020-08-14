@@ -4,22 +4,22 @@
         <div class="col-md-9 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{ vm.vari[0].REVISION}}</label>
+                    <label style="float:right" >{{ vm.vari[0].REVISION}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.snsetupSn" class="form-control" readonly name="none" autocomplete="off">
+                    <input type="text" ng-model="vm.domain.selectedListRow.snsetupSn" class="form-control" readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)">
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{ vm.vari[0].DATE_REVISED}}</label>
+                    <label style="float:right" >{{ vm.vari[0].DATE_REVISED}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.revisionDateString" class="form-control" readonly name="none" autocomplete="off">
+                    <input type="text" ng-model="vm.domain.selectedListRow.revisionDateString" class="form-control" readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <label style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{ vm.vari[0].REVISED_BY}}</label>
+                    <label style="float:right" >{{ vm.vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.revisedBy" class="form-control" readonly name="none" autocomplete="off">
+                    <input type="text" ng-model="vm.domain.selectedListRow.revisedBy" class="form-control" readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)">
                 </div>
             </div>
         </div>

@@ -1,12 +1,12 @@
 <div id="traceableBOMLowerRel" class="white-bk" style="padding:20px">
     <div class="row ">
         <div class="col-md-4">
-            <label class="wrap-lablel text-right" ng-attr-title="{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Traceable_Items_Only', vm)" >
+            <label class="wrap-lablel text-right" ng-attr-title="{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}" >
                 {{vm.vari[0].TRACEABLE_ITEMS_ONLY}}
                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                     ng-disabled="vm.screenIsViewOnly"
                     ng-model="vm.traceableOnly"
-                    ng-click="vm.filterTraceable()"
+                    ng-click="vm.filterTraceable()" ng-focus="vm.helpModaListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', vm)"
                 />  
             </label>
         </div>
@@ -89,7 +89,7 @@
     <div class="margin-btn-rows">
         <div class="row">
             <div class="col-sm-12">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{ vm.vari[0].COMMENTS }}</label>
+                <label >{{ vm.vari[0].COMMENTS }}</label>
                     <div id="llCommentsMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 </div>
             </div>
@@ -99,7 +99,7 @@
                 <attachmentbar class="dropdown" 
                     settings="vm.commentsAttachSettings" 
                     save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)" 
-                    ng-disabled="vm.domain.isScreenReadOnly">
+                    ng-disabled="vm.domain.isScreenReadOnly" ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', vm)">
                 </attachmentbar>
             </div>
         </div>

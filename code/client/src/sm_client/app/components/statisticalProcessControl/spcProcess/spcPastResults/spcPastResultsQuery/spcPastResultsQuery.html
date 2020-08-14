@@ -3,71 +3,71 @@
         <div class="col-sm-8">
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'SPC_Session', vm)" >{{vm.vari[0].SPC_SESSION}}</label>
+                    <label >{{vm.vari[0].SPC_SESSION}}</label>
                 </div>
                 <div class="col-sm-2 input-group add-on has-feedback">
-                    <input type="text" validate-number class="form-control input" step="1" min="1" ng-model="vm.domain.query.sessionSn" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
+                    <input type="text" validate-number class="form-control input" step="1" min="1" ng-model="vm.domain.query.sessionSn" max="9999999999" onkeypress="if(this.value.length == 10) return false;" ng-focus="vm.helpModaListener(vm.vari[0].SPC_SESSION, 'SPC_Session', vm)">
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
+                    <label >{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-sm-9 input-group add-on has-feedback">
-                    <input type="text" class="form-control input" ng-model="vm.domain.query.workOrder" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" class="form-control input" ng-model="vm.domain.query.workOrder" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].WORK_ORDER, 'Work_Order', vm)">
                     <span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Receiver_Number', vm)" >{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                    <label >{{vm.vari[0].RECEIVER_NUMBER}}</label>
                 </div>
                 <div class="col-sm-9 input-group add-on has-feedback">
-                    <input type="text" class="form-control input" ng-model="vm.domain.query.receiverNum" name="none" autocomplete="off">
+                    <input type="text" class="form-control input" ng-model="vm.domain.query.receiverNum" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', vm)">
                     <span ng-click="vm.openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
+                    <label >{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-sm-9 input-group add-on has-feedback">
-                    <input type="text" class="form-control input" ng-model="vm.domain.query.partNumber" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" class="form-control input" ng-model="vm.domain.query.partNumber" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)">
                     <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Revision', vm)" >{{vm.vari[0].PART_REVISION}}</label>
+                    <label >{{vm.vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-sm-4 input-group add-on has-feedback">
-                    <input type="text" class="form-control input" maxlength = "20" ng-model="vm.domain.query.partRevision" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" class="form-control input" maxlength = "20" ng-model="vm.domain.query.partRevision" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_REVISION, 'Part_Revision', vm)">
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Operation_Code', vm)" >{{vm.vari[0].OPERATION_CODE}}</label>
+                    <label >{{vm.vari[0].OPERATION_CODE}}</label>
                 </div>
                 <div class="col-sm-3 input-group add-on has-feedback">
-                    <input type="text" class="form-control input" ng-model="vm.domain.query.operationCode" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" class="form-control input" ng-model="vm.domain.query.operationCode" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', vm)">
                     <span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Machine_Code', vm)" >{{vm.vari[0].MACHINE_CODE}}</label>
+                    <label >{{vm.vari[0].MACHINE_CODE}}</label>
                 </div>
                 <div class="col-sm-3 input-group add-on has-feedback">
-                    <input type="text" class="form-control input" ng-model="vm.domain.query.machine" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" class="form-control input" ng-model="vm.domain.query.machine" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].MACHINE_CODE, 'Machine_Code', vm)">
                     <span ng-click="vm.openMachineCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_of_Session', vm)" >{{vm.vari[0].DATE_OF_SESSION}}</label>
+                    <label >{{vm.vari[0].DATE_OF_SESSION}}</label>
                 </div>
                 <div class="col-sm-4 input-group add-on has-feedback">
-                    <input type="date" class="form-control input" ng-model="vm.domain.query.sessionDate">
+                    <input type="date" class="form-control input" ng-model="vm.domain.query.sessionDate" ng-focus="vm.helpModaListener(vm.vari[0].DATE_OF_SESSION, 'Date_of_Session', vm)">
                 </div>
             </div>
             <div class="row equal-margin">
@@ -81,18 +81,18 @@
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Step_Order_Sub_Step_Order', vm)" >{{vm.vari[0].STEP_ORDER}}</label>
+                    <label >{{vm.vari[0].STEP_ORDER}}</label>
                 </div>
                 <div class="col-sm-3 input-group add-on has-feedback">
-                    <input type="text" validate-number step="1" min="0" class="form-control input" ng-model="vm.domain.query.stepOrder">
+                    <input type="text" validate-number step="1" min="0" class="form-control input" ng-model="vm.domain.query.stepOrder" ng-focus="vm.helpModaListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', vm)">
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Step_Order_Sub_Step_Order', vm)" >{{vm.vari[0].SUB_STEP_ORDER}}</label>
+                    <label >{{vm.vari[0].SUB_STEP_ORDER}}</label>
                 </div>
                 <div class="col-sm-3 input-group add-on has-feedback">
-                    <input type="text" validate-number step="1" min="0" class="form-control input" ng-model="vm.domain.query.stepOrderSub">
+                    <input type="text" validate-number step="1" min="0" class="form-control input" ng-model="vm.domain.query.stepOrderSub" ng-focus="vm.helpModaListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', vm)">
                 </div>
             </div>
         </div>
