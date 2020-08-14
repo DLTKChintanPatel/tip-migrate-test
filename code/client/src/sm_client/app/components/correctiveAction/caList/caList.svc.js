@@ -1,4 +1,4 @@
-// LINT_TAG 361E7959DF6A857BDCEC6DDF981CCCBE8DF9F336CACE4B469E0184CF4F6C0B08
+// LINT_TAG 50726CAE969F0494C9743791FDD3F269DBEBA53365F3085F4F2C968D150B575E
 'use strict';
 
 class caListService {
@@ -639,6 +639,12 @@ class caListService {
                 "dataType":  'string',
                 "caption":   lang.BUSINESS_UNIT
             },
+            {
+                "alignment": 'center',
+                "dataField": 'owner',
+                "dataType":  'string',
+                "caption":   lang.OWNER
+            }
         ];
     }
 
@@ -940,12 +946,6 @@ class caListService {
                 "dataField": 'caTypeClass',
                 "dataType":  'string',
                 "caption":   lang.TYPE_CLASSIFICATION
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'owner',
-                "dataType":  'string',
-                "caption":   lang.OWNER
             }
         ];
     }

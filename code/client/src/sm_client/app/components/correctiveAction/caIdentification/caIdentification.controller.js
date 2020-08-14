@@ -1,4 +1,4 @@
-// LINT_TAG 569D87BCD2E35D5FA138FB635B4EE8E2518A6FB1A7F99D632609389C016DFB3F
+// LINT_TAG DDC95DE86985227D50EB116F017696A85BA2D6FD2DEE127F3CB1E77E7B78ED1B
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1334,7 +1334,6 @@ class CaIdentificationController extends CorrectiveActionController {
                 "bindValue":               "owner",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openOwnerFindForm",
-                "ngBlurEventName":         "lookUpOwner",
                 "maxlength":               8,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -2286,7 +2285,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("releaseNum", this.caType.lockPoFld, this.caType.poNumberValidate, "F");
 
             //Owner validate
-            this.setElementState("owner", this.caType.lockOwner, this.caType.ownerValidate, "F");
+            this.setElementState("owner", this.caType.ownerValidate, this.caType.ownerValidate, "F");
 
             //  Per discussion w/Jim on clarifying the requirements for Site Code:
             //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
@@ -4086,22 +4085,6 @@ class CaIdentificationController extends CorrectiveActionController {
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this);
         }, 0);
-    }
-
-    lookUpOwner() {
-        this.isOwnerValid = true;
-        let params = {
-            "loginId":      this.caRecord.owner || '',
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getLoginIdForValidation( params ).then( result => result.data ).then(data => {
-            if (data.message) {
-                let warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                this.isOwnerValid = false;
-            }
-        });
-        return this.isOwnerValid;
     }
 }
 

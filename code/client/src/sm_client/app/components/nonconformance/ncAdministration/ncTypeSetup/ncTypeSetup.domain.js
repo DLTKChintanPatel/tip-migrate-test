@@ -1,4 +1,4 @@
-// LINT_TAG 449289428D0AFD856D9973E22A5267C619E905905EFAAB70EED7F160AF907F58
+// LINT_TAG CC68FFDD6CCB90C69537D1EB740A4DB9189CA385D953730AD52C3655C6AD9DCE
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -420,6 +420,7 @@ class ncTypeSetupDomain {
             "notiTempltApproved":         'Default NC Escalation Template',
             "notiTempltTaskCompleted":    'Default NC Escalation Template',
             "notiTempltReassigned":       'Default NC Notification Template',
+            "ownerValidate":              "O",
         };
         this.originalNcType = {};
     }
