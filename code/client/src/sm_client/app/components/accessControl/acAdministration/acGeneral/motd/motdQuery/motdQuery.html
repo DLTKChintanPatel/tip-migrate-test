@@ -35,8 +35,9 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].MOTD_READ_EVERY_LOGIN, 'Require_MOTD_to_be', 79)" >{{vm.vari[0].MOTD_READ_EVERY_LOGIN}}</label>
-                <div id="readEveryLogin" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.readEveryLogin"></div>
+                <label>{{vm.vari[0].MOTD_READ_EVERY_LOGIN}}</label>
+                <div id="readEveryLogin" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.readEveryLogin"
+                ng-focus="vm.helpModaListener(vm.vari[0].MOTD_READ_EVERY_LOGIN, 'Require_MOTD_to_be', 79)" ></div>
             </div>
         </div>
     </div>
@@ -49,64 +50,77 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ac" ng-focus="vm.helpModaListener(vm.vari[0].AC_MODULE, 'Modules_MOTD_Applies_to', 80)" >{{vm.vari[0].AC_MODULE}}</label>
-                    <div id="appliesToAc" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToAc"></div>
+                    <label style="width: 30px" for="ac">{{vm.vari[0].AC_MODULE}}</label>
+                    <div id="appliesToAc" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToAc"
+                    ng-focus="vm.helpModaListener(vm.vari[0].AC_MODULE, 'Modules_MOTD_Applies_to', 80)" ></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="am" ng-focus="vm.helpModaListener(vm.vari[0].AM_MODULE, 'Modules_MOTD_Applies_to', 81)" >{{vm.vari[0].AM_MODULE}}</label>
-                    <div id="appliesToAm" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToAm"></div>
+                    <label style="width: 30px" for="am">{{vm.vari[0].AM_MODULE}}</label>
+                    <div id="appliesToAm" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToAm"
+                    ng-focus="vm.helpModaListener(vm.vari[0].AM_MODULE, 'Modules_MOTD_Applies_to', 81)" ></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ca" ng-focus="vm.helpModaListener(vm.vari[0].CA_MODULE, 'Modules_MOTD_Applies_to', 82)" >{{vm.vari[0].CA_MODULE}}</label>
-                    <div id="appliesToCa" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCa"></div>
+                    <label style="width: 30px" for="ca">{{vm.vari[0].CA_MODULE}}</label>
+                    <div id="appliesToCa" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCa"
+                    ng-focus="vm.helpModaListener(vm.vari[0].CA_MODULE, 'Modules_MOTD_Applies_to', 82)" ></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ch" ng-focus="vm.helpModaListener(vm.vari[0].CH_MODULE, 'Modules_MOTD_Applies_to', 83)" >{{vm.vari[0].CH_MODULE}}</label>
-                    <div id="appliesToCh" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCh"></div>
+                    <label style="width: 30px" for="ch">{{vm.vari[0].CH_MODULE}}</label>
+                    <div id="appliesToCh" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCh"
+                    ng-focus="vm.helpModaListener(vm.vari[0].CH_MODULE, 'Modules_MOTD_Applies_to', 83)" ></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="dm" ng-focus="vm.helpModaListener(vm.vari[0].DM_MODULE, 'Modules_MOTD_Applies_to', 84)" >{{vm.vari[0].DM_MODULE}}</label>
-                    <div id="appliesToDm" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToDm"></div>
+                    <label style="width: 30px" for="dm">{{vm.vari[0].DM_MODULE}}</label>
+                    <div id="appliesToDm" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToDm"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DM_MODULE, 'Modules_MOTD_Applies_to', 84)" ></div>
                 </div>
             </div>
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="gt" ng-focus="vm.helpModaListener(vm.vari[0].GT_MODULE, 'Modules_MOTD_Applies_to', 85)" >{{vm.vari[0].GT_MODULE}}</label>
-                    <div id="appliesToGt" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToGt"></div>
+                    <label style="width: 30px" for="gt">{{vm.vari[0].GT_MODULE}}</label>
+                    <div id="appliesToGt" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToGt"
+                    ng-focus="vm.helpModaListener(vm.vari[0].GT_MODULE, 'Modules_MOTD_Applies_to', 85)" ></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ip" ng-focus="vm.helpModaListener(vm.vari[0].IP_MODULE, 'Modules_MOTD_Applies_to', 86)" >{{vm.vari[0].IP_MODULE}}</label>
-                    <div id="appliesToIp" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToIp"></div>
+                    <label style="width: 30px" for="ip">{{vm.vari[0].IP_MODULE}}</label>
+                    <div id="appliesToIp" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToIp"
+                    ng-focus="vm.helpModaListener(vm.vari[0].IP_MODULE, 'Modules_MOTD_Applies_to', 86)" ></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="nc" ng-focus="vm.helpModaListener(vm.vari[0].NC_MODULE, 'Modules_MOTD_Applies_to', 87)" >{{vm.vari[0].NC_MODULE}}</label>
+                    <label style="width: 30px" for="nc">{{vm.vari[0].NC_MODULE}}</label>
                     <div id="appliesToNc" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToNc"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="ri" ng-focus="vm.helpModaListener(vm.vari[0].RI_MODULE, 'Modules_MOTD_Applies_to', 88)" >{{vm.vari[0].RI_MODULE}}</label>
+                    <label style="width: 30px" for="ri" ng-focus="vm.helpModaListener(vm.vari[0].RI_MODULE, 'Modules_MOTD_Applies_to', 88)"
+                    ng-focus="vm.helpModaListener(vm.vari[0].NC_MODULE, 'Modules_MOTD_Applies_to', 87)" >{{vm.vari[0].RI_MODULE}}</label>
                     <div id="appliesToRi" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToRi"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="sn" ng-focus="vm.helpModaListener(vm.vari[0].SN_MODULE, 'Modules_MOTD_Applies_to', 89)" >{{vm.vari[0].SN_MODULE}}</label>
-                    <div id="appliesToSn" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSn"></div>
+                    <label style="width: 30px" for="sn">{{vm.vari[0].SN_MODULE}}</label>
+                    <div id="appliesToSn" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSn"
+                    ng-focus="vm.helpModaListener(vm.vari[0].SN_MODULE, 'Modules_MOTD_Applies_to', 89)" ></div>
                 </div>
             </div>
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="spc" ng-focus="vm.helpModaListener(vm.vari[0].SPC_MODULE, 'Modules_MOTD_Applies_to', 90)" >{{vm.vari[0].SPC_MODULE}}</label>
-                    <div id="appliesToSpc" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSpc"></div>
+                    <label style="width: 30px" for="spc">{{vm.vari[0].SPC_MODULE}}</label>
+                    <div id="appliesToSpc" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSpc"
+                    ng-focus="vm.helpModaListener(vm.vari[0].SPC_MODULE, 'Modules_MOTD_Applies_to', 90)" ></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="sr" ng-focus="vm.helpModaListener(vm.vari[0].SR_MODULE, 'Modules_MOTD_Applies_to', 91)" >{{vm.vari[0].SR_MODULE}}</label>
-                    <div id="appliesToSr" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSr"></div>
+                    <label style="width: 30px" for="sr">{{vm.vari[0].SR_MODULE}}</label>
+                    <div id="appliesToSr" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSr"
+                    ng-focus="vm.helpModaListener(vm.vari[0].SR_MODULE, 'Modules_MOTD_Applies_to', 91)" ></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="tm" ng-focus="vm.helpModaListener(vm.vari[0].TM_MODULE, 'Modules_MOTD_Applies_to', 92)" >{{vm.vari[0].TM_MODULE}}</label>
-                    <div id="appliesToTm" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToTm"></div>
+                    <label style="width: 30px" for="tm">{{vm.vari[0].TM_MODULE}}</label>
+                    <div id="appliesToTm" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToTm"
+                    ng-focus="vm.helpModaListener(vm.vari[0].TM_MODULE, 'Modules_MOTD_Applies_to', 92)"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="sfe" ng-focus="vm.helpModaListener(vm.vari[0].SFE_MODULE, 'Modules_MOTD_Applies_to', 93)" >{{vm.vari[0].SFE_MODULE}}</label>
-                    <div id="appliesToSfe" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSfe"></div>
+                    <label style="width: 30px" for="sfe">{{vm.vari[0].SFE_MODULE}}</label>
+                    <div id="appliesToSfe" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSfe"
+                    ng-focus="vm.helpModaListener(vm.vari[0].SFE_MODULE, 'Modules_MOTD_Applies_to', 93)" ></div>
                 </div>
                 <!-- <div class="row margin-btn-rows">
                     <label style="width: 30px" for="spr">{{vm.vari[0].SPR_MODULE}}</label>
@@ -121,12 +135,14 @@
         <div class="row margin-btn-rows">
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
-                    <label style="width: 85px" for="ac" ng-focus="vm.helpModaListener(vm.vari[0].MOTD_DM_VIEWER, 'MOTD_Settings_DM_Viewers', 94)" >{{vm.vari[0].MOTD_DM_VIEWER}}</label>
-                    <div id="appliesToDmv" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToDmv"></div>
+                    <label style="width: 85px" for="ac">{{vm.vari[0].MOTD_DM_VIEWER}}</label>
+                    <div id="appliesToDmv" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToDmv"
+                    ng-focus="vm.helpModaListener(vm.vari[0].MOTD_DM_VIEWER, 'MOTD_Settings_DM_Viewers', 94)" ></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 85px" for="am" ng-focus="vm.helpModaListener(vm.vari[0].UNRESTRICTED, 'MOTD_Settings_DM_Viewers', 95)" >{{vm.vari[0].UNRESTRICTED}}</label>
-                    <div id="dmvUnrestricted" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.dmvUnrestricted"></div>
+                    <label style="width: 85px" for="am">{{vm.vari[0].UNRESTRICTED}}</label>
+                    <div id="dmvUnrestricted" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.dmvUnrestricted"
+                    ng-focus="vm.helpModaListener(vm.vari[0].UNRESTRICTED, 'MOTD_Settings_DM_Viewers', 95)" ></div>
                 </div>
             </div>
         </div>

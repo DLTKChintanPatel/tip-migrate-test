@@ -47,9 +47,10 @@
         <div class="col-md-12">
             <div class="flex-box">
                 <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.domain.viewOnly || vm.disabledState.appliesToDmViewer'}}"
-                    ng-model='vm.record.appliesToDmViewer' ng-change="vm.valueChanged()" class="dx-check-box-font-fix">
+                    ng-model='vm.record.appliesToDmViewer' ng-change="vm.valueChanged()" class="dx-check-box-font-fix"
+                    ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS, 'Allow_Keyword_to_be_Available', vm)" >
                 </div>
-                <label ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS, 'Allow_Keyword_to_be_Available', vm)" >{{ vm.vari[0].ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS }}</label>
+                <label>{{ vm.vari[0].ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS }}</label>
             </div>
         </div>
     </div>
@@ -59,9 +60,10 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
                 <div class=" flex-box">
                     <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.domain.viewOnly || vm.disabledState.appliesToDm'}}"
-                        ng-model='vm.record.appliesToDm' ng-change="vm.valueChanged()" class="dx-check-box-font-fix">
+                        ng-model='vm.record.appliesToDm' ng-change="vm.valueChanged()" class="dx-check-box-font-fix"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DM, 'Applies_to', vm)" >
                     </div>
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].DM, 'Applies_to', vm)" >{{ vm.vari[0].DM }}</label>
+                    <label>{{ vm.vari[0].DM }}</label>
                 </div>
         </fieldset>
     </div>

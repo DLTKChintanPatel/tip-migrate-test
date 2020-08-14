@@ -46,8 +46,9 @@
         </div>
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <div id="" dx-check-box="{value: undifined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToDM" ng-change="vm.dataModified()"></div>&nbsp;<label
-                    ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}" ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_DM, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_DM}}</label>
+                <div id="" dx-check-box="{value: undifined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToDM"
+                ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_DM, 'Applies_to', vm)" ></div>&nbsp;
+                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}">{{vm.vari[0].APPLIES_TO_DM}}</label>
             </div>
         </div>
         <div class="col-md-4 col-sm-6">

@@ -2,8 +2,9 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div>
-                <label ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -36,13 +37,15 @@
                         <div class="equal-margin form-group-checkbox pl10">
 
                             <div id="appliesToCalibration" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                ng-model="vm.domain.queryData.appliesToCalibration"></div>&nbsp;
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION}}" ng-focus="vm.helpModaListener(vm.vari[0].CALIBRATION, 'Applies_to', vm)" >{{vm.vari[0].CALIBRATION}}</label>
+                                ng-model="vm.domain.queryData.appliesToCalibration"
+                                ng-focus="vm.helpModaListener(vm.vari[0].CALIBRATION, 'Applies_to', vm)" ></div>&nbsp;
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION}}">{{vm.vari[0].CALIBRATION}}</label>
                         </div>
                         <div class="equal-margin form-group-checkbox pl10">
                             <div id="appliesToPm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                ng-model="vm.domain.queryData.appliesToPm"></div>&nbsp;
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENTIVE_MAINTENANCE}}" ng-focus="vm.helpModaListener(vm.vari[0].PREVENTIVE_MAINTENANCE, 'Applies_to', vm)" >{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
+                                ng-model="vm.domain.queryData.appliesToPm"
+                                ng-focus="vm.helpModaListener(vm.vari[0].PREVENTIVE_MAINTENANCE, 'Applies_to', vm)" ></div>&nbsp;
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENTIVE_MAINTENANCE}}">{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
                         </div>
 
                     </div>

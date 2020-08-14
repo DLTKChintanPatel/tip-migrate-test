@@ -74,8 +74,9 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].LOCK_STATUS, 'Lock_Status', vm)" >{{vm.vari[0].LOCK_STATUS}}</label>
-                <div id="recordLockedCheckBox" dx-check-box="{value: true}" ng-model="vm.domain.queryData.recordLocked"></div>
+                <label>{{vm.vari[0].LOCK_STATUS}}</label>
+                <div id="recordLockedCheckBox" dx-check-box="{value: true}" ng-model="vm.domain.queryData.recordLocked"
+                ng-focus="vm.helpModaListener(vm.vari[0].LOCK_STATUS, 'Lock_Status', vm)" ></div>
             </div>
         </div>
     </div>

@@ -74,43 +74,70 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO}}">{{vm.vari[0].APPLIES_TO}}</legend>
                     <div class="row">
                         <div class="col-sm-3 col-md-3">
-                            <div id="appliesToAM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToAM"></div>
-                            <label ng-focus="vm.helpModaListener('AM', 'Applies_to', vm)" >AM</label>
+                            <div id="appliesToAM"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToAM"
+                            ng-focus="vm.helpModaListener('AM', 'Applies_to', vm)" ></div>
+                            <label>AM</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
-                            <div id="appliesToCA" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToCA"></div>
-                            <label ng-focus="vm.helpModaListener('CA', 'Applies_to', vm)" >CA</label>
+                            <div id="appliesToCA"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToCA"
+                            ng-focus="vm.helpModaListener('CA', 'Applies_to', vm)" ></div>
+                            <label>CA</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
-                            <div id="appliesToCH" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToCH"></div>
-                            <label ng-focus="vm.helpModaListener('CH', 'Applies_to', vm)" >CH</label>
+                            <div id="appliesToCH"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToCH"
+                            ng-focus="vm.helpModaListener('CH', 'Applies_to', vm)" ></div>
+                            <label>CH</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
-                            <div id="appliesToDM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToDM"></div>
-                            <label ng-focus="vm.helpModaListener('DM', 'Applies_to', vm)" >DM</label>
+                            <div id="appliesToDM"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToDM"
+                            ng-focus="vm.helpModaListener('DM', 'Applies_to', vm)" ></div>
+                            <label>DM</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
-                            <div id="appliesToGT" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToGT"></div>
-                            <label ng-focus="vm.helpModaListener('GT', 'Applies_to', vm)" >GT</label>
+                            <div id="appliesToGT"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToGT"
+                            ng-focus="vm.helpModaListener('GT', 'Applies_to', vm)" ></div>
+                            <label>GT</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
-                            <div id="appliesToIP" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToIP"></div>
-                            <label ng-focus="vm.helpModaListener('IP', 'Applies_to', vm)" >IP</label>
+                            <div id="appliesToIP"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToIP"
+                            ng-focus="vm.helpModaListener('IP', 'Applies_to', vm)" ></div>
+                            <label>IP</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
-                            <div id="appliesToNC" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToNC"></div>
-                            <label ng-focus="vm.helpModaListener('NC', 'Applies_to', vm)" >NC</label>
+                            <div id="appliesToNC"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToNC"
+                            ng-focus="vm.helpModaListener('NC', 'Applies_to', vm)" ></div>
+                            <label>NC</label>
                         </div>
                         <div class="col-sm-3 col-md-3">
-                            <div id="appliesToRI" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToRI"></div>
-                            <label ng-focus="vm.helpModaListener('RI', 'Applies_to', vm)" >RI</label>
+                            <div id="appliesToRI"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation || vm.domain.viewOnly'}}"
+                            ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToRI"
+                            ng-focus="vm.helpModaListener('RI', 'Applies_to', vm)" ></div>
+                            <label>RI</label>
                         </div>
                     </div>
                     <hr style="background: #ddd; height: 1.5px; margin: 5px 0;">
                     <div class="row">
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToOperation" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isNotAppliesToOperation() || vm.domain.viewOnly'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToOperation"></div>
-                            <label ng-focus="vm.helpModaListener('Operation', 'Applies_to', vm)" >Operation</label>
+                            <div id="appliesToOperation"
+                            dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isNotAppliesToOperation() || vm.domain.viewOnly'}}"
+                            ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToOperation"
+                            ng-focus="vm.helpModaListener('Operation', 'Applies_to', vm)" ></div>
+                            <label>Operation</label>
                         </div>
                     </div>
                 </fieldset>

@@ -125,8 +125,9 @@
                                 </div>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
-                                <div id="approved" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.approved"></div>
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].APPROVED, 'Approved', vm)">{{vm.vari[0].APPROVED}}</label>
+                                <div id="approved" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.approved"
+                                ng-focus="vm.helpModaListener(vm.vari[0].APPROVED, 'Approved', vm)"></div>
+                                <label>{{vm.vari[0].APPROVED}}</label>
                             </div>
                             <div class="col-sm-6 form-group has-feedback">
                                 <div id="completed" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.completed"></div>

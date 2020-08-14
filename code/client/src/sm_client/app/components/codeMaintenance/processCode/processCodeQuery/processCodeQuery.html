@@ -2,8 +2,9 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div>
-                <label ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -102,8 +103,9 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_AM, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_AM}}</label>
-                                <div id="appliesToAm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToAm"></div>
+                                <label>{{vm.vari[0].APPLIES_TO_AM}}</label>
+                                <div id="appliesToAm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToAm"
+                                ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_AM, 'Applies_to', vm)" ></div>
                             </div>
                         </div>
                     </div>
@@ -112,8 +114,9 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_CA, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_CA}}</label>
-                                <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa"></div> 
+                                <label>{{vm.vari[0].APPLIES_TO_CA}}</label>
+                                <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa"
+                                ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_CA, 'Applies_to', vm)" ></div> 
                             </div>
                         </div>
                     </div>
@@ -122,8 +125,9 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_IP, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_IP}}</label>
-                                <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIp"></div>
+                                <label>{{vm.vari[0].APPLIES_TO_IP}}</label>
+                                <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIp"
+                                ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_IP, 'Applies_to', vm)" ></div>
                             </div>
                         </div>
                     </div>
@@ -132,8 +136,9 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_NC_CREATE_PRESDISP, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_NC_CREATE_PRESDISP}}</label>
-                                    <div id="appliesToNcCreate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNcCreate"></div>
+                                    <label>{{vm.vari[0].APPLIES_TO_NC_CREATE_PRESDISP}}</label>
+                                    <div id="appliesToNcCreate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNcCreate"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_NC_CREATE_PRESDISP, 'Applies_to', vm)"></div>
                                 </div>
                             </div>
                         </div>
@@ -142,8 +147,9 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_NC_IDENTIFICATION, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_NC_IDENTIFICATION}}</label>
-                                    <div id="appliesToNcIdent" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNcIdent"></div> 
+                                    <label>{{vm.vari[0].APPLIES_TO_NC_IDENTIFICATION}}</label>
+                                    <div id="appliesToNcIdent" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNcIdent"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_NC_IDENTIFICATION, 'Applies_to', vm)" ></div> 
                                 </div>
                             </div>
                         </div>
@@ -152,8 +158,9 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_SR, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_SR}}</label>
-                                    <div id="appliesToSr" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSr"></div>
+                                    <label>{{vm.vari[0].APPLIES_TO_SR}}</label>
+                                    <div id="appliesToSr" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSr"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_SR, 'Applies_to', vm)" ></div>
                                 </div>
                             </div>
                         </div>

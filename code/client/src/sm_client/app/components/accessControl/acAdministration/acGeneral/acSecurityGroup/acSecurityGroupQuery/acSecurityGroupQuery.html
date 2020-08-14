@@ -2,7 +2,9 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div><label ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', 8)" > {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', 8)" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -31,14 +33,18 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ITAR_RESTRICTIONS}}">{{vm.vari[0].ITAR_RESTRICTIONS}}</legend>
                     <div class="row">
                         <div class="col-md-12">
-                            <div id="itarAllowFindPartFormChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.itarAllowFindPartForm"></div> 
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PART_NUMBER_FUNCTION, 'ITAR_Restrictions', 11)" >{{vm.vari[0].ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PART_NUMBER_FUNCTION}}</label>
+                            <div id="itarAllowFindPartFormChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                            ng-model="vm.domain.queryData.itarAllowFindPartForm"
+                            ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PART_NUMBER_FUNCTION, 'ITAR_Restrictions', 11)" ></div> 
+                            <label>{{vm.vari[0].ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PART_NUMBER_FUNCTION}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <div id="itarAllowFindProcessFormChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.itarAllowFindProcessForm"></div> 
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PROCESS_CODE_FUNCTION, 'ITAR_Restrictions', 12)" >{{vm.vari[0].ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PROCESS_CODE_FUNCTION}}</label>
+                            <div id="itarAllowFindProcessFormChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                            ng-model="vm.domain.queryData.itarAllowFindProcessForm"
+                            ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PROCESS_CODE_FUNCTION, 'ITAR_Restrictions', 12)" ></div> 
+                            <label>{{vm.vari[0].ALLOW_SECURITY_GROUP_TO_USE_THE_FIND_PROCESS_CODE_FUNCTION}}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -50,13 +56,15 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DASHBOARD}}">{{vm.vari[0].DASHBOARD}}</legend>
                     <div class="row">
                         <div class="col-md-12">
-                            <div id="allowDashboardConfigChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowDashboardConfig"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_USER_TO_MAINTAIN_DASHBOARD_CONFIGURATION, 'Allow_User_to_Maintain_Dashboard', 13)" >{{vm.vari[0].ALLOW_USER_TO_MAINTAIN_DASHBOARD_CONFIGURATION}}</label>
+                            <div id="allowDashboardConfigChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowDashboardConfig"
+                            ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_USER_TO_MAINTAIN_DASHBOARD_CONFIGURATION, 'Allow_User_to_Maintain_Dashboard', 13)" ></div>
+                            <label>{{vm.vari[0].ALLOW_USER_TO_MAINTAIN_DASHBOARD_CONFIGURATION}}</label>
                         </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <div id="allowFreeFormToUserChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowFreeformToUser"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_USER_MANAGE_FREEFORM_DATASET, 'Allow_User_to_Maintain_Dashboard', 14)" >{{vm.vari[0].ALLOW_USER_MANAGE_FREEFORM_DATASET}}</label>
+                            <div id="allowFreeFormToUserChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowFreeformToUser"
+                            ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_USER_MANAGE_FREEFORM_DATASET, 'Allow_User_to_Maintain_Dashboard', 14)" ></div>
+                            <label>{{vm.vari[0].ALLOW_USER_MANAGE_FREEFORM_DATASET}}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -68,20 +76,24 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</legend>
                     <div class="row">
                         <div class="col-md-12">
-                            <div id="allowProprietaryAttachmentsChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowProprietaryAttachments"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_SECURITY_GROUP_TO_VIEW_PRINT_ATTACHMENTS_MARKED_AS_PROPRIETARY, 'Allow_Security_Group_to_View', 15)" >{{vm.vari[0].ALLOW_SECURITY_GROUP_TO_VIEW_PRINT_ATTACHMENTS_MARKED_AS_PROPRIETARY}}</label> 
+                            <div id="allowProprietaryAttachmentsChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                            ng-model="vm.domain.queryData.allowProprietaryAttachments"
+                            ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_SECURITY_GROUP_TO_VIEW_PRINT_ATTACHMENTS_MARKED_AS_PROPRIETARY, 'Allow_Security_Group_to_View', 15)" ></div>
+                            <label>{{vm.vari[0].ALLOW_SECURITY_GROUP_TO_VIEW_PRINT_ATTACHMENTS_MARKED_AS_PROPRIETARY}}</label> 
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <div id="allowEnterpriseIdChangeChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowEnterpriseIdChange"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_USER_TO_CHANGE_THE_ISSUING_AGENCY_CODE_AND_ENTERPRISE_IDENTIFIER_DURING_UID_GENERATION, 'Allow_User_to_change_Issuing_Agency_Code', 16)" >{{vm.vari[0].ALLOW_USER_TO_CHANGE_THE_ISSUING_AGENCY_CODE_AND_ENTERPRISE_IDENTIFIER_DURING_UID_GENERATION}}</label>
+                            <div id="allowEnterpriseIdChangeChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowEnterpriseIdChange"
+                            ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_USER_TO_CHANGE_THE_ISSUING_AGENCY_CODE_AND_ENTERPRISE_IDENTIFIER_DURING_UID_GENERATION, 'Allow_User_to_change_Issuing_Agency_Code', 16)"></div>
+                            <label>{{vm.vari[0].ALLOW_USER_TO_CHANGE_THE_ISSUING_AGENCY_CODE_AND_ENTERPRISE_IDENTIFIER_DURING_UID_GENERATION}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <div id="allowToReprintSerialnumChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowToReprintSerialnum"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_USER_TO_REPRINT_A_PREVIOUSLY_PRINTED_SERIAL_NUMBER_LABEL, 'Allow_User_to_Re_Print_Serial_Number_Label', 17)" >{{vm.vari[0].ALLOW_USER_TO_REPRINT_A_PREVIOUSLY_PRINTED_SERIAL_NUMBER_LABEL}}</label>
+                            <div id="allowToReprintSerialnumChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowToReprintSerialnum"
+                            ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_USER_TO_REPRINT_A_PREVIOUSLY_PRINTED_SERIAL_NUMBER_LABEL, 'Allow_User_to_Re_Print_Serial_Number_Label', 17)"></div>
+                            <label>{{vm.vari[0].ALLOW_USER_TO_REPRINT_A_PREVIOUSLY_PRINTED_SERIAL_NUMBER_LABEL}}</label>
                         </div>
                     </div>
                     <div class="row">
@@ -92,8 +104,9 @@
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <div id="allowQueryLbuCodeMaintChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowQueryLbuCodeMaint"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_USER_TO_QUERY_LOCAL_BUSINESS_UNIT_DATA_FROM_THE_MASTER_BUSINESS_UNIT, 'Allow_User_to_Query_LBU_data', 18)" >{{vm.vari[0].ALLOW_USER_TO_QUERY_LOCAL_BUSINESS_UNIT_DATA_FROM_THE_MASTER_BUSINESS_UNIT}}</label>
+                            <div id="allowQueryLbuCodeMaintChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowQueryLbuCodeMaint"
+                            ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_USER_TO_QUERY_LOCAL_BUSINESS_UNIT_DATA_FROM_THE_MASTER_BUSINESS_UNIT, 'Allow_User_to_Query_LBU_data', 18)" ></div>
+                            <label>{{vm.vari[0].ALLOW_USER_TO_QUERY_LOCAL_BUSINESS_UNIT_DATA_FROM_THE_MASTER_BUSINESS_UNIT}}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -105,14 +118,16 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ITEM_MASTER_CONTROL}}">{{vm.vari[0].ITEM_MASTER_CONTROL}}</legend>
                     <div class="row">
                         <div class="col-md-12">
-                            <div id="enablePartControlChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.enablePartControl"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].ENABLE_PART_NUMBER_CONTROL_VIEW_ONLY, 'Item_Master_Control_GB', 19)" >{{vm.vari[0].ENABLE_PART_NUMBER_CONTROL_VIEW_ONLY}}</label>
+                            <div id="enablePartControlChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.enablePartControl"
+                            ng-focus="vm.helpModaListener(vm.vari[0].ENABLE_PART_NUMBER_CONTROL_VIEW_ONLY, 'Item_Master_Control_GB', 19)" ></div>
+                            <label>{{vm.vari[0].ENABLE_PART_NUMBER_CONTROL_VIEW_ONLY}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <div id="allowPartHoldReleaseChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowPartHoldRelease"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_SECURITY_GROUP_USER_TO_HOLD_RELEASE_PART_NUMBERS, 'Item_Master_Control_GB', 20)" >{{vm.vari[0].ALLOW_SECURITY_GROUP_USER_TO_HOLD_RELEASE_PART_NUMBERS}}</label>
+                            <div id="allowPartHoldReleaseChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowPartHoldRelease"
+                            ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_SECURITY_GROUP_USER_TO_HOLD_RELEASE_PART_NUMBERS, 'Item_Master_Control_GB', 20)" ></div>
+                            <label>{{vm.vari[0].ALLOW_SECURITY_GROUP_USER_TO_HOLD_RELEASE_PART_NUMBERS}}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -124,14 +139,16 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WORK_ORDER_CONTROL}}">{{vm.vari[0].WORK_ORDER_CONTROL}}</legend>
                     <div class="row">
                         <div class="col-md-12">
-                            <div id="allowWoCloseVerificationChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowWoCloseVerification"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_USER_TO_PERFORM_REPAIR_AND_WORK_ORDER_CLOSE_VERIFICATION, 'Work_Order_Control_GB', 21)" >{{vm.vari[0].ALLOW_USER_TO_PERFORM_REPAIR_AND_WORK_ORDER_CLOSE_VERIFICATION}}</label>
+                            <div id="allowWoCloseVerificationChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowWoCloseVerification"
+                            ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_USER_TO_PERFORM_REPAIR_AND_WORK_ORDER_CLOSE_VERIFICATION, 'Work_Order_Control_GB', 21)" ></div>
+                            <label>{{vm.vari[0].ALLOW_USER_TO_PERFORM_REPAIR_AND_WORK_ORDER_CLOSE_VERIFICATION}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <div id="limitUserToCurrOpChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.limitUserToCurrOp"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].LIMIT_USER_TO_CURRENT_OPERATION_VIA_THE_WORK_ORDER_STATUS_SCREEN_WHEN_LAUNCHED_WITH_AN_OPERATION_AND_OR_STEP_SUBSTEP_ORDER, 'Work_Order_Control_GB', 22)" >{{vm.vari[0].LIMIT_USER_TO_CURRENT_OPERATION_VIA_THE_WORK_ORDER_STATUS_SCREEN_WHEN_LAUNCHED_WITH_AN_OPERATION_AND_OR_STEP_SUBSTEP_ORDER }}</label>
+                            <div id="limitUserToCurrOpChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.limitUserToCurrOp"
+                            ng-focus="vm.helpModaListener(vm.vari[0].LIMIT_USER_TO_CURRENT_OPERATION_VIA_THE_WORK_ORDER_STATUS_SCREEN_WHEN_LAUNCHED_WITH_AN_OPERATION_AND_OR_STEP_SUBSTEP_ORDER, 'Work_Order_Control_GB', 22)" ></div>
+                            <label>{{vm.vari[0].LIMIT_USER_TO_CURRENT_OPERATION_VIA_THE_WORK_ORDER_STATUS_SCREEN_WHEN_LAUNCHED_WITH_AN_OPERATION_AND_OR_STEP_SUBSTEP_ORDER }}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -203,8 +220,10 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ROUTING_CONTROL}}">{{vm.vari[0].ROUTING_CONTROL}}</legend>
                     <div class="row">
                         <div class="col-md-12">
-                            <div id="allowModifyAltOperationChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.allowModifyAltOperation"></div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_USER_TO_MODIFY_ALTERNATE_OPERATION_CHECKBOX_ON_THE_ROUTING, 'Allow_User_to_Modify_Operation', 23)" >{{vm.vari[0].ALLOW_USER_TO_MODIFY_ALTERNATE_OPERATION_CHECKBOX_ON_THE_ROUTING }}</label>
+                            <div id="allowModifyAltOperationChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
+                            ng-model="vm.domain.queryData.allowModifyAltOperation"
+                            ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_USER_TO_MODIFY_ALTERNATE_OPERATION_CHECKBOX_ON_THE_ROUTING, 'Allow_User_to_Modify_Operation', 23)" ></div>
+                            <label>{{vm.vari[0].ALLOW_USER_TO_MODIFY_ALTERNATE_OPERATION_CHECKBOX_ON_THE_ROUTING }}</label>
                         </div>
                     </div>
                 </fieldset>

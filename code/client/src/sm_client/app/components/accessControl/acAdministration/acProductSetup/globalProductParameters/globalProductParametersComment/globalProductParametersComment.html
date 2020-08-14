@@ -2,9 +2,11 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', 113)" >{{vm.vari[0].COMMENTS}}</label>
-                <div id="htmlEditorContainer" dx-html-editor="vm.getEditorConfig()"></div>
-                <attachmentbar class="dropup" settings="vm.globalParamsAttachmentSettings" save-parent="vm.saveGlobalParamsAttachment(attachmentGrp)"></attachmentbar>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
+                <div id="htmlEditorContainer" dx-html-editor="vm.getEditorConfig()"
+                ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', 113)" ></div>
+                <attachmentbar class="dropup" settings="vm.globalParamsAttachmentSettings" save-parent="vm.saveGlobalParamsAttachment(attachmentGrp)"
+                ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', 113)" ></attachmentbar>
             </div>
         </div>
     </div>

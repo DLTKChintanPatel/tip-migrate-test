@@ -2,8 +2,9 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div>
-                <label ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -34,8 +35,9 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_FRACAS, 'Applies_to_FRACAS', vm)" >{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
-                                <div id="appliesToFracas" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToFracas"></div>
+                                <label>{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
+                                <div id="appliesToFracas" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToFracas"
+                                ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_FRACAS, 'Applies_to_FRACAS', vm)" ></div>
                             </div>
                         </div>
                     </div>
@@ -44,8 +46,9 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS, 'Auto_Generated_TraceCodes', vm)" >{{vm.vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS}}</label>
-                                <div id="useAutogenTraceInRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useAutogenTraceInRi"></div> 
+                                <label>{{vm.vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS}}</label>
+                                <div id="useAutogenTraceInRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useAutogenTraceInRi"
+                                ng-focus="vm.helpModaListener(vm.vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS, 'Auto_Generated_TraceCodes', vm)" ></div> 
                             </div>
                         </div>
                     </div>
@@ -54,8 +57,9 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM, 'Use_Program_to_NCR', vm)" >{{vm.vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM}}</label>
-                                <div id="useProgramMrbAppr" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useProgramMrbAppr"></div>
+                                <label>{{vm.vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM}}</label>
+                                <div id="useProgramMrbAppr" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useProgramMrbAppr"
+                                ng-focus="vm.helpModaListener(vm.vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM, 'Use_Program_to_NCR', vm)" ></div>
                             </div>
                         </div>
                     </div>

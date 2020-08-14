@@ -2,8 +2,9 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div>
-                <label ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -86,50 +87,61 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="row">
-                                    <div id="appliesToAm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToAm"></div>&nbsp;<label
-                                        ng-attr-title="{{vm.vari[0].AM_MODULE}}" ng-focus="vm.helpModaListener(vm.vari[0].AM_MODULE, 'Applies_to', vm)" >{{vm.vari[0].AM_MODULE}}</label>
+                                    <div id="appliesToAm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToAm"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].AM_MODULE, 'Applies_to', vm)" ></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].AM_MODULE}}">{{vm.vari[0].AM_MODULE}}</label>
                                 </div>
                                 <div class="row">
-                                    <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa"></div>&nbsp;<label
-                                        ng-attr-title="{{vm.vari[0].CA_MODULE}}" ng-focus="vm.helpModaListener(vm.vari[0].CA_MODULE, 'Applies_to', vm)" >{{vm.vari[0].CA_MODULE}}</label>
+                                    <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].CA_MODULE, 'Applies_to', vm)" ></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].CA_MODULE}}">{{vm.vari[0].CA_MODULE}}</label>
                                 </div>
                                 <div class="row">
-                                    <div id="appliesToCh" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCh"></div>&nbsp;<label
-                                        ng-attr-title="{{vm.vari[0].CH_MODULE}}" ng-focus="vm.helpModaListener(vm.vari[0].CH_MODULE, 'Applies_to', vm)" >{{vm.vari[0].CH_MODULE}}</label>
+                                    <div id="appliesToCh" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCh"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].CH_MODULE, 'Applies_to', vm)" ></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].CH_MODULE}}">{{vm.vari[0].CH_MODULE}}</label>
                                 </div>
                                 <div class="row">
-                                    <div id="appliesToDm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDm"></div>&nbsp;<label
-                                        ng-attr-title="{{vm.vari[0].DM_MODULE}}" ng-focus="vm.helpModaListener(vm.vari[0].DM_MODULE, 'Applies_to', vm)" >{{vm.vari[0].DM_MODULE}}</label>
+                                    <div id="appliesToDm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDm"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].DM_MODULE, 'Applies_to', vm)" ></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].DM_MODULE}}">{{vm.vari[0].DM_MODULE}}</label>
                                 </div>
                                 <div class="row">
-                                    <div id="appliesToGt" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToGt"></div>&nbsp;<label
-                                        ng-attr-title="{{vm.vari[0].GT_MODULE}}" ng-focus="vm.helpModaListener(vm.vari[0].GT_MODULE, 'Applies_to', vm)" >{{vm.vari[0].GT_MODULE}}</label>
+                                    <div id="appliesToGt" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToGt"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].GT_MODULE, 'Applies_to', vm)" ></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].GT_MODULE}}">{{vm.vari[0].GT_MODULE}}</label>
                                 </div>
                                 <div class="row">
-                                    <div id="appliesToTcm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToTcm"></div>&nbsp;<label
-                                        ng-attr-title="{{vm.vari[0].TCM_MODULE}}" ng-focus="vm.helpModaListener(vm.vari[0].TCM_MODULE, 'Applies_to', vm)" >{{vm.vari[0].TCM_MODULE}}</label>
+                                    <div id="appliesToTcm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToTcm"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].TCM_MODULE, 'Applies_to', vm)" ></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].TCM_MODULE}}">{{vm.vari[0].TCM_MODULE}}</label>
                                 </div>
                             </div>
                             <div class="col-md-6">
                                 <div class="row">
-                                    <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIp"></div>&nbsp;<label
-                                        ng-attr-title="{{vm.vari[0].IP_MODULE}}" ng-focus="vm.helpModaListener(vm.vari[0].IP_MODULE, 'Applies_to', vm)" >{{vm.vari[0].IP_MODULE}}</label>
+                                    <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIp"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].IP_MODULE, 'Applies_to', vm)" ></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].IP_MODULE}}">{{vm.vari[0].IP_MODULE}}</label>
                                 </div>
                                 <div class="row">
-                                    <div id="appliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNc"></div>&nbsp;<label
-                                        ng-attr-title="{{vm.vari[0].NC_MODULE}}" ng-focus="vm.helpModaListener(vm.vari[0].NC_MODULE, 'Applies_to', vm)" >{{vm.vari[0].NC_MODULE}}</label>
+                                    <div id="appliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNc"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].NC_MODULE, 'Applies_to', vm)" ></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].NC_MODULE}}">{{vm.vari[0].NC_MODULE}}</label>
                                 </div>
                                 <div class="row">
-                                    <div id="appliesToRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToRi"></div>&nbsp;<label
-                                        ng-attr-title="{{vm.vari[0].RI_MODULE}}" ng-focus="vm.helpModaListener(vm.vari[0].RI_MODULE, 'Applies_to', vm)" >{{vm.vari[0].RI_MODULE}}</label>
+                                    <div id="appliesToRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToRi"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].RI_MODULE, 'Applies_to', vm)" ></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].RI_MODULE}}">{{vm.vari[0].RI_MODULE}}</label>
                                 </div>
                                 <div class="row">
-                                    <div id="appliesToSn" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSn"></div>&nbsp;<label
-                                        ng-attr-title="{{vm.vari[0].SN_MODULE}}" ng-focus="vm.helpModaListener(vm.vari[0].SN_MODULE, 'Applies_to', vm)" >{{vm.vari[0].SN_MODULE}}</label>
+                                    <div id="appliesToSn" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSn"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].SN_MODULE, 'Applies_to', vm)" ></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].SN_MODULE}}">{{vm.vari[0].SN_MODULE}}</label>
                                 </div>
                                 <div class="row">
-                                    <div id="appliesToTm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToTm"></div>&nbsp;<label
-                                        ng-attr-title="{{vm.vari[0].TM_MODULE}}" ng-focus="vm.helpModaListener(vm.vari[0].TM_MODULE, 'Applies_to', vm)" >{{vm.vari[0].TM_MODULE}}</label>
+                                    <div id="appliesToTm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToTm"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].TM_MODULE, 'Applies_to', vm)" ></div>&nbsp;<label
+                                        ng-attr-title="{{vm.vari[0].TM_MODULE}}">{{vm.vari[0].TM_MODULE}}</label>
                                 </div>
                             </div>
                         </div>

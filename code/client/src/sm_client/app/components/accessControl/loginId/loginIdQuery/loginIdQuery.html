@@ -124,7 +124,9 @@
         </div>
         <div class="col-md-3 col-sm-3">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.loginIdQuery.activeRecords"></div><label ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" >{{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.loginIdQuery.activeRecords"
+                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                <label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
             </div>

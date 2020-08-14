@@ -15,14 +15,18 @@
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].REPLACEMENT_FINDING, 'Replacement_Finding', vm)" >{{vm.vari[0].REPLACEMENT_FINDING}}</label>
-            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.record.isDfltReplacementFindingValue'}}" ng-change="vm.dataModified()" ng-model="vm.record.isReplacementFindingValue"></div>
+            <label>{{vm.vari[0].REPLACEMENT_FINDING}}</label>
+            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || vm.record.isDfltReplacementFindingValue'}}" ng-change="vm.dataModified()"
+            ng-model="vm.record.isReplacementFindingValue"
+            ng-focus="vm.helpModaListener(vm.vari[0].REPLACEMENT_FINDING, 'Replacement_Finding', vm)" ></div>
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT, 'Default_Mandatory_Replacement', vm)" >{{vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT}}</label>
-            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.defaultMandatoryReplacementModified()" ng-model="vm.record.isDfltReplacementFindingValue"></div>
+            <label>{{vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT}}</label>
+            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.defaultMandatoryReplacementModified()"
+            ng-model="vm.record.isDfltReplacementFindingValue"
+            ng-focus="vm.helpModaListener(vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT, 'Default_Mandatory_Replacement', vm)" ></div>
         </div>
     </div>
     <div class="row equal-margin">

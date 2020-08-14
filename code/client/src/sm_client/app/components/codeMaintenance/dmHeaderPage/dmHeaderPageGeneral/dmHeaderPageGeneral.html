@@ -70,10 +70,11 @@
                 <div class="row">
                     <div class="col-md-2 col-lg-2">
                         <div class="form-group">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SHOW_HEADER, 'Show_Header', vm)" >{{vm.vari[0].SHOW_HEADER}}</label>
+                            <label>{{vm.vari[0].SHOW_HEADER}}</label>
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                  ng-change="vm.dataModified()"
-                                 ng-model="vm.domain.currentSelectedRecord.addPageHeader"></div>
+                                 ng-model="vm.domain.currentSelectedRecord.addPageHeader"
+                                 ng-focus="vm.helpModaListener(vm.vari[0].SHOW_HEADER, 'Show_Header', vm)" ></div>
                         </div>
                     </div>
                     <div class="col-sm-9">
@@ -94,10 +95,11 @@
                 <div class="row">
                     <div class="col-md-4 col-lg-4">
                         <div class="form-group">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SHOW_REPORT_TITLE, 'Show_Report_Title', vm)" >{{vm.vari[0].SHOW_REPORT_TITLE}}</label>
+                            <label>{{vm.vari[0].SHOW_REPORT_TITLE}}</label>
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                  ng-change="vm.dataModified()"
-                                 ng-model="vm.domain.currentSelectedRecord.showReportTitle"></div>
+                                 ng-model="vm.domain.currentSelectedRecord.showReportTitle"
+                                 ng-focus="vm.helpModaListener(vm.vari[0].SHOW_REPORT_TITLE, 'Show_Report_Title', vm)" ></div>
                         </div>
                     </div>
                     <div class="col-md-8 col-lg-8">

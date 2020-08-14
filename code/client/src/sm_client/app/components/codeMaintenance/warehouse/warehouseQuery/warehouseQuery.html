@@ -18,24 +18,28 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warehouse', vm)" >{{vm.vari[0].WAREHOUSE}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.warehouse" maxlength='8'  name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].WAREHOUSE}}</label>
+                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.warehouse" maxlength='8'  name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].WAREHOUSE, 'Warehouse', vm)" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Location_Code', vm)" >{{vm.vari[0].LOCATION_CODE}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.location" maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <label>{{vm.vari[0].LOCATION_CODE}}</label>
+                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.location" maxlength='60'  name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].LOCATION_CODE, 'Location_Code', vm)" />
+                <span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Country', vm)" >{{vm.vari[0].COUNTRY}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.country" maxlength='3'  name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].COUNTRY}}</label>
+                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.country" maxlength='3'  name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].COUNTRY, 'Country', vm)" />
             </div>
         </div>
     </div>

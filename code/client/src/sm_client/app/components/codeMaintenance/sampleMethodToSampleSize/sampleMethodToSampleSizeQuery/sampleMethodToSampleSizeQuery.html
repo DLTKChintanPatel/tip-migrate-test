@@ -25,13 +25,15 @@
                         ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <div id="appliesToRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.query.appliesToRi"></div>
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_RI, 'Applies_to', vm)" >
+                        <div id="appliesToRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.query.appliesToRi"
+                        ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_RI, 'Applies_to', vm)" ></div>
+                        <label>
                             {{vm.vari[0].APPLIES_TO_RI}}</label>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
-                        <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.query.appliesToIp"></div>
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_IP, 'Applies_to', vm)" >
+                        <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.query.appliesToIp"
+                        ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_IP, 'Applies_to', vm)" ></div>
+                        <label>
                             {{vm.vari[0].APPLIES_TO_IP}}</label>
                     </div>
                 </div>

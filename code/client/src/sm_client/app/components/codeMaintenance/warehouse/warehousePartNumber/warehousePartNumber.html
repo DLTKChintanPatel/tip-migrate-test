@@ -4,10 +4,11 @@
             <div class="col-md-4">
                 <div class="row">
                     <div class="col-md-6">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Filter', vm)" >{{vm.vari[0].PART_NUMBER_FILTER}}</label>
+                        <label>{{vm.vari[0].PART_NUMBER_FILTER}}</label>
                     </div>
                     <div class="col-md-6">
-                        <input type="text" class="form-control" ng-model="vm.domain.partNumberFilter" ng-change="vm.onFilterChange()" name="none" autocomplete="off"/>
+                        <input type="text" class="form-control" ng-model="vm.domain.partNumberFilter" ng-change="vm.onFilterChange()" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER_FILTER, 'Filter', vm)" />
                     </div>
                 </div>
             </div>
@@ -18,21 +19,22 @@
             </div>
             <div class="col-md-6">
                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                    <label class="wrap-label equal-margin" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Item_Type_GB', vm)" >{{
-                        vm.vari[0].ITEM_TYPE
-                        }}</label>
+                    <label class="wrap-label equal-margin" ng-focus="vm.helpModaListener(vm.vari[0].ITEM_TYPE, 'Item_Type_GB', vm)" >{{vm.vari[0].ITEM_TYPE}}</label>
                     <div class="row equal-margin">
                         <div class="col-sm-4">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Item_Type_GB', vm)" ><input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="E" /> {{
-                                vm.vari[0].ENGINEERING }}</label>
+                            <label>
+                                <input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="E" 
+                                ng-focus="vm.helpModaListener(vm.vari[0].ENGINEERING, 'Item_Type_GB', vm)" /> {{vm.vari[0].ENGINEERING }}</label>
                         </div>
                         <div class="col-sm-4">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Item_Type_GB', vm)" ><input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="M" /> {{
-                                vm.vari[0].MANUFACTURING }}</label>
+                            <label>
+                                <input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="M" 
+                                ng-focus="vm.helpModaListener(vm.vari[0].MANUFACTURING, 'Item_Type_GB', vm)" /> {{vm.vari[0].MANUFACTURING }}</label>
                         </div>
                         <div class="col-sm-4">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Item_Type_GB', vm)" ><input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="R" /> {{
-                                vm.vari[0].REPAIR }}</label>
+                            <label>
+                                <input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="R" 
+                                ng-focus="vm.helpModaListener(vm.vari[0].REPAIR, 'Item_Type_GB', vm)" /> {{vm.vari[0].REPAIR }}</label>
                         </div>
                     </div>
                 </div>
@@ -68,39 +70,43 @@
                                     }}</label>
                                 <div class="row equal-margin">
                                     <div class="col-sm-4">
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Item_Type_GB', vm)" ><input type="radio" ng-model="vm.massUpdate.itemType" value="E" /> {{
-                                            vm.vari[0].ENGINEERING }}</label>
+                                        <label>
+                                            <input type="radio" ng-model="vm.massUpdate.itemType" value="E" 
+                                            ng-focus="vm.helpModaListener(vm.vari[0].ENGINEERING, 'Item_Type_GB', vm)" /> {{vm.vari[0].ENGINEERING }}</label>
                                     </div>
                                     <div class="col-sm-4">
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Item_Type_GB', vm)" ><input type="radio" ng-model="vm.massUpdate.itemType" value="M" /> {{
-                                            vm.vari[0].MANUFACTURING }}</label>
+                                        <label>
+                                            <input type="radio" ng-model="vm.massUpdate.itemType" value="M" 
+                                            ng-focus="vm.helpModaListener(vm.vari[0].MANUFACTURING, 'Item_Type_GB', vm)"/> {{vm.vari[0].MANUFACTURING }}</label>
                                     </div>
                                     <div class="col-sm-4">
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Item_Type_GB', vm)" ><input type="radio" ng-model="vm.massUpdate.itemType" value="R" /> {{
-                                            vm.vari[0].REPAIR }}</label>
+                                        <label>
+                                            <input type="radio" ng-model="vm.massUpdate.itemType" value="R" 
+                                            ng-focus="vm.helpModaListener(vm.vari[0].REPAIR, 'Item_Type_GB', vm)" /> {{vm.vari[0].REPAIR }}</label>
                                     </div>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                                <label class="wrap-label equal-margin" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Trace_By_group', vm)" >{{
-                                    vm.vari[0].TRACE_BY
-                                    }}</label>
+                                <label class="wrap-label equal-margin">{{ vm.vari[0].TRACE_BY}}</label>
                                 <div class="row equal-margin container">
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <div dx-check-box='{value: null, text: vm.vari[0].DATE_CODE}' ng-model="vm.massUpdate.traceByDateCode"></div>
+                                            <div dx-check-box='{value: null, text: vm.vari[0].DATE_CODE}' ng-model="vm.massUpdate.traceByDateCode"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].TRACE_BY, 'Trace_By_group', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <div dx-check-box='{value: null, text: vm.vari[0].TRACE_CODE}' ng-model="vm.massUpdate.traceByTraceCode"></div>
+                                            <div dx-check-box='{value: null, text: vm.vari[0].TRACE_CODE}' ng-model="vm.massUpdate.traceByTraceCode"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].TRACE_BY, 'Trace_By_group', vm)" ></div>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-md-12">
-                                            <div dx-check-box='{value: null, text: vm.vari[0].HEAT_CODE}' ng-model="vm.massUpdate.traceByHeatCode"></div>
+                                            <div dx-check-box='{value: null, text: vm.vari[0].HEAT_CODE}' ng-model="vm.massUpdate.traceByHeatCode"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].TRACE_BY, 'Trace_By_group', vm)" ></div>
                                         </div>
                                     </div>
                                 </div>

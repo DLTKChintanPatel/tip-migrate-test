@@ -2,8 +2,9 @@
     <div class="row">   
         <div class="col-md-12 col-sm-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div>
-                <label ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
             </div>
@@ -24,10 +25,16 @@
         </div>
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
-                <div id="forceLoginidUse" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forceLoginidUse"></div>&nbsp;<label ng-focus="vm.helpModaListener(vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP, 'Force_Login_ID_to_be_used', vm)" >{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}</label>
+                <div id="forceLoginidUse" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forceLoginidUse"
+                ng-focus="vm.helpModaListener(vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP, 'Force_Login_ID_to_be_used', vm)" ></div>
+                &nbsp;
+                <label>{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}</label>
             </div>
             <div class="equal-margin">
-                <div id="sendReminderEmail" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.sendReminderEmail"></div>&nbsp;<label ng-focus="vm.helpModaListener(vm.vari[0].SEND_REMINDER_TO_LAST_ACTION, 'When_Not_Performing_Escalations', vm)" >{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}</label>
+                <div id="sendReminderEmail" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.sendReminderEmail"
+                ng-focus="vm.helpModaListener(vm.vari[0].SEND_REMINDER_TO_LAST_ACTION, 'When_Not_Performing_Escalations', vm)" ></div>
+                &nbsp;
+                <label>{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}</label>
             </div>
         </div>
     </div>

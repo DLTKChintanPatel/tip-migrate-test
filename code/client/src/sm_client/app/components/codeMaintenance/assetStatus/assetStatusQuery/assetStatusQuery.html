@@ -2,8 +2,9 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="pull-right">
-                    <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div>
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
+                    <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                    ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                    <label> {{vm.vari[0].ACTIVE}}</label>
                     <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                     <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
                 </div>
@@ -35,8 +36,9 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}">{{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}</label>                         
                         </div>
                         <div class="row equal-margin form-group-checkbox">
-                            <div id="preventTransChkOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.preventTransChkOut"></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}" ng-focus="vm.helpModaListener(vm.vari[0].PREVENT_TRANSACTION_CHECKOUT, 'Prevent_Transaction_Checkout', vm)" >{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label>
+                            <div id="preventTransChkOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.preventTransChkOut"
+                            ng-focus="vm.helpModaListener(vm.vari[0].PREVENT_TRANSACTION_CHECKOUT, 'Prevent_Transaction_Checkout', vm)" ></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}">{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label>
                         </div>
                     </div>
 
@@ -50,16 +52,21 @@
                     <div class="row">
                         <div class="col-xs-12 col-sm-12  col-md-12">
                             <div class="equal-margin form-group-checkbox pl10">
-                                <div id="recalcCalDueChkOutEmp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.recalcCalDueChkOutEmp"></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}" ng-focus="vm.helpModaListener(vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS, 'Recalculate_CalDueDate', vm)" >{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label>
+                                <div id="recalcCalDueChkOutEmp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.recalcCalDueChkOutEmp"
+                                ng-focus="vm.helpModaListener(vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS, 'Recalculate_CalDueDate', vm)" ></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}">{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label>
                             </div>
                             <div class="equal-margin form-group-checkbox pl10">
-                                <div id="recalcCalDueChkOutSup" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.recalcCalDueChkOutSup"></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}" ng-focus="vm.helpModaListener(vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS, 'Recalculate_CalDueDate', vm)" >{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>                              
+                                <div id="recalcCalDueChkOutSup" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.recalcCalDueChkOutSup"
+                                ng-focus="vm.helpModaListener(vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS, 'Recalculate_CalDueDate', vm)"></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}">{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>                              
                             </div>
                             <div class="equal-margin form-group-checkbox pl10">
-                                    <div id="recalcCalDueTransOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.recalcCalDueTransOut"></div>&nbsp;<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANS_OUT_TRANSACTION}}"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].TRANS_OUT_TRANSACTION, 'Recalculate_CalDueDate', vm)" >{{vm.vari[0].TRANS_OUT_TRANSACTION}}</label>
+                                    <div id="recalcCalDueTransOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.recalcCalDueTransOut"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].TRANS_OUT_TRANSACTION, 'Recalculate_CalDueDate', vm)" ></div>
+                                    &nbsp;
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANS_OUT_TRANSACTION}}"
+                                    >{{vm.vari[0].TRANS_OUT_TRANSACTION}}</label>
                             </div>
                         </div>
                     </div>
@@ -69,8 +76,9 @@
         <div class="row">
             <div class="col-xs-12 col-sm-6 col-md-6">
                 <div class="equal-margin form-group-checkbox pl10">
-                        <div id="preventToolsFromReport" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.preventToolsFromReport"></div>&nbsp;
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}" ng-focus="vm.helpModaListener(vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS, 'Filter_Tools_with', vm)">
+                        <div id="preventToolsFromReport" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.preventToolsFromReport"
+                        ng-focus="vm.helpModaListener(vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS, 'Filter_Tools_with', vm)"></div>&nbsp;
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}">
                             {{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}
                         </label>
                   

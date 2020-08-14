@@ -17,14 +17,16 @@
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].REPLACEMENT_FINDING, 'Replacement_Finding', vm)" >{{vm.vari[0].REPLACEMENT_FINDING}}</label>
-                    <div id="replacementFindingCheckbox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.isReplacementFinding"></div>
+                    <label>{{vm.vari[0].REPLACEMENT_FINDING}}</label>
+                    <div id="replacementFindingCheckbox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.isReplacementFinding"
+                    ng-focus="vm.helpModaListener(vm.vari[0].REPLACEMENT_FINDING, 'Replacement_Finding', vm)" ></div>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT, 'Default_Mandatory_Replacement', vm)" >{{vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT}}</label>
-                    <div id="defaultMandatoryReplacementCheckBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.isDfltReplacementFinding"></div>
+                    <label>{{vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT}}</label>
+                    <div id="defaultMandatoryReplacementCheckBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.isDfltReplacementFinding"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT, 'Default_Mandatory_Replacement', vm)" ></div>
                 </div>
             </div>
         </div>

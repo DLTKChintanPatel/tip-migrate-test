@@ -8,8 +8,9 @@
                         </div>
                     </div> -->
             <div class="pull-right">
-            <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div>
-            <label ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" > {{vm.vari[0].ACTIVE}}</label>
+            <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+            ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+            <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -151,8 +152,9 @@
             </div>
             <div class="row equal-margin form-group-checkbox">
                 <div id="replaceActionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                    ng-model="vm.record.replaceAction"></div>&nbsp;
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACEMENT_ACTION}}" ng-focus="vm.helpModaListener(vm.vari[0].REPLACEMENT_ACTION, 'Replacement_Action', vm)" >{{vm.vari[0].REPLACEMENT_ACTION}}</label>
+                    ng-model="vm.record.replaceAction"
+                    ng-focus="vm.helpModaListener(vm.vari[0].REPLACEMENT_ACTION, 'Replacement_Action', vm)" ></div>&nbsp;
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACEMENT_ACTION}}">{{vm.vari[0].REPLACEMENT_ACTION}}</label>
             </div>
         </fieldset>
         </div>

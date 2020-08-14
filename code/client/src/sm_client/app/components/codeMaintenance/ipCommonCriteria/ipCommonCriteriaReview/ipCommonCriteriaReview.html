@@ -37,8 +37,9 @@
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].REVIEW_APPROVAL_COMMENTS, 'Comments_Global', vm)" >{{ vm.vari[0].REVIEW_APPROVAL_COMMENTS }}</label>
-            <div id="reviewApprovalComments" dx-html-editor="vm.getEditorConfig()"></div>
+            <label>{{ vm.vari[0].REVIEW_APPROVAL_COMMENTS }}</label>
+            <div id="reviewApprovalComments" dx-html-editor="vm.getEditorConfig()"
+            ng-focus="vm.helpModaListener(vm.vari[0].REVIEW_APPROVAL_COMMENTS, 'Comments_Global', vm)" ></div>
         </div>
     </div>
 </div>
