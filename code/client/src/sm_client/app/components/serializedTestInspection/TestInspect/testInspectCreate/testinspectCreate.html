@@ -84,12 +84,13 @@
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vm.vari[0].OPERATOR}}</label>
-                                <div class="col-sm-4 col-xs-6">
-                                    <input type="text" class="form-control input-sm" ng-change="vm.loginIdFieldChange()" ng-disabled="vm.inspectionViewOnly" ng-model="vm.dataObject.loginId" name="none" autocomplete="off">
-                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.dataObject.loginId, vm.vari[0].OPERATOR, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
-                                </div>
-                            </div>
-
+                                <div class="row">
+                                    <div class="col-sm-12 col-md-12 col-lg-12">
+                                        <input type="text" class="form-control input-sm" ng-change="vm.loginIdFieldChange()" ng-disabled="vm.inspectionViewOnly" ng-model="vm.dataObject.loginId" name="none" autocomplete="off">
+                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.dataObject.loginId, vm.vari[0].OPERATOR, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                    </div>
+                                </div>    
+                            </div>        
                             <div class="has-feedback">
                                 <label style="display: block">{{vm.vari[0].OPERATION_CODE}}</label>
                                 <input type="text" id="operationCode" class="form-control uppercase" ng-model="vm.dataObject.operationCode" ng-disabled="vm.inspectionViewOnly || vm.dataObject.snSetup.lockOpcodeOnFailChain == 'T'" ng-blur="vm.operationCodeBlurred()" name="none" autocomplete="off">
