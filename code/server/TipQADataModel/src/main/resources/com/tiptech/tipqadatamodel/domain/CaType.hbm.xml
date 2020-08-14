@@ -1193,6 +1193,11 @@
     <property name="subtierSupplierValidate" type="string">
       <column length="1" name="SUBTIER_SUPPLIER_VALIDATE" not-null="true"/>
     </property>
+      <property name="ownerValidate" type="string">
+          <column length="1" name="OWNER_VALIDATE" not-null="true" default="O">
+              <comment>To validate owner with values.</comment>
+          </column>
+      </property>
     <one-to-one name="caTypeExt" cascade="all" />
   </class>
 
