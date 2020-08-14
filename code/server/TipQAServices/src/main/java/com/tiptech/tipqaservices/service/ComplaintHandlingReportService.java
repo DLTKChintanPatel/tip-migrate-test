@@ -1,4 +1,4 @@
-// LINT_TAG 19195547272DC005E7364298CE6E2FB61A62909F361D67009A61AE37322E811A
+// LINT_TAG 551E58814B78C91F7C34C5C697496E8FC0DBA24E105CD2C9257D2101BBA32FC9
 package com.tiptech.tipqaservices.service;
 
 
@@ -356,7 +356,7 @@ public class ComplaintHandlingReportService {
                             }
                         } else {
                             //TODO
-                            throw new IOException("No write permission");
+                            throw new IOException("No write permission: " + insideFolder.getAbsolutePath());
                         }
                     }
                 }
@@ -415,7 +415,7 @@ public class ComplaintHandlingReportService {
         params.put("authorTitle", let.getAuthorTitle());
         params.put("complimentaryClose", let.getComplimentaryClose());
         params.put("salutation", let.getSalutation());
-        if ("T".equals(let.getShowClosing()) && let.getClosingMtsn() > 0) {
+        if ("T".equals(let.getShowClosing()) && !isNull(let.getClosingMtsn()) && let.getClosingMtsn() > 0) {
             MemoRequestDTO mreq = new MemoRequestDTO("CH", null, let.getClosingMtsn());
             MemoResponseDTO dto = memoService.getMemoText(mreq, let.getBusinessUnit());
             params.put("closing", s + dto.getMemoHtml() + e);
@@ -1354,7 +1354,7 @@ public class ComplaintHandlingReportService {
         parameters.put("chCcaDataSource", chCcaDataSource);
 
         parameters.put("chApprovalsDataSource", chApprovalDataSource);
-        if (approvalData != null) {
+        if (approvalData != null && approvalData.getSectContent1() != null) {
             parameters.put("chApprovalAttachments", approvalData.getSectContent1().getAttachmentNames());
             parameters.put("chApprovalText", approvalData.getSectContent1().getDescriptionText());
         } else {
@@ -1511,10 +1511,32 @@ public class ComplaintHandlingReportService {
         Map<String, String> columnHeaderValues = getColumnHeadersForChPareto(request.getGroupBy());
 
         String sql = complaintHandlingDAO.prepareChParetoResultSql(request);
-        List<ChParetoReportResultDTO> chParetoData = complaintHandlingDAO.getChParetoResult(request, businessUnitList);
-        chParetoData = chParetoData.stream()
-                .filter(record -> record.getGroupValue() != null)
-                .collect(Collectors.toList());
+        List<ChParetoReportResultDTO> tParetoData = complaintHandlingDAO.getChParetoResult(request, businessUnitList);
+        // combine blank if we have 2
+        List<ChParetoReportResultDTO> chParetoData = new ArrayList<>();
+        ChParetoReportResultDTO b = null;
+        for (ChParetoReportResultDTO rec : tParetoData) {
+            if ("<BLANK>".equals(rec.getGroupValue())) {
+                if (b == null) {
+                    b = rec;
+                } else {
+                    b.setCount(b.getCount() + rec.getCount());
+                }
+            } else {
+                chParetoData.add(rec);
+            }
+        }
+        // insert blank, if we have one, in correct position
+        if (b != null) {
+            int idx = 0;
+            for (idx = 0; idx < chParetoData.size(); idx++) {
+                ChParetoReportResultDTO rec = chParetoData.get(idx);
+                if (b.getCount() >= rec.getCount()) {
+                    break;
+                }
+            }
+            chParetoData.add(idx, b);
+        }
         JRBeanCollectionDataSource chParetoGroupDataSource = new JRBeanCollectionDataSource(chParetoData);
 
         Map params = new HashMap();

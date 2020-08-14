@@ -1,4 +1,4 @@
-// LINT_TAG B84A2A6328E1A52C5CF9FB4FB3A6859705D2C9138920D91D9866D51F788C05B5
+// LINT_TAG 6EB0DE70D5788BE24E26034E247FAE13DBA9F9A5D3E56DB85891C288ACAECD7E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -12,24 +12,16 @@ import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
-import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
-import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.NcSQMListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcVoidDataRequestDTO;
 import com.tiptech.tipqaservices.dto.NcVoidDataResponseDTO;
-import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import static java.util.Objects.isNull;
+import com.tiptech.tipqaservices.dto.NonconformanceListRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
@@ -37,6 +29,16 @@ import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
+import static java.util.Objects.isNull;
 
 @Service(value = "NonconformanceListService")
 @Scope("singleton")
@@ -657,6 +659,39 @@ public class NonconformanceListService {
                         joins.add(join);
                     }
                     break;
+                case "SHAND_NC_MEMO":
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE ")) {
+                        String join = "LEFT JOIN NCLINE ON NONCONFORM.NCSN = NCLINE.NCSN AND NONCONFORM.BUSINESS_UNIT = NCLINE.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_C ")) {
+                        String join = "LEFT JOIN NCLINE_C NCLINE_C ON NCLINE.NCSN = NCLINE_C.NCSN AND NCLINE.NC_LETTER = NCLINE_C.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_C.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_D ")) {
+                        String join = "LEFT JOIN NCLINE_D NCLINE_D ON NCLINE.NCSN = NCLINE_D.NCSN AND NCLINE.NC_LETTER = NCLINE_D.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NCLINE_CLS ")) {
+                        String join = "LEFT JOIN NCLINE_CLS NCLINE_CLS ON NCLINE.NCSN = NCLINE_CLS.NCSN AND NCLINE.NC_LETTER = NCLINE_CLS.NC_LETTER AND NCLINE.BUSINESS_UNIT = NCLINE_CLS.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN NC_MEMO_TEXT ")) {
+                        String join = "LEFT JOIN NC_MEMO_TEXT NC_MEMO_TEXT ON " +
+                                " NC_MEMO_TEXT.R_STATUS = 'A' " +
+                                " AND NC_MEMO_TEXT.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT" +
+                                " AND (NCLINE.INVESTIGATION_MTSN = NC_MEMO_TEXT.MTSM " +
+                                " OR NCLINE.NCLINE_MTSN = NC_MEMO_TEXT.MTSN " +
+                                " OR NCLINE_C.CAUSE_MTSN = NC_MEMO_TEXT.MTSN " +
+                                " OR NCLINE_C.CORRECT_MTSN = NC_MEMO_TEXT.MTSN " +
+                                " OR NCLINE_CLS.CLOSE_MTSN = NC_MEMO_TEXT.MTSN " +
+                                " OR NCLINE_D.DISP_MTSN = NC_MEMO_TEXT.MTSN " +
+                                " OR NCLINE_D.INVESTIGATION_MTSN = NC_MEMO_TEXT.MTSN " +
+                                " OR NONCONFORM.APPROVAL_MTSN = NC_MEMO_TEXT.MTSN " +
+                                " OR NONCONFORM.PHYS_ACCOUNT_MTSN = NC_MEMO_TEXT.MTSN) ";
+                        joins.add(join);
+                    }
+                    break;
                 default:
                     break;
             }
@@ -878,6 +913,19 @@ public class NonconformanceListService {
                 case "SHAND_NC_WORK_ORDER":
                     sql.append("(");
                     allocateWorkOrder(sql, curr, qOptions.getLists());
+                    sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_NC_MEMO":
+                    sql.append("(");
+                    sql.append("NC_MEMO_TEXT LIKE " + StringHelper.stringToSQLString("%" + curr.getValues().get(0).toString() + "%"));
+//                    if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+//                        sql.append("CATSEARCH(NC_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
+//                    } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+//                        sql.append("CONTAINS(NC_MEMO_TEXT.MEMO_TEXT, " + StringHelper.stringToSQLString(curr.getValues().get(0).toString()) + ")");
+//                    } else {
+//                        sql.append("1 = 1");
+//                    }
                     sql.append(")");
                     criteria.set(critIdx, sql.toString());
                     break;

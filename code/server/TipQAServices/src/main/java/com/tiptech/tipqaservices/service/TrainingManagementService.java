@@ -1,4 +1,4 @@
-// LINT_TAG 231803EA623F5FB0574F31EF452AAFD0447295ADE56B20C7B05352F07F09F74
+// LINT_TAG 7C61D666A2F2EB17D285E93E567322CA2A440E3F29BB417853221F3D412799E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -869,9 +869,30 @@ public class TrainingManagementService {
                 else if(req.getIsDeleting()){
                     trainingManagementDAO.deleteTmClassSchedule(tmClassSchedule);
                 }
-                TmPersonnel personnel = tmPersonnelDAO.getTmPersonnelToCheckValidation(result.getPersonnelId(), result.getLoginid());
-                GSkillsToEmpTest gSkillsToEmpTest = inspSkillLevelDAO.getSkillToTestResult(personnel.getPisn(), tmClassScheduleDTO.getSkillLevel(),
+                TmPersonnel personnel = null;
+                List<TmPersonnel> personnelList = trainingManagementDAO.getTmPersonnelByPersonnelId(result.getPersonnelId());
+                if(personnelList != null && personnelList.size() > 0) {
+
+                    //As per requirement there should not be same personnel id for multiple login id.
+                    //But in database we found that there exist multiple record with same personnel id and different login id
+                    //That's why we are applying this filter.
+                    //If we found nothing then we are taking first one.
+                    personnel = personnelList.stream()
+                            .filter(item -> item.getPersonnelId().equals(result.getPersonnelId())
+                                    && ((item.getLoginid() == null && result.getLoginid() == null)
+                                    || (item.getLoginid() != null && item.getLoginid().equals(result.getLoginid()))))
+                            .findFirst()
+                            .orElse(null);
+
+                    if(personnel == null) {
+                        personnel = personnelList.get(0); //PersonnelId should be unique
+                    }
+                }
+                GSkillsToEmpTest gSkillsToEmpTest = null;
+                if(personnel != null) {
+                    gSkillsToEmpTest = inspSkillLevelDAO.getSkillToTestResult(personnel.getPisn(), tmClassScheduleDTO.getSkillLevel(),
                         tmClassSchedule.getClassScheduleSn(), tmClassScheduleDTO.getBusinessUnit());
+                }
 
                 if(req.getIsDeleting() == null || !req.getIsDeleting()) {
                     if(gSkillsToEmpTest == null) {
@@ -879,7 +900,9 @@ public class TrainingManagementService {
                         gSkillsToEmpTest.setTestConsumed("F");
                     }
                     PropertyHelper.copyProperties(tmClassSchedule, gSkillsToEmpTest);
+                    if(personnel != null) {
                     setValuesInSkillToEmpTest(gSkillsToEmpTest, tmClassScheduleDTO, personnel.getPisn());
+                    }
                     if("F".equals(gSkillsToEmpTest.getTestConsumed()) && tmClassScheduleDTO.getDateCompleted() != null) {
                         trainingManagementDAO.saveUpdateObject(gSkillsToEmpTest);
                     }
@@ -1407,6 +1430,10 @@ public class TrainingManagementService {
             tmPersonnelDTO.setRevision(tmPersonnelDTO.getRevision() + 1);
         }else{
             tmPersonnelDTO.setRevision(1);
+        }
+        
+        if(isNullorEmpty(tmPersonnelDTO.getInstructor())) {
+            tmPersonnelDTO.setInstructor("F");
         }
         
         TmPersonnel personnel = tmPersonnelDAO.getTmPersonnelToCheckValidation(tmPersonnelDTO.getPersonnelId(), tmPersonnelDTO.getLoginid());

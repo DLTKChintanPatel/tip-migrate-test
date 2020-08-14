@@ -1,4 +1,4 @@
-// LINT_TAG C49060D9CA75C86E45BD9E7293770C60C7E0E7393E2F811BA49E2731AD33C8D
+// LINT_TAG 847FB548A3DC4653ED67ADC7895B9D03B55BA7C31346C47B90D7A838D1BBEA13
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,9 +60,9 @@ public class GtToolCriticalityDAO extends BaseDAO {
             cr.add(Restrictions.eq("RStatus", req.getStatus()));
         }
            if("T".equals(req.getIsDefault())) {
-            cr.add(Restrictions.eq("appliesToAm", "T"));
+            cr.add(Restrictions.eq("isDefault", "T"));
             } else if("F".equals(req.getIsDefault())) {
-            cr.add(Restrictions.eq("appliesToAm", "F"));
+            cr.add(Restrictions.eq("isDefault", "F"));
         }
         cr.add(Restrictions.in("businessUnit", businessUnits));
         // RStaus & priority

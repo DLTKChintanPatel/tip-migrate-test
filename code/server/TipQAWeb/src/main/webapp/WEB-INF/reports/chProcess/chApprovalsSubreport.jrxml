@@ -141,7 +141,9 @@
 		<band height="26" splitType="Stretch">
 			<printWhenExpression><![CDATA[$P{chApprovalAttachments} != null && $P{chApprovalAttachments}.size() > 0]]></printWhenExpression>
 			<subreport>
-				<reportElement x="20" y="3" width="200" height="20" uuid="047c0680-d727-416b-a200-8264ce8dc2c0"/>
+				<reportElement x="20" y="3" width="200" height="20" uuid="047c0680-d727-416b-a200-8264ce8dc2c0">
+					<printWhenExpression><![CDATA[AND($P{chApprovalAttachments} != null, NOT($P{chApprovalAttachments}.isEmpty()))]]></printWhenExpression>
+				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($P{chApprovalAttachments})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["attachmentSubReport.jasper"]]></subreportExpression>
 			</subreport>

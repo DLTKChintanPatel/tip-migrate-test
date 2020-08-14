@@ -1,4 +1,4 @@
-// LINT_TAG AEEEFACA72268335964ABFDDB9800DEF29CE39412115EE7DB50570297B5061CA
+// LINT_TAG 597B56353662BA4FACA50DDE625B21CA57AE505656ECB716FC6C22E9F619A160
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2215,6 +2215,20 @@ public class CommonCodeMaintService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_TOOL_CRITICALITY_CODE");
         } else {
+            List<GtToolCriticality> toolCriticalityList = new ArrayList<>();
+
+            if ("T".equals(req.getIsDefault())) {
+                GtToolCriticalityRequestDTO getToolsRequestDTO = new GtToolCriticalityRequestDTO();
+                getToolsRequestDTO.setPriority(0L);
+                getToolsRequestDTO.setStatus("A");
+                getToolsRequestDTO.setIsDefault("T");
+                toolCriticalityList = gtToolCriticalityDAO.getAssetCriticalityCode(businessUnits, getToolsRequestDTO);
+
+                toolCriticalityList.forEach((toolCriticality) -> {
+                    toolCriticality.setIsDefault("F");
+                });
+            }
+
             if(req.isIsNew()) {
                 gtToolCriticality = new GtToolCriticality();
 
@@ -2227,7 +2241,6 @@ public class CommonCodeMaintService {
                 gtToolCriticality.setDateRevised(dateUtils.getCurrentDBDate());
                 gtToolCriticality.setRevisedBy(userInfo.getLoginId());
                 //set    RStatus & businessUnit
-                gtToolCriticalityDAO.saveOrUpdateAssetCriticalityCode(gtToolCriticality, req.isIsNew());
 
             } else {
                 gtToolCriticality.setIsDefault(req.getIsDefault());
@@ -2235,8 +2248,11 @@ public class CommonCodeMaintService {
                 gtToolCriticality.setToolCriticalityDesc(req.getToolCriticalityDesc());
                 gtToolCriticality.setDateRevised(dateUtils.getCurrentDBDate());
                 gtToolCriticality.setRevisedBy(userInfo.getLoginId());
-                gtToolCriticalityDAO.saveOrUpdateAssetCriticalityCode(gtToolCriticality, req.isIsNew());
             }
+
+            toolCriticalityList.add(gtToolCriticality);
+            gtToolCriticalityDAO.saveOrUpdateObjects(toolCriticalityList);
+
             response.setPriority(gtToolCriticality.getPriority());
             response.setToolCriticalityCode(gtToolCriticality.getToolCriticalityCode());
             response.setToolCriticalityDesc(gtToolCriticality.getToolCriticalityDesc());
@@ -2262,6 +2278,7 @@ public class CommonCodeMaintService {
             gtToolCriticality.setDateRevised(dateUtils.getCurrentDBDate());
             gtToolCriticality.setRevisedBy(userInfo.getLoginId());
             gtToolCriticality.setRStatus(req.getStatus());
+            gtToolCriticality.setIsDefault(req.getIsDefault());
             gtToolCriticalityDAO.saveOrUpdateAssetCriticalityCode(gtToolCriticality, req.isIsNew());
 
         }

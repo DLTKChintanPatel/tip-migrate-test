@@ -1,4 +1,4 @@
-// LINT_TAG 15A57F067729595757601D476B98B3B38FCE315F910CF2A38ABED887564ABDED
+// LINT_TAG DEB42F78EED79583332AA50E7CF6FFB9E3D0057071F1B882556FEDD8459BF79B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,110 @@ public final class StringHelper {
     public static final String EMPTY_STRING = "";
     
     public static final String NEWLINE = "\n";
+
+    public static Map<String, String> ext39Map = new HashMap<String, String>();
+
+    private static void loadExt39Map() {
+        ext39Map.put("1", "1");
+        ext39Map.put("2", "2");
+        ext39Map.put("3", "3");
+        ext39Map.put("4", "4");
+        ext39Map.put("5", "5");
+        ext39Map.put("6", "6");
+        ext39Map.put("7", "7");
+        ext39Map.put("8", "8");
+        ext39Map.put("9", "9");
+        ext39Map.put("0", "0");
+        ext39Map.put("A", "A");
+        ext39Map.put("B", "B");
+        ext39Map.put("C", "C");
+        ext39Map.put("D", "D");
+        ext39Map.put("E", "E");
+        ext39Map.put("F", "F");
+        ext39Map.put("G", "G");
+        ext39Map.put("H", "H");
+        ext39Map.put("I", "I");
+        ext39Map.put("J", "J");
+        ext39Map.put("K", "K");
+        ext39Map.put("L", "L");
+        ext39Map.put("M", "M");
+        ext39Map.put("N", "N");
+        ext39Map.put("O", "O");
+        ext39Map.put("P", "P");
+        ext39Map.put("Q", "Q");
+        ext39Map.put("R", "R");
+        ext39Map.put("S", "S");
+        ext39Map.put("T", "T");
+        ext39Map.put("U", "U");
+        ext39Map.put("V", "V");
+        ext39Map.put("W", "W");
+        ext39Map.put("X", "X");
+        ext39Map.put("Y", "Y");
+        ext39Map.put("Z", "Z");
+        ext39Map.put("-", "-");
+        ext39Map.put(".", ".");
+        ext39Map.put(" ", " ");
+        ext39Map.put("$", "$");
+        ext39Map.put("/", "/");
+        ext39Map.put("+", "+");
+        ext39Map.put("%", "%");
+        ext39Map.put("@", "%V");
+        ext39Map.put("`", "%W");
+        ext39Map.put("!", "/A");
+        ext39Map.put("a", "+A");
+        ext39Map.put("\"", "/B");
+        ext39Map.put("b", "+B");
+        ext39Map.put("#", "/C");
+        ext39Map.put("c", "+C");
+        ext39Map.put("$", "/D");
+        ext39Map.put("d", "+D");
+        ext39Map.put("%", "/E");
+        ext39Map.put("e", "+E");
+        ext39Map.put("&", "/F");
+        ext39Map.put("f", "+F");
+        ext39Map.put("'", "/G");
+        ext39Map.put("g", "+G");
+        ext39Map.put("(", "/H");
+        ext39Map.put("h", "+H");
+        ext39Map.put(")", "/I");
+        ext39Map.put("i", "+I");
+        ext39Map.put("*", "/J");
+        ext39Map.put("j", "+J");
+        ext39Map.put("+", "/K");
+        ext39Map.put("k", "+K");
+        ext39Map.put(",", "/L");
+        ext39Map.put("l", "+L");
+        ext39Map.put("m", "+M");
+        ext39Map.put("n", "+N");
+        ext39Map.put("/", "/O");
+        ext39Map.put("o", "+O");
+        ext39Map.put("p", "+P");
+        ext39Map.put("q", "+Q");
+        ext39Map.put("r", "+R");
+        ext39Map.put("s", "+S");
+        ext39Map.put("t", "+T");
+        ext39Map.put("u", "+U");
+        ext39Map.put("v", "+V");
+        ext39Map.put("w", "+W");
+        ext39Map.put("x", "+X");
+        ext39Map.put("y", "+Y");
+        ext39Map.put(":", "/Z");
+        ext39Map.put("z", "+Z");
+        ext39Map.put(";", "%F");
+        ext39Map.put("[", "%K");
+        ext39Map.put("{", "%P");
+        ext39Map.put("<", "%G");
+        ext39Map.put("\\", "%L");
+        ext39Map.put("|", "%Q");
+        ext39Map.put("=", "%H");
+        ext39Map.put("]", "%M");
+        ext39Map.put("}", "%R");
+        ext39Map.put(">", "%I");
+        ext39Map.put("^", "%N");
+        ext39Map.put("~", "%S");
+        ext39Map.put("?", "%J");
+        ext39Map.put("_", "%O");
+    }
     
     //lgh - 12/9/2015: reimplemented existing Pascal method from uUtilsGlobal. 
     //TODO Reimplement to be simpler and easier to read (less nested if statements).
@@ -302,7 +406,7 @@ public final class StringHelper {
 
         Pattern pattern = Pattern.compile(regex);
         Matcher matcher = pattern.matcher(text);
-        Map<String, String> map = new HashMap<String, String>();
+        Map<String, String> map = new HashMap<>();
 
         while (matcher.find()) {
             String fontSizeStr = matcher.group(); // String that matches the RegEx
@@ -358,6 +462,20 @@ public final class StringHelper {
 
     public static String nullSafeTrim(String str) {
         return str == null ? null: str.trim();
+    }
+    
+    public static String strToExt39(String inStr) {
+        StringBuilder sb = new StringBuilder(64);
+        if (ext39Map.isEmpty()) {
+            StringHelper.loadExt39Map();
+        }
+        if (inStr != null) {
+            for (int i = 0; i < inStr.length(); i++) {
+                String ch = inStr.substring(i, i+1);
+                sb.append(ext39Map.get(ch));
+            }
+        }
+        return sb.toString();
     }
 
 }

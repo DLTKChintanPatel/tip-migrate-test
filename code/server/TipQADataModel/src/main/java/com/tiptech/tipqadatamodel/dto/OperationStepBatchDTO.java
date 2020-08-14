@@ -1,4 +1,4 @@
-// LINT_TAG B5096460C29907498626B02F860B9C8D5279FD72432965508BF09E5A242A3E4C
+// LINT_TAG 64CC1B5C64F840125E7508BA5E3C6910190208955304A668CFE9C885ED99983C
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -42,6 +42,7 @@ public class OperationStepBatchDTO {
     private BigDecimal openNcCount;
     private BigDecimal closedNcCount;
     private BigDecimal openFailchainNcCount;
+    private String manufacturingPlanRequired;
 
     private long gworkOrderOperStepsPk;
 
@@ -523,5 +524,14 @@ public class OperationStepBatchDTO {
     public void setOpenFailchainNcCount(BigDecimal openFailchainNcCount) {
         this.openFailchainNcCount = openFailchainNcCount;
     }
+
+    public String getManufacturingPlanRequired() {
+        return manufacturingPlanRequired;
+    }
+
+    public void setManufacturingPlanRequired(String manufacturingPlanRequired) {
+        this.manufacturingPlanRequired = manufacturingPlanRequired;
+    }
+
 
 }
