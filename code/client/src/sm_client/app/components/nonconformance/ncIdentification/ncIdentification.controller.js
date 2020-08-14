@@ -1,4 +1,4 @@
-// LINT_TAG 1714AF9540079498676B42A3C79C1FE6BD44149156C1E168E76ABE493303593B
+// LINT_TAG 540EE1C618BAEA19493D96026B47D4CA20D11553CF5BA55E32CEBC550738542E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2408,7 +2408,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncLn", this.ncType.lockPoLineFld, this.ncType.poNumberValidate, "F");
 
         // Owner related fields
-        this.setElementState("owner", this.ncType.lockOwner, this.ncType.ownerValidate, "F");
+        this.setElementState("owner", this.ncType.ownerValidate, this.ncType.ownerValidate, "F");
 
         // Part number related fields use the same Validate rule, only ncPn can be edited
         this.setElementState("ncPn", this.ncType.lockPnFldGen, this.ncType.pnValidate, "F");
@@ -3905,7 +3905,6 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":               "owner",
             "ngChangeEventName":       "dataModified",
             "ngClickEventName":        "openOwnerFindForm",
-            "ngBlurEventName":         "lookUpOwner",
             "isDrilldown":             true,
             "maxlength":               8,
             "isLockIconVisible":       false,
@@ -7053,22 +7052,6 @@ class NcIdentificationController extends NonconformanceController {
             angular.element('#loginIdQuery').modal('show');
             openLoginIdFindForm(this);
         }, 0);
-    }
-
-    lookUpOwner() {
-        this.isOwnerValid = true;
-        let params = {
-            "loginId":      this.ncRecord.owner || '',
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getLoginIdForValidation( params ).then( result => result.data ).then(data => {
-            if (data.message) {
-                let warningMessage = this.getVariMessage(data.message);
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                this.isOwnerValid = false;
-            }
-        });
-        return this.isOwnerValid;
     }
 }
 
