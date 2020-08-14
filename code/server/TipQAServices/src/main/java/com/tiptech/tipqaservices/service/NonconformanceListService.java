@@ -1,4 +1,4 @@
-// LINT_TAG 3CF94393788BB6CD3DEA490B4443FDCE8C0C769AA579880EFACB83A2307B2AF5
+// LINT_TAG F79BA1D68214D6249C4AAC00D2E529414F96ACA3C74474BC3FE8C12BDE39BA4C
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -680,7 +680,7 @@ public class NonconformanceListService {
                         String join = "LEFT JOIN NC_MEMO_TEXT NC_MEMO_TEXT ON " +
                                 " NC_MEMO_TEXT.R_STATUS = 'A' " +
                                 " AND NC_MEMO_TEXT.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT" +
-                                " AND (NCLINE.INVESTIGATION_MTSN = NC_MEMO_TEXT.MTSM " +
+                                " AND (NCLINE.INVESTIGATION_MTSN = NC_MEMO_TEXT.MTSN " +
                                 " OR NCLINE.NCLINE_MTSN = NC_MEMO_TEXT.MTSN " +
                                 " OR NCLINE_C.CAUSE_MTSN = NC_MEMO_TEXT.MTSN " +
                                 " OR NCLINE_C.CORRECT_MTSN = NC_MEMO_TEXT.MTSN " +
