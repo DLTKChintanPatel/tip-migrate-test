@@ -34,8 +34,7 @@ Begin
 	select @cnt = count(1) from q_operation where id = 57;
 	if @cnt < 1
 	BEGIN
-		INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
-		VALUES (57, 'TEXT_WHICH_CONTAINS', 'fulltext', 'col like ''%snip%''', 'text', 'T');
+		INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED) VALUES (57, 'TEXT_WHICH_CONTAINS', 'fulltext', 'col like ''%snip%''', 'text', 'T');
 	End;
 
 	select @cnt = count(1) from q_op_group where name = 'fulltext';
