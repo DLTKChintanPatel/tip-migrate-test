@@ -1,4 +1,4 @@
-// LINT_TAG 744D12B92253BFD2C10BFB1EFE8D8E34F5D424A377AF35DCB22B60E4E6A7D5B1
+// LINT_TAG 4357AD76856800EB9BACADB7A124E6E452E63CAFE41D8156577A787A4365B546
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -30,6 +30,7 @@ public class CaTypeExt {
     public CaTypeExt() {
         this.notiTempltWarnUser = "Default CA Escalation Template";
         this.notiTempltEscalation = "Default CA Escalation Template";
+        this.notiTempltAssigned = "Default CA Escalation Template";
         this.notiTempltReassigned = "Default CA Notification Template";
     }
 
