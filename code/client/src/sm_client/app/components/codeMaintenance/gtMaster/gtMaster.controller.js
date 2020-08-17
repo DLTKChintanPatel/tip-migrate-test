@@ -1,4 +1,4 @@
-// LINT_TAG 1381037AC6A0E9A489A9579A319802AF33133F9809DE850859941606D4038E2B
+// LINT_TAG 895BCF54645119B96ABA4A49F2F78F59E12C55A413E57F757029C3C959A7D97B
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -618,26 +618,7 @@ class GTMasterController extends CodeMaintenanceController {
         if (this.domain.newRecord || this.domain.recordEdited || cleanup) {
             let gtMasterParams = {};
             gtMasterParams = angular.copy(this.domain.gtMaster);
-            gtMasterParams.lastActivityDate = this.dateToFrmtDate(gtMasterParams.lastActivityDate);
-            gtMasterParams.lastCalDate = this.dateToFrmtDate(gtMasterParams.lastCalDate);
-            gtMasterParams.calDueDate = this.dateToFrmtDate(gtMasterParams.calDueDate);
-            gtMasterParams.statusCodeDate = this.dateToFrmtDate(gtMasterParams.statusCodeDate);
-            gtMasterParams.delinqNoticeDate = this.dateToFrmtDate(gtMasterParams.delinqNoticeDate);
-            gtMasterParams.purchaseDate = this.dateToFrmtDate(gtMasterParams.purchaseDate);
-            gtMasterParams.freqChangeDate = this.dateToFrmtDate(gtMasterParams.freqChangeDate);
-            gtMasterParams.escCalibDate = this.dateToFrmtDate(gtMasterParams.escCalibDate);
-            gtMasterParams.escTransDate = this.dateToFrmtDate(gtMasterParams.escTransDate);
-            gtMasterParams.contractAuthDate = this.dateToFrmtDate(gtMasterParams.contractAuthDate);
-            gtMasterParams.contractPostDate = this.dateToFrmtDate(gtMasterParams.contractPostDate);
-            gtMasterParams.dueDate = this.dateToFrmtDate(gtMasterParams.dueDate);
-            gtMasterParams.invDate = this.frmtDateDetailedToDate(gtMasterParams.invDate, true);
-            gtMasterParams.invRefDocDate = this.dateToFrmtDate(gtMasterParams.invRefDocDate, true);
-            gtMasterParams.invPostDate = this.frmtDateDetailedToDate(gtMasterParams.invPostDate, true);
-            gtMasterParams.dateService = this.dateToFrmtDate(gtMasterParams.dateService);
-            gtMasterParams.dateService = this.dateToFrmtDate(gtMasterParams.dateService);
-            gtMasterParams.recalcCalStatusDate = this.dateToFrmtDate(gtMasterParams.recalcCalStatusDate);
-            gtMasterParams.dateConfirmed = this.dateToFrmtDate(gtMasterParams.dateConfirmed);
-            gtMasterParams.dateModified = this.dateToFrmtDate(gtMasterParams.dateModified);
+            this.changeDateFormatForSaving(gtMasterParams);
             gtMasterParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             gtMasterParams.isNew = this.domain.newRecord;
             if (!cleanup || !gMasterParams.newRecord) {
@@ -897,6 +878,8 @@ class GTMasterController extends CodeMaintenanceController {
             let newGtMasterRecord = angular.copy(this.domain.currentSelectedRecord);
             newGtMasterRecord.toolNum = this.domain.copyWizardNewRecordAssetNumber.toUpperCase();
             newGtMasterRecord.isNew = true;
+            newGtMasterRecord.calStatus = "N";
+            this.changeDateFormatForSaving(newGtMasterRecord);
             this.domain.copyWizardNewRecordList.push(newGtMasterRecord);
             let warningMessage = this.vari[0].ASSET_HAS_BEEN_ADDED_IN_QUEUE_TO_BE_COPIED;
             warningMessage = warningMessage.replace("%1%", this.domain.copyWizardNewRecordAssetNumber.toUpperCase());
@@ -1484,6 +1467,29 @@ class GTMasterController extends CodeMaintenanceController {
             "moduleCode":   moduleCode
         };
         return this.dataService.recordLockStatusWithValue(params);
+    }
+
+    changeDateFormatForSaving(newGtMasterRecord) {
+        newGtMasterRecord.lastActivityDate = this.dateToFrmtDate(newGtMasterRecord.lastActivityDate);
+        newGtMasterRecord.lastCalDate = this.dateToFrmtDate(newGtMasterRecord.lastCalDate);
+        newGtMasterRecord.calDueDate = this.dateToFrmtDate(newGtMasterRecord.calDueDate);
+        newGtMasterRecord.statusCodeDate = this.dateToFrmtDate(newGtMasterRecord.statusCodeDate);
+        newGtMasterRecord.delinqNoticeDate = this.dateToFrmtDate(newGtMasterRecord.delinqNoticeDate);
+        newGtMasterRecord.purchaseDate = this.dateToFrmtDate(newGtMasterRecord.purchaseDate);
+        newGtMasterRecord.freqChangeDate = this.dateToFrmtDate(newGtMasterRecord.freqChangeDate);
+        newGtMasterRecord.escCalibDate = this.dateToFrmtDate(newGtMasterRecord.escCalibDate);
+        newGtMasterRecord.escTransDate = this.dateToFrmtDate(newGtMasterRecord.escTransDate);
+        newGtMasterRecord.contractAuthDate = this.dateToFrmtDate(newGtMasterRecord.contractAuthDate);
+        newGtMasterRecord.contractPostDate = this.dateToFrmtDate(newGtMasterRecord.contractPostDate);
+        newGtMasterRecord.dueDate = this.dateToFrmtDate(newGtMasterRecord.dueDate);
+        newGtMasterRecord.invDate = this.frmtDateDetailedToDate(newGtMasterRecord.invDate, true);
+        newGtMasterRecord.invRefDocDate = this.dateToFrmtDate(newGtMasterRecord.invRefDocDate, true);
+        newGtMasterRecord.invPostDate = this.frmtDateDetailedToDate(newGtMasterRecord.invPostDate, true);
+        newGtMasterRecord.dateService = this.dateToFrmtDate(newGtMasterRecord.dateService);
+        newGtMasterRecord.dateService = this.dateToFrmtDate(newGtMasterRecord.dateService);
+        newGtMasterRecord.recalcCalStatusDate = this.dateToFrmtDate(newGtMasterRecord.recalcCalStatusDate);
+        newGtMasterRecord.dateConfirmed = this.dateToFrmtDate(newGtMasterRecord.dateConfirmed);
+        newGtMasterRecord.dateModified = this.dateToFrmtDate(newGtMasterRecord.dateModified);
     }
 }
 
