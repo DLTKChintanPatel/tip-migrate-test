@@ -18,7 +18,11 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6 has-feedback">
-                    <input type="text" class="form-control uppercase" ng-model="vm.domain.queryObject.partNumber" name="none" autocomplete="off"><span ng-click="vm.openPartFindForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" list="partNumberMRUList" class="form-control uppercase" ng-model="vm.domain.queryObject.partNumber" name="none" autocomplete="off">
+                    <datalist id="partNumberMRUList">
+                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    </datalist>
+                    <span ng-click="vm.openPartFindForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">

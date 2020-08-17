@@ -41,7 +41,7 @@
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].PART_NUMBER}}</label>
                                 <input type="text" class="form-control" ng-disabled="vm.forcedPartNumber != '' || vm.findForm.disablePartNumber" ng-model="vm.findForm.partNumber" list="workOrderPnList"  name="none" autocomplete="off"/>
-                                <datalist id="workOrderPnList">
+                                <datalist id="workOrderPnList" ng-disabled="vm.forcedPartNumber != '' || vm.findForm.disablePartNumber">
                                     <option ng-repeat="pnData in vm.pnMRU" value="{{pnData}}"></option>
                                 </datalist>
                             </div>

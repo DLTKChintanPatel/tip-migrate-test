@@ -1,4 +1,4 @@
-// LINT_TAG 7B10EC398A5872A82FB356D627470901ABC8D60962E20F63209B2FEB86B8B8A3
+// LINT_TAG B4F50081BA1143238C3D8DE4002FE6CBEBAB5D610C6A9B67A3C46E412E7969AE
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -20,6 +20,7 @@ class QueryBuildController extends PurchasingDetailController {
         this.siteCodeArray = [];
         this.purchaseData = this.queryBuildService.purchaseData;
 
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         let self = this;
 
         if (this.vari) {

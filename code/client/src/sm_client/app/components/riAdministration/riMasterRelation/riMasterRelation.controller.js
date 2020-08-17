@@ -1,4 +1,4 @@
-// LINT_TAG 3AE4410DFD2F6EC57B12792C802082FAC90965EF212A8EBC7D5BE2F81CFC1AB0
+// LINT_TAG 3729E00BB83C187736E5C0A2C5234BFBB8DDDB2EA468312B12B15E7EB17F2C14
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -22,7 +22,7 @@ class RiMasterRelationController extends ComponentController {
         this.riMasterRelationService = rimasterrelationservice;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }

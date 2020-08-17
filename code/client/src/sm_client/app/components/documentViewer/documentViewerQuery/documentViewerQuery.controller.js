@@ -1,4 +1,4 @@
-// LINT_TAG 725E6A2FB41A72D03A875608223F9E63F89CBFA4F1F9B02310503D14D22F1FA2
+// LINT_TAG 46F19BE5FB4B75AF943DA1EEA49EA4FFE357BF47B069F9E23FE87E8FFB30330
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -29,6 +29,7 @@ class DocumentViewerQueryController extends DocumentViewerController {
         this.service = documentViewerQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.initMiscProperties();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         var self = this;
 
         $scope.$on( 'tip:logout', () => {

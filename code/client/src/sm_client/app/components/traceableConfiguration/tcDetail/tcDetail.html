@@ -736,7 +736,11 @@
                                 <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control required-field" ng-disabled="vm.isScreenViewOnly" ng-model="vm.modifyTcRecord.ulPartNumber" ng-blur="vm.getItemMasterRecordData(true)" type="text" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartNumberFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control required-field" list="partNumberMRUList" ng-disabled="vm.isScreenViewOnly" ng-model="vm.modifyTcRecord.ulPartNumber" ng-blur="vm.getItemMasterRecordData(true)" type="text" capitalize="true" name="none" autocomplete="off">
+                                <datalist id="partNumberMRUList" ng-disabled="vm.isScreenViewOnly">
+                                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                </datalist>
+                                <span ng-click="vm.openPartNumberFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -859,7 +863,11 @@
                                 <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control required-field" ng-model="vm.newTcRecord.ulPartNumber" type="text" ng-blur="vm.getItemMasterRecordData()" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control required-field" list="partNumberMRUListNC" ng-model="vm.newTcRecord.ulPartNumber" type="text" ng-blur="vm.getItemMasterRecordData()" capitalize="true" name="none" autocomplete="off">
+                                <datalist id="partNumberMRUListNC">
+                                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                </datalist>
+                                <span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>     
                         <div class="row margin-btn-rows">

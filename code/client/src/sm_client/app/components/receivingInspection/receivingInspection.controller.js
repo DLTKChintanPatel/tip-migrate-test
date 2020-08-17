@@ -1,4 +1,4 @@
-// LINT_TAG D90831A830D8A008A5E895F2A10E9864EDAE217276B4FD3585F43D1FBA64F2FD
+// LINT_TAG CAAE7EAB8342F59D557C68D6C19CF7F4BF13A398F46324F31A4C22C611F90B3C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -19,6 +19,7 @@ class ReceivingInspectionController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.receivingInspectionService = receivingInspectionService;
         this.vari = this.dataService.returnLanguage();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.timeout = $timeout;
         this.notificationService = notificationService;
         if (!this.vari) {

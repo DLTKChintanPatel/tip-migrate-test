@@ -1,4 +1,4 @@
-// LINT_TAG 427313F3AC911622E4F32B7264A1A4AA911A0CD225AF0D118F2E08BEF01A9159
+// LINT_TAG 90BFE91ABAE71CBCACC5D420B769832D2495D4FD7126523052BF971EA205C81A
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -25,7 +25,7 @@ class RiFaiQueryController extends RiFaiController {
         if ( !this.domain.queryData ) {
             this.initQueryData();
         }
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.activate();
 
         var self = this;

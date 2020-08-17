@@ -1,4 +1,4 @@
-// LINT_TAG 1961926DE8341D1A6EE5B26238EC23DF32F1229834695EC18BD2DEEBDD8682A6
+// LINT_TAG 9BE0BDCE0A56DC882984B1E56D6DD70E1489385F278D838F0D001C1C5F3E6B17
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -23,6 +23,8 @@ class RiSpecificCriteriaController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+
         this.gdtPrimaryList = [ "~", "!", "#", "$", "%", "^", "&", "*", "_", "{", "}", "|", ":", "<", ">", "?", ";", "[", "]", "\\" ];
         // this.rispecificcriteriadomain = rispecificcriteriadomain
 

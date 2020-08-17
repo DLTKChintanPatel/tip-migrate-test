@@ -1,4 +1,4 @@
-// LINT_TAG 334DF38925F4E413FCABA5025D622C205FF71AE05074F4A9BD47230DDEC9A851
+// LINT_TAG A9A9CB405C9ED9C9E2EFDF2AF2A74C4E4B2AEA5D6D0C5BECC5EFE62336D727A2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -23,6 +23,7 @@ class InventoryItemNumberFindFormController extends ComponentController {
         this.inventoryItemNumberListGridContainer = 'inventoryItemNumberListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.routeTypes = [];
         this.setupDone = true;
         this.forcedPartNumber = "";
@@ -33,7 +34,7 @@ class InventoryItemNumberFindFormController extends ComponentController {
     }
 
     init() {
-        $('#InventoryItemNumberFind').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#InventoryItemNumberFind').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#InventoryItemNumberFind').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#InventoryItemNumberFind').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

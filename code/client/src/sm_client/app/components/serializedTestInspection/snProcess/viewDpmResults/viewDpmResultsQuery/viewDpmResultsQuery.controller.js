@@ -1,12 +1,10 @@
-// LINT_TAG C3939F0B9206D9CE75C84DA85014EEDE2FF26B10CB53303089844234C5700B1B
+// LINT_TAG FBA4267C3AD57DB2A3CEADED6C40BE35C8CD816B026B7D202B76B2937F314498
 'use strict';
 import $log from 'hlog';
 import ViewDpmResultsController from '../viewDpmResults.controller';
 import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openPartGroupFindForm } from '../../../../common/partGroupFindForm/partGroupFindForm.controller';
 import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
-
-
 
 class ViewDpmResultsQueryController extends ViewDpmResultsController {
     constructor(viewDpmResultsQueryService, dataService, $state, viewdpmresultsdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -17,10 +15,11 @@ class ViewDpmResultsQueryController extends ViewDpmResultsController {
         this.domain = viewdpmresultsdomain;
         this.viewDpmResultsQueryService = viewDpmResultsQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -40,18 +39,17 @@ class ViewDpmResultsQueryController extends ViewDpmResultsController {
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
         }, this);
-        
+
         if (!this.$state.previousState.name.includes('viewdpmresults')) {
             this.initializeVariables();
         }
 
         this.domain.setCurrentGridResults(this.domain.viewDpmResultsGridData);
-
     }
 
-    initializeVariables(){
+    initializeVariables() {
         this.domain.queryObject.partNumber = "";
-        this.domain.queryObject.partGrp ="";
+        this.domain.queryObject.partGrp = "";
         this.domain.queryObject.operationCode = "";
         this.domain.queryObject.opportunities = null;
         this.domain.queryObject.defects = null;
@@ -64,73 +62,70 @@ class ViewDpmResultsQueryController extends ViewDpmResultsController {
         this.domain.queryObject.appliesToSn = true;
     }
 
-    performQuery(){
-        let params ={
-            businessUnit: this.userData.businessUnit,
-            partNumber: this.domain.queryObject.partNumber,
-            partGrp: this.domain.queryObject.partGrp,
-            operationCode: this.domain.queryObject.operationCode,
-            opportunities: this.domain.queryObject.opportunities,
-            defects: this.domain.queryObject.defects,
-            onePointDpm: this.domain.queryObject.onePointDpm,
-            threePointDpm: this.domain.queryObject.threePointDpm,
-            appliesToAll: this.domain.queryObject.appliesToAll == true ? "T" :"F",
-            appliesToIp: this.domain.queryObject.appliesToIp == true ? "T" :"F",
-            appliesToSn: this.domain.queryObject.appliesToSn == true ? "T" :"F",
-            dateCalculatedFrom: this.domain.queryObject.dateCalculatedFrom ? this.dateToFrmtDate(this.domain.queryObject.dateCalculatedFrom) : this.domain.queryObject.dateCalculatedFrom,
-            dateCalculatedTo: this.domain.queryObject.dateCalculatedTo ? this.dateToFrmtDate(this.domain.queryObject.dateCalculatedTo) : this.domain.queryObject.dateCalculatedTo,
-        }
+    performQuery() {
+        let params = {
+            "businessUnit":       this.userData.businessUnit,
+            "partNumber":         this.domain.queryObject.partNumber,
+            "partGrp":            this.domain.queryObject.partGrp,
+            "operationCode":      this.domain.queryObject.operationCode,
+            "opportunities":      this.domain.queryObject.opportunities,
+            "defects":            this.domain.queryObject.defects,
+            "onePointDpm":        this.domain.queryObject.onePointDpm,
+            "threePointDpm":      this.domain.queryObject.threePointDpm,
+            "appliesToAll":       this.domain.queryObject.appliesToAll == true ? "T" : "F",
+            "appliesToIp":        this.domain.queryObject.appliesToIp == true ? "T" : "F",
+            "appliesToSn":        this.domain.queryObject.appliesToSn == true ? "T" : "F",
+            "dateCalculatedFrom": this.domain.queryObject.dateCalculatedFrom ? this.dateToFrmtDate(this.domain.queryObject.dateCalculatedFrom) : this.domain.queryObject.dateCalculatedFrom,
+            "dateCalculatedTo":   this.domain.queryObject.dateCalculatedTo ? this.dateToFrmtDate(this.domain.queryObject.dateCalculatedTo) : this.domain.queryObject.dateCalculatedTo,
+        };
         this.viewDpmResultsQueryService.getViewDpmResultsQueryResult(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#warningMessViewDpmResultsQueryModal").modal("show")
-            }
-            else{
+                angular.element("#warningMessViewDpmResultsQueryModal").modal("show");
+            } else {
                 this.domain.clear();
                 this.domain.viewDpmResultsGridData = data.viewDpmResultsList || [];
                 this.$state.go( 'app.viewdpmresults.viewdpmresultslist' );
             }
-        })
+        });
     }
 
-    clearScreen(){
+    clearScreen() {
         this.initializeVariables();
     }
 
-    openPartNumberFindFormModal(){
+    openPartNumberFindFormModal() {
         openPartNumberFindForm(this, true);
     }
 
-    partNumberFindFormGridClickOK(selectedRows){
+    partNumberFindFormGridClickOK(selectedRows) {
         angular.element("#partNumberQuery").modal("hide");
-        if(selectedRows && selectedRows.length > 0){
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.partNumber = selectedRows[0].partNumber;
-            
         }
     }
 
-    openPartGroupFindFormModal(){
+    openPartGroupFindFormModal() {
         angular.element("#partGroupQuery").modal("show");
         openPartGroupFindForm(this);
     }
 
-    partGroupFindFormGridClickOK(selectedRows){
+    partGroupFindFormGridClickOK(selectedRows) {
         angular.element("#partGroupQuery").modal("hide");
-        if(selectedRows && selectedRows.length > 0){
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.partGrp = selectedRows[0].partGroup;
         }
     }
 
-    openOperationFindFormModal(){
-        openOperationFindForm(this, {appliesTo:[]}, false);
+    openOperationFindFormModal() {
+        openOperationFindForm(this, { "appliesTo": [] }, false);
     }
 
-    selectOperationFind(selectedRows){
-        if(selectedRows && selectedRows.length > 0){
+    selectOperationFind(selectedRows) {
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.operationCode = selectedRows[0].operationCode;
         }
     }
-  
 }
 
 export default ViewDpmResultsQueryController;

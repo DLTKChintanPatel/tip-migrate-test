@@ -1,4 +1,4 @@
-// LINT_TAG 78EAD1629F057C046DE3EDDFB8F4164D9C274BDB166B80C313A0D9C6FF01F28F
+// LINT_TAG E394FC60CBB8D6C2E59A109F819489A3C91A38DCB5C52A1287B945593C219551
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -19,6 +19,7 @@ class ncDailyActivityLogController extends ncReportsController {
         this.ncDailyActivityLogService = ncDailyActivityLogService;
         this.record = {};
         this.userData = this.dataService.getUser().getUserData();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
 
         this.activate();
         this.resetFields();

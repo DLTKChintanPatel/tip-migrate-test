@@ -1,4 +1,4 @@
-// LINT_TAG 6555912A3370DF7FC6766AE164FDCFEFFCAA3E633E00AA908A9FF8B049F7EC83
+// LINT_TAG 899C688595445C8D2A91E6793D643BCB51559D7599947DAE7DC83F11B31102AB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -16,12 +16,13 @@ class SerialAssignFindFormController {
         this.serialAssignListGridContainer = 'serialAssignListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.initialize();
         currentScope = this;
     }
 
     initialize () {
-        $('#serialAssignQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#serialAssignQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#serialAssignQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#serialAssignQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

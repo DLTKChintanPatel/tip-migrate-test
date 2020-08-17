@@ -1,4 +1,4 @@
-// LINT_TAG 540EE1C618BAEA19493D96026B47D4CA20D11553CF5BA55E32CEBC550738542E
+// LINT_TAG E5251C1D83C85986FD02670FEFE2ABAD92ED439EB332C83EAAA3063B542748EE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -134,6 +134,7 @@ class NcIdentificationController extends NonconformanceController {
         this.isPoValid = true;
         this.workOrderLotInteg = false;
         this.isOwnerValid = true;
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         // if(this.$state.previousState == "app.ipinspect.ipinspectresult" && this.stateParams){
         //     this.domain.setNcType(this.stateParams.ncType);
         //     this.isFrom

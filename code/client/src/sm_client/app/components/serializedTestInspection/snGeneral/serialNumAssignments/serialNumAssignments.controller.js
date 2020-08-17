@@ -1,4 +1,4 @@
-// LINT_TAG D2DB51F60593AE777AAF81CF912F28EA9100047DA16E7A33C21E6DE5200FD210
+// LINT_TAG 4C0836D130BA389D619FF6F16B6B98E7F8181B98FB0CD1EA89ACB8D34943E0F8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -22,7 +22,7 @@ class SerialNumAssignmentsController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();

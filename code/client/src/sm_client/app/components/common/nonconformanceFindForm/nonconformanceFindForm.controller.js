@@ -1,4 +1,4 @@
-// LINT_TAG 34932DC6AFED5757444A5CD8AF03B88A6E4121E7445208A61030B20D4BA5ACE1
+// LINT_TAG 4CC61BE56DB243DA09AC3E9DC3B727B2DE5CB07516A07315600761ED53A5D59E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -28,11 +28,12 @@ class NonconformanceFindFormController {
         this.nonconformanceListGridContainer = 'nonconformanceListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.initialize();
     }
 
     initialize() {
-        $('#nonconformanceQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#nonconformanceQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#nonconformanceQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#nonconformanceQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

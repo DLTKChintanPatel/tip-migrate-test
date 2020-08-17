@@ -1,4 +1,4 @@
-// LINT_TAG DA1DE3345E15B26FC9E14ED2520B78503273836D90E00F4A7D99B68DE24C75CC
+// LINT_TAG FB826130ABE4E0E15E518903BDE7079447EBBE8A3D9DC9A5765B8141438480C
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -19,6 +19,7 @@ class TetsInspectionCreateController extends TestInspectController {
         this.timeout = $timeout;
         this.dataObject = {};
         this.userData = this.dataService.getUser().getUserData();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.dataObject.defectCodeList = [];
         this.isMultiple = false;
         this.restService = restService;

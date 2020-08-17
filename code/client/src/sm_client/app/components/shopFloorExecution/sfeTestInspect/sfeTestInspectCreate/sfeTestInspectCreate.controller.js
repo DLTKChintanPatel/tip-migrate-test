@@ -1,4 +1,4 @@
-// LINT_TAG EF36FCF9736AFDBC133418BBB7B362069538EFAF6835EFA489599975E8037D31
+// LINT_TAG 54BE44C1BDAB08ECBE377B489752624422CFECB6145904CCAFBED07515E4A7CC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -40,7 +40,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
         this.activate();
         // this.loadCustomElements();
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         let self = this;
         this.$stateParams = $stateParams;
         $log.info("TestInspect Constructor for[", name, "]");

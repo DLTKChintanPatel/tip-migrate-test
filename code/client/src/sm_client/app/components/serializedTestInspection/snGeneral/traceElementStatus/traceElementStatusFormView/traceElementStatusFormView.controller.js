@@ -1,4 +1,4 @@
-// LINT_TAG 4835BD904A0362C6E757643C2AC5E2B6B91EF634C8980C5D89C566C9A0271838
+// LINT_TAG 31A2296765CB7CC4B58827CC47179B3EC597D7556363B6049AC4DAD628F0D618
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -27,7 +27,7 @@ class TraceElementStatusFormViewController extends TraceElementStatusController 
         this.historyListGridContainer = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GRID_CONTAINER;
         this.historyListGenericName = this.enums.INTERNAL_CUST_SN_REL_HISTORY_LIST_GENERIC_NAME;
         this.historyList = [];
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         var self = this;
 
         $scope.$on( 'tip:logout', () => {

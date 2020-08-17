@@ -1,4 +1,4 @@
-// LINT_TAG CFD967B1D9709E5D82A95726D551F08610D8A1B147392B5940805832A4A92969
+// LINT_TAG 191181FC0B6735A99929A2AAC2097D7746BCE6A0B755B725E5B72D473C16F044
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -26,6 +26,7 @@ class SourceCreateController extends ComponentController {
             this.initLanguage($timeout);
         }
         this.clear();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         let self = this;
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
