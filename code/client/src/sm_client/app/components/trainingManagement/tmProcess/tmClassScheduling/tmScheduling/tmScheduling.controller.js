@@ -1,4 +1,4 @@
-// LINT_TAG 2CA3F1CD89F323C19304AB014A23EF6EEEB5604BDFDCDD34D5AD1F83A3FB9B1C
+// LINT_TAG 95875415F8C225DE7CBB5AF440171FCA9ECA739CD77231ECF8545E23F8FFD22E
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -389,6 +389,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                                 this.tmClassSchedulingListData = data.tmClassScheduleDTO[0].tmSchedulingDTO;
                             }
                             this.originalClassSchedulingData = angular.copy(this.tmClassSchedulingListData);
+                            this.domain.currentSelectedRecord.tmSchedulingDTO = angular.copy(this.tmClassSchedulingListData);
                             this.domain.recordEdited = false;
                             this.domain.saveDataDisable = true;
                             this.selectedRelationKey = null;
