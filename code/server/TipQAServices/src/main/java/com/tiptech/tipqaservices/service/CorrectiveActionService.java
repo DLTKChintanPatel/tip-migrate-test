@@ -1,4 +1,4 @@
-// LINT_TAG 55190DFE995300BC295F9D963ACFA0DD17A974A912ECD1F27C1EBA5D98B24B79
+// LINT_TAG E37308E46B1C4C8C7B48FA3B8D930F33C84C3401C8AB8BE16A78A28EC6254235
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1230,7 +1230,8 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 
                 
-                if(request.isIsCaCreating() && (isNullorEmpty(caRecord.getModLinkFrom()) || !("AM").equals(caRecord.getModLinkFrom()))){ // #37304 : Ignore validation when creating CA from AM, perform validation in all other cases
+                if((request.isIsCaCreating() || request.isIsCaUpdating())
+                    && (isNullorEmpty(caRecord.getModLinkFrom()) || !("AM").equals(caRecord.getModLinkFrom()))){ // #37304 : Ignore validation when creating CA from AM, perform validation in all other cases
                     String resp = validateCorrectiveActionData(caRecord, caType, request.getUserAcceptedAllWarnings());
                     if (!isNullorEmpty(resp)) {
                         response.setMessage(resp);
@@ -2892,6 +2893,13 @@ public class CorrectiveActionService extends BaseDAO {
 //                    break;
 //            }
 //        }
+
+        validation = ValidationType.fromString(aType.getCaTypeExt().getOwnerValidate());
+        resultPair = validationService.validateLoginidBum(aCorrect.getOwner(), aCorrect.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("owner", validation.getText());
+        }
+
         String tempMessage = "";
         if (fails.size() > 0) {
             tempMessage = new ObjectMapper().writeValueAsString(fails);
