@@ -33,8 +33,8 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_STARTED}}" ng-mouseenter="vm.openHelpInfo('Date_Repair_Started', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REPAIR_STARTED}}</label>
-                    <input type="date" ng-change="vm.recordEdited()" ng-disabled="vm.domain.viewOnly" class="form-control" ng-model="vm.record.repairStartDate" >
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_STARTED}}" ng-mouseenter="vm.openHelpInfo('Date_Repair_Started', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REPAIR_STARTED}}</label><span class="required">*</span>
+                    <input class="required-field form-control" type="date" id="repaireStateDate" ng-change="vm.recordEdited()" ng-disabled="vm.domain.viewOnly" ng-model="vm.record.repairStartDate" >
                 </div>
             </div>
         </div>

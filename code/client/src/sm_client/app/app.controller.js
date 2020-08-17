@@ -1,4 +1,4 @@
-// LINT_TAG 8AB247A60C493B626E0AB9EB3BAFE386ECFF11A3844881AE7645823D6B33769A
+// LINT_TAG 2B08C6A15FE864F8428A32DC109A4034A81BB20B8F4638F8B3FF2D9DFB37B2BC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -5264,6 +5264,7 @@ class AppController extends ComponentController {
         this.selectedStockRoom = gtStockRoom;
         this.gtStockRoomList = gtStockRoomList;
         this.userData.gtData = this.userData.gtData ? this.userData.gtData : {};
+        this.userData.gtData.stockRoomList = this.gtStockRoomList;
         if (this.gtStockRoomList && this.gtStockRoomList.length > 0 && this.loadGtAllAccessItem) {
             this.loadGtAllAccessItem = false;
             this.loadAllGtAccessTypeOnceToCheckAccess();

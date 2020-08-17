@@ -1,4 +1,4 @@
-// LINT_TAG 6A048B2D769164AB921B88BF69948781E3AE125AD5462AB8837B947E7F975EFD
+// LINT_TAG B54C723A45D7EFC439A9D00B7C850026A165A5F659D7CB4DA592905FDA2D7700
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -73,13 +73,21 @@ class assetRepairFormViewController extends AssetRepairController {
             self.getCommentsText();
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if (self.record.toolNum && self.record.toolNum != "") {
+            if (self.record.toolNum && self.record.toolNum != "" && self.record.repairStartDate) {
                 self.saveDataAsset(self.record);
-            } else {
+            } else if (!self.record.toolNum || self.record.toolNum == "") {
                 self.warningMessage = self.vari[0].PLEASE_ENTER_TOOL_NUM_BEFORE_CONTI;
                 self.warningMessOkClickAction = () => {
                     setTimeout(() => {
                         $('#toolClass').focus();
+                    }, 500);
+                };
+                angular.element('#warningMessassetRepairFormView').modal('show');
+            } else {
+                self.warningMessage = self.vari[0].PLEASE_ENTER_A_DATE_REPAIR_STARTED_BEFORE_CONTINUING;
+                self.warningMessOkClickAction = () => {
+                    setTimeout(() => {
+                        $('#repairStateDate').focus();
                     }, 500);
                 };
                 angular.element('#warningMessassetRepairFormView').modal('show');
@@ -186,7 +194,6 @@ class assetRepairFormViewController extends AssetRepairController {
             action();
         }
     }
-
     recordEdited() {
         this.domain.saveDataDisable = false;
         this.domain.recordEdited = true;
