@@ -10,10 +10,11 @@
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-3">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                             <input id="workOrder" type="text" min="0" class="form-control" list="workOrderMRUList"
-                                   ng-model="vm.domain.workOrder" name="workOrder" autocomplete="off"><span
-                            ng-click="vm.openWorkOrderFindForm()"
+                                   ng-model="vm.domain.workOrder" name="workOrder" autocomplete="off"
+                                   ng-focus="vm.helpModaListener(vm.vari[0].WORK_ORDER, 'Work_Order', vm)" >
+                            <span ng-click="vm.openWorkOrderFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(90% - 46px); line-height: 73px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             <datalist id="workOrderMRUList">
@@ -24,29 +25,33 @@
                     </div>
                     <div class="row">
                         <div class="col-md-3">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Operation_Code', vm)" >{{vm.vari[0].OPERATION_CODE}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
                             <input id="operationCode" type="text" min="0" class="form-control"
-                                   ng-model="vm.domain.operationCode" name="operationCode" autocomplete="off"><span
-                            ng-click="vm.openWorkOrderOperationStepsFindForm()"
+                                   ng-model="vm.domain.operationCode" name="operationCode" autocomplete="off"
+                                   ng-focus="vm.helpModaListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', vm)" >
+                            <span ng-click="vm.openWorkOrderOperationStepsFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 73px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-md-3">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STEP_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Step_Order_Sub_Step_Order', vm)" >{{vm.vari[0].STEP_ORDER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STEP_ORDER}}">{{vm.vari[0].STEP_ORDER}}</label>
                             <input id="stepOrder" type="text" min="0" class="form-control"
-                                   ng-model="vm.domain.stepOrder" name="stepOrder" autocomplete="off">
+                                   ng-model="vm.domain.stepOrder" name="stepOrder" autocomplete="off"
+                                   ng-focus="vm.helpModaListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', vm)" >
                         </div>
                         <div class="col-md-3">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Step_Order_Sub_Step_Order', vm)" >{{vm.vari[0].SUB_STEP_ORDER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}">{{vm.vari[0].SUB_STEP_ORDER}}</label>
                             <input id="subStepOrder" type="text" min="0" class="form-control"
-                                   ng-model="vm.domain.subStepOrder" name="subStepOrder" autocomplete="off">
+                                   ng-model="vm.domain.subStepOrder" name="subStepOrder" autocomplete="off"
+                                   ng-focus="vm.helpModaListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', vm)" >
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-3">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Asset_Number', vm)" >{{vm.vari[0].ASSET_NUMBER}}</label>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                             <input id="toolNumber" type="text" min="0" class="form-control"
-                                   ng-model="vm.selectedRecordTool.toolNumber" ng-disabled="true" name="toolNumber" autocomplete="off">
+                                   ng-model="vm.selectedRecordTool.toolNumber" ng-disabled="true" name="toolNumber" autocomplete="off"
+                                   ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)" >
                         </div>
                     </div>
                 </div>

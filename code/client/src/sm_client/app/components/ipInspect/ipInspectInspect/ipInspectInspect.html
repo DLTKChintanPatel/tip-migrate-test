@@ -56,45 +56,51 @@
                 <!-- Instructions -->
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Instructions', vm)" >{{vm.vari[0].INSTRUCTIONS}}</label>
+                        <label>{{vm.vari[0].INSTRUCTIONS}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="resultInstructionsContainer">
-                         <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfigForIns()"></div>
+                         <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfigForIns()"
+                         ng-focus="vm.helpModaListener(vm.vari[0].INSTRUCTIONS, 'Instructions', vm)" ></div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <attachmentbar  settings="vm.instructionAttachSettings"></attachmentbar>
+                        <attachmentbar  settings="vm.instructionAttachSettings"
+                        ng-focus="vm.helpModaListener(vm.vari[0].INSTRUCTIONS, 'Instructions', vm)" ></attachmentbar>
                     </div>
                 </div>
                 <!-- Result Remarks -->
                 <div class="row" ng-hide="vm.instructionsExpanded">
                     <div class="col-sm-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Results', vm)" >{{vm.vari[0].RESULT_REMARKS}}</label>
+                        <label>{{vm.vari[0].RESULT_REMARKS}}</label>
                     </div>
                 </div>
                 <div class="row" ng-hide="vm.instructionsExpanded">
                     <div class="col-sm-12" id="resultRemarksContainer">
-                        <div id="resultRemarks" dx-html-editor="vm.getEditorConfigForResult()"></div>
+                        <div id="resultRemarks" dx-html-editor="vm.getEditorConfigForResult()"
+                        ng-focus="vm.helpModaListener(vm.vari[0].RESULT_REMARKS, 'Results', vm)" ></div>
                     </div>
                 </div>
                 <div class="row" ng-hide="vm.instructionsExpanded">
                     <div class="col-sm-12">
-                        <attachmentbar  settings="vm.resultRemarksAttachSettings" save-parent="vm.saveResultRemarksAttachments(attachmentGrp)"></attachmentbar>
+                        <attachmentbar  settings="vm.resultRemarksAttachSettings" save-parent="vm.saveResultRemarksAttachments(attachmentGrp)"
+                        ng-focus="vm.helpModaListener(vm.vari[0].RESULT_REMARKS, 'Results', vm)" ></attachmentbar>
                     </div>
                 </div>
                 <!-- Result/Traceability No. -->
                 <div ng-hide="vm.ipType.activateFaiRslt == 'F' || vm.instructionsExpanded">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Result_Traceability_No', vm)" >{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
+                            <label>{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="traceabilityContainer">
-                            <input ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" class="form-control" id="resultTraceability" ></input>
+                            <input ng-disabled="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && vm.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')"
+                            class="form-control" id="resultTraceability"
+                            ng-focus="vm.helpModaListener(vm.vari[0].RESULT_TRACEABILITY_NO, 'Result_Traceability_No', vm)" ></input>
                         </div>
                     </div>
                 </div>
@@ -155,16 +161,19 @@
                 <div ng-hide="vm.insertCriteriaObj.insertCommon != true">  
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Common_Criteria_Code', vm)" >{{vm.vari[0].COMMON_CRITERIA }}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"/><span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <label>{{vm.vari[0].COMMON_CRITERIA }}</label>
+                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', vm)"/>
+                            <span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                 </div>
                 <div ng-hide="vm.insertCriteriaObj.insertBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"/>
+                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
                         </div> 
                     </div>
                 </div>
@@ -172,25 +181,28 @@
                 <div ng-hide="vm.insertCriteriaObj.editBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"/>
+                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
                         </div> 
                     </div>
                 </div>
                 <div ng-hide="vm.insertCriteriaObj.editInstructions != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Instructions', vm)" >{{vm.vari[0].INSTRUCTIONS}}</label>
+                            <label>{{vm.vari[0].INSTRUCTIONS}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="resultInstructionsContainer">
-                            <textarea id="instructionsMemo" ng-change="vm.changedMemotext()" ng-readonly='false' ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller" rows="5"></textarea>
+                            <textarea id="instructionsMemo" ng-change="vm.changedMemotext()" ng-readonly='false' ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller"
+                            rows="5"  ng-focus="vm.helpModaListener(vm.vari[0].INSTRUCTIONS, 'Instructions', vm)" ></textarea>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <attachmentbar  settings="vm.instructionEditAttachSettings"></attachmentbar>
+                            <attachmentbar  settings="vm.instructionEditAttachSettings"
+                            ng-focus="vm.helpModaListener(vm.vari[0].INSTRUCTIONS, 'Instructions', vm)" ></attachmentbar>
                         </div>
                     </div>
                 </div>
@@ -217,10 +229,12 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label for="txtToolNumber" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Asset_Number', vm)" >{{vm.vari[0].ASSET_NUMBER }}:</label>
+                        <label for="txtToolNumber">{{vm.vari[0].ASSET_NUMBER }}:</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" class=" form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated " capitalize="true" name="txtToolNumber" autocomplete="off"><span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class=" form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated " capitalize="true"
+                        name="txtToolNumber" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)" >
+                        <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <!-- || vm.recordIsViewOnly -->
                     </div>
                     <div class="col-sm-1">
@@ -310,10 +324,11 @@
                         <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].CUSTOM_DATA_CALCULATION }}"><div class="fixed-length">{{ vm.vari[0].CUSTOM_DATA_CALCULATION }}</div></h4>
                     </div>
                     <div class = "col-md-2">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
+                        <label>{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                         <div class="row">
                             <div class="col-sm-12">
-                                <input type="text" class="form-control" readonly ng-model="vm.critCodeDesc"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control" readonly ng-model="vm.critCodeDesc"  name="none" autocomplete="off"
+                                ng-focus="vm.helpModaListener(vm.vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', vm)"/>
                             </div>
                         </div>
                     </div>

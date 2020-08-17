@@ -6,8 +6,9 @@
                     <p>{{vm.vari[0].REPORT_HEADER}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.addPageHeader"/>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Header', vm)" >{{vm.vari[0].SHOW_HEADER}}</label>
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.addPageHeader"
+                            ng-focus="vm.helpModaListener(vm.vari[0].SHOW_HEADER, 'Show_Header', vm)" />
+                            <label>{{vm.vari[0].SHOW_HEADER}}</label>
                         </div>
                         <div class="col-md-9">
                             <!-- pageHeaderMtsn -->
@@ -26,12 +27,14 @@
                     <p>{{vm.vari[0].TITLE}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showReportTitle"/>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Report_Title', vm)" >{{vm.vari[0].SHOW_REPORT_TITLE_APP}}</label>
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showReportTitle"
+                            ng-focus="vm.helpModaListener(vm.vari[0].SHOW_REPORT_TITLE_APP, 'Show_Report_Title', vm)" />
+                            <label>{{vm.vari[0].SHOW_REPORT_TITLE_APP}}</label>
                         </div>
                         <div class="col-md-9">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Title', vm)" >{{vm.vari[0].TITLE}}</label>
-                            <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.currentSelectedRecord.reportTitle" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                            <label>{{vm.vari[0].TITLE}}</label>
+                            <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.currentSelectedRecord.reportTitle" ng-change="vm.domain.recordIsEdited()"
+                            name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].TITLE, 'Title', vm)">
                         </div>
                     </div>
                 </div>
@@ -43,12 +46,14 @@
                     <p>{{vm.vari[0].ATTENTION}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showAttention"/>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Attention', vm)" >{{vm.vari[0].SHOW_ATTENTION_LINE}}</label>
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showAttention"
+                            ng-focus="vm.helpModaListener(vm.vari[0].SHOW_ATTENTION_LINE, 'Show_Attention', vm)" />
+                            <label>{{vm.vari[0].SHOW_ATTENTION_LINE}}</label>
                         </div>
                         <div class="col-md-9">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Attention_Line', vm)" >{{vm.vari[0].ATTENTION_LINE}}</label>
-                            <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.currentSelectedRecord.attention" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                            <label>{{vm.vari[0].ATTENTION_LINE}}</label>
+                            <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.currentSelectedRecord.attention" ng-change="vm.domain.recordIsEdited()" name="none"
+                            autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ATTENTION_LINE, 'Attention_Line', vm)" >
                         </div>
                     </div>
                 </div>
@@ -60,8 +65,9 @@
                     <p>{{vm.vari[0].INTRODUCTION}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showIntroMtsn"/>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_Intro', vm)" >{{vm.vari[0].SHOW_INTRODUCTION_APP}}</label>
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showIntroMtsn"
+                            ng-focus="vm.helpModaListener(vm.vari[0].SHOW_INTRODUCTION_APP, 'Show_Intro', vm)" />
+                            <label>{{vm.vari[0].SHOW_INTRODUCTION_APP}}</label>
                         </div>
                         <div class="col-md-9">
                                 <!-- introMtsn -->

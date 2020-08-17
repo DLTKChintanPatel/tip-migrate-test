@@ -5,16 +5,18 @@
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-12 has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Defect_Code', vm)" >{{vm.vari[0].DEFECT_CODE}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.defectCode" name="none" autocomplete="off"><span
-                                ng-click="vm.openDefectCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}">{{vm.vari[0].DEFECT_CODE}}</label>
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.defectCode" name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DEFECT_CODE, 'Defect_Code', vm)" >
+                            <span ng-click="vm.openDefectCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" class="form-control" ng-model="vm.queryData.defLongDesc" autocomplete="off"  name="none"/>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" class="form-control" ng-model="vm.queryData.defLongDesc" autocomplete="off"  name="none"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
                         </div>
                     </div>
                 </div>

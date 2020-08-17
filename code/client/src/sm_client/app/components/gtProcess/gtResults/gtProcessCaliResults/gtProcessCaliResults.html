@@ -51,9 +51,11 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12">
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Inspectors_Remarks', vm)" >{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
-            <div id="inspRemarkContainer" dx-html-editor="vm.getEditorConfig()"></div>
-            <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)"> </attachmentbar>
+            <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
+            <div id="inspRemarkContainer" dx-html-editor="vm.getEditorConfig()"
+            ng-focus="vm.helpModaListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', vm)" ></div>
+            <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)"
+            ng-focus="vm.helpModaListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', vm)"></attachmentbar>
         </div>
     </div>
     <div class="row" style="margin-top:5px; margin-bottom:5px;">
@@ -129,16 +131,18 @@
             <div class="modal-body" >
                     <div class="row margin-btn-rows">   
                         <div class="col-md-2 col-sm-6 col-xs-6">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Asset_Number', vm)" >{{vm.vari[0].ASSET_NUMBER}}</label>
+                            <label>{{vm.vari[0].ASSET_NUMBER}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input type="text" class="form-control" ng-model="vm.domain.gtSelectRow.toolNum" readonly name="none" autocomplete="off">
+                            <input type="text" class="form-control" ng-model="vm.domain.gtSelectRow.toolNum" readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)" >
                         </div>
                         <div class="col-md-2 col-sm-6 col-xs-6">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
+                            <label>{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input type="text" class="form-control" ng-model="vm.domain.gtSelectRow.toolNumDesc" readonly name="none" autocomplete="off">
+                            <input type="text" class="form-control" ng-model="vm.domain.gtSelectRow.toolNumDesc" readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
                         </div>
                     </div>  
                 <div class="row margin-btn-rows">   

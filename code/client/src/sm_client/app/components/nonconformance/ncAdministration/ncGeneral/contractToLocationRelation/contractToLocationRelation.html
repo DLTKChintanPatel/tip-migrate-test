@@ -5,8 +5,9 @@
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-6 has-feedback">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Contract', vm)" >{{vm.vari[0].CONTRACT}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.selectedContract.contract" readonly name="none" autocomplete="off">
+                            <label>{{vm.vari[0].CONTRACT}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.selectedContract.contract" readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].CONTRACT, 'Contract', vm)" >
                         </div>
                     </div>
                 </div>

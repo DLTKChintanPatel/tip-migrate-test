@@ -1,19 +1,22 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Project_Number', vm)" >{{vm.vari[0].PROJECT}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
             <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedProjectCodeRecord.project"
-                ng-disabled="vm.domain.isScreenReadOnly" readonly>
+                ng-disabled="vm.domain.isScreenReadOnly" readonly
+                ng-focus="vm.helpModaListener(vm.vari[0].PROJECT, 'Project_Number', vm)" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Contract', vm)" >{{vm.vari[0].CONTRACT}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
             <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedProjectCodeRecord.contract"
-                ng-disabled="vm.domain.isScreenReadOnly" readonly>
+                ng-disabled="vm.domain.isScreenReadOnly" readonly
+                ng-focus="vm.helpModaListener(vm.vari[0].CONTRACT, 'Contract', vm)" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" >{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
             <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedProjectCodeRecord.businessUnit"
-                ng-disabled="vm.domain.isScreenReadOnly" readonly>
+                ng-disabled="vm.domain.isScreenReadOnly" readonly
+                ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" >
         </div>
     </div>
     <br>

@@ -28,10 +28,11 @@
             </div>
             <div class="col-md-8">
                 <div class="col-sm-6 has-feedback">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Next_Calibration_Due', vm)" >{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                    <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
                     <input ng-change="vm.valueChanged()" class="form-control" type="date"
                         id="calDueDatebyEmployee" ng-model="vm.currentSelectedRecord.calDueDate"
-                        ng-disabled="true" />
+                        ng-disabled="true"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', vm)" />
                 </div>
             </div>
         </fieldset>
@@ -49,11 +50,12 @@
             <div class="col-sm-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Location_Code', vm)" >{{vm.vari[0].LOCATION_CODE}}</label>
+                        <label>{{vm.vari[0].LOCATION_CODE}}</label>
                         <span class="required" ng-if="vm.domain.gtSetup.issuedToValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="locationCode" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.locationCode" ng-change="" name="none" autocomplete="off">
+                        <input type="text" id="locationCode" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.locationCode" ng-change="" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].LOCATION_CODE, 'Location_Code', vm)" >
                         <span ng-click="vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -61,10 +63,11 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Factory_Code', vm)" >{{vm.vari[0].FACTORY_CODE}}</label>
+                        <label>{{vm.vari[0].FACTORY_CODE}}</label>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="text" id="factoryCode" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.factoryCode" ng-change="" name="none" autocomplete="off">
+                        <input type="text" id="factoryCode" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.factoryCode" ng-change="" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', vm)" >
                         <span ng-click="vm.openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -72,10 +75,11 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_CENTER}}</label>
+                        <label>{{vm.vari[0].WORK_CENTER}}</label>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="text" id="workCenter" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workCenter" ng-change="" name="none" autocomplete="off">
+                        <input type="text" id="workCenter" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workCenter" ng-change="" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].WORK_CENTER, 'Work_Order', vm)" >
                         <span ng-click="vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -83,10 +87,11 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Project_Number', vm)" >{{vm.vari[0].PROJECT}}</label>
+                        <label>{{vm.vari[0].PROJECT}}</label>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="project" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.project" ng-change="" name="none" autocomplete="off">
+                        <input type="text" id="project" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.project" ng-change="" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PROJECT, 'Project_Number', vm)" >
                         <span ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -94,11 +99,12 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Contract', vm)" >{{vm.vari[0].CONTRACT}}</label>
+                        <label>{{vm.vari[0].CONTRACT}}</label>
                         <span class="required" ng-if="vm.domain.gtSetup.contractValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="contract" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.contract" ng-change="" name="none" autocomplete="off">
+                        <input type="text" id="contract" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.contract" ng-change="" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].CONTRACT, 'Contract', vm)" >
                         <span ng-click="vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -108,11 +114,12 @@
             <div class="col-sm-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
+                        <label>{{vm.vari[0].WORK_ORDER}}</label>
                         <span class="required" ng-if="vm.domain.gtSetup.woValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="workOrder" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="" name="none" autocomplete="off">
+                        <input type="text" id="workOrder" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].WORK_ORDER, 'Work_Order', vm)" >
                         <span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -120,28 +127,32 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Taken', vm)" >{{vm.vari[0].DATE_TAKEN}}</label>
+                        <label>{{vm.vari[0].DATE_TAKEN}}</label>
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="date" id="dateTaken" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateTakenForUI" ng-change="" ng-disabled="vm.domain.gtSetup.allowModDtTaken == 'F'">
+                        <input type="date" id="dateTaken" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateTakenForUI" ng-change=""
+                        ng-disabled="vm.domain.gtSetup.allowModDtTaken == 'F'"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_TAKEN, 'Date_Taken', vm)" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Expected_Return', vm)" >{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
+                        <label>{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
                         <span ng-show="vm.domain.gtSetup.allowNullDateOfReturn == 'F'" class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="date" id="dateOfExpectedReturnForUI" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateOfExpectedReturnForUI" ng-change="">
+                        <input type="date" id="dateOfExpectedReturnForUI" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateOfExpectedReturnForUI" ng-change=""
+                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', vm)" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Program_Code', vm)" >{{vm.vari[0].PROGRAM_CODE}}</label>
+                        <label>{{vm.vari[0].PROGRAM_CODE}}</label>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="text" id="programCode" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.programCode" ng-change="" name="none" autocomplete="off">
+                        <input type="text" id="programCode" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.programCode" ng-change="" name="none"
+                        autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', vm)" >
                         <span ng-click="vm.openProgramFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>

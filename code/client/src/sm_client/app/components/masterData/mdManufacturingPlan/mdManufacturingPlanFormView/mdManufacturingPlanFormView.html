@@ -39,19 +39,26 @@
             <div class="grooveBorder" style="margin-top: 10px; padding: 5px;">
                 <div class="row">
                     <div class="col-md-4 has-feedback">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label><span class="required">*</span>
-                        <input id="partNumber" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partNumber" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" capitalize="true" maxlength="50" ng-blur="vm.loadPartNumberDetails()">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                        <span class="required">*</span>
+                        <input id="partNumber" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partNumber"
+                        ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" capitalize="true" maxlength="50" ng-blur="vm.loadPartNumberDetails()"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" >
                         <span style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-click="vm.insertPartNumber()" ng-hide="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-md-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partDesc" readonly>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partDesc" readonly
+                        ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
                     </div>
                     <div class="col-md-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Revision', vm)" >{{vm.vari[0].PART_REVISION}}</label><span class="required">*</span>
-                        <input id="partRevisionMfg" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partRevision" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-change="vm.recordChanged()" capitalize="true" maxlength="20">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
+                        <span class="required">*</span>
+                        <input id="partRevisionMfg" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partRevision"
+                        ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-change="vm.recordChanged()" capitalize="true" maxlength="20"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PART_REVISION, 'Part_Revision', vm)" >
                     </div>
                 </div>
                 <div class="row">
@@ -61,40 +68,53 @@
                     </div> -->
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNING_TYPE}}">{{vm.vari[0].PLANNING_TYPE}}</label>
-                        <select ng-model="vm.domain.currentSelectedRecord.planningType" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-options="planningType for planningType in vm.domain.planningTypeList" ng-change="vm.recordChanged()"></select>
+                        <select ng-model="vm.domain.currentSelectedRecord.planningType" class="form-control input-sm"
+                        ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'"
+                        ng-options="planningType for planningType in vm.domain.planningTypeList" ng-change="vm.recordChanged()"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PLANNING_TYPE, 'PLANNING_TYPE', vm)" ></select>
                     </div>
                     <div class="col-md-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNING_APPROVAL_TYPE}}">{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label><span class="required">*</span>
-                        <select ng-model="vm.domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly || (vm.domain.sfeSetup.alwEditApprType == 'F') || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-options="planningApprovalType for planningApprovalType in vm.domain.planningApprovalTypeList" ng-change="vm.recordChanged()"></select>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNING_APPROVAL_TYPE}}">{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
+                        <span class="required">*</span>
+                        <select ng-model="vm.domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm"
+                        ng-disabled="vm.domain.isScreenReadOnly || (vm.domain.sfeSetup.alwEditApprType == 'F') || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'"
+                        ng-options="planningApprovalType for planningApprovalType in vm.domain.planningApprovalTypeList" ng-change="vm.recordChanged()"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PLANNING_APPROVAL_TYPE, 'PLANNING_APPROVAL_TYPE', vm)" ></select>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
-                        <label for="" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Planner', vm)" >{{vm.vari[0].PLANNER}}</label>
-                        <input class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partPlanner" readonly>
+                        <label for="">{{vm.vari[0].PLANNER}}</label>
+                        <input class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partPlanner" readonly
+                        ng-focus="vm.helpModaListener(vm.vari[0].PLANNER, 'Planner', vm)" >
                         <span ng-click="" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Group', vm)" >{{vm.vari[0].PART_GROUP}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partGroup" readonly>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}">{{vm.vari[0].PART_GROUP}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partGroup" readonly
+                        ng-focus="vm.helpModaListener(vm.vari[0].PART_GROUP, 'Part_Group', vm)" >
                     </div>
                     <div class="col-md-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRODUCT_GROUP}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Product_Group', vm)" >{{vm.vari[0].PRODUCT_GROUP}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.prodGroup" readonly>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRODUCT_GROUP}}">{{vm.vari[0].PRODUCT_GROUP}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.prodGroup" readonly
+                        ng-focus="vm.helpModaListener(vm.vari[0].PRODUCT_GROUP, 'Product_Group', vm)" >
                     </div>
                     <div class="col-md-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].END_USE_PART}}/{{vm.vari[0].MODEL_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'End_Use_Part_Model_Number', vm)" >{{vm.vari[0].END_USE_PART}} / {{vm.vari[0].MODEL_NUMBER}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.modelNumber" readonly>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].END_USE_PART}}/{{vm.vari[0].MODEL_NUMBER}}">{{vm.vari[0].END_USE_PART}} / {{vm.vari[0].MODEL_NUMBER}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.modelNumber" readonly
+                        ng-focus="vm.helpModaListener(vm.vari[0].END_USE_PART + ' / ' + vm.vari[0].MODEL_NUMBER, 'End_Use_Part_Model_Number', vm)" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Commodity_Code', vm)" >{{vm.vari[0].COMMODITY_CODE}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.commRefNum" readonly>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.commRefNum" readonly
+                        ng-focus="vm.helpModaListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', vm)" >
                     </div>
                     <div class="col-md-4">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MSDS_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'MSDS_Number', vm)" >{{vm.vari[0].MSDS_NUMBER}}</label>
-                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.msdsNumber" readonly>
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MSDS_NUMBER}}">{{vm.vari[0].MSDS_NUMBER}}</label>
+                        <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.msdsNumber" readonly
+                        ng-focus="vm.helpModaListener(vm.vari[0].MSDS_NUMBER, 'MSDS_Number', vm)" >
                     </div>
                 </div>
             </div>
@@ -128,18 +148,20 @@
         <div class="row">
             <div class="row">
                 <div class="col-xs-12">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{vm.vari[0].CHANGE_COMMENTS}}</label>
+                    <label>{{vm.vari[0].CHANGE_COMMENTS}}</label>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <div id="changeCommentsContainer" dx-html-editor="vm.getEditorConfigChangeComm()"></div>
+                    <div id="changeCommentsContainer" dx-html-editor="vm.getEditorConfigChangeComm()"
+                    ng-focus="vm.helpModaListener(vm.vari[0].CHANGE_COMMENTS, 'Comments_Global', vm)" ></div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12 col-md-12 col-lg-12">
                     <div class="well well-sm">
-                        <attachmentbar settings="vm.changeCommentsAttachmentSettings" save-parent="vm.saveChangeCommentsAttachment(attachmentGrp)"></attachmentbar>
+                        <attachmentbar settings="vm.changeCommentsAttachmentSettings" save-parent="vm.saveChangeCommentsAttachment(attachmentGrp)"
+                        ng-focus="vm.helpModaListener(vm.vari[0].CHANGE_COMMENTS, 'Comments_Global', vm)" ></attachmentbar>
                     </div>
                 </div>
             </div>
@@ -148,18 +170,20 @@
         <div class="row">
             <div class="row">
                 <div class="col-xs-12">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{vm.vari[0].PLAN_COMMENTS}}</label>
+                    <label>{{vm.vari[0].PLAN_COMMENTS}}</label>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <div id="planCommentsContainer" dx-html-editor="vm.getEditorConfigPlanComment()"></div>
+                    <div id="planCommentsContainer" dx-html-editor="vm.getEditorConfigPlanComment()"
+                    ng-focus="vm.helpModaListener(vm.vari[0].PLAN_COMMENTS, 'Comments_Global', vm)"></div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12 col-md-12 col-lg-12">
                     <div class="well well-sm">
-                        <attachmentbar settings="vm.planCommentsAttachmentSettings" save-parent="vm.savePlanCommentsAttachment(attachmentGrp)"></attachmentbar>
+                        <attachmentbar settings="vm.planCommentsAttachmentSettings" save-parent="vm.savePlanCommentsAttachment(attachmentGrp)"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PLAN_COMMENTS, 'Comments_Global', vm)"></attachmentbar>
                     </div>
                 </div>
             </div>
@@ -169,17 +193,20 @@
     <!-- Input Fields -->
     <div class="row">
         <div class="col-md-4 col-lg-4">
-            <label for="" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
-            <input class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.dateModified" readonly>
+            <label for="">{{vm.vari[0].DATE_REVISED}}</label>
+            <input class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.dateModified" readonly
+            ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
         </div>
         <div class="col-md-4 col-lg-4 has-feedback">
-            <label for="" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
-            <input class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.whoModified" readonly>
+            <label for="">{{vm.vari[0].REVISED_BY}}</label>
+            <input class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.whoModified" readonly
+            ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
             <span ng-click="vm.showInfoDrilldownFrom(vm.domain.currentSelectedRecord.whoModified, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
         </div>
         <div class="col-md-4 col-lg-4">
             <label for="">{{vm.vari[0].AUDIT_REVISION}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.auditRevision" readonly>
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.auditRevision" readonly
+            ng-focus="vm.helpModaListener(vm.vari[0].AUDIT_REVISION, 'AUDIT_REVISION', vm)" >
         </div>
     </div>
 </div>
@@ -192,7 +219,9 @@
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNING_APPROVAL_TYPE}}">{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label>
-                <select ng-model="vm.selectedPlanningApprovalType" class="form-control input-sm" ng-options="planningApprovalType for planningApprovalType in vm.domain.planningApprovalTypeList"></select>
+                <select ng-model="vm.selectedPlanningApprovalType" class="form-control input-sm"
+                ng-options="planningApprovalType for planningApprovalType in vm.domain.planningApprovalTypeList"
+                ng-focus="vm.helpModaListener(vm.vari[0].PLANNING_APPROVAL_TYPE, 'PLANNING_APPROVAL_TYPE', vm)"></select>
             </div>
             <div class="modal-footer">
                 <div class="text-center">

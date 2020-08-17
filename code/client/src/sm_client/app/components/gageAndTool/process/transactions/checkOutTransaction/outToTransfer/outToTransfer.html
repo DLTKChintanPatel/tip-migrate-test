@@ -34,13 +34,15 @@
                             <label>{{vm.vari[0].ASSET_TYPE}}</label>
                         </div>
                         <div class="col-md-3">
-                            <input type="text" class="form-control" ng-model="vm.userData.gtData.gtype" readonly>
+                            <input type="text" class="form-control" ng-model="vm.userData.gtData.gtype" readonly
+                            ng-focus="vm.helpModaListener(vm.vari[0].ASSET_TYPE, 'ASSET_TYPE', vm)" >
                         </div>
                         <div class="col-md-3">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Stock_Room_Global', vm)" >{{vm.vari[0].STOCK_ROOM}}</label>
+                            <label>{{vm.vari[0].STOCK_ROOM}}</label>
                         </div>
                         <div class="col-md-2">
-                            <input type="text" ng-model="vm.userData.gtData.stockRoom" class="form-control" readonly>
+                            <input type="text" ng-model="vm.userData.gtData.stockRoom" class="form-control" readonly
+                            ng-focus="vm.helpModaListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', vm)" >
                         </div>
                     </div>
                 </fieldset>
@@ -71,16 +73,17 @@
                     <div class="col-md-4">
                         <select ng-model="vm.selectedAssetTypeAndStockRoom" ng-change="vm.updateSockRoomList()" class="form-control"
                             ng-options="temp as (temp.gtype + ', ' + temp.stockRoom + ' - ' + (temp.gtTypeDesc ? temp.gtTypeDesc : '') + ', ' + (temp.stockRoomDesc ? temp.stockRoomDesc : '')) for temp in vm.gtTypeStockRoomList"
-                            >
+                            ng-focus="vm.helpModaListener(vm.vari[0].NEW_ASSET_TYPE_AND_STOCK_ROOM, 'NEW_ASSET_TYPE_AND_STOCK_ROOM', vm)" >
                         </select>
                         
                     </div>
                 </div>
                     <div class="col-md-3">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Transferred', vm)" >{{vm.vari[0].DATE_TRANSFERRED_OUT}}</label>
+                        <label>{{vm.vari[0].DATE_TRANSFERRED_OUT}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="date" ng-model="vm.domain.outToTransferInfo.tranferOutDateForUI" class="form-control" readonly>
+                        <input type="date" ng-model="vm.domain.outToTransferInfo.tranferOutDateForUI" class="form-control" readonly
+                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_TRANSFERRED_OUT, 'Date_Transferred', vm)" >
                     </div>
                 </div>
 

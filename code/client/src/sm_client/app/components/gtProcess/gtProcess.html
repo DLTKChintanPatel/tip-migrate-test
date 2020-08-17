@@ -164,10 +164,11 @@
                     <div class="col-md-7 col-sm-7">
                         <div class="row">
                             <div class="col-sm-6">
-                                <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Asset_Number', vm)" >{{vm.vari[0].ASSET_NUMBER}}</label>
+                                <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" class="form-control input-width" ng-model="vm.assetNumber" readonly name="none" autocomplete="off">
+                                <input type="text" class="form-control input-width" ng-model="vm.assetNumber" readonly name="none" autocomplete="off"
+                                ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)" >
                             </div>
                         </div>
                         <div class="row">
@@ -180,18 +181,20 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <label ng-attr-title="{{vm.vari[0].TEMPERATURE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Temperature', vm)" >{{vm.vari[0].TEMPERATURE}}</label>
+                                <label ng-attr-title="{{vm.vari[0].TEMPERATURE}}">{{vm.vari[0].TEMPERATURE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" validate-number class="form-control input-width" ng-model="vm.temperature">
+                                <input type="text" validate-number class="form-control input-width" ng-model="vm.temperature"
+                                ng-focus="vm.helpModaListener(vm.vari[0].TEMPERATURE, 'Temperature', vm)">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <label ng-attr-title="{{vm.vari[0].HUMIDITY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Humidity', vm)" >{{vm.vari[0].HUMIDITY}}</label>
+                                <label ng-attr-title="{{vm.vari[0].HUMIDITY}}">{{vm.vari[0].HUMIDITY}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" validate-number class="form-control input-width" ng-model="vm.humidity">
+                                <input type="text" validate-number class="form-control input-width" ng-model="vm.humidity"
+                                ng-focus="vm.helpModaListener(vm.vari[0].HUMIDITY, 'Humidity', vm)" >
                             </div>
                         </div>
                     </div>
@@ -220,26 +223,29 @@
                     <div class="col-md-12">
                         <div class="row">
                             <div class="col-sm-6">
-                                <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Asset_Number', vm)" >{{vm.vari[0].ASSET_NUMBER}}</label>
+                                <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" class="form-control input-width" ng-model="vm.assetNumber" readonly name="none" autocomplete="off">
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-sm-6">
-                                <label ng-attr-title="{{vm.vari[0].TEMPERATURE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Temperature', vm)" >{{vm.vari[0].TEMPERATURE}}</label>
-                            </div>
-                            <div class="col-sm-6">
-                                <input type="text" validate-number class="form-control input-width" ng-model="vm.temperature">
+                                <input type="text" class="form-control input-width" ng-model="vm.assetNumber" readonly name="none" autocomplete="off"
+                                ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-6">
-                                <label ng-attr-title="{{vm.vari[0].DYNAMIC_PREFIX_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Humidity', vm)" >{{vm.vari[0].HUMIDITY}}</label>
+                                <label ng-attr-title="{{vm.vari[0].TEMPERATURE}}">{{vm.vari[0].TEMPERATURE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" validate-number class="form-control input-width" ng-model="vm.humidity">
+                                <input type="text" validate-number class="form-control input-width" ng-model="vm.temperature"
+                                ng-focus="vm.helpModaListener(vm.vari[0].TEMPERATURE, 'Temperature', vm)" >
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <label ng-attr-title="{{vm.vari[0].DYNAMIC_PREFIX_TYPE}}">{{vm.vari[0].HUMIDITY}}</label>
+                            </div>
+                            <div class="col-sm-6">
+                                <input type="text" validate-number class="form-control input-width" ng-model="vm.humidity"
+                                ng-focus="vm.helpModaListener(vm.vari[0].HUMIDITY, 'Humidity', vm)" >
                             </div>
                         </div>
                         <div>
@@ -335,19 +341,25 @@
                             <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Report_Option', vm)" ><input type="radio" ng-model="vm.processReport.reportOption" value="currentToolNumber" />
+                                    <label>
+                                        <input type="radio" ng-model="vm.processReport.reportOption" value="currentToolNumber"
+                                        ng-focus="vm.helpModaListener(vm.vari[0].CURRENT_ASSET_NUMBER, 'Report_Option', vm)"/>
                                         {{vm.vari[0].CURRENT_ASSET_NUMBER}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Report_Option', vm)" ><input type="radio" ng-model="vm.processReport.reportOption" value="listOfAllToolNumbers" />
+                                    <label>
+                                        <input type="radio" ng-model="vm.processReport.reportOption" value="listOfAllToolNumbers"
+                                        ng-focus="vm.helpModaListener(vm.vari[0].LIST_OF_SELECTED_ASSET_NUMBERS, 'Report_Option', vm)"/>
                                         {{vm.vari[0].LIST_OF_SELECTED_ASSET_NUMBERS}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Report_Option', vm)" ><input type="radio" ng-model="vm.processReport.reportOption" value="selectedToolNumbers" />
+                                    <label>
+                                        <input type="radio" ng-model="vm.processReport.reportOption" value="selectedToolNumbers"
+                                        ng-focus="vm.helpModaListener(vm.vari[0].SELECTED_ASSET_NUMBERS, 'Report_Option', vm)"/>
                                         {{vm.vari[0].SELECTED_ASSET_NUMBERS}}</label>
                                 </div>
                             </div>
@@ -359,9 +371,11 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Include_Insp_Crit_on_Report', vm)" >{{vm.vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}
+                                        <label>{{vm.vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}
                                             <input type="checkbox" ng-model="vm.processReport.includeInspectionCriteria"
-                                                ng-change="vm.includeInspectionCriteriaChanged()" /></label>
+                                                ng-change="vm.includeInspectionCriteriaChanged()"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT, 'Include_Insp_Crit_on_Report', vm)"/>
+                                        </label>
                                     </div>
                                 </div>
                             </div>
@@ -371,7 +385,9 @@
                                         <label>{{vm.vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS}}
                                             <input type="checkbox"
                                                 ng-model="vm.processReport.includeDetailedMeasurement"
-                                                ng-disabled="vm.detailedMeasurementDisable" /></label>
+                                                ng-disabled="vm.detailedMeasurementDisable"
+                                                ng-focus="vm.helpModaListener(vm.vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS, 'INCLUDE_DETAILED_MEASUREMENT_RESULTS', vm)" />
+                                        </label>
                                     </div>
                                 </div>
                             </div>
@@ -381,18 +397,24 @@
                                         <legend class="scheduler-border">{{vm.vari[0].MEASUREMENTS}}</legend>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <label><input type="radio" ng-model="vm.processReport.measurements"
+                                                <label>
+                                                    <input type="radio" ng-model="vm.processReport.measurements"
                                                         value="printWithCriteria"
-                                                        ng-disabled="!vm.processReport.includeDetailedMeasurement" />
-                                                    {{vm.vari[0].PRINT_WITH_CRITERIA}}</label>
+                                                        ng-disabled="!vm.processReport.includeDetailedMeasurement"
+                                                        ng-focus="vm.helpModaListener(vm.vari[0].PRINT_WITH_CRITERIA, 'PRINT_WITH_CRITERIA', vm)" />
+                                                    {{vm.vari[0].PRINT_WITH_CRITERIA}}
+                                                </label>
                                             </div>
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <label><input type="radio" ng-model="vm.processReport.measurements"
+                                                <label>
+                                                    <input type="radio" ng-model="vm.processReport.measurements"
                                                         value="printAsCompletelist"
-                                                        ng-disabled="!vm.processReport.includeDetailedMeasurement" />
-                                                    {{vm.vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT}}</label>
+                                                        ng-disabled="!vm.processReport.includeDetailedMeasurement"
+                                                        ng-focus="vm.helpModaListener(vm.vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT, 'PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT', vm)" />
+                                                    {{vm.vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT}}
+                                                </label>
                                             </div>
                                         </div>
                                     </fieldset>
@@ -406,36 +428,44 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Print_Results_GB_Before', vm)" >{{vm.vari[0].PRINT_RESULTS_GROUP_BOX_BEFORE_INSPECTION_CRITERIA}}
+                                    <label>{{vm.vari[0].PRINT_RESULTS_GROUP_BOX_BEFORE_INSPECTION_CRITERIA}}
                                         <input type="checkbox"
-                                            ng-model="vm.processReport.printResGrpBoxBeforeInspectionCriteria" /></label>
+                                            ng-model="vm.processReport.printResGrpBoxBeforeInspectionCriteria"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].PRINT_RESULTS_GROUP_BOX_BEFORE_INSPECTION_CRITERIA, 'Print_Results_GB_Before', vm)" />
+                                        </label>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Print_Related_Attachments', vm)" >{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}
+                                    <label>{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}
                                         <input type="checkbox"
-                                            ng-model="vm.processReport.printRelatedAttachments" /></label>
+                                            ng-model="vm.processReport.printRelatedAttachments"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', vm)" />
+                                        </label>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Include_Graphic_Image_on_Header', vm)" >{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}
+                                    <label>{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}
                                         <input type="checkbox"
-                                            ng-model="vm.processReport.includeImageOnHeader" /></label>
+                                            ng-model="vm.processReport.includeImageOnHeader"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', vm)" />
+                                        </label>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-12">
                                 <div class="pull-right">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_SQL_Query', vm)" >{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}
+                                    <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}
                                         <input type="checkbox"
-                                            ng-model="vm.processReport.showSqlQueryOnReport" /></label>
+                                            ng-model="vm.processReport.showSqlQueryOnReport"
+                                            ng-focus="vm.helpModaListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', vm)" />
+                                        </label>
                                 </div>
                             </div>
                         </div>

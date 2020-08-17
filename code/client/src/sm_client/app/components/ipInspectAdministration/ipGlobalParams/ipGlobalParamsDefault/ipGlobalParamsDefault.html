@@ -7,10 +7,11 @@
                         <div class="col-md-6 col-sm-6 col-xs-12 ">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Sample_Method', vm)" >{{vm.vari[0].DEFAULT_SAMPLE_METHOD}}</label>
+                                    <label style="float: right;">{{vm.vari[0].DEFAULT_SAMPLE_METHOD}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.sampMthdDflt" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.methodChanged()">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.sampMthdDflt" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.methodChanged()"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].DEFAULT_SAMPLE_METHOD, 'Sample_Method', vm)">
                                         <option ng-repeat="select in vm.domain.methodElementArrayList" value="{{select}}">{{select}}</option>
                                     </select>
                                     <!-- <input type="text"class="form-control" ng-change="vm.methodChanged()" ng-model="vm.domain.selectedListRow.sampMthdDflt" ng-disabled="!vm.domain.setScreenAccess()"/> -->
@@ -18,21 +19,24 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'AQL', vm)" >{{vm.vari[0].AQL}}</label>
+                                    <label style="float: right;">{{vm.vari[0].AQL}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
                                     <span>
-                                        <select class="form-control" ng-model="vm.domain.selectedListRow.aqlDflt" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-options="temp.aql as temp.aql for temp in vm.domain.aqlArrayList | orderBy: 'order'">
+                                        <select class="form-control" ng-model="vm.domain.selectedListRow.aqlDflt" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
+                                        ng-options="temp.aql as temp.aql for temp in vm.domain.aqlArrayList | orderBy: 'order'"
+                                        ng-focus="vm.helpModaListener(vm.vari[0].AQL, 'AQL', vm)" >
                                         </select> 
                                     </span>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Inspection_Level', vm)" >{{vm.vari[0].INSPECTION_LEVEL}}</label>
+                                    <label style="float: right;">{{vm.vari[0].INSPECTION_LEVEL}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.inspLevelDflt" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.inspLevelDflt" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION_LEVEL, 'Inspection_Level', vm)" >
                                         <option ng-repeat="select in vm.domain.inspectionLevelList" value="{{select}}">{{select}}</option>
                                     </select>
                                     <!-- <input type="text"class="form-control" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.inspLevelDflt" ng-disabled="!vm.domain.setScreenAccess()"/> -->
@@ -40,26 +44,31 @@
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Unit_of_Measure', vm)" >{{vm.vari[0].UNIT_OF_MEASURE}}</label>
+                                    <label style="float: right;">{{vm.vari[0].UNIT_OF_MEASURE}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <input type="text"class="form-control" ng-change="vm.dataChanged()" maxlength="3" ng-model="vm.domain.selectedListRow.defUnits" ng-disabled="!vm.domain.setScreenAccess()" capitalize="true" name="none" autocomplete="off"/>
-                                </div>
-                            </div>
-                            <div class="row margin-btn-rows">
-                                <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skip_Country_of_Origin', vm)" >{{vm.vari[0].SKIP_COUNTRY_OF_ORIGIN_FIELD}}</label>
-                                </div>
-                                <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.skipCoOfOrigin" ng-disabled="!vm.domain.setScreenAccess()"/>
+                                    <input type="text"class="form-control" ng-change="vm.dataChanged()" maxlength="3" ng-model="vm.domain.selectedListRow.defUnits"
+                                    ng-disabled="!vm.domain.setScreenAccess()" capitalize="true" name="none" autocomplete="off"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', vm)" />
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <label style="float: right;" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Classification_Code', vm)" >{{vm.vari[0].CLASSIFICATION_CODE}}</label>
+                                    <label style="float: right;">{{vm.vari[0].SKIP_COUNTRY_OF_ORIGIN_FIELD}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.dfltClassification" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.skipCoOfOrigin"
+                                    ng-disabled="!vm.domain.setScreenAccess()"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].SKIP_COUNTRY_OF_ORIGIN_FIELD, 'Skip_Country_of_Origin', vm)"/>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-6 col-sm-6 col-xs-6 ">
+                                    <label style="float: right;">{{vm.vari[0].CLASSIFICATION_CODE}}</label>
+                                </div>
+                                <div class="col-md-6 col-sm-6 col-xs-6 ">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.dfltClassification" ng-disabled="!vm.domain.setScreenAccess()"
+                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModaListener(vm.vari[0].CLASSIFICATION_CODE, 'Classification_Code', vm)" >
                                         <option ng-repeat="select in vm.domain.classCodeElementArrayList" value="{{select}}">{{select}}</option>
                                     </select>
                                     <!-- <input type="text"class="form-control" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltClassification" ng-disabled="!vm.domain.setScreenAccess()"/> -->
@@ -71,26 +80,30 @@
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].CRITERIA_APPLIES_TO_INSP_TYPE}}">{{vm.vari[0].CRITERIA_APPLIES_TO_INSP_TYPE}}</legend>
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
-                                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltFirstarticle" ng-disabled="!vm.domain.setScreenAccess()"/>
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'First_Article', vm)" >{{vm.vari[0].FIRST_ARTICLE}}</label>
+                                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltFirstarticle"
+                                        ng-disabled="!vm.domain.setScreenAccess()" ng-focus="vm.helpModaListener(vm.vari[0].FIRST_ARTICLE, 'First_Article', vm)"/>
+                                        <label>{{vm.vari[0].FIRST_ARTICLE}}</label>
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
-                                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltLotByLot" ng-disabled="!vm.domain.setScreenAccess()"/>
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Standard_Lot', vm)" >{{vm.vari[0].STANDARD_LOT}}</label>
+                                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltLotByLot"
+                                        ng-disabled="!vm.domain.setScreenAccess()"  ng-focus="vm.helpModaListener(vm.vari[0].STANDARD_LOT, 'Standard_Lot', vm)" />
+                                        <label>{{vm.vari[0].STANDARD_LOT}}</label>
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
-                                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltRework" ng-disabled="!vm.domain.setScreenAccess()"/>
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Rework', vm)" >{{vm.vari[0].REWORK}}</label>
+                                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltRework"
+                                        ng-disabled="!vm.domain.setScreenAccess()" ng-focus="vm.helpModaListener(vm.vari[0].REWORK, 'Rework', vm)" />
+                                        <label>{{vm.vari[0].REWORK}}</label>
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
-                                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltEngineering" ng-disabled="!vm.domain.setScreenAccess()"/>
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Engineering', vm)" >{{vm.vari[0].ENGINEERING}}</label>
+                                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltEngineering"
+                                        ng-disabled="!vm.domain.setScreenAccess()" ng-focus="vm.helpModaListener(vm.vari[0].ENGINEERING, 'Engineering', vm)" />
+                                        <label>{{vm.vari[0].ENGINEERING}}</label>
                                     </div>
                                 </div>
                             </fieldset>

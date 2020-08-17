@@ -5,16 +5,20 @@
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-12 has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Program_Code', vm)" >{{vm.vari[0].PROGRAM_CODE}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.programCode" name="none" autocomplete="off"><span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.programCode" name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', vm)">
+                            <span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-md-12">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.programDesc" name="none" autocomplete="off">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.programDesc" name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
                         </div>
                         <div class="col-md-12">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Use_Program_to_NCR', vm)" >{{vm.vari[0].NCR_REL_APPROVING_PROGRAM}}</label>
-                            <div id="useProgramMrbAppr" dx-check-box ="{value: undefined, onValueChanged: checkBoxToggled}"  ng-model="vm.queryData.useProgramMrbAppr"></div>
+                            <label>{{vm.vari[0].NCR_REL_APPROVING_PROGRAM}}</label>
+                            <div id="useProgramMrbAppr" dx-check-box ="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.queryData.useProgramMrbAppr"
+                            ng-focus="vm.helpModaListener(vm.vari[0].NCR_REL_APPROVING_PROGRAM, 'Use_Program_to_NCR', vm)" ></div>
                         </div>
                     </div>
                 </div>

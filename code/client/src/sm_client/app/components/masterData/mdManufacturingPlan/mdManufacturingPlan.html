@@ -79,42 +79,47 @@
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
             <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.planNumber"
-                readonly>
+                readonly  ng-focus="vm.helpModaListener(vm.vari[0].PLAN_NUMBER, 'PLAN_NUMBER', vm)" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'MRP_Revision', vm)" >{{vm.vari[0].MRP_REVISION}}</label><span class="required">*</span>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.mrpRouteRev" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}">{{vm.vari[0].MRP_REVISION}}</label><span class="required">*</span>
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.mrpRouteRev" capitalize="true"
+            ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord"
+            ng-focus="vm.helpModaListener(vm.vari[0].MRP_REVISION, 'MRP_Revision', vm)" >
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.planRevision" readonly>
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.planRevision" readonly
+            ng-focus="vm.helpModaListener(vm.vari[0].PLAN_REVISION, 'PLAN_REVISION', vm)" >
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel"
                 ng-attr-title="{{vm.vari[0].PLAN_APPROVAL_STATUS}}">{{vm.vari[0].PLAN_APPROVAL_STATUS}}</label>
             <input type="text" class="form-control input-sm"
-                ng-model="vm.domain.currentSelectedRecord.planApprovalStatus" readonly>
+                ng-model="vm.domain.currentSelectedRecord.planApprovalStatus" readonly
+                ng-focus="vm.helpModaListener(vm.vari[0].PLAN_APPROVAL_STATUS, 'PLAN_APPROVAL_STATUS', vm)" >
         </div>
     </div>
     <div class="row">
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
             <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partNumber"
-                readonly>
+                readonly  ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Alternate_Routing', vm)" >{{vm.vari[0].ALTERNATE}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.alternate" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}">{{vm.vari[0].ALTERNATE}}</label>
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.alternate" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord"
+            ng-focus="vm.helpModaListener(vm.vari[0].ALTERNATE, 'Alternate_Routing', vm)" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
             <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partDesc"
-                readonly>
+                readonly ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Revision', vm)" >{{vm.vari[0].PART_REVISION}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
             <input type="text" class="form-control input-sm" maxlength = "20" ng-model="vm.domain.currentSelectedRecord.partRevision"
-                readonly>
+                readonly  ng-focus="vm.helpModaListener(vm.vari[0].PART_REVISION, 'Part_Revision', vm)" >
         </div>
     </div>
 </div>

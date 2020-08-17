@@ -4,13 +4,15 @@
           <div class="row equal-margin">
               <div class="col-ms-6 col-sm-12">
                   <label>{{vm.vari[0].PLANNING_TYPE}}</label>
-                  <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.query.planningType" capitalize="true"/>
+                  <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.query.planningType" capitalize="true"
+                  ng-focus="vm.helpModaListener(vm.vari[0].PLANNING_TYPE, 'PLANNING_TYPE', vm)"/>
               </div>
           </div>
           <div class="row equal-margin">
               <div class="col-ms-6 col-sm-12">
-                  <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                  <input type="text" maxlength="240" class="form-control" ng-model="vm.domain.query.planningDesc"/>
+                  <label>{{vm.vari[0].DESCRIPTION}}</label>
+                  <input type="text" maxlength="240" class="form-control" ng-model="vm.domain.query.planningDesc"
+                  ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)"/>
               </div>
           </div>
       </div>

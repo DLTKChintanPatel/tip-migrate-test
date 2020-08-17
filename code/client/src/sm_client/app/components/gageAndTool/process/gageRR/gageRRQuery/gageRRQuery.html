@@ -10,82 +10,95 @@
         <div class="col-md-8 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].GAGE_R_R_SESSION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Gage_RR_Session', vm)" >{{vm.vari[0].GAGE_R_R_SESSION}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].GAGE_R_R_SESSION}}">{{vm.vari[0].GAGE_R_R_SESSION}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.session" capitalize="true">
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.session" capitalize="true"
+                    ng-focus="vm.helpModaListener(vm.vari[0].GAGE_R_R_SESSION, 'Gage_RR_Session', vm)" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CUSTOMER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Customer', vm)" >{{vm.vari[0].CUSTOMER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.customer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.customer" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER, 'Customer', vm)" >
+                    <span ng-click="vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.partNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.partNumber" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)">
+                    <span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NOMINAL}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Nominal', vm)" >{{vm.vari[0].NOMINAL}}</label>
-                </div>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].NOMINAL}}">{{vm.vari[0].NOMINAL}}</label>
+                </div> 
                 <div class="col-md-4 col-sm-6">
-                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.nominal" >
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TOL_PLUS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Tolerance', vm)" >{{vm.vari[0].TOL_PLUS}}</label>
-                </div>
-                <div class="col-md-4 col-sm-6">
-                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.tolerancePlus">
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.nominal"
+                    ng-focus="vm.helpModaListener(vm.vari[0].NOMINAL, 'Nominal', vm)" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TOL_MINUS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Tolerance', vm)" >{{vm.vari[0].TOL_MINUS}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TOL_PLUS}}">{{vm.vari[0].TOL_PLUS}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.toleranceMinus" >
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.tolerancePlus"
+                    ng-focus="vm.helpModaListener(vm.vari[0].TOL_PLUS, 'Tolerance', vm)" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Tool_Number', vm)" >{{vm.vari[0].ASSET_NUMBER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TOL_MINUS}}">{{vm.vari[0].TOL_MINUS}}</label>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.queryObject.toleranceMinus"
+                    ng-focus="vm.helpModaListener(vm.vari[0].TOL_MINUS, 'Tolerance', vm)" >
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-4 col-sm-6">
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.gageNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openAssetNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.gageNumber" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'ASSET_NUMBER', vm)" >
+                    <span ng-click="vm.openAssetNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_STARTED_FROM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Started', vm)" >{{vm.vari[0].DATE_STARTED_FROM}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_STARTED_FROM}}" >{{vm.vari[0].DATE_STARTED_FROM}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 ">
-                    <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateStartedFrom" >
+                    <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateStartedFrom"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_STARTED_FROM, 'Date_Started', vm)">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_STARTED_TO}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Started', vm)" >{{vm.vari[0].DATE_STARTED_TO}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_STARTED_TO}}">{{vm.vari[0].DATE_STARTED_TO}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6">
-                    <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateStartedTo" >
+                    <input type="date" class="form-control"  ng-model="vm.domain.queryObject.dateStartedTo"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_STARTED_TO, 'Date_Started', vm)">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PERFORMED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Performed_By', vm)" >{{vm.vari[0].PERFORMED_BY}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PERFORMED_BY}}">{{vm.vari[0].PERFORMED_BY}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.performedBy"  name="none" autocomplete="off">
+                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.performedBy"  name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].PERFORMED_BY, 'Performed_By', vm)">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -93,7 +106,9 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ASSET_FAMILY}}">{{vm.vari[0].ASSET_FAMILY}}</label>
                 </div>
                 <div class="col-md-8 col-sm-6 has-feedback">
-                    <input type="text" maxlength="80" class="form-control" maxlength="80"  ng-model="vm.domain.queryObject.toolFamily" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openAssetFamilyFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="80" class="form-control" maxlength="80"  ng-model="vm.domain.queryObject.toolFamily" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].ASSET_FAMILY, 'ASSET_FAMILY', vm)">
+                    <span ng-click="vm.openAssetFamilyFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
