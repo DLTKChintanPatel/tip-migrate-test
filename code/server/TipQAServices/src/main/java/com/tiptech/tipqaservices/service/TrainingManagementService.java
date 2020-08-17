@@ -1,4 +1,4 @@
-// LINT_TAG BA4AAF2D36C298196B4397971567658BC15EB0E3047572606DF53BEF92A28C53
+// LINT_TAG A05E18ABA9AD330445A28CD605598B7C81A7B8FBEEE8446767BE5D5CDAA3ED75
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -812,7 +812,8 @@ public class TrainingManagementService {
                       }
                   }
 
-                  if(req.getTmClassScheduleDTO().isNewRelationInserted() && req.getTmClassScheduleDTO().getNumRegistered() == req.getTmClassScheduleDTO().getMinAttendees().longValue()
+                  if(req.getTmClassScheduleDTO().isNewRelationInserted() && !isNull(req.getTmClassScheduleDTO().getMinAttendees())
+                          && req.getTmClassScheduleDTO().getNumRegistered() == req.getTmClassScheduleDTO().getMinAttendees().longValue()
                           && tmSetup.getTrainingCoordinatorId() != null) {
                       sendMinAttnedanceMail = true;
                   }
