@@ -118,6 +118,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
+import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -173,6 +174,7 @@ import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqadatamodel.util.QIFValidator;
 import com.tiptech.tipqaservices.dto.AttachmentCopyRequestDTO;
 import com.tiptech.tipqaservices.dto.BusinessUnitOnlyRequestDTO;
+import com.tiptech.tipqaservices.dto.FindSupplierResponseDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
 import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
@@ -492,6 +494,9 @@ public class ReceivingInspectionService {
 
     @Autowired
     private ServletContext context;
+
+    @Autowired
+    LookupService lookupService;
 
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -1907,9 +1912,14 @@ public class ReceivingInspectionService {
         }
 
         if(!"O".equals(riRecord.getIitype()) && (warnSet.size() > 0 || errSet.size() > 0)) {
-            GVendor supplier = gVendorDAO.getGVendor(session, riRecord.getSupplier(), buList);
-            if(supplier != null) {
-                String vStatus = supplier.getVStatus();
+                FindSupplierRequestDTO supReqDTO = new FindSupplierRequestDTO();
+                supReqDTO.setBusinessUnit(riRecord.getBusinessUnit());
+                supReqDTO.setSupplier(riRecord.getSupplier());
+                supReqDTO.setSiteCode(riRecord.getSiteCode());
+                FindSupplierResponseDTO suppResp = lookupService.findSupplierList(supReqDTO);
+           
+            if(suppResp != null && suppResp.getgVendorDataList() != null && !suppResp.getgVendorDataList().isEmpty()) {
+                String vStatus = suppResp.getgVendorDataList().get(0).getvStatus();
 
                 if(errSet.contains(vStatus)) {
                     resultPair = new ResultAndMessage();
