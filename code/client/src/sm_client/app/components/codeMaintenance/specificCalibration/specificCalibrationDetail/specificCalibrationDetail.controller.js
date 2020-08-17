@@ -1,4 +1,4 @@
-// LINT_TAG 2D599123AEF3399DDD0BB50B45414234C5FD759E355FDF5167567BFAEAF84EDD
+// LINT_TAG E33CBD795D8BDDCB017BFDB61835623731A712DA4BC6AE75C3CE4082EF25A0B8
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -194,7 +194,13 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         if (showOrHide == "hideOkay") {
             if (this.searchOnAssetType == "assetNumber") {
                 angular.element("#assetNumberQuery").modal("show");
-                openAssetNumberFindForm(this, false);
+                let gtData = {
+                    "gtype":       this.userData.gtData.gtype,
+                    "stockRoom":   this.userData.gtData.stockRoom,
+                    "calStandard": true,
+                    "readOnly":    false
+                };
+                openAssetNumberFindForm(this, false, gtData, null);
             } else {
                 angular.element("#assetFamilyQuery").modal("show");
                 openAssetFamilyFindForm(this, false);
@@ -288,7 +294,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.customEditField.assetName = "";
         let datagrid = getGridInstance(this.requiredToolsGridContainer);
         datagrid.addRow();
-        this.specificcalibrationdomain.saveDataDisable = true;
+        this.specificcalibrationdomain.saveDataDisable = false;
         // this.dataChanged();
     }
 
