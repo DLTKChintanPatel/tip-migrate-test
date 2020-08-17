@@ -26,7 +26,7 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 
-        select @cnt = count(1) from q_field where id = 902;
+        select @cnt = count(1) from q_field where id = 904;
         if @cnt < 1
 	  	BEGIN
             INSERT INTO Q_FIELD
@@ -34,7 +34,7 @@ Begin
             VALUES(904, 'OWNER', 'NC_INFO_GROUP', 'text', 'NONCONFORM.OWNER', 'F');
         END;
         
-        select @cnt = count(1) from q_type_fields where q_type = 'NC' and q_field_id = 902;
+        select @cnt = count(1) from q_type_fields where q_type = 'NC' and q_field_id = 904;
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
@@ -42,7 +42,7 @@ Begin
             VALUES('NC', 904, 130);
         END;
 
-        select @cnt = count(1) from q_type_quickfield where q_type = 'NC' and q_field_id = 902;
+        select @cnt = count(1) from q_type_quickfield where q_type = 'NC' and q_field_id = 904;
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
@@ -50,7 +50,7 @@ Begin
             VALUES('NC', 904, 22);
         END;
 
-        select @cnt = count(1) from q_field where id = 903;
+        select @cnt = count(1) from q_field where id = 905;
         if @cnt < 1
         BEGIN
             INSERT INTO Q_FIELD
@@ -58,7 +58,7 @@ Begin
             VALUES(905, 'OWNER', 'CA_INFO_GROUP', 'text', 'CORRECT.OWNER', 'F');
         END;
         
-        select @cnt = count(1) from q_type_fields where q_type = 'CA' and q_field_id = 903;
+        select @cnt = count(1) from q_type_fields where q_type = 'CA' and q_field_id = 905;
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_FIELDS
@@ -66,7 +66,7 @@ Begin
             VALUES('CA', 905, 107);
         END;
 
-        select @cnt = count(1) from q_type_quickfield where q_type = 'CA' and q_field_id = 903;
+        select @cnt = count(1) from q_type_quickfield where q_type = 'CA' and q_field_id = 905;
         if @cnt < 1
         BEGIN
             INSERT INTO Q_TYPE_QUICKFIELD
