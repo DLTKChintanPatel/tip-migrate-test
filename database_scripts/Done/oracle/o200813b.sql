@@ -29,7 +29,7 @@ BEGIN
 	  	BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(902, 'OWNER', 'NC_INFO_GROUP', 'text', 'NONCONFORM.OWNER', 'F');
+            VALUES(904, 'OWNER', 'NC_INFO_GROUP', 'text', 'NONCONFORM.OWNER', 'F');
         EXCEPTION
             WHEN DUP_VAL_ON_INDEX THEN
                 null;
@@ -57,7 +57,7 @@ BEGIN
         BEGIN
             INSERT INTO Q_FIELD
             (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD, FORCE_UPPER)
-            VALUES(904, 'OWNER', 'CA_INFO_GROUP', 'text', 'CORRECT.OWNER', 'F');
+            VALUES(905, 'OWNER', 'CA_INFO_GROUP', 'text', 'CORRECT.OWNER', 'F');
         EXCEPTION
             WHEN DUP_VAL_ON_INDEX THEN
                 null;
