@@ -1,4 +1,4 @@
-// LINT_TAG 22A888B8BBEFC6D3D8CBEF616F0FEE7F9EB432BAA7D8DAEB56B00AC7F34A4FDE
+// LINT_TAG 6648ED2206C5D5DB289E5E174FD7BE1ABA437A95F6269821BB569F3D447AD5DB
 'use strict';
 import ProcedureCodeController from '../procedureCode.controller';
 
@@ -52,6 +52,10 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
 
         let self = this;
 
+        if (this.domain.newRecord) {
+            self.record = self.getDefaultData();
+        }
+
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
@@ -72,13 +76,7 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
-            self.record = [];
-            self.record = {
-                "businessUnit":         self.userData.businessUnit,
-                "appliesToCalibration": 'F',
-                "appliesToPm":          'F'
-
-            };
+            self.record = self.getDefaultData();
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
@@ -93,6 +91,15 @@ class ProcedureCodeFormViewController extends ProcedureCodeController {
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
+    }
+
+    getDefaultData() {
+        return {
+            "businessUnit":         this.userData.businessUnit,
+            "appliesToCalibration": 'T',
+            "appliesToPm":          'F'
+
+        };
     }
 
     warningMessOkClick() {
