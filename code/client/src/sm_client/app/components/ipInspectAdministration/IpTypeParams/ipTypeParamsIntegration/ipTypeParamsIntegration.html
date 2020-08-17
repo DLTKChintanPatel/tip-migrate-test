@@ -76,7 +76,7 @@
                                 <label style="float:right" ng-mouseenter="vm.openHelpInfo('Transfer_Crit_Instr_When_Gen_NC', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRANSFER_CRITERIA_INSPECTIONTION_TEXT_WHEN_GENERATING_A_NONCONFORMANCE}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.allowDefectCode == 'F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critInstToNc"/>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.usingNcTrace == 'F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critInstToNc"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -84,7 +84,7 @@
                                 <label style="float:right" ng-mouseenter="vm.openHelpInfo('Include_a_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INCLUDE_A_HEADER_WHEN_INSTRUCTIONS_FLOW_OVER}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled=" vm.domain.selectedListRow.allowDefectCode == 'F' || vm.domain.selectedListRow.critInstToNc == 'F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critInstHeaderToNc"/>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled=" vm.domain.selectedListRow.usingNcTrace == 'F' || vm.domain.selectedListRow.critInstToNc == 'F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critInstHeaderToNc"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -92,7 +92,7 @@
                                 <label style="float:right" ng-mouseenter="vm.openHelpInfo('Transfer_Crit_Instr_When_Gen_NC', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRANSFER_CRITERIA_REMARKS_TEXT_WHEN_GENERATING_A_NONCONFORMANCE}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled=" vm.domain.selectedListRow.allowDefectCode == 'F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critRmrkToNc"/>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled=" vm.domain.selectedListRow.usingNcTrace == 'F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critRmrkToNc"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -100,7 +100,7 @@
                                 <label style="float:right" ng-mouseenter="vm.openHelpInfo('Include_a_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INCLUDE_A_HEADER_WHEN_CRITERIA_REMARKS_FLOW_OVER}}</label>
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.allowDefectCode == 'F' || vm.domain.selectedListRow.critRmrkToNc == 'F'  || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critRmrkHeaderToNc"/>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="vm.domain.selectedListRow.usingNcTrace == 'F' || vm.domain.selectedListRow.critRmrkToNc == 'F'  || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critRmrkHeaderToNc"/>
                             </div>
                         </div>
                     </div>
