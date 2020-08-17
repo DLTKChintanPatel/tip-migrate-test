@@ -1,4 +1,4 @@
-// LINT_TAG CD20EEB774BEF3988C72074033E30CD8A754ED7018D60BDFAFCF427E179A3A66
+// LINT_TAG 42F6DA3E3B5E714C4F1B51961E29FECDF77D05F6B77941773F5094DEB7ECF148
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -54,7 +54,7 @@ class GTMasterGridViewController extends GTMasterController {
         };
 
         let self = this;
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.routingListGridData = [];
         if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;

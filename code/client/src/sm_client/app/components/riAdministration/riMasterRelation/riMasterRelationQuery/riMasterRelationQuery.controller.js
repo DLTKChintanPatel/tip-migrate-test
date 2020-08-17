@@ -1,4 +1,4 @@
-// LINT_TAG A8324DE14C974BE9E8CB0E6AC8B62E0C62330E20B4D5F342B173334922AC6711
+// LINT_TAG 6C65E116DB13A9CF0F0C01CAAA903E264CE3E4E2E2F9D72010B8FC0C1DE2825B
 'use strict';
 import $log from 'hlog';
 import RiMasterRelationController from '../riMasterRelation.controller';
@@ -23,6 +23,7 @@ class RiMasterRelationQueryController extends RiMasterRelationController {
             this.domain.accessType = $stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         var self = this;
 
         $scope.$on( 'tip:logout', () => {

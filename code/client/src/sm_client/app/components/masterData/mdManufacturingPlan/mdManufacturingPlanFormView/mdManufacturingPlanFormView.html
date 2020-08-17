@@ -40,7 +40,10 @@
                 <div class="row">
                     <div class="col-md-4 has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label><span class="required">*</span>
-                        <input id="partNumber" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partNumber" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" capitalize="true" maxlength="50" ng-blur="vm.loadPartNumberDetails()">
+                        <input id="partNumber" list="partNumberMRUList" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partNumber" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" capitalize="true" maxlength="50" ng-blur="vm.loadPartNumberDetails()">
+                        <datalist id="partNumberMRUList" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
+                            <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        </datalist>
                         <span style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-click="vm.insertPartNumber()" ng-hide="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>

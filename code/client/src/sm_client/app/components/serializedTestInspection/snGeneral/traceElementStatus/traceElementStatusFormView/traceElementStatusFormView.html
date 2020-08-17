@@ -14,7 +14,10 @@
                     <label style="float:right" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
-                    <input type="text" maxlength="50" ng-model="vm.domain.selectedListRow.partNumber" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly() || vm.domain.selectedListRow.snTransCurrPk > 0" name="none" autocomplete="off">
+                    <input type="text" list="partNumberMRUList" maxlength="50" ng-model="vm.domain.selectedListRow.partNumber" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly() || vm.domain.selectedListRow.snTransCurrPk > 0" name="none" autocomplete="off">
+                    <datalist id="partNumberMRUList" ng-disabled="vm.isTraceElementStatusViewOnly() || vm.domain.selectedListRow.snTransCurrPk > 0">
+                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    </datalist>
                     <!-- <span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
                 </div>
             </div>

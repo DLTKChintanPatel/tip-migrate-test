@@ -31,7 +31,10 @@
         <div class="col-sm-3">
             <div style="display:inline">
                 <label for="txtPartNum" class='input-sm'>{{ vm.vari[0].PART_NUMBER }}:</label>
-                <input type="text"  ng-model="vm.selectedUpperLevel.ulPartNumber"  class="form-control input-sm  input-xs" id="txtPartNum" readonly name="txtPartNum" name="txtPartNum" autocomplete="off">
+                <input type="text" list="partNumberMRUList" ng-model="vm.selectedUpperLevel.ulPartNumber"  class="form-control input-sm  input-xs" id="txtPartNum" readonly name="txtPartNum" name="txtPartNum" autocomplete="off">
+                <datalist id="partNumberMRUList">
+                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                </datalist>
             </div>
         </div>
     </div>

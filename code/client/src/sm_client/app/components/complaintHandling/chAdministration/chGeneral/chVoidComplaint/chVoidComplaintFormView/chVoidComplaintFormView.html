@@ -34,8 +34,11 @@
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.partNumber"
+                <input type="text" list="partNumberMRUList" class="form-control" ng-model="vm.domain.currentSelectedRecord.partNumber"
                     ng-disabled='true'  name="none" autocomplete="off"/>
+                    <datalist id="partNumberMRUList">
+                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    </datalist>   
             </div>
         </div>
 

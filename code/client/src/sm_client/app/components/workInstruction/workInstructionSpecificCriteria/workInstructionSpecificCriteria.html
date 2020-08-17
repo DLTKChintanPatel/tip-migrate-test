@@ -196,7 +196,10 @@
                             <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" list="partNumberMRUListCW" ng-model="vm.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off"/>
+                            <datalist id="partNumberMRUListCW">
+                                <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -281,7 +284,10 @@
                             <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber"  capitalize="true" name="none" autocomplete="off"/>
+                            <input type="text" list="partNumberMRUListNH" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber"  capitalize="true" name="none" autocomplete="off"/>
+                            <datalist id="partNumberMRUListNH">
+                                <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

@@ -1,4 +1,4 @@
-// LINT_TAG A98BC83684DCF252A2745C5EEC4134332A60CA038F4E3D1128CA306D86CD75FF
+// LINT_TAG DDC78E6996AB3BB1D9E295EEEE654ABE92E50ECCCA3B006539B0471BE5D03043
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,11 +18,12 @@ class RouteCodeFindFormController {
         this.$state = $state;
         currentScope = this;
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.initialize();
     }
 
     initialize() {
-        $('#routeCodeQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#routeCodeQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#routeCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#routeCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

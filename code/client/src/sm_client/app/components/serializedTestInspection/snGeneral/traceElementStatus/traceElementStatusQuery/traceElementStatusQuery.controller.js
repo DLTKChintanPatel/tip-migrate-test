@@ -1,4 +1,4 @@
-// LINT_TAG E4B510E88589417B967809CA3D108F38A99B39ACC016F9F26ACD19B2125CDA83
+// LINT_TAG 33D2434F27BAB7B04195C0CAF7423844C60BCC9484F23CFD582A705BA8C6C097
 'use strict';
 import $log from 'hlog';
 import TraceElementStatusController from '../traceElementStatus.controller';
@@ -25,6 +25,7 @@ class TraceElementStatusQueryController extends TraceElementStatusController {
             this.domain.accessType = $stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         var self = this;
 
         $scope.checkBoxToggled = function (e) {

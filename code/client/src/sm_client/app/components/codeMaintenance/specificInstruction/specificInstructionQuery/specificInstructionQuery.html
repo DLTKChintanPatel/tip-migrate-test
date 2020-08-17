@@ -26,7 +26,11 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
-                <input type="text" maxlength="50" class="form-control" ng-model="vm.specificInstructionQuery.partNumber" capitalize="true"  name="none" autocomplete="off"/><span ng-click="vm.openPartNumber()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" id="partNumberInput" list="partNumberMRUList" maxlength="50" class="form-control" ng-model="vm.specificInstructionQuery.partNumber" capitalize="true"  name="none" autocomplete="off"/>
+                <datalist id="partNumberMRUList">
+                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                </datalist>
+                <span ng-click="vm.openPartNumber()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>

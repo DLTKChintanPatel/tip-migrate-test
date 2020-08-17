@@ -1,4 +1,4 @@
-// LINT_TAG 1DA28007DC7BC723C3DD4298E9FCB052B49DCCA6769CA27BFF08B57E9C057E73
+// LINT_TAG 4731E71AF4F56EDF4908EA1D161F89BF24B660760C672805D924C6C2E4607ACC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -35,10 +35,11 @@ class WorkOrderFindFormController extends ComponentController {
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         this.findForm.workOrderStatus = [ "REL", "WIP" ];
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.getWorkOrderTypeList();
     }
     init() {
-        $('#WorkOrderFind').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#WorkOrderFind').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#WorkOrderFind').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#WorkOrderFind').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

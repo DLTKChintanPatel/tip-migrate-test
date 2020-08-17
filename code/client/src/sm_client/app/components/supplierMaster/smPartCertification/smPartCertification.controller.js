@@ -1,4 +1,4 @@
-// LINT_TAG 1E6002E9D5EF02799876250039C9E3E61ECBC915CA9F873EBC30751B2DCB185C
+// LINT_TAG 7426AB0C831EC74C66BDE1D404A17BBAB926EF803AC48AC7D78D6556B9F38362
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -17,7 +17,7 @@ class SmListController extends SupplierMasterController {
         this.smPartCertificationGridContainer = 'smPartCertificationGridContainer';
         this.smPartCertificationGenericName = this.enums.SUPPLIER_MASTER_PART_CERT_GENERIC_NAME;
         this.messageDialogBoxService = messageDialogBoxService;
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         let self = this;
         this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
         if (!this.domain.accessMap.tsPnCertifications7) {

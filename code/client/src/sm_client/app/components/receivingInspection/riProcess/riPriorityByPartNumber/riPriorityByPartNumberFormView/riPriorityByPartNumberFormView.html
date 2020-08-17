@@ -16,9 +16,12 @@
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" ng-model="vm.record.partNumber" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord"
+                        <input type="text" list="partNumberMRUList" class="form-control" ng-model="vm.record.partNumber" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord"
                             ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off" />
-                        <span ng-click="vm.openPartNumberFindForm()" ng-hide="vm.domain.isScreenReadOnly || !vm.domain.newRecord" style="pointer-events: auto;cursor:pointer;"
+                            <datalist id="partNumberMRUList" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
+                                <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                            </datalist>
+                            <span ng-click="vm.openPartNumberFindForm()" ng-hide="vm.domain.isScreenReadOnly || !vm.domain.newRecord" style="pointer-events: auto;cursor:pointer;"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
