@@ -1,4 +1,4 @@
-// LINT_TAG C56D3A46C5637EE911D42ACD72D375BF89882D601849F71024EBB747A3A7C30A
+// LINT_TAG 5678E2641645A4FA2A93C728CD717CA9149158925410B357EE7FBB8A11A13107
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -81,7 +81,7 @@ class TraceableBOMUpperListController extends TraceableBOMController {
             "pageSize": 10
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'virtual'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {

@@ -1,4 +1,4 @@
-// LINT_TAG 3459FA1763F8AA0FBA0D49B5F924063AC93657E86B25CA0923C8C60ADBBD4875
+// LINT_TAG 4F3CF49F5BBB927AF87CF05F912C12328A6B93739DFA9F278B554821A1192151
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -415,7 +415,7 @@ class QueryBuilderController extends ComponentController {
                 $log.info("qfDetails: ", this.qfDetails);
 
                 this.setup.fields = this.setup.fields.filter(item => {
-                    return this.userData.businessUnitObj.allowSearchComments == 'T' || (item.displayKey != 'CA_MEMO' && item.display != 'NC_MEMO');
+                    return this.userData.businessUnitObj.allowSearchComments == 'T' || (item.displayKey != 'CA_MEMO' && item.displayKey != 'NC_MEMO');
                 });
 
                 for ( let item of this.setup.fields ) {

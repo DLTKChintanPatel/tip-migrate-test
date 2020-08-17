@@ -1,4 +1,4 @@
-// LINT_TAG 81F0406525E1519F2D14A1E1338C244CE4F0527AC74AF43DA8629E213C05B729
+// LINT_TAG 74A39C7C87A62AC1C8F18450AC193D1882FEC4377175357477662DA33EFDAE1
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
@@ -27,6 +27,14 @@ class AmTypeCommentsController extends AmTypeController {
                 self.springlogout();
             }
         } );
+
+        $scope.$on('AM_TYPE_RECORD_CHANGED', function (event, arg) {
+            self.loadCommentsMemoText();
+        });
+
+        $scope.$on('AM_SHOW_HISTORY_CHANGED', function (event, arg) {
+            self.loadCommentsMemoText();
+        });
 
         this.initAttachmentBars();
         this.loadCommentsMemoText();
@@ -67,6 +75,11 @@ class AmTypeCommentsController extends AmTypeController {
         this.dataChanged();
     }
 
+    commentChanged() {
+        this.domain.memoTextEdited = true;
+        this.dataChanged();
+    }
+
     loadCommentsMemoText () {
         var deferred = this.$q.defer();
         // crit instruction
@@ -90,6 +103,7 @@ class AmTypeCommentsController extends AmTypeController {
                     deferred.resolve();
                 } );
         } else {
+            this.domain.memoText = '';
             deferred.resolve();
         }
 
@@ -106,7 +120,7 @@ class AmTypeCommentsController extends AmTypeController {
             let quillInstane = instance.getQuillInstance();
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
-                    self.dataChanged();
+                    self.commentChanged();
                 }
             });
         };
