@@ -2,11 +2,12 @@
     <div id="" class="white-bk">
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-3">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Commodity_Code', vm)" >{{vm.vari[0].COMMODITY_CODE}}</label>    
+                <label>{{vm.vari[0].COMMODITY_CODE}}</label>    
             </div> 
             <div class="col-md-4 co-md-6">
                 <div class="input-group add-on has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.commodityCode" capitalize="true" name="none" autocomplete="off"> <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized -->
+                    <input type="text" class="form-control" ng-model="vm.commodityCode" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', vm)" > <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized -->
                     <span ng-click="vm.openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div> 
@@ -21,7 +22,8 @@
             </div> 
             <div class="col-md-4 co-md-8">
                 <div class="input-group add-on has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.description" name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.description" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'DESCRIPTION', vm)" >
                 </div>
             </div>   
         </div> 

@@ -3,9 +3,10 @@
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Number', vm)" >{{vm.vari[0].PO_NUMBER}}</label>
+                    <label>{{vm.vari[0].PO_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100px;">
-                        <input type="text" class="form-control" ng-model="vm.domain.query.poNumber" maxlength="16" capitalize="true" name="none" autocomplete="off"/>
+                        <input type="text" class="form-control" ng-model="vm.domain.query.poNumber" maxlength="16" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PO_NUMBER, 'PO_Number', vm)" />
                         <span ng-click="vm.openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -17,14 +18,16 @@
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Line_Number', vm)" >{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                    <input type="text" validate-number class="form-control" ng-model="vm.domain.query.lineNumber" max="9999999999" onkeypress="if(this.value.length == 10) return false;"/>
+                    <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                    <input type="text" validate-number class="form-control" ng-model="vm.domain.query.lineNumber" max="9999999999" onkeypress="if(this.value.length == 10) return false;"
+                    ng-focus="vm.helpModaListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', vm)"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-2 col-sm-4">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Priority', vm)" >{{vm.vari[0].PRIORITY}}</label>
-                    <select ng-model="vm.domain.query.inspPriority" class="form-control" ng-options="item for item in vm.domain.priorityComboList" style="width: 100px;"></select>
+                    <label>{{vm.vari[0].PRIORITY}}</label>
+                    <select ng-model="vm.domain.query.inspPriority" class="form-control" ng-options="item for item in vm.domain.priorityComboList" style="width: 100px;"
+                    ng-focus="vm.helpModaListener(vm.vari[0].PRIORITY, 'Priority', vm)" ></select>
                 </div>
             </div>
         </div>

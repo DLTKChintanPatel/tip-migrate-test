@@ -4,16 +4,18 @@
             <div style="margin-top:5px; margin-bottom:5px;">
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Inspectors_Remarks', vm)" >{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
+                        <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
                         <!-- <textarea id="lotResult" name="" ng-model="vm.domain.modifiedRiIdentRec.riRecord.resultText"
                             class="form-control" style="height:150px" ng-change="vm.valueChanged()" ng-disabled="vm.fieldReadOnly"></textarea> -->
                         <label ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen pull-right"></label>
-                        <div id="lotResultContainer" dx-html-editor="vm.getEditorConfigForLotRes()"></div>
+                        <div id="lotResultContainer" dx-html-editor="vm.getEditorConfigForLotRes()"
+                        ng-focus="vm.helpModaListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', vm)" ></div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12" style="height:24px;">
-                        <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)">
+                        <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)"
+                        ng-focus="vm.helpModaListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', vm)" >
                         </attachmentbar>
                     </div>
                 </div>
@@ -100,25 +102,27 @@
                             </div>
                             <div class="col-sm-3">
                                 <input type="checkbox" ng-model="vm.riFirstArticle.faiComplete" ng-true-value="'T'"
-                                    ng-false-value="'F'" />
+                                    ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].FAI_COMPLETE, 'FAI_COMPLETE', vm)"/>
                             </div>
                         </div>
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Type', vm)" >{{vm.vari[0].PART_TYPE}}</label>
+                                <label>{{vm.vari[0].PART_TYPE}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <select ng-model="vm.riFirstArticle.partType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiPartTypes"></select>
+                                <select ng-model="vm.riFirstArticle.partType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiPartTypes"
+                                ng-focus="vm.helpModaListener(vm.vari[0].PART_TYPE, 'Part_Type', vm)"></select>
                             </div>
                         </div>
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'FAI_Type', vm)" >{{vm.vari[0].FAI_TYPE}}</label>
+                                <label>{{vm.vari[0].FAI_TYPE}}</label>
                             </div>
                             <div id="faiType" class="col-sm-8">
-                                <select ng-model="vm.riFirstArticle.faiType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiFaiTypes"></select>
+                                <select ng-model="vm.riFirstArticle.faiType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiFaiTypes"
+                                ng-focus="vm.helpModaListener(vm.vari[0].FAI_TYPE, 'FAI_Type', vm)" ></select>
                             </div>
                         </div>
                         <br />
@@ -127,44 +131,49 @@
                                 <label>{{vm.vari[0].FAI_SUPPLIER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control" ng-model="vm.riFirstArticle.vnumber" maxlength="30" name="none" autocomplete="off">
+                                <input type="text" class="form-control" ng-model="vm.riFirstArticle.vnumber" maxlength="30" name="none" autocomplete="off"
+                                ng-focus="vm.helpModaListener(vm.vari[0].FAI_SUPPLIER, 'FAI_SUPPLIER', vm)" >
                             </div>
                         </div>
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Site_Code', vm)" >{{vm.vari[0].SITE_CODE}}</label>
+                                <label>{{vm.vari[0].SITE_CODE}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <select ng-model="vm.riFirstArticle.siteCode" class="form-control" ng-options="temp for temp in vm.siteCodeList"></select>
+                                <select ng-model="vm.riFirstArticle.siteCode" class="form-control" ng-options="temp for temp in vm.siteCodeList"
+                                ng-focus="vm.helpModaListener(vm.vari[0].SITE_CODE, 'Site_Code', vm)" ></select>
                             </div>
                         </div>
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Number', vm)" >{{vm.vari[0].PO_NUMBER}}</label>
+                                <label>{{vm.vari[0].PO_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control" ng-model="vm.riFirstArticle.poNumber" maxlength="20" name="none" autocomplete="off">
+                                <input type="text" class="form-control" ng-model="vm.riFirstArticle.poNumber" maxlength="20" name="none" autocomplete="off"
+                                ng-focus="vm.helpModaListener(vm.vari[0].PO_NUMBER, 'PO_Number', vm)" >
                             </div>
                         </div>
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Line_Number', vm)" >{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                                <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" validate-number class="form-control" ng-model="vm.riFirstArticle.poLine" maxlength="20">
+                                <input type="text" validate-number class="form-control" ng-model="vm.riFirstArticle.poLine" maxlength="20"
+                                ng-focus="vm.helpModaListener(vm.vari[0].SPO_LINE_NUMBERPRss, 'PO_Line_Number', vm)" >
                             </div>
                         </div>
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Reason_for_Partial_FAI', vm)" >{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
+                                <label>{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input id="faiPartialReason" type="text" class="form-control" ng-model="vm.riFirstArticle.reason"
-                                    maxlength="30" name="faiPartialReason" autocomplete="off">
+                                    maxlength="30" name="faiPartialReason" autocomplete="off"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].FAI_PARTIAL_REASON, 'Reason_for_Partial_FAI', vm)" >
                             </div>
                         </div>
                         <br/>
@@ -173,12 +182,14 @@
                                 <div class="col-sm-12">
                                     <label>{{ vm.vari[0].SCOPE_FAI }}</label>
                                     <!-- <textarea id="" name="" ng-model="vm.scopeMemoText" class="form-control" style="height:100px"></textarea> -->
-                                    <div id="scopeMemoTextContainer" dx-html-editor="vm.getEditorConfigForScopeFai()"></div>
+                                    <div id="scopeMemoTextContainer" dx-html-editor="vm.getEditorConfigForScopeFai()"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].SCOPE_FAI, 'SCOPE_FAI', vm)"></div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12" style="height:24px;">
-                                    <attachmentbar class="dropdown" settings="vm.faiScopeSettings" save-parent="vm.faiScopeAttachSaveEvent(attachmentGrp)">
+                                    <attachmentbar class="dropdown" settings="vm.faiScopeSettings" save-parent="vm.faiScopeAttachSaveEvent(attachmentGrp)"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].SCOPE_FAI, 'SCOPE_FAI', vm)">
                                     </attachmentbar>
                                 </div>
                             </div>
@@ -363,16 +374,19 @@
             <div class="modal-body">
                 <div class='col-sm-12'>
                     <div class="equal-margins">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lot_Quantity', vm)" >{{vm.vari[0].LOT}}</label>
-                        <input type="text" validate-number class="form-control" ng-disabled="true" ng-model="vm.domain.riIdentRec.riRecord.lotQty">
+                        <label>{{vm.vari[0].LOT}}</label>
+                        <input type="text" validate-number class="form-control" ng-disabled="true" ng-model="vm.domain.riIdentRec.riRecord.lotQty"
+                        ng-focus="vm.helpModaListener(vm.vari[0].LOT, 'Lot_Quantity', vm)" >
                     </div>
                     <div class="equal-margins">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Quantity_Inspected', vm)" >{{vm.vari[0].INSPECTED}}</label>
-                        <input type="text" validate-number class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyInsp">
+                        <label>{{vm.vari[0].INSPECTED}}</label>
+                        <input type="text" validate-number class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyInsp"
+                        ng-focus="vm.helpModaListener(vm.vari[0].INSPECTED, 'Quantity_Inspected', vm)" >
                     </div>
                     <div class="equal-margins">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Quantity_NCR', vm)" >{{vm.vari[0].NCR}}</label>
-                        <input type="text" validate-number class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyMrb">
+                        <label>{{vm.vari[0].NCR}}</label>
+                        <input type="text" validate-number class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyMrb"
+                        ng-focus="vm.helpModaListener(vm.vari[0].NCR, 'Quantity_NCR', vm)" >
                     </div>
                 </div>
                 <div style="clear: both;"></div>

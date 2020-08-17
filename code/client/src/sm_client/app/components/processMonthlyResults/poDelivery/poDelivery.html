@@ -17,16 +17,19 @@
         </div>
         <div class="col-sm-12 form-inline">
             <div class="col-md-4 col-sm-12">
-                <label for="" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allowable_Days_Early', vm)" >{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
-                <input type="text" size="8" class="form-control input-sm" id="allowableDaysEarly" readonly ng-model="vm.domain.settings.poEarlyShipDays" name="allowableDaysEarly" name="allowableDaysEarly" autocomplete="off">
+                <label for="">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
+                <input type="text" size="8" class="form-control input-sm" id="allowableDaysEarly" readonly ng-model="vm.domain.settings.poEarlyShipDays" name="allowableDaysEarly"
+                name="allowableDaysEarly" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ALLOWABLE_DAYS_EARLY, 'Allowable_Days_Early', vm)">
             </div>
             <div class="col-md-4 col-sm-12">
-                <label for="" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allowable_Days_Late', vm)" >{{vm.vari[0].ALLOWABLE_LATE}}</label>
-                <input type="text" size="8" class="form-control input-sm" id="allowableDaysLate" readonly ng-model="vm.domain.settings.poLateShipDays" name="allowableDaysLate" name="allowableDaysLate" autocomplete="off">
+                <label for="">{{vm.vari[0].ALLOWABLE_LATE}}</label>
+                <input type="text" size="8" class="form-control input-sm" id="allowableDaysLate" readonly ng-model="vm.domain.settings.poLateShipDays" name="allowableDaysLate"
+                name="allowableDaysLate" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ALLOWABLE_LATE, 'Allowable_Days_Late', vm)" >
             </div>
             <div class="col-md-4 col-sm-12">
-                <label for="" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Activity', vm)" >{{vm.vari[0].PURCHASING_ACTIVITY}}</label>
-                <input type="text" size="8" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.poDelivery.activeAbbr" name="activityItem" name="activityItem" autocomplete="off">
+                <label for="">{{vm.vari[0].PURCHASING_ACTIVITY}}</label>
+                <input type="text" size="8" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.poDelivery.activeAbbr" name="activityItem"
+                name="activityItem" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PURCHASING_ACTIVITY, 'Activity', vm)" >
             </div>
             <div class="col-sm-12">&nbsp;</div>
             <div class="col-md-6 col-sm-6">
@@ -97,25 +100,40 @@
                 <div class="col-md-5 col-sm-12">
                     <div class="col-sm-12">
                         <div class="radio">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Scheduled', vm)" ><input type="radio" name="dateTypeRadio" id="usePoDateScheduled" disabled ng-checked="vm.domain.settings.usePoDateScheduled == 'T'" >{{vm.vari[0].DATE_SCHEDULED}}</label>
+                            <label>
+                                <input type="radio" name="dateTypeRadio" id="usePoDateScheduled" disabled ng-checked="vm.domain.settings.usePoDateScheduled == 'T'"
+                                ng-focus="vm.helpModaListener(vm.vari[0].DATE_SCHEDULED, 'Date_Scheduled', vm)">
+                                {{vm.vari[0].DATE_SCHEDULED}}</label>
                         </div>
                         <br/>
                         <div class="radio">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Originally_Promised', vm)" ><input type="radio" name="dateTypeRadio" id="usePoDatePromised" disabled ng-checked="vm.domain.settings.usePoDatePromised == 'T'">{{vm.vari[0].DATE_PROMISED}}</label>
+                            <label>
+                                <input type="radio" name="dateTypeRadio" id="usePoDatePromised" disabled ng-checked="vm.domain.settings.usePoDatePromised == 'T'"
+                                ng-focus="vm.helpModaListener(vm.vari[0].DATE_PROMISED, 'Date_Originally_Promised', vm)" >
+                                {{vm.vari[0].DATE_PROMISED}}</label>
                         </div>
                         <br/>
                         <div class="radio">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_MRP_Needs', vm)" ><input type="radio" name="dateTypeRadio" id="usePoDateMRP" disabled ng-checked="vm.domain.settings.usePoDateMRP == 'T'">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
+                            <label>
+                                <input type="radio" name="dateTypeRadio" id="usePoDateMRP" disabled ng-checked="vm.domain.settings.usePoDateMRP == 'T'"
+                                ng-focus="vm.helpModaListener(vm.vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', vm)" >
+                                {{vm.vari[0].DATE_MRP_NEEDED}}</label>
                         </div>
                     </div>
                     <div class="col-sm-12">&nbsp;</div>
                     <div class="col-sm-12">{{vm.vari[0].DATE_RANGE}}</div>
                     <div class="col-sm-12">
                         <div class="radio">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Range_Window_or_Scale', vm)" ><input type="radio" ng-checked="vm.domain.settings.poRateMethod != 'Scale'" disabled name="dateRangeRadio">{{vm.vari[0].WINDOW}}</label>
+                            <label>
+                                <input type="radio" ng-checked="vm.domain.settings.poRateMethod != 'Scale'" disabled name="dateRangeRadio"
+                                ng-focus="vm.helpModaListener(vm.vari[0].WINDOW, 'Date_Range_Window_or_Scale', vm)" >
+                                {{vm.vari[0].WINDOW}}</label>
                         </div>
                         <div class="radio">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Range_Window_or_Scale', vm)" ><input type="radio" ng-checked="vm.domain.settings.poRateMethod == 'Scale'" disabled name="dateRangeRadio">{{vm.vari[0].SCALE}}</label>
+                            <label>
+                                <input type="radio" ng-checked="vm.domain.settings.poRateMethod == 'Scale'" disabled name="dateRangeRadio"
+                                ng-focus="vm.helpModaListener(vm.vari[0].SCALE, 'Date_Range_Window_or_Scale', vm)" >
+                                {{vm.vari[0].SCALE}}</label>
                         </div>
                     </div>
                 </div>

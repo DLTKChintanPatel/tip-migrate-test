@@ -17,30 +17,38 @@
     <div class="white-bk">
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Specific_Criteria_Code', vm)" >{{vm.vari[0].SPECIFIC_CRIT_CODE }}</label>
-                <input type="text" id="critCode" ng-disabled="true" ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" name="critCode" autocomplete="off"/>
+                <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRIT_CODE }}</label>
+                <input type="text" id="critCode" ng-disabled="true" ng-model="vm.critRecord.critCode" class="form-control" ng-change="vm.dataChanged()"
+                ng-class="{'required-field': vm.element.drawRedBorder}" name="critCode" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].SPECIFIC_CRIT_CODE, 'Specific_Criteria_Code', vm)" />
             </div>
             <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION }}</label>
-                <input type="text" ng-model="vm.critRecord.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"/>
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
+                <input type="text" ng-model="vm.critRecord.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
+                ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
             </div>
             <div class="col-md-3">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Classification_Code', vm)" >{{ vm.vari[0].CLASSIFICATION_CODE }}</label><span ng-show="vm.isRequired" class="required">*</span>
+                <label>{{ vm.vari[0].CLASSIFICATION_CODE }}</label>
+                <span ng-show="vm.isRequired" class="required">*</span>
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select  ng-model="vm.critRecord.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.classCodeElementArrayList"
-                           >
+                        <select  ng-model="vm.critRecord.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()" class="form-control"
+                        ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.classCodeElementArrayList"
+                        ng-focus="vm.helpModaListener(vm.vari[0].CLASSIFICATION_CODE, 'Classification_Code', vm)" >
                             <option value=""></option>
                         </select>
                     </div>
                 </div>
             </div>
             <div class="col-md-3">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skill_Level', vm)" >{{ vm.vari[0].SKILL_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
+                <label>{{ vm.vari[0].SKILL_LEVEL }}</label>
+                <span ng-show="vm.isRequired" class="required">*</span>
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select   ng-change="vm.skillLevelChanged()" ng-model="vm.critRecord.skillLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.skillLevelElementArrayList"
-                        ng-disabled="vm.isScreenReadOnly"></select>
+                        <select ng-change="vm.skillLevelChanged()" ng-model="vm.critRecord.skillLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
+                        ng-options="temp.value as temp.label for temp in vm.skillLevelElementArrayList"
+                        ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModaListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', vm)" ></select>
                         <option value=""></option>
                     </div>
                 </div>
@@ -48,13 +56,16 @@
         </div>
         <div class="row margin-btn-rows"> 
             <div class="col-md-3">
-                <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Accountablitity_Type', vm)" >{{vm.vari[0].ACCOUNTABILITY_TYPE}}</label>
+                <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}">{{vm.vari[0].ACCOUNTABILITY_TYPE}}</label>
                 <select class="form-control" ng-model="vm.critRecord.accountability" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
-                    ng-options="temp.value as temp.label for temp in vm.accountabilityValues"></select>
+                    ng-options="temp.value as temp.label for temp in vm.accountabilityValues"
+                    ng-focus="vm.helpModaListener(vm.vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', vm)" ></select>
             </div>
             <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Display_Order_global', vm)" >{{vm.vari[0].DISPLAY_ORDER }}</label>
-                <input type="text" ng-model="vm.critRecord.displayOrder" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER }}</label>
+                <input type="text" ng-model="vm.critRecord.displayOrder" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
+                ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', vm)" />
             </div>
         </div>
         <div class="row margin-btn-rows">   
@@ -65,13 +76,15 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.firstarticle" ></div> {{vm.vari[0].FIRST_ARTICLE}}</label> -->
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'First_Article', vm)" ><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.firstarticle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].FIRST_ARTICLE}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'First_Article', vm)" >
+                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.firstarticle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].FIRST_ARTICLE}}</label>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.lotByLot" ></div> {{vm.vari[0].STANDARD_LOT}}</label> -->
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Standard_Lot', vm)" ><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.lotByLot" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].STANDARD_LOT}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Standard_Lot', vm)" >
+                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.lotByLot" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].STANDARD_LOT}}</label>
                             </div>
                         </div>
                     </div>
@@ -79,25 +92,29 @@
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.rework" ></div> {{vm.vari[0].REWORK}}</label> -->
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Source_Inspection', vm)" ><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.sourceInsp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].SOURCE_INSPECTION}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Source_Inspection', vm)" >
+                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.sourceInsp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].SOURCE_INSPECTION}}</label>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.engineering" ></div> {{vm.vari[0].ENGINEERING}}</label> -->
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Engineering', vm)" ><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.engineering" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].ENGINEERING}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Engineering', vm)" >
+                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.engineering" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].ENGINEERING}}</label>
                             </div>
                         </div>
                     </div>  
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Periodic', vm)" ><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.periodicInsp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].PERIODIC_INSPECTION}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Periodic', vm)" >
+                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.periodicInsp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].PERIODIC_INSPECTION}}</label>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Certified', vm)" ><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.appliesToCertify" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].CERTIFIED}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Certified', vm)" >
+                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.appliesToCertify" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].CERTIFIED}}</label>
                             </div>
                         </div>
                     </div>         
@@ -106,11 +123,13 @@
             <div class="col-md-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6" style="height:58px;">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'DM_Template_Toolbar', vm)" >{{ vm.vari[0].DM_TEMPLATE_TOOLBAR }}</label><span ng-show="vm.isRequired" class="required">*</span>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'DM_Template_Toolbar', vm)" >{{ vm.vari[0].DM_TEMPLATE_TOOLBAR }}</label>
+                        <span ng-show="vm.isRequired" class="required">*</span>
                         <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.isScreenReadOnly"></attachmentbar>
                     </div>
                     <div class="col-sm-6" style="height:58px;">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Visible_Attachment', vm)" >{{ vm.vari[0].VISIBLE_ATTACHMENT }}</label><span ng-show="vm.isRequired" class="required">*</span>
+                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Visible_Attachment', vm)" >{{ vm.vari[0].VISIBLE_ATTACHMENT }}</label>
+                        <span ng-show="vm.isRequired" class="required">*</span>
                         <attachmentbar id="visibleAttachment" class="dropdown" settings="vm.visibleAttachmentSettings" save-parent="vm.visibleAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.isScreenReadOnly"></attachmentbar>
                     </div>
                 </div>
@@ -122,7 +141,8 @@
                     <label class="section-font-size-header">{{ vm.vari[0].SAMPLING }}</label>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Sample_Method', vm)" >{{ vm.vari[0].METHOD }}</label><span ng-show="vm.isRequired" class="required">*</span>
+                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Sample_Method', vm)" >{{ vm.vari[0].METHOD }}</label>
+                            <span ng-show="vm.isRequired" class="required">*</span>
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
                                     <select   ng-change="vm.methodChanged()" ng-model="vm.critRecord.planCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.methodElementArrayList"

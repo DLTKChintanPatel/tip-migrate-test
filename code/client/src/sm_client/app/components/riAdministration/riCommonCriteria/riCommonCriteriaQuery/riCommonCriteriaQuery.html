@@ -15,67 +15,79 @@
         <div class="col-md-7 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].COMMON_CRITERIA_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Common_Criteria_Code', vm)" >{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
+                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].COMMON_CRITERIA_CODE}}">{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.critCode" maxlength="20" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCommonCriteriaFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.critCode" maxlength="20" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', vm)">
+                    <span ng-click="vm.openCommonCriteriaFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
+                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.critDesc" maxlength="30"  name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.critDesc" maxlength="30"  name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].CLASSIFICATION_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Classification_Code', vm)" >{{vm.vari[0].CLASSIFICATION_CODE}}</label>
+                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].CLASSIFICATION_CODE}}">{{vm.vari[0].CLASSIFICATION_CODE}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.classification" maxlength="8" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCriteriaClassCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.classification" maxlength="8" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].CLASSIFICATION_CODE, 'Classification_Code', vm)" >
+                    <span ng-click="vm.openCriteriaClassCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].DATE_REVISED_FROM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED_FROM}}</label>
+                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].DATE_REVISED_FROM}}">{{vm.vari[0].DATE_REVISED_FROM}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="date" class="form-control" ng-model="vm.domain.queryObject.revisedDateFrom">
+                    <input type="date" class="form-control" ng-model="vm.domain.queryObject.revisedDateFrom"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED_FROM, 'Date_Revised_or_Date_Reviewed', vm)" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].DATE_REVISED_TO}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED_TO}}</label>
+                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].DATE_REVISED_TO}}">{{vm.vari[0].DATE_REVISED_TO}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="date" class="form-control" ng-model="vm.domain.queryObject.revisedDateTo" >
+                    <input type="date" class="form-control" ng-model="vm.domain.queryObject.revisedDateTo"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED_TO, 'Date_Revised_or_Date_Reviewed', vm)" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
+                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.revisedBy" maxlength="8" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.revisedBy" maxlength="8" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
+                    <span ng-click="vm.openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skill_Level', vm)" >{{vm.vari[0].SKILL_LEVEL}}</label>
+                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.skillLevel" maxlength="10" name="none" autocomplete="off"><span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.skillLevel" maxlength="10" name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', vm)" >
+                    <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5 col-sm-6">
-                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Accountablitity_Type', vm)" >{{vm.vari[0].ACCOUNTABILITY_TYPE}}</label>
+                    <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}">{{vm.vari[0].ACCOUNTABILITY_TYPE}}</label>
                 </div>
                 <div class="col-md-2 col-sm-4">
                     <span>
-                        <select class="form-control" ng-model="vm.domain.queryObject.accountabilityType">
+                        <select class="form-control" ng-model="vm.domain.queryObject.accountabilityType"
+                        ng-focus="vm.helpModaListener(vm.vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', vm)" >
                             <option ng-repeat="select in vm.accountabilityArray" value="{{select}}">{{select}}</option>
                         </select> 
                     </span>
@@ -86,7 +98,8 @@
                     <label class="wrap-lablel" style="float: right;" ng-attr-title="{{ vm.vari[0].DEVICE_ID }}">{{ vm.vari[0].DEVICE_ID }}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.machineDataDeviceId" maxlength="30"  name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.machineDataDeviceId" maxlength="30"  name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DEVICE_ID, 'DEVICE_ID', vm)" >
                 </div>
             </div>
         </div>

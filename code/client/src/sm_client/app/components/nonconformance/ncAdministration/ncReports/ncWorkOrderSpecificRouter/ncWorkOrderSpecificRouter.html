@@ -14,17 +14,19 @@
     </div>
     <div class="row">
         <div class="col-md-8 has-feedback">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order', vm)" >{{vm.vari[0].WORK_ORDER}}</label>
-            <input type="text" maxlength="50" class="form-control" ng-model="vm.record.workOrder" name="none" autocomplete="off"><span
-                ng-click="vm.openWorkOrderFindForm()"
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+            <input type="text" maxlength="50" class="form-control" ng-model="vm.record.workOrder" name="none" autocomplete="off"
+            ng-focus="vm.helpModaListener(vm.vari[0].WORK_ORDER, 'Work_Order', vm)" >
+            <span ng-click="vm.openWorkOrderFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i
                     class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
     <div class="row">
         <div class="col-md-12">
-            <input type="checkbox" ng-model="vm.record.showSqlQuery" />
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Show_SQL_Query', vm)" >{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+            <input type="checkbox" ng-model="vm.record.showSqlQuery"
+            ng-focus="vm.helpModaListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', vm)"/>
+            <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
         </div>
     </div>
 </div>

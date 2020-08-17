@@ -3,9 +3,10 @@
         <div class="col-md-8 col-sm-8">
             <div class="row">
                 <div class="col-md-6">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Receiver_Number', vm)" >{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                    <label>{{vm.vari[0].RECEIVER_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" ng-model="vm.domain.query.receiverNum" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.domain.query.receiverNum" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', vm)" >
                         <span ng-click="vm.openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -14,9 +15,10 @@
             </div>
             <div class="row">
                 <div class="col-md-6">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
+                    <label>{{vm.vari[0].PART_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.domain.query.partNumber" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.domain.query.partNumber" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" >
                         <span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -32,12 +34,14 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_CREATED}}">{{vm.vari[0].DATE_RECEIVED}}</legend>
                         <div class="row">
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Received', vm)" >{{vm.vari[0].FROM}}</label>
-                                <input type="date" class="form-control" ng-model="vm.domain.query.dateRecFrom">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                                <input type="date" class="form-control" ng-model="vm.domain.query.dateRecFrom"
+                                ng-focus="vm.helpModaListener(vm.vari[0].FROM, 'Date_Received', vm)" >
                             </div>
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Received', vm)" >{{vm.vari[0].TO}}</label>
-                                <input type="date" class="form-control" ng-model="vm.domain.query.dateRecTo">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                                <input type="date" class="form-control" ng-model="vm.domain.query.dateRecTo"
+                                ng-focus="vm.helpModaListener(vm.vari[0].TO, 'Date_Received', vm)" >
                             </div>
                         </div>
                     </fieldset>
@@ -45,10 +49,11 @@
             </div>
             <div class="row">
                 <div class="col-md-6">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier', vm)" >{{vm.vari[0].SUPPLIER}}</label>
+                    <label>{{vm.vari[0].SUPPLIER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" list="supplierMRUList" ng-model="vm.domain.query.supplier" ng-change="vm.updateSiteCode()"
-                            capitalize="true" name="none" autocomplete="off">
+                            capitalize="true" name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER, 'Supplier', vm)" >
                         <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -60,15 +65,17 @@
             </div>
             <div class="row">
                 <div class="col-md-2">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Site_Code', vm)" >{{vm.vari[0].SITE_CODE}}</label>
-                    <select ng-model="vm.domain.query.siteCode" style="width: 100px;" class="form-control" ng-options="x for x in vm.siteCodes"></select>
+                    <label>{{vm.vari[0].SITE_CODE}}</label>
+                    <select ng-model="vm.domain.query.siteCode" style="width: 100px;" class="form-control" ng-options="x for x in vm.siteCodes"
+                    ng-focus="vm.helpModaListener(vm.vari[0].SITE_CODE, 'Site_Code', vm)"></select>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Number', vm)" >{{vm.vari[0].PO_NUMBER}}</label>
+                    <label>{{vm.vari[0].PO_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="poNumberMRUList" ng-model="vm.domain.query.poNumber" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" class="form-control" list="poNumberMRUList" ng-model="vm.domain.query.poNumber" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PO_NUMBER, 'PO_Number', vm)" >
                         <span ng-click="vm.openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -80,9 +87,10 @@
             </div>
             <div class="row">
                 <div class="col-md-6">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Location_Code', vm)" >{{vm.vari[0].LOCATION_CODE}}</label>
+                    <label>{{vm.vari[0].LOCATION_CODE}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="locationMRUList" ng-model="vm.domain.query.location" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" class="form-control" list="locationMRUList" ng-model="vm.domain.query.location" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].LOCATION_CODE, 'Location_Code', vm)" >
                         <span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -94,9 +102,10 @@
             </div>
             <div class="row">
                 <div class="col-md-6">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Warehouse', vm)" >{{vm.vari[0].WAREHOUSE}}</label>
+                    <label>{{vm.vari[0].WAREHOUSE}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="warehouseMRUList" ng-model="vm.domain.query.warehouse" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" class="form-control" list="warehouseMRUList" ng-model="vm.domain.query.warehouse" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].WAREHOUSE, 'Warehouse', vm)" >
                         <span ng-click="vm.openWarehouseFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -108,9 +117,10 @@
             </div>
             <div class="row">
                 <div class="col-md-6">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Factory_Code', vm)" >{{vm.vari[0].FACTORY_CODE}}</label>
+                    <label>{{vm.vari[0].FACTORY_CODE}}</label>
                     <div class="input-group add-on" style="width: 100%;">
-                        <input type="text" class="form-control" list="factoryMRUList" ng-model="vm.domain.query.factoryCode" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" class="form-control" list="factoryMRUList" ng-model="vm.domain.query.factoryCode" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', vm)" >
                         <span ng-click="vm.openFactoryFindForm()" ng-hide="vm.readOnly" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>

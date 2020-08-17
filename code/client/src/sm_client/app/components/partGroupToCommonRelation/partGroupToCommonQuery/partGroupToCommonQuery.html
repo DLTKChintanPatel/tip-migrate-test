@@ -2,12 +2,14 @@
     <div class="row">   
         <div class="col-md-6">
             <div class="equal-margin ">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_GROUP}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Group', vm)" >{{vm.vari[0].PART_GROUP}}</label>
-                <input type="text" style="max-width:500px; text-transform:uppercase" class="form-control" ng-model="vm.partGroup" maxlength="15" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_GROUP}}">{{vm.vari[0].PART_GROUP}}</label>
+                <input type="text" style="max-width:500px; text-transform:uppercase" class="form-control" ng-model="vm.partGroup" maxlength="15" name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].PART_GROUP, 'Part_Group', vm)">
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" style="max-width:500px" class="form-control" ng-model="vm.partGroupDesc" ng-change="vm.updateField()" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" style="max-width:500px" class="form-control" ng-model="vm.partGroupDesc" ng-change="vm.updateField()" name="none" autocomplete="off"
+                ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
             </div>
         </div>
         <div class="pull-right col-md-6">

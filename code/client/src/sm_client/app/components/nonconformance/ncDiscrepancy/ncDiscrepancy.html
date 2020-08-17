@@ -399,19 +399,22 @@
                         <label>{{vm.vari[0].NCSN}}</label>
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" ng-model="vm.popup75ObjHeader.ncsn" class="form-control" readonly>
+                        <input type="text" ng-model="vm.popup75ObjHeader.ncsn" class="form-control" readonly
+                        ng-focus="vm.helpModaListener(vm.vari[0].NCSN, 'NCSN', vm)" >
                     </div>
                     <div class="col-sm-2">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>                    
+                        <label>{{vm.vari[0].REVISED_BY}}</label>                    
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" ng-model="vm.popup75ObjHeader.whoModified" class="form-control" readonly>
+                        <input type="text" ng-model="vm.popup75ObjHeader.whoModified" class="form-control" readonly
+                        ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
                     </div>
                     <div class="col-sm-2">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>                    
+                        <label>{{vm.vari[0].DATE_REVISED}}</label>                    
                     </div>
                     <div class="col-sm-2">
-                        <input type="text" ng-model="vm.popup75ObjHeader.dateModified" class="form-control" readonly>
+                        <input type="text" ng-model="vm.popup75ObjHeader.dateModified" class="form-control" readonly
+                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -420,10 +423,11 @@
                         <div class="col-sm-6">
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'NC_Number', vm)" >{{vm.vari[0].NONCONFORMANCE_NUMBER}}</label>
+                                    <label>{{vm.vari[0].NONCONFORMANCE_NUMBER}}</label>
                                 </div>
                                 <div class="col-sm-4">
-                                    <input type="text" ng-model="vm.popup75Obj.ncNumber" class="form-control" readonly>
+                                    <input type="text" ng-model="vm.popup75Obj.ncNumber" class="form-control" readonly
+                                    ng-focus="vm.helpModaListener(vm.vari[0].NONCONFORMANCE_NUMBER, 'NC_Number', vm)" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -431,31 +435,35 @@
                                     <label>{{vm.vari[0].ASSEMBLY_PART_NUMBER}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="text" ng-model="vm.popup75Obj.assemblyPartNum" class="form-control" readonly>
+                                    <input type="text" ng-model="vm.popup75Obj.assemblyPartNum" class="form-control" readonly
+                                    ng-focus="vm.helpModaListener(vm.vari[0].ASSEMBLY_PART_NUMBER, 'ASSEMBLY_PART_NUMBER', vm)" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].ASSEMBLY_PART_NUMBER_DESCRIPTION}}</label>                    
+                                    <label>{{vm.vari[0].ASSEMBLY_PART_NUMBER_DESCRIPTION}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="text" ng-model="vm.popup75Obj.assemblyPartDesc" class="form-control" readonly>
-                                </div>
-                            </div>
-                            <div class="row margin-btn-rows">
-                                <div class="col-sm-6">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Criticality', vm)" >{{vm.vari[0].PART_CRITICALITY_CODE}}</label>                    
-                                </div>
-                                <div class="col-sm-6">
-                                    <input type="text" ng-model="vm.popup75Obj.partCriticalityCode" class="form-control" readonly>
+                                    <input type="text" ng-model="vm.popup75Obj.assemblyPartDesc" class="form-control" readonly
+                                    ng-focus="vm.helpModaListener(vm.vari[0].ASSEMBLY_PART_NUMBER_DESCRIPTION, 'Description', vm)" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
                                 <div class="col-sm-6">
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].PART_CRITICALITY_DESCRIPTION}}</label>                    
+                                    <label>{{vm.vari[0].PART_CRITICALITY_CODE}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="text" ng-model="vm.popup75Obj.partCriticalityDesc" class="form-control" readonly>
+                                    <input type="text" ng-model="vm.popup75Obj.partCriticalityCode" class="form-control" readonly
+                                    ng-focus="vm.helpModaListener(vm.vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', vm)" >
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-sm-6">
+                                    <label>{{vm.vari[0].PART_CRITICALITY_DESCRIPTION}}</label>                    
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="text" ng-model="vm.popup75Obj.partCriticalityDesc" class="form-control" readonly
+                                    ng-focus="vm.helpModaListener(vm.vari[0].PART_CRITICALITY_DESCRIPTION, 'Description', vm)" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -463,7 +471,8 @@
                                     <label>{{vm.vari[0].ASSEMBLY_WORK_ORDER}}</label>                    
                                 </div>
                                 <div class="col-sm-6">
-                                    <input type="text" ng-model="vm.popup75Obj.assemblyWorkOrder" class="form-control" readonly>
+                                    <input type="text" ng-model="vm.popup75Obj.assemblyWorkOrder" class="form-control" readonly
+                                    ng-focus="vm.helpModaListener(vm.vari[0].ASSEMBLY_WORK_ORDER, 'ASSEMBLY_WORK_ORDER', vm)" >
                                 </div>
                             </div>
                         </div>
@@ -581,16 +590,18 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <div dx-check-box='{value: false}' ng-change="vm.toggleFilterPartNum()" ng-model="vm.ncTraceableHistoryFilterPart"></div>
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Filter', vm)" >{{vm.vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}</label>
+                            <div dx-check-box='{value: false}' ng-change="vm.toggleFilterPartNum()" ng-model="vm.ncTraceableHistoryFilterPart"
+                            ng-focus="vm.helpModaListener(vm.vari[0].FILTER_BY_COMPONENT_PART_NUMBER, 'Filter', vm)" ></div>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}">{{vm.vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}</label>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <div dx-check-box='{value: false}' ng-change="vm.toggleFilterByDisp()" ng-model="vm.ncTraceableHistoryFilterDisp"></div>
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Filter', vm)" >{{vm.vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}</label>
+                            <div dx-check-box='{value: false}' ng-change="vm.toggleFilterByDisp()" ng-model="vm.ncTraceableHistoryFilterDisp"
+                            ng-focus="vm.helpModaListener(vm.vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY, 'Filter', vm)" ></div>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}">{{vm.vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}</label>
                         </div>
                     </div>
                 </div>

@@ -3,21 +3,23 @@
         <div class="col-md-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Priority', vm)" >{{vm.vari[0].PRIORITY}}</label>
+                    <label class="pull-right">{{vm.vari[0].PRIORITY}}</label>
                 </div>
                 <div class="col-sm-4 col-md-3">
                     <select ng-model="vm.record.inspPriority" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                        ng-options="item for item in vm.domain.priorityComboList"></select>
+                        ng-options="item for item in vm.domain.priorityComboList"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PRIORITY, 'Priority', vm)" ></select>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Project_Number', vm)" >{{vm.vari[0].PROJECT}}</label>
+                    <label class="pull-right">{{vm.vari[0].PROJECT}}</label>
                 </div>
                 <div class="col-sm-4 col-md-3 has-feedback">
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" list="projectMRUList" ng-model="vm.record.project" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord"
-                            ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off" />
+                            ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].PROJECT, 'Project_Number', vm)" />
                         <span ng-click="vm.openProjectFindForm()" ng-hide="vm.domain.isScreenReadOnly || !vm.domain.newRecord" style="pointer-events: auto;cursor:pointer;"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -30,43 +32,47 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Priority_Ends', vm)" >{{vm.vari[0].DATE_PRIORITY_ENDS}}</label>
+                    <label class="pull-right">{{vm.vari[0].DATE_PRIORITY_ENDS}}</label>
                 </div>
                 <div class="col-md-2 col-sm-4">
                     <input type="date" class="form-control" ng-model="vm.record.clearDate" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                    />
+                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_PRIORITY_ENDS, 'Date_Priority_Ends', vm)" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Added_to_System', vm)" >{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
+                    <label class="pull-right">{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
                 </div>
                 <div class="col-md-2 col-sm-4">
-                    <input type="text" class="form-control" ng-model="vm.record.dateAdded" readonly name="none" autocomplete="off" />
+                    <input type="text" class="form-control" ng-model="vm.record.dateAdded" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', vm)"/>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4 ">
-                    <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Added_By', vm)" >{{vm.vari[0].ADDED_BY}}</label>
+                    <label class="pull-right">{{vm.vari[0].ADDED_BY}}</label>
                 </div>
                 <div class="col-md-2 col-sm-4">
-                    <input type="text" class="form-control" ng-model="vm.record.addedBy" readonly name="none" autocomplete="off" />
-                </div>
-            </div>
-            <div class="row margin-btn-rows">
-                <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
-                </div>
-                <div class="col-md-2 col-sm-4">
-                    <input type="text" class="form-control" ng-model="vm.record.editDate" readonly name="none" autocomplete="off" />
+                    <input type="text" class="form-control" ng-model="vm.record.addedBy" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].ADDED_BY, 'Added_By', vm)" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
+                    <label class="pull-right">{{vm.vari[0].DATE_REVISED}}</label>
                 </div>
                 <div class="col-md-2 col-sm-4">
-                    <input type="text" class="form-control" ng-model="vm.record.editBy" readonly name="none" autocomplete="off" />
+                    <input type="text" class="form-control" ng-model="vm.record.editDate" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" />
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-4">
+                    <label class="pull-right">{{vm.vari[0].REVISED_BY}}</label>
+                </div>
+                <div class="col-md-2 col-sm-4">
+                    <input type="text" class="form-control" ng-model="vm.record.editBy" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" />
                 </div>
             </div>
         </div>

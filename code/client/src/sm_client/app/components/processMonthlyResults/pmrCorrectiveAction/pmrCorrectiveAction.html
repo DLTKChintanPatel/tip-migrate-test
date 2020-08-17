@@ -19,38 +19,45 @@
             <div class="col-md-6 col-sm-12">
                 <div class="col-sm-12">&nbsp;</div>
                 <div class="col-sm-12">
-                    <div class="col-sm-9"><label for="" style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Number_of_CAs', vm)" >{{vm.vari[0].CORRECTIVE_ACTIONS}}</label></div>
+                    <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].CORRECTIVE_ACTIONS}}</label></div>
                     <div class="col-sm-3">
-                        <input type="text" size="8" class="form-control input-sm" id="correctiveActions" readonly ng-model="vm.domain.caRate.demerit.qtyTotal" name="correctiveActions" name="correctiveActions" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="correctiveActions" readonly ng-model="vm.domain.caRate.demerit.qtyTotal" name="correctiveActions"
+                        name="correctiveActions" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CORRECTIVE_ACTIONS, 'Number_of_CAs', vm)" >
                     </div>
-                    <div class="col-sm-9"><label for="" style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Number_of_Late_Actions', vm)" >{{vm.vari[0].LATE_ACTIONS}}</label></div>
+                    <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].LATE_ACTIONS}}</label></div>
                     <div class="col-sm-3">
-                        <input type="text" size="8" class="form-control input-sm" id="lateActions" readonly ng-model="vm.domain.caRate.demerit.lateAction" name="lateActions" name="lateActions" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="lateActions" readonly ng-model="vm.domain.caRate.demerit.lateAction" name="lateActions"
+                        name="lateActions" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].LATE_ACTIONS, 'Number_of_Late_Actions', vm)" >
                     </div>
 
-                    <div class="col-sm-9"><label for="" style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Number_of_Late_Response', vm)" >{{vm.vari[0].LATE_RESPONSES}}</label></div>
+                    <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].LATE_RESPONSES}}</label></div>
                     <div class="col-sm-3">
-                        <input type="text" size="8" class="form-control input-sm" id="lateResponses" readonly ng-model="vm.domain.caRate.demerit.lateResponse" name="lateResponses" name="lateResponses" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="lateResponses" readonly ng-model="vm.domain.caRate.demerit.lateResponse" name="lateResponses"
+                        name="lateResponses" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].LATE_RESPONSES, 'Number_of_Late_Response', vm)" >
                     </div>
 
                     <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].LATE_TASKS}}</label></div>
                     <div class="col-sm-3">
-                        <input type="text" size="8" class="form-control input-sm" id="lateTasks" readonly ng-model="vm.domain.caRate.demerit.taskPlanLateAction" name="lateTasks" name="lateTasks" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="lateTasks" readonly ng-model="vm.domain.caRate.demerit.taskPlanLateAction" name="lateTasks"
+                        name="lateTasks" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].LATE_TASKS, 'LATE_TASKS', vm)" >
                     </div>
 
-                    <div class="col-sm-9"><label for="" style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Total_CA_Penalty', vm)" >{{vm.vari[0].TOTAL_CA_PENALTY}}</label></div>
+                    <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].TOTAL_CA_PENALTY}}</label></div>
                     <div class="col-sm-3">
-                        <input type="text" size="8" class="form-control input-sm" id="totalCARating" readonly ng-model="vm.domain.caRate.demerit.result" name="totalCARating" name="totalCARating" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="totalCARating" readonly ng-model="vm.domain.caRate.demerit.result" name="totalCARating"
+                        name="totalCARating" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].TOTAL_CA_PENALTY, 'Total_CA_Penalty', vm)" >
                     </div>
 
-                    <div class="col-sm-9"><label for="" style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'True_CA_Rating', vm)" >{{vm.vari[0].TRUE_CA_RATING}}</label></div>
+                    <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].TRUE_CA_RATING}}</label></div>
                     <div class="col-sm-3">
-                        <input type="text" size="8" class="form-control input-sm" id="trueCARating" readonly ng-model="vm.domain.caRate.result" name="trueCARating" name="trueCARating" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="trueCARating" readonly ng-model="vm.domain.caRate.result" name="trueCARating"
+                        name="trueCARating" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].TRUE_CA_RATING, 'True_CA_Rating', vm)" >
                     </div>
 
-                    <div class="col-sm-9"><label for="" style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Final_CA_Rating', vm)" >{{vm.vari[0].FINAL_CA_RATING}}</label></div>
+                    <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].FINAL_CA_RATING}}</label></div>
                     <div class="col-sm-3">
-                        <input type="text" size="8" class="form-control input-sm" id="finalCARating" readonly ng-model="vm.domain.caRate.result" name="finalCARating" name="finalCARating" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="finalCARating" readonly ng-model="vm.domain.caRate.result" name="finalCARating"
+                        name="finalCARating" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].FINAL_CA_RATING, 'Final_CA_Rating', vm)" >
                     </div>
                 </div>
                 <div class="col-sm-12">&nbsp;</div>
@@ -58,22 +65,26 @@
             <div class="col-md-6 col-sm-12">
                 <div class="col-sm-12">&nbsp;</div>
                 <div class="col-sm-12">
-                    <div class="col-sm-9"><label for="" style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Per_Corrective_Action', vm)" >{{vm.vari[0].PER_CORRECTIVE_ACTION}}</label></div>
+                    <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].PER_CORRECTIVE_ACTION}}</label></div>
                     <div class="col-sm-3">
-                        <input type="text" size="8" class="form-control input-sm" id="perCorrectiveAction" readonly ng-model="vm.domain.settings.caPoints" name="perCorrectiveAction" name="perCorrectiveAction" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="perCorrectiveAction" readonly ng-model="vm.domain.settings.caPoints" name="perCorrectiveAction"
+                        name="perCorrectiveAction" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PER_CORRECTIVE_ACTION, 'Per_Corrective_Action', vm)" >
                     </div>
-                    <div class="col-sm-9"><label for="" style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Per_Late_Action', vm)" >{{vm.vari[0].PER_LATE_ACTION}}</label></div>
+                    <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].PER_LATE_ACTION}}</label></div>
                     <div class="col-sm-3">
-                        <input type="text" size="8" class="form-control input-sm" id="perLateAction" readonly ng-model="vm.domain.settings.caLateFlwPnts" name="perLateAction" name="perLateAction" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="perLateAction" readonly ng-model="vm.domain.settings.caLateFlwPnts" name="perLateAction"
+                        name="perLateAction" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PER_LATE_ACTION, 'Per_Late_Action', vm)" >
                     </div>
-                    <div class="col-sm-9"><label for="" style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Per_Late_Response', vm)" >{{vm.vari[0].PER_LATE_RESPONSE}}</label></div>
+                    <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].PER_LATE_RESPONSE}}</label></div>
                     <div class="col-sm-3">
-                        <input type="text" size="8" class="form-control input-sm" id="perLateResponse" readonly ng-model="vm.domain.settings.caLatePoints" name="perLateResponse" name="perLateResponse" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="perLateResponse" readonly ng-model="vm.domain.settings.caLatePoints" name="perLateResponse"
+                        name="perLateResponse" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PER_LATE_RESPONSE, 'Per_Late_Response', vm)" >
                     </div>
                     <div class="col-sm-9"><label for="" style="float:right">{{vm.vari[0].INCLUDING_LATE_TASK_PLANNING}}</label></div>
                     <div class="col-sm-3">
                         <label>
-                            <input type="checkbox" id="" disabled ng-checked="vm.domain.settings.includeLateTasks == 'T'">
+                            <input type="checkbox" id="" disabled ng-checked="vm.domain.settings.includeLateTasks == 'T'"
+                            ng-focus="vm.helpModaListener(vm.vari[0].INCLUDING_LATE_TASK_PLANNING, 'INCLUDING_LATE_TASK_PLANNING', vm)" >
                         </label>
                     </div>
                 </div>
