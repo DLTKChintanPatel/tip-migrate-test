@@ -1,4 +1,4 @@
-// LINT_TAG 895BCF54645119B96ABA4A49F2F78F59E12C55A413E57F757029C3C959A7D97B
+// LINT_TAG AC9FC6CF06153871C1055ADB7AC0DF8956C335C1D2C27DB3EB15AF4AD65AF705
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -559,7 +559,7 @@ class GTMasterController extends CodeMaintenanceController {
             let displayId = key;
             let lookUpElement = this.lookUpUIElementById[key];
             if (lookUpElement) {
-                displayId = this.vari[0][lookUpElement.displayId];
+                displayId = this.vari[0][lookUpElement.displayLabelID];
             } else if ( this.vari[0][this.domain.lookUpField[displayId]]) {
                 displayId = this.vari[0][this.domain.lookUpField[displayId]];
             }
