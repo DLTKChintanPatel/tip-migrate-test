@@ -83,19 +83,21 @@
                 <div class="row">
                     <div class="col-md-2" style="padding-top:8px">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].CREATED_DATE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Created', vm)" >{{vm.vari[0].CREATED_DATE}}</label>
+                            ng-attr-title="{{vm.vari[0].CREATED_DATE}}">{{vm.vari[0].CREATED_DATE}}</label>
                     </div>
                     <div class="col-md-4">
                         <input class="form-control" type="datetime" ng-disabled="true"
-                            ng-model="vm.currentSelectedMsg.createdDate" />
+                            ng-model="vm.currentSelectedMsg.createdDate"
+                            ng-focus="vm.helpModaListener(vm.vari[0].CREATED_DATE, 'Date_Created', vm)" />
                     </div>
                     <div class="col-md-2" style="padding-top:8px">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].SENT_DATE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Sent', vm)" >{{vm.vari[0].SENT_DATE}}</label>
+                            ng-attr-title="{{vm.vari[0].SENT_DATE}}">{{vm.vari[0].SENT_DATE}}</label>
                     </div>
                     <div class="col-md-4">
                         <input class="form-control" type="datetime" ng-disabled="true"
-                            ng-model="vm.currentSelectedMsg.sentMsgDate" />
+                            ng-model="vm.currentSelectedMsg.sentMsgDate"
+                            ng-focus="vm.helpModaListener(vm.vari[0].SENT_DATE, 'Date_Sent', vm)"/>
                     </div>
                 </div>
                 <br>

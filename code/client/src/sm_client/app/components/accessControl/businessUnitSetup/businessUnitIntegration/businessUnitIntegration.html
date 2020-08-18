@@ -74,7 +74,10 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EMAIL_SETTINGS}}">{{vm.vari[0].EMAIL_SETTINGS}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-4 col-xs-12 has-feedback">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_a_restricted_Login_ID', vm)" >{{vm.vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID }}  <span><input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.adminEmailLoginid" maxlength="8" tolowercase="true">
+                        <label>{{vm.vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID }}  <span>
+                            <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
+                            ng-model="vm.domain.currentBuRecord.adminEmailLoginid" maxlength="8" tolowercase="true"
+                            ng-focus="vm.helpModaListener(vm.vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID, 'Allow_a_restricted_Login_ID', vm)" >
                             <span ng-click="!vm.screenIsViewOnly && vm.openLoginIdFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 85px); top: 20px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> </span></label>
                     </div>
@@ -351,7 +354,7 @@
                     </div>
                     <div class="col-md-1 col-sm-1 col-xs-1">
                         <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.prvntWoCloseDeviceConfig" ng-true-value="'T'" ng-false-value="'F'"
-                        ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Order_Close_Verification_GB', 349)"> 
+                        ng-focus="vm.helpModaListener(vm.vari[0].PREVENT_WO_CLOSE_IF_DEVICE_APPR_IS_NOT_COMPLETE, 'Work_Order_Close_Verification_GB', 349)"> 
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

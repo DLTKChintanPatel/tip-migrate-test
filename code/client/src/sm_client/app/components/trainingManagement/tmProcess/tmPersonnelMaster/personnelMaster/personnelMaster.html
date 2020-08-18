@@ -116,8 +116,10 @@
             <div class="row">
                 <div class="col-md-5 col-sm-12">
                     <div class="equal-margin has-feedback">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Work_Center', vm)" >{{vm.vari[0].WORK_CENTER}}</label>
-                        <input type="text" class="form-control" maxlength="30" ng-model="vm.record.workCenter" ng-disabled="vm.isScreenReadOnly()" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
+                        <input type="text" class="form-control" maxlength="30" ng-model="vm.record.workCenter" ng-disabled="vm.isScreenReadOnly()"
+                        ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].WORK_CENTER, 'Work_Center', vm)" >
                         <span ng-click="!vm.isScreenReadOnly() && vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>

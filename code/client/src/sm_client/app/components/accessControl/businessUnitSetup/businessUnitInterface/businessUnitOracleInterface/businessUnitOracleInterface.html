@@ -29,7 +29,7 @@
                             {{vm.vari[0].DELETE_A_SUPPLIER_IN_TIPQA_WHEN_THE_DATE_TO_INACTIVATE_A_SUPPLIER_IN_ORACLE_IS_REACHED}}
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
                                 ng-model="vm.domain.currentBuRecord.oraDeleteSupplier" ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"
-                                ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Delete_Supplier_in_TIPQA_when', 407)" />
+                                ng-focus="vm.helpModaListener(vm.vari[0].DELETE_A_SUPPLIER_IN_TIPQA_WHEN_THE_DATE_TO_INACTIVATE_A_SUPPLIER_IN_ORACLE_IS_REACHED, 'Delete_Supplier_in_TIPQA_when', 407)" />
                         </label>
                     </div>
                 </div>
@@ -79,10 +79,10 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Only_Send_Receiving', vm)" >
+                        <label>
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
                                 ng-model="vm.domain.currentBuRecord.sendOnlyCompletedReceiver" ng-true-value="'T'"
-                                ng-false-value="'F'">
+                                ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].ONLY_SEND_RECEIVING_DISPOSITION_TRANSACTIONS_FOR_COMPLETED_INSPECTION, 'Only_Send_Receiving', vm)">
                             {{vm.vari[0].ONLY_SEND_RECEIVING_DISPOSITION_TRANSACTIONS_FOR_COMPLETED_INSPECTION}}
                         </label>
                     </div>

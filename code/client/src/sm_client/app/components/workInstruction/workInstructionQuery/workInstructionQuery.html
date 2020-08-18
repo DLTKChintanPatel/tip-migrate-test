@@ -83,8 +83,9 @@
                                 </fieldset>
                             </div>
                             <div class="col-md-6">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
-                                <input type="text" class="form-control" ng-model="vm.domain.queryData.revisedBy" name="none" autocomplete="off">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                                <input type="text" class="form-control" ng-model="vm.domain.queryData.revisedBy" name="none" autocomplete="off"
+                                ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
                             </div>
                         </div>
                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].ROUTING_TYPE, 'Routing_Type', vm)" >{{vm.vari[0].ROUTING_TYPE}}</label>

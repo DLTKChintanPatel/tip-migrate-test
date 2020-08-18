@@ -18,8 +18,8 @@
         </div>
         <div class="col-md-2">
             <input type="checkbox" ng-model="vm.domain.ncType.frcCmpltPrePop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
-            ng-focus="vm.helpModaListener(vm.vari[0].PREDISPOSITION, 'PreDisposition', vm)" >
-            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PreDisposition', vm)" >{{vm.vari[0].PREDISPOSITION}}</label>
+            ng-focus="vm.helpModaListener(vm.vari[0].PREDISPOSITION, 'PreDisposition', vm)" ng-focus="vm.helpModaListener(vm.vari[0].PREDISPOSITION, 'PreDisposition', vm)" >
+            <label>{{vm.vari[0].PREDISPOSITION}}</label>
         </div>
         <div class="col-md-2">
             <input type="checkbox" ng-model="vm.domain.ncType.frcDsplyPrePop" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"

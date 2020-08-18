@@ -135,34 +135,38 @@
                     <br>
                     <div class="row">
                         <div class="col-sm-4">
-                            <label for="routeCode" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
+                            <label for="routeCode">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.partNumberToFind"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.partNumberToFind"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" />
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-4">
-                            <label for="routeCode" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Group', vm)" >{{vm.vari[0].PART_GROUP}}</label>
+                            <label for="routeCode">{{vm.vari[0].PART_GROUP}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.partGroupToFind"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.partGroupToFind"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].PART_GROUP, 'Part_Group', vm)" />
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-4">
-                            <label for="routeCode" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Commodity_Code', vm)" >{{vm.vari[0].COMMODITY_CODE}}</label>
+                            <label for="routeCode">{{vm.vari[0].COMMODITY_CODE}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.commodityCodeToFind"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.commodityCodeToFind"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', vm)" />
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-4">
-                            <label for="routeCode" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Route_Code', vm)" >{{vm.vari[0].ROUTE_CODE}}</label>
+                            <label for="routeCode">{{vm.vari[0].ROUTE_CODE}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.routeCodeToFind"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.routeCodeToFind"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].ROUTE_CODE, 'Route_Code', vm)" />
                         </div>
                     </div>
                     <div class="row">

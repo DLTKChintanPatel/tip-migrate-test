@@ -526,12 +526,14 @@
                     </div>
                 </div>
                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].DELTEK_METHOD_XML}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{vm.vari[0].DELTEK_METHOD_XML}}</label>
-                    <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" rows="4" ng-model="vm.deltekWebServiceMethodObject.soapMethodXml"></textarea>
-                    <!-- <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].DELTEK_METHOD_REQUEST}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{vm.vari[0].DELTEK_METHOD_REQUEST}}</label>
+                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].DELTEK_METHOD_XML}}">{{vm.vari[0].DELTEK_METHOD_XML}}</label>
+                    <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" rows="4" ng-model="vm.deltekWebServiceMethodObject.soapMethodXml"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DELTEK_METHOD_XML, 'Comments_Global', vm)" ></textarea>
+                    <!-- <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].DELTEK_METHOD_REQUEST}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRsss, 'Comments_Global', vm)" >{{vm.vari[0].DELTEK_METHOD_REQUEST}}</label>
                     <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" rows="4" ng-model="vm.deltekWebServiceMethodObject.soapMethodRequest"></textarea> -->
-                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].DELTEK_METHOD_RESPONSE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{vm.vari[0].DELTEK_METHOD_RESPONSE}}</label>
-                    <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" rows="4" ng-model="vm.deltekWebServiceMethodObject.soapMethodResponse"></textarea>
+                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].DELTEK_METHOD_RESPONSE}}">{{vm.vari[0].DELTEK_METHOD_RESPONSE}}</label>
+                    <textarea id="" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" rows="4" ng-model="vm.deltekWebServiceMethodObject.soapMethodResponse"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DELTEK_METHOD_RESPONSE, 'Comments_Global', vm)" ></textarea>
                 </div>
             </div>
             <div class="modal-footer">

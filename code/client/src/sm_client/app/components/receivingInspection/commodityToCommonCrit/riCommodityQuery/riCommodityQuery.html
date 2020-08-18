@@ -18,12 +18,13 @@
         </div> 
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-4">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Description', vm)" >{{vm.vari[0].DESCRIPTION}}</label>    
+                <label>{{vm.vari[0].DESCRIPTION}}</label>    
             </div> 
             <div class="col-md-4 co-md-8">
                 <div class="input-group add-on has-feedback">
                     <input type="text" class="form-control" ng-model="vm.description" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'DESCRIPTION', vm)" >
+                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'DESCRIPTION', vm)"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
                 </div>
             </div>   
         </div> 

@@ -77,10 +77,14 @@
                         </div>
                     </div>
                     <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
-                        <div id="revisionRequired" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.revisionRequired"></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision_Required', vm)" > {{vm.vari[0].REVISION_REQUIRED}}</label>
+                        <div id="revisionRequired" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.revisionRequired"
+                        ng-focus="vm.helpModaListener(vm.vari[0].REVISION_REQUIRED, 'Revision_Required', vm)"></div>
+                        <label> {{vm.vari[0].REVISION_REQUIRED}}</label>
                     </div>
                     <div class="col-sm-6 form-group has-feedback" style="height: 58px;">
-                        <div id="prvntIfPriorCritIncmp" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.prvntIfPriorCritIncmp" ></div><label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Prevent_Processing_if_Prior_Ops', vm)" > {{vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label>
+                        <div id="prvntIfPriorCritIncmp" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.ipcommoncriteriadomain.query.prvntIfPriorCritIncmp"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'Prevent_Processing_if_Prior_Ops', vm)" ></div>
+                        <label> {{vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label>
                     </div>
                     <div class="col-sm-12 tipitem margin-betn-divs" style="margin-left: 5px; margin-right: 5px;">
                         <div class="row">

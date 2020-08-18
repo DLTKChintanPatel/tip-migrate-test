@@ -124,8 +124,9 @@
                 </div>
                 <div class='row'>
                     <div class=" col-sm-12 col-md-12 col-xs-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Comments_Global', vm)" >{{ vm.vari[0].COMMENTS }}</label>
-                        <textarea id="commentArea" class="form-control" rows="4" ng-readonly="true" ng-model="vm.selectedRowAudit.commentText"></textarea>
+                        <label>{{ vm.vari[0].COMMENTS }}</label>
+                        <textarea id="commentArea" class="form-control" rows="4" ng-readonly="true" ng-model="vm.selectedRowAudit.commentText"
+                        ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', vm)" ></textarea>
                     </div>
                 </div>
             </div>

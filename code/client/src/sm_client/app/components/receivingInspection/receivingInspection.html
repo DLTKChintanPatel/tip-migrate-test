@@ -239,9 +239,10 @@
                     <div class="col-md-6">
                         <div class="row has-feedback">
                             <div class="col-sm-12">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Line_Number', vm)" >{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                                <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
                                 <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.lineNumber"
-                                    class="form-control"  name="none" autocomplete="off"/>
+                                    class="form-control"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', vm)"/>
                             </div>
                         </div>
                     </div>
