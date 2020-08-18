@@ -1,4 +1,4 @@
-// LINT_TAG AC9FC6CF06153871C1055ADB7AC0DF8956C335C1D2C27DB3EB15AF4AD65AF705
+// LINT_TAG 205B594CA30274934E7231B8BCBD4E4412FDC4F77CFC5C6B648D10A4919C470E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -474,7 +474,7 @@ class GTMasterController extends CodeMaintenanceController {
                         errorMsg = this.vari[0].RCVR_WO_PN_ERROR;
                         this.focusId = 'workOrder';
                     } else {
-                        let item = this.lookUpUIElementById[key];
+                        let item = this.lookUpUIElementById ? this.lookUpUIElementById[key] : null;
                         if (item) {
                             item.drawRedBorder = true;
                             str = this.vari[0].ENTER_VALID_VARIABLE;
