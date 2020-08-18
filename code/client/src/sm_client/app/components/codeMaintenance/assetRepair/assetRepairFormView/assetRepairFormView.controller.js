@@ -1,4 +1,4 @@
-// LINT_TAG 8582773F96A97A456749D650A228AFF7B76D124BCE955514828727B5C9694097
+// LINT_TAG B54C723A45D7EFC439A9D00B7C850026A165A5F659D7CB4DA592905FDA2D7700
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -51,7 +51,7 @@ class assetRepairFormViewController extends AssetRepairController {
         }
 
         this.commentAttachmentSetting = {
-            "isViewOnly":          this.isDisabled(),
+            "isViewOnly":          this.domain.viewOnly,
             "moduleType":          "GT",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -319,10 +319,10 @@ class assetRepairFormViewController extends AssetRepairController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.isDisabled()';
+        editorConfig.readOnly = 'vm.domain.viewOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.record.commentText',
-            "readOnly": 'vm.isDisabled()',
+            "readOnly": 'vm.domain.viewOnly',
             "disabled": 'false'
         };
         return editorConfig;
@@ -391,10 +391,6 @@ class assetRepairFormViewController extends AssetRepairController {
     updateRecordAndSave(ncsn) {
         this.record.ncsn = ncsn;
         this.saveDataAsset();
-    }
-
-    isDisabled() {
-        return this.domain.viewOnly || (!this.domain.currentSelectedRecord && !this.domain.newRecord);
     }
 }
 
