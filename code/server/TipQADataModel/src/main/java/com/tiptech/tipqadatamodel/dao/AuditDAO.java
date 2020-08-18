@@ -246,10 +246,16 @@ public class AuditDAO extends BaseDAO{
         Criteria cr = session.createCriteria(AmType.class);
         cr.add(Restrictions.eq("auditTypeCode", amType));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("typeRev", typeRev));
-        
-        AmType amTypeRecord = (AmType)cr.uniqueResult();
-        return amTypeRecord; 
+        if(typeRev > 0) {
+            cr.add(Restrictions.eq("typeRev", typeRev));
+        }
+        cr.addOrder(Order.desc("typeRev"));
+        List<AmType> amTypeList = cr.list();
+        if(amTypeList.isEmpty()) {
+            return null;
+        } else {
+            return amTypeList.get(0);
+        }
     }
     
     public AmTypeExt getAmTypeExt(long amTypePk){
