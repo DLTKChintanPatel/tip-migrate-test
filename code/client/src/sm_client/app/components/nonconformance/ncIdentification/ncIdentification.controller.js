@@ -2572,7 +2572,6 @@ class NcIdentificationController extends NonconformanceController {
             if (this.ncRecord && !this.ncRecord.ncWhoResp) {
                 this.ncRecord.ncWhoResp = this.userData.loginId;
             }
-            this.domain.ncTypeModified = true;
             //Lock the record
             if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
                 super.lockNc(this.ncRecord.ncsn);
@@ -6425,6 +6424,7 @@ class NcIdentificationController extends NonconformanceController {
                 let ncType = selectedRows[0];
                 this.domain.setNcType( ncType );
                 this.domain.ncTypeObject = ncType;
+                this.domain.ncTypeModified = true;
                 // this.navigateToIdentification( null, true);
                 this.ncRecord.ncnumber = this.ncRecord.ncnumber.replace(this.ncRecord.ncType, ncType.typeCode);
                 this.ncRecord.ncType = ncType.typeCode;
