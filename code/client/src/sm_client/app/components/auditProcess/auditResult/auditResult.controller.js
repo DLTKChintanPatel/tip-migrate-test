@@ -1,4 +1,4 @@
-// LINT_TAG BEF2BBB85A43728F255B5D7622F66D4E4B3C5A4BEACFACBC9B3D2A8BA063E1B3
+// LINT_TAG 1264AD2961EB77A717E2A3DB45B93A5B0A428BA43FF03F30024BA0545A8B656E
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1420,8 +1420,8 @@ class AuditResultController extends AuditProcessController {
         };
         var self = this;
         if (request.amSn && request.loginId && request.businessUnit) {
-            this.lockAudit(request.amsn).then(data => {
-                if (request.amsn == this.domain.lockedSn ) {
+            this.lockAudit(request.amSn).then(data => {
+                if (request.amSn == this.domain.lockedSn ) {
                     this.dataService.getAuditIdentificationData(request).then(response => {
                         let data = response.data;
                         $log.info('Received: ', data);
