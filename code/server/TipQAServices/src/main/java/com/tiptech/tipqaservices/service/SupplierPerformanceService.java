@@ -259,9 +259,10 @@ public class SupplierPerformanceService {
         List<SrSetup> srSetupList = srSetupDAO.getActiveCategories(businessUnitMBUList);
 
         Date startDateOfMonth = DateUtils.getFirstDateOfMonth(Integer.parseInt(request.getRatingYear()), Integer.parseInt(request.getRatingMonth()));
+        Date startDateOfMonthSupplierSearch = DateUtils.getFirstDateOfMonth(Integer.parseInt(request.getRatingYear()) - 1, Integer.parseInt(request.getRatingMonth())); //12 month before
         Date endDateOfMonth   = DateUtils.getLastDateOfMonth(Integer.parseInt(request.getRatingYear()), Integer.parseInt(request.getRatingMonth()));
         logger.debug("Before creating supplier list");
-        List<SpSupplierSearch> suppliers = getSupplierCollection(request, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+        List<SpSupplierSearch> suppliers = getSupplierCollection(request, businessUnitMBUList, startDateOfMonthSupplierSearch, endDateOfMonth);
         logger.debug("After creating supplier list");
         boolean doNotCalculateRating = request.isDoNotCalculateRating();
         List<AgentLogDTO> logs = new ArrayList<>();
