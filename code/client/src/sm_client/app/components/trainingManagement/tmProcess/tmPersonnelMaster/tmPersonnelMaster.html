@@ -121,8 +121,9 @@
                 </div>
                 <div class="row margin-btn-rows" ng-if="vm.commentSectionShow">   
                     <div class="col-md-12 col-sm-12 col-xs-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', vm)" >{{ vm.vari[0].COMMENTS }}</label>
-                        <div id="commentAuditContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                        <label>{{ vm.vari[0].COMMENTS }}</label>
+                        <div id="commentAuditContainer" dx-html-editor="vm.getEditorConfig()"
+                        ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', vm)"></div>
                     </div>
                 </div>
             </div>

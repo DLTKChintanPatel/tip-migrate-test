@@ -7,10 +7,11 @@
                    <div class="col-sm-5">
                     <div class="row equal-margin">
                         <div class="col-sm-8 text-right">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SKIP_OBVIOUS_OUT_OF_RANGE, 'Skip_obvious_out_of_range', vm)" >{{vm.vari[0].SKIP_OBVIOUS_OUT_OF_RANGE}}</label>
+                            <label>{{vm.vari[0].SKIP_OBVIOUS_OUT_OF_RANGE}}</label>
                         </div>
                         <div class="col-sm-4">
-                            <div dx-check-box="{bindingOptions: {disabled: '!vm.domain.creatingNewRecord'}}" ng-model="vm.domain.currentSelectedRecord.skipObviousOutValue"></div>
+                            <div dx-check-box="{bindingOptions: {disabled: '!vm.domain.creatingNewRecord'}}" ng-model="vm.domain.currentSelectedRecord.skipObviousOutValue"
+                            ng-focus="vm.helpModaListener(vm.vari[0].SKIP_OBVIOUS_OUT_OF_RANGE, 'Skip_obvious_out_of_range', vm)" ></div>
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -79,10 +80,12 @@
                             <div class="col-sm-7">
                                 <div class="row equal-margin">
                                     <div class="col-sm-8 text-right">
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].MACHINE_CODE, 'Machine_Code', vm)" >{{vm.vari[0].MACHINE_CODE}}</label>
+                                        <label>{{vm.vari[0].MACHINE_CODE}}</label>
                                     </div>
                                     <div class="col-sm-4">
-                                        <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.machValidate" ng-options="x for x in ['O', 'L', 'V', 'N']" style="width:auto; display:inline"></select>
+                                        <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.machValidate"
+                                        ng-options="x for x in ['O', 'L', 'V', 'N']" style="width:auto; display:inline"
+                                        ng-focus="vm.helpModaListener(vm.vari[0].MACHINE_CODE, 'Machine_Code', vm)" ></select>
                                     </div>
                                 </div>
                             </div>

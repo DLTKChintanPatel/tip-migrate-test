@@ -257,14 +257,14 @@
                 </div>
                 <div class="col-sm-12">
                     <div class="col-sm-5">
-                        <label for="{{vm.vari[0].INSPECTION_REQUIRED}}" style="float:right" ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION_REQUIRED, 'Inspection_Required', vm)" >{{vm.vari[0].INSPECTION_REQUIRED}}</label>
+                        <label for="{{vm.vari[0].INSPECTION_REQUIRED}}" style="float:right">{{vm.vari[0].INSPECTION_REQUIRED}}</label>
                     </div>
                     <div class="col-sm-7">
                         <div id="inspectionRequired" 
                             dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" 
                             placeholder="" 
-                            
-                            ng-model="vm.purchaseData.inspectionRequired">
+                            ng-model="vm.purchaseData.inspectionRequired"
+                            ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION_REQUIRED, 'Inspection_Required', vm)" >
                         </div>
                     </div>
                 </div>

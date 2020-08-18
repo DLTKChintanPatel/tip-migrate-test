@@ -90,18 +90,26 @@
                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].ROUTING_TYPE, 'Routing_Type', vm)" >{{vm.vari[0].ROUTING_TYPE}}</label>
                         <div class="row">
                             <div class="col-md-6">
-                                <div id="primary" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryRouteType.primary" ></div><label ng-focus="vm.helpModaListener(vm.vari[0].PRIMARY, 'Routing_Type', vm)" > {{vm.vari[0].PRIMARY}}</label>
+                                <div id="primary" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryRouteType.primary"
+                                ng-focus="vm.helpModaListener(vm.vari[0].PRIMARY, 'Routing_Type', vm)" ></div>
+                                <label> {{vm.vari[0].PRIMARY}}</label>
                             </div>
                             <div class="col-md-6">
-                                <div id="standard" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryRouteType.standard" ></div><label ng-focus="vm.helpModaListener(vm.vari[0].STANDARD, 'Routing_Type', vm)" > {{vm.vari[0].STANDARD}}</label>
+                                <div id="standard" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryRouteType.standard"
+                                ng-focus="vm.helpModaListener(vm.vari[0].STANDARD, 'Routing_Type', vm)" ></div>
+                                <label> {{vm.vari[0].STANDARD}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <div id="rework" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryRouteType.rework" ></div><label ng-focus="vm.helpModaListener(vm.vari[0].REWORK, 'Routing_Type', vm)" > {{vm.vari[0].REWORK}}</label>
+                                <div id="rework" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryRouteType.rework"
+                                ng-focus="vm.helpModaListener(vm.vari[0].REWORK, 'Routing_Type', vm)" ></div>
+                                <label> {{vm.vari[0].REWORK}}</label>
                             </div>
                             <div class="col-md-6">
-                                <div id="other" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryRouteType.other" ></div><label ng-focus="vm.helpModaListener(vm.vari[0].OTHER, 'Routing_Type', vm)" > {{vm.vari[0].OTHER}}</label>
+                                <div id="other" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.queryRouteType.other"
+                                ng-focus="vm.helpModaListener(vm.vari[0].OTHER, 'Routing_Type', vm)" ></div>
+                                <label> {{vm.vari[0].OTHER}}</label>
                             </div>
                         </div>
                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}">{{vm.vari[0].OPERATION_STEP_RELATION}}</label>
@@ -372,8 +380,9 @@
                         <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdSerialNumber" capitalize="true" ng-focus="vm.helpModaListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', vm)">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <div id="mdCurrentSNAssignment" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.mdCurrentSNAssignment"></div>
-                        <label style="margin-left:5px;" ng-focus="vm.helpModaListener(vm.vari[0].CURRENT_SN_ASSIG_ONLY, 'Current_SN_Assignment_only', vm)" >{{vm.vari[0].CURRENT_SN_ASSIG_ONLY}}</label>
+                        <div id="mdCurrentSNAssignment" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.mdCurrentSNAssignment"
+                        ng-focus="vm.helpModaListener(vm.vari[0].CURRENT_SN_ASSIG_ONLY, 'Current_SN_Assignment_only', vm)" ></div>
+                        <label style="margin-left:5px;">{{vm.vari[0].CURRENT_SN_ASSIG_ONLY}}</label>
                     </div>
                 </div>
         
@@ -423,12 +432,14 @@
         
                     <div class="row">
                         <div class="col-sm-12 col-md-4 col-lg-4">
-                            <div id="routingReleased2" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.routingReleased"></div>
-                            <label style="margin-left:5px;" ng-focus="vm.helpModaListener(vm.vari[0].ROUTING_RELEASED, 'Routing_Released_CB', vm)" >{{vm.vari[0].ROUTING_RELEASED}}</label>
+                            <div id="routingReleased2" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.routingReleased"
+                            ng-focus="vm.helpModaListener(vm.vari[0].ROUTING_RELEASED, 'Routing_Released_CB', vm)" ></div>
+                            <label style="margin-left:5px;">{{vm.vari[0].ROUTING_RELEASED}}</label>
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
-                            <div id="fromHost" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.fromHost"></div>
-                            <label style="margin-left:5px;" ng-focus="vm.helpModaListener(vm.vari[0].FROM_HOST, 'From_Host', vm)" >{{vm.vari[0].FROM_HOST}}</label>
+                            <div id="fromHost" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.dataObject.fromHost"
+                            ng-focus="vm.helpModaListener(vm.vari[0].FROM_HOST, 'From_Host', vm)" ></div>
+                            <label style="margin-left:5px;">{{vm.vari[0].FROM_HOST}}</label>
                         </div>
                         <div class="col-sm-12 col-md-4 col-lg-4">
                         </div>
