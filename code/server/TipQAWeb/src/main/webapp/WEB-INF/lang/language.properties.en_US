@@ -10288,3 +10288,4 @@ PLEASE_ENTER_ROOM_SETUP=Please enter a valid Last Name.
 PLEASE_ENTER_SURVEY_FREQUENCY=Please enter a valid Survey Frequency.
 PLEASE_ENTER_A_DATE_REPAIR_STARTED_BEFORE_CONTINUING=Please enter a Date Repair Started before continuing.
 CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION=Cannot access Asset Type and Stock Room combination.
+PLEASE_MARK_THIS_TOOL_TO_BE_USED_AS_TEST_STATION_BEFORE_CONTINUING = Please mark this tool number to be used as a test station before continuing.
