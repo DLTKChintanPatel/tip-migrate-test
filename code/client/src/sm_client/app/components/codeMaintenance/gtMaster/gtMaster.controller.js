@@ -1,4 +1,4 @@
-// LINT_TAG 205B594CA30274934E7231B8BCBD4E4412FDC4F77CFC5C6B648D10A4919C470E
+// LINT_TAG 99781895AF594D879AFBE06D810A3590AD3C9501B76977F18F758C4B4D883749
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -40,6 +40,8 @@ class GTMasterController extends CodeMaintenanceController {
 
         this.getAssetStatusList();
 
+        this.watchGtData();
+
         // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
         //     this.domain.userData = angular.copy(this.userData);
         // }
@@ -58,6 +60,21 @@ class GTMasterController extends CodeMaintenanceController {
                 this.logout(true);
             } else {
                 this.springlogout();
+            }
+        });
+    }
+
+    watchGtData() {
+        this.segmentScope.$watch(() => {
+            return this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom;
+        }, (newValue, oldValue) => {
+            if (newValue != oldValue) {
+                this.domain.initialize();
+                this.domain.addCol.gtTypeStockroom.gtType = this.userData.gtData.gtype;
+                this.domain.addCol.gtTypeStockroom.stockroom = this.userData.gtData.stockRoom;
+                this.segmentScope.$on('SEND_QB_PREP', () => {
+                    this.segmentScope.$broadcast("PREP_QUERYBUILDER", this.domain.queryArg);
+                });
             }
         });
     }
