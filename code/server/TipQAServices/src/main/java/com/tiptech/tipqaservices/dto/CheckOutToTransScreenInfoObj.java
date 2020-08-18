@@ -1,4 +1,4 @@
-// LINT_TAG 6BE22B959717789DCF6A80F50DD67C181E7CEC5246759078D235E54FCAFB180C
+// LINT_TAG FBBAAE260B42987496AF6ECBFA8F608E5885A0B1666B3DF31B6A8C789629625A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
 import java.util.Date;
 
 /**
@@ -20,8 +21,8 @@ public class CheckOutToTransScreenInfoObj {
     private String newToolType;
     private String newStockRoom;
     private String commentsText;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date dateTransferOut;
 
     public String getNewToolType() {
