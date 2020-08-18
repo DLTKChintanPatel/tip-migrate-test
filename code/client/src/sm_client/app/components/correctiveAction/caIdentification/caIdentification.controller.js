@@ -1,4 +1,4 @@
-// LINT_TAG DDC95DE86985227D50EB116F017696A85BA2D6FD2DEE127F3CB1E77E7B78ED1B
+// LINT_TAG DF5DCDD3FB0BB1B33AC0E537FBBE375DF785DDC9E76214EDC09DF5CEC8A5D9C1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1334,12 +1334,14 @@ class CaIdentificationController extends CorrectiveActionController {
                 "bindValue":               "owner",
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openOwnerFindForm",
+                "isDrilldown":             true,
                 "maxlength":               8,
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "drilldownClickEventName": "ownerDrillDownOpen"
             }
         ];
         if (this.isViewOnlyUIConfig()) {
@@ -1907,13 +1909,6 @@ class CaIdentificationController extends CorrectiveActionController {
 
         if (!this.validData) {
             angular.element('#warningMessCaIdent').modal('show');
-            return false;
-        }
-
-        if (!this.isOwnerValid) {
-            this.validData = false;
-            let warningMessage = this.getVariMessage("INVALID_OWNER");
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return false;
         }
 
@@ -4062,6 +4057,10 @@ class CaIdentificationController extends CorrectiveActionController {
 
     partNumberDrillDownOpen() {
         this.showInfoDrilldownFrom(this.caRecord.caPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+    }
+
+    ownerDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.caRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
