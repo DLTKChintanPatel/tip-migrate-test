@@ -1,4 +1,4 @@
-// LINT_TAG A05E18ABA9AD330445A28CD605598B7C81A7B8FBEEE8446767BE5D5CDAA3ED75
+// LINT_TAG 3EB71F304E8E058644FDE9E9A3BA7CAA0232E45ADD46B5757A1A6B65889C07D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +24,6 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmpTest;
 import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
-import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
@@ -37,15 +36,10 @@ import com.tiptech.tipqadatamodel.domain.TmSkillToCourseTemplate;
 import com.tiptech.tipqadatamodel.domain.TmSkillToPrereqSkill;
 import com.tiptech.tipqadatamodel.domain.TmSkillToProc;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
-import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TmParametersRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TmParametersResponseDTO;
-import com.tiptech.tipqadatamodel.dto.TmValidateDTO;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormSkillLevelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationObject;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -59,19 +53,24 @@ import com.tiptech.tipqadatamodel.dto.TmClassListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.TmCourseTemplateDTO;
 import com.tiptech.tipqadatamodel.dto.TmJobCodeToSkillLevelRelationDetailsDTO;
+import com.tiptech.tipqadatamodel.dto.TmParametersRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TmParametersResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelJobListDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterQueryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmPersonnelMasterSaveUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.TmSchedulingDTO;
+import com.tiptech.tipqadatamodel.dto.TmValidateDTO;
 import com.tiptech.tipqadatamodel.dto.TmpersonnelJobDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.EmployeeToSkillRelationHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelRequestDTO;
 import com.tiptech.tipqaservices.dto.GetJobCodeToSkillRelResponseDTO;
+import com.tiptech.tipqaservices.dto.GetSkillTrainingGridDataResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTmJobCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTmJobCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.InspSkillLevelQueryRequestDTO;
@@ -93,6 +92,8 @@ import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.TmPersonnelMasterAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.TmPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.TmSkillLevelSaveUpdateDeleteRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidationResponse;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
@@ -119,9 +120,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.logging.Level;
-
-import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsRequestDTO;
-import com.tiptech.tipqaservices.dto.UpdatePersonnelToSkillRecordsResponseDTO;
 
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -270,7 +268,13 @@ public class TrainingManagementService {
                 requestData.setWhoModified(userInfo.getLoginId());
                 inspSkillLevelDAO.saveUpdateDeleteInspSkillLevelRecord(requestData, false);
             }
-            else if(request.isIsCreating()){         
+            else if(request.isIsCreating()){
+                TmValidateDTO tmVal = new TmValidateDTO(requestData.getBusinessUnit(), requestData.getTrainingType(), requestData.getSkillClass());
+                String saveValidation = getValidationMsgSkillLevel(tmVal, request.isUserAcceptedWarnings());
+                if(!isNullorEmpty(saveValidation)){
+                    request.setMessage(saveValidation);
+                    return request;
+                }
                 if(!isNull(request.getIsAppicableProcModified()) && request.getIsAppicableProcModified()){
                     this.saveOrDeleteProcedureRecords(request.getTmSkillToProcList(), requestData.getSkillLevel(), requestData.getBusinessUnit());
                 }
@@ -406,7 +410,7 @@ public class TrainingManagementService {
         }
 
         validation = ValidationType.fromString(tmSetup.getSupervisorValidate());
-        resultPair = validationService.validateLoginidBum(req.getSupervisor(), req.getBusinessUnit(), validation);
+        resultPair = validationService.validatePersonnelId(req.getSupervisor(), validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.add(new ValidationResponse("supervisor", validation.getText(), null));
         }
@@ -456,12 +460,10 @@ public class TrainingManagementService {
             }
         }
 
-        if(!isNullorEmpty(req.getRoomSetup())) {
-            validation = ValidationType.fromString(tmSetup.getRoomSetupValidate());
-            resultPair = validationService.validateRoomSetup(req.getRoomSetup(), req.getBusinessUnit(), validation);
-            if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-                fails.add(new ValidationResponse("roomSetup", validation.getText(), null));
-            }
+        validation = ValidationType.fromString(tmSetup.getRoomSetupValidate());
+        resultPair = validationService.validateRoomSetup(req.getRoomSetup(), req.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.add(new ValidationResponse("roomSetup", validation.getText(), null));
         }
 
         if(!isNullorEmpty(req.getSurveyFollowUpFrequency())) {
@@ -1391,18 +1393,30 @@ public class TrainingManagementService {
     
     public TmPersonnelJobListDTO saveOrUpdatePersonnelJobCode(TmPersonnelJobListDTO req) throws Exception {
         TmPersonnelJobListDTO response = new TmPersonnelJobListDTO();
-        
+
+
+        TmSetup tmSetup = tmCodeMaintDAO.getTmSetupRecord(req.getBusinessUnit());
+        ValidationType validationType = ValidationType.fromString(tmSetup.getJobCodeValidate());
+        if(!req.isAcceptWarning()) {
+            for(int i = 0; i < req.getTmpersonnelJobDTO().size(); i++) {
+                TmpersonnelJobDTO jobCodeDto = req.getTmpersonnelJobDTO().get(i);
+                ResultAndMessage resultAndMessage = validationService.validateJobCode(jobCodeDto.getJobCode(),
+                        jobCodeDto.getBusinessUnit(),
+                        validationType);
+                if(!resultAndMessage.isSuccessful) {
+                    response.setFailedJobCode(jobCodeDto.getJobCode());
+                    response.setJobCodeValidationType(validationType.getText());
+                    response.setMessage(resultAndMessage.getMessage());
+                    return response;
+                }
+            }
+        }
         for(int i = 0; i < req.getTmpersonnelJobDTO().size(); i++) {
             if(!req.isIsDeleting()) {
-               TmJobCode tmJobCode = trainingManagementDAO.getTmJobCode(req.getTmpersonnelJobDTO().get(i).getJobCode(), req.getTmpersonnelJobDTO().get(i).getBusinessUnit());
-                if(!isNull(tmJobCode)) {
-                    TmPersonnelBumJob tmPersonnelBumJob = new TmPersonnelBumJob();
-                    BeanUtils.copyProperties(req.getTmpersonnelJobDTO().get(i), tmPersonnelBumJob);
-                    tmPersonnelBumJob.setRStatus("A");
-                    trainingManagementDAO.saveUpdateObject(tmPersonnelBumJob);
-                } else {
-                    response.setMessage("ENTER_VALID_JOB_CODE");
-                }
+                TmPersonnelBumJob tmPersonnelBumJob = new TmPersonnelBumJob();
+                BeanUtils.copyProperties(req.getTmpersonnelJobDTO().get(i), tmPersonnelBumJob);
+                tmPersonnelBumJob.setRStatus("A");
+                trainingManagementDAO.saveUpdateObject(tmPersonnelBumJob);
             } else {
                 TmPersonnelBumJob tmPersonnelBumJob = new TmPersonnelBumJob();
                 BeanUtils.copyProperties(req.getTmpersonnelJobDTO().get(i), tmPersonnelBumJob);

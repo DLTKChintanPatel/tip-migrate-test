@@ -1,4 +1,4 @@
-// LINT_TAG 52E1D31B10877FEE9BB4333E078A7CC2028E79B26548D6232B2ECBA707F754C7
+// LINT_TAG 95FD638B7C39CA72FA2101AEDD8260BEB12DC3FB3D509D515EBF681D6F8F09F3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -1271,12 +1271,16 @@ public class TrainingManagementDAO extends BaseDAO {
         sb.append(" SELECT TM_PERSONNEL_BUM_JOB.PISN,"+ 
                 "TM_PERSONNEL_BUM_JOB.ORIG_BUSINESS_UNIT,"+
                 "TM_PERSONNEL_BUM_JOB.TM_PERSONNEL_BUM_JOB_PK,"+
-            "TM_JOB_CODE.* \n");
-        sb.append("  FROM TM_PERSONNEL_BUM_JOB TM_PERSONNEL_BUM_JOB,\n" +
-            "TM_JOB_CODE  TM_JOB_CODE\n");
+                "TM_PERSONNEL_BUM_JOB.JOB_CODE,"+
+            "TM_JOB_CODE.BUSINESS_UNIT,\n" +
+            "TM_JOB_CODE.JOB_CODE_DESC,\n" +
+            "TM_JOB_CODE.R_STATUS,\n" +
+            "TM_JOB_CODE.TM_JOB_CODE_PK\n" );
+        sb.append("  FROM TM_PERSONNEL_BUM_JOB TM_PERSONNEL_BUM_JOB\n" +
+            " LEFT JOIN TM_JOB_CODE  TM_JOB_CODE\n"); // since invalid values can be inserted based on validation setup
+        sb.append(" ON (TM_JOB_CODE.JOB_CODE = TM_PERSONNEL_BUM_JOB.JOB_CODE )\n");
+        sb.append(" AND (TM_JOB_CODE.BUSINESS_UNIT = TM_PERSONNEL_BUM_JOB.BUSINESS_UNIT)\n" );
         sb.append("WHERE  (TM_PERSONNEL_BUM_JOB.PISN = :pisn )\n" +
-            " AND(TM_JOB_CODE.JOB_CODE = TM_PERSONNEL_BUM_JOB.JOB_CODE )\n" +
-            "AND (TM_JOB_CODE.BUSINESS_UNIT = TM_PERSONNEL_BUM_JOB.BUSINESS_UNIT)\n" +
             "AND (TM_PERSONNEL_BUM_JOB.BUSINESS_UNIT = :businessUnit)\n" +
             "AND TM_PERSONNEL_BUM_JOB.R_STATUS = 'A'\n");
 

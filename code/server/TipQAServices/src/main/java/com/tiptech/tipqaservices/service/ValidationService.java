@@ -1,4 +1,4 @@
-// LINT_TAG 828EDDBBBB20155846E13AB859755BEA2374F8E519FE3FA1B78A2A3B5EE4945E
+// LINT_TAG A0B7BE0ADF9D9E19B611C61892688FE8D8B9D519E5BECC83DF2F3C2A3D98549D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3314,6 +3314,22 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aRecord) && aPersonnelType.equals(aRecord.getPersonnelType()) && "A".equals(aRecord.getRStatus()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "personnel type", aPersonnelType);
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validatePersonnelId(String aPersonnelId, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+
+        if(commonValidate(aPersonnelId, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            resultPair.isSuccessful = tmPersonnelDAO.validPersonnelID(aPersonnelId);
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType,
+                        "Personnel Id",
+                        aPersonnelId);
             }
         }
         return resultPair;
