@@ -1,4 +1,4 @@
-// LINT_TAG 42F6DA3E3B5E714C4F1B51961E29FECDF77D05F6B77941773F5094DEB7ECF148
+// LINT_TAG 7D3B8695E1BEDFB6328A5277A9510655819A21499E336F4D68B91B38AD26B19C
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -28,8 +28,8 @@ class GTMasterGridViewController extends GTMasterController {
 
         this.getStockRoomLocation();
 
-        this.addCol = {};
-        this.addCol.gtTypeStockroom = {
+        this.domain.addCol = {};
+        this.domain.addCol.gtTypeStockroom = {
             "display":        true,
             "gtType":         this.userData.gtData.gtype,
             "stockroom":      this.userData.gtData.stockRoom,
@@ -38,19 +38,19 @@ class GTMasterGridViewController extends GTMasterController {
             "gtTypeLabel":    'GTYPE',
             "stockroomLabel": 'STOCK_ROOM'
         };
-        this.addCol.active = {
+        this.domain.addCol.active = {
             "display": 'ACTIVE',
             "val":     true
         };
 
-        this.queryArg = {
+        this.domain.queryArg = {
             "queryType":    'GT_MS',
             "accessName":   '',
             "useDefault":   true,
             "loadFunction": this.loadGTMasterData,
             "autoLoad":     true,
             "ctx":          this,
-            "addCol":       this.addCol
+            "addCol":       this.domain.addCol
         };
 
         let self = this;
@@ -66,7 +66,7 @@ class GTMasterGridViewController extends GTMasterController {
         });
 
         if ($stateParams.refreshData) {
-            this.queryArg.autoLoad = false;
+            this.domain.queryArg.autoLoad = false;
             this.loadGTMasterData(this.domain.lastQuery);
         }
 
@@ -79,7 +79,7 @@ class GTMasterGridViewController extends GTMasterController {
 
         $scope.$on('SEND_QB_PREP', function (event, arg) {
             $log.info("Broadcast for prep_querybuilder");
-            $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
+            $scope.$broadcast("PREP_QUERYBUILDER", self.domain.queryArg);
         });
     }
 

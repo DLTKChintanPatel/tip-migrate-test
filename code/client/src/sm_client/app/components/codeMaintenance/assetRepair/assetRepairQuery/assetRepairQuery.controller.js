@@ -1,4 +1,4 @@
-// LINT_TAG 5BEDDF437EB9519E291979BCE0349942365AF851BD0327FFB3B4F510FE1D33BE
+// LINT_TAG A19CA4DD459C17C5CFE7A1BD708772F1C8DEB449EBADCF6E95467D862283D852
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -69,7 +69,13 @@ class AssetRepairQueryController extends AssetRepairController {
 
     openToolNumberFindForm() {
         angular.element('#assetNumberQuery').modal('show');
-        openAssetNumberFindForm(this);
+        let gtData = {
+            "readOnly":      this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T',
+            "gtype":         this.userData.gtData.gtype,
+            "stockRoom":     this.userData.gtData.stockRoom,
+            "stockRoomList": this.userData.gtData.stockRoomList
+        };
+        openAssetNumberFindForm(this, false, gtData);
     }
 
     assetNumberFindFormGridClickOK(rows, multi) {
@@ -79,23 +85,24 @@ class AssetRepairQueryController extends AssetRepairController {
 
     queryData() {
         $log.info( 'queryData' );
+
         let repairStartDate = this.dateToFrmtDate(this.record.repairStartDate);
         let repairEndDate = this.dateToFrmtDate(this.record.repairEndDate);
         let params = {
             //toolClass: this.domain.queryData.toolClass,
             //toolClassDesc: this.domain.queryData.toolClassDesc,
             // status: this.domain.active == true ? "A" : "I",
-            "toolNum":          this.record.toolNum,
-            "workOrder":        this.record.workOrder,
-            "repairStartDate":  repairStartDate,
-            "repairHrs":        this.record.repairHrs,
-            "repairEndDate":    repairEndDate,
-            "repairCost":       this.record.repairCost,
-            "repairCode":       this.record.repairCode,
-            "loginid":          this.record.loginid,
+            "toolNum":         this.record.toolNum,
+            "workOrder":       this.record.workOrder,
+            "repairStartDate": repairStartDate,
+            "repairHrs":       this.record.repairHrs,
+            "repairEndDate":   repairEndDate,
+            "repairCost":      this.record.repairCost,
+            "repairCode":      this.record.repairCode,
+            "loginid":         this.record.loginid,
             // repairMtsn: this.record.,
-            "ncsn":             this.record.ncsn,
-            "repairedBy":       this.record.repairedBy,
+            "ncsn":            this.record.ncsn,
+            "repairedBy":      this.record.repairedBy,
             //repairSn: this.record.,
             //attachmentGrp: this.record.,
             "gtype":           this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T'

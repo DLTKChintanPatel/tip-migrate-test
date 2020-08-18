@@ -1,4 +1,4 @@
-// LINT_TAG 69B006384827B9C37092FEF466786A1B356EF21B6BD59F5D947254F8CBAAA9FD
+// LINT_TAG BDCF53B6C86B1A9AE94C55BC37648FA79AC679A3453234A3A51C4C6C8B3B0491
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -33,7 +33,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         // if (this.preventiveMaintenanceListGridData) {
         //     this.preventiveMaintenanceListGridData = this.preventiveMaintenanceListGridData;
         // }
-        if (self.domain.currentSelectedRecord.toolNum) {
+        if (self.domain.currentSelectedRecord && self.domain.currentSelectedRecord.toolNum) {
             self.getMasterPreventiveMaintenance();
         }
         $scope.$on('RECORD_CHANGED', function () {

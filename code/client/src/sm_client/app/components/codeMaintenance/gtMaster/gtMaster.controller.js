@@ -1,4 +1,4 @@
-// LINT_TAG 895BCF54645119B96ABA4A49F2F78F59E12C55A413E57F757029C3C959A7D97B
+// LINT_TAG 99781895AF594D879AFBE06D810A3590AD3C9501B76977F18F758C4B4D883749
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -40,6 +40,8 @@ class GTMasterController extends CodeMaintenanceController {
 
         this.getAssetStatusList();
 
+        this.watchGtData();
+
         // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
         //     this.domain.userData = angular.copy(this.userData);
         // }
@@ -58,6 +60,21 @@ class GTMasterController extends CodeMaintenanceController {
                 this.logout(true);
             } else {
                 this.springlogout();
+            }
+        });
+    }
+
+    watchGtData() {
+        this.segmentScope.$watch(() => {
+            return this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom;
+        }, (newValue, oldValue) => {
+            if (newValue != oldValue) {
+                this.domain.initialize();
+                this.domain.addCol.gtTypeStockroom.gtType = this.userData.gtData.gtype;
+                this.domain.addCol.gtTypeStockroom.stockroom = this.userData.gtData.stockRoom;
+                this.segmentScope.$on('SEND_QB_PREP', () => {
+                    this.segmentScope.$broadcast("PREP_QUERYBUILDER", this.domain.queryArg);
+                });
             }
         });
     }
@@ -474,7 +491,7 @@ class GTMasterController extends CodeMaintenanceController {
                         errorMsg = this.vari[0].RCVR_WO_PN_ERROR;
                         this.focusId = 'workOrder';
                     } else {
-                        let item = this.lookUpUIElementById[key];
+                        let item = this.lookUpUIElementById ? this.lookUpUIElementById[key] : null;
                         if (item) {
                             item.drawRedBorder = true;
                             str = this.vari[0].ENTER_VALID_VARIABLE;
@@ -559,7 +576,7 @@ class GTMasterController extends CodeMaintenanceController {
             let displayId = key;
             let lookUpElement = this.lookUpUIElementById[key];
             if (lookUpElement) {
-                displayId = this.vari[0][lookUpElement.displayId];
+                displayId = this.vari[0][lookUpElement.displayLabelID];
             } else if ( this.vari[0][this.domain.lookUpField[displayId]]) {
                 displayId = this.vari[0][this.domain.lookUpField[displayId]];
             }

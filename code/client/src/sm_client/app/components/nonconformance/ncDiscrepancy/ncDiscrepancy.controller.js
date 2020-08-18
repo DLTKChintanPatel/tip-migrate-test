@@ -1,4 +1,4 @@
-// LINT_TAG F3068D5B8C64680654B4235A90279181C3F89ABE12FBD7C12F4BE8E7DBAE6DFA
+// LINT_TAG 842A62FFE6585A44C3420328236D1A99025A920FD397181500BF19242ADD4822
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -441,7 +441,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     dataModified () {
-        if ( this.ncRecord.ncsn && !this.dataLoading ) {
+        if ( this.ncRecord.ncsn && !this.dataLoading && !this.isStatusViewOnly) {
             this.domain.isNcUpdating = true;
             //Lock the record
             if (this.domain.lockedNcsn != this.ncRecord.ncsn) {

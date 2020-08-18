@@ -1,5 +1,5 @@
 
-// LINT_TAG 6C447F8DBB534480085371368DCC63EC6DDB24F5D189D711D062CE451817005C
+// LINT_TAG 495D735E307FD08DC7AC9436135C30D27C119A6FBA631638E639FBB0351AC95A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -85,7 +85,10 @@ class AssetNumberFindFormController {
     }
 
     initialize() {
-        $('#assetNumberQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        this.clearObject.stockRoomList = this.clearObject.stockRoomList || this.userData.gtData.stockRoomList;
+        this.clearObject.gtype = this.clearObject.gtype || this.userData.gtData.gtype;
+        this.clearObject.stockRoom = this.clearObject.stockRoom || this.userData.gtData.stockRoom;
+        $('#assetNumberQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#assetNumberQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetNumberQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -146,6 +149,15 @@ class AssetNumberFindFormController {
     }
 
     findAssetNumberCodes() {
+        if (this.clearObject.stockRoomList.findIndex(item => item.gtype == this.findForm.gtype && item.stockRoom == this.findForm.stockRoom) == -1) {
+            this.messageDialogBoxService.show(this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.findForm.gtype = this.clearObject.gtype;
+                this.findForm.stockRoom = this.clearObject.stockRoom;
+                $('#findFormGtype').focus();
+            });
+            return;
+        }
+
         this.assetNumberListGridData = [];
         this.findForm.isForTransfer = this.isForTransfer;
         let params = {
@@ -564,10 +576,11 @@ export function openAssetNumberFindForm(pageScope, selectionModeMultiple, gtData
         multiSelect = false;
     }
     let clearObject = {};
-    childScope.gtDataReadOnly = false;
+    childScope.gtDataReadOnly = true;
     if (gtData) {
         clearObject.gtype = gtData.gtype;
         clearObject.stockRoom = gtData.stockRoom;
+        clearObject.stockRoomList = gtData.stockRoomList;
         clearObject.calStandard = gtData.calStandard ? true : false;
         childScope.gtDataReadOnly = gtData.readOnly;
         childScope.isForTransfer = gtData.isForTransfer ? true : false;

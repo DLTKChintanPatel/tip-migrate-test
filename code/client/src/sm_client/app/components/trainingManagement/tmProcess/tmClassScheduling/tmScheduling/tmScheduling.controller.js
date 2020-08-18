@@ -1,4 +1,4 @@
-// LINT_TAG 95875415F8C225DE7CBB5AF440171FCA9ECA739CD77231ECF8545E23F8FFD22E
+// LINT_TAG EF1D927CC2D42FFD79E89D3D875B77CBEE40B6BE04606F6A3043B0509EF7658E
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -367,7 +367,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                 let params = {
                     "tmClassScheduleDTO": this.domain.currentSelectedRecord,
                     "businessUnit":       this.userData.businessUnit,
-                    "isClassUpdated":     false
+                    "isClassUpdated":     !this.newRelation
                 };
                 let repeatCount = 0;
                 for (var i = 0; i < this.tmClassSchedulingListData.length; i++) {
@@ -389,20 +389,22 @@ class TmSchedulingController extends TmClassSchedulingController {
                                 this.tmClassSchedulingListData = data.tmClassScheduleDTO[0].tmSchedulingDTO;
                             }
                             this.originalClassSchedulingData = angular.copy(this.tmClassSchedulingListData);
-                            this.domain.currentSelectedRecord.tmSchedulingDTO = angular.copy(this.tmClassSchedulingListData);
                             this.domain.recordEdited = false;
                             this.domain.saveDataDisable = true;
                             this.selectedRelationKey = null;
                             this.newRelation = false;
                             this.updateHeaderData();
                         }
+                        this.domain.currentSelectedRecord.tmSchedulingDTO = angular.copy(this.originalClassSchedulingData);
                     });
                 } else if (repeatCount > 1) {
                     this.warningMessage = this.vari[0].DUPLICATE_PERSONNEL_ID_EXIST;
                     angular.element("#tmClassSchedulingWarningModal").modal("show");
+                    this.domain.currentSelectedRecord.tmSchedulingDTO = angular.copy(this.originalClassSchedulingData);
                 } else if (!keyData.personnelId || keyData.personnelId == "") {
                     this.warningMessage = this.vari[0].PERSONNEL_ID_CAN_NOT_BE_BLANK;
                     angular.element("#tmClassSchedulingWarningModal").modal("show");
+                    this.domain.currentSelectedRecord.tmSchedulingDTO = angular.copy(this.originalClassSchedulingData);
                 }
             });
         }

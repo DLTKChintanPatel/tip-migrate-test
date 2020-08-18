@@ -1,4 +1,4 @@
-// LINT_TAG E5251C1D83C85986FD02670FEFE2ABAD92ED439EB332C83EAAA3063B542748EE
+// LINT_TAG B7183AE7A39E3C496E29242735782ADD6BD6A3D5293C504D0AB5D6B2C27FE9CD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3899,7 +3899,6 @@ class NcIdentificationController extends NonconformanceController {
             "elementType":             "searchableinput",
             "displayLabelID":          "OWNER",
             "isVisible":               true,
-            "drawRedBorder":           true,
             "isReadOnly":              false,
             "dataSourceName":          "ncRecord",
             "bindValue":               "owner",
@@ -3911,7 +3910,8 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
-            "isValidationIconVisible": true
+            "isValidationIconVisible": true,
+            "drilldownClickEventName": "drillDownOwner"
         }
         ];
     }
@@ -6999,6 +6999,10 @@ class NcIdentificationController extends NonconformanceController {
 
     partNumberDrillDownOpen() {
         this.showInfoDrilldownFrom(this.ncRecord.ncPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+    }
+
+    drillDownOwner() {
+        this.showInfoDrilldownFrom(this.ncRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
     }
 
     showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
