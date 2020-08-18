@@ -3,7 +3,7 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)"></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'a3006ec067355becc304c9f3729416e50e7d32d765b2273376af10deb621a5c0:0')"></div>
                 <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
@@ -15,7 +15,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CORRECTIVE_ACTION_CODE}}">{{vm.vari[0].CORRECTIVE_ACTION_CODE}}</label>
                 <input type="text" maxlength="3" class="form-control uppercase" ng-model="vm.domain.queryData.correctCode" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].CORRECTIVE_ACTION_CODE, 'Corrective_Action_Code', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].CORRECTIVE_ACTION_CODE, 'Corrective_Action_Code', 'a3006ec067355becc304c9f3729416e50e7d32d765b2273376af10deb621a5c0:1')" >
             </div>
         </div>
     </div>
@@ -24,7 +24,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.correctLongDesc"  autocomplete="off" name="none"
-                ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'a3006ec067355becc304c9f3729416e50e7d32d765b2273376af10deb621a5c0:2')" />
             </div>
         </div>
     </div>
@@ -33,7 +33,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPLIES_TO_FRACAS}}">{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
                 <div id="appliesToFracasChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToFracas"
-                ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_FRACAS, 'Applies_to_FRACAS', vm)" ></div> 
+                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_FRACAS, 'Applies_to_FRACAS', 'a3006ec067355becc304c9f3729416e50e7d32d765b2273376af10deb621a5c0:3')" ></div> 
             </div>
         </div>
     </div>
@@ -46,7 +46,7 @@
                         <div class="pull-right">
                             <label>{{vm.vari[0].CA}}</label>
                             <div id="caTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.caTrace"
-                            ng-focus="vm.helpModaListener(vm.vari[0].CA, 'Applies_to', vm)" ></div> 
+                            ng-focus="vm.helpModalListener(vm.vari[0].CA, 'Applies_to', 'a3006ec067355becc304c9f3729416e50e7d32d765b2273376af10deb621a5c0:4')" ></div> 
                         </div>
                     </div>
                 </div>
@@ -55,7 +55,7 @@
                         <div class="pull-right">
                             <label>{{vm.vari[0].CH}}</label>
                             <div id="chTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.chTrace"
-                            ng-focus="vm.helpModaListener(vm.vari[0].CH, 'Applies_to', vm)" ></div> 
+                            ng-focus="vm.helpModalListener(vm.vari[0].CH, 'Applies_to', 'a3006ec067355becc304c9f3729416e50e7d32d765b2273376af10deb621a5c0:5')" ></div> 
                         </div>
                     </div>
                 </div>
@@ -64,7 +64,7 @@
                         <div class="pull-right">
                             <label>{{vm.vari[0].NC}}</label>
                             <div id="ncTraceChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.ncTrace"
-                            ng-focus="vm.helpModaListener(vm.vari[0].NC, 'Applies_to', vm)" ></div> 
+                            ng-focus="vm.helpModalListener(vm.vari[0].NC, 'Applies_to', 'a3006ec067355becc304c9f3729416e50e7d32d765b2273376af10deb621a5c0:6')" ></div> 
                         </div>
                     </div>
                 </div>
@@ -73,7 +73,7 @@
                         <div class="pull-right">
                             <label>{{vm.vari[0].SPR}}</label>
                             <div id="appliesToSprChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSpr"
-                            ng-focus="vm.helpModaListener(vm.vari[0].SPR, 'Applies_to', vm)" ></div> 
+                            ng-focus="vm.helpModalListener(vm.vari[0].SPR, 'Applies_to', 'a3006ec067355becc304c9f3729416e50e7d32d765b2273376af10deb621a5c0:7')" ></div> 
                         </div>
                     </div>
                 </div>

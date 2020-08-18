@@ -6,7 +6,7 @@
                     <label>{{vm.vari[0].PO_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100px;">
                         <input type="text" class="form-control" ng-model="vm.domain.query.poNumber" maxlength="16" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].PO_NUMBER, 'PO_Number', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', '7802473b013357409446b2be9f2696121ae5d2af6752e611b08bcfa019e03765:0')" />
                         <span ng-click="vm.openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -20,14 +20,14 @@
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
                     <input type="text" validate-number class="form-control" ng-model="vm.domain.query.lineNumber" max="9999999999" onkeypress="if(this.value.length == 10) return false;"
-                    ng-focus="vm.helpModaListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', vm)"/>
+                    ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '7802473b013357409446b2be9f2696121ae5d2af6752e611b08bcfa019e03765:1')"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-2 col-sm-4">
                     <label>{{vm.vari[0].PRIORITY}}</label>
                     <select ng-model="vm.domain.query.inspPriority" class="form-control" ng-options="item for item in vm.domain.priorityComboList" style="width: 100px;"
-                    ng-focus="vm.helpModaListener(vm.vari[0].PRIORITY, 'Priority', vm)" ></select>
+                    ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Priority', '7802473b013357409446b2be9f2696121ae5d2af6752e611b08bcfa019e03765:2')" ></select>
                 </div>
             </div>
         </div>

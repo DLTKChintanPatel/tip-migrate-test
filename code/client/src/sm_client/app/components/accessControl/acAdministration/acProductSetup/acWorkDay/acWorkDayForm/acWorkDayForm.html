@@ -3,13 +3,13 @@
         <div id="" class="white-bk" style="margin: 20px">
             <div class="row">
                 <label for="start">{{vm.vari[0].DATE_CALENDAR}}</label>
-                <input type="date" readonly id="start" ng-model="vm.curRec.calendarDate" ng-focus="vm.helpModaListener(vm.vari[0].DATE_CALENDAR, 'Date_Calendar', 98)">
+                <input type="date" readonly id="start" ng-model="vm.curRec.calendarDate" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CALENDAR, 'Date_Calendar', '0063e63ecd8ed53af09e9b915cee6e0f2c6e4a9b45b20588c184ac9e7c19e2f5:0')">
                 <span>&nbsp;&nbsp;{{vm.textDate}}</span>
             </div>
             <div class="row">
                 <label for="wd">{{vm.vari[0].WORK_DAY}}</label>
                 <input type="checkbox" ng-disabled="vm.domain.viewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-model="vm.curRec.workDay" ng-change="vm.wdChangeEvent()" ng-focus="vm.helpModaListener(vm.vari[0].WORK_DAY, 'WORK_DAY', 99)">
+                    ng-model="vm.curRec.workDay" ng-change="vm.wdChangeEvent()" ng-focus="vm.helpModalListener(vm.vari[0].WORK_DAY, 'WORK_DAY', '0063e63ecd8ed53af09e9b915cee6e0f2c6e4a9b45b20588c184ac9e7c19e2f5:1')">
             </div>
         </div>
     </div>

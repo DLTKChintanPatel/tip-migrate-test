@@ -11,7 +11,7 @@
                         <input id="typeCodeFld" type="text" class="form-control" maxlength="10" ng-change="vm.ipTypeChanged()"
                         ng-disabled="vm.domain.selectedListRow.ipTypePk > 0 ||!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.typeCode"
                         ng-blur="vm.validateIpTypeExist()" capitalize="true" name="typeCodeFld" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION_TYPE, 'Inspection_Type', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_TYPE, 'Inspection_Type', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:0')" />
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
                         <label>{{vm.vari[0].DESCRIPTION}}</label>
@@ -19,7 +19,7 @@
                     <div class="col-md-5 col-sm-6 col-xs-6  ">
                         <input maxlength="40" type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
                         ng-model="vm.domain.selectedListRow.typeDesc" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:1')" />
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -29,7 +29,7 @@
                     <div class="col-md-3 col-sm-3 col-xs-6 ">
                         <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
                         ng-model="vm.domain.selectedListRow.typeOrder"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:2')" />
                     </div>
                     <div class="col-md-2 col-sm-3 col-xs-6 ">
                         <label>{{vm.vari[0].ADMINISTRATOR}}</label>
@@ -37,7 +37,7 @@
                     <div class="col-md-3 col-sm-3 col-xs-6  ">
                         <input maxlength="8" type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
                         ng-model="vm.domain.selectedListRow.typeAdmin" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].ADMINISTRATOR, 'Administrator', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR, 'Administrator', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:3')" />
                     </div>
                 </div>
             </fieldset>
@@ -53,21 +53,21 @@
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6  ">
                         <input type="text" validate-number class="form-control"  ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.domain.selectedListRow.typeRev"
-                        ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:4')" />
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
                         <label class="pull-right">{{vm.vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6  ">
                         <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.revisionDate" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:5')" />
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
                         <label class="pull-right">{{vm.vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6  ">
                         <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.domain.selectedListRow.revisedBy" name="none"
-                        autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" />
+                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:6')" />
                     </div>
                 </div>
             </fieldset>
@@ -90,7 +90,7 @@
                                         <div class="col-md-1 col-sm-2 col-xs-2 ">
                                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
                                             ng-model="vm.domain.selectedListRow.firstReceipt"
-                                            ng-focus="vm.helpModaListener(vm.vari[0].ACTIVATE_FIRST_ARTICLE_INSPECTION, 'Activate_First_Article_Insp', vm)"/>
+                                            ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_FIRST_ARTICLE_INSPECTION, 'Activate_First_Article_Insp', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:7')"/>
                                         </div>
                                     </div>
                                     <div class="row  margin-btn-rows">
@@ -101,7 +101,7 @@
                                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()"
                                             ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || !vm.domain.setScreenAccess()"
                                             ng-model="vm.domain.selectedListRow.forceFiIfFirst"
-                                            ng-focus="vm.helpModaListener(vm.vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_FOR_ARTIST_ARTICLE_INSPECTION, 'Force_Type_Field_F', vm)" />
+                                            ng-focus="vm.helpModalListener(vm.vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_FOR_ARTIST_ARTICLE_INSPECTION, 'Force_Type_Field_F', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:8')" />
                                         </div>
                                     </div>
                                     <div class="row  margin-btn-rows">
@@ -112,7 +112,7 @@
                                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()"
                                             ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || (vm.domain.selectedListRow.firstReceipt == 'T' && vm.domain.selectedListRow.faiProcessType == 'S') || !vm.domain.setScreenAccess()"
                                             ng-model="vm.domain.selectedListRow.activateFaiRslt"
-                                            ng-focus="vm.helpModaListener(vm.vari[0].ACTIVATE_RESULT_TRACEABILITY_NO_ENTRY_FIELD, 'Activate_Result_Traceability', vm)" />
+                                            ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_RESULT_TRACEABILITY_NO_ENTRY_FIELD, 'Activate_Result_Traceability', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:9')" />
                                         </div>
                                     </div>
                                     <div class="row  margin-btn-rows">
@@ -123,7 +123,7 @@
                                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()"
                                             ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || (vm.domain.selectedListRow.firstReceipt == 'T' && vm.domain.selectedListRow.faiProcessType == 'S') || !vm.domain.setScreenAccess()"
                                             ng-model="vm.domain.selectedListRow.prevFailCritFaiComplete"
-                                            ng-focus="vm.helpModaListener(vm.vari[0].PREVENT_FAILED_CRITERIA_FROM_BEING_MARKED_FAI_COMPLETE, 'Prevent_Failed_Criteria_from', vm)" />
+                                            ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_FAILED_CRITERIA_FROM_BEING_MARKED_FAI_COMPLETE, 'Prevent_Failed_Criteria_from', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:10')" />
                                         </div>
                                     </div>
                                     <div class="row  margin-btn-rows">
@@ -134,7 +134,7 @@
                                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()"
                                             ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || (vm.domain.selectedListRow.firstReceipt == 'T' && vm.domain.selectedListRow.faiProcessType == 'S') || !vm.domain.setScreenAccess()"
                                             ng-model="vm.domain.selectedListRow.activateFaiButton"
-                                            ng-focus="vm.helpModaListener(vm.vari[0].ACTIVATE_FAI_DETAIL_BUTTON_ON_THE_IP_INSP_SCREEN, 'Activate_FAI_Detail_button', vm)" />
+                                            ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_FAI_DETAIL_BUTTON_ON_THE_IP_INSP_SCREEN, 'Activate_FAI_Detail_button', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:11')" />
                                         </div>
                                     </div>
                                     <!-- <div class="row  margin-btn-rows">
@@ -153,7 +153,7 @@
                                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()"
                                             ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' ||   (vm.domain.selectedListRow.firstReceipt == 'T' && vm.domain.selectedListRow.faiProcessType == 'S') || !vm.domain.setScreenAccess()"
                                             ng-model="vm.domain.selectedListRow.defPassCritFaiComplete"
-                                            ng-focus="vm.helpModaListener(vm.vari[0].DEFAULT_PASSED_CRITERIA_TO_FAI_COMPLETE, 'Default_Passed_Criteria_to_FAI_Complete', vm)" />
+                                            ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_PASSED_CRITERIA_TO_FAI_COMPLETE, 'Default_Passed_Criteria_to_FAI_Complete', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:12')" />
                                         </div>
                                     </div>
                                     <div class="row  margin-btn-rows">
@@ -164,7 +164,7 @@
                                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()"
                                             ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' ||   (vm.domain.selectedListRow.firstReceipt == 'T' && vm.domain.selectedListRow.faiProcessType == 'S') || !vm.domain.setScreenAccess()"
                                             ng-model="vm.domain.selectedListRow.defaultManProcRefToWo"
-                                            ng-focus="vm.helpModaListener(vm.vari[0].DEFAULT_MANUFACTURING_PROCESS_REFERENCE_FIELD_TO_THE_WORK_ORDER_NUMBER, 'Default_Manufacturing_Process', vm)" />
+                                            ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_MANUFACTURING_PROCESS_REFERENCE_FIELD_TO_THE_WORK_ORDER_NUMBER, 'Default_Manufacturing_Process', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:13')" />
                                         </div>
                                     </div>
                                     <div class="row  margin-btn-rows">
@@ -175,7 +175,7 @@
                                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()"
                                             ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F'|| vm.domain.selectedListRow.defaultManProcRefToWo == 'F' ||   (vm.domain.selectedListRow.firstReceipt == 'T' && vm.domain.selectedListRow.faiProcessType == 'S') || !vm.domain.setScreenAccess()"
                                             ng-model="vm.domain.selectedListRow.lockManProcRef"
-                                            ng-focus="vm.helpModaListener(vm.vari[0].LOCK_MANUFACTURING_PROCESS_REFERENCE_FIELD, 'Lock_Manufacturing_Process', vm)" />
+                                            ng-focus="vm.helpModalListener(vm.vari[0].LOCK_MANUFACTURING_PROCESS_REFERENCE_FIELD, 'Lock_Manufacturing_Process', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:14')" />
                                         </div>
                                     </div>
                                 </div>
@@ -187,13 +187,13 @@
                                                     <div class="col-md-6 col-sm-6 col-xs-12 ">
                                                         <input type="radio" value="S" ng-model="vm.domain.selectedListRow.faiProcessType" ng-change="vm.dataChanged()"
                                                         ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || !vm.domain.setScreenAccess()"
-                                                        ng-focus="vm.helpModaListener(vm.vari[0].STANDARD, 'Activate_First_Article_Insp', vm)" >
+                                                        ng-focus="vm.helpModalListener(vm.vari[0].STANDARD, 'Activate_First_Article_Insp', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:15')" >
                                                         <label>{{vm.vari[0].STANDARD}}</label>
                                                     </div>
                                                     <div class="col-md-6 col-sm-6 col-xs-12 ">
                                                         <input type="radio" value="A" ng-model="vm.domain.selectedListRow.faiProcessType" ng-change="vm.dataChanged()"
                                                         ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || !vm.domain.setScreenAccess()"
-                                                        ng-focus="vm.helpModaListener(vm.vari[0].AS9102, 'Activate_First_Article_Insp', vm)" >
+                                                        ng-focus="vm.helpModalListener(vm.vari[0].AS9102, 'Activate_First_Article_Insp', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:16')" >
                                                         <label>{{vm.vari[0].AS9102}}</label>
                                                     </div>
                                                 </div>
@@ -208,13 +208,13 @@
                                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
                                                         <input type="radio" value="O" ng-model="vm.domain.selectedListRow.firstArticleKeyRel" ng-change="vm.dataChanged()"
                                                         ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || !vm.domain.setScreenAccess()"
-                                                        ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER_TO_OPERATION, 'First_Article_Relation', vm)" >
+                                                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER_TO_OPERATION, 'First_Article_Relation', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:17')" >
                                                         <label>{{vm.vari[0].PART_NUMBER_TO_OPERATION}}</label>
                                                     </div>
                                                     <div class="col-md-12 col-sm-12 col-xs-12 ">
                                                         <input type="radio" value="P" ng-model="vm.domain.selectedListRow.firstArticleKeyRel" ng-change="vm.dataChanged()"
                                                         ng-disabled="vm.domain.selectedListRow.firstReceipt == 'F' || !vm.domain.setScreenAccess()"
-                                                        ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'First_Article_Relation', vm)" >
+                                                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'First_Article_Relation', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:18')" >
                                                         <label>{{vm.vari[0].PART_NUMBER}}</label>
                                                     </div>
                                                 </div>
@@ -237,12 +237,12 @@
                                     <div class="row">
                                         <div class="col-md-12 col-sm-12 col-xs-12 ">
                                             <input type="radio" value="0" ng-model="vm.domain.selectedListRow.labelSn" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
-                                            ng-focus="vm.helpModaListener(vm.vari[0].NO_LABEL_PRINTING, 'Labels_GB', vm)">
+                                            ng-focus="vm.helpModalListener(vm.vari[0].NO_LABEL_PRINTING, 'Labels_GB', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:19')">
                                             <label>{{vm.vari[0].NO_LABEL_PRINTING}}</label>
                                         </div>
                                         <div class="col-md-12 col-sm-12 col-xs-12 ">
                                             <input type="radio" value="1" ng-model="vm.domain.selectedListRow.labelSn" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
-                                            ng-focus="vm.helpModaListener(vm.vari[0].ACTIVATE_LABEL_PRINTING, 'Labels_GB', vm)">
+                                            ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_LABEL_PRINTING, 'Labels_GB', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:20')">
                                             <label>{{vm.vari[0].ACTIVATE_LABEL_PRINTING}}</label>
                                         </div>
                                     </div>
@@ -252,7 +252,7 @@
                                 <label>{{vm.vari[0].PROMPT_BEFORE_EACH_LABEL_PRINT}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"
                                 ng-disabled="vm.domain.selectedListRow.labelSn == 0 || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.labelPrompt"
-                                ng-focus="vm.helpModaListener(vm.vari[0].PROMPT_BEFORE_EACH_LABEL_PRINT, 'Prompt_before_Label_Print', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].PROMPT_BEFORE_EACH_LABEL_PRINT, 'Prompt_before_Label_Print', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:21')" >
                             </div>
                         </div>
                         </fieldset>
@@ -269,7 +269,7 @@
                                 <div class="col-md-3 col-sm-3 col-xs-3">
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.dispIpNcBthHst" ng-disabled="!vm.domain.setScreenAccess()"
                                     ng-options="select.id as select.name for select in vm.displayInspMenuItemsArray" ng-change="vm.dataChanged()"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].DISPLAY_HISTORY_AND_EDIT_COMPLETED_INSPECTION_MENU, 'Display_IP_History', vm)">
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_HISTORY_AND_EDIT_COMPLETED_INSPECTION_MENU, 'Display_IP_History', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:22')">
                                     </select> 
                                 </div>
                             </div>
@@ -280,7 +280,7 @@
                                 <div class="col-md-3 col-sm-3 col-xs-3">
                                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
                                     ng-model="vm.domain.selectedListRow.activateTimeTrac"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE_TRANSACTION_TIME_TRACKING_FOR_BEGIN_CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEMS, 'Activate_Transaction_Time_Tracking', vm)" />
+                                    ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE_TRANSACTION_TIME_TRACKING_FOR_BEGIN_CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEMS, 'Activate_Transaction_Time_Tracking', '62c375d9b82c080e2b26fb9ce4e55de345dfef2d081d282d00269f9ad2834958:23')" />
                                 </div>
                             </div>
                         </fieldset>

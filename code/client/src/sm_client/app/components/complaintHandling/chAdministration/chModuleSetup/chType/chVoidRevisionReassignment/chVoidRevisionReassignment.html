@@ -8,7 +8,7 @@
                         <label>{{vm.vari[0].NEW_ONLY}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.alwVdFromNewValue"
-                        ng-focus="vm.helpModaListener(vm.vari[0].NEW_ONLY, 'Allow_Void_From_Status', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].NEW_ONLY, 'Allow_Void_From_Status', 'f930f0d05b35ab217ae88d9d6a2148553ac28ecff5a7c9c4ed2dc00a590e2e46:0')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -16,7 +16,7 @@
                         <label>{{vm.vari[0].WC_ONLY}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.alwVdFromWcValue"
-                        ng-focus="vm.helpModaListener(vm.vari[0].WC_ONLY, 'Allow_Void_From_Status', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].WC_ONLY, 'Allow_Void_From_Status', 'f930f0d05b35ab217ae88d9d6a2148553ac28ecff5a7c9c4ed2dc00a590e2e46:1')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -24,7 +24,7 @@
                         <label>{{vm.vari[0].WE_ONLY}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWeValue'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.alwVdFromWeValue"
-                        ng-focus="vm.helpModaListener(vm.vari[0].WE_ONLY, 'Allow_Void_From_Status', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].WE_ONLY, 'Allow_Void_From_Status', 'f930f0d05b35ab217ae88d9d6a2148553ac28ecff5a7c9c4ed2dc00a590e2e46:2')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -32,7 +32,7 @@
                         <label>{{vm.vari[0].WCA_ONLY}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWcaValue'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.alwVdFromWcaValue"
-                        ng-focus="vm.helpModaListener(vm.vari[0].WCA_ONLY, 'Allow_Void_From_Status', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].WCA_ONLY, 'Allow_Void_From_Status', 'f930f0d05b35ab217ae88d9d6a2148553ac28ecff5a7c9c4ed2dc00a590e2e46:3')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -40,7 +40,7 @@
                         <label>{{vm.vari[0].WA_ONLY}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWaValue'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.alwVdFromWaValue"
-                        ng-focus="vm.helpModaListener(vm.vari[0].WA_ONLY, 'Allow_Void_From_Status', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].WA_ONLY, 'Allow_Void_From_Status', 'f930f0d05b35ab217ae88d9d6a2148553ac28ecff5a7c9c4ed2dc00a590e2e46:4')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -48,7 +48,7 @@
                         <label>{{vm.vari[0].WCL_ONLY}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.activateWclValue'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.alwVdFromWclValue"
-                        ng-focus="vm.helpModaListener(vm.vari[0].WCL_ONLY, 'Allow_Void_From_Status', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].WCL_ONLY, 'Allow_Void_From_Status', 'f930f0d05b35ab217ae88d9d6a2148553ac28ecff5a7c9c4ed2dc00a590e2e46:5')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -56,7 +56,7 @@
                         <label>{{vm.vari[0].CLS_ONLY}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.alwVdFromClsValue"
-                        ng-focus="vm.helpModaListener(vm.vari[0].CLS_ONLY, 'Allow_Void_From_Status', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].CLS_ONLY, 'Allow_Void_From_Status', 'f930f0d05b35ab217ae88d9d6a2148553ac28ecff5a7c9c4ed2dc00a590e2e46:6')" ></div>
                     </div>
                 </div>
             </fieldset>
@@ -70,14 +70,14 @@
                             <div class="col-sm-12 text-right">
                                 <label>{{vm.vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.restrictClsValue"
-                                ng-focus="vm.helpModaListener(vm.vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER, 'Restrict_Closure_Editing', vm)" ></div>
+                                ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_CLOSURE_EDITING_TO_ASSIGNED_TO_GROUP_USER, 'Restrict_Closure_Editing', 'f930f0d05b35ab217ae88d9d6a2148553ac28ecff5a7c9c4ed2dc00a590e2e46:7')" ></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vm.vari[0].WHEN_REVERSING_DOCUMENT_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.rvrsCmntPrmptValue"
-                                ng-focus="vm.helpModaListener(vm.vari[0].WHEN_REVERSING_DOCUMENT_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', vm)" ></div>
+                                ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REVERSING_DOCUMENT_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', 'f930f0d05b35ab217ae88d9d6a2148553ac28ecff5a7c9c4ed2dc00a590e2e46:8')" ></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -85,14 +85,14 @@
                                 <label>{{vm.vari[0].FORCE_REVERSAL_COMMENT}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.rvrsCmntPrmptValue'}}" ng-change="vm.dataModified()"
                                 ng-model="vm.domain.currentSelectedRecord.forceReverseCommentValue"
-                                ng-focus="vm.helpModaListener(vm.vari[0].FORCE_REVERSAL_COMMENT, 'Force_Reversal_Reassignment', vm)" ></div>
+                                ng-focus="vm.helpModalListener(vm.vari[0].FORCE_REVERSAL_COMMENT, 'Force_Reversal_Reassignment', 'f930f0d05b35ab217ae88d9d6a2148553ac28ecff5a7c9c4ed2dc00a590e2e46:9')" ></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
                             <div class="col-sm-12 text-right">
                                 <label>{{vm.vari[0].ALLOW_COMPLAINT_TO_BE_REVERSED_FROM_CLS_CLOSED_STATUS}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwRvrsFromClsValue"
-                                ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_COMPLAINT_TO_BE_REVERSED_FROM_CLS_CLOSED_STATUS, 'Allow_NC_or_CH_Reversed_Closed_Status', vm)" ></div>
+                                ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_COMPLAINT_TO_BE_REVERSED_FROM_CLS_CLOSED_STATUS, 'Allow_NC_or_CH_Reversed_Closed_Status', 'f930f0d05b35ab217ae88d9d6a2148553ac28ecff5a7c9c4ed2dc00a590e2e46:10')" ></div>
                             </div>
                         </div>
                     </fieldset>
@@ -106,7 +106,7 @@
                             <div class="col-sm-12 text-right">
                                 <label>{{vm.vari[0].WHEN_REASSIGNING_DOCUMENT_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.reasCmntPrmptValue"
-                                ng-focus="vm.helpModaListener(vm.vari[0].WHEN_REASSIGNING_DOCUMENT_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', vm)" ></div>
+                                ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REASSIGNING_DOCUMENT_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', 'f930f0d05b35ab217ae88d9d6a2148553ac28ecff5a7c9c4ed2dc00a590e2e46:11')" ></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -114,7 +114,7 @@
                                 <label>{{vm.vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.domain.currentSelectedRecord.reasCmntPrmptValue'}}" ng-change="vm.dataModified()"
                                 ng-model="vm.domain.currentSelectedRecord.forceReassignCommentValue"
-                                ng-focus="vm.helpModaListener(vm.vari[0].FORCE_REASSIGNMENT_COMMENT, 'Force_Reversal_Reassignment', vm)" ></div>
+                                ng-focus="vm.helpModalListener(vm.vari[0].FORCE_REASSIGNMENT_COMMENT, 'Force_Reversal_Reassignment', 'f930f0d05b35ab217ae88d9d6a2148553ac28ecff5a7c9c4ed2dc00a590e2e46:12')" ></div>
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -122,7 +122,7 @@
                                 <label>{{vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                                 ng-model="vm.domain.currentSelectedRecord.resetEscIfReassignValue"
-                                ng-focus="vm.helpModaListener(vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_Reversing_or_Reassigning', vm)" ></div>
+                                ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REASSIGNING_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_Reversing_or_Reassigning', 'f930f0d05b35ab217ae88d9d6a2148553ac28ecff5a7c9c4ed2dc00a590e2e46:13')" ></div>
                             </div>
                         </div>
                     </fieldset>
@@ -137,7 +137,7 @@
                     <div class="col-sm-8 text-right">
                         <label>{{vm.vari[0].ALLOW_EDITING_OF_POP_UP_WHEN_SECURITY_GROUP_ALLOWS_EDIT_WITHOUT_REVERSING}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.alwEditWoRevPopupValue"
-                        ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_EDITING_OF_POP_UP_WHEN_SECURITY_GROUP_ALLOWS_EDIT_WITHOUT_REVERSING, 'Allow_Editing_of_Specified_Fi', vm)"></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_EDITING_OF_POP_UP_WHEN_SECURITY_GROUP_ALLOWS_EDIT_WITHOUT_REVERSING, 'Allow_Editing_of_Specified_Fi', 'f930f0d05b35ab217ae88d9d6a2148553ac28ecff5a7c9c4ed2dc00a590e2e46:14')"></div>
                     </div>
                 </div>
             </fieldset>

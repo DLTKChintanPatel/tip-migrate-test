@@ -3,7 +3,7 @@
             <div class="col-md-12">
                 <div class="pull-right">
                     <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                    ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                    ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '4c8884db4bc26ffc4cc7165dd4c6b115e2c26dca452e3c3f616478ed1f8aefdc:0')" ></div>
                     <label> {{vm.vari[0].ACTIVE}}</label>
                     <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                     <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
@@ -15,7 +15,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR }}">{{vm.vari[0].REPAIR}}</label>
                     <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.repairCode" capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].REPAIR, 'Repair_Code', vm)">
+                    ng-focus="vm.helpModalListener(vm.vari[0].REPAIR, 'Repair_Code', '4c8884db4bc26ffc4cc7165dd4c6b115e2c26dca452e3c3f616478ed1f8aefdc:1')">
                 </div>
             </div>
         </div>
@@ -24,7 +24,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.repairDesc" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '4c8884db4bc26ffc4cc7165dd4c6b115e2c26dca452e3c3f616478ed1f8aefdc:2')" >
                 </div>
             </div>
         </div>

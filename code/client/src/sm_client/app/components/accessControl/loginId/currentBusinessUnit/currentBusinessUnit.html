@@ -5,7 +5,7 @@
                 <div class="row">
                     <div class="col-sm-3 col-md-3">
                         <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.businessUnit" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT, 'Allow_Access_to_Current_Business_Unit', vm)">
+                        ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_ACCESS_TO_CURRENT_BUSINESS_UNIT, 'Allow_Access_to_Current_Business_Unit', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:0')">
                     </div>
                     <div class="col-sm-9 col-md-9">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.allowBuAccessValue"></div>
@@ -23,14 +23,14 @@
         </div>
         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
             <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.revisedBy" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)">
+            ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:1')">
         </div>
         <div class="col-sm-1 col-md-1 text-right">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
         </div>
         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
             <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.dateRevisedText" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
+            ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:2')" >
         </div>
     </div>
     <div style="border: 1px solid #e2e0e1; padding: 10px;">
@@ -38,44 +38,44 @@
         <div class="row">
             <div class="col-sm-8 col-md-8">
                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                    <label class="wrap-lablel equal-margin" ng-focus="vm.helpModaListener(vm.vari[0].MENU_ITEM_ACCESS, 'Allow_User_to_Maintain_Security_Access', vm)" >{{ vm.vari[0].MENU_ITEM_ACCESS }}</label>
+                    <label class="wrap-lablel equal-margin" ng-focus="vm.helpModalListener(vm.vari[0].MENU_ITEM_ACCESS, 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:3')" >{{ vm.vari[0].MENU_ITEM_ACCESS }}</label>
                     </br>
-                    <label class="wrap-lablel equal-margin" ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_USER_TO_MAINTAIN_SECURITY_ACCESS_TO_FOLLOWING_MODULES_AS_CHECKED, 'Allow_User_to_Maintain_Security_Access', vm)" >{{ vm.vari[0].ALLOW_USER_TO_MAINTAIN_SECURITY_ACCESS_TO_FOLLOWING_MODULES_AS_CHECKED }} </label>
+                    <label class="wrap-lablel equal-margin" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_USER_TO_MAINTAIN_SECURITY_ACCESS_TO_FOLLOWING_MODULES_AS_CHECKED, 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:4')" >{{ vm.vari[0].ALLOW_USER_TO_MAINTAIN_SECURITY_ACCESS_TO_FOLLOWING_MODULES_AS_CHECKED }} </label>
                     <div class="row">
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.acTraceValue"
-                            ng-focus="vm.helpModaListener('AC', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('AC', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:5')" ></div>
                             <label>AC</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.caTraceValue"
-                            ng-focus="vm.helpModaListener('CA', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('CA', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:6')" ></div>
                             <label>CA</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.gtTraceValue"
-                            ng-focus="vm.helpModaListener('GT', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('GT', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:7')" ></div>
                             <label>GT</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.ncTraceValue"
-                            ng-focus="vm.helpModaListener('NC', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('NC', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:8')" ></div>
                             <label>NC</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.snTraceValue"
-                            ng-focus="vm.helpModaListener('SN', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('SN', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:9')" ></div>
                             <label>SN</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.srTraceValue"
-                            ng-focus="vm.helpModaListener('SR', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('SR', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:10')" ></div>
                             <label>SR</label>
                         </div>
                     </div>
@@ -83,37 +83,37 @@
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.amTraceValue"
-                            ng-focus="vm.helpModaListener('AM', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('AM', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:11')" ></div>
                             <label>AM</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.chTraceValue"
-                            ng-focus="vm.helpModaListener('CH', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('CH', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:12')" ></div>
                             <label>CH</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.ipTraceValue"
-                            ng-focus="vm.helpModaListener('IP', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('IP', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:13')" ></div>
                             <label>IP</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.riTraceValue"
-                            ng-focus="vm.helpModaListener('RI', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('RI', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:14')" ></div>
                             <label>RI</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.dmTraceValue"
-                            ng-focus="vm.helpModaListener('DM', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('DM', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:15')" ></div>
                             <label>DM</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.spcTraceValue"
-                            ng-focus="vm.helpModaListener('SPC', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('SPC', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:16')" ></div>
                             <label>SPC</label>
                         </div>
                     </div>
@@ -125,25 +125,25 @@
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.licenseInfo.sfe'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.sfeTraceValue"
-                            ng-focus="vm.helpModaListener('SFE', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('SFE', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:17')" ></div>
                             <label>SFE</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.mdAccessValue"
-                            ng-focus="vm.helpModaListener('MD', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('MD', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:18')" ></div>
                             <label>MD</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.tmTraceValue"
-                            ng-focus="vm.helpModaListener('TM', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('TM', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:19')" ></div>
                             <label>TM</label>
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly || !vm.userData.licenseInfo.tcm'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.tcmAccessValue"
-                            ng-focus="vm.helpModaListener('TCM', 'Allow_User_to_Maintain_Security_Access', vm)" ></div>
+                            ng-focus="vm.helpModalListener('TCM', 'Allow_User_to_Maintain_Security_Access', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:20')" ></div>
                             <label>TCM</label>
                         </div>
                     </div>
@@ -151,18 +151,18 @@
             </div>
             <div class="col-sm-4 col-md-4">
                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].SHOW_PART_COST}}" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_PART_COST, 'Show_Part_Cost_GB', vm)" >{{vm.vari[0].SHOW_PART_COST}}</label>
+                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].SHOW_PART_COST}}" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_PART_COST, 'Show_Part_Cost_GB', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:21')" >{{vm.vari[0].SHOW_PART_COST}}</label>
                     <div class="row">
                         <div class="col-sm-8 col-md-8 text-right">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.showPartCostValue"
-                            ng-focus="vm.helpModaListener(vm.vari[0].WHEN_VIEWING_A_SCREEN, 'Show_Part_Cost_GB', vm)" ></div>
+                            ng-focus="vm.helpModalListener(vm.vari[0].WHEN_VIEWING_A_SCREEN, 'Show_Part_Cost_GB', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:22')" ></div>
                             <label>{{vm.vari[0].WHEN_VIEWING_A_SCREEN}}</label>
                         </div>
                         <div class="col-sm-8 col-md-8 text-right">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()"
                             ng-model="vm.domain.currentBusinessUnitDetail.printPartCostValue"
-                            ng-focus="vm.helpModaListener(vm.vari[0].WHEN_PRINTING_A_REPORT, 'Show_Part_Cost_GB', vm)" ></div>
+                            ng-focus="vm.helpModalListener(vm.vari[0].WHEN_PRINTING_A_REPORT, 'Show_Part_Cost_GB', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:23')" ></div>
                             <label>{{vm.vari[0].WHEN_PRINTING_A_REPORT}}</label>
                         </div>
                     </div>
@@ -178,7 +178,7 @@
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
                             <input type="text" maxlength="40" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()"
-                            ng-model="vm.domain.currentBusinessUnitDetail.personnelTitle" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].TITLE_OCCUPATION, 'Title_Occupation', vm)">
+                            ng-model="vm.domain.currentBusinessUnitDetail.personnelTitle" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TITLE_OCCUPATION, 'Title_Occupation', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:24')">
                             <span ng-click="vm.openPersonnelTitleFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -188,7 +188,7 @@
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.personnelTitleDescription" readonly name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)">
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:25')">
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -197,7 +197,7 @@
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
                             <input type="text" class="form-control" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.supervisor"
-                            tolowercase="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUPERVISOR_LOGIN_ID, 'Supervisor', vm)">
+                            tolowercase="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR_LOGIN_ID, 'Supervisor', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:26')">
                             <span ng-click="vm.openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -207,14 +207,14 @@
                         </div>
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentBusinessUnitDetail.supervisorFirstName" readonly name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].FIRST_NAME, 'First_Name', vm)">
+                            ng-focus="vm.helpModalListener(vm.vari[0].FIRST_NAME, 'First_Name', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:27')">
                         </div>
                         <div class="col-sm-1 col-md-1 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
                         </div>
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentBusinessUnitDetail.supervisroLastName" readonly name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].LAST_NAME, 'Last_Name', vm)">
+                            ng-focus="vm.helpModalListener(vm.vari[0].LAST_NAME, 'Last_Name', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:28')">
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -223,7 +223,7 @@
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
                             <input type="text" class="form-control" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.deptNum"
-                            name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', vm)">
+                            name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:29')">
                             <span ng-click="vm.openDepartmentFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
@@ -231,7 +231,7 @@
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.deptNumDescription" readonly name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)">
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:30')">
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -240,7 +240,7 @@
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;">
                             <input type="text" class="form-control" maxlength="20" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.workShift"\
-                            name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].WORK_SHIFT, 'Work_Shift', vm)">
+                            name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_SHIFT, 'Work_Shift', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:31')">
                             <span ng-click="vm.openWorkShiftForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
@@ -248,7 +248,7 @@
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.workShiftDescription" readonly name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)">
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:32')">
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -257,7 +257,7 @@
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
                             <input type="text" class="form-control" maxlength="30" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.currentBusinessUnitDataChanged()"
-                            ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomer" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER, 'Restrict_Access_to_Supplier_Customer', vm)">
+                            ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomer" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER, 'Restrict_Access_to_Supplier_Customer', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:33')">
                             <span ng-click="vm.openCustomerFindForm()" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-sm-1 col-md-1">
@@ -265,7 +265,7 @@
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.restrictCustomerName" readonly name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER_NAME, 'Customer_Name', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_NAME, 'Customer_Name', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:34')" >
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -274,14 +274,14 @@
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
                             <input type="text" class="form-control" ng-model="vm.domain.currentBusinessUnitDetail.pwRevalidTime" readonly name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].PASSWORD_REVALIDATION_TIME, 'Password_Revalidation_Time', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD_REVALIDATION_TIME, 'Password_Revalidation_Time', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:35')" >
                         </div>
                         <div class="col-sm-2 col-md-2 text-right">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].UI_ADMINISTRATOR}}">{{vm.vari[0].UI_ADMINISTRATOR}}</label>
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.currentBusinessUnitDataChanged()" ng-model="vm.domain.currentBusinessUnitDetail.webAdministratorValue"
-                            ng-focus="vm.helpModaListener(vm.vari[0].UI_ADMINISTRATOR, 'UI_ADMINISTRATOR', vm)"></div>
+                            ng-focus="vm.helpModalListener(vm.vari[0].UI_ADMINISTRATOR, 'UI_ADMINISTRATOR', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:36')"></div>
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -290,7 +290,7 @@
                         </div>
                         <div class="col-sm-1 col-md-1" style="padding-left: 0;">
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly'}}" ng-model="vm.domain.currentBusinessUnitDetail.dmViewerOnlyValue" ng-change="vm.currentBusinessUnitDataChanged()"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DM_VIWER_ONLY, 'DM_VIEWER_ONLY', vm)"></div>
+                            ng-focus="vm.helpModalListener(vm.vari[0].DM_VIWER_ONLY, 'DM_VIEWER_ONLY', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:37')"></div>
                         </div>
                     </div>
                 </div>
@@ -302,7 +302,7 @@
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT_COMMENTS}}">{{vm.vari[0].BUSINESS_UNIT_COMMENTS}}</label>
                 <textarea id="" class="form-control" rows="15" ng-change="vm.commentTextUpdated()" ng-model="vm.domain.currentBusinessUnitDetail.commentText" ng-disabled="vm.domain.isScreenReadOnly"
-                ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT_COMMENTS, 'Comments_Global', vm)" ></textarea>
+                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT_COMMENTS, 'Comments_Global', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:38')" ></textarea>
             </div>
         </div>
     </div>
@@ -322,7 +322,7 @@
                     </div>
                     <div class="col-sm-2">
                         <input type="text" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].LOGIN_ID, 'Login_ID', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', 'd98f138437a282a45bede6e313e6c81702b5a7a5d338c621267fc4e528bbe5ed:39')" >
                     </div>
                 </div>
                 <div class="row">

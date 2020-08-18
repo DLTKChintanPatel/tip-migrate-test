@@ -8,7 +8,7 @@
                     </div>
                     <div class="col-md-6">
                         <input type="text" class="form-control" ng-model="vm.domain.partNumberFilter" ng-change="vm.onFilterChange()" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER_FILTER, 'Filter', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER_FILTER, 'Filter', '252a7eb323a5559428ec56cc340e774dcf00d110f883f3be3830244119914542:0')" />
                     </div>
                 </div>
             </div>
@@ -19,22 +19,22 @@
             </div>
             <div class="col-md-6">
                 <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                    <label class="wrap-label equal-margin" ng-focus="vm.helpModaListener(vm.vari[0].ITEM_TYPE, 'Item_Type_GB', vm)" >{{vm.vari[0].ITEM_TYPE}}</label>
+                    <label class="wrap-label equal-margin" ng-focus="vm.helpModalListener(vm.vari[0].ITEM_TYPE, 'Item_Type_GB', '252a7eb323a5559428ec56cc340e774dcf00d110f883f3be3830244119914542:1')" >{{vm.vari[0].ITEM_TYPE}}</label>
                     <div class="row equal-margin">
                         <div class="col-sm-4">
                             <label>
                                 <input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="E" 
-                                ng-focus="vm.helpModaListener(vm.vari[0].ENGINEERING, 'Item_Type_GB', vm)" /> {{vm.vari[0].ENGINEERING }}</label>
+                                ng-focus="vm.helpModalListener(vm.vari[0].ENGINEERING, 'Item_Type_GB', '252a7eb323a5559428ec56cc340e774dcf00d110f883f3be3830244119914542:2')" /> {{vm.vari[0].ENGINEERING }}</label>
                         </div>
                         <div class="col-sm-4">
                             <label>
                                 <input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="M" 
-                                ng-focus="vm.helpModaListener(vm.vari[0].MANUFACTURING, 'Item_Type_GB', vm)" /> {{vm.vari[0].MANUFACTURING }}</label>
+                                ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING, 'Item_Type_GB', '252a7eb323a5559428ec56cc340e774dcf00d110f883f3be3830244119914542:3')" /> {{vm.vari[0].MANUFACTURING }}</label>
                         </div>
                         <div class="col-sm-4">
                             <label>
                                 <input type="radio" ng-change="vm.onFilterChange()" ng-model="vm.domain.defaultItemType" value="R" 
-                                ng-focus="vm.helpModaListener(vm.vari[0].REPAIR, 'Item_Type_GB', vm)" /> {{vm.vari[0].REPAIR }}</label>
+                                ng-focus="vm.helpModalListener(vm.vari[0].REPAIR, 'Item_Type_GB', '252a7eb323a5559428ec56cc340e774dcf00d110f883f3be3830244119914542:4')" /> {{vm.vari[0].REPAIR }}</label>
                         </div>
                     </div>
                 </div>
@@ -65,23 +65,23 @@
                     <div class="col-md-12">
                         <div class="row">
                             <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                                <label class="wrap-label equal-margin" ng-focus="vm.helpModaListener(vm.vari[0].DEFAULT_ITEM_TYPE, 'Item_Type_GB', vm)" >
+                                <label class="wrap-label equal-margin" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_ITEM_TYPE, 'Item_Type_GB', '252a7eb323a5559428ec56cc340e774dcf00d110f883f3be3830244119914542:5')" >
                                     {{vm.vari[0].DEFAULT_ITEM_TYPE}}</label>
                                 <div class="row equal-margin">
                                     <div class="col-sm-4">
                                         <label>
                                             <input type="radio" ng-model="vm.massUpdate.itemType" value="E" 
-                                            ng-focus="vm.helpModaListener(vm.vari[0].ENGINEERING, 'Item_Type_GB', vm)" /> {{vm.vari[0].ENGINEERING }}</label>
+                                            ng-focus="vm.helpModalListener(vm.vari[0].ENGINEERING, 'Item_Type_GB', '252a7eb323a5559428ec56cc340e774dcf00d110f883f3be3830244119914542:6')" /> {{vm.vari[0].ENGINEERING }}</label>
                                     </div>
                                     <div class="col-sm-4">
                                         <label>
                                             <input type="radio" ng-model="vm.massUpdate.itemType" value="M" 
-                                            ng-focus="vm.helpModaListener(vm.vari[0].MANUFACTURING, 'Item_Type_GB', vm)"/> {{vm.vari[0].MANUFACTURING }}</label>
+                                            ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING, 'Item_Type_GB', '252a7eb323a5559428ec56cc340e774dcf00d110f883f3be3830244119914542:7')"/> {{vm.vari[0].MANUFACTURING }}</label>
                                     </div>
                                     <div class="col-sm-4">
                                         <label>
                                             <input type="radio" ng-model="vm.massUpdate.itemType" value="R" 
-                                            ng-focus="vm.helpModaListener(vm.vari[0].REPAIR, 'Item_Type_GB', vm)" /> {{vm.vari[0].REPAIR }}</label>
+                                            ng-focus="vm.helpModalListener(vm.vari[0].REPAIR, 'Item_Type_GB', '252a7eb323a5559428ec56cc340e774dcf00d110f883f3be3830244119914542:8')" /> {{vm.vari[0].REPAIR }}</label>
                                     </div>
                                 </div>
                             </div>
@@ -93,19 +93,19 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div dx-check-box='{value: null, text: vm.vari[0].DATE_CODE}' ng-model="vm.massUpdate.traceByDateCode"
-                                            ng-focus="vm.helpModaListener(vm.vari[0].TRACE_BY, 'Trace_By_group', vm)" ></div>
+                                            ng-focus="vm.helpModalListener(vm.vari[0].TRACE_BY, 'Trace_By_group', '252a7eb323a5559428ec56cc340e774dcf00d110f883f3be3830244119914542:9')" ></div>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div dx-check-box='{value: null, text: vm.vari[0].TRACE_CODE}' ng-model="vm.massUpdate.traceByTraceCode"
-                                            ng-focus="vm.helpModaListener(vm.vari[0].TRACE_BY, 'Trace_By_group', vm)" ></div>
+                                            ng-focus="vm.helpModalListener(vm.vari[0].TRACE_BY, 'Trace_By_group', '252a7eb323a5559428ec56cc340e774dcf00d110f883f3be3830244119914542:10')" ></div>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div dx-check-box='{value: null, text: vm.vari[0].HEAT_CODE}' ng-model="vm.massUpdate.traceByHeatCode"
-                                            ng-focus="vm.helpModaListener(vm.vari[0].TRACE_BY, 'Trace_By_group', vm)" ></div>
+                                            ng-focus="vm.helpModalListener(vm.vari[0].TRACE_BY, 'Trace_By_group', '252a7eb323a5559428ec56cc340e774dcf00d110f883f3be3830244119914542:11')" ></div>
                                         </div>
                                     </div>
                                 </div>

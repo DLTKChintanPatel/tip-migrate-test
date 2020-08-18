@@ -15,7 +15,7 @@ import { showHelpForm } from './common/modalHelpDoc/helpForm.controller';
 /** Contains the USER information */
 const USER = new WeakMap();
 const MYSCOPE = new WeakMap();
-var currentElementID = "";      //Used in helpModaListener() to hold the current listener. Used to check with a local var, so only one listen runs at once.
+var currentElementID = "";      //Used in helpModalListener() to hold the current listener. Used to check with a local var, so only one listen runs at once.
 class ComponentController {
     constructor(name, dataService, $state, $q, $scope, domain) {
         USER.set(this, dataService.getUser());
@@ -2160,7 +2160,7 @@ class ComponentController {
     }
 
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
-    helpModaListener(name, helpPage, element) {
+    helpModalListener(name, helpPage, element) {
         let scope = MYSCOPE.get(this);      //The current scope.
 
         currentElementID = element;         //The checker for only the last thing in focus and only one modal.

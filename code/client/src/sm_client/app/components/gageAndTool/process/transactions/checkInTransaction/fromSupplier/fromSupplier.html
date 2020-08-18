@@ -33,7 +33,7 @@
                                 <label>{{vm.vari[0].CERTIFICATION_NUMBER}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" id="certificateNumFromSupplier"
                                     ng-model="vm.currentSelectedRecord.certificateNum" ng-disabled="vm.fieldReadOnly()"  name="certificateNumFromSupplier" autocomplete="off"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].CERTIFICATION_NUMBER, 'Certification_Number', vm)"/>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].CERTIFICATION_NUMBER, 'Certification_Number', 'f3105e93535c0aff22645b7ddfa81f9653e9fda3cdf8b8901fe4c0bd32554ea7:0')"/>
                             </div>
                         </div>
                     </div>
@@ -43,7 +43,7 @@
                                 <label>{{vm.vari[0].CALIBRATION_COST}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" validate-number id="calibrationCostFromSupplier"
                                     ng-model="vm.currentSelectedRecord.calibrationCost" ng-disabled="vm.fieldReadOnly()"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].CALIBRATION_COST, 'Calibration_Cost', vm)"/>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_COST, 'Calibration_Cost', 'f3105e93535c0aff22645b7ddfa81f9653e9fda3cdf8b8901fe4c0bd32554ea7:1')"/>
                             </div>
                         </div>
                     </div>
@@ -54,7 +54,7 @@
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true"
                                     id="supplierAuthDocFromSupplier" ng-model="vm.currentSelectedRecord.supplierAuthDoc"
                                     ng-disabled="vm.fieldReadOnly()"  name="supplierAuthDocFromSupplier" autocomplete="off"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER_AUTHORIZING_DOCUMENT, 'SUPPLIER_AUTHORIZING_DOCUMENT', vm)"/>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_AUTHORIZING_DOCUMENT, 'SUPPLIER_AUTHORIZING_DOCUMENT', 'f3105e93535c0aff22645b7ddfa81f9653e9fda3cdf8b8901fe4c0bd32554ea7:2')"/>
                             </div>
                         </div>
                     </div>
@@ -64,7 +64,7 @@
                                 <label>{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="date" id="supplierAuthDateFromSupplier"
                                     ng-model="vm.currentSelectedRecord.supplierAuthDate" ng-disabled="vm.fieldReadOnly()"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', vm)" />
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', 'f3105e93535c0aff22645b7ddfa81f9653e9fda3cdf8b8901fe4c0bd32554ea7:3')" />
                             </div>
                         </div>
                     </div>
@@ -75,7 +75,7 @@
                                 <input ng-change="vm.valueChanged()" class="form-control" type="date" id="calDueDateFromSupplier"
                                     ng-model="vm.currentSelectedRecord.calDueDate"
                                     ng-disabled="vm.fieldReadOnly() || vm.gtSetup.lockCalDueInSup == 'T'"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', vm)" />
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'f3105e93535c0aff22645b7ddfa81f9653e9fda3cdf8b8901fe4c0bd32554ea7:4')" />
                             </div>
                         </div>
                     </div>
@@ -86,7 +86,7 @@
                                 <input ng-change="vm.valueChanged()" class="form-control" type="date" id="inDateCompletedFromSupplier"
                                     ng-model="vm.currentSelectedRecord.inDateCompleted"
                                     ng-disabled="vm.fieldReadOnly() || vm.gtSetup.lockInDateCompleted == 'T'"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_CALIBRATION_COMPLETED, 'Date_Completed', vm)" />
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_CALIBRATION_COMPLETED, 'Date_Completed', 'f3105e93535c0aff22645b7ddfa81f9653e9fda3cdf8b8901fe4c0bd32554ea7:5')" />
                             </div>
                         </div>
                     </div>
@@ -97,7 +97,7 @@
                                 <span ng-show="vm.gtSetup.locValidate == 'V'" class="required">*</span>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true"
                                     id="locationFromSupplier" ng-model="vm.currentSelectedRecord.location" ng-disabled="vm.fieldReadOnly()"  name="locationFromSupplier" autocomplete="off"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', vm)"/>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'f3105e93535c0aff22645b7ddfa81f9653e9fda3cdf8b8901fe4c0bd32554ea7:6')"/>
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openStockRoomLocFindForm()" 
                                     style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">

@@ -3,14 +3,14 @@
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].CH_NUMBER}}</label>
             <input type="text" class="form-control" ng-model="vm.record.chnumber" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModaListener(vm.vari[0].CH_NUMBER, 'CH_Number', vm)" />
+            ng-focus="vm.helpModalListener(vm.vari[0].CH_NUMBER, 'CH_Number', '3571fe726ad1fb6d913615948b81a4e187fce4837c96ce494a26a60d7c6a75b3:0')" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].STATUS}}</label>
             <input type="text" class="form-control" ng-model="vm.record.chStatus" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModaListener(vm.vari[0].STATUS, 'Status_Code', vm)" />
+            ng-focus="vm.helpModalListener(vm.vari[0].STATUS, 'Status_Code', '3571fe726ad1fb6d913615948b81a4e187fce4837c96ce494a26a60d7c6a75b3:1')" />
         </div>
     </div>
     <div class="row equal-margin">
@@ -18,14 +18,14 @@
             <label>{{vm.vari[0].DATE_NEXT_ESCALATION_DUE}}</label>
             <input type="date" class="form-control" ng-model="vm.record.nextEscDateObject"
             ng-disabled='vm.domain.isScreenReadOnly || vm.record.chStatus == "CLS" || vm.record.chStatus == "VD"' ng-change="vm.dataModified()"
-            ng-focus="vm.helpModaListener(vm.vari[0].DATE_NEXT_ESCALATION_DUE, 'Date_Next_Escalation', vm)" />
+            ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESCALATION_DUE, 'Date_Next_Escalation', '3571fe726ad1fb6d913615948b81a4e187fce4837c96ce494a26a60d7c6a75b3:2')" />
         </div>
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].LAST_ESCALATION_ID}}</label>
             <input type="text" class="form-control" ng-model="vm.record.lastEscLoginid" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModaListener(vm.vari[0].LAST_ESCALATION_ID, 'Last_Escalation_ID', vm)" />
+            ng-focus="vm.helpModalListener(vm.vari[0].LAST_ESCALATION_ID, 'Last_Escalation_ID', '3571fe726ad1fb6d913615948b81a4e187fce4837c96ce494a26a60d7c6a75b3:3')" />
         </div>
     </div>
 </div>

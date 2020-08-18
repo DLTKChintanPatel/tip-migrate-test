@@ -19,17 +19,17 @@
             <div class="col-md-4 col-sm-12">
                 <label for="">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
                 <input type="text" size="8" class="form-control input-sm" id="allowableDaysEarly" readonly ng-model="vm.domain.settings.earlyShipDays" name="allowableDaysEarly"
-                name="allowableDaysEarly" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ALLOWABLE_DAYS_EARLY, 'Allowable_Days_Early', vm)" >
+                name="allowableDaysEarly" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_DAYS_EARLY, 'Allowable_Days_Early', '30373139bd0957ebbe7b01bed1a236ed23c887386adf1d5ff857d35ec7fa6ee6:0')" >
             </div>
             <div class="col-md-4 col-sm-12">
                 <label for="">{{vm.vari[0].ALLOWABLE_LATE}}</label>
                 <input type="text" size="8" class="form-control input-sm" id="allowableDaysLate" readonly ng-model="vm.domain.settings.lateShipDays" name="allowableDaysLate"
-                name="allowableDaysLate" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ALLOWABLE_LATE, 'Allowable_Days_Late', vm)" >
+                name="allowableDaysLate" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_LATE, 'Allowable_Days_Late', '30373139bd0957ebbe7b01bed1a236ed23c887386adf1d5ff857d35ec7fa6ee6:1')" >
             </div>
             <div class="col-md-4 col-sm-12">
                 <label for="">{{vm.vari[0].RECEIVING_ACTIVITY}}</label>
                 <input type="text" size="8" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.riDelivery.activeAbbr" name="activityItem"
-                name="activityItem" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].RECEIVING_ACTIVITY, 'Activity', vm)" >
+                name="activityItem" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVING_ACTIVITY, 'Activity', '30373139bd0957ebbe7b01bed1a236ed23c887386adf1d5ff857d35ec7fa6ee6:2')" >
             </div>
             <hr class="sqm-hr">
             <div class="col-sm-12">&nbsp;</div>
@@ -104,7 +104,7 @@
                         <div class="col-sm-4"><label style="float:right">{{vm.vari[0].RI_DELIVERY_RATING}}</label></div>
                         <div class="col-sm-4">
                             <input type="text" size="8" class="form-control input-sm" id="riDeliveryRating" readonly ng-model="vm.domain.riDelivery.result" name="riDeliveryRating"
-                            name="riDeliveryRating" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].RI_DELIVERY_RATING, 'RI_Delivery_Rating', vm)" >
+                            name="riDeliveryRating" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RI_DELIVERY_RATING, 'RI_Delivery_Rating', '30373139bd0957ebbe7b01bed1a236ed23c887386adf1d5ff857d35ec7fa6ee6:3')" >
                         </div>
                         
                     </div>
@@ -117,21 +117,21 @@
                         <div class="radio">
                             <label>
                                 <input type="radio" name="dateTypeRadio" id="useRecDateScheduled" disabled ng-checked="vm.domain.settings.useRecDateScheduled == 'T'"
-                                ng-focus="vm.helpModaListener(vm.vari[0].DATE_SCHEDULED, 'Date_Scheduled', vm)">
+                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_SCHEDULED, 'Date_Scheduled', '30373139bd0957ebbe7b01bed1a236ed23c887386adf1d5ff857d35ec7fa6ee6:4')">
                                 {{vm.vari[0].DATE_SCHEDULED}}</label>
                         </div>
                         <br/>
                         <div class="radio">
                             <label>
                                 <input type="radio" name="dateTypeRadio" id="useRecDatePromised" disabled ng-checked="vm.domain.settings.useRecDatePromised == 'T'"
-                                ng-focus="vm.helpModaListener(vm.vari[0].DATE_PROMISED, 'Date_Originally_Promised', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_PROMISED, 'Date_Originally_Promised', '30373139bd0957ebbe7b01bed1a236ed23c887386adf1d5ff857d35ec7fa6ee6:5')" >
                                 {{vm.vari[0].DATE_PROMISED}}</label>
                         </div>
                         <br/>
                         <div class="radio">
                             <label>
                                 <input type="radio" name="dateTypeRadio" id="useRecDateMRP" disabled ng-checked="vm.domain.settings.useRecDateMRP == 'T'"
-                                ng-focus="vm.helpModaListener(vm.vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', '30373139bd0957ebbe7b01bed1a236ed23c887386adf1d5ff857d35ec7fa6ee6:6')" >
                                 {{vm.vari[0].DATE_MRP_NEEDED}}</label>
                         </div>
                     </div>
@@ -141,13 +141,13 @@
                         <div class="radio">
                             <label>
                                 <input type="radio" ng-checked="vm.domain.settings.winOrScaleDel != 'Scale'" disabled name="dateRangeRadio"
-                                ng-focus="vm.helpModaListener(vm.vari[0].WINDOW, 'Date_Range_Window_or_Scale', vm)">
+                                ng-focus="vm.helpModalListener(vm.vari[0].WINDOW, 'Date_Range_Window_or_Scale', '30373139bd0957ebbe7b01bed1a236ed23c887386adf1d5ff857d35ec7fa6ee6:7')">
                                 {{vm.vari[0].WINDOW}}</label>
                         </div>
                         <div class="radio">
                             <label>
                                 <input type="radio" ng-checked="vm.domain.settings.winOrScaleDel == 'Scale'" disabled name="dateRangeRadio"
-                                ng-focus="vm.helpModaListener(vm.vari[0].SCALE, 'Date_Range_Window_or_Scale', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].SCALE, 'Date_Range_Window_or_Scale', '30373139bd0957ebbe7b01bed1a236ed23c887386adf1d5ff857d35ec7fa6ee6:8')" >
                                 {{vm.vari[0].SCALE}}</label>
                         </div>
                     </div>

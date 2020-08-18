@@ -13,26 +13,26 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
                             <input id="routeCode" capitalize="true" type="text" class="form-control" maxlength="32" ng-disabled="vm.domain.routeScreenReadOnly || !vm.domain.newRouteRecord"
                             ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeCode"
-                            ng-focus="vm.helpModaListener(vm.vari[0].ROUTE_CODE, 'Route_Code', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:0')" >
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                             <input type="text" class="form-control"  ng-disabled="!vm.allowUpdatingRoute()" maxlength="60" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeDesc"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:1')" >
                         </div>
                     </div>
                     <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
                             <input type="text" validate-number class="form-control"  ng-disabled="true" ng-model="vm.gRouteCode.planNumber"
-                            ng-focus="vm.helpModaListener(vm.vari[0].PLAN_NUMBER, 'PLAN_NUMBER', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:2')" >
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>
                             <input type="text" validate-number class="form-control"  ng-disabled="true" ng-model="vm.gRouteCode.planRevision"
-                            ng-focus="vm.helpModaListener(vm.vari[0].PLAN_REVISION, 'PLAN_REVISION', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].PLAN_REVISION, 'PLAN_REVISION', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:3')" >
                         </div>
                     </div>
                     <div class="row" ng-if="vm.domain.displayDetail">
@@ -40,14 +40,14 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
                             <input id="routeNumber" type="text" validate-number class="form-control" ng-disabled="vm.domain.routeScreenReadOnly || !vm.domain.newRouteRecord" max="9999999999"
                             ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.routeNumber"
-                            ng-focus="vm.helpModaListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:4')" >
                         </div>
                         <div class="col-md-6" style="padding-top: 20px" ng-hide="vm.isBUOracleERPIntegrated">
                             <label>
                                 <input type="checkbox" ng-change="vm.startedEditing()"
                                     ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeReleased"
                                     ng-true-value="'T'" ng-false-value="'F'"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].ROUTING_RELEASED, 'Routing_Released_CB', vm)" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_RELEASED, 'Routing_Released_CB', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:5')" >
                                 {{vm.vari[0].ROUTING_RELEASED}}
                             </label>
                         </div>
@@ -56,28 +56,28 @@
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
                             <input type="text" class="form-control"  ng-disabled="vm.domain.routeScreenReadOnly || !vm.domain.newRouteRecord" maxlength="10" ng-change="vm.startedEditing()"
-                            ng-model="vm.gRouteCode.ncnumber" ng-focus="vm.helpModaListener(vm.vari[0].NC_NUMBER, 'NC_Number', vm)" >
+                            ng-model="vm.gRouteCode.ncnumber" ng-focus="vm.helpModalListener(vm.vari[0].NC_NUMBER, 'NC_Number', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:6')" >
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                             <input type="text" class="form-control" ng-model="vm.gRouteCode.businessUnit" readonly
-                            ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:7')" >
                         </div>
                     </div>
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}" ng-if="vm.domain.displayDetail"
-                        ng-focus="vm.helpModaListener(vm.vari[0].ROUTING_TYPE, 'Routing_Type', vm)" >{{vm.vari[0].ROUTING_TYPE}}</label>
+                        ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_TYPE, 'Routing_Type', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:8')" >{{vm.vari[0].ROUTING_TYPE}}</label>
                     <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
                             <label>
                                 <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="P"
-                                ng-focus="vm.helpModaListener(vm.vari[0].PRIMARY, 'Routing_Type', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].PRIMARY, 'Routing_Type', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:9')" >
                                 {{vm.vari[0].PRIMARY}}
                             </label>
                         </div>
                         <div class="col-md-6">
                             <label>
                                 <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="S"
-                                ng-focus="vm.helpModaListener(vm.vari[0].STANDARD, 'Routing_Type', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].STANDARD, 'Routing_Type', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:10')" >
                                 {{vm.vari[0].STANDARD}}
                             </label>
                         </div>
@@ -86,14 +86,14 @@
                         <div class="col-md-6">
                             <label>
                                 <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="R"
-                                ng-focus="vm.helpModaListener(vm.vari[0].REWORK, 'Routing_Type', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].REWORK, 'Routing_Type', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:11')" >
                                 {{vm.vari[0].REWORK}}
                             </label>
                         </div>
                         <div class="col-md-6">
                             <label>
                                 <input type="radio" ng-change="vm.startedEditing()" ng-disabled="!vm.allowUpdatingRoute()" ng-model="vm.gRouteCode.routeType" value="O"
-                                ng-focus="vm.helpModaListener(vm.vari[0].OTHER, 'Routing_Type', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].OTHER, 'Routing_Type', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:12')" >
                                 {{vm.vari[0].OTHER}}
                             </label>
                         </div>
@@ -102,24 +102,24 @@
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                             <input type="text" class="form-control" ng-model="vm.gRouteCode.dateModified" readonly
-                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:13')" >
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                             <input type="text" class="form-control" ng-model="vm.gRouteCode.whoModified" readonly
-                            ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:14')" >
                         </div>
                     </div>
                     <div class="row" ng-if="vm.domain.displayDetail">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
                             <input type="text" class="form-control" ng-model="vm.gRouteCode.routeRev" readonly
-                            ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:15')" >
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_STATUS}}">{{vm.vari[0].APPROVAL_STATUS}}</label>
                             <input type="text" class="form-control" ng-disabled="true" ng-change="vm.startedEditing()" ng-model="vm.gRouteCode.planApprovalStatus"
-                            ng-focus="vm.helpModaListener(vm.vari[0].APPROVAL_STATUS, 'APPROVAL_STATUS', vm)">
+                            ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_STATUS, 'APPROVAL_STATUS', '339cd7997465e26934e7df959ef82f72dfab32d8f6e8661260e7feccb1d8d875:16')">
                         </div>
                     </div>
                 </div>

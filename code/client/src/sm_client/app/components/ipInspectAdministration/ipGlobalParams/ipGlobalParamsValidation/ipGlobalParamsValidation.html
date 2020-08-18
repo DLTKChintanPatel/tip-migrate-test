@@ -42,7 +42,7 @@
                             <div class="col-md-3 col-sm-6 col-xs-6 ">
                                 <span>
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.pnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '7b44a34189615844349ea3e9090493d97eaa34713f81deac31c61aece4201087:0')" >
                                         <option ng-repeat="select in vm.validationTypeArray" value="{{select}}">{{select}}</option>
                                     </select> 
                                 </span>
@@ -53,7 +53,7 @@
                             <div class="col-md-3 col-sm-6 col-xs-6 ">
                                 <span>
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.partgroupValidate" ng-disabled="!vm.domain.setScreenAccess()"
-                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModaListener(vm.vari[0].PART_GROUP, 'Part_Group', vm)" >
+                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group', '7b44a34189615844349ea3e9090493d97eaa34713f81deac31c61aece4201087:1')" >
                                         <option ng-repeat="select in vm.validationTypeArray" value="{{select}}">{{select}}</option>
                                     </select> 
                                 </span>
@@ -66,7 +66,7 @@
                             <div class="col-md-3 col-sm-6 col-xs-6 ">
                                 <span>
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.operationValidate" ng-disabled="!vm.domain.setScreenAccess()"
-                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModaListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', vm)" >
+                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '7b44a34189615844349ea3e9090493d97eaa34713f81deac31c61aece4201087:2')" >
                                         <option ng-repeat="select in vm.validationTypeArray" value="{{select}}">{{select}}</option>
                                     </select> 
                                 </span>
@@ -77,7 +77,7 @@
                             <div class="col-md-3 col-sm-6 col-xs-6 ">
                                 <span>
                                     <select class="form-control" ng-model="vm.domain.selectedListRow.pcValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].PROCESS_CODE, 'Process_Code', vm)" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Process_Code', '7b44a34189615844349ea3e9090493d97eaa34713f81deac31c61aece4201087:3')" >
                                         <option ng-repeat="select in vm.validationTypeArray" value="{{select}}">{{select}}</option>
                                     </select> 
                                 </span>
@@ -98,7 +98,7 @@
                     </div>
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.ignorePartRev"
-                        ng-disabled="!vm.domain.setScreenAccess()" ng-focus="vm.helpModaListener(vm.vari[0].TURN_OFF_USE_OF_PART_REVISION, 'Turn_On_Off_Use_of_Part_Revision', vm)" />
+                        ng-disabled="!vm.domain.setScreenAccess()" ng-focus="vm.helpModalListener(vm.vari[0].TURN_OFF_USE_OF_PART_REVISION, 'Turn_On_Off_Use_of_Part_Revision', '7b44a34189615844349ea3e9090493d97eaa34713f81deac31c61aece4201087:4')" />
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -108,7 +108,7 @@
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <input type="text" class="form-control" maxlength="3" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.dfltKeyValue"
                         ng-disabled="!vm.domain.setScreenAccess()" name="none" autocomplete="off" capitalize="true"
-                        ng-focus="vm.helpModaListener(vm.vari[0].SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL, 'Substitute_Value_to_be_used_when', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].SUBSTITUTE_VALUE_TO_BE_USED_WHEN_PART_NUMBER_OPERATION_CODE_PROCESS_CODE_NULL, 'Substitute_Value_to_be_used_when', '7b44a34189615844349ea3e9090493d97eaa34713f81deac31c61aece4201087:5')" />
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -119,7 +119,7 @@
                         <span>
                             <select class="form-control" ng-model="vm.domain.selectedListRow.toolNumbersEntered" ng-disabled="!vm.domain.setScreenAccess()"
                             ng-options="select.id as select.name for select in vm.messageValidationArray" ng-change="vm.dataChanged()"
-                            ng-focus="vm.helpModaListener(vm.vari[0].VALIDATE_NUMBER_OF_TOOLS_ENTERED, 'Validate_Num_Tools_Entered', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].VALIDATE_NUMBER_OF_TOOLS_ENTERED, 'Validate_Num_Tools_Entered', '7b44a34189615844349ea3e9090493d97eaa34713f81deac31c61aece4201087:6')" >
                             </select> 
                         </span>
                     </div>

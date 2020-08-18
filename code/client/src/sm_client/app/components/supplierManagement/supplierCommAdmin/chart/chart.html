@@ -4,12 +4,12 @@
             <div class="col-sm-6">
                 <label class="pull-right" >
                     {{vm.vari[0].SHOW_DELIVERY_PERFORMANCE_CHART}}
-                    <input type="checkbox" id="showDelPerformChart" ng-disabled="vm.chartService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.chartService.commAdminData.showDelvryChart" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_DELIVERY_PERFORMANCE_CHART, 'Show_Delivery_Perf_Chart', vm)">
+                    <input type="checkbox" id="showDelPerformChart" ng-disabled="vm.chartService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.chartService.commAdminData.showDelvryChart" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DELIVERY_PERFORMANCE_CHART, 'Show_Delivery_Perf_Chart', '593fd54bec6e35000af976f152331d624b376d3b7ca1b277a15e9c8637c44373:0')">
                 </label>
             </div>
             <div class="col-sm-3">
                 <select type="text" class="form-control input-sm" ng-disabled="vm.chartService.isLetterReadOnly || vm.chartService.commAdminData.showDelvryChart == 'F' || vm.domain.isScreenReadOnlyForAdmin" id='delPerformChart' ng-model="vm.chartService.commAdminData.periodsDelvryChart"
-                    ng-options="temp for temp in vm.availablePeriods" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_DELIVERY_PERFORMANCE_CHART, 'Show_Delivery_Perf_Chart', vm)"></select>
+                    ng-options="temp for temp in vm.availablePeriods" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DELIVERY_PERFORMANCE_CHART, 'Show_Delivery_Perf_Chart', '593fd54bec6e35000af976f152331d624b376d3b7ca1b277a15e9c8637c44373:1')"></select>
             </div>
             <div class="col-sm-3"></div>
             <div class="col-sm-6">
@@ -18,17 +18,17 @@
                     </label>
             </div>
             <div class="col-sm-5">
-                <input type="text" class="form-control input-sm" ng-disabled="vm.chartService.isLetterReadOnly || vm.chartService.commAdminData.showDelvryChart == 'F' || vm.domain.isScreenReadOnlyForAdmin" id="performChartLabel" ng-model="vm.chartService.commAdminData.prfmChartAvgLbl" ng-change="vm.updateField()" name="performChartLabel" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PERFORMANCE_CHART_LABEL, 'Performance_Chart_Label', vm)">
+                <input type="text" class="form-control input-sm" ng-disabled="vm.chartService.isLetterReadOnly || vm.chartService.commAdminData.showDelvryChart == 'F' || vm.domain.isScreenReadOnlyForAdmin" id="performChartLabel" ng-model="vm.chartService.commAdminData.prfmChartAvgLbl" ng-change="vm.updateField()" name="performChartLabel" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PERFORMANCE_CHART_LABEL, 'Performance_Chart_Label', '593fd54bec6e35000af976f152331d624b376d3b7ca1b277a15e9c8637c44373:2')">
                 </div>
             <div class="col-sm-6">
                 <label class="pull-right" >
                     {{vm.vari[0].SHOW_QUALITY_PERFORMANCE_CHART}}
-                    <input type="checkbox" id="showQualPerformChart" ng-disabled="vm.chartService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.chartService.commAdminData.showQualityChart" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_QUALITY_PERFORMANCE_CHART, 'Show_Quality_Perf_Chart', vm)">
+                    <input type="checkbox" id="showQualPerformChart" ng-disabled="vm.chartService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.chartService.commAdminData.showQualityChart" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_QUALITY_PERFORMANCE_CHART, 'Show_Quality_Perf_Chart', '593fd54bec6e35000af976f152331d624b376d3b7ca1b277a15e9c8637c44373:3')">
                 </label>
             </div>
             <div class="col-sm-3">
                 <select type="text" class="form-control input-sm" ng-disabled="vm.chartService.isLetterReadOnly || vm.chartService.commAdminData.showQualityChart == 'F' || vm.domain.isScreenReadOnlyForAdmin" id='qualPerformChart' ng-model="vm.chartService.commAdminData.periodsQualityChart"
-                    ng-options="temp for temp in vm.availablePeriods" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_QUALITY_PERFORMANCE_CHART, 'Show_Quality_Perf_Chart', vm)"></select>
+                    ng-options="temp for temp in vm.availablePeriods" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_QUALITY_PERFORMANCE_CHART, 'Show_Quality_Perf_Chart', '593fd54bec6e35000af976f152331d624b376d3b7ca1b277a15e9c8637c44373:4')"></select>
             </div>
             <div class="col-sm-12" style="padding: 5px;"> 
             <div class="col-sm-3"></div>  
@@ -38,7 +38,7 @@
         </div>
             <div class="col-sm-12">
                     <label class="pull-right">
-                        <input type="checkbox" id="useAsDefaltLetter" ng-disabled="vm.chartService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.chartService.commAdminData.useAsPortalDefault" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModaListener(vm.vari[0].USE_AS_DEFAULT_MONTHLY_LETTER_TYPE, 'Use_as_Default_Monthly', vm)" >
+                        <input type="checkbox" id="useAsDefaltLetter" ng-disabled="vm.chartService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.chartService.commAdminData.useAsPortalDefault" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].USE_AS_DEFAULT_MONTHLY_LETTER_TYPE, 'Use_as_Default_Monthly', '593fd54bec6e35000af976f152331d624b376d3b7ca1b277a15e9c8637c44373:5')" >
                         {{vm.vari[0].USE_AS_DEFAULT_MONTHLY_LETTER_TYPE}}
                     </label>
                 </div> 

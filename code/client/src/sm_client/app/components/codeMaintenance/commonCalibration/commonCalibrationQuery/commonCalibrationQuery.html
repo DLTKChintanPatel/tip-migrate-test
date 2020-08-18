@@ -7,12 +7,12 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
                         <input type="text" maxlength="20" class="form-control input" ng-model="vm.commoncalibrationdomain.query.critCode"
-                            capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', vm)" />
+                            capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:0')" />
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].SKILL_LEVEL}}</label>
                         <input type="text" class="form-control input" list="skillLevelMRUList" ng-model="vm.commoncalibrationdomain.query.skillLevel"
-                            capitalize="true" maxlength="10" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', vm)" />
+                            capitalize="true" maxlength="10" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:1')" />
                             <span ng-click="vm.openSkillLevelFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i></span>
@@ -20,12 +20,12 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].DESCRIPTION}}</label>
                         <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.commoncalibrationdomain.query.critDesc"
-                             autocomplete="off"  name="none" ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)"/>
+                             autocomplete="off"  name="none" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:2')"/>
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].CLASSIFICATION_CODE}}</label>
                         <input type="text" class="form-control input" ng-model="vm.commoncalibrationdomain.query.classification"
-                            capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CLASSIFICATION_CODE, 'Classification_Code', vm)" />
+                            capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CLASSIFICATION_CODE, 'Classification_Code', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:3')" />
                     </div>
 
                 </div>
@@ -34,13 +34,13 @@
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].CRITERIA_APPLIES_TO}}"
                                 title="{{vm.vari[0].CRITERIA_APPLIES_TO}}">{{vm.vari[0].CRITERIA_APPLIES_TO}}</legend>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION_TYPE, 'Criteria_Applies_to_GB', vm)">{{vm.vari[0].INSPECTION_TYPE}}</label>
+                            <label ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_TYPE, 'Criteria_Applies_to_GB', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:4')">{{vm.vari[0].INSPECTION_TYPE}}</label>
                             <div class="row">
                                 <div class="col-sm-6 form-group has-feedback" >
                                     <div id="newArticlerequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                         ng-model="vm.commoncalibrationdomain.query.newArticle">
                                     </div>
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].NEW_ARTICLE, 'Criteria_Applies_to_GB', vm)">
+                                    <label ng-focus="vm.helpModalListener(vm.vari[0].NEW_ARTICLE, 'Criteria_Applies_to_GB', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:5')">
                                         {{vm.vari[0].NEW_ARTICLE}}
                                     </label>
                                 </div>
@@ -48,7 +48,7 @@
                                     <div id="calArticlerequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                         ng-model="vm.commoncalibrationdomain.query.calArticle">
                                     </div>
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION_CALIBRATION, 'Criteria_Applies_to_GB', vm)" >
+                                    <label ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_CALIBRATION, 'Criteria_Applies_to_GB', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:6')" >
                                         {{vm.vari[0].INSPECTION_CALIBRATION}}
                                     </label>
                                 </div>
@@ -61,13 +61,13 @@
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].CRITERIA_APPLIES_TO}}"
                                 title="{{vm.vari[0].CRITERIA_APPLIES_TO}}">{{vm.vari[0].CRITERIA_APPLIES_TO}}</legend>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].PREVENTIVE_MAINTENANCE, 'Criteria_Applies_to_Preventive_Maintenance', vm)" >{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
+                            <label ng-focus="vm.helpModalListener(vm.vari[0].PREVENTIVE_MAINTENANCE, 'Criteria_Applies_to_Preventive_Maintenance', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:7')" >{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
                             <div class="row">
                                 <div class="col-sm-6 form-group has-feedback" >
                                     <div id="appliesToPmNewArticle" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                         ng-model="vm.commoncalibrationdomain.query.appliesToPmNewArticle">
                                     </div>
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].NEW_ARTICLE, 'Criteria_Applies_to_Preventive_Maintenance', vm)" >
+                                    <label ng-focus="vm.helpModalListener(vm.vari[0].NEW_ARTICLE, 'Criteria_Applies_to_Preventive_Maintenance', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:8')" >
                                         {{vm.vari[0].NEW_ARTICLE}
                                     }</label>
                                 </div>
@@ -75,7 +75,7 @@
                                     <div id="appliesToPmQuarterly" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                         ng-model="vm.commoncalibrationdomain.query.appliesToPmQuarterly">
                                     </div>
-                                    <label ng-focus="vm.helpModaListener(vm.vari[0].QUARTERLY, 'Criteria_Applies_to_Preventive_Maintenance', vm)" >
+                                    <label ng-focus="vm.helpModalListener(vm.vari[0].QUARTERLY, 'Criteria_Applies_to_Preventive_Maintenance', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:9')" >
                                         {{vm.vari[0].QUARTERLY}}
                                     </label>
                                 </div>
@@ -83,7 +83,7 @@
                                         <div id="appliesToPmUses" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                             ng-model="vm.commoncalibrationdomain.query.appliesToPmUses">
                                         </div>
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].USES, 'Criteria_Applies_to_Preventive_Maintenance', vm)" >
+                                        <label ng-focus="vm.helpModalListener(vm.vari[0].USES, 'Criteria_Applies_to_Preventive_Maintenance', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:10')" >
                                             {{vm.vari[0].USES}}
                                         </label>
                                     </div>
@@ -91,7 +91,7 @@
                                         <div id="appliesToPmWeekly" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                             ng-model="vm.commoncalibrationdomain.query.appliesToPmWeekly">
                                         </div>
-                                        <label ng-focus="vm.helpModaListener(vm.vari[0].WEEKLY, 'Criteria_Applies_to_Preventive_Maintenance', vm)" >
+                                        <label ng-focus="vm.helpModalListener(vm.vari[0].WEEKLY, 'Criteria_Applies_to_Preventive_Maintenance', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:11')" >
                                             {{vm.vari[0].WEEKLY}}
                                         </label>
                                     </div>
@@ -99,7 +99,7 @@
                                             <div id="appliesToPmSemiAnnual" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                                 ng-model="vm.commoncalibrationdomain.query.appliesToPmSemiAnnual">
                                             </div>
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].SEMI_ANNUAL, 'Criteria_Applies_to_Preventive_Maintenance', vm)" >
+                                            <label ng-focus="vm.helpModalListener(vm.vari[0].SEMI_ANNUAL, 'Criteria_Applies_to_Preventive_Maintenance', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:12')" >
                                                 {{vm.vari[0].SEMI_ANNUAL}}
                                             </label>
                                         </div>
@@ -107,7 +107,7 @@
                                             <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                                 ng-model="vm.commoncalibrationdomain.query.appliesToPmIntervals">
                                             </div>
-                                            <label ng-focus="vm.helpModaListener(vm.vari[0].INTERVALS, 'Criteria_Applies_to_Preventive_Maintenance', vm)" >
+                                            <label ng-focus="vm.helpModalListener(vm.vari[0].INTERVALS, 'Criteria_Applies_to_Preventive_Maintenance', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:13')" >
                                                 {{vm.vari[0].INTERVALS}}
                                             </label>
                                         </div>
@@ -115,7 +115,7 @@
                                                 <div id="appliesToPmMonthly" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                                     ng-model="vm.commoncalibrationdomain.query.appliesToPmMonthly">
                                                 </div>
-                                                <label ng-focus="vm.helpModaListener(vm.vari[0].MONTHLY, 'Criteria_Applies_to_Preventive_Maintenance', vm)" >
+                                                <label ng-focus="vm.helpModalListener(vm.vari[0].MONTHLY, 'Criteria_Applies_to_Preventive_Maintenance', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:14')" >
                                                     {{vm.vari[0].MONTHLY}}
                                                 </label>
                                             </div>
@@ -123,7 +123,7 @@
                                                 <div id="appliesToPmAnnual" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                                     ng-model="vm.commoncalibrationdomain.query.appliesToPmAnnual">
                                                 </div>
-                                                <label ng-focus="vm.helpModaListener(vm.vari[0].ANNUAL, 'Criteria_Applies_to_Preventive_Maintenance', vm)" >
+                                                <label ng-focus="vm.helpModalListener(vm.vari[0].ANNUAL, 'Criteria_Applies_to_Preventive_Maintenance', '16e96477d5d582d5d5f77c0f8ad9f67ee87124f3fed3cdac2cf9d26e13a1db37:15')" >
                                                     {{vm.vari[0].ANNUAL}}
                                                 </label>
                                             </div>

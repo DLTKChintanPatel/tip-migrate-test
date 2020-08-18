@@ -78,7 +78,7 @@
                         <label>{{vm.vari[0].SHOW_PART_COST}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.showPartCostValue"
-                        ng-focus="vm.helpModaListener(vm.vari[0].SHOW_PART_COST, 'Show_Part_Cost', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_PART_COST, 'Show_Part_Cost', 'e609d5958b6382081572a7d62b316df9fa595cb25ee09a5bd84206eb6665befc:0')" ></div>
                     </div>
                 </div>
             </fieldset>
@@ -95,7 +95,7 @@
                     <div class="col-sm-9 text-left">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.showAuthorValue"
-                        ng-focus="vm.helpModaListener(vm.vari[0].SHOW_AUTHOR_APP, 'Show_Author', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_AUTHOR_APP, 'Show_Author', 'e609d5958b6382081572a7d62b316df9fa595cb25ee09a5bd84206eb6665befc:1')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -105,7 +105,7 @@
                     <div class="col-sm-9 text-left">
                         <input type="text" maxlength="40" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.author"
                         ng-change="vm.dataModified()" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].AUTHOR, 'Author', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].AUTHOR, 'Author', 'e609d5958b6382081572a7d62b316df9fa595cb25ee09a5bd84206eb6665befc:2')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -115,7 +115,7 @@
                     <div class="col-sm-9 text-left">
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.showAuthTileValue"
-                        ng-focus="vm.helpModaListener(vm.vari[0].SHOW_TITLE, 'Show_Title', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_TITLE, 'Show_Title', 'e609d5958b6382081572a7d62b316df9fa595cb25ee09a5bd84206eb6665befc:3')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -125,7 +125,7 @@
                     <div class="col-sm-9 text-left">
                         <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.currentSelectedRecord.authTitle" ng-change="vm.dataModified()"
                         ng-disabled="vm.domain.isScreenReadOnly" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].TITLE, 'Title', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Title', 'e609d5958b6382081572a7d62b316df9fa595cb25ee09a5bd84206eb6665befc:4')" >
                     </div>
                 </div>
             </fieldset>
@@ -140,7 +140,7 @@
                         <label>{{vm.vari[0].SHOW_CLOSING}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.showCloseMtsnValue"
-                        ng-focus="vm.helpModaListener(vm.vari[0].SHOW_CLOSING, 'Show_Closing', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSING, 'Show_Closing', 'e609d5958b6382081572a7d62b316df9fa595cb25ee09a5bd84206eb6665befc:5')" ></div>
                     </div>
                     <div class="col-sm-9">
                         <div id="closeMemoContainer" dx-html-editor="vm.getEditorConfigForClose()"></div>
@@ -161,7 +161,7 @@
                         <label>{{vm.vari[0].SHOW_FOOTER}}</label>
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
                         ng-model="vm.domain.currentSelectedRecord.addPageFooterValue"
-                        ng-focus="vm.helpModaListener(vm.vari[0].SHOW_FOOTER, 'Show_Footer', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_FOOTER, 'Show_Footer', 'e609d5958b6382081572a7d62b316df9fa595cb25ee09a5bd84206eb6665befc:6')" ></div>
                     </div>
                     <div class="col-sm-9">
                         <div id="pageFooterMemoContainer" dx-html-editor="vm.getEditorConfigForFooter()"></div>

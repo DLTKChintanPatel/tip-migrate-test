@@ -8,109 +8,109 @@
                 </div>
                 <div class="col-sm-7">
                     <label>
-                        <input type="checkbox" ng-hide="vm.poLineService.currentPoActiveStatus" ng-disabled="!vm.poLineService.userCanEdit" id="activeStatusValue" ng-change="vm.needUpdate('activeStatusToggle')" ng-model="vm.poLineService.activeStatusToggle" ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE_STATUS, 'Active_Status', vm)">
+                        <input type="checkbox" ng-hide="vm.poLineService.currentPoActiveStatus" ng-disabled="!vm.poLineService.userCanEdit" id="activeStatusValue" ng-change="vm.needUpdate('activeStatusToggle')" ng-model="vm.poLineService.activeStatusToggle" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE_STATUS, 'Active_Status', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:0')">
                     </label>
                 </div>
                 <div class="col-sm-5" style="min-width:178px">
                     <label for="poNumber" style="float:right" >{{vm.vari[0].PO_NUMBER}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="poNumber" ng-model="vm.poLineService.currentPOLine.poNumber" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PO_NUMBER, 'PO_Number', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="poNumber" ng-model="vm.poLineService.currentPOLine.poNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:1')">
                 </div>
                 <div class="col-sm-5">
                     <label for="poLine" style="float:right" >{{vm.vari[0].PO_LINE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="poLine" ng-model="vm.poLineService.currentPOLine.poLine" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="poLine" ng-model="vm.poLineService.currentPOLine.poLine" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:2')">
                 </div>
                 <div class="col-sm-5">
                     <label for="releaseNumber" style="float:right" >{{vm.vari[0].RELEASE_NUMBER}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="releaseNumber" ng-model="vm.poLineService.currentPOLine.releaseNumber" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].RELEASE_NUMBER, 'Release_Number', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="releaseNumber" ng-model="vm.poLineService.currentPOLine.releaseNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RELEASE_NUMBER, 'Release_Number', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:3')">
                 </div>
                 <div class="col-sm-5">
                     <label for="supplier" style="float:right" >{{vm.vari[0].SUPPLIER}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="supplier" ng-model="vm.poLineService.currentPOLine.supplier" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER, 'Supplier', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="supplier" ng-model="vm.poLineService.currentPOLine.supplier" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:4')">
                 </div>
                 <div class="col-sm-5">
                     <label for="supplierName" style="float:right" >{{vm.vari[0].SUPPLIER_NAME}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="supplierName" ng-model="vm.poLineService.currentPOLine.supplierName" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER_NAME, 'Supplier_Name', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="supplierName" ng-model="vm.poLineService.currentPOLine.supplierName" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_NAME, 'Supplier_Name', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:5')">
                 </div>
                 <div class="col-sm-5">
                     <label for="siteCode" style="float:right" >{{vm.vari[0].SITE_CODE}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="siteCode" ng-model="vm.poLineService.currentPOLine.siteCode" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SITE_CODE, 'Site_Code', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="siteCode" ng-model="vm.poLineService.currentPOLine.siteCode" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:6')">
                 </div>
                 <div class="col-sm-5">
                     <label for="partNumber" style="float:right" >{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="partNumber" ng-model="vm.poLineService.currentPOLine.partNumber" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="partNumber" ng-model="vm.poLineService.currentPOLine.partNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:7')">
                 </div>
                 <div class="col-sm-5">
                     <label for="partDescription" style="float:right" >{{vm.vari[0].PART_DESCRIPTION}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="partDescription" ng-model="vm.poLineService.currentPOLine.partDescription" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_DESCRIPTION, 'Description', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="partDescription" ng-model="vm.poLineService.currentPOLine.partDescription" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_DESCRIPTION, 'Description', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:8')">
                 </div>
                 <div class="col-sm-5">
                     <label for="partRevision" style="float:right" >{{vm.vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="partRevision" maxlength = "20" ng-model="vm.poLineService.currentPOLine.partRevision" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_REVISION, 'Part_Revision', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="partRevision" maxlength = "20" ng-model="vm.poLineService.currentPOLine.partRevision" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:9')">
                 </div>
                 <div class="col-sm-5">
                     <label for="altPartNumber" style="float:right" >{{vm.vari[0].ALT_PART_NUMBER}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="altPartNumber" ng-model="vm.poLineService.currentPOLine.altPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ALT_PART_NUMBER, 'Alternate_Part_Number', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="altPartNumber" ng-model="vm.poLineService.currentPOLine.altPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ALT_PART_NUMBER, 'Alternate_Part_Number', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:10')">
                 </div>
                 <div class="col-sm-5">
                     <label for="mfgPartNumber" style="float:right" >{{vm.vari[0].MFG_PART_NUMBER}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="mfgPartNumber" ng-model="vm.poLineService.currentPOLine.mfgPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].MFG_PART_NUMBER, 'Mfg_Part_Number', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="mfgPartNumber" ng-model="vm.poLineService.currentPOLine.mfgPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MFG_PART_NUMBER, 'Mfg_Part_Number', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:11')">
                 </div>
                 <div class="col-sm-5">
                     <label for="supplierPartNumber" style="float:right" >{{vm.vari[0].SUPPLIER_PART_NUMBER}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="supplierPartNumber" ng-model="vm.poLineService.currentPOLine.supplierPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER_PART_NUMBER, 'Supplier_Part_Number', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="supplierPartNumber" ng-model="vm.poLineService.currentPOLine.supplierPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_PART_NUMBER, 'Supplier_Part_Number', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:12')">
                 </div>
                 <div class="col-sm-5">
                     <label for="partFamily" style="float:right" >{{vm.vari[0].PART_FAMILY}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="partFamily" ng-model="vm.poLineService.currentPOLine.partFamily" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_FAMILY, 'Part_Family', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="partFamily" ng-model="vm.poLineService.currentPOLine.partFamily" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Part_Family', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:13')">
                 </div>
                 <div class="col-sm-5">
                     <label for="partCriticalityCode" style="float:right" >{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="partCriticalityCode" ng-model="vm.poLineService.currentPOLine.partCriticalityCode" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="partCriticalityCode" ng-model="vm.poLineService.currentPOLine.partCriticalityCode" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:14')">
                 </div>
                 <div class="col-sm-5">
                     <label for="commodityCode" style="float:right" >{{vm.vari[0].COMMODITY_CODE}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="commodityCode" ng-model="vm.poLineService.currentPOLine.commodityCode" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="commodityCode" ng-model="vm.poLineService.currentPOLine.commodityCode" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:15')">
                 </div>
                 <div class="col-sm-5">
                     <label for="partGroup" style="float:right" >{{vm.vari[0].PART_GROUP}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="partGroup" ng-model="vm.poLineService.currentPOLine.partGroup" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_GROUP, 'Part_Group', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="partGroup" ng-model="vm.poLineService.currentPOLine.partGroup" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:16')">
                 </div>
             </div>
             <div class="col-sm-6" id='LINE_DETAILS_COL2' style="min-width:495px">
                 <div class="col-sm-12">
-                    <label for="poHeaderNotes" ng-focus="vm.helpModaListener(vm.vari[0].PURCHASE_ORDER_HEADER_NOTES, 'Notes', vm)" >&nbsp;&nbsp;&nbsp;&nbsp;{{vm.vari[0].PURCHASE_ORDER_HEADER_NOTES}}</label>
+                    <label for="poHeaderNotes" ng-focus="vm.helpModalListener(vm.vari[0].PURCHASE_ORDER_HEADER_NOTES, 'Notes', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:17')" >&nbsp;&nbsp;&nbsp;&nbsp;{{vm.vari[0].PURCHASE_ORDER_HEADER_NOTES}}</label>
                 </div>
                 <div class="col-sm-12">
                         <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" ng-repeat="element in vm.purchaseOrderLineNotes">
@@ -128,17 +128,17 @@
                 </div>
                 <div class="col-sm-7">
                     <div ng-show="vm.poLineService.userCanEdit">
-                        <select ng-disabled="!vm.poLineService.currentPoActiveStatus" class="form-control input-sm" id="routeCode" ng-change="vm.needUpdate('newRouteCode')" ng-model="vm.poLineService.newRouteCode" ng-options="x for x in vm.poLineService.routeCodeList" ng-focus="vm.helpModaListener(vm.vari[0].ROUTE_CODE, 'Route_Code', vm)"></select>
+                        <select ng-disabled="!vm.poLineService.currentPoActiveStatus" class="form-control input-sm" id="routeCode" ng-change="vm.needUpdate('newRouteCode')" ng-model="vm.poLineService.newRouteCode" ng-options="x for x in vm.poLineService.routeCodeList" ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:18')"></select>
                     </div>
                     <div ng-show="!vm.poLineService.userCanEdit">
-                        <input type="text" ng-disabled="!vm.poLineService.currentPoActiveStatus" readonly class="form-control input-sm" id="routeCodeUserCannotEdit" ng-model="vm.poLineService.newRouteCode" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ROUTE_CODE, 'Route_Code', vm)">
+                        <input type="text" ng-disabled="!vm.poLineService.currentPoActiveStatus" readonly class="form-control input-sm" id="routeCodeUserCannotEdit" ng-model="vm.poLineService.newRouteCode" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:19')">
                     </div>
                 </div>
                 <div class="col-sm-5">
                     <label for="planningStatus" style="float:right" >{{vm.vari[0].PLANNING_STATUS}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" ng-disabled ="!vm.poLineService.userCanEdit || !vm.poLineService.currentPoActiveStatus" class="form-control input-sm" ng-change="vm.needUpdate('newPlanningStatus')" id="planningStatus" ng-model="vm.poLineService.newPlanningStatus" name="planningStatus" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PLANNING_STATUS, 'Planning_Status', vm)">
+                    <input type="text" ng-disabled ="!vm.poLineService.userCanEdit || !vm.poLineService.currentPoActiveStatus" class="form-control input-sm" ng-change="vm.needUpdate('newPlanningStatus')" id="planningStatus" ng-model="vm.poLineService.newPlanningStatus" name="planningStatus" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PLANNING_STATUS, 'Planning_Status', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:20')">
                 </div>
                 <div class="col-sm-5">
                     <label for="inspectionRequired" style="float:right" >{{vm.vari[0].INSPECTION_REQUIRED}}</label>
@@ -150,7 +150,7 @@
                             ng-disabled="!vm.poLineService.userCanEdit || !vm.poLineService.currentPoActiveStatus || vm.poLineService.riSetupData.poInspRequiredValidate=='P' || vm.poLineService.riSetupData.lockInspectionRequired=='T' " 
                             ng-change="vm.needUpdate('newInspRequired')" 
                             ng-click="vm.inspReqClick()" 
-                            ng-model="vm.poLineService.newInspRequired" ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION_REQUIRED, 'Inspection_Required', vm)"
+                            ng-model="vm.poLineService.newInspRequired" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_REQUIRED, 'Inspection_Required', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:21')"
                          >
                     </label>
                 </div>
@@ -158,31 +158,31 @@
                     <label for="transactionStatus" style="float:right" >{{vm.vari[0].TRANSACTION_STATUS}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="transactionStatus" ng-model="vm.poLineService.currentPOLine.transactionStatus" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].TRANSACTION_STATUS, 'Baan_Transaction_Status', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="transactionStatus" ng-model="vm.poLineService.currentPOLine.transactionStatus" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRANSACTION_STATUS, 'Baan_Transaction_Status', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:22')">
                 </div>
                 <div class="col-sm-5">
                     <label for="dateProcessed" style="float:right" >{{vm.vari[0].DATE_PROCESSED}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="dateProcessed" ng-model="vm.poLineService.currentPOLine.dateProcessed" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DATE_PROCESSED, 'Date_Processed', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="dateProcessed" ng-model="vm.poLineService.currentPOLine.dateProcessed" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_PROCESSED, 'Date_Processed', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:23')">
                 </div>
                 <div class="col-sm-5">
                     <label for="contractHeader" style="float:right" >{{vm.vari[0].CONTRACT_HEADER}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="contractHeader" ng-model="vm.poLineService.currentPOLine.contractHeader" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CONTRACT_HEADER, 'Contract_Header', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="contractHeader" ng-model="vm.poLineService.currentPOLine.contractHeader" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT_HEADER, 'Contract_Header', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:24')">
                 </div>
                 <div class="col-sm-5">
                     <label for="contractLineItem" style="float:right" >{{vm.vari[0].CONTRACT_LINE_ITEM}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="contractLineItem" ng-model="vm.poLineService.currentPOLine.contractLineItem" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CONTRACT_LINE_ITEM, 'Contract_Line_Number', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="contractLineItem" ng-model="vm.poLineService.currentPOLine.contractLineItem" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT_LINE_ITEM, 'Contract_Line_Number', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:25')">
                 </div>
                 <div class="col-sm-5">
                     <label for="purchaseType" style="float:right" >{{vm.vari[0].PURCHASE_TYPE}}</label>
                 </div>
                 <div class="col-sm-7">
-                    <input type="text" readonly class="form-control input-sm" id="purchaseType" ng-model="vm.poLineService.currentPOLine.purchaseType" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PURCHASE_TYPE, 'Purchase_Type', vm)">
+                    <input type="text" readonly class="form-control input-sm" id="purchaseType" ng-model="vm.poLineService.currentPOLine.purchaseType" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PURCHASE_TYPE, 'Purchase_Type', 'b5654bbb5332b2d70cc7aa07c528a8db17142b91e6ccbad213ba12af084692d5:26')">
                 </div>
             </div>
             <div class="col-sm-12">

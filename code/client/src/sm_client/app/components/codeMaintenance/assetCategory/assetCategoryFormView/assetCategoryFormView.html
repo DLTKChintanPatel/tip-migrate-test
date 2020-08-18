@@ -5,7 +5,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
                 <input type="text" maxlength="5" id="category" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
                 class="form-control" ng-model="vm.record.category" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="category" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].CATEGORY_CODE, 'Category_Code', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].CATEGORY_CODE, 'Category_Code', '089c67d3e2fd6d0e108fabd58a2333fb45fa629337fec25c7f6745a22753ac95:0')" >
             </div>
         </div>
     </div>
@@ -16,7 +16,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="40" class="form-control" ng-model="vm.record.categoryDesc" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I'"
                     ng-change="vm.domain.recordIsEdited()" id="categoryDesc" autocomplete="off"  name="categoryDesc"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '089c67d3e2fd6d0e108fabd58a2333fb45fa629337fec25c7f6745a22753ac95:1')" />
                 </div>
             </div>
         </div>
@@ -25,7 +25,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '089c67d3e2fd6d0e108fabd58a2333fb45fa629337fec25c7f6745a22753ac95:2')" >
                 </div>
             </div>
         </div>    
@@ -34,14 +34,14 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '089c67d3e2fd6d0e108fabd58a2333fb45fa629337fec25c7f6745a22753ac95:3')" >
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                     <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '089c67d3e2fd6d0e108fabd58a2333fb45fa629337fec25c7f6745a22753ac95:4')" >
                 </div>
             </div>
         </div>   

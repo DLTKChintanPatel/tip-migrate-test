@@ -6,26 +6,26 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RISK_ASSESSMENT_LEVEL}}">{{vm.vari[0].RISK_ASSESSMENT_LEVEL}}<span class="red-color">*</span></label>
                 <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly || !vm.isNew" ng-model="vm.segmentRecord.riskAssessmentLevel"
                     maxlength="20" capitalize="true" ng-change="vm.dataModified();" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].RISK_ASSESSMENT_LEVEL, 'Risk_Assessment_Code', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].RISK_ASSESSMENT_LEVEL, 'Risk_Assessment_Code', '593e75c2617fbe81df30d32e1f4497832ec997570c683a88fc14507a71aba48b:0')" >
             </div>
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.riskAssessmentDescription" maxlength="60"
-                    ng-change="vm.dataModified();" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
+                    ng-change="vm.dataModified();" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '593e75c2617fbe81df30d32e1f4497832ec997570c683a88fc14507a71aba48b:1')" >
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
                     <input type="text" validate-number oninput="this.value=this.value.slice(0,10)" min="0" max="9999999999" class="form-control" ng-readonly="vm.screenIsViewOnly"
                     ng-model="vm.segmentRecord.displayOrder" ng-change="vm.dataModified();"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', '593e75c2617fbe81df30d32e1f4497832ec997570c683a88fc14507a71aba48b:2')" >
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" ng-model="vm.segmentRecord.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '593e75c2617fbe81df30d32e1f4497832ec997570c683a88fc14507a71aba48b:3')" >
                 </div>
             </div>
             <div class="row">
@@ -33,7 +33,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.segmentRecord.revisedBy" readonly name="none"
-                        ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '593e75c2617fbe81df30d32e1f4497832ec997570c683a88fc14507a71aba48b:4')" />
                     </div>
                 </div>
             </div>
@@ -42,7 +42,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.segmentRecord.dateRevised" readonly name="none"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '593e75c2617fbe81df30d32e1f4497832ec997570c683a88fc14507a71aba48b:5')" />
                     </div>
                 </div>
             </div>

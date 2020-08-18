@@ -5,7 +5,7 @@
                 <label>{{vm.vari[0].COUNTRY_CODE}}</label>
                 <input type="text" maxlength="3" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.record.gcountryCodePk" class="form-control input-sm"
                 ng-model="vm.record.countryCode" ng-change="vm.valueChanged()" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].COUNTRY_CODE, 'Country', vm)"/>
+                ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_CODE, 'Country', 'd4f447dd1903c6a3e80ae1ec63f1766bbdb95442918f928f2122ffc8dbafacc7:0')"/>
             </div>
         </div>
     </div>
@@ -14,7 +14,7 @@
             <div class="equal-margin">
                 <label>{{vm.vari[0].COUNTRY_NAME}}</label>
                 <input type="text" maxlength="20" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'" class="form-control input-sm" ng-model="vm.record.countryName"
-                ng-change="vm.valueChanged()" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].COUNTRY_NAME, 'Description', vm)" />
+                ng-change="vm.valueChanged()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_NAME, 'Description', 'd4f447dd1903c6a3e80ae1ec63f1766bbdb95442918f928f2122ffc8dbafacc7:1')" />
             </div>
         </div>
     </div>
@@ -23,7 +23,7 @@
             <div class="equal-margin">
                 <label>{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" class="form-control input-sm" ng-model="vm.record.whoModified" ng-change="vm.valueChanged()" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" />
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'd4f447dd1903c6a3e80ae1ec63f1766bbdb95442918f928f2122ffc8dbafacc7:2')" />
             </div>
         </div>
     </div>
@@ -32,7 +32,7 @@
             <div class="equal-margin">
                 <label>{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control input-sm" ng-model="vm.record.dateModifiedValue" ng-change="vm.valueChanged()" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" />
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'd4f447dd1903c6a3e80ae1ec63f1766bbdb95442918f928f2122ffc8dbafacc7:3')" />
             </div>
         </div>
     </div>

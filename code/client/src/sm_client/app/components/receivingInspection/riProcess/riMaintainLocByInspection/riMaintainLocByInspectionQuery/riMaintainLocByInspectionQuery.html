@@ -6,7 +6,7 @@
                     <label>{{vm.vari[0].RECEIVER_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" ng-model="vm.domain.query.receiverNum" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'e67eca2192eab1743c44208165653393d890612eebe14dcae3ae861dc3e20ed4:0')" >
                         <span ng-click="vm.openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -18,7 +18,7 @@
                     <label>{{vm.vari[0].PART_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.domain.query.partNumber" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'e67eca2192eab1743c44208165653393d890612eebe14dcae3ae861dc3e20ed4:1')" >
                         <span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -36,12 +36,12 @@
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
                                 <input type="date" class="form-control" ng-model="vm.domain.query.dateRecFrom"
-                                ng-focus="vm.helpModaListener(vm.vari[0].FROM, 'Date_Received', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Received', 'e67eca2192eab1743c44208165653393d890612eebe14dcae3ae861dc3e20ed4:2')" >
                             </div>
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
                                 <input type="date" class="form-control" ng-model="vm.domain.query.dateRecTo"
-                                ng-focus="vm.helpModaListener(vm.vari[0].TO, 'Date_Received', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Received', 'e67eca2192eab1743c44208165653393d890612eebe14dcae3ae861dc3e20ed4:3')" >
                             </div>
                         </div>
                     </fieldset>
@@ -53,7 +53,7 @@
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" list="supplierMRUList" ng-model="vm.domain.query.supplier" ng-change="vm.updateSiteCode()"
                             capitalize="true" name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER, 'Supplier', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'e67eca2192eab1743c44208165653393d890612eebe14dcae3ae861dc3e20ed4:4')" >
                         <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -67,7 +67,7 @@
                 <div class="col-md-2">
                     <label>{{vm.vari[0].SITE_CODE}}</label>
                     <select ng-model="vm.domain.query.siteCode" style="width: 100px;" class="form-control" ng-options="x for x in vm.siteCodes"
-                    ng-focus="vm.helpModaListener(vm.vari[0].SITE_CODE, 'Site_Code', vm)"></select>
+                    ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', 'e67eca2192eab1743c44208165653393d890612eebe14dcae3ae861dc3e20ed4:5')"></select>
                 </div>
             </div>
             <div class="row">
@@ -75,7 +75,7 @@
                     <label>{{vm.vari[0].PO_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" list="poNumberMRUList" ng-model="vm.domain.query.poNumber" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].PO_NUMBER, 'PO_Number', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'e67eca2192eab1743c44208165653393d890612eebe14dcae3ae861dc3e20ed4:6')" >
                         <span ng-click="vm.openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -90,7 +90,7 @@
                     <label>{{vm.vari[0].LOCATION_CODE}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" list="locationMRUList" ng-model="vm.domain.query.location" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].LOCATION_CODE, 'Location_Code', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', 'e67eca2192eab1743c44208165653393d890612eebe14dcae3ae861dc3e20ed4:7')" >
                         <span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -105,7 +105,7 @@
                     <label>{{vm.vari[0].WAREHOUSE}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" list="warehouseMRUList" ng-model="vm.domain.query.warehouse" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].WAREHOUSE, 'Warehouse', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].WAREHOUSE, 'Warehouse', 'e67eca2192eab1743c44208165653393d890612eebe14dcae3ae861dc3e20ed4:8')" >
                         <span ng-click="vm.openWarehouseFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -120,7 +120,7 @@
                     <label>{{vm.vari[0].FACTORY_CODE}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" list="factoryMRUList" ng-model="vm.domain.query.factoryCode" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', 'e67eca2192eab1743c44208165653393d890612eebe14dcae3ae861dc3e20ed4:9')" >
                         <span ng-click="vm.openFactoryFindForm()" ng-hide="vm.readOnly" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>

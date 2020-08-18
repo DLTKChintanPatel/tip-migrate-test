@@ -4,59 +4,59 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
                 <input type="text" class="form-control" maxlength="15" ng-model="vm.specificInstructionQuery.operationCode" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '29b2ffcdf5303cad5a455338726707a1b388917d59aed0ce51759718b7e0336f:0')" >
                 <span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].STEP_ORDER}}">{{vm.vari[0].STEP_ORDER}}</label>
                 <input type="text" validate-number step="1" min="0" max="999999999" class="form-control" ng-model="vm.specificInstructionQuery.stepOrder"
-                ng-focus="vm.helpModaListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', vm)">
+                ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '29b2ffcdf5303cad5a455338726707a1b388917d59aed0ce51759718b7e0336f:1')">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}">{{vm.vari[0].SUB_STEP_ORDER}}</label>
                 <input type="text" validate-number step="1" min="0" max="999999999" class="form-control" ng-model="vm.specificInstructionQuery.subStepOrder"
-                ng-focus="vm.helpModaListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '29b2ffcdf5303cad5a455338726707a1b388917d59aed0ce51759718b7e0336f:2')" >
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ROUTE_CODE}}">{{vm.vari[0].ROUTE_CODE}}</label>
                 <input type="text" capitalize="true" maxlength="32" class="form-control" ng-model="vm.specificInstructionQuery.routeCode" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].ROUTE_CODE, 'Route_Code', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', '29b2ffcdf5303cad5a455338726707a1b388917d59aed0ce51759718b7e0336f:3')" >
                 <span ng-click="vm.openRouteCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
                 <input type="text" validate-number max="999999999" min="0" class="form-control" ng-model="vm.specificInstructionQuery.planNumber"
-                ng-focus="vm.helpModaListener(vm.vari[0].PLAN_NUMBER, 'PLAN_NUMBER', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].PLAN_NUMBER, 'PLAN_NUMBER', '29b2ffcdf5303cad5a455338726707a1b388917d59aed0ce51759718b7e0336f:4')" >
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                 <input type="text" maxlength="50" class="form-control" ng-model="vm.specificInstructionQuery.partNumber" capitalize="true"  name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" />
+                ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '29b2ffcdf5303cad5a455338726707a1b388917d59aed0ce51759718b7e0336f:5')" />
                 <span ng-click="vm.openPartNumber()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
                 <input type="text" maxlength="20" class="form-control" ng-model="vm.specificInstructionQuery.partRevision" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].PART_REVISION, 'Part_Revision', vm)">
+                ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '29b2ffcdf5303cad5a455338726707a1b388917d59aed0ce51759718b7e0336f:6')">
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                 <input type="text" class="form-control" maxlength="50" ng-model="vm.specificInstructionQuery.workOrder" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].WORK_ORDER, 'Work_Order', vm)" />
+                ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '29b2ffcdf5303cad5a455338726707a1b388917d59aed0ce51759718b7e0336f:7')" />
                 <span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}">{{vm.vari[0].ROUTING_NUMBER}}</label>
                 <input type="text" validate-number max="999999999" min="0" class="form-control" ng-model="vm.specificInstructionQuery.routeNumber"
-                ng-focus="vm.helpModaListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', vm)" />
+                ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', '29b2ffcdf5303cad5a455338726707a1b388917d59aed0ce51759718b7e0336f:8')" />
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.specificInstructionQuery.activeRecords"
-                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '29b2ffcdf5303cad5a455338726707a1b388917d59aed0ce51759718b7e0336f:9')" ></div>
                 <label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>

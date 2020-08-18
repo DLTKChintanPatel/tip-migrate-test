@@ -6,12 +6,12 @@
             </div> 
             <div class="col-md-4 co-md-6">
                 <input type="text" class="form-control uppercase" ng-model="vm.processCode" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener('Process Code', 'Process_Code', vm)" >    
+                ng-focus="vm.helpModalListener('Process Code', 'Process_Code', '89c619c5762f9f6b2201f57269307353d090a9900e26df54aab2751cbf8ef10e:0')" >    
             </div> 
             <div class="col-md-offset-3 col-md-3 co-md-4">
                 <span ng-if="vm.showChildBUCheckBox()">
                     <input type="checkbox" ng-model="vm.usingChildren"
-                    ng-focus="vm.helpModaListener(vm.vari[0].INCLUDE_CHILD_BU, 'Include_Child_BU', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_CHILD_BU, 'Include_Child_BU', '89c619c5762f9f6b2201f57269307353d090a9900e26df54aab2751cbf8ef10e:1')" >
                     <label>{{vm.vari[0].INCLUDE_CHILD_BU}}</label>
                 </span>
                 <button class="btn btn-default" ng-click="vm.clearFields()">{{ vm.vari[0].CLEAR }}</button>   
@@ -24,7 +24,7 @@
             </div> 
             <div class="col-md-4 co-md-8">
                 <input type="text" class="form-control uppercase" ng-model="vm.description" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener('Description', 'Description', vm)">    
+                ng-focus="vm.helpModalListener('Description', 'Description', '89c619c5762f9f6b2201f57269307353d090a9900e26df54aab2751cbf8ef10e:2')">    
             </div>   
         </div> 
     </div>

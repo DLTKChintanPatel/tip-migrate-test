@@ -100,7 +100,7 @@
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIND_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
                             <input type="text" class="form-control" ng-blur="vm.verifyLogin()" ng-model="vm.physAcctObj.loginId" name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].LOGIN_ID, 'Login_ID', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', 'a6aab124ea8c49ebdfae202cf953178b425d66443bb0dcc93ee85d4ffbbd8427:0')" >
                             <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;margin-top: -4px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
@@ -120,7 +120,7 @@
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
                             <input type="text" class="form-control" ng-disabled="vm.physAcctObj.clearLocation" ng-model="vm.physAcctObj.locationCode" capitalize="true" name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].LOCATION_CODE, 'Location_Code', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', 'a6aab124ea8c49ebdfae202cf953178b425d66443bb0dcc93ee85d4ffbbd8427:1')" >
                             <span ng-click="vm.openLocationForm()" style="pointer-events: auto;cursor:pointer;margin-top: -4px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
@@ -140,7 +140,7 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_COMMENTS}}</label>
                         <textarea id="paComments" ng-disabled="vm.physAcctObj.clearComments" name="paComments" maxlength="255" class="form-control form-control-static ng-pristine ng-valid ng-touched ng-valid-maxlength"
-                            ng-model="vm.physAcctObj.paComments" ng-focus="vm.helpModaListener(vm.vari[0].PHYSICAL_ACCOUNTABILITY_COMMENTS, 'Physical_Accountability_GB', vm)" ></textarea>
+                            ng-model="vm.physAcctObj.paComments" ng-focus="vm.helpModalListener(vm.vari[0].PHYSICAL_ACCOUNTABILITY_COMMENTS, 'Physical_Accountability_GB', 'a6aab124ea8c49ebdfae202cf953178b425d66443bb0dcc93ee85d4ffbbd8427:2')" ></textarea>
                     </div>
                 </div>
             </div>

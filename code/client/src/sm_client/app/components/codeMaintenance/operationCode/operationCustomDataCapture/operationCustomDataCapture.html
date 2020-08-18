@@ -11,12 +11,12 @@
                     <div class="col-sm-7">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                         <input type="text" class="form-control" ng-model="vm.dateModified" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >    
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '4470eaad03bc29026e34fbb529fab530a13b39e6f337cb9b78e12d1b6709ac42:0')" >    
                     </div>
                     <div class="col-sm-5">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                         <input type="text" class="form-control" ng-model="vm.whoModified" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)">    
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '4470eaad03bc29026e34fbb529fab530a13b39e6f337cb9b78e12d1b6709ac42:1')">    
                     </div>
                 </div>
             </div>
@@ -27,7 +27,7 @@
                     <div class="col-sm-6">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}">{{vm.vari[0].REVISION}}</label>
                         <input type="text" validate-number class="form-control" ng-model="vm.customRecordRev" readonly
-                        ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)" >    
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '4470eaad03bc29026e34fbb529fab530a13b39e6f337cb9b78e12d1b6709ac42:2')" >    
                     </div>
                     <!--<div class="col-md-6" style="padding-top: 20px">
                         <button class="btn btn-md btn-primary" ng-disabled="true" ng-click="vm.saveUiConfig()">{{ vm.vari[0].AUDIT_TRAIL}}</button>

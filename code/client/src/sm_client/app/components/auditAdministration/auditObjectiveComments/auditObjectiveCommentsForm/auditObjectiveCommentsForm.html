@@ -8,7 +8,7 @@
                     <input type="text" maxlength="30" class="form-control"
                         ng-disabled="vm.domain.readOnly || vm.domain.notCurBU"
                         ng-model="vm.domain.currentAOCRecord.shortDesc" ng-change="vm.domain.markChanged(false);" autocomplete="off"  name="none"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'b1bdcb4796d7c572501ff3ad5fe46e6ca45ac8c49eb365c15cc29962d2202b32:0')" >
                 </div>
             </div>
         </div>
@@ -19,12 +19,12 @@
                         ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                     <input type="text" maxlength="40" class="form-control" readonly
                         ng-model="vm.domain.currentAOCRecord.whoModified" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'b1bdcb4796d7c572501ff3ad5fe46e6ca45ac8c49eb365c15cc29962d2202b32:1')" >
                     <label class="wrap-lablel"
                         ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                     <input type="datetime" class="form-control" readonly
                         ng-model="vm.domain.currentAOCRecord.dateModified"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'b1bdcb4796d7c572501ff3ad5fe46e6ca45ac8c49eb365c15cc29962d2202b32:2')" >
                 </div>
             </div>
         </div>
@@ -35,7 +35,7 @@
                         ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" maxlength="40" class="form-control" readonly
                         ng-model="vm.domain.currentAOCRecord.businessUnit" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'b1bdcb4796d7c572501ff3ad5fe46e6ca45ac8c49eb365c15cc29962d2202b32:3')" >
                 </div>
             </div>
         </div>

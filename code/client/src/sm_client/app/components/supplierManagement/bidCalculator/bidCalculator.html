@@ -28,15 +28,15 @@
         </div>
         <div class="col-sm-12">
             <div class="col-sm-3">
-                <input type="text" class="form-control input-sm" id="partnumber" placeholder="" ng-model="vm.partNumber" ng-disabled="vm.isBidCalcViewOnly" ng-blur="vm.findPart()" capitalize="true" name="partnumber" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)">
+                <input type="text" class="form-control input-sm" id="partnumber" placeholder="" ng-model="vm.partNumber" ng-disabled="vm.isBidCalcViewOnly" ng-blur="vm.findPart()" capitalize="true" name="partnumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'bee9b38a1b02769295bcb263bd8eb7fb6783bdb74e5f7e4d7cd5202fc138ec1f:0')">
                 <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                     ng-click="vm.loadPartNumber()"><i class="fa fa-ellipsis-v" /></span>
             </div>
             <div class="col-sm-4">
-                <input type="text" style="width:100%" class="form-control input-sm" id="pndescription" placeholder="" readonly ng-model="vm.partNumberDescription" name="pndescription" name="pndescription" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)">
+                <input type="text" style="width:100%" class="form-control input-sm" id="pndescription" placeholder="" readonly ng-model="vm.partNumberDescription" name="pndescription" name="pndescription" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'bee9b38a1b02769295bcb263bd8eb7fb6783bdb74e5f7e4d7cd5202fc138ec1f:1')">
             </div>
             <div class="col-sm-3">
-                <input type="text" size="25" class="form-control input-sm" id="commoditycode" placeholder="" readonly ng-model="vm.commodityCode" name="commoditycode" name="commoditycode" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', vm)">
+                <input type="text" size="25" class="form-control input-sm" id="commoditycode" placeholder="" readonly ng-model="vm.commodityCode" name="commoditycode" name="commoditycode" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', 'bee9b38a1b02769295bcb263bd8eb7fb6783bdb74e5f7e4d7cd5202fc138ec1f:2')">
             </div>
             <div class="col-sm-2">
                 <button type="button" class="btn-sm btn-primary" ng-click="vm.clearGrid()" ng-disabled="vm.isBidCalcViewOnly">{{vm.vari[0].CLEAR_GRID}}</button>

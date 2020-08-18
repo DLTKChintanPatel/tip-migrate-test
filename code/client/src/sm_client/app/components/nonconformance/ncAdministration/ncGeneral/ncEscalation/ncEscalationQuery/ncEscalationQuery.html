@@ -9,11 +9,11 @@
                     <div class="col-xs-2 col-sm-3 col-lg-2 col-md-2">
                         <select class="form-control" ng-model="vm.queryData.ncType" ng-options="option.typeCode as option.typeCode for option in vm.ncTypeList"
                             ng-change="vm.NcTypeModified(vm.queryData.ncType)"
-                            ng-focus="vm.helpModaListener(vm.vari[0].NC_TYPE, 'NC_Type', vm)" ></select>
+                            ng-focus="vm.helpModalListener(vm.vari[0].NC_TYPE, 'NC_Type', '594ac1dea8dd0d3321c04bd2dd150f67e6e5898941294d4d8406d5b98391e7b3:0')" ></select>
                     </div>
                     <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
                         <input type="text" class="form-control" ng-model="vm.queryData.typeDesc" readonly  name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].NC_TYPE, 'NC_Type', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].NC_TYPE, 'NC_Type', '594ac1dea8dd0d3321c04bd2dd150f67e6e5898941294d4d8406d5b98391e7b3:1')" />
                     </div>
                 </div>
             </div>
@@ -21,7 +21,7 @@
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NCNUMBER}}">{{vm.vari[0].NCNUMBER}}</label>
                     <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.ncnumber" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].NCNUMBER, 'NC_Number', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].NCNUMBER, 'NC_Number', '594ac1dea8dd0d3321c04bd2dd150f67e6e5898941294d4d8406d5b98391e7b3:2')" >
                     <span ng-click="vm.openNcNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -32,7 +32,7 @@
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}">{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>
                     <input type="date" class="form-control" ng-model="vm.queryData.nextEscDate"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '594ac1dea8dd0d3321c04bd2dd150f67e6e5898941294d4d8406d5b98391e7b3:3')" >
                 </div><br />
             </div><br/>
             <div class="row">
@@ -40,7 +40,7 @@
                     <label for="multipleSelect">{{vm.vari[0].STATUS_SELECTED}}</label><br/>
                     <button type="button" class="btn-sm btn-default" style="margin-left:15%" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn}}</button>
                     <select multiple name="multipleSelect" id="multipleSelect" ng-model="vm.queryData.selectedStatus"
-                    ng-focus="vm.helpModaListener(vm.vari[0].STATUS_SELECTED, 'Status_Selection', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].STATUS_SELECTED, 'Status_Selection', '594ac1dea8dd0d3321c04bd2dd150f67e6e5898941294d4d8406d5b98391e7b3:4')" >
                         <option value="NEW">{{vm.vari[0].NC_STATUS_NEW}}</option>
                         <option value="SPR">{{vm.vari[0].NC_STATUS_SPR}}</option>
                         <option value="WCA">{{vm.vari[0].NC_STATUS_WCA}}</option>

@@ -6,7 +6,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].CA_CATEGORY_CODE}}</label>
                 <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly && !vm.isNew" ng-model="vm.segmentRecord.caCategory"
                     maxlength="5" capitalize="true" ng-change="vm.dataModified();" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].CA_CATEGORY_CODE, 'Category_Code', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].CA_CATEGORY_CODE, 'Category_Code', '123f43ab346dc52b72b2478bd37f19ca10acc196a12122de2021326b3f75f52c:0')" >
             </div>
 
 
@@ -14,14 +14,14 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-model="vm.segmentRecord.caCategoryDesc" ng-readonly="vm.screenIsViewOnly" maxlength="40"
                     ng-change="vm.dataModified();" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '123f43ab346dc52b72b2478bd37f19ca10acc196a12122de2021326b3f75f52c:1')" >
             </div>
             <div class="equal-margin form-group"></div>
             <div class="row">
                 <div class="col-md-6 col-sm-6">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" ng-model="vm.segmentRecord.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '123f43ab346dc52b72b2478bd37f19ca10acc196a12122de2021326b3f75f52c:2')" >
                 </div>
             </div>
             <div class="row">
@@ -29,7 +29,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.segmentRecord.revisedBy" readonly name="none"
-                        ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '123f43ab346dc52b72b2478bd37f19ca10acc196a12122de2021326b3f75f52c:3')" />
                     </div>
                 </div>
             </div>
@@ -38,7 +38,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.segmentRecord.dateRevised" readonly name="none"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '123f43ab346dc52b72b2478bd37f19ca10acc196a12122de2021326b3f75f52c:4')" />
                     </div>
                 </div>
             </div>

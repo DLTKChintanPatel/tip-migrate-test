@@ -5,14 +5,14 @@
         </div>
         <div class="col-sm-2">
             <input type="text" class="form-control" ng-model="vm.currentSelectedRecord.configName" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModaListener(vm.vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', vm)" >
+            ng-focus="vm.helpModalListener(vm.vari[0].LETTER_SETUP_TYPE, 'Letter_Setup_Type', 'f10130866b56b1a21ec57f66c58aa78b88815e6a7320c1eec8c6519331ddae52:0')" >
         </div>
         <div class="col-sm-2 text-right">
             <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
         </div>
         <div class="col-sm-2">
             <input type="text" class="form-control" ng-model="vm.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
-            ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" >
+            ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'f10130866b56b1a21ec57f66c58aa78b88815e6a7320c1eec8c6519331ddae52:1')" >
         </div>
         <div class="col-sm-4">
             <div class="pull-right">
@@ -36,7 +36,7 @@
                     </div>
                     <div class="col-sm-6">
                         <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.addressLine1"
-                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ADDRESS_LINE_1, 'Address', vm)" >
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ADDRESS_LINE_1, 'Address', 'f10130866b56b1a21ec57f66c58aa78b88815e6a7320c1eec8c6519331ddae52:2')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -45,7 +45,7 @@
                     </div>
                     <div class="col-sm-6">
                         <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.addressLine2"
-                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ADDRESS_LINE_2, 'Address', vm)" >
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ADDRESS_LINE_2, 'Address', 'f10130866b56b1a21ec57f66c58aa78b88815e6a7320c1eec8c6519331ddae52:3')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -54,7 +54,7 @@
                     </div>
                     <div class="col-sm-6">
                         <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.addressLine3"
-                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ADDRESS_LINE_3, 'Address', vm)" >
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ADDRESS_LINE_3, 'Address', 'f10130866b56b1a21ec57f66c58aa78b88815e6a7320c1eec8c6519331ddae52:4')" >
                     </div>
                 </div>
             </fieldset>
@@ -70,21 +70,21 @@
                     </div>
                     <div class="col-sm-2">
                         <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.attention"
-                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ATTENTION_LINE, 'Attention_Line', vm)" >
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ATTENTION_LINE, 'Attention_Line', 'f10130866b56b1a21ec57f66c58aa78b88815e6a7320c1eec8c6519331ddae52:5')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].SUBJECT_LINE}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" maxlength="76" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.subjectLine"
-                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUBJECT_LINE, 'Subject_Line', vm)" >
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUBJECT_LINE, 'Subject_Line', 'f10130866b56b1a21ec57f66c58aa78b88815e6a7320c1eec8c6519331ddae52:6')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].SALUTATION}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.salutation"
-                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SALUTATION, 'Salutation', vm)" >
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SALUTATION, 'Salutation', 'f10130866b56b1a21ec57f66c58aa78b88815e6a7320c1eec8c6519331ddae52:7')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -105,7 +105,7 @@
                     </div>
                     <div class="col-sm-2">
                         <input type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength="30" autocomplete="off" ng-model="vm.currentSelectedRecord.compClose"
-                        ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].SHOW_COMPLIMENTARY_CLOSE, 'Show_Complimentary_Close', vm)" />
+                        ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_COMPLIMENTARY_CLOSE, 'Show_Complimentary_Close', 'f10130866b56b1a21ec57f66c58aa78b88815e6a7320c1eec8c6519331ddae52:8')" />
                         <datalist id="complimentaryClose">
                             <option value="Sincerely">Sincerely</option>
                             <option value="Respectfully">Respectfully</option>
@@ -117,14 +117,14 @@
                     </div>
                     <div class="col-sm-2">
                         <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.author"
-                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].AUTHOR, 'Author', vm)" >
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].AUTHOR, 'Author', 'f10130866b56b1a21ec57f66c58aa78b88815e6a7320c1eec8c6519331ddae52:9')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].AUTHORS_TITLE}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" maxlength="60" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.currentSelectedRecord.authTitle"
-                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].AUTHORS_TITLE, 'Authors_Title', vm)" >
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].AUTHORS_TITLE, 'Authors_Title', 'f10130866b56b1a21ec57f66c58aa78b88815e6a7320c1eec8c6519331ddae52:10')" >
                         
                     </div>
                 </div>

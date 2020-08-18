@@ -9,13 +9,13 @@
                             class="form-control" style="height:150px" ng-change="vm.valueChanged()" ng-disabled="vm.fieldReadOnly"></textarea> -->
                         <label ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen pull-right"></label>
                         <div id="lotResultContainer" dx-html-editor="vm.getEditorConfigForLotRes()"
-                        ng-focus="vm.helpModaListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '95f1be84b6db1218f0c05405767a007e81323329c47edb5f2604d37b3bdd5d18:0')" ></div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12" style="height:24px;">
                         <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)"
-                        ng-focus="vm.helpModaListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '95f1be84b6db1218f0c05405767a007e81323329c47edb5f2604d37b3bdd5d18:1')" >
                         </attachmentbar>
                     </div>
                 </div>
@@ -102,7 +102,7 @@
                             </div>
                             <div class="col-sm-3">
                                 <input type="checkbox" ng-model="vm.riFirstArticle.faiComplete" ng-true-value="'T'"
-                                    ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].FAI_COMPLETE, 'FAI_COMPLETE', vm)"/>
+                                    ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].FAI_COMPLETE, 'FAI_COMPLETE', '95f1be84b6db1218f0c05405767a007e81323329c47edb5f2604d37b3bdd5d18:2')"/>
                             </div>
                         </div>
                         <br />
@@ -112,7 +112,7 @@
                             </div>
                             <div class="col-sm-8">
                                 <select ng-model="vm.riFirstArticle.partType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiPartTypes"
-                                ng-focus="vm.helpModaListener(vm.vari[0].PART_TYPE, 'Part_Type', vm)"></select>
+                                ng-focus="vm.helpModalListener(vm.vari[0].PART_TYPE, 'Part_Type', '95f1be84b6db1218f0c05405767a007e81323329c47edb5f2604d37b3bdd5d18:3')"></select>
                             </div>
                         </div>
                         <br />
@@ -122,7 +122,7 @@
                             </div>
                             <div id="faiType" class="col-sm-8">
                                 <select ng-model="vm.riFirstArticle.faiType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiFaiTypes"
-                                ng-focus="vm.helpModaListener(vm.vari[0].FAI_TYPE, 'FAI_Type', vm)" ></select>
+                                ng-focus="vm.helpModalListener(vm.vari[0].FAI_TYPE, 'FAI_Type', '95f1be84b6db1218f0c05405767a007e81323329c47edb5f2604d37b3bdd5d18:4')" ></select>
                             </div>
                         </div>
                         <br />
@@ -132,7 +132,7 @@
                             </div>
                             <div class="col-sm-8">
                                 <input type="text" class="form-control" ng-model="vm.riFirstArticle.vnumber" maxlength="30" name="none" autocomplete="off"
-                                ng-focus="vm.helpModaListener(vm.vari[0].FAI_SUPPLIER, 'FAI_SUPPLIER', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].FAI_SUPPLIER, 'FAI_SUPPLIER', '95f1be84b6db1218f0c05405767a007e81323329c47edb5f2604d37b3bdd5d18:5')" >
                             </div>
                         </div>
                         <br />
@@ -142,7 +142,7 @@
                             </div>
                             <div class="col-sm-8">
                                 <select ng-model="vm.riFirstArticle.siteCode" class="form-control" ng-options="temp for temp in vm.siteCodeList"
-                                ng-focus="vm.helpModaListener(vm.vari[0].SITE_CODE, 'Site_Code', vm)" ></select>
+                                ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '95f1be84b6db1218f0c05405767a007e81323329c47edb5f2604d37b3bdd5d18:6')" ></select>
                             </div>
                         </div>
                         <br />
@@ -152,7 +152,7 @@
                             </div>
                             <div class="col-sm-8">
                                 <input type="text" class="form-control" ng-model="vm.riFirstArticle.poNumber" maxlength="20" name="none" autocomplete="off"
-                                ng-focus="vm.helpModaListener(vm.vari[0].PO_NUMBER, 'PO_Number', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', '95f1be84b6db1218f0c05405767a007e81323329c47edb5f2604d37b3bdd5d18:7')" >
                             </div>
                         </div>
                         <br />
@@ -162,7 +162,7 @@
                             </div>
                             <div class="col-sm-8">
                                 <input type="text" validate-number class="form-control" ng-model="vm.riFirstArticle.poLine" maxlength="20"
-                                ng-focus="vm.helpModaListener(vm.vari[0].SPO_LINE_NUMBERPRss, 'PO_Line_Number', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].SPO_LINE_NUMBERPRss, 'PO_Line_Number', '95f1be84b6db1218f0c05405767a007e81323329c47edb5f2604d37b3bdd5d18:8')" >
                             </div>
                         </div>
                         <br />
@@ -173,7 +173,7 @@
                             <div class="col-sm-8">
                                 <input id="faiPartialReason" type="text" class="form-control" ng-model="vm.riFirstArticle.reason"
                                     maxlength="30" name="faiPartialReason" autocomplete="off"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].FAI_PARTIAL_REASON, 'Reason_for_Partial_FAI', vm)" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].FAI_PARTIAL_REASON, 'Reason_for_Partial_FAI', '95f1be84b6db1218f0c05405767a007e81323329c47edb5f2604d37b3bdd5d18:9')" >
                             </div>
                         </div>
                         <br/>
@@ -183,13 +183,13 @@
                                     <label>{{ vm.vari[0].SCOPE_FAI }}</label>
                                     <!-- <textarea id="" name="" ng-model="vm.scopeMemoText" class="form-control" style="height:100px"></textarea> -->
                                     <div id="scopeMemoTextContainer" dx-html-editor="vm.getEditorConfigForScopeFai()"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].SCOPE_FAI, 'SCOPE_FAI', vm)"></div>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SCOPE_FAI, 'SCOPE_FAI', '95f1be84b6db1218f0c05405767a007e81323329c47edb5f2604d37b3bdd5d18:10')"></div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12" style="height:24px;">
                                     <attachmentbar class="dropdown" settings="vm.faiScopeSettings" save-parent="vm.faiScopeAttachSaveEvent(attachmentGrp)"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].SCOPE_FAI, 'SCOPE_FAI', vm)">
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SCOPE_FAI, 'SCOPE_FAI', '95f1be84b6db1218f0c05405767a007e81323329c47edb5f2604d37b3bdd5d18:11')">
                                     </attachmentbar>
                                 </div>
                             </div>
@@ -376,17 +376,17 @@
                     <div class="equal-margins">
                         <label>{{vm.vari[0].LOT}}</label>
                         <input type="text" validate-number class="form-control" ng-disabled="true" ng-model="vm.domain.riIdentRec.riRecord.lotQty"
-                        ng-focus="vm.helpModaListener(vm.vari[0].LOT, 'Lot_Quantity', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOT, 'Lot_Quantity', '95f1be84b6db1218f0c05405767a007e81323329c47edb5f2604d37b3bdd5d18:12')" >
                     </div>
                     <div class="equal-margins">
                         <label>{{vm.vari[0].INSPECTED}}</label>
                         <input type="text" validate-number class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyInsp"
-                        ng-focus="vm.helpModaListener(vm.vari[0].INSPECTED, 'Quantity_Inspected', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].INSPECTED, 'Quantity_Inspected', '95f1be84b6db1218f0c05405767a007e81323329c47edb5f2604d37b3bdd5d18:13')" >
                     </div>
                     <div class="equal-margins">
                         <label>{{vm.vari[0].NCR}}</label>
                         <input type="text" validate-number class="form-control" min="0" step="1" ng-model="vm.failedCriteriaQtyMrb"
-                        ng-focus="vm.helpModaListener(vm.vari[0].NCR, 'Quantity_NCR', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].NCR, 'Quantity_NCR', '95f1be84b6db1218f0c05405767a007e81323329c47edb5f2604d37b3bdd5d18:14')" >
                     </div>
                 </div>
                 <div style="clear: both;"></div>

@@ -6,12 +6,12 @@
             </div> 
             <div class="col-md-4 co-md-6">
                 <input type="text" class="form-control" ng-model="vm.partGroup" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].PART_GROUP, 'Part_Group', vm)" >    
+                ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group', '09397f37e1b38d6bfca660012c16f6543407424fcf9a54b4f27d6c043a24f4e1:0')" >    
             </div> 
             <div class="col-md-offset-3 col-md-3 co-md-4">
                 <span ng-if="vm.showChildBUCheckBox()">
                     <input type="checkbox" ng-model="vm.usingChildren"
-                    ng-focus="vm.helpModaListener(vm.vari[0].INCLUDE_CHILD_BU, 'Include_Child_BU', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_CHILD_BU, 'Include_Child_BU', '09397f37e1b38d6bfca660012c16f6543407424fcf9a54b4f27d6c043a24f4e1:1')" >
                     <label>{{vm.vari[0].INCLUDE_CHILD_BU}}</label>
                 </span>
                 <button class="btn btn-default" ng-click="vm.clearFields()">{{ vm.vari[0].CLEAR }}</button>   
@@ -24,7 +24,7 @@
             </div> 
             <div class="col-md-4 co-md-8">
                 <input type="text" class="form-control" ng-model="vm.partGroupDesc" autocomplete="off"  name="none"
-                ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />     
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '09397f37e1b38d6bfca660012c16f6543407424fcf9a54b4f27d6c043a24f4e1:2')" />     
             </div>   
         </div> 
     </div>

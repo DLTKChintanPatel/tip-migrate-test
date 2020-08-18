@@ -32,7 +32,7 @@
                     <input ng-change="vm.valueChanged()" class="form-control" type="date"
                         id="calDueDatebyEmployee" ng-model="vm.currentSelectedRecord.calDueDate"
                         ng-disabled="true"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:0')" />
                 </div>
             </div>
         </fieldset>
@@ -55,7 +55,7 @@
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" id="locationCode" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.locationCode" ng-change="" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].LOCATION_CODE, 'Location_Code', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:1')" >
                         <span ng-click="vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -67,7 +67,7 @@
                     </div>
                     <div class="col-sm-6 has-feedback">
                         <input type="text" id="factoryCode" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.factoryCode" ng-change="" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:2')" >
                         <span ng-click="vm.openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -79,7 +79,7 @@
                     </div>
                     <div class="col-sm-6 has-feedback">
                         <input type="text" id="workCenter" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workCenter" ng-change="" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].WORK_CENTER, 'Work_Order', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Order', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:3')" >
                         <span ng-click="vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -91,7 +91,7 @@
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" id="project" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.project" ng-change="" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].PROJECT, 'Project_Number', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:4')" >
                         <span ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -104,7 +104,7 @@
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" id="contract" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.contract" ng-change="" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].CONTRACT, 'Contract', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:5')" >
                         <span ng-click="vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -119,7 +119,7 @@
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" id="workOrder" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].WORK_ORDER, 'Work_Order', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:6')" >
                         <span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -133,7 +133,7 @@
                     <div class="col-sm-6 has-feedback">
                         <input type="date" id="dateTaken" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateTakenForUI" ng-change=""
                         ng-disabled="vm.domain.gtSetup.allowModDtTaken == 'F'"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_TAKEN, 'Date_Taken', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_TAKEN, 'Date_Taken', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:7')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -143,7 +143,7 @@
                     </div>
                     <div class="col-sm-6 has-feedback">
                         <input type="date" id="dateOfExpectedReturnForUI" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateOfExpectedReturnForUI" ng-change=""
-                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:8')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -152,7 +152,7 @@
                     </div>
                     <div class="col-sm-6 has-feedback">
                         <input type="text" id="programCode" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.programCode" ng-change="" name="none"
-                        autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', vm)" >
+                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:9')" >
                         <span ng-click="vm.openProgramFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>

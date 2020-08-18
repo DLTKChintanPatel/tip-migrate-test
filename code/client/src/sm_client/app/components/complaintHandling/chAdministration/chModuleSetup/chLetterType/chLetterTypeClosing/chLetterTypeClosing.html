@@ -11,8 +11,8 @@
                     <label>{{vm.vari[0].COMPLIMENTARY_CLOSE}}</label>
                     <input type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength='60' autocomplete="off"
                     ng-model="vm.domain.modifiedRecord.complimentaryClose" ng-disabled="vm.isFieldReadOnly()" ng-change="vm.valueChanged()"
-                    ng-focus="vm.helpModaListener(vm.vari[0].COMPLIMENTARY_CLOSE, 'Complimentary_Close', vm)" />
-                    <datalist id="complimentaryClose" ng-focus="vm.helpModaListener(vm.vari[0].COMPLIMENTARY_CLOSE, 'Complimentary_Close', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].COMPLIMENTARY_CLOSE, 'Complimentary_Close', 'e43614f63c19cbacaed0e23455f4eb2394ee47dcefe7fdd13a1f0f51d22253ff:0')" />
+                    <datalist id="complimentaryClose" ng-focus="vm.helpModalListener(vm.vari[0].COMPLIMENTARY_CLOSE, 'Complimentary_Close', 'e43614f63c19cbacaed0e23455f4eb2394ee47dcefe7fdd13a1f0f51d22253ff:1')" >
                         <option value="Sincerely">Sincerely</option>
                         <option value="Respectfully">Respectfully</option>
                         <option value="Regards">Regards</option>
@@ -30,7 +30,7 @@
                     <label>{{vm.vari[0].AUTHOR}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.author" ng-disabled='vm.isFieldReadOnly()'
                         ng-change="vm.valueChanged()" maxlength='40'  name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].AUTHOR, 'Author', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].AUTHOR, 'Author', 'e43614f63c19cbacaed0e23455f4eb2394ee47dcefe7fdd13a1f0f51d22253ff:2')" />
                 </div>
             </div>
         </div>
@@ -44,7 +44,7 @@
                     <label>{{vm.vari[0].AUTHORS_TITLE}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.authorTitle" ng-disabled='vm.isFieldReadOnly()'
                         ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].AUTHORS_TITLE, 'Authors_Title', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].AUTHORS_TITLE, 'Authors_Title', 'e43614f63c19cbacaed0e23455f4eb2394ee47dcefe7fdd13a1f0f51d22253ff:3')" />
                 </div>
             </div>
         </div>

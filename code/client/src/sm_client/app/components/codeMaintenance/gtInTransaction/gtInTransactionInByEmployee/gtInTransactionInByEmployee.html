@@ -6,7 +6,7 @@
                         <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REQUESING_EMPLOYEE }}">{{vm.vari[0].REQUESTING_EMPLOYEE }}</label>
                                 <input type="text" class="form-control  has-feedback" ng-model="vm.record.alternateGtLocationContact" ng-disabled="vm.domain.screenIsViewOnly"
-                                name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee_Login_ID', vm)">
+                                name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee_Login_ID', '5990f6ba23871e516363cdd0bc52f35a898e003d3b396fd1efce563883ac314d:0')">
                                     <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -35,7 +35,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT}}">{{vm.vari[0].WORK_SHIFT }}</label>
                                 <input type="text" class="form-control  has-feedback" ng-disabled="vm.TransEmp" ng-model="vm.record.alternateGtLocationContact"
                                         ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"
-                                        ng-focus="vm.helpModaListener(vm.vari[0].WORK_SHIFT, 'Work_Shift', vm)" >
+                                        ng-focus="vm.helpModalListener(vm.vari[0].WORK_SHIFT, 'Work_Shift', '5990f6ba23871e516363cdd0bc52f35a898e003d3b396fd1efce563883ac314d:1')" >
                                       
                         </div>
                 </div>
@@ -56,7 +56,7 @@
                     <div class='col-xs-6'>
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                             <input type="text" class="form-control  has-feedback" ng-model="vm.record.toolNum" ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"
-                                ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)">
+                                ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '5990f6ba23871e516363cdd0bc52f35a898e003d3b396fd1efce563883ac314d:2')">
                             <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -96,7 +96,7 @@
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
                                 <input type="date" maxlength="20" class="form-control" ng-model="vm.record.calDueDate" id="calDueDate"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', vm)" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '5990f6ba23871e516363cdd0bc52f35a898e003d3b396fd1efce563883ac314d:3')" >
                             </div>
                         </div> 
         </div>
@@ -107,7 +107,7 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TYPE}}">{{vm.vari[0].STOCK_ROOM_LOCATION }}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.record.inStockRoom" ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '5990f6ba23871e516363cdd0bc52f35a898e003d3b396fd1efce563883ac314d:4')" >
                         <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                         class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -134,7 +134,7 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS }}">{{vm.vari[0].TOOL_STATUS }}</label>
                 <select class="form-control" ng-model="vm.record.toolNumStatus" ng-change="vm.domain.recordIsEdited()" ng-options="item for item in vm.validationTypes"
-                    ng-focus="vm.helpModaListener(vm.vari[0].TOOL_STATUS, 'Tool_Status', vm)">
+                    ng-focus="vm.helpModalListener(vm.vari[0].TOOL_STATUS, 'Tool_Status', '5990f6ba23871e516363cdd0bc52f35a898e003d3b396fd1efce563883ac314d:5')">
                 <option value="{{item}}">{{item}}</option>
             </select>
             
@@ -162,7 +162,7 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS }}">{{vm.vari[0].PRIORITY }}</label>
                 <select class="form-control" ng-model="vm.record.priority" ng-change="vm.domain.recordIsEdited()" ng-options="item for item in vm.validationTypes"
-                    ng-focus="vm.helpModaListener(vm.vari[0].PRIORITY, 'Priority', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Priority', '5990f6ba23871e516363cdd0bc52f35a898e003d3b396fd1efce563883ac314d:6')" >
                 <option value="{{item}}">{{item}}</option>
             </select>
             

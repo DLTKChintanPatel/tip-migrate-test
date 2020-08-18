@@ -47,7 +47,7 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="supplier" placeholder="" ng-model="vm.supplier" name="supplier" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER, 'Supplier', vm)">
+                                    <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="supplier" placeholder="" ng-model="vm.supplier" name="supplier" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '83f5e98f0e1cfbd406e98de8fce3ea6be8b432b56a994cf9d43aed354b4c396f:0')">
                                     <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>    
@@ -60,7 +60,7 @@
                             </div>    
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="canum" placeholder="" ng-model="vm.canumber" name="canum" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CA_NUMBER, 'CA_Number', vm)">
+                                    <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="canum" placeholder="" ng-model="vm.canumber" name="canum" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CA_NUMBER, 'CA_Number', '83f5e98f0e1cfbd406e98de8fce3ea6be8b432b56a994cf9d43aed354b4c396f:1')">
                                     <span ng-click="vm.openCaNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>   
@@ -69,11 +69,11 @@
                     <div class="col-sm-12">
                         <div class="col-sm-6">
                             <label for="" >{{vm.vari[0].REFERENCE_NUMBER}}</label>
-                            <input type="text" size="40" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="" placeholder="" ng-model="vm.refNumber" name="" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REFERENCE_NUMBER, 'Reference_Document', vm)">
+                            <input type="text" size="40" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="" placeholder="" ng-model="vm.refNumber" name="" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REFERENCE_NUMBER, 'Reference_Document', '83f5e98f0e1cfbd406e98de8fce3ea6be8b432b56a994cf9d43aed354b4c396f:2')">
                         </div>
                         <div class="col-sm-6 ">
                             <label for="" >{{vm.vari[0].DOCUMENT_TYPE}}</label>
-                            <select ng-model="vm.docTypes" class="form-control" ng-disabled="!vm.userCanEdit" id="docType" ng-options="codeId for codeId in vm.availableDocTypes" ng-focus="vm.helpModaListener(vm.vari[0].DOCUMENT_TYPE, 'Document_Type', vm)"></select>
+                            <select ng-model="vm.docTypes" class="form-control" ng-disabled="!vm.userCanEdit" id="docType" ng-options="codeId for codeId in vm.availableDocTypes" ng-focus="vm.helpModalListener(vm.vari[0].DOCUMENT_TYPE, 'Document_Type', '83f5e98f0e1cfbd406e98de8fce3ea6be8b432b56a994cf9d43aed354b4c396f:3')"></select>
                         </div>
                     </div>
                     <div class="col-sm-12">

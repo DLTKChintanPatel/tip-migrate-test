@@ -20,13 +20,13 @@
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].CA_NUMBER}}">{{vm.vari[0].CA_NUMBER}}</label>
                         <input type="text" maxlength="10" class="form-control" ng-model="vm.record.caNumber" capitalize="true"
-                            name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CA_NUMBER, 'CA_Number', vm)" >
+                            name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CA_NUMBER, 'CA_Number', '2755fb3d55730cb08edec33d3d9b3aa307bc06cec2cc032cf6d2ee057591d205:0')" >
                     </div>
                     <div class="col-md-6" style="padding-top: 10px;">
                         <br>
                         <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                         <input type="checkbox" ng-model="vm.record.showSqlQuery"
-                        ng-focus="vm.helpModaListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '2755fb3d55730cb08edec33d3d9b3aa307bc06cec2cc032cf6d2ee057591d205:1')" />
                     </div>
                 </div>
                 <div class="row">
@@ -34,7 +34,7 @@
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
                         <input type="text" maxlength="60" class="form-control" ng-model="vm.record.caLocation" capitalize="true"
-                            name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].LOCATION_CODE, 'Location_Code', vm)" >
+                            name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '2755fb3d55730cb08edec33d3d9b3aa307bc06cec2cc032cf6d2ee057591d205:2')" >
                             <span ng-click="vm.openLocationFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>

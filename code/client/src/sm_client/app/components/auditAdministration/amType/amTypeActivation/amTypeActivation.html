@@ -12,7 +12,7 @@
                             ng-model="vm.domain.currentSelectedRecord.auditTypeCode" 
                             ng-change="vm.dataChanged()"
                          name="auditType" autocomplete="off" maxlength="10"
-                         ng-focus="vm.helpModaListener(vm.vari[0].AUDIT_TYPE, 'Audit_Type', vm)" />
+                         ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TYPE, 'Audit_Type', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:0')" />
                     </div>
                     <div class="col-md-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
@@ -22,7 +22,7 @@
                             ng-change="vm.dataChanged()"
                             ng-class="{'required-field': vm.element.drawRedBorder}" autocomplete="off" maxlength="40" 
                          name="none"
-                         ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
+                         ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:1')" />
                     </div>
                     <div class="col-md-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER }}</label>
@@ -31,7 +31,7 @@
                             ng-disabled="vm.isScreenReadOnly"
                             ng-change="vm.dataChanged()"
                             ng-class="{'required-field': vm.drawRedBorder}"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_Criteria', vm)" 
+                            ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_Criteria', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:2')" 
                         />
                     </div>
                     <div class="col-md-3">
@@ -42,7 +42,7 @@
                             ng-change="vm.dataChanged()"
                             ng-class="{'required-field': vm.drawRedBorder}"
                          name="none" autocomplete="off" maxlength="8"
-                         ng-focus="vm.helpModaListener(vm.vari[0].ADMINISTRATOR, 'Administrator', vm)" />
+                         ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR, 'Administrator', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:3')" />
                     </div>
                 </div>       
             </div>
@@ -51,7 +51,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <div class="tipitem margin-betn-divs">
-                <label class="section-font-size-header" ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)" >{{ vm.vari[0].REVISION }}</label>
+                <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:4')" >{{ vm.vari[0].REVISION }}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED }}</label>
@@ -61,7 +61,7 @@
                             ng-class="{'required-field': vm.drawRedBorder}" 
                             readonly
                          name="none" autocomplete="off"
-                         ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" />                
+                         ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:5')" />                
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY }}</label>
@@ -71,7 +71,7 @@
                             ng-class="{'required-field': vm.drawRedBorder}" 
                             readonly
                          name="none" autocomplete="off"
-                         ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" />                
+                         ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:6')" />                
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION }}</label>
@@ -81,7 +81,7 @@
                             ng-class="{'required-field': vm.drawRedBorder}"
                             readonly
                          name="none" autocomplete="off"
-                         ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)" />                
+                         ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:7')" />                
                     </div>
                 </div>       
             </div>
@@ -100,7 +100,7 @@
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.showTabProcessCode"
-                                ng-focus="vm.helpModaListener(vm.vari[0].PROCESS_CODE, 'Process_Code', vm)" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Process_Code', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:8')" 
                             />
                             {{vm.vari[0].PROCESS_CODE}}
                         </label>
@@ -113,7 +113,7 @@
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.showTabCommCode"
-                                ng-focus="vm.helpModaListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', vm)" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:9')" 
                             />
                             {{vm.vari[0].COMMODITY_CODE}}
                         </label>
@@ -126,7 +126,7 @@
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.showTabPartGroup"
-                                ng-focus="vm.helpModaListener(vm.vari[0].PART_GROUP, 'Part_Group', vm)" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:10')" 
                             />
                             {{vm.vari[0].PART_GROUP}}
                         </label>
@@ -139,7 +139,7 @@
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.showTabPartNumber"
-                                ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:11')" 
                             />
                             {{vm.vari[0].PART_NUMBER}}
                         </label>
@@ -161,7 +161,7 @@
                             ng-disabled="vm.isScreenReadOnly"
                             ng-class="{'required-field': vm.drawRedBorder}"
                             min="0"
-                            ng-focus="vm.helpModaListener(vm.vari[0].AUDIT_FREQUENCY, 'Audit_Frequency', vm)"
+                            ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_FREQUENCY, 'Audit_Frequency', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:12')"
                         />                
                     </div>
                     <div class="col-sm-6">
@@ -170,7 +170,7 @@
                             ng-model="vm.domain.currentSelectedRecord.freqType"
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"
-                            ng-focus="vm.helpModaListener(vm.vari[0].FREQUENCY_TYPE, 'Frequency_Type', vm)" 
+                            ng-focus="vm.helpModalListener(vm.vari[0].FREQUENCY_TYPE, 'Frequency_Type', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:13')" 
                         >
                             <option ng-repeat="select in vm.frequencyTypeList"value="{{select}}">{{select}}</option>
                         </select>               
@@ -181,7 +181,7 @@
                             ng-model="vm.domain.currentSelectedRecord.schedDateRelTo"
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"
-                            ng-focus="vm.helpModaListener(vm.vari[0].NEXT_SCHEDULED_DATE_IS_BASED_OFF_TODAY_OR_CURRENT_DUE_DATE, 'Next_Scheduled_Date', vm)" 
+                            ng-focus="vm.helpModalListener(vm.vari[0].NEXT_SCHEDULED_DATE_IS_BASED_OFF_TODAY_OR_CURRENT_DUE_DATE, 'Next_Scheduled_Date', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:14')" 
                         >
                             <option value="T">T</option>
                             <option value="C">C</option>
@@ -195,7 +195,7 @@
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.activateScheduleComments"
-                                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVATE_SCHEDULE_COMMENTS, 'Activate_Scheduled_Comments', vm)" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_SCHEDULE_COMMENTS, 'Activate_Scheduled_Comments', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:15')" 
                             />
                             {{vm.vari[0].ACTIVATE_SCHEDULE_COMMENTS}}
                         </label>
@@ -207,7 +207,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-6">
             <div class="tipitem margin-betn-divs">
-                <label class="section-font-size-header" ng-focus="vm.helpModaListener(vm.vari[0].SCHEDULED_FIELDS, 'Scheduled_Fields_GB', vm)" >{{ vm.vari[0].SCHEDULED_FIELDS }}</label>
+                <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].SCHEDULED_FIELDS, 'Scheduled_Fields_GB', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:16')" >{{ vm.vari[0].SCHEDULED_FIELDS }}</label>
                 <p>{{ vm.vari[0].CLEAR_THE_FOLLOWING_FIELD_VALUE_WHEN_INSERTING_THE_NEXT_SCHEDULED_AUDIT }}</p>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
@@ -218,7 +218,7 @@
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.clearSupplier"
-                                ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER, 'Scheduled_Fields_GB', vm)" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Scheduled_Fields_GB', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:17')" 
                             />
                             {{vm.vari[0].SUPPLIER}}
                         </label>
@@ -231,7 +231,7 @@
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.clearProject"
-                                ng-focus="vm.helpModaListener(vm.vari[0].PROJECT, 'Scheduled_Fields_GB', vm)" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Scheduled_Fields_GB', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:18')" 
                             />
                             {{vm.vari[0].PROJECT}}
                         </label>
@@ -244,7 +244,7 @@
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.clearSiteCode"
-                                ng-focus="vm.helpModaListener(vm.vari[0].SITE_CODE, 'Scheduled_Fields_GB', vm)" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Scheduled_Fields_GB', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:19')" 
                             />
                             {{vm.vari[0].SITE_CODE}}
                         </label>
@@ -257,7 +257,7 @@
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.clearLocation"
-                                ng-focus="vm.helpModaListener(vm.vari[0].LOCATION_CODE, 'Scheduled_Fields_GB', vm)" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Scheduled_Fields_GB', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:20')" 
                             />
                             {{vm.vari[0].LOCATION_CODE}}
                         </label>
@@ -270,7 +270,7 @@
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.clearFactory"
-                                ng-focus="vm.helpModaListener(vm.vari[0].FACTORY_CODE, 'Scheduled_Fields_GB', vm)" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Scheduled_Fields_GB', '87f06eb2df1c1ee48a863b1fbdc4245eb5556d42ddfdbf5d22c52d98621ed800:21')" 
                             />
                             {{vm.vari[0].FACTORY_CODE}}
                         </label>

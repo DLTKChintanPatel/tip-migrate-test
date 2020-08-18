@@ -19,11 +19,11 @@
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.typeCode" class="form-control" ng-disabled="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION_TYPE, 'Inspection_Type', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_TYPE, 'Inspection_Type', '2161cfe7d6a605b670e2029559e5e173c910f224e44fa3354e90b95842e29703:0')" >
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.typeDesc"  ng-attr-title="{{vm.domain.selectedListRow.typeDesc}}" class="form-control" ng-disabled="true"
-                    name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION_TYPE, 'Inspection_Type', vm)" >
+                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_TYPE, 'Inspection_Type', '2161cfe7d6a605b670e2029559e5e173c910f224e44fa3354e90b95842e29703:1')" >
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <button ng-if="!vm.domain.showIpTypeHistory" class="btn btn-md btn-sm" ng-click="vm.getHistoryList()"  ng-disabled="!vm.domain.selectedListRow || !(vm.domain.selectedListRow.typeRev > 1)" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{ vm.vari[0].HISTORY}}</button>    

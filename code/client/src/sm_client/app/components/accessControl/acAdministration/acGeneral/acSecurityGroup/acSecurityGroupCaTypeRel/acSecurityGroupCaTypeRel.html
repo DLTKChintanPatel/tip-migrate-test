@@ -5,7 +5,7 @@
         </div> -->
         <div class="col-md-9 col-xs-12">
             <label>{{vm.vari[0].TYPE_ACCESS}}</label>
-            <select class="form-control input-sm" ng-disabled="vm.domain.viewOnly" ng-model="vm.domain.currentSelectedRecord.allowDenyCaType" ng-change="vm.domain.recordIsEdited()" ng-options="x for x in ['A','D']" style="width:auto; display:inline" ng-focus="vm.helpModaListener(vm.vari[0].TYPE_ACCESS, 'Project_Access_Privilege', 3)"></select>
+            <select class="form-control input-sm" ng-disabled="vm.domain.viewOnly" ng-model="vm.domain.currentSelectedRecord.allowDenyCaType" ng-change="vm.domain.recordIsEdited()" ng-options="x for x in ['A','D']" style="width:auto; display:inline" ng-focus="vm.helpModalListener(vm.vari[0].TYPE_ACCESS, 'Project_Access_Privilege', 'a82612c352154b6d75adec93f2eb5005641288878c01a1793db4ebd40c521a09:0')"></select>
             A = {{vm.vari[0].A_ACCESS_TYPE}}; &nbsp;
             D = {{vm.vari[0].D_ACCESS_TYPE}}
         </div>

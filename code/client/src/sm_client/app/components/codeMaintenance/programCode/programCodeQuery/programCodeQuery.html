@@ -3,7 +3,7 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'fdf65ac32ff1e112a054fc9fd13f93f1436ac74988e3065c3c5ed7089ddf3553:0')" ></div>
                 <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
@@ -15,7 +15,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
                 <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.programCode" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].PROGRAM_CODE, 'Program', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Program', 'fdf65ac32ff1e112a054fc9fd13f93f1436ac74988e3065c3c5ed7089ddf3553:1')" >
             </div>
         </div>
     </div>
@@ -24,7 +24,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.queryData.programDesc" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'fdf65ac32ff1e112a054fc9fd13f93f1436ac74988e3065c3c5ed7089ddf3553:2')" >
             </div>
         </div>
     </div>
@@ -37,7 +37,7 @@
                             <div class="pull-right">
                                 <label>{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
                                 <div id="appliesToFracas" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToFracas"
-                                ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_FRACAS, 'Applies_to_FRACAS', vm)" ></div>
+                                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_FRACAS, 'Applies_to_FRACAS', 'fdf65ac32ff1e112a054fc9fd13f93f1436ac74988e3065c3c5ed7089ddf3553:3')" ></div>
                             </div>
                         </div>
                     </div>
@@ -48,7 +48,7 @@
                             <div class="pull-right">
                                 <label>{{vm.vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS}}</label>
                                 <div id="useAutogenTraceInRi" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useAutogenTraceInRi"
-                                ng-focus="vm.helpModaListener(vm.vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS, 'Auto_Generated_TraceCodes', vm)" ></div> 
+                                ng-focus="vm.helpModalListener(vm.vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS, 'Auto_Generated_TraceCodes', 'fdf65ac32ff1e112a054fc9fd13f93f1436ac74988e3065c3c5ed7089ddf3553:4')" ></div> 
                             </div>
                         </div>
                     </div>
@@ -59,7 +59,7 @@
                             <div class="pull-right">
                                 <label>{{vm.vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM}}</label>
                                 <div id="useProgramMrbAppr" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.useProgramMrbAppr"
-                                ng-focus="vm.helpModaListener(vm.vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM, 'Use_Program_to_NCR', vm)" ></div>
+                                ng-focus="vm.helpModalListener(vm.vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM, 'Use_Program_to_NCR', 'fdf65ac32ff1e112a054fc9fd13f93f1436ac74988e3065c3c5ed7089ddf3553:5')" ></div>
                             </div>
                         </div>
                     </div>

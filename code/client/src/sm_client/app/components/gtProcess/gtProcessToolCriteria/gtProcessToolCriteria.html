@@ -69,13 +69,13 @@
                 <div class="row">
                     <div class="col-sm-12" id="criteriaInstructionsContainer">
                          <div id="instructionContainer" dx-html-editor="vm.getEditorConfigForIns()"
-                         ng-focus="vm.helpModaListener(vm.vari[0].INSTRUCTIONS, 'Instructions', vm)" ></div>
+                         ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '092e48ef6af2a946eea0959b74066db018ed2d8318fc0083b2f85ef3c7a13968:0')" ></div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
                         <attachmentbar  settings="vm.instructionAttachSettings"
-                        ng-focus="vm.helpModaListener(vm.vari[0].INSTRUCTIONS, 'Instructions', vm)" ></attachmentbar>
+                        ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '092e48ef6af2a946eea0959b74066db018ed2d8318fc0083b2f85ef3c7a13968:1')" ></attachmentbar>
                     </div>
                 </div>
                 <!-- Result Remarks -->
@@ -87,13 +87,13 @@
                 <div class="row">
                     <div class="col-sm-12" id="criteriaResultContainer">
                         <div id="resultContainer" dx-html-editor="vm.getEditorConfigForRes()"
-                        ng-focus="vm.helpModaListener(vm.vari[0].RESULT, 'Results', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].RESULT, 'Results', '092e48ef6af2a946eea0959b74066db018ed2d8318fc0083b2f85ef3c7a13968:2')" ></div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
                         <attachmentbar  settings="vm.resultRemarksAttachSettings" save-parent="vm.saveResultRemarksAttachments(attachmentGrp)"
-                        ng-focus="vm.helpModaListener(vm.vari[0].RESULT, 'Results', vm)" ></attachmentbar>
+                        ng-focus="vm.helpModalListener(vm.vari[0].RESULT, 'Results', '092e48ef6af2a946eea0959b74066db018ed2d8318fc0083b2f85ef3c7a13968:3')" ></attachmentbar>
                     </div>
                 </div>
             </div>
@@ -175,7 +175,7 @@
                         <div class="col-sm-12 has-feedback">
                             <label>{{vm.vari[0].COMMON_CRITERIA }}</label>
                             <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', vm)"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', '092e48ef6af2a946eea0959b74066db018ed2d8318fc0083b2f85ef3c7a13968:4')"/>
                             <span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
@@ -185,7 +185,7 @@
                         <div class="col-sm-12">
                             <label>{{vm.vari[0].DESCRIPTION}}</label>
                             <input type="text" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control" name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '092e48ef6af2a946eea0959b74066db018ed2d8318fc0083b2f85ef3c7a13968:5')" />
                         </div> 
                     </div>
                 </div>
@@ -195,7 +195,7 @@
                         <div class="col-sm-12">
                             <label>{{vm.vari[0].DESCRIPTION}}</label>
                             <input type="text" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '092e48ef6af2a946eea0959b74066db018ed2d8318fc0083b2f85ef3c7a13968:6')"/>
                         </div> 
                     </div>
                 </div>
@@ -209,13 +209,13 @@
                         <div class="col-sm-12" id="resultInstructionsContainer">
                             <textarea id="instructionsMemoEdit" ng-change="vm.changedInstText()" ng-readonly='false' ng-model="vm.instructionsEditMemo"
                             class="form-control textarea-smaller" rows="5"
-                            ng-focus="vm.helpModaListener(vm.vari[0].INSTRUCTIONS, 'Instructions', vm)" ></textarea>
+                            ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '092e48ef6af2a946eea0959b74066db018ed2d8318fc0083b2f85ef3c7a13968:7')" ></textarea>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
                             <attachmentbar  settings="vm.instructionEditAttachSettings" save-parent="vm.saveInstructionEditAttachSettings(attachmentGrp)"
-                            ng-focus="vm.helpModaListener(vm.vari[0].INSTRUCTIONS, 'Instructions', vm)"></attachmentbar>
+                            ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '092e48ef6af2a946eea0959b74066db018ed2d8318fc0083b2f85ef3c7a13968:8')"></attachmentbar>
                         </div>
                     </div>
                 </div>
@@ -247,7 +247,7 @@
                     <div class="col-sm-8">
                         <input type="text" class=" form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated "
                         capitalize="true" name="txtToolNumber" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '092e48ef6af2a946eea0959b74066db018ed2d8318fc0083b2f85ef3c7a13968:9')" >
                         <span ng-click="vm.openAssetNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>

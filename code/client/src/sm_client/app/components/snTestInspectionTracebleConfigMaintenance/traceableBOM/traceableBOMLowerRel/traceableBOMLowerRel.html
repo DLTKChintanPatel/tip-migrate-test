@@ -6,7 +6,7 @@
                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                     ng-disabled="vm.screenIsViewOnly"
                     ng-model="vm.traceableOnly"
-                    ng-click="vm.filterTraceable()" ng-focus="vm.helpModaListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', vm)"
+                    ng-click="vm.filterTraceable()" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '3f7ac7890b1fbef45edd8c21165a4a6781d39f40dfac8b001416fe1918d84c86:0')"
                 />  
             </label>
         </div>
@@ -99,7 +99,7 @@
                 <attachmentbar class="dropdown" 
                     settings="vm.commentsAttachSettings" 
                     save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)" 
-                    ng-disabled="vm.domain.isScreenReadOnly" ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', vm)">
+                    ng-disabled="vm.domain.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '3f7ac7890b1fbef45edd8c21165a4a6781d39f40dfac8b001416fe1918d84c86:1')">
                 </attachmentbar>
             </div>
         </div>

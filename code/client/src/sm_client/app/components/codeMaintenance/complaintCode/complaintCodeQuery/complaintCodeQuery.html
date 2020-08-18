@@ -3,7 +3,7 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)"></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '3d63e7b7344f80b92f2334d64839e56e123b125c5c8731cd7ddbcbfb92a80502:0')"></div>
                 <label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
@@ -15,7 +15,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPLAINT_CODE}}">{{vm.vari[0].COMPLAINT_CODE}}</label>
                 <input type="text" maxlength="6" class="form-control uppercase" ng-model="vm.domain.queryData.complaintCode" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].COMPLAINT_CODE, 'Complaint_Code', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].COMPLAINT_CODE, 'Complaint_Code', '3d63e7b7344f80b92f2334d64839e56e123b125c5c8731cd7ddbcbfb92a80502:1')" >
             </div>
         </div>
     </div>
@@ -24,7 +24,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.complaintDesc"  autocomplete="off" name="none"
-                ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)"/>
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '3d63e7b7344f80b92f2334d64839e56e123b125c5c8731cd7ddbcbfb92a80502:2')"/>
             </div>
         </div>
     </div>

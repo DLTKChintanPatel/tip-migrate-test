@@ -9,7 +9,7 @@
                     </div> -->
             <div class="pull-right">
             <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-            ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+            ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'bf0b7ac9d0395027a793dd2ec72988bb7f5ac53007a3c4c922ebffb1e5ab3876:0')" ></div>
             <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
@@ -22,7 +22,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                 <input type="text"  class="form-control" ng-model="vm.record.toolNum" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openToolNumberFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"
-                ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', 'bf0b7ac9d0395027a793dd2ec72988bb7f5ac53007a3c4c922ebffb1e5ab3876:1')" >
                 <i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -33,7 +33,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.workOrder" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"
-                ng-focus="vm.helpModaListener(vm.vari[0].WORK_ORDER, 'Work_Order', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'bf0b7ac9d0395027a793dd2ec72988bb7f5ac53007a3c4c922ebffb1e5ab3876:2')" >
                 <i class="fa fa-ellipsis-v"></i></span>
                 <!-- <select class="form-control" ng-model="vm.record.workOrder" capitalize="true"><option></option></select><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
             </div>
@@ -44,7 +44,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_STARTED}}">{{vm.vari[0].DATE_REPAIR_STARTED}}</label>
-                <input type="date" class="form-control" ng-model="vm.record.repairStartDate" ng-focus="vm.helpModaListener(vm.vari[0].DATE_REPAIR_STARTED, 'Date_Repair_Started', vm)" >
+                <input type="date" class="form-control" ng-model="vm.record.repairStartDate" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REPAIR_STARTED, 'Date_Repair_Started', 'bf0b7ac9d0395027a793dd2ec72988bb7f5ac53007a3c4c922ebffb1e5ab3876:3')" >
             </div>
         </div>
     </div>
@@ -53,7 +53,7 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_HOURS}}" >{{vm.vari[0].REPAIR_HOURS}}</label>
                 <input type="text" validate-number  maxlength="4" class="form-control" ng-model="vm.record.repairHrs" id="repairHrs"
-                ng-focus="vm.helpModaListener(vm.vari[0].REPAIR_HOURS, 'Repair_Hours', vm)">
+                ng-focus="vm.helpModalListener(vm.vari[0].REPAIR_HOURS, 'Repair_Hours', 'bf0b7ac9d0395027a793dd2ec72988bb7f5ac53007a3c4c922ebffb1e5ab3876:4')">
             </div>
         </div>
     </div>
@@ -62,7 +62,7 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_COMPLETED}}">{{vm.vari[0].DATE_REPAIR_COMPLETED}}</label>
                 <input type="date" class="form-control" ng-model="vm.record.repairEndDate"
-                ng-focus="vm.helpModaListener(vm.vari[0].DATE_REPAIR_COMPLETED, 'Date_Repair_Completed', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REPAIR_COMPLETED, 'Date_Repair_Completed', 'bf0b7ac9d0395027a793dd2ec72988bb7f5ac53007a3c4c922ebffb1e5ab3876:5')" >
             </div>
         </div>
     </div>
@@ -71,7 +71,7 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_COST}}">{{vm.vari[0].REPAIR_COST}}</label>
                 <input type="text" validate-number class="form-control" ng-model="vm.record.repairCost" id="repairCost"
-                ng-focus="vm.helpModaListener(vm.vari[0].REPAIR_COST, 'Repair_Cost', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].REPAIR_COST, 'Repair_Cost', 'bf0b7ac9d0395027a793dd2ec72988bb7f5ac53007a3c4c922ebffb1e5ab3876:6')" >
             </div>
         </div>
     </div>
@@ -80,7 +80,7 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_CODE}}">{{vm.vari[0].REPAIR_CODE}}</label>
                 <input type="text" validate-number class="form-control" ng-model="vm.record.repairCode" id="repairCode"
-                ng-focus="vm.helpModaListener(vm.vari[0].REPAIR_CODE, 'Repair_Code', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].REPAIR_CODE, 'Repair_Code', 'bf0b7ac9d0395027a793dd2ec72988bb7f5ac53007a3c4c922ebffb1e5ab3876:7')" >
             </div>
         </div>
     </div>
@@ -89,7 +89,7 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.loginid" tolowercase="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].LOGIN_ID, 'Login_ID', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', 'bf0b7ac9d0395027a793dd2ec72988bb7f5ac53007a3c4c922ebffb1e5ab3876:8')" >
                 <span ng-click="vm.openLoginIdFindForm()"style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -99,7 +99,7 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIRED_BY}}">{{vm.vari[0].REPAIRED_BY}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.repairedBy" id="toolClassDesc" name="toolClassDesc" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].REPAIRED_BY, 'Repaired_By', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].REPAIRED_BY, 'Repaired_By', 'bf0b7ac9d0395027a793dd2ec72988bb7f5ac53007a3c4c922ebffb1e5ab3876:9')" >
             </div>
         </div>
     </div>
@@ -108,7 +108,7 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
                 <input type="text" validate-number class="form-control" ng-model="vm.record.ncsn"
-                ng-focus="vm.helpModaListener(vm.vari[0].NC_NUMBER, 'NC_Number', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].NC_NUMBER, 'NC_Number', 'bf0b7ac9d0395027a793dd2ec72988bb7f5ac53007a3c4c922ebffb1e5ab3876:10')" >
             </div>
         </div>
     </div>
@@ -117,7 +117,7 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.categoryCode" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].CATEGORY_CODE, 'Category_Code', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].CATEGORY_CODE, 'Category_Code', 'bf0b7ac9d0395027a793dd2ec72988bb7f5ac53007a3c4c922ebffb1e5ab3876:11')" >
                 <span ng-click="vm.openCaCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -127,7 +127,7 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.purchaseOrder" id="poNumber" name="poNumber" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].PO_NUMBER, 'PO_Number', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'bf0b7ac9d0395027a793dd2ec72988bb7f5ac53007a3c4c922ebffb1e5ab3876:12')" >
                 <span ng-click="vm.openPoNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -137,7 +137,7 @@
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACED_BY_TOOLNUM}}">{{vm.vari[0].REPLACED_BY_TOOL_NUMBER}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.replaceByToolNum" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].REPLACED_BY_TOOL_NUMBER, 'Replaced_By_Tool_Number', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].REPLACED_BY_TOOL_NUMBER, 'Replaced_By_Tool_Number', 'bf0b7ac9d0395027a793dd2ec72988bb7f5ac53007a3c4c922ebffb1e5ab3876:13')" >
                 <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -153,7 +153,7 @@
             <div class="row equal-margin form-group-checkbox">
                 <div id="replaceActionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                     ng-model="vm.record.replaceAction"
-                    ng-focus="vm.helpModaListener(vm.vari[0].REPLACEMENT_ACTION, 'Replacement_Action', vm)" ></div>&nbsp;
+                    ng-focus="vm.helpModalListener(vm.vari[0].REPLACEMENT_ACTION, 'Replacement_Action', 'bf0b7ac9d0395027a793dd2ec72988bb7f5ac53007a3c4c922ebffb1e5ab3876:14')" ></div>&nbsp;
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPLACEMENT_ACTION}}">{{vm.vari[0].REPLACEMENT_ACTION}}</label>
             </div>
         </fieldset>

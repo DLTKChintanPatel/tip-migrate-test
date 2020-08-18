@@ -6,7 +6,7 @@
             </div>
             <div class="col-sm-6">
                 <label >
-                    <input type="checkbox" id="activeStatus"  ng-model="vm.purchaseData.activeStatus" ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE_STATUS, 'Active_Status', vm)">
+                    <input type="checkbox" id="activeStatus"  ng-model="vm.purchaseData.activeStatus" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE_STATUS, 'Active_Status', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:0')">
                     {{vm.vari[0].ACTIVE_STATUS}}
                 </label>
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].CLEAR }}" ng-click="vm.clearFields()"><div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CLEAR }}</div></button>
@@ -20,7 +20,7 @@
                         <label for="poNumberSearch" style="float:right" >{{vm.vari[0].PO_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="poNumberSearch" ng-model="vm.purchaseData.poNumberSearch" capitalize="true" name="poNumberSearch" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PO_NUMBER, 'PO_Number', vm)">
+                        <input type="text" class="form-control input-sm" id="poNumberSearch" ng-model="vm.purchaseData.poNumberSearch" capitalize="true" name="poNumberSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:1')">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -28,7 +28,7 @@
                         <label for="releaseNumSearch" style="float:right" >{{vm.vari[0].RELEASE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" validate-number step="1" class="form-control input-sm" id="releaseNumSearch" ng-model="vm.purchaseData.releaseNumSearch" ng-focus="vm.helpModaListener(vm.vari[0].RELEASE_NUMBER, 'Release_Number', vm)">
+                        <input type="text" validate-number step="1" class="form-control input-sm" id="releaseNumSearch" ng-model="vm.purchaseData.releaseNumSearch" ng-focus="vm.helpModalListener(vm.vari[0].RELEASE_NUMBER, 'Release_Number', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:2')">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -36,7 +36,7 @@
                         <label for="poLineNumSearch" style="float:right" >{{vm.vari[0].PO_LINE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" validate-number step="1" class="form-control input-sm" id="poLineNumSearch" ng-model="vm.purchaseData.poLineNumSearch" ng-focus="vm.helpModaListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', vm)">
+                        <input type="text" validate-number step="1" class="form-control input-sm" id="poLineNumSearch" ng-model="vm.purchaseData.poLineNumSearch" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:3')">
                     </div>
                 </div>
                 <!-- <div class="col-sm-12">
@@ -53,7 +53,7 @@
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="partNumSearch" ng-model="vm.purchaseData.partNumSearch" capitalize="true" name="partNumSearch" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)">
+                            <input type="text" class="form-control input-sm" id="partNumSearch" ng-model="vm.purchaseData.partNumSearch" capitalize="true" name="partNumSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:4')">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartNumberFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -65,7 +65,7 @@
                         <label for="altPartNumSearch" style="float:right" >{{vm.vari[0].ALT_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="altPartNumSearch" ng-model="vm.purchaseData.altPartNumSearch" capitalize="true" name="altPartNumSearch" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ALT_PART_NUMBER, 'Alternate_Part_Number', vm)">
+                        <input type="text" class="form-control input-sm" id="altPartNumSearch" ng-model="vm.purchaseData.altPartNumSearch" capitalize="true" name="altPartNumSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ALT_PART_NUMBER, 'Alternate_Part_Number', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:5')">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -73,7 +73,7 @@
                         <label for="mfgPartNumSearch" style="float:right" >{{vm.vari[0].MFG_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="mfgPartNumSearch" ng-model="vm.purchaseData.mfgPartNumSearch" capitalize="true" name="mfgPartNumSearch" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].MFG_PART_NUMBER, 'Mfg_Part_Number', vm)">
+                        <input type="text" class="form-control input-sm" id="mfgPartNumSearch" ng-model="vm.purchaseData.mfgPartNumSearch" capitalize="true" name="mfgPartNumSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MFG_PART_NUMBER, 'Mfg_Part_Number', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:6')">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -81,7 +81,7 @@
                         <label for="supplierPartNumSearch" style="float:right" >{{vm.vari[0].SUPPLIER_PART_NUMBER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="supplierPartNumSearch" ng-model="vm.purchaseData.supplierPartNumSearch" capitalize="true" name="supplierPartNumSearch" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER_PART_NUMBER, 'Supplier_Part_Number', vm)">
+                        <input type="text" class="form-control input-sm" id="supplierPartNumSearch" ng-model="vm.purchaseData.supplierPartNumSearch" capitalize="true" name="supplierPartNumSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_PART_NUMBER, 'Supplier_Part_Number', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:7')">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -90,7 +90,7 @@
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="supplierSearch" ng-change="vm.supplierChanged()" ng-disabled="vm.userData.restrictSupplier" ng-model="vm.purchaseData.supplierSearch" capitalize="true" name="supplierSearch" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER, 'Supplier', vm)">
+                            <input type="text" class="form-control input-sm" id="supplierSearch" ng-change="vm.supplierChanged()" ng-disabled="vm.userData.restrictSupplier" ng-model="vm.purchaseData.supplierSearch" capitalize="true" name="supplierSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:8')">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="!vm.userData.restrictSupplier && vm.openSupplierFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -102,7 +102,7 @@
                         <label for="siteCodeSearch" style="float:right" >{{vm.vari[0].SITE_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select class="form-control input-sm" ng-model="vm.purchaseData.siteCodeSearch" ng-disabled="vm.userData.restrictSupplier" ng-options="item for item in vm.siteCodeArray" id="siteCodeSearch" ng-focus="vm.helpModaListener(vm.vari[0].SITE_CODE, 'Site_Code', vm)"></select>
+                        <select class="form-control input-sm" ng-model="vm.purchaseData.siteCodeSearch" ng-disabled="vm.userData.restrictSupplier" ng-options="item for item in vm.siteCodeArray" id="siteCodeSearch" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:9')"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -111,7 +111,7 @@
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="partFamily" ng-model="vm.purchaseData.partFamily" capitalize="true" name="partFamily" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_FAMILY, 'Part_Family', vm)">
+                            <input type="text" class="form-control input-sm" id="partFamily" ng-model="vm.purchaseData.partFamily" capitalize="true" name="partFamily" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Part_Family', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:10')">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartFamilyFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -124,7 +124,7 @@
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="partCriticalityCode" ng-model="vm.purchaseData.partCriticalityCode" capitalize="true" name="partCriticalityCode" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', vm)">
+                            <input type="text" class="form-control input-sm" id="partCriticalityCode" ng-model="vm.purchaseData.partCriticalityCode" capitalize="true" name="partCriticalityCode" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:11')">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartCriticalityFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -137,7 +137,7 @@
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="commodityCode" ng-model="vm.purchaseData.commodityCode" capitalize="true" name="commodityCode" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', vm)">
+                            <input type="text" class="form-control input-sm" id="commodityCode" ng-model="vm.purchaseData.commodityCode" capitalize="true" name="commodityCode" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:12')">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openCommodityFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -152,7 +152,7 @@
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="partGroup" ng-model="vm.purchaseData.partGroup" capitalize="true" name="partGroup" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_GROUP, 'Part_Group', vm)">
+                            <input type="text" class="form-control input-sm" id="partGroup" ng-model="vm.purchaseData.partGroup" capitalize="true" name="partGroup" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:13')">
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartGroupFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -164,7 +164,7 @@
                         <label for="routeCode" style="float:right" >{{vm.vari[0].ROUTE_CODE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select class="form-control input-sm" id="routeCode" ng-model="vm.purchaseData.routeCode" ng-options="x for x in vm.queryBuildService.routeCodeList" ng-focus="vm.helpModaListener(vm.vari[0].ROUTE_CODE, 'Route_Code', vm)"></select>
+                        <select class="form-control input-sm" id="routeCode" ng-model="vm.purchaseData.routeCode" ng-options="x for x in vm.queryBuildService.routeCodeList" ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:14')"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -172,7 +172,7 @@
                         <label for="contractHeader" style="float:right" >{{vm.vari[0].CONTRACT_HEADER}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="contractHeader" ng-model="vm.purchaseData.contractHeader" capitalize="true" name="contractHeader" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CONTRACT_HEADER, 'Contract_Header', vm)">
+                        <input type="text" class="form-control input-sm" id="contractHeader" ng-model="vm.purchaseData.contractHeader" capitalize="true" name="contractHeader" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT_HEADER, 'Contract_Header', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:15')">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -180,7 +180,7 @@
                         <label for="contractLineItem" style="float:right" >{{vm.vari[0].CONTRACT_LINE_ITEM}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" validate-number step="1" class="form-control input-sm" id="contractLineItem" ng-model="vm.purchaseData.contractLineItem" ng-focus="vm.helpModaListener(vm.vari[0].CONTRACT_LINE_ITEM, 'Contract_Line_Number', vm)">
+                        <input type="text" validate-number step="1" class="form-control input-sm" id="contractLineItem" ng-model="vm.purchaseData.contractLineItem" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT_LINE_ITEM, 'Contract_Line_Number', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:16')">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -188,7 +188,7 @@
                         <label for="priorityRating" style="float:right" >{{vm.vari[0].PRIORITY_RATING}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="priorityRating" ng-model="vm.purchaseData.priorityRating" capitalize="true" name="priorityRating" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PRIORITY_RATING, 'Priority_Rating', vm)">
+                        <input type="text" class="form-control input-sm" id="priorityRating" ng-model="vm.purchaseData.priorityRating" capitalize="true" name="priorityRating" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_RATING, 'Priority_Rating', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:17')">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -196,7 +196,7 @@
                         <label for="planningStatus" style="float:right" >{{vm.vari[0].PLANNING_STATUS}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="text" class="form-control input-sm" id="planningStatus" ng-model="vm.purchaseData.planningStatus" name="planningStatus" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PLANNING_STATUS, 'Planning_Status', vm)">
+                        <input type="text" class="form-control input-sm" id="planningStatus" ng-model="vm.purchaseData.planningStatus" name="planningStatus" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PLANNING_STATUS, 'Planning_Status', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:18')">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -204,7 +204,7 @@
                         <label for="dateScheduled" style="float:right" >{{vm.vari[0].DATE_SCHEDULED}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="date" class="form-control input-sm" id="dateScheduled" ng-model="vm.purchaseData.dateScheduled" ng-focus="vm.helpModaListener(vm.vari[0].DATE_SCHEDULED, 'Date_Scheduled', vm)">
+                        <input type="date" class="form-control input-sm" id="dateScheduled" ng-model="vm.purchaseData.dateScheduled" ng-focus="vm.helpModalListener(vm.vari[0].DATE_SCHEDULED, 'Date_Scheduled', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:19')">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -212,7 +212,7 @@
                         <label ng-attr-title="vm.vari[0].PO_LINE_STATUS" class="wrap-lablel" style="float:right" >{{vm.vari[0].PO_LINE_STATUS}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select type="text" class="form-control input-sm" id="poLineStatus" ng-options="key as value for (key, value) in vm.poLineStatus" ng-model="vm.purchaseData.poLineStatus" ng-focus="vm.helpModaListener(vm.vari[0].PO_LINE_STATUS, 'PO_Line_Status', vm)"></select>
+                        <select type="text" class="form-control input-sm" id="poLineStatus" ng-options="key as value for (key, value) in vm.poLineStatus" ng-model="vm.purchaseData.poLineStatus" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_STATUS, 'PO_Line_Status', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:20')"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -220,7 +220,7 @@
                         <label for="dateOriginallyPromised" style="float:right" >{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="date" class="form-control input-sm" id="dateOriginallyPromised" ng-model="vm.purchaseData.dateOriginallyPromised" ng-focus="vm.helpModaListener(vm.vari[0].DATE_ORIGINALLY_PROMISED, 'Date_Originally_Promised', vm)">
+                        <input type="date" class="form-control input-sm" id="dateOriginallyPromised" ng-model="vm.purchaseData.dateOriginallyPromised" ng-focus="vm.helpModalListener(vm.vari[0].DATE_ORIGINALLY_PROMISED, 'Date_Originally_Promised', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:21')">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -228,7 +228,7 @@
                         <label ng-attr-title="{{vm.vari[0].PURCHASE_TYPE}}" class="wrap-lablel" style="float:right" >{{vm.vari[0].PURCHASE_TYPE}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <select type="text" class="form-control input-sm" id="purchaseType" ng-options="key as value for (key, value) in vm.purchaseType" ng-model="vm.purchaseData.purchaseType" ng-focus="vm.helpModaListener(vm.vari[0].PURCHASE_TYPE, 'Purchase_Type', vm)"></select>
+                        <select type="text" class="form-control input-sm" id="purchaseType" ng-options="key as value for (key, value) in vm.purchaseType" ng-model="vm.purchaseData.purchaseType" ng-focus="vm.helpModalListener(vm.vari[0].PURCHASE_TYPE, 'Purchase_Type', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:22')"></select>
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -236,7 +236,7 @@
                         <label for="dateProcessed" style="float:right" >{{vm.vari[0].DATE_PROCESSED}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="date" class="form-control input-sm" id="dateProcessed" ng-model="vm.purchaseData.dateProcessed" ng-focus="vm.helpModaListener(vm.vari[0].DATE_PROCESSED, 'Date_Processed', vm)">
+                        <input type="date" class="form-control input-sm" id="dateProcessed" ng-model="vm.purchaseData.dateProcessed" ng-focus="vm.helpModalListener(vm.vari[0].DATE_PROCESSED, 'Date_Processed', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:23')">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -244,7 +244,7 @@
                         <label for="dateMrpNeeded" style="float:right" >{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                     </div>
                     <div class="col-sm-7">
-                        <input type="date" class="form-control input-sm" id="dateMrpNeeded" ng-model="vm.purchaseData.dateMrpNeeded" ng-focus="vm.helpModaListener(vm.vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', vm)">
+                        <input type="date" class="form-control input-sm" id="dateMrpNeeded" ng-model="vm.purchaseData.dateMrpNeeded" ng-focus="vm.helpModalListener(vm.vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:24')">
                     </div>
                 </div>
                 <div class="col-sm-12">
@@ -264,7 +264,7 @@
                             dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" 
                             placeholder="" 
                             ng-model="vm.purchaseData.inspectionRequired"
-                            ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION_REQUIRED, 'Inspection_Required', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_REQUIRED, 'Inspection_Required', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:25')" >
                         </div>
                     </div>
                 </div>

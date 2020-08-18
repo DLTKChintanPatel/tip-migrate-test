@@ -26,7 +26,7 @@
                                 <span class="required">*</span>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="customerNumberFromCustomer"
                                 ng-model="vm.currentSelectedRecord.customerNumber" ng-disabled="vm.fieldReadOnly()" name="customerNumberFromCustomer" autocomplete="off"
-                                ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER, 'Customer', vm)" />
+                                ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '05ed87d9de4a5986c1cd74bd34dc1914d0651f9a980842d37c3711c01e9657cf:0')" />
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -41,7 +41,7 @@
                                 <span ng-show="vm.gtSetup.contractValidate == 'V'" class="required">*</span>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="owningContractFromCustomer" ng-model="vm.currentSelectedRecord.owningContract"
                                     ng-disabled="vm.fieldReadOnly() || vm.gtSetup.editContract != 'T'" name="owningContractFromCustomer" autocomplete="off"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].OWNING_CONTRACT, 'Owning_Contract', vm)" />
+                                    ng-focus="vm.helpModalListener(vm.vari[0].OWNING_CONTRACT, 'Owning_Contract', '05ed87d9de4a5986c1cd74bd34dc1914d0651f9a980842d37c3711c01e9657cf:1')" />
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -55,7 +55,7 @@
                                 <label>{{vm.vari[0].PROGRAM_CODE}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="programCodeFromCustomer"
                                 ng-model="vm.currentSelectedRecord.programCode" ng-disabled="vm.fieldReadOnly()" name="programCodeFromCustomer" autocomplete="off"
-                                ng-focus="vm.helpModaListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', vm)" />
+                                ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', '05ed87d9de4a5986c1cd74bd34dc1914d0651f9a980842d37c3711c01e9657cf:2')" />
                             </div>
                         </div>
                     </div>
@@ -65,7 +65,7 @@
                                 <label>{{vm.vari[0].RECEIVING_DOCUMENT}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="receivingDocumentFromCustomer"
                                 ng-model="vm.currentSelectedRecord.receivingDocument" ng-disabled="vm.fieldReadOnly()" name="receivingDocumentFromCustomer" autocomplete="off"
-                                ng-focus="vm.helpModaListener(vm.vari[0].RECEIVING_DOCUMENT, 'RECEIVING_DOCUMENT', vm)"/>
+                                ng-focus="vm.helpModalListener(vm.vari[0].RECEIVING_DOCUMENT, 'RECEIVING_DOCUMENT', '05ed87d9de4a5986c1cd74bd34dc1914d0651f9a980842d37c3711c01e9657cf:3')"/>
                             </div>
                         </div>
                     </div>
@@ -75,7 +75,7 @@
                                 <label>{{vm.vari[0].CONTRACT_AUTHORIZING_DOCUMENT}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="contractAuthDocFromCustomer"
                                 ng-model="vm.currentSelectedRecord.contractAuthDoc" ng-disabled="vm.fieldReadOnly()" name="contractAuthDocFromCustomer" autocomplete="off"
-                                ng-focus="vm.helpModaListener(vm.vari[0].CONTRACT_AUTHORIZING_DOCUMENT, 'CONTRACT_AUTHORIZING_DOCUMENT', vm)"/>
+                                ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT_AUTHORIZING_DOCUMENT, 'CONTRACT_AUTHORIZING_DOCUMENT', '05ed87d9de4a5986c1cd74bd34dc1914d0651f9a980842d37c3711c01e9657cf:4')"/>
                             </div>
                         </div>
                     </div>
@@ -86,7 +86,7 @@
                                 <span ng-show="vm.gtSetup.locValidate == 'V'" class="required">*</span>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="locationFromCustomer"
                                 ng-model="vm.currentSelectedRecord.location" ng-disabled="vm.fieldReadOnly()" name="locationFromCustomer" autocomplete="off"
-                                ng-focus="vm.helpModaListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', vm)" />
+                                ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '05ed87d9de4a5986c1cd74bd34dc1914d0651f9a980842d37c3711c01e9657cf:5')" />
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openStockRoomLocFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -99,7 +99,7 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="date" id="contractAuthDateFromCustomer" ng-model="vm.currentSelectedRecord.contractAuthDate"
-                                ng-disabled="vm.fieldReadOnly()" ng-focus="vm.helpModaListener(vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', vm)" />
+                                ng-disabled="vm.fieldReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', '05ed87d9de4a5986c1cd74bd34dc1914d0651f9a980842d37c3711c01e9657cf:6')" />
                             </div>
                         </div>
                     </div>
@@ -108,7 +108,7 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].DATE_CONTRACT_POSTED}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="date" id="contractPostDateFromCustomer" ng-model="vm.currentSelectedRecord.contractPostDate"
-                                ng-disabled="vm.fieldReadOnly()" ng-focus="vm.helpModaListener(vm.vari[0].DATE_CONTRACT_POSTED, 'Date_Contract_Posted', vm)"/>
+                                ng-disabled="vm.fieldReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CONTRACT_POSTED, 'Date_Contract_Posted', '05ed87d9de4a5986c1cd74bd34dc1914d0651f9a980842d37c3711c01e9657cf:7')"/>
                             </div>
                         </div>
                     </div>
@@ -117,7 +117,7 @@
                             <div class="col-sm-12 has-feedback">
                                 <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="date" id="calDueDateFromCustomer" ng-model="vm.currentSelectedRecord.calDueDate"
-                                ng-disabled="true" ng-focus="vm.helpModaListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Calibration_Due', vm)" />
+                                ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Calibration_Due', '05ed87d9de4a5986c1cd74bd34dc1914d0651f9a980842d37c3711c01e9657cf:8')" />
                             </div>
                         </div>
                     </div>

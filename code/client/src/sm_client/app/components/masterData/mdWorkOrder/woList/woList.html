@@ -33,20 +33,20 @@
                         <label class="wrap-label equal-margin" ng-attr-title="{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}">{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}</label>
                         <select id="sfeWoPriorityId" ng-model="vm.sfeWoPriority" ng-change="vm.updatePrioritySeq()"
                         ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList" class="form-control"
-                        ng-focus="vm.helpModaListener(vm.vari[0].SFE_WORK_ORDER_PRIORITY, 'Work_Order_Priority', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].SFE_WORK_ORDER_PRIORITY, 'Work_Order_Priority', '528e07854c100e6245f3977eff19b8c083da1291cefafab42600cc70f275580f:0')" >
                         </select>
                     </div>
                     <div class="col-md-4">
                         <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
                         <div dx-check-box="{value: false}" ng-model="vm.clearExisting" ng-change="vm.clearExistingValues()"
-                        ng-focus="vm.helpModaListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', '528e07854c100e6245f3977eff19b8c083da1291cefafab42600cc70f275580f:1')" ></div>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-8">
                         <label>{{vm.vari[0].PRIORITY_SEQUENCE}}</label>
                         <input type="text" validate-number ng-model="vm.prioritySequence" class="form-control" readonly
-                        ng-focus="vm.helpModaListener(vm.vari[0].PRIORITY_SEQUENCE, 'PRIORITY_SEQUENCE', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_SEQUENCE, 'PRIORITY_SEQUENCE', '528e07854c100e6245f3977eff19b8c083da1291cefafab42600cc70f275580f:2')" />
                     </div>
                 </div>
             </div>

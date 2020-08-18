@@ -8,7 +8,7 @@
                 <div class="col-sm-8">
                     <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.currentSelectedRecord.chRptType" ng-disabled="!vm.domain.newRecord"
                     ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', '2bf4e30f3697b05573f5c0b798539ab75ac89ee1998e11e71b908368364be1dd:0')" >
                 </div>
             </div>
             <div class="row equal-margin">
@@ -18,7 +18,7 @@
                 <div class="col-sm-8">
                     <input id="chRptTypeOrder" type="text" validate-number ng-disabled="vm.domain.isScreenReadOnly" class="form-control"
                     ng-model="vm.domain.currentSelectedRecord.chRptTypeOrder" ng-change="vm.dataModified()" max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;"
-                    ng-focus="vm.helpModaListener(vm.vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', '2bf4e30f3697b05573f5c0b798539ab75ac89ee1998e11e71b908368364be1dd:1')" >
                 </div>
             </div>
         </div>
@@ -29,7 +29,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.chRptIntExt" value="I"
-                            id="I" ng-focus="vm.helpModaListener(vm.vari[0].INTERNAL, 'Report_for_Internal_or_External_Use', vm)" />
+                            id="I" ng-focus="vm.helpModalListener(vm.vari[0].INTERNAL, 'Report_for_Internal_or_External_Use', '2bf4e30f3697b05573f5c0b798539ab75ac89ee1998e11e71b908368364be1dd:2')" />
                             {{vm.vari[0].INTERNAL}}
                         </label>
                     </div>
@@ -38,7 +38,7 @@
                     <div class="col-sm-12">
                         <label>
                             <input type="radio" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.chRptIntExt" value="N"
-                            id="N" ng-focus="vm.helpModaListener(vm.vari[0].EXTERNAL, 'Report_for_Internal_or_External_Use', vm)" />
+                            id="N" ng-focus="vm.helpModalListener(vm.vari[0].EXTERNAL, 'Report_for_Internal_or_External_Use', '2bf4e30f3697b05573f5c0b798539ab75ac89ee1998e11e71b908368364be1dd:3')" />
                             {{vm.vari[0].EXTERNAL}}
                         </label>
                     </div>
@@ -58,7 +58,7 @@
                         <input type="text" validate-number id="dfltLinesHeader" ng-disabled="vm.domain.isScreenReadOnly" class="form-control"
                         ng-model="vm.domain.currentSelectedRecord.dfltLinesHeader" ng-change="vm.dataModified()" max="9999999999" min="0"
                         onkeypress="if(this.value.length == 10) return false;"
-                        ng-focus="vm.helpModaListener(vm.vari[0].IN_HEADER, 'In_Header', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].IN_HEADER, 'In_Header', '2bf4e30f3697b05573f5c0b798539ab75ac89ee1998e11e71b908368364be1dd:4')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].IN_BODY}}</label>
@@ -67,7 +67,7 @@
                         <input type="text" validate-number id="dfltLinesBody" ng-disabled="vm.domain.isScreenReadOnly" class="form-control"
                         ng-model="vm.domain.currentSelectedRecord.dfltLinesBody" ng-change="vm.dataModified()" max="9999999999" min="0"
                         onkeypress="if(this.value.length == 10) return false;"
-                        ng-focus="vm.helpModaListener(vm.vari[0].IN_BODY, 'In_Body', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].IN_BODY, 'In_Body', '2bf4e30f3697b05573f5c0b798539ab75ac89ee1998e11e71b908368364be1dd:5')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label >{{vm.vari[0].IN_FOOTER}}</label>
@@ -76,7 +76,7 @@
                         <input type="text" validate-number id="dfltLinesFooter" ng-disabled="vm.domain.isScreenReadOnly" class="form-control"
                         ng-model="vm.domain.currentSelectedRecord.dfltLinesFooter" ng-change="vm.dataModified()" max="9999999999" min="0"
                         onkeypress="if(this.value.length == 10) return false;"
-                        ng-focus="vm.helpModaListener(vm.vari[0].IN_FOOTER, 'In_Footer', vm)">
+                        ng-focus="vm.helpModalListener(vm.vari[0].IN_FOOTER, 'In_Footer', '2bf4e30f3697b05573f5c0b798539ab75ac89ee1998e11e71b908368364be1dd:6')">
                     </div>
                 </div>
             </fieldset>

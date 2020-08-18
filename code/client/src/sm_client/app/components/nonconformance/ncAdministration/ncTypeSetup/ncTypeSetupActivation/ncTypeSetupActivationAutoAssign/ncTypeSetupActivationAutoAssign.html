@@ -7,7 +7,7 @@
                     <div class="col-xs-7">
                     </div>
                     <div class="col-xs-5">
-                        <label class="section-font-size-header ng-binding" ng-focus="vm.helpModaListener(vm.vari[0].ALTERNATIVE_ASSIGNMENT, 'Login_ID_Approval', vm)"  >{{vm.vari[0].ALTERNATIVE_ASSIGNMENT}}</label>
+                        <label class="section-font-size-header ng-binding" ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATIVE_ASSIGNMENT, 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:0')"  >{{vm.vari[0].ALTERNATIVE_ASSIGNMENT}}</label>
                     </div>
                 </div>
                 <div class="row">
@@ -16,30 +16,30 @@
                     </div>
                     <div class="col-xs-3">
                         <div class="equal-margin">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].ASSIGNEE, 'Login_ID_Approval', vm)" >{{vm.vari[0].ASSIGNEE}}</label>
+                            <label ng-focus="vm.helpModalListener(vm.vari[0].ASSIGNEE, 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:1')" >{{vm.vari[0].ASSIGNEE}}</label>
                         </div>
                     </div>
                     <div class="col-xs-3">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].EMAIL_LOGIN, 'Login_ID_Approval', vm)" >CC... {{vm.vari[0].EMAIL_LOGIN}}</label>
+                            <label ng-focus="vm.helpModalListener(vm.vari[0].EMAIL_LOGIN, 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:2')" >CC... {{vm.vari[0].EMAIL_LOGIN}}</label>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].AUTHOR, 'Login_ID_Approval', vm)" >{{vm.vari[0].AUTHOR}}</label>
+                            <label ng-focus="vm.helpModalListener(vm.vari[0].AUTHOR, 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:3')" >{{vm.vari[0].AUTHOR}}</label>
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].BUYER, 'Login_ID_Approval', vm)" >{{vm.vari[0].BUYER}}</label>
+                            <label ng-focus="vm.helpModalListener(vm.vari[0].BUYER, 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:4')" >{{vm.vari[0].BUYER}}</label>
                         </div>
                     </div>
                     <div class="col-xs-1">
                         <div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].PLANNER, 'Login_ID_Approval', vm)" >{{vm.vari[0].PLANNER}}</label>
+                            <label ng-focus="vm.helpModalListener(vm.vari[0].PLANNER, 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:5')" >{{vm.vari[0].PLANNER}}</label>
                         </div>
                     </div>
                     <div class="col-xs-2">
                         <div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].TASK_PLAN, 'Login_ID_Approval', vm)" >{{vm.vari[0].TASK_PLAN}}</label>
+                            <label ng-focus="vm.helpModalListener(vm.vari[0].TASK_PLAN, 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:6')" >{{vm.vari[0].TASK_PLAN}}</label>
                         </div>
                     </div>
                 </div>
@@ -54,7 +54,7 @@
                             || vm.domain.ncType.autoAssignBuyerSpr == 'T'
                             || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
                             ng-change="vm.domain.setEditedNcType('dfltSupvr', vm.domain.ncType.dfltSupvr);"  ng-blur="vm.validateLoginId('dfltSupvr')" name="none" maxlength="8"
-                            autocomplete="off" ng-focus="vm.helpModaListener('SPR', 'Login_ID_Approval', vm)" />
+                            autocomplete="off" ng-focus="vm.helpModalListener('SPR', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:7')" />
                         <span ng-click="vm.openReassignFindForm('dfltSupvr')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T' 
                             || vm.domain.ncType.autoAssignAuthorSpr == 'T'
@@ -69,7 +69,7 @@
                             || vm.domain.ncType.autoAssignBuyerSpr == 'T'
                             || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
                             ng-change="vm.domain.setEditedNcType('dfltSupvrCc', vm.domain.ncType.dfltSupvrCc);" ng-blur="vm.validateLoginId('dfltSupvrCc')" name="none" maxlength="8"
-                            autocomplete="off" ng-focus="vm.helpModaListener('SPR', 'Login_ID_Approval', vm)" />
+                            autocomplete="off" ng-focus="vm.helpModalListener('SPR', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:8')" />
                         <span ng-click="vm.loginIdFindFormModalOpen('dfltSupvrCc')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T' 
                             || vm.domain.ncType.autoAssignAuthorSpr == 'T'
@@ -84,7 +84,7 @@
                             || vm.domain.ncType.autoAssignBuyerSpr == 'T'
                             || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
                             ng-change="vm.autoAssignAuthorSprEdit(vm.domain.ncType.autoAssignAuthorSpr)"
-                            ng-focus="vm.helpModaListener('SPR', 'Login_ID_Approval', vm)" />
+                            ng-focus="vm.helpModalListener('SPR', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:9')" />
                         </div>
                     </div>
                     <div class="col-xs-1">
@@ -94,7 +94,7 @@
                             || vm.domain.ncType.autoAssignAuthorSpr == 'T'
                             || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
                             ng-change="vm.autoAssignBuyerSprEdit(vm.domain.ncType.autoAssignBuyerSpr)"
-                            ng-focus="vm.helpModaListener('SPR', 'Login_ID_Approval', vm)" />
+                            ng-focus="vm.helpModalListener('SPR', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:10')" />
                         </div>
                     </div>
                     <div class="col-xs-1">
@@ -104,7 +104,7 @@
                             || vm.domain.ncType.autoAssignAuthorSpr == 'T'
                             || vm.domain.ncType.autoAssignBuyerSpr == 'T'"
                             ng-change="vm.autoAssignPlannerSprEdit(vm.domain.ncType.autoAssignPlannerSpr)"
-                            ng-focus="vm.helpModaListener('SPR', 'Login_ID_Approval', vm)" />
+                            ng-focus="vm.helpModalListener('SPR', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:11')" />
                         </div>
                     </div>
                     <div class="col-xs-2">
@@ -121,7 +121,7 @@
                             || vm.domain.ncType.autoAssignBuyerWca == 'T'
                             || vm.domain.ncType.autoAssignPlannerWca == 'T'"
                             ng-change="vm.domain.setEditedNcType('dfltApprGrpWca', vm.domain.dfltApprGrpWca);" ng-blur="vm.validateLoginId('dfltApprGrpWca')" name="none" maxlength="8"
-                            autocomplete="off" ng-focus="vm.helpModaListener('WCA', 'Login_ID_Approval', vm)" />
+                            autocomplete="off" ng-focus="vm.helpModalListener('WCA', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:12')" />
                         <span ng-click="vm.openReassignFindForm('dfltApprGrpWca')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWca == 'T'
@@ -136,7 +136,7 @@
                             || vm.domain.ncType.autoAssignBuyerWca == 'T'
                             || vm.domain.ncType.autoAssignPlannerWca == 'T'"
                             ng-change="vm.domain.setEditedNcType('dfltApprGrpWcaCc', vm.domain.ncType.dfltApprGrpWcaCc);" ng-blur="vm.validateLoginId('dfltApprGrpWcaCc')" name="none"
-                            maxlength="8" autocomplete="off" ng-focus="vm.helpModaListener('WCA', 'Login_ID_Approval', vm)" />
+                            maxlength="8" autocomplete="off" ng-focus="vm.helpModalListener('WCA', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:13')" />
                         <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWcaCc')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWca == 'T'
@@ -151,7 +151,7 @@
                             || vm.domain.ncType.autoAssignBuyerWca == 'T'
                             || vm.domain.ncType.autoAssignPlannerWca == 'T'"
                             ng-change="vm.autoAssignAuthorWcaEdit(vm.domain.ncType.autoAssignAuthorWca)"
-                            ng-focus="vm.helpModaListener('WCA', 'Login_ID_Approval', vm)" />
+                            ng-focus="vm.helpModalListener('WCA', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:14')" />
                         </div>
                     </div>
                     <div class="col-xs-1">
@@ -161,7 +161,7 @@
                             || vm.domain.ncType.autoAssignAuthorWca == 'T'
                             || vm.domain.ncType.autoAssignPlannerWca == 'T'"
                             ng-change="vm.autoAssignBuyerWcaEdit(vm.domain.ncType.autoAssignBuyerWca)"
-                            ng-focus="vm.helpModaListener('WCA', 'Login_ID_Approval', vm)" />
+                            ng-focus="vm.helpModalListener('WCA', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:15')" />
                         </div>
                     </div>
                     <div class="col-xs-1">
@@ -171,7 +171,7 @@
                             || vm.domain.ncType.autoAssignAuthorWca == 'T'
                             || vm.domain.ncType.autoAssignBuyerWca == 'T'"
                             ng-change="vm.autoAssignPlannerWcaEdit(vm.domain.ncType.autoAssignPlannerWca)"
-                            ng-focus="vm.helpModaListener('WCA', 'Login_ID_Approval', vm)" />
+                            ng-focus="vm.helpModalListener('WCA', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:16')" />
                         </div>
                     </div>
                     <div class="col-xs-2">
@@ -188,7 +188,7 @@
                             || vm.domain.ncType.autoAssignBuyerWpd == 'T'
                             || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
                             ng-change="vm.domain.setEditedNcType('dfltApprGrpWpd', vm.domain.ncType.dfltApprGrpWpd);" ng-blur="vm.validateLoginId('dfltApprGrpWpd')" name="none"
-                            maxlength="8" autocomplete="off" ng-focus="vm.helpModaListener('WPD', 'Login_ID_Approval', vm)"/>
+                            maxlength="8" autocomplete="off" ng-focus="vm.helpModalListener('WPD', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:17')"/>
                         <span ng-click="vm.openReassignFindForm('dfltApprGrpWpd')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWpd == 'T'
@@ -203,7 +203,7 @@
                             || vm.domain.ncType.autoAssignBuyerWpd == 'T'
                             || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
                             ng-change="vm.domain.setEditedNcType('dfltApprGrpWpdCc', vm.domain.ncType.dfltApprGrpWpdCc);" ng-blur="vm.validateLoginId('dfltApprGrpWpdCc')" name="none"
-                            maxlength="8" autocomplete="off" ng-focus="vm.helpModaListener('WPD', 'Login_ID_Approval', vm)"/>
+                            maxlength="8" autocomplete="off" ng-focus="vm.helpModalListener('WPD', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:18')"/>
                         <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWpdCc')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWpd == 'T'
@@ -218,7 +218,7 @@
                             || vm.domain.ncType.autoAssignBuyerWpd == 'T'
                             || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
                             ng-change="vm.autoAssignAuthorWpdEdit(vm.domain.ncType.autoAssignAuthorWpd)"
-                            ng-focus="vm.helpModaListener('WPD', 'Login_ID_Approval', vm)"/>                        
+                            ng-focus="vm.helpModalListener('WPD', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:19')"/>                        
                         </div>
                     </div>
                     <div class="col-xs-1">
@@ -228,7 +228,7 @@
                             || vm.domain.ncType.autoAssignAuthorWpd == 'T'
                             || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
                             ng-change="vm.autoAssignBuyerWpdEdit(vm.domain.ncType.autoAssignBuyerWpd)"
-                            ng-focus="vm.helpModaListener('WPD', 'Login_ID_Approval', vm)"/>
+                            ng-focus="vm.helpModalListener('WPD', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:20')"/>
                         </div>
                     </div>
                     <div class="col-xs-1">
@@ -238,7 +238,7 @@
                             || vm.domain.ncType.autoAssignAuthorWpd == 'T'
                             || vm.domain.ncType.autoAssignBuyerWpd == 'T'"
                             ng-change="vm.autoAssignPlannerWpdEdit(vm.domain.ncType.autoAssignPlannerWpd)"
-                            ng-focus="vm.helpModaListener('WPD', 'Login_ID_Approval', vm)"/>
+                            ng-focus="vm.helpModalListener('WPD', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:21')"/>
                         </div>
                     </div>
                     <div class="col-xs-2">
@@ -255,7 +255,7 @@
                             || vm.domain.ncType.autoAssignBuyerWd == 'T'
                             || vm.domain.ncType.autoAssignPlannerWd == 'T'"
                             ng-change="vm.domain.setEditedNcType('dfltApprGrpWd', vm.domain.ncType.dfltApprGrpWd);" ng-blur="vm.validateLoginId('dfltApprGrpWd')" name="none" maxlength="8"
-                            autocomplete="off" ng-focus="vm.helpModaListener('WD', 'Login_ID_Approval', vm)" />
+                            autocomplete="off" ng-focus="vm.helpModalListener('WD', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:22')" />
                         <span ng-click="vm.openReassignFindForm('dfltApprGrpWd')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWd == 'T'
@@ -270,7 +270,7 @@
                             || vm.domain.ncType.autoAssignBuyerWd == 'T'
                             || vm.domain.ncType.autoAssignPlannerWd == 'T'"
                             ng-change="vm.domain.setEditedNcType('dfltApprGrpWdCc', vm.domain.ncType.dfltApprGrpWdCc);" ng-blur="vm.validateLoginId('dfltApprGrpWdCc')" name="none"
-                            maxlength="8" autocomplete="off" ng-focus="vm.helpModaListener('WD', 'Login_ID_Approval', vm)" />
+                            maxlength="8" autocomplete="off" ng-focus="vm.helpModalListener('WD', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:23')" />
                         <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWdCc')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWd == 'T'
@@ -285,7 +285,7 @@
                             || vm.domain.ncType.autoAssignBuyerWd == 'T'
                             || vm.domain.ncType.autoAssignPlannerWd == 'T'"
                             ng-change="vm.autoAssignAuthorWdEdit(vm.domain.ncType.autoAssignAuthorWd)"
-                            ng-focus="vm.helpModaListener('WD', 'Login_ID_Approval', vm)" />                        
+                            ng-focus="vm.helpModalListener('WD', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:24')" />                        
                         </div>
                     </div>
                     <div class="col-xs-1">
@@ -295,7 +295,7 @@
                             || vm.domain.ncType.autoAssignAuthorWd == 'T'
                             || vm.domain.ncType.autoAssignPlannerWd == 'T'"
                             ng-change="vm.autoAssignBuyerWdEdit(vm.domain.ncType.autoAssignBuyerWd)"
-                            ng-focus="vm.helpModaListener('WD', 'Login_ID_Approval', vm)" />
+                            ng-focus="vm.helpModalListener('WD', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:25')" />
                         </div>
                     </div>
                     <div class="col-xs-1">
@@ -305,7 +305,7 @@
                             || vm.domain.ncType.autoAssignAuthorWd == 'T'
                             || vm.domain.ncType.autoAssignBuyerWd == 'T'"
                             ng-change="vm.autoAssignPlannerWdEdit(vm.domain.ncType.autoAssignPlannerWd)"
-                            ng-focus="vm.helpModaListener('WD', 'Login_ID_Approval', vm)" />
+                            ng-focus="vm.helpModalListener('WD', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:26')" />
                         </div>
                     </div>
                     <div class="col-xs-2">
@@ -325,7 +325,7 @@
                             ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateApp != 'T'
                             || vm.domain.ncType.autoAssignBuyerWa == 'T'
                             || vm.domain.ncType.autoAssignPlannerWa == 'T'"
-                            ng-focus="vm.helpModaListener('WA', 'Login_ID_Approval', vm)" />                        
+                            ng-focus="vm.helpModalListener('WA', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:27')" />                        
                         </div>
                     </div>
                     <div class="col-xs-1">
@@ -334,7 +334,7 @@
                             ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateApp != 'T'
                             || vm.domain.ncType.autoAssignAuthorWa == 'T'
                             || vm.domain.ncType.autoAssignPlannerWa == 'T'"
-                            ng-focus="vm.helpModaListener('WA', 'Login_ID_Approval', vm)" />
+                            ng-focus="vm.helpModalListener('WA', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:28')" />
                         </div>
                     </div>
                     <div class="col-xs-1">
@@ -343,7 +343,7 @@
                             ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateApp != 'T'
                             || vm.domain.ncType.autoAssignAuthorWa == 'T'
                             || vm.domain.ncType.autoAssignBuyerWa == 'T'"
-                            ng-focus="vm.helpModaListener('WA', 'Login_ID_Approval', vm)" />
+                            ng-focus="vm.helpModalListener('WA', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:29')" />
                         </div>
                     </div>
                     <div class="col-xs-2">
@@ -361,7 +361,7 @@
                             || vm.domain.ncType.autoAssignPlannerWcl == 'T'
                             || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
                             ng-change="vm.domain.setEditedNcType('dfltApprGrpWcl', vm.domain.ncType.dfltApprGrpWcl);" ng-blur="vm.validateLoginId('dfltApprGrpWcl')" name="none"
-                            maxlength="8" autocomplete="off" ng-focus="vm.helpModaListener('WCL', 'Login_ID_Approval', vm)" />
+                            maxlength="8" autocomplete="off" ng-focus="vm.helpModalListener('WCL', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:30')" />
                         <span ng-click="vm.openReassignFindForm('dfltApprGrpWcl')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateCls != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWcl == 'T'
@@ -378,7 +378,7 @@
                             || vm.domain.ncType.autoAssignPlannerWcl == 'T'
                             || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
                             ng-change="vm.domain.setEditedNcType('dfltApprGrpWclCc', vm.domain.ncType.dfltApprGrpWclCc);" ng-blur="vm.validateLoginId('dfltApprGrpWclCc')" name="none"
-                            maxlength="8" autocomplete="off" ng-focus="vm.helpModaListener('WCL', 'Login_ID_Approval', vm)" />
+                            maxlength="8" autocomplete="off" ng-focus="vm.helpModalListener('WCL', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:31')" />
                         <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWclCc')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateCls != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWcl == 'T'
@@ -395,7 +395,7 @@
                             || vm.domain.ncType.autoAssignPlannerWcl == 'T'
                             || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
                             ng-change="vm.autoAssignAuthorWclEdit(vm.domain.ncType.autoAssignAuthorWcl)"
-                            ng-focus="vm.helpModaListener('WCL', 'Login_ID_Approval', vm)" /> 
+                            ng-focus="vm.helpModalListener('WCL', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:32')" /> 
                         </div>
                     </div>
                     <div class="col-xs-1">
@@ -406,7 +406,7 @@
                             || vm.domain.ncType.autoAssignPlannerWcl == 'T'
                             || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
                             ng-change="vm.autoAssignBuyerWclEdit(vm.domain.ncType.autoAssignBuyerWcl)"
-                            ng-focus="vm.helpModaListener('WCL', 'Login_ID_Approval', vm)" />
+                            ng-focus="vm.helpModalListener('WCL', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:33')" />
                         </div>
                     </div>
                     <div class="col-xs-1">
@@ -417,7 +417,7 @@
                             || vm.domain.ncType.autoAssignBuyerWcl == 'T'
                             || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
                             ng-change="vm.autoAssignPlannerWclEdit(vm.domain.ncType.autoAssignPlannerWcl)"
-                            ng-focus="vm.helpModaListener('WCL', 'Login_ID_Approval', vm)" />
+                            ng-focus="vm.helpModalListener('WCL', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:34')" />
                         </div>
                     </div>
                     <div class="col-xs-2">
@@ -428,7 +428,7 @@
                             || vm.domain.ncType.autoAssignBuyerWcl == 'T'
                             || vm.domain.ncType.autoAssignPlannerWcl == 'T'"
                             ng-change="vm.autoAssignTaskplanWclEdit(vm.domain.ncType.autoAssignTaskplanWcl)"
-                            ng-focus="vm.helpModaListener('WCL', 'Login_ID_Approval', vm)" />
+                            ng-focus="vm.helpModalListener('WCL', 'Login_ID_Approval', 'ec03bec945af8280e72e8345dc8b2e26101e9fadc7ce9709f349eb92330402c2:35')" />
                         </div>
                     </div>
                 </div>

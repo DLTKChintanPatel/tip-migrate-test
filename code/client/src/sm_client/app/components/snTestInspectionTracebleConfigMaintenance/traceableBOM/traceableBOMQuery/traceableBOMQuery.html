@@ -3,7 +3,7 @@
         <div class="row">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.domain.query.active"
-                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)"></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:0')"></div>
                 <label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
@@ -18,7 +18,7 @@
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" >{{vm.vari[0].PART_NUMBER}}</label>
-                            <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.query.ulPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)">
+                            <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.query.ulPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:1')">
                             <span ng-click="vm.openUlPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                                 <datalist id="partNumberMRUList">
@@ -30,43 +30,43 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_REVISION}}" >{{vm.vari[0].PART_REVISION}}</label>
-                            <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.query.ulPartRevision" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_REVISION, 'Part_Revision', vm)">
+                            <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.query.ulPartRevision" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:2')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" >{{vm.vari[0].REVISED_BY}}</label>
-                            <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.query.ulRevisedBy" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)">
+                            <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.query.ulRevisedBy" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:3')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-8 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" >{{vm.vari[0].DATE_REVISED}}</label>
-                            <input type="date" class="form-control" ng-model="vm.domain.query.ulDateRevised" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)">
+                            <input type="date" class="form-control" ng-model="vm.domain.query.ulDateRevised" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:4')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BOM_REVISION}}" >{{vm.vari[0].BOM_REVISION}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.query.ulBomRevision" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].BOM_REVISION, 'BOM_Revision', vm)">
+                            <input type="text" class="form-control" ng-model="vm.domain.query.ulBomRevision" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BOM_REVISION, 'BOM_Revision', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:5')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ALTERNATE}}" >{{vm.vari[0].ALTERNATE}}</label>
-                            <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.query.ulAlternate" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ALTERNATE, 'Alternate_Routing', vm)">
+                            <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.query.ulAlternate" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE, 'Alternate_Routing', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:6')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].HOST_ORG}}" >{{vm.vari[0].HOST_ORG}}</label>
-                            <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.query.ulHostOrg" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].HOST_ORG, 'Host_Organization', vm)">
+                            <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.query.ulHostOrg" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HOST_ORG, 'Host_Organization', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:7')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" >{{vm.vari[0].WORK_ORDER}}</label>
-                            <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.query.ulWorkOrder" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].WORK_ORDER, 'Work_Order', vm)">
+                            <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.query.ulWorkOrder" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:8')">
                             <span ng-click="vm.openUlWorkOrderFind()" list="workOrderMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                                 <datalist id="workOrderMRUList">
@@ -78,13 +78,13 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BOM_CONFIGURATION_ID}}" >{{vm.vari[0].BOM_CONFIGURATION_ID}}</label>
-                            <input type="text" maxlength="11" class="form-control" ng-model="vm.domain.query.ulBomConfigId" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].BOM_CONFIGURATION_ID, 'BOM_Configuration_ID', vm)">
+                            <input type="text" maxlength="11" class="form-control" ng-model="vm.domain.query.ulBomConfigId" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BOM_CONFIGURATION_ID, 'BOM_Configuration_ID', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:9')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}" >{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
-                            <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.query.ulPartCriticalityCode" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', vm)">
+                            <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.query.ulPartCriticalityCode" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:10')">
                             <span ng-click="vm.openUlPartCriticalityFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -93,7 +93,7 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLANNER}}" >{{vm.vari[0].PLANNER}}</label>
-                            <input type="text" maxlength="12" class="form-control" ng-model="vm.domain.query.ulPlanner" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PLANNER, 'Planner', vm)">
+                            <input type="text" maxlength="12" class="form-control" ng-model="vm.domain.query.ulPlanner" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PLANNER, 'Planner', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:11')">
                         </div>
                     </div>
                     <div class="row">
@@ -107,7 +107,7 @@
                                 /> -->
                                 <div id="ulExternallyManaged" ng-disabled="vm.screenIsViewOnly" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.ulExternallyManaged"
-                                ng-focus="vm.helpModaListener(vm.vari[0].EXTERNALLY_MANAGED, 'Externally_Managed', vm)">
+                                ng-focus="vm.helpModalListener(vm.vari[0].EXTERNALLY_MANAGED, 'Externally_Managed', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:12')">
                                 </div>
                                 {{vm.vari[0].EXTERNALLY_MANAGED}}
                             </label>
@@ -121,7 +121,7 @@
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" >{{vm.vari[0].PART_NUMBER}}</label>
-                            <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.query.llPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)">
+                            <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.query.llPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:13')">
                             <span ng-click="vm.openLlPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                                 <datalist id="partNumberMRUList">
@@ -133,20 +133,20 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}" >{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
-                            <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.query.llPartCriticalityCode" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', vm)">
+                            <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.query.llPartCriticalityCode" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:14')">
                             <span ng-click="vm.openLlPartCriticalityFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
                         </div>
                         <div class="col-sm-6 equal-margin has-feedback">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].STEP_ORDER}}" ng-focus="vm.helpModaListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', vm)" >{{vm.vari[0].STEP_ORDER}}</label>
-                            <input type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" ng-model="vm.domain.query.stepOrder" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', vm)">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].STEP_ORDER}}" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:15')" >{{vm.vari[0].STEP_ORDER}}</label>
+                            <input type="text" validate-number max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" class="form-control" ng-model="vm.domain.query.stepOrder" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:16')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLANNER}}" >{{vm.vari[0].PLANNER}}</label>
-                            <input type="text" maxlength="12" class="form-control" ng-model="vm.domain.query.llplanner" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PLANNER, 'Planner', vm)">
+                            <input type="text" maxlength="12" class="form-control" ng-model="vm.domain.query.llplanner" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PLANNER, 'Planner', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:17')">
                         </div>
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].CURE_STEP_ORDER}}">{{vm.vari[0].CURE_STEP_ORDER}}</label>
@@ -160,7 +160,7 @@
                                 ng-disabled="vm.screenIsViewOnly" 
                                 dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceBySerialNumber"
-                                ng-focus="vm.helpModaListener(vm.vari[0].TRACE_BY_SERIAL_NUMBER, 'Trace_By_group', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].TRACE_BY_SERIAL_NUMBER, 'Trace_By_group', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:18')" >
                             </div>  
                         </label>
                         <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_TRACE_CODE}}">
@@ -169,7 +169,7 @@
                                 ng-disabled="vm.screenIsViewOnly" 
                                 dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceByTraceCode"
-                                ng-focus="vm.helpModaListener(vm.vari[0].TRACE_BY_TRACE_CODE, 'Trace_By_group', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].TRACE_BY_TRACE_CODE, 'Trace_By_group', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:19')" >
                             </div>  
                         </label>
                     </div>
@@ -180,7 +180,7 @@
                                 ng-disabled="vm.screenIsViewOnly"
                                 dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceByHeatCode"
-                                ng-focus="vm.helpModaListener(vm.vari[0].TRACE_BY_HEAT_CODE, 'Trace_By_group', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].TRACE_BY_HEAT_CODE, 'Trace_By_group', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:20')" >
                             </div> 
                         </label>
                         <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_RECEIVER_NUMBER}}">
@@ -189,7 +189,7 @@
                                 ng-disabled="vm.screenIsViewOnly"
                                 dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceByReceiverNumber"
-                                ng-focus="vm.helpModaListener(vm.vari[0].TRACE_BY_RECEIVER_NUMBER, 'Trace_By_group', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].TRACE_BY_RECEIVER_NUMBER, 'Trace_By_group', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:21')" >
                             </div>  
                         </label>
                     </div>
@@ -200,7 +200,7 @@
                                 ng-disabled="vm.screenIsViewOnly"
                                 dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceByDateCode"
-                                ng-focus="vm.helpModaListener(vm.vari[0].TRACE_BY_DATE_CODE, 'Trace_By_group', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].TRACE_BY_DATE_CODE, 'Trace_By_group', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:22')" >
                             </div> 
                         </label>
                         <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_WORK_ORDER}}">
@@ -209,7 +209,7 @@
                                 ng-disabled="vm.screenIsViewOnly"
                                 dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceByWorkOrder"
-                                ng-focus="vm.helpModaListener(vm.vari[0].TRACE_BY_WORK_ORDER, 'Trace_By_group', vm)">
+                                ng-focus="vm.helpModalListener(vm.vari[0].TRACE_BY_WORK_ORDER, 'Trace_By_group', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:23')">
                             </div>
                         </label>
                     </div>
@@ -220,7 +220,7 @@
                                 ng-disabled="vm.screenIsViewOnly"
                                 dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceByLotCode"
-                                ng-focus="vm.helpModaListener(vm.vari[0].TRACE_BY_LOT_CODE, 'Trace_By_group', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].TRACE_BY_LOT_CODE, 'Trace_By_group', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:24')" >
                             </div>
                         </label>
                         <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].TRACE_BY_UID}}">
@@ -229,7 +229,7 @@
                                 ng-disabled="vm.screenIsViewOnly"
                                 dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llTraceByUid"
-                                ng-focus="vm.helpModaListener(vm.vari[0].TRACE_BY_UID, 'Trace_By_group', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].TRACE_BY_UID, 'Trace_By_group', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:25')" >
                             </div> 
                         </label>
                     </div>
@@ -241,7 +241,7 @@
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly" 
                                     ng-model="vm.softwareTypes.N"
-                                    ng-change = "vm.updateSoftwareTypes()" ng-focus="vm.helpModaListener(vm.vari[0].NA, 'Software_Type', vm)"
+                                    ng-change = "vm.updateSoftwareTypes()" ng-focus="vm.helpModalListener(vm.vari[0].NA, 'Software_Type', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:26')"
                                 />  
                             </label>
                             <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].CSC}}" >
@@ -249,7 +249,7 @@
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly"
                                     ng-model="vm.softwareTypes.C"
-                                    ng-change = "vm.updateSoftwareTypes()" ng-focus="vm.helpModaListener(vm.vari[0].CSC, 'Software_Type', vm)"
+                                    ng-change = "vm.updateSoftwareTypes()" ng-focus="vm.helpModalListener(vm.vari[0].CSC, 'Software_Type', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:27')"
                                 />  
                             </label>
                             <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].CSCI}}" >
@@ -257,7 +257,7 @@
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly"
                                     ng-model="vm.softwareTypes.I"
-                                    ng-change = "vm.updateSoftwareTypes()" ng-focus="vm.helpModaListener(vm.vari[0].CSCI, 'Software_Type', vm)"
+                                    ng-change = "vm.updateSoftwareTypes()" ng-focus="vm.helpModalListener(vm.vari[0].CSCI, 'Software_Type', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:28')"
                                 />  
                             </label>
                         </div>
@@ -270,7 +270,7 @@
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly"
                                     ng-model="vm.itemTypes.E"
-                                    ng-change = "vm.updateItemTypes()" ng-focus="vm.helpModaListener(vm.vari[0].ENGINEERING, 'Item_Type_GB', vm)"
+                                    ng-change = "vm.updateItemTypes()" ng-focus="vm.helpModalListener(vm.vari[0].ENGINEERING, 'Item_Type_GB', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:29')"
                                 />  
                             </label>
                             <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].MANUFACTURING}}" >
@@ -278,7 +278,7 @@
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly"
                                     ng-model="vm.itemTypes.M"
-                                    ng-change = "vm.updateItemTypes()" ng-focus="vm.helpModaListener(vm.vari[0].MANUFACTURING, 'Item_Type_GB', vm)"
+                                    ng-change = "vm.updateItemTypes()" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING, 'Item_Type_GB', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:30')"
                                 />  
                             </label>
                             <label class="wrap-lablel col-sm-4 text-right" ng-attr-title="{{vm.vari[0].PHANTOM}}" >
@@ -286,7 +286,7 @@
                                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                                     ng-disabled="vm.screenIsViewOnly"
                                     ng-model="vm.itemTypes.P"
-                                    ng-change = "vm.updateItemTypes()" ng-focus="vm.helpModaListener(vm.vari[0].PHANTOM, 'Item_Type_GB', vm)"
+                                    ng-change = "vm.updateItemTypes()" ng-focus="vm.helpModalListener(vm.vari[0].PHANTOM, 'Item_Type_GB', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:31')"
                                 />  
                             </label>
                         </div>
@@ -294,7 +294,7 @@
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PHANTOM_NEXT_ASSEMBLY}}" >{{vm.vari[0].PHANTOM_NEXT_ASSEMBLY}}</label>
-                            <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.query.llPhantomNextAssembly" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PHANTOM_NEXT_ASSEMBLY, 'Phantom_Next_Assy', vm)">
+                            <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.query.llPhantomNextAssembly" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PHANTOM_NEXT_ASSEMBLY, 'Phantom_Next_Assy', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:32')">
                             <span ng-click="vm.openPhantomPartNumberFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -303,7 +303,7 @@
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ECP_NUMBER}}" >{{vm.vari[0].ECP_NUMBER}}</label>
-                            <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.query.llEcpNumber" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].ECP_NUMBER, 'ECP_Number', vm)">
+                            <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.query.llEcpNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ECP_NUMBER, 'ECP_Number', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:33')">
                         </div>
                     </div>
                     <div class="row">
@@ -319,7 +319,7 @@
                                 ng-disabled="vm.screenIsViewOnly"
                                 dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
                                 ng-model="vm.domain.query.llExternallyManaged"
-                                ng-focus="vm.helpModaListener(vm.vari[0].EXTERNALLY_MANAGED, 'Externally_Managed', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].EXTERNALLY_MANAGED, 'Externally_Managed', 'be8dcc0333913558f4ae7f46a4cf42d9702f840464f424e5a2f98a9dad9339d1:34')" >
                                 </div>
                                 {{vm.vari[0].EXTERNALLY_MANAGED}}
                             </label>

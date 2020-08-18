@@ -4,26 +4,26 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRIT_CODE}}</label>
                 <input type="text" class="form-control" ng-model="vm.specificcriteriadomain.queryObject.critCode" maxlength="15" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].SPECIFIC_CRIT_CODE, 'Specific_Criteria_Code', vm)">
+                ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_CRIT_CODE, 'Specific_Criteria_Code', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:0')">
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
                 <div class="input-group" style="width: 100%;">
                     <input type="text" class="input form-control" ng-model="vm.specificcriteriadomain.queryObject.operationCode"  ng-change="vm.updateField()" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', vm)">
+                    ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:1')">
                     <span ng-click="vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class=" equal-margin ">
                 <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].SUB_STEP_ORDER }}</label>
                 <input type="text" validate-number ng-model="vm.specificcriteriadomain.queryObject.stepOrderSub" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                ng-focus="vm.helpModaListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', vm)" />
+                ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:2')" />
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].PART_NUMBER }}</label>
                 <div class="input-group" style="width: 100%;">
                     <input type="text" ng-model="vm.specificcriteriadomain.queryObject.partNumber" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)"/>
+                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:3')"/>
                     <span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <!-- <select ng-model="vm.specificcriteriadomain.queryObject.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly" ng-change="vm.specificcriteriadomain.queryObject.operationMethodSet()"></select> -->
@@ -32,7 +32,7 @@
                 <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DEFECT_LOCATION }}</label>
                 <div class="input-group" style="width: 100%;">
                     <input type="text" ng-model="vm.specificcriteriadomain.queryObject.defectLocation" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DEFECT_LOCATION, 'Defect_Location', vm)" />
+                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_LOCATION, 'Defect_Location', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:4')" />
                     <span ng-click="vm.openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i></span>
             
@@ -43,7 +43,7 @@
                 <div class="input-group" style="width: 100%;">
                     <input type="text" ng-model="vm.specificcriteriadomain.queryObject.customer" ng-disabled="vm.userData.restrictCustomer" class="input form-control"
                     ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER, 'Customer', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:5')" />
                     <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -52,7 +52,7 @@
                 <div class="input-group" style="width: 100%;">
                     <input type="text" ng-model="vm.specificcriteriadomain.queryObject.revisedBy" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}" name="none"
                     autocomplete="off"/><span ng-click="vm.openLoginIdFindForm('revisedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"
-                    ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:6')" >
                         <i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -62,7 +62,7 @@
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
                 <div class="input-group" style="width: 100%;">
                     <input type="text" class="form-control uppercase" ng-model="vm.specificcriteriadomain.queryObject.skillLevel" maxlength="10" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:7')" >
                     <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>    
             </div>
@@ -70,13 +70,13 @@
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].STEP_ORDER}}">{{vm.vari[0].STEP_ORDER}}</label>
                 <input type="text" validate-number class="form-control" ng-model="vm.specificcriteriadomain.queryObject.stepOrder"
                 ng-readonly="vm.specificcriteriadomain.queryObject.isSrSetupReadOnly" ng-change="vm.updateField()"
-                ng-focus="vm.helpModaListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:8')" >
             </div>
             <div class=" equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE }}</label>
                 <div class="input-group" style="width: 100%;">
                     <input type="text" ng-model="vm.specificcriteriadomain.queryObject.processCode" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PROCESS_CODE, 'Process_Code', vm)"/>
+                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Process_Code', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:9')"/>
                     <span ng-click="vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -84,27 +84,27 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION }}</label>
                 <input type="text" ng-model="vm.specificcriteriadomain.queryObject.partRevision" maxlength = "20" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_REVISION, 'Part_Revision', vm)" />
+                capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:10')" />
                 <!-- <select ng-model="vm.specificcriteriadomain.queryObject.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.specificcriteriadomain.queryObject.element.isReadOnly" ng-change="vm.specificcriteriadomain.queryObject.operationMethodSet()"></select> -->
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:180px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}">{{vm.vari[0].REFERENCE_LOCATION }}</label>
                 <input type="text" ng-model="vm.specificcriteriadomain.queryObject.refrenceLocation" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REFERENCE_LOCATION, 'Reference_Location', vm)" />
+                capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REFERENCE_LOCATION, 'Reference_Location', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:11')" />
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED }}</label>
                 <input type="date" ng-model="vm.specificcriteriadomain.queryObject.dateRevised" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Revised_By_or_Reviewed_By', vm)" />
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Revised_By_or_Reviewed_By', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:12')" />
             </div>
             <div class="equal-margin">
                 <div id="revisionRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.specificcriteriadomain.queryObject.revisionRequired"
-                ng-focus="vm.helpModaListener(vm.vari[0].REVISION_REQUIRED, 'Revision_Required', vm)" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISION_REQUIRED, 'Revision_Required', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:13')" ></div>
                 <label> {{vm.vari[0].REVISION_REQUIRED}}</label>
             </div>
             <div class="equal-margin">
                 <div id="prvntIfPriorCritIncmp" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.specificcriteriadomain.queryObject.prvntIfPriorCritIncmp"
-                ng-focus="vm.helpModaListener(vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'Prevent_Processing_if_Prior_Ops', vm)" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP, 'Prevent_Processing_if_Prior_Ops', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:14')" ></div>
                 <label> {{vm.vari[0].PREVENT_PROCESSING_PRIOR_CRIT_CODE_INCOMP}}</label>
             </div>
             <!-- <div class="equal-margin">
@@ -133,29 +133,29 @@
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_APPROVED}}">{{vm.vari[0].DATE_APPROVED }}</label>
                     <input type="date" ng-model="vm.specificcriteriadomain.queryObject.dateApproved" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_APPROVED, 'Date_Approved', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_APPROVED, 'Date_Approved', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:15')" />
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}">{{vm.vari[0].DATE_COMPLETED }}</label>
                     <input type="date" ng-model="vm.specificcriteriadomain.queryObject.dateCompleted" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:16')" />
                 </div>
                 <div class="equal-margin">
                     <div id="approved" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.specificcriteriadomain.queryObject.approved"
-                    ng-focus="vm.helpModaListener(vm.vari[0].APPROVED, 'Approved', vm)"></div>
+                    ng-focus="vm.helpModalListener(vm.vari[0].APPROVED, 'Approved', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:17')"></div>
                     <label> {{vm.vari[0].APPROVED}}</label>
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEVICE_ID}}">{{vm.vari[0].DEVICE_ID}}</label>
                     <input type="text" ng-model="vm.specificcriteriadomain.queryObject.deviceId" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" name="none"
-                    autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DEVICE_ID, 'DEVICE_ID', vm)" />
+                    autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_ID, 'DEVICE_ID', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:18')" />
                 </div>
             </div>
             <div class="col-sm-4">
                 <div class="equal-margin">
                     <label>{{vm.vari[0].CRITERIA_STATUS }}</label>
                     <select class="form-control" ng-model="vm.specificcriteriadomain.queryObject.critStatus"
-                    ng-focus="vm.helpModaListener(vm.vari[0].CRITERIA_STATUS, 'Criteria_Status', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].CRITERIA_STATUS, 'Criteria_Status', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:19')" >
                         <option ng-repeat="select in vm.critStatusArray"value="{{select}}">{{select}}</option>
                     </select>                
                 </div>
@@ -163,7 +163,7 @@
                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].APPROVED_BY}}">{{vm.vari[0].APPROVED_BY }}</label>
                     <div class="input-group" style="width: 100%;">
                         <input type="text" ng-model="vm.specificcriteriadomain.queryObject.approvedBy" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].APPROVED_BY, 'Approved_By', vm)" />
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].APPROVED_BY, 'Approved_By', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:20')" />
                         <span ng-click="vm.openLoginIdFindForm('approvedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
@@ -171,7 +171,7 @@
                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].COMPLETED_BY}}">{{vm.vari[0].COMPLETED_BY }}</label>
                     <div class="input-group" style="width: 100%;">
                         <input type="text" ng-model="vm.specificcriteriadomain.queryObject.completedBy" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].COMPLETED_BY, 'Completed_By', vm)" />
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED_BY, 'Completed_By', 'd41eda4720f83f855e4c2ffa86e5047fbd244a7da005ba13760045cdb1e950dc:21')" />
                         <span ng-click="vm.openLoginIdFindForm('completedBy')" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>

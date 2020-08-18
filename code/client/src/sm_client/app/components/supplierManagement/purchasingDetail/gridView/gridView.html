@@ -33,7 +33,7 @@
                     <label for="routeCode" >{{vm.vari[0].ROUTE_CODE}}</label>
                     <!-- TODO: Add autocomplete text box.  The autocomplete results do not display very well in the modal window -->
                     <!-- <input type="text" class="form-control input-sm ui-autocomplete" id="routeCode" ng-model="vm.routeCode">   -->
-                    <select type="text" class="form-control input-sm" id="routeCode" ng-model="vm.routeCode" ng-options="routeCode for routeCode in vm.routeCodeList" ng-focus="vm.helpModaListener(vm.vari[0].ROUTE_CODE, 'Route_Code', vm)"></select>
+                    <select type="text" class="form-control input-sm" id="routeCode" ng-model="vm.routeCode" ng-options="routeCode for routeCode in vm.routeCodeList" ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', 'e3cc6d00227c71a5ecc2b7be6031ff0bf0f305802a5b82cf0e269736afafe6f0:0')"></select>
                 </div>
                 <div class="col-sm-12">
                     <label >
@@ -42,7 +42,7 @@
                             ng-disabled="!vm.pdService.userCanEdit || vm.pdService.riSetupData.poInspRequiredValidate=='P' || vm.pdService.riSetupData.lockInspectionRequired=='T' " 
                             placeholder="" 
                             ng-click="vm.inspReqClick()" 
-                            ng-model="vm.inspectionRequired" ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION_REQUIRED, 'Inspection_Required', vm)"
+                            ng-model="vm.inspectionRequired" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_REQUIRED, 'Inspection_Required', 'e3cc6d00227c71a5ecc2b7be6031ff0bf0f305802a5b82cf0e269736afafe6f0:1')"
                         >
                         {{vm.vari[0].INSPECTION_REQUIRED}}
                     </label>

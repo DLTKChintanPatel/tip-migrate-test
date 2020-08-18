@@ -17,7 +17,7 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].ASSET_NUMBER}}</label>
                         <input type="text" class="form-control  has-feedback" maxlength="32" ng-model="vm.domain.queryData.toolNum" ng-disabled="vm.domain.screenIsViewOnly"
-                        name="none" autocomplete="off" capitalize="true" ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)">
+                        name="none" autocomplete="off" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:0')">
                         <span ng-click="vm.openAssetFindFormQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -26,7 +26,7 @@
                         <label>{{vm.vari[0].SKILL_LEVEL}}</label>
                         <input type="text" maxlength="10" class="form-control  has-feedback" ng-model="vm.domain.queryData.skillLevel"
                             ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off" capitalize="true"
-                            ng-focus="vm.helpModaListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', vm)">
+                            ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:1')">
                             <span ng-click="vm.openSkillLevelFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -36,19 +36,19 @@
                         <label>{{vm.vari[0].CLASSIFICATION_CODE}}</label>
                         <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.classification"
                             ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off" capitalize="true"
-                            ng-focus="vm.helpModaListener(vm.vari[0].CLASSIFICATION_CODE, 'Classification_Code', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].CLASSIFICATION_CODE, 'Classification_Code', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:2')" >
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}</label>
                         <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.domain.queryData.critCode"
                             capitalize="true" maxlength="20"  name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].SPECIFIC_CRITERIA_CODE, 'Specific_Criteria_Code', vm)" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_CRITERIA_CODE, 'Specific_Criteria_Code', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:3')" />
                     </div>
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].DESCRIPTION}}</label>
                         <input type="text" class="form-control input" list="defectLocationMRUList" ng-model="vm.domain.queryData.critDesc"
                               maxlength="30" name="none" autocomplete="off"
-                              ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
+                              ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:4')" />
                     </div>
                 </div>
                 <div class="row">
@@ -56,18 +56,18 @@
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].CRITERIA_APPLIES_TO}}"
                                 title="{{vm.vari[0].CRITERIA_APPLIES_TO}}">{{vm.vari[0].CRITERIA_APPLIES_TO}}</legend>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION_TYPE, 'Criteria_Applies_to_GB', vm)" >{{vm.vari[0].INSPECTION_TYPE}}</label>
+                            <label ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_TYPE, 'Criteria_Applies_to_GB', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:5')" >{{vm.vari[0].INSPECTION_TYPE}}</label>
                             <div class="row">
                                 <div class="col-sm-6 form-group has-feedback">
                                     <div id="newArticle" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.newArticle"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].NEW_ARTICLE, 'Criteria_Applies_to_GB', vm)"></div>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].NEW_ARTICLE, 'Criteria_Applies_to_GB', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:6')"></div>
                                     <label>
                                         {{vm.vari[0].NEW_ARTICLE}}
                                     </label>
                                 </div>
                                 <div class="col-sm-6 form-group has-feedback">
                                     <div id="calArticle" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.calArticle"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION_CALIBRATION, 'Criteria_Applies_to_GB', vm)"></div>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_CALIBRATION, 'Criteria_Applies_to_GB', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:7')"></div>
                                     <label>
                                         {{vm.vari[0].INSPECTION_CALIBRATION}}
                                     </label>
@@ -81,53 +81,53 @@
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border ng-binding" ng-attr-title="{{vm.vari[0].CRITERIA_APPLIES_TO}}"
                                 title="{{vm.vari[0].CRITERIA_APPLIES_TO}}">{{vm.vari[0].CRITERIA_APPLIES_TO}}</legend>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].PREVENTIVE_MAINTENANCE, 'Criteria_Applies_to_Preventive_Maintenance', vm)" >{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
+                            <label ng-focus="vm.helpModalListener(vm.vari[0].PREVENTIVE_MAINTENANCE, 'Criteria_Applies_to_Preventive_Maintenance', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:8')" >{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
                             <div class="row">
                                 <div class="col-sm-6 form-group has-feedback">
                                     <div id="appliesToPmNewArticle" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToPmNewArticle"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].NEW_ARTICLE, 'Criteria_Applies_to_Preventive_Maintenance', vm)" ></div>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].NEW_ARTICLE, 'Criteria_Applies_to_Preventive_Maintenance', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:9')" ></div>
                                     <label>
                                         {{vm.vari[0].NEW_ARTICLE}}
                                     </label>
                                 </div>
                                 <div class="col-sm-6 form-group has-feedback">
                                     <div id="appliesToPmQuarterly" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToPmQuarterly"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].QUARTERLY, 'Criteria_Applies_to_Preventive_Maintenance', vm)" ></div>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].QUARTERLY, 'Criteria_Applies_to_Preventive_Maintenance', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:10')" ></div>
                                     <label>
                                         {{vm.vari[0].QUARTERLY}}
                                     </label>
                                 </div>
                                 <div class="col-sm-6 form-group has-feedback">
                                     <div id="appliesToPmUses" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToPmUses"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].USES, 'Criteria_Applies_to_Preventive_Maintenance', vm)" ></div>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].USES, 'Criteria_Applies_to_Preventive_Maintenance', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:11')" ></div>
                                     <label>
                                         {{vm.vari[0].USES}}
                                     </label>
                                 </div>
                                 <div class="col-sm-6 form-group has-feedback">
                                     <div id="appliesToPmWeekly" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToPmWeekly"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].WEEKLY, 'Criteria_Applies_to_Preventive_Maintenance', vm)" ></div>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].WEEKLY, 'Criteria_Applies_to_Preventive_Maintenance', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:12')" ></div>
                                     <label>
                                         {{vm.vari[0].WEEKLY}}
                                     </label>
                                 </div>
                                 <div class="col-sm-6 form-group has-feedback">
                                     <div id="appliesToPmSemiAnnual" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToPmSemiAnnual"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].SEMI_ANNUAL, 'Criteria_Applies_to_Preventive_Maintenance', vm)"></div>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SEMI_ANNUAL, 'Criteria_Applies_to_Preventive_Maintenance', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:13')"></div>
                                     <label>
                                         {{vm.vari[0].SEMI_ANNUAL}}
                                     </label>
                                 </div>
                                 <div class="col-sm-6 form-group has-feedback">
                                     <div id="appliesToPmMonthly" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToPmMonthly"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].MONTHLY, 'Criteria_Applies_to_Preventive_Maintenance', vm)" ></div>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].MONTHLY, 'Criteria_Applies_to_Preventive_Maintenance', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:14')" ></div>
                                     <label>
                                         {{vm.vari[0].MONTHLY}}
                                     </label>
                                 </div>
                                 <div class="col-sm-6 form-group has-feedback">
                                     <div id="appliesToPmAnnual" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToPmAnnual"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].ANNUAL, 'Criteria_Applies_to_Preventive_Maintenance', vm)" ></div>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].ANNUAL, 'Criteria_Applies_to_Preventive_Maintenance', 'c58cf189317ecf78cf3291a24a4f1aebca278fb80abd52b9a261459232df7aca:15')" ></div>
                                     <label>
                                         {{vm.vari[0].ANNUAL}}
                                     </label>

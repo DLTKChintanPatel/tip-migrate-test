@@ -13,7 +13,7 @@
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"
                             ng-options="num for num in vm.displayOrderRange"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DISPLAY_ORDER_OF_AUDIT_TYPE_CRITERIA, 'Display_Order_Audit_Criteria', vm)"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER_OF_AUDIT_TYPE_CRITERIA, 'Display_Order_Audit_Criteria', 'a1f88b7a15957212d29d4196641168040491502414b0008736f45fc7d92c581b:0')"
                         >
                         </select>               
                     </div>
@@ -28,7 +28,7 @@
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"
                             ng-options="num for num in vm.displayOrderRange"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DISPLAY_ORDER_OF_PROCESS_CODE_CRITERIA, 'Display_Order_Process_Codes', vm)" 
+                            ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER_OF_PROCESS_CODE_CRITERIA, 'Display_Order_Process_Codes', 'a1f88b7a15957212d29d4196641168040491502414b0008736f45fc7d92c581b:1')" 
                         >
                         </select>               
                     </div>
@@ -43,7 +43,7 @@
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"
                             ng-options="num for num in vm.displayOrderRange"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DISPLAY_ORDER_OF_PART_GROUP_CRITERIA, 'Display_Order_Part_Group', vm)" 
+                            ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER_OF_PART_GROUP_CRITERIA, 'Display_Order_Part_Group', 'a1f88b7a15957212d29d4196641168040491502414b0008736f45fc7d92c581b:2')" 
                         >
                         </select>               
                     </div>
@@ -58,7 +58,7 @@
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"
                             ng-options="num for num in vm.displayOrderRange"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DISPLAY_ORDER_OF_COMMODITY_CRITERIA, 'Display_Order_Commodity_Criteria', vm)" 
+                            ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER_OF_COMMODITY_CRITERIA, 'Display_Order_Commodity_Criteria', 'a1f88b7a15957212d29d4196641168040491502414b0008736f45fc7d92c581b:3')" 
                         >
                         </select>               
                     </div>
@@ -73,7 +73,7 @@
                             ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly"
                             ng-options="num for num in vm.displayOrderRange"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DISPLAY_ORDER_OF_SPECIFIC_CRITERIA, 'Display_Order_Specific_Criteria', vm)" 
+                            ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER_OF_SPECIFIC_CRITERIA, 'Display_Order_Specific_Criteria', 'a1f88b7a15957212d29d4196641168040491502414b0008736f45fc7d92c581b:4')" 
                         >
                         </select>               
                     </div>
@@ -84,7 +84,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <div class="tipitem margin-betn-divs">
-                <label class="section-font-size-header" ng-focus="vm.helpModaListener(vm.vari[0].REQUIRED_FIELDS, 'Required_Fields_GB', vm)" >{{ vm.vari[0].REQUIRED_FIELDS }}</label>
+                <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRED_FIELDS, 'Required_Fields_GB', 'a1f88b7a15957212d29d4196641168040491502414b0008736f45fc7d92c581b:5')" >{{ vm.vari[0].REQUIRED_FIELDS }}</label>
                 <div class="row margin-btn-rows">
                     <label class="wrap-lablel col-sm-6 text-right" ng-attr-title="{{vm.vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_IN_BEFORE_COMPLETING_AUDIT}}">
                         {{vm.vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_IN_BEFORE_COMPLETING_AUDIT }}
@@ -96,7 +96,7 @@
                             ng-false-value="'F'"
                             ng-change="vm.dataChanged()"
                             ng-model="vm.domain.currentSelectedRecord.statusRequired"
-                            ng-focus="vm.helpModaListener(vm.vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_IN_BEFORE_COMPLETING_AUDIT, 'Require_Criteria_Status_Field', vm)" 
+                            ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_IN_BEFORE_COMPLETING_AUDIT, 'Require_Criteria_Status_Field', 'a1f88b7a15957212d29d4196641168040491502414b0008736f45fc7d92c581b:6')" 
                         />     
                     </div>
                 </div>

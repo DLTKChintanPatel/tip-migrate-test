@@ -23,13 +23,13 @@
                 <div class="col-md-3">
                     <select class="form-control" ng-disabled="vm.screenIsViewOnly"
                         ng-model="vm.tRIWarningOptions.ScheduleType" ng-change="vm.valueChanged()"
-                        ng-focus="vm.helpModaListener(vm.vari[0].SCHEDULE_TYPE, 'Schedule_Type', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].SCHEDULE_TYPE, 'Schedule_Type', 'a9099a50065a9bc68938383b6be7b658697055c6ac356ce610276eb59c6161e7:0')" >
                         <option ng-repeat="select in vm.scheduledTypes" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
                 <div class="col-md-2" style="text-align:right; padding-top:8px">
                     <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].SCHEDULE_INTERVAL}}" ng-focus="vm.helpModaListener(vm.vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', vm)"
+                        ng-attr-title="{{vm.vari[0].SCHEDULE_INTERVAL}}" ng-focus="vm.helpModalListener(vm.vari[0].SCHEDULE_INTERVAL, 'Schedule_Interval', 'a9099a50065a9bc68938383b6be7b658697055c6ac356ce610276eb59c6161e7:1')"
                         ng-if="vm.tRIWarningOptions.ScheduleType" >{{vm.vari[0].SCHEDULE_INTERVAL}}</label>
                 </div>
                 <div ng-if="vm.tRIWarningOptions.ScheduleType == 'Weekly'">
@@ -121,7 +121,7 @@
                 </div>
                 <div class="col-md-7">
                     <input class="form-control" ng-disabled="true" ng-model="vm.queryData.nextStartTime"
-                    ng-focus="vm.helpModaListener(vm.vari[0].NEXT_START_TIME, 'Next_Start_Time', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].NEXT_START_TIME, 'Next_Start_Time', 'a9099a50065a9bc68938383b6be7b658697055c6ac356ce610276eb59c6161e7:2')" />
                 </div>
             </div>
         </div>

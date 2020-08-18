@@ -8,7 +8,7 @@
                 <div class="col-md-6 col-sm-6">
                     <input id="notificationTemplate" type="text" class="form-control" ng-model="vm.domain.ncType.notiTempltReassigned"
                         ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.validateNotificationTemplate()"
-                        ng-focus="vm.helpModaListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', 'b65ab88feafb435dd8bbed488699cc31023894683660e2f6212250e98f13922d:0')" />
                     <span ng-click="vm.openNotificationTemplateFindForm()"
                         ng-hide="vm.screenIsViewOnly"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -21,7 +21,7 @@
                         <input type="checkbox" ng-model="vm.domain.ncType.useEmailForNc"
                         ng-true-value="'T'" ng-false-value="'F'"
                         ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
-                        ng-focus="vm.helpModaListener(vm.vari[0].SEND_EMAILS_WITH_NC_REASSIGNMENTS, 'Send_Email_with_NC_reassignments', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAILS_WITH_NC_REASSIGNMENTS, 'Send_Email_with_NC_reassignments', 'b65ab88feafb435dd8bbed488699cc31023894683660e2f6212250e98f13922d:1')" />
                         {{vm.vari[0].SEND_EMAILS_WITH_NC_REASSIGNMENTS}}
                     </label>
                 </div>

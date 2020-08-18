@@ -42,15 +42,15 @@
                     <fieldset class="scheduler-border">
                         <div class="col-xs-12 col-sm-6 col-md-4">
                             <div class="col-xs-12">
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER, 'Customer', vm)" >{{vm.vari[0].CUSTOMER}}</label>
+                                <label ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:0')" >{{vm.vari[0].CUSTOMER}}</label>
                             </div> 
                             <div class="col-sm-12 col-md-4">
                                 <input id="custNum" maxlength="30" type="text" class="form-control" ng-model="vm.dispData.customerNumber" readonly
-                                ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER_NUMBER, 'CUSTOMER_NUM', vm)">
+                                ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_NUMBER, 'CUSTOMER_NUM', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:1')">
                             </div>
                             <div class="col-sm-12 col-md-8">
                                 <input id="custName" maxlength="80" type="text" class="form-control" ng-model="vm.dispData.customerName" readonly
-                                ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER_NAME, 'CUSTOMER_NAME', vm)">
+                                ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_NAME, 'CUSTOMER_NAME', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:2')">
                             </div>
                         </div>
                         <div class="col-xs-12 col-sm-6 col-md-5"> 
@@ -68,7 +68,7 @@
                             </div> 
                             <div class="col-sm-12">
                                 <input id="relBusUnit" type="text" class="form-control" ng-model="vm.dispData.businessUnit" readonly
-                                ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)">
+                                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:3')">
                             </div>
                         </div>
                     </fieldset>
@@ -82,17 +82,17 @@
                                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].AUTOGEN_CUST_SN}}">{{vm.vari[0].AUTOGEN_CUST_SN}}</legend>
                                         <label class="radio-label">
                                             <input type="radio" ng-model="vm.dispData.autoGenSerialNumber" ng-disabled="vm.dispData.ro" value='O' ng-change="vm.autoGenChanged()"
-                                                ng-focus="vm.helpModaListener(vm.vari[0].OFF, 'Auto_Generate_Serial_Numbers', vm)" >
+                                                ng-focus="vm.helpModalListener(vm.vari[0].OFF, 'Auto_Generate_Serial_Numbers', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:4')" >
                                             {{vm.vari[0].OFF}}
                                         </label>
                                         <label class="radio-label">
                                             <input type="radio" ng-model="vm.dispData.autoGenSerialNumber" ng-disabled="vm.dispData.ro" value='S' ng-change="vm.autoGenChanged()"
-                                                ng-focus="vm.helpModaListener(vm.vari[0].FROM_SCREEN, 'Auto_Generate_Serial_Numbers', vm)" >
+                                                ng-focus="vm.helpModalListener(vm.vari[0].FROM_SCREEN, 'Auto_Generate_Serial_Numbers', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:5')" >
                                             {{vm.vari[0].FROM_SCREEN}}
                                         </label>
                                         <label class="radio-label">
                                             <input type="radio" ng-model="vm.dispData.autoGenSerialNumber" ng-disabled="vm.dispData.ro" value='I' ng-change="vm.autoGenChanged()"
-                                                ng-focus="vm.helpModaListener(vm.vari[0].FROM_INTERFACE, 'Auto_Generate_Serial_Numbers', vm)" >
+                                                ng-focus="vm.helpModalListener(vm.vari[0].FROM_INTERFACE, 'Auto_Generate_Serial_Numbers', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:6')" >
                                             {{vm.vari[0].FROM_INTERFACE}}
                                         </label>
                                         <label class="radio-label">
@@ -110,7 +110,7 @@
                                         </label>
                                         <label class="radio-label">
                                             <input type="radio" ng-model="vm.dispData.serialNumberUniqueness" ng-disabled="vm.dispData.ro || vm.dispData.autoGenSerialNumber == 'O'" value='F' ng-change="vm.dataChanged()"
-                                                ng-focus="vm.helpModaListener(vm.vari[0].PART_FAMILY, 'Part_Family', vm)" >
+                                                ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Part_Family', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:7')" >
                                             {{vm.vari[0].PART_FAMILY}}
                                         </label>
                                     </fieldset>
@@ -123,19 +123,19 @@
                                     <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
                                     <input id="startSer" type="text" maxlength="40" class="form-control" ng-model="vm.dispData.startingSerialNumber"
                                     ng-disabled="vm.dispData.serRo || vm.dispData.autoGenSerialNumber == 'O'" ng-change="vm.dataChanged()"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', vm)">
+                                    ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:8')">
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
                                     <label>{{vm.vari[0].LAST_SERIAL_NUMBER_USED}}</label>
                                     <input id="lastSer" type="text" maxlength="40" class="form-control" ng-model="vm.dispData.lastSerialNumberUsed"
                                     ng-disabled="vm.dispData.serRo || vm.dispData.autoGenSerialNumber == 'O'" ng-change="vm.dataChanged()"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].LAST_SERIAL_NUMBER_USED, 'Last_Serial_Number', vm)">
+                                    ng-focus="vm.helpModalListener(vm.vari[0].LAST_SERIAL_NUMBER_USED, 'Last_Serial_Number', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:9')">
                                 </div>    
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
                                     <label>{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
                                     <input id="endSer" type="text" maxlength="40" class="form-control" ng-model="vm.dispData.endingSerialNumber"
                                     ng-disabled="vm.dispData.serRo || vm.dispData.autoGenSerialNumber == 'O'" ng-change="vm.dataChanged()"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', vm)">
+                                    ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:10')">
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
                                     <div class="col-xs-12">
@@ -144,7 +144,7 @@
                                     <div class="col-xs-12">
                                         <input id="partFam" type="text" maxlength="50" class="form-control" ng-model="vm.dispData.partFamily"
                                         ng-disabled="vm.dispData.ro || vm.dispData.autoGenSerialNumber == 'O'" ng-blur="vm.partFamChanged()"
-                                        ng-focus="vm.helpModaListener(vm.vari[0].PART_FAMILY, 'Part_Family', vm)" >
+                                        ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Part_Family', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:11')" >
                                         <span ng-click="vm.findPartFamily()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" ng-if="!vm.dispData.ro && vm.dispData.autoGenSerialNumber != 'O'" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
@@ -152,7 +152,7 @@
                                     <label>{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                                     <input id="patFormat" type="text" maxlength="40" class="form-control" ng-model="vm.dispData.patternNumber"
                                     ng-disabled="vm.dispData.serRo || vm.dispData.autoGenSerialNumber == 'O'" ng-change="vm.dataChanged()"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', vm)" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:12')" >
                                 </div>
                             </fieldset>
                         </div>
@@ -172,17 +172,17 @@
                                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].AUTOGEN_CUST_SN}}">{{vm.vari[0].AUTO_GENERATE_SERIAL_NUMBERS}}</legend>
                                         <label class="radio-label">
                                             <input type="radio" ng-model="vm.dispData.pAutoGenSerialNumber" ng-disabled="true" value='O'
-                                            ng-focus="vm.helpModaListener(vm.vari[0].OFF, 'Auto_Generate_Serial_Numbers', vm)" >
+                                            ng-focus="vm.helpModalListener(vm.vari[0].OFF, 'Auto_Generate_Serial_Numbers', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:13')" >
                                             {{vm.vari[0].OFF}}
                                         </label>
                                         <label class="radio-label">
                                             <input type="radio" ng-model="vm.dispData.pAutoGenSerialNumber" ng-disabled="true" value='S'
-                                            ng-focus="vm.helpModaListener(vm.vari[0].FROM_SCREEN, 'Auto_Generate_Serial_Numbers', vm)" >
+                                            ng-focus="vm.helpModalListener(vm.vari[0].FROM_SCREEN, 'Auto_Generate_Serial_Numbers', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:14')" >
                                             {{vm.vari[0].FROM_SCREEN}}
                                         </label>
                                         <label class="radio-label">
                                             <input type="radio" ng-model="vm.dispData.pAutoGenSerialNumber" ng-disabled="true" value='I'
-                                            ng-focus="vm.helpModaListener(vm.vari[0].FROM_INTERFACE, 'Auto_Generate_Serial_Numbers', vm)" >
+                                            ng-focus="vm.helpModalListener(vm.vari[0].FROM_INTERFACE, 'Auto_Generate_Serial_Numbers', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:15')" >
                                             {{vm.vari[0].FROM_INTERFACE}}
                                         </label>
                                     </fieldset>
@@ -196,12 +196,12 @@
                                         </label>
                                         <label class="radio-label">
                                             <input type="radio" ng-model="vm.dispData.pSerialNumberUniqueness" ng-disabled="true" value='S'
-                                            ng-focus="vm.helpModaListener(vm.vari[0].SERIAL_NUMBER_UNIQUE, 'Serial_Number_Unqns', vm)" >
+                                            ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER_UNIQUE, 'Serial_Number_Unqns', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:16')" >
                                             {{vm.vari[0].SERIAL_NUMBER_UNIQUE}}
                                         </label>
                                         <label class="radio-label">
                                             <input type="radio" ng-model="vm.dispData.pSerialNumberUniqueness" ng-disabled="true" value='F'
-                                            ng-focus="vm.helpModaListener(vm.vari[0].PART_FAMILY, 'Part_Family', vm)" >
+                                            ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Part_Family', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:17')" >
                                             {{vm.vari[0].PART_FAMILY}}
                                         </label>
                                     </fieldset>
@@ -209,27 +209,27 @@
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
                                     <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label>
                                     <input id="roStartSer" maxlength="40" type="text" class="form-control" ng-model="vm.dispData.pStartingSerialNumber" readOnly
-                                    ng-focus="vm.helpModaListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', vm)" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:18')" >
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
                                     <label>{{vm.vari[0].LAST_SERIAL_NUMBER_USED}}</label>
                                     <input id="roLastSer" maxlength="40" type="text" class="form-control" ng-model="vm.dispData.pLastSerialNumberUsed" readOnly
-                                    ng-focus="vm.helpModaListener(vm.vari[0].LAST_SERIAL_NUMBER_USED, 'Last_Serial_Number', vm)" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].LAST_SERIAL_NUMBER_USED, 'Last_Serial_Number', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:19')" >
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
                                     <label>{{vm.vari[0].ENDING_SERIAL_NUMBER}}</label>
                                     <input id="roEndSer" maxlength="40" type="text" class="form-control" ng-model="vm.dispData.pEndingSerialNumber" readOnly
-                                    ng-focus="vm.helpModaListener(vm.vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', vm)" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:20')" >
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
                                     <label>{{vm.vari[0].PART_FAMILY}}</label>
                                     <input id="roPartFam" maxlength="50" type="text" class="form-control" ng-model="vm.dispData.pPartFamily" readOnly
-                                    ng-focus="vm.helpModaListener(vm.vari[0].PART_FAMILY, 'Part_Family', vm)" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Part_Family', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:21')" >
                                 </div>
                                 <div class="col-xs-12 col-sm-6 col-md-4 col-lg-3">
                                     <label>{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                                     <input id="roPatFormat" maxlength="40" type="text" class="form-control" ng-model="vm.dispData.pPatternNumber" readonly
-                                    ng-focus="vm.helpModaListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', vm)" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'ecd0308791aef07c7f9e8aa2da4e4716aabadf5ea8bbbbfe3d83efa9b5f261bf:22')" >
                                 </div>
                             </fieldset>
                         </div>

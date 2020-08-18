@@ -8,7 +8,7 @@
                 <div class="col-md-2 col-sm-4">
                     <select ng-model="vm.record.inspPriority" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
                         ng-options="item for item in vm.domain.priorityComboList" style="width: 100px;"
-                        ng-focus="vm.helpModaListener(vm.vari[0].PRIORITY, 'Priority', vm)" ></select>
+                        ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Priority', '9941b237be8a8b6a40a61fd2225ae2af56692823caa51ec53d6489afc539616f:0')" ></select>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -19,7 +19,7 @@
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" ng-model="vm.record.poNumber" list="poNumberMRUList" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord'
                             ng-change="vm.dataModified()" maxlength="16" capitalize="true" name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].PO_NUMBER, 'PO_Number', vm)" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', '9941b237be8a8b6a40a61fd2225ae2af56692823caa51ec53d6489afc539616f:1')" />
                         <span ng-click="vm.openPoNumberFindForm()" ng-hide="vm.domain.isScreenReadOnly || !vm.domain.newRecord" style="pointer-events: auto;cursor:pointer;"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -37,7 +37,7 @@
                 <div class="col-md-2 col-sm-4">
                     <input type="text" validate-number step="1" class="form-control" ng-model="vm.record.lineNumber" ng-disabled='vm.domain.isScreenReadOnly || !vm.domain.newRecord'
                         ng-change="vm.dataModified()" max="9999999999" onkeypress="if(this.value.length == 10) return false;"
-                        ng-focus="vm.helpModaListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '9941b237be8a8b6a40a61fd2225ae2af56692823caa51ec53d6489afc539616f:2')" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -46,7 +46,7 @@
                 </div>
                 <div class="col-md-2 col-sm-4">
                     <input type="date" class="form-control" ng-model="vm.record.clearDate" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_PRIORITY_ENDS, 'Date_Priority_Ends', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_PRIORITY_ENDS, 'Date_Priority_Ends', '9941b237be8a8b6a40a61fd2225ae2af56692823caa51ec53d6489afc539616f:3')" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -55,7 +55,7 @@
                 </div>
                 <div class="col-md-2 col-sm-4">
                     <input type="text" class="form-control" ng-model="vm.record.dateAdded" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', '9941b237be8a8b6a40a61fd2225ae2af56692823caa51ec53d6489afc539616f:4')" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -64,7 +64,7 @@
                 </div>
                 <div class="col-md-2 col-sm-4">
                     <input type="text" class="form-control" ng-model="vm.record.addedBy" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].ADDED_BY, 'Added_By', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].ADDED_BY, 'Added_By', '9941b237be8a8b6a40a61fd2225ae2af56692823caa51ec53d6489afc539616f:5')" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -73,7 +73,7 @@
                 </div>
                 <div class="col-md-2 col-sm-4">
                     <input type="text" class="form-control" ng-model="vm.record.editDate" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9941b237be8a8b6a40a61fd2225ae2af56692823caa51ec53d6489afc539616f:6')" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -82,7 +82,7 @@
                 </div>
                 <div class="col-md-2 col-sm-4">
                     <input type="text" class="form-control" ng-model="vm.record.editBy" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)"/>
+                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9941b237be8a8b6a40a61fd2225ae2af56692823caa51ec53d6489afc539616f:7')"/>
                 </div>
             </div>
         </div>

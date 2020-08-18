@@ -32,7 +32,7 @@
                         <input ng-change="vm.valueChanged()" class="form-control" type="date"
                             id="calDueDatebyEmployee" ng-model="vm.currentSelectedRecord.calDueDate"
                             ng-disabled="true"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', vm)" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '474865da115abf81af9c0dfdadb8215cfafbe41aac67b10ce01a99371f6a4cb7:0')" />
                     </div>
                 </div>
             </fieldset>
@@ -57,7 +57,7 @@
                         </div>
                         <div class="col-sm-8 has-feedback">
                             <input type="text" id="customer" class="form-control" capitalize="true" ng-model="vm.domain.outToCustomerInfo.customer" ng-change=""
-                            ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER, 'Customer', vm)">
+                            ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '474865da115abf81af9c0dfdadb8215cfafbe41aac67b10ce01a99371f6a4cb7:1')">
                             <span ng-click="vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -69,7 +69,7 @@
                         </div>
                         <div class="col-sm-6 has-feedback">
                             <input type="text" id="programCode" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.programCode" ng-change=""
-                            ng-focus="vm.helpModaListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', '474865da115abf81af9c0dfdadb8215cfafbe41aac67b10ce01a99371f6a4cb7:2')" >
                             <span ng-click="vm.openProgramFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -82,7 +82,7 @@
                         </div>
                         <div class="col-sm-6 has-feedback">
                             <input type="text" id="owningContract" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.contract"
-                            ng-focus="vm.helpModaListener(vm.vari[0].OWNING_CONTRACT, 'Owning_Contract', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].OWNING_CONTRACT, 'Owning_Contract', '474865da115abf81af9c0dfdadb8215cfafbe41aac67b10ce01a99371f6a4cb7:3')" >
                             <span ng-click="vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -105,12 +105,12 @@
                         <div class="col-sm-4">
                             <input type="text" id="packingSlipMsNumDD250" class="form-control" capitalize="true" capitalize="true"
                             ng-model="vm.domain.outToCustomerInfo.packingSlipMsNumDD250" ng-change=""
-                            ng-focus="vm.helpModaListener(vm.vari[0].PACKING_SLIP_MS_NUMBERS, 'Packing_Slip_MS_Numbers', vm)">
+                            ng-focus="vm.helpModalListener(vm.vari[0].PACKING_SLIP_MS_NUMBERS, 'Packing_Slip_MS_Numbers', '474865da115abf81af9c0dfdadb8215cfafbe41aac67b10ce01a99371f6a4cb7:4')">
                         </div>
                         <div class="col-sm-4">
                             <input type="text" id="packingSlipMsNumDD1149" class="form-control" capitalize="true" capitalize="true"
                             ng-model="vm.domain.outToCustomerInfo.packingSlipMsNumDD1149" ng-change=""
-                            ng-focus="vm.helpModaListener(vm.vari[0].PACKING_SLIP_MS_NUMBERS, 'Packing_Slip_MS_Numbers', vm)">
+                            ng-focus="vm.helpModalListener(vm.vari[0].PACKING_SLIP_MS_NUMBERS, 'Packing_Slip_MS_Numbers', '474865da115abf81af9c0dfdadb8215cfafbe41aac67b10ce01a99371f6a4cb7:5')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -119,14 +119,14 @@
                         </div>
                         <div class="col-sm-3">
                             <input type="text" id="shippingDocuments" class="form-control" capitalize="true" ng-model="vm.domain.outToCustomerInfo.shippingDocuments" ng-change=""
-                            ng-focus="vm.helpModaListener(vm.vari[0].SHIPPING_DOCUMENTS, 'Shipper_Number', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].SHIPPING_DOCUMENTS, 'Shipper_Number', '474865da115abf81af9c0dfdadb8215cfafbe41aac67b10ce01a99371f6a4cb7:6')" >
                         </div>
                         <div class="col-sm-3">
                             <label>{{vm.vari[0].DATE_OF_SHIPPER_DOCUMENT}}</label>
                         </div>
                         <div class="col-sm-3">
                             <input type="date" id="dateOfShipperDocument" class="form-control" ng-model="vm.domain.outToCustomerInfo.dateOfShipperDocumentForUI" ng-change=""
-                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_OF_SHIPPER_DOCUMENT, 'Date_of_Shipper_Document', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_SHIPPER_DOCUMENT, 'Date_of_Shipper_Document', '474865da115abf81af9c0dfdadb8215cfafbe41aac67b10ce01a99371f6a4cb7:7')" >
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -135,14 +135,14 @@
                         </div>
                         <div class="col-sm-3">
                             <input type="text" id="shipperAuthDoc" class="form-control" capitalize="true"  ng-model="vm.domain.outToCustomerInfo.shipperAuthDoc" ng-change=""
-                            ng-focus="vm.helpModaListener(vm.vari[0].SHIPPER_AUTH_DOC, 'SHIPPER_AUTH_DOC', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].SHIPPER_AUTH_DOC, 'SHIPPER_AUTH_DOC', '474865da115abf81af9c0dfdadb8215cfafbe41aac67b10ce01a99371f6a4cb7:8')" >
                         </div>
                         <div class="col-sm-3">
                             <label>{{vm.vari[0].DATE_SENT}}</label>
                         </div>
                         <div class="col-sm-3">
                             <input type="date" id="dateSent" class="form-control" ng-model="vm.domain.outToCustomerInfo.dateSentForUI" ng-change=""
-                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_SENT, 'Date_Sent', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_SENT, 'Date_Sent', '474865da115abf81af9c0dfdadb8215cfafbe41aac67b10ce01a99371f6a4cb7:9')" >
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -151,7 +151,7 @@
                         </div>
                         <div class="col-sm-3">
                             <input type="date" id="shipperAuthDate" class="form-control" ng-model="vm.domain.outToCustomerInfo.shipperAuthDateForUI" ng-change=""
-                            ng-focus="vm.helpModaListener(vm.vari[0].SHIPPER_AUTH_DATE, 'SHIPPER_AUTH_DATE', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].SHIPPER_AUTH_DATE, 'SHIPPER_AUTH_DATE', '474865da115abf81af9c0dfdadb8215cfafbe41aac67b10ce01a99371f6a4cb7:10')" >
                         </div>
                     </div>
                 </div>

@@ -6,7 +6,7 @@
                     <label>{{vm.vari[0].PROJECT}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" list="projectMRUList" ng-model="vm.domain.query.project" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].PROJECT, 'Priority', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Priority', '39fe1237d10b456c7a8864c4a74860d720d8eeaa4cc73ace4a07e96740147b49:0')" />
                         <span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -20,7 +20,7 @@
                 <div class="col-ms-6 col-sm-12">
                     <label>{{vm.vari[0].PRIORITY}}</label>
                     <select ng-model="vm.domain.query.inspPriority" class="form-control" ng-options="item for item in vm.domain.priorityComboList" style="width: 100px;"
-                    ng-focus="vm.helpModaListener(vm.vari[0].PRIORITY, 'Project_Number', vm)" ></select>
+                    ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Project_Number', '39fe1237d10b456c7a8864c4a74860d720d8eeaa4cc73ace4a07e96740147b49:1')" ></select>
                 </div>
             </div>
         </div>

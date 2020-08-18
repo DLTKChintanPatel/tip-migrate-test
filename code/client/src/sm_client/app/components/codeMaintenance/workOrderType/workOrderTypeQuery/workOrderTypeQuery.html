@@ -3,7 +3,7 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '54bf4838db327b9bd46b6b9238bb296cd2d8e2b06b94e59b1da9ecd987954fd5:0')" ></div>
                 <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
@@ -15,7 +15,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER_TYPE}}">{{vm.vari[0].WORK_ORDER_TYPE}}</label>
                 <input type="text" maxlength="60" class="form-control uppercase" ng-model="vm.domain.queryData.workOrderType" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].WORK_ORDER_TYPE, 'Work_Order_Type', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER_TYPE, 'Work_Order_Type', '54bf4838db327b9bd46b6b9238bb296cd2d8e2b06b94e59b1da9ecd987954fd5:1')" >
             </div>
         </div>
     </div>
@@ -24,7 +24,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="120" class="form-control" ng-model="vm.domain.queryData.workOrderTypeDesc" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '54bf4838db327b9bd46b6b9238bb296cd2d8e2b06b94e59b1da9ecd987954fd5:2')" >
             </div>
         </div>
     </div>
@@ -32,7 +32,7 @@
         <div class="col-md-12">
             <div class="equal-margin has-feedback">
                 <div id="autoAssignSerialNumbers" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.autoAssignSerialNumbers"
-                ng-focus="vm.helpModaListener(vm.vari[0].AUTO_ASSIGN_SERIAL_NUMBERS, 'Auto_Assign_Serial_Numbers', vm)"></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].AUTO_ASSIGN_SERIAL_NUMBERS, 'Auto_Assign_Serial_Numbers', '54bf4838db327b9bd46b6b9238bb296cd2d8e2b06b94e59b1da9ecd987954fd5:3')"></div>
                 <label >{{vm.vari[0].AUTO_ASSIGN_SERIAL_NUMBERS}}</label>
             </div>
         </div>
@@ -41,7 +41,7 @@
         <div class="col-md-12">
             <div class="equal-margin has-feedback">
                 <div id="suppressAutoCreateTc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.suppressAutoCreateTc"
-                ng-focus="vm.helpModaListener(vm.vari[0].SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE, 'Suppress_Auto_Creation_of', vm)" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE, 'Suppress_Auto_Creation_of', '54bf4838db327b9bd46b6b9238bb296cd2d8e2b06b94e59b1da9ecd987954fd5:4')" ></div>
                 <label>{{vm.vari[0].SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE}}</label>
             </div>
         </div>
@@ -50,7 +50,7 @@
         <div class="col-md-12">
             <div class="equal-margin has-feedback">
                 <div id="updateUID" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.updateUidOnReassign"
-                ng-focus="vm.helpModaListener(vm.vari[0].UPDATE_UID_ON_REASSIGN, 'UPDATE_UID_ON_REASSIGN', vm)"></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].UPDATE_UID_ON_REASSIGN, 'UPDATE_UID_ON_REASSIGN', '54bf4838db327b9bd46b6b9238bb296cd2d8e2b06b94e59b1da9ecd987954fd5:5')"></div>
                 <label>{{vm.vari[0].UPDATE_UID_ON_REASSIGN}}</label>
             </div>
         </div>

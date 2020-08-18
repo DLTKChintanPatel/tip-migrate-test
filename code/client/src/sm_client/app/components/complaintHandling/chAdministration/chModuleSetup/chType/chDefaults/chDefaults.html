@@ -10,7 +10,7 @@
                     <div class="col-sm-5">
                         <select ng-model="vm.domain.currentSelectedRecord.dfltSourceCode" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
                         ng-options="item for item in vm.domain.sourceCodes"
-                        ng-focus="vm.helpModaListener(vm.vari[0].SOURCE_CODE, 'Source_Code', vm)" ></select>
+                        ng-focus="vm.helpModalListener(vm.vari[0].SOURCE_CODE, 'Source_Code', 'ee0bd527f491b7ba1d985b76b318fb1feb1a816fae3586fa536eb2c5d0b21908:0')" ></select>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -20,12 +20,12 @@
                     <div class="col-sm-2">
                         <input type="text" maxlength="6" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                         ng-model="vm.domain.currentSelectedRecord.dfltCustomerType" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER_TYPE, 'Customer_Type', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_TYPE, 'Customer_Type', 'ee0bd527f491b7ba1d985b76b318fb1feb1a816fae3586fa536eb2c5d0b21908:1')" >
                     </div>
                     <div class="col-sm-3">
                         <select ng-model="vm.domain.currentSelectedRecord.dfltCustomerTypeDesc" class="form-control" ng-disabled="vm.domain.isScreenReadOnly"
                         ng-change="vm.customerTypesModified()" ng-options="item for item in vm.domain.customerTypesDetails"
-                        ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER_TYPE, 'Customer_Type', vm)" ></select>                        
+                        ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_TYPE, 'Customer_Type', 'ee0bd527f491b7ba1d985b76b318fb1feb1a816fae3586fa536eb2c5d0b21908:2')" ></select>                        
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -35,7 +35,7 @@
                     <div class="col-sm-3">
                         <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                         ng-model="vm.domain.currentSelectedRecord.dfltChLotQty" max="99999999999999" onkeypress="if(this.value.length == 14) return false;"
-                        ng-focus="vm.helpModaListener(vm.vari[0].LOT_QUANTITY, 'Lot_Quantity', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOT_QUANTITY, 'Lot_Quantity', 'ee0bd527f491b7ba1d985b76b318fb1feb1a816fae3586fa536eb2c5d0b21908:3')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -45,7 +45,7 @@
                     <div class="col-sm-3">
                         <input type="text" validate-number class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                         ng-model="vm.domain.currentSelectedRecord.dfltChQtyCh" max="99999999999999" onkeypress="if(this.value.length == 14) return false;"
-                        ng-focus="vm.helpModaListener(vm.vari[0].COMPLAINT_QUANTITY, 'Quantity', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].COMPLAINT_QUANTITY, 'Quantity', 'ee0bd527f491b7ba1d985b76b318fb1feb1a816fae3586fa536eb2c5d0b21908:4')" >
                     </div>
                 </div>
             </fieldset>
@@ -63,7 +63,7 @@
                     <div class="col-sm-6">
                         <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                         ng-model="vm.domain.currentSelectedRecord.dfltManufactureSite" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].MANUFACTURING_SITE, 'Manufacturing_Site', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING_SITE, 'Manufacturing_Site', 'ee0bd527f491b7ba1d985b76b318fb1feb1a816fae3586fa536eb2c5d0b21908:5')" >
                         <span ng-click="vm.openManufacturerFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
@@ -74,7 +74,7 @@
                     <div class="col-sm-4">
                         <input type="text" maxlength="20" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                         ng-model="vm.domain.currentSelectedRecord.dfltDeviceType" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DEVICE_TYPE, 'Device_Type', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_TYPE, 'Device_Type', 'ee0bd527f491b7ba1d985b76b318fb1feb1a816fae3586fa536eb2c5d0b21908:6')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -84,7 +84,7 @@
                     <div class="col-sm-4">
                         <input type="text" maxlength="20" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                         ng-model="vm.domain.currentSelectedRecord.dfltProductModelNum" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].MODEL_NUMBER, 'Model_Number', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].MODEL_NUMBER, 'Model_Number', 'ee0bd527f491b7ba1d985b76b318fb1feb1a816fae3586fa536eb2c5d0b21908:7')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -94,7 +94,7 @@
                     <div class="col-sm-5">
                         <input type="text" maxlength="30" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                         ng-model="vm.domain.currentSelectedRecord.dfltLotNumber" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].LOT_NUMBER, 'Lot_Code', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOT_NUMBER, 'Lot_Code', 'ee0bd527f491b7ba1d985b76b318fb1feb1a816fae3586fa536eb2c5d0b21908:8')" >
                     </div>
                 </div>
             </fieldset>
@@ -112,7 +112,7 @@
                     <div class="col-sm-4">
                         <select ng-model="vm.domain.currentSelectedRecord.dfltEventLocation" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
                         ng-options="item for item in vm.domain.eventLocations"
-                        ng-focus="vm.helpModaListener(vm.vari[0].EVENT_LOCATION, 'Event_Location', vm)" ></select>
+                        ng-focus="vm.helpModalListener(vm.vari[0].EVENT_LOCATION, 'Event_Location', 'ee0bd527f491b7ba1d985b76b318fb1feb1a816fae3586fa536eb2c5d0b21908:9')" ></select>
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -122,7 +122,7 @@
                     <div class="col-sm-5">
                         <input type="text" maxlength="40" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                         ng-model="vm.domain.currentSelectedRecord.dfltDeviceSiteLoc" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DEVICE_SITE_LOCATION, 'Device_Site_Location', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_SITE_LOCATION, 'Device_Site_Location', 'ee0bd527f491b7ba1d985b76b318fb1feb1a816fae3586fa536eb2c5d0b21908:10')" >
                     </div>
                 </div>
             </fieldset>

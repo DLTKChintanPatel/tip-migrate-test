@@ -16,7 +16,7 @@
             <div class="equal-margin has-feedback form-group">
                 <input type="text" class="form-control" ng-keydown="($event.keyCode == 13 || $event.keyCode == 9) && vm.inputToolOption()" ng-disabled="vm.domain.viewOnly"
                 ng-class="{'required-field': vm.domain.newRecord}" ng-model="vm.domain.toolNum" capitalize="true" name="none" autocomplete="off"
-                 ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)" >
+                 ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '9c95914b3f2d3675600ff3e6356eb48a9a36ec957a2d46c9df1d08b7fd31b511:0')" >
                 <span ng-click="vm.openToolNumberFindForm()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>

@@ -53,9 +53,9 @@
         <div class="col-md-12">
             <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
             <div id="inspRemarkContainer" dx-html-editor="vm.getEditorConfig()"
-            ng-focus="vm.helpModaListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', vm)" ></div>
+            ng-focus="vm.helpModalListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '36212b92e4e323fd581f5112f9c5bcf0d01b9e3390f6a6da3405545eec478da1:0')" ></div>
             <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)"
-            ng-focus="vm.helpModaListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', vm)"></attachmentbar>
+            ng-focus="vm.helpModalListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '36212b92e4e323fd581f5112f9c5bcf0d01b9e3390f6a6da3405545eec478da1:1')"></attachmentbar>
         </div>
     </div>
     <div class="row" style="margin-top:5px; margin-bottom:5px;">
@@ -135,14 +135,14 @@
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
                             <input type="text" class="form-control" ng-model="vm.domain.gtSelectRow.toolNum" readonly name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '36212b92e4e323fd581f5112f9c5bcf0d01b9e3390f6a6da3405545eec478da1:2')" >
                         </div>
                         <div class="col-md-2 col-sm-6 col-xs-6">
                             <label>{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
                             <input type="text" class="form-control" ng-model="vm.domain.gtSelectRow.toolNumDesc" readonly name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '36212b92e4e323fd581f5112f9c5bcf0d01b9e3390f6a6da3405545eec478da1:3')" >
                         </div>
                     </div>  
                 <div class="row margin-btn-rows">   

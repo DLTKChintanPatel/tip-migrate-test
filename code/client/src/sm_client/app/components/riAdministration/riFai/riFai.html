@@ -49,7 +49,7 @@
                 </div>
                 <div class="col-md-5 has-feedback">
                     <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.currentRecord.partNumber" ng-disabled="!vm.domain.isNewRecord" name="none"
-                    autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" >
+                    autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'c92c842f97ad3cf2c6f6579d623659600b42cb2dbcf931c1de9360888f91e91e:0')" >
                     <span ng-click="vm.openPartFind()" ng-hide="!vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                     class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
@@ -66,7 +66,7 @@
                 </div>
                 <div class="col-md-5 has-feedback">
                     <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.currentRecord.partRevision" ng-disabled="!vm.domain.isNewRecord" name="none"
-                    autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_REVISION, 'Part_Revision', vm)" >
+                    autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'c92c842f97ad3cf2c6f6579d623659600b42cb2dbcf931c1de9360888f91e91e:1')" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -75,7 +75,7 @@
                 </div>
                 <div class="col-md-5 has-feedback">
                     <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.currentRecord.vnumber" ng-blur="vm.validateSupplierAndGetSiteCodes()" capitalize="true"
-                    ng-disabled="!vm.domain.isNewRecord" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER, 'Supplier', vm)" >
+                    ng-disabled="!vm.domain.isNewRecord" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'c92c842f97ad3cf2c6f6579d623659600b42cb2dbcf931c1de9360888f91e91e:2')" >
                     <span ng-click="vm.openSupplierFindForm()" ng-hide="!vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span><span ng-disabled="!vm.domain.currentRecord" ng-click="vm.showInfoDrilldownFrom(vm.domain.currentRecord.vnumber, vm.vari[0].SUPPLIER, vm.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, vm.domain.currentRecord.siteCode)" ng-hide="vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
                 </div>
             </div>
@@ -87,7 +87,7 @@
                 </div>
                 <div class="col-md-5">
                     <select ng-model="vm.domain.currentRecord.siteCode" class="form-control" ng-options="temp for temp in vm.domain.siteCodeList" ng-disabled="!vm.domain.isNewRecord"
-                    ng-focus="vm.helpModaListener(vm.vari[0].SITE_CODE, 'Site_Code', vm)"></select>
+                    ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', 'c92c842f97ad3cf2c6f6579d623659600b42cb2dbcf931c1de9360888f91e91e:3')"></select>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -96,7 +96,7 @@
                 </div>
                 <div class="col-md-5">
                     <input type="text" maxlength="25" class="form-control" ng-model="vm.domain.currentRecord.manufacturer" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].MANUFACTURER, 'Manufacturer', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURER, 'Manufacturer', 'c92c842f97ad3cf2c6f6579d623659600b42cb2dbcf931c1de9360888f91e91e:4')" >
                 </div>
             </div>
         </div>

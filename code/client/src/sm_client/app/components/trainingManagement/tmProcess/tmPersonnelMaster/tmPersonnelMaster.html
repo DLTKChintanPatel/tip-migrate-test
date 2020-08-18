@@ -27,7 +27,7 @@
         <div class="col-md-3 col-sm-10">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PERSONNEL_ID}}" >{{vm.vari[0].PERSONNEL_ID}}</label>
             <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentSelectedRecord.personnelId"
-                readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PERSONNEL_ID, 'Personnel_ID', vm)">
+                readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_ID, 'Personnel_ID', '5b1ad10fb9d4c22f277dbe834c8682f2bafef00ae930de39dec69110109e3a05:0')">
         </div>
         <div class="col-md-6 col-sm-12">
             <input type="text" maxlength="60" style="margin-top: 19px;" class="form-control" ng-model="vm.domain.currentSelectedRecord.pisn"
@@ -36,7 +36,7 @@
         <div class="col-md-3 col-sm-12">
             <label class="wrap-lablel" >{{vm.vari[0].BUSINESS_UNIT}}</label>
             <input type="text" maxlength="3" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit"
-                readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)">
+                readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '5b1ad10fb9d4c22f277dbe834c8682f2bafef00ae930de39dec69110109e3a05:1')">
         </div>
     </div>
     <div id="print-view-container">
@@ -123,7 +123,7 @@
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <label>{{ vm.vari[0].COMMENTS }}</label>
                         <div id="commentAuditContainer" dx-html-editor="vm.getEditorConfig()"
-                        ng-focus="vm.helpModaListener(vm.vari[0].COMMENTS, 'Comments_Global', vm)"></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '5b1ad10fb9d4c22f277dbe834c8682f2bafef00ae930de39dec69110109e3a05:2')"></div>
                     </div>
                 </div>
             </div>

@@ -3,7 +3,7 @@
             <div class="col-md-12">
                 <div class="pull-right">
                     <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                    ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                    ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '14ceb29ece3271b4637038937fdae7f31bfd1afeb452a55f70d74e058130b4ee:0')" ></div>
                     <label> {{vm.vari[0].ACTIVE}}</label>
                     <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                     <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
@@ -15,7 +15,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FEDERAL_SUPPLY_CODE}}">{{vm.vari[0].FEDERAL_SUPPLY_CODE}}</label>
                     <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.fedSupplyCode" capitalize="true" id="fedSupplyCode" name="fedSupplyCode"
-                    autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].FEDERAL_SUPPLY_CODE, 'Federal_Supply_Code', vm)" >
+                    autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FEDERAL_SUPPLY_CODE, 'Federal_Supply_Code', '14ceb29ece3271b4637038937fdae7f31bfd1afeb452a55f70d74e058130b4ee:1')" >
                 </div>
             </div>
         </div>
@@ -24,7 +24,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.fedSupplyCodeDesc" id="fedSupplyCodeDesc" name="fedSupplyCodeDesc"
-                    autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
+                    autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '14ceb29ece3271b4637038937fdae7f31bfd1afeb452a55f70d74e058130b4ee:2')" >
                 </div>
             </div>
         </div>

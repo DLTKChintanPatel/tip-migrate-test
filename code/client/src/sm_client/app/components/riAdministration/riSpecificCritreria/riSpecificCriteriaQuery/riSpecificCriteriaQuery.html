@@ -5,7 +5,7 @@
                 <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].PART_NUMBER }}</label>
                 <div class="input-group add-on" style="width: 100%;">
                     <input type="text" ng-model="vm.domain.queryObject.partNumber" class="form-control input" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}"
-                    name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" />
+                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:0')" />
                     <span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <!-- <select ng-model="vm.domain.queryObject.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.element.isReadOnly" ng-change="vm.domain.queryObject.operationMethodSet()"></select> -->
@@ -13,44 +13,44 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION }}</label>
                 <input type="text" maxlength = "20" ng-model="vm.domain.queryObject.partRevision" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_REVISION, 'Part_Revision', vm)" />
+                name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:1')" />
                 <!-- <select ng-model="vm.domain.queryObject.partNumber" class="form-control" ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.domain.queryObject.element.isReadOnly" ng-change="vm.domain.queryObject.operationMethodSet()"></select> -->
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                 <div class="input-group add-on" style="width: 100%;">
                     <input type="text" class="form-control input" ng-model="vm.domain.queryObject.supplierNumber" ng-change="vm.updateSiteCode()" capitalize="true" name="none"
-                    autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER, 'Supplier', vm)" >
+                    autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:2')" >
                     <span ng-click="vm.openSupplierFindModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="equal-margin">
                 <label style="width:170px;">{{vm.vari[0].SITE_CODE}}</label>
                 <select class="form-control" ng-disabled="!vm.userData.activateSupplierBySiteCode" class="form-control input-sm " ng-model="vm.domain.queryObject.siteCode"
-                ng-options="siteCode for siteCode in vm.siteCodeList" ng-focus="vm.helpModaListener(vm.vari[0].SITE_CODE, 'Site_Code', vm)" ></select>
+                ng-options="siteCode for siteCode in vm.siteCodeList" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:3')" ></select>
             </div>
             <div class=" equal-margin ">
                 <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].MANUFACTURER }}</label>
                 <div class="input-group add-on" style="width: 100%;">
                     <input type="text" ng-model="vm.domain.queryObject.manufacturer" class="form-control input" ng-class="{'required-field': vm.element.drawRedBorder}"
-                    name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].MANUFACTURER, 'Manufacturer', vm)" />
+                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURER, 'Manufacturer', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:4')" />
                     <span ng-click="vm.openManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class=" equal-margin ">
                 <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].PO_NUMBER }}</label>
                 <input type="text" ng-model="vm.domain.queryObject.poNumber" class="form-control" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}"
-                name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PO_NUMBER, 'PO_Number', vm)" />
+                name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:5')" />
             </div>
             <div class=" equal-margin ">
                 <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].PO_LINE_NUMBER }}</label>
                 <input type="text" validate-number ng-model="vm.domain.queryObject.poLine" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                ng-focus="vm.helpModaListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', vm)" />
+                ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:6')" />
             </div>
             <div class=" equal-margin ">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].DEVICE_ID }}</label>
                 <input type="text" ng-model="vm.domain.queryObject.machineDataDeviceId" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                ng-focus="vm.helpModaListener(vm.vari[0].DEVICE_ID, 'DEVICE_ID', vm)" />
+                ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_ID, 'DEVICE_ID', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:7')" />
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
@@ -58,30 +58,30 @@
                 <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].CUSTOMER }}</label>
                 <div class="input-group add-on" style="width: 100%;">
                     <input type="text" ng-model="vm.domain.queryObject.customer" class="form-control input" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}"
-                    name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER, 'Customer', vm)"/>
+                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:8')"/>
                     <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}">{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}</label>
                 <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.queryObject.critCode" maxlength="15" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].SPECIFIC_CRITERIA_CODE, 'Specific_Criteria_Code', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_CRITERIA_CODE, 'Specific_Criteria_Code', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:9')" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED_FROM}}">{{vm.vari[0].DATE_REVISED_FROM }}</label>
                 <input type="date" ng-model="vm.domain.queryObject.dateRevisedFrom" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED_FROM, 'Date_Revised_or_Date_Reviewed', vm)" />
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED_FROM, 'Date_Revised_or_Date_Reviewed', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:10')" />
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED_TO}}">{{vm.vari[0].DATE_REVISED_TO }}</label>
                 <input type="date" ng-model="vm.domain.queryObject.dateRevisedTo" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
-                ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED_TO, 'Date_Revised_or_Date_Reviewed', vm)" />
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED_TO, 'Date_Revised_or_Date_Reviewed', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:11')" />
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].REVISED_BY }}</label>
                 <div class="input-group add-on" style="width: 100%;">
                     <input type="text" ng-model="vm.domain.queryObject.revisedBy" class="form-control input" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:12')" />
                     <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -89,14 +89,14 @@
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{vm.vari[0].SKILL_LEVEL}}</label>
                 <div class="input-group add-on" style="width: 100%;">
                     <input type="text" class="form-control input" ng-model="vm.domain.queryObject.skillLevel" capitalize="true" maxlength="10" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:13')" >
                     <span ng-click="vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="equal-margin">
                 <label class="fixed-length" style="width:170px;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}">{{vm.vari[0].ACCOUNTABILITY_TYPE }}</label>
                 <select class="form-control" ng-model="vm.domain.queryObject.accountability" ng-disabled="vm.isScreenReadOnly"
-                ng-focus="vm.helpModaListener(vm.vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:14')" >
                     <option ng-repeat="select in vm.accountabilityArray" value="{{select}}">{{select}}</option>
                 </select>             
             </div>
@@ -124,7 +124,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.domain.queryObject.active"
-                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'a9b19ff325ed6737e01af422954d32caaf416bbcb6826c0ff30a239b576d4f2f:15')" ></div>
                 <label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-default" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>

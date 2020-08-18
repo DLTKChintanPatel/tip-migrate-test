@@ -3,7 +3,7 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'ca09e404c870cf68b8c38f63dcda313964fd142320ac3b6666f5afaad267fcbe:0')" ></div>
                 <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
@@ -15,7 +15,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SURVEY_APPROVAL_CLASS}}">{{vm.vari[0].SURVEY_APPROVAL_CLASS}}</label>
                 <input type="text" maxlength="10" class="form-control uppercase" ng-model="vm.domain.queryData.appClass" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].SURVEY_APPROVAL_CLASS, 'Survey_Approval_Class', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].SURVEY_APPROVAL_CLASS, 'Survey_Approval_Class', 'ca09e404c870cf68b8c38f63dcda313964fd142320ac3b6666f5afaad267fcbe:1')" >
             </div>
         </div>
     </div>
@@ -24,7 +24,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.appDescription"  autocomplete="off" name="none"
-                ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" />
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'ca09e404c870cf68b8c38f63dcda313964fd142320ac3b6666f5afaad267fcbe:2')" />
             </div>
         </div>
     </div>

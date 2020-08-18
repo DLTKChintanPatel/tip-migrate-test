@@ -3,7 +3,7 @@
         <div class="col-md-offset-9 col-md-3 col-sm-12">
             <label>
                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.queryObject.rstatus"
-                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" >
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:0')" >
                 {{vm.vari[0].ACTIVE}}</label> 
             <button class="btn btn-md btn-default" ng-click="vm.clearScreen()">{{ vm.vari[0].CLEAR }}</button>
             <button class="btn btn-md btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].QUERY }}</button>
@@ -14,7 +14,7 @@
             <div class="row margin-btn-rows">
                 <div class="col-md-offset-2 col-md-5 col-sm-6">
                     <div id="recordUsedInFirstRcptChk" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.recordUsedInFirstRcptChk"
-                    ng-focus="vm.helpModaListener(vm.vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING, 'Record_used_in_First_Receipt', vm)" ></div>
+                    ng-focus="vm.helpModalListener(vm.vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING, 'Record_used_in_First_Receipt', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:1')" ></div>
                     <label>{{vm.vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING}} </label>
                 </div>
             </div>
@@ -24,7 +24,7 @@
                 </div>
                 <div class="col-md-5 col-sm-6 has-feedback">
                     <input type="text" class="form-control uppercase" ng-model="vm.domain.queryObject.partNumber" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:2')" >
                     <span ng-click="vm.openPartFindForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -34,7 +34,7 @@
                 </div>
                 <div class="col-md-5 col-sm-6">
                     <input type="text" maxlength = "20" class="form-control " ng-model="vm.domain.queryObject.partRev" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].PART_REVISION, 'Part_Revision', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:3')" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -43,7 +43,7 @@
                 </div>
                 <div class="col-md-5 col-sm-6 has-feedback">
                     <input type="text" class="form-control " ng-model="vm.domain.queryObject.supplier" ng-blur="vm.validateSupplierAndGetSiteCodes()" capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER, 'Supplier', vm)">
+                    ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:4')">
                     <span ng-click="vm.openSupplierFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -53,7 +53,7 @@
                 </div>
                 <div class="col-md-5 col-sm-6">
                     <select class="form-control" ng-model="vm.domain.queryObject.siteCode"
-                    ng-focus="vm.helpModaListener(vm.vari[0].SITE_CODE, 'Site_Code', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:5')" >
                         <option ng-repeat="select in vm.siteCodeArray" value="{{select}}">{{select}}</option>
                     </select> 
                 </div>
@@ -64,7 +64,7 @@
                 </div>
                 <div class="col-md-5 col-sm-6 has-feedback">
                     <input type="text" class="form-control " ng-model="vm.domain.queryObject.manufacturer" capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].MANUFACTURER, 'Manufacturer', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURER, 'Manufacturer', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:6')" >
                     <span ng-click="vm.openManufacturerFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -74,7 +74,7 @@
                 </div>
                 <div class="col-md-5 col-sm-6 has-feedback">
                     <input type="text" class="form-control " ng-model="vm.domain.queryObject.partFamily" capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].PART_FAMILY, 'Part_Family', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Part_Family', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:7')" >
                     <span ng-click="vm.openPartFamilyFindFormModalForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -84,7 +84,7 @@
                 </div>
                 <div class="col-md-5 col-sm-6">
                     <input type="date" class="form-control " ng-model="vm.domain.queryObject.dateOfFirstReceipt"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_OF_FIRST_RECEIPT, 'Date_First_Receipt', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_FIRST_RECEIPT, 'Date_First_Receipt', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:8')" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -93,7 +93,7 @@
                 </div>
                 <div class="col-md-5 col-sm-6">
                     <input type="text" class="form-control " ng-model="vm.domain.queryObject.partCriticalityCode" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', vm)">
+                    ng-focus="vm.helpModalListener(vm.vari[0].PART_CRITICALITY_CODE, 'Part_Criticality', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:9')">
                     <span ng-click="vm.openPartCriticalityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -106,7 +106,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-3 col-md-6 col-sm-6">
                         <div id="recordUsedInSkipLotChk" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.recordUsedInSkipLotChk"
-                        ng-focus="vm.helpModaListener(vm.vari[0].RECORD_USED_IN_SKIP_LOT_CHECKING, 'Record_used_in_Skip_Lot_Checking', vm)"></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].RECORD_USED_IN_SKIP_LOT_CHECKING, 'Record_used_in_Skip_Lot_Checking', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:10')"></div>
                         <label>{{vm.vari[0].RECORD_USED_IN_SKIP_LOT_CHECKING}} </label>
                     </div>
                 </div>
@@ -116,7 +116,7 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
                         <input type="text" validate-number class="form-control " ng-model="vm.domain.queryObject.lotsSkipped"
-                        ng-focus="vm.helpModaListener(vm.vari[0].LOTS_SKIPPED, 'Lot_Skipped', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOTS_SKIPPED, 'Lot_Skipped', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:11')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -125,7 +125,7 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
                         <input type="text" validate-number class="form-control " ng-model="vm.domain.queryObject.qualificationLots"
-                        ng-focus="vm.helpModaListener(vm.vari[0].QUALIFICATION_LOTS, 'Qualification_Lots', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].QUALIFICATION_LOTS, 'Qualification_Lots', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:12')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -134,7 +134,7 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
                         <input type="text" validate-number class="form-control " ng-model="vm.domain.queryObject.skipLots"
-                        ng-focus="vm.helpModaListener(vm.vari[0].SKIP_LOTS, 'Skip_Lots', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].SKIP_LOTS, 'Skip_Lots', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:13')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -143,7 +143,7 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
                         <input type="text" validate-number class="form-control " ng-model="vm.domain.queryObject.qualifyingLotsReq"
-                        ng-focus="vm.helpModaListener(vm.vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:14')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -152,7 +152,7 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
                         <input type="text" validate-number class="form-control " ng-model="vm.domain.queryObject.overrideNumberOfDays"
-                        ng-focus="vm.helpModaListener(vm.vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:15')" >
                     </div>
                 </div>             
                 <div class="row margin-btn-rows">
@@ -161,7 +161,7 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
                         <input type="text" class="form-control " ng-model="vm.domain.queryObject.reasonChangedSkipLot" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].REASON_CHANGED, 'Reason_Changed', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].REASON_CHANGED, 'Reason_Changed', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:16')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -170,7 +170,7 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
                         <input type="date" class="form-control " ng-model="vm.domain.queryObject.dateLastInspected"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_LAST_INSPECTED, 'Date_Last_Inspection', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_INSPECTED, 'Date_Last_Inspection', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:17')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -179,7 +179,7 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
                         <input type="date" class="form-control " ng-model="vm.domain.queryObject.dateLastSkipped"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_LAST_SKIPPED, 'Date_Last_Lot_Skipped', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_SKIPPED, 'Date_Last_Lot_Skipped', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:18')" >
                     </div>
                 </div>
             </fieldset>
@@ -193,7 +193,7 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
                         <input type="text" class="form-control " ng-model="vm.domain.queryObject.currentLevel" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].CURRENT_LEVEL, 'Current_Level', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].CURRENT_LEVEL, 'Current_Level', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:19')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -202,7 +202,7 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
                         <input type="text" class="form-control " ng-model="vm.domain.queryObject.previousLevel" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].PREVISOUS_LEVEL, 'Previous_Level', vm)">
+                        ng-focus="vm.helpModalListener(vm.vari[0].PREVISOUS_LEVEL, 'Previous_Level', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:20')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -211,7 +211,7 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
                         <select class="form-control" ng-model="vm.domain.queryObject.changeDirection"
-                        ng-focus="vm.helpModaListener(vm.vari[0].CHANGE_DIRECTION, 'Change_Direction', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].CHANGE_DIRECTION, 'Change_Direction', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:21')" >
                             <option ng-repeat="select in vm.directionArray" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>
@@ -222,7 +222,7 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12 has-feedback">
                         <input type="text" class="form-control " ng-model="vm.domain.queryObject.revisedBy" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:22')" >
                         <span ng-click="vm.openLoginIdFindFormForQuery()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
@@ -232,7 +232,7 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
                         <select class="form-control" ng-model="vm.domain.queryObject.changeSource"
-                        ng-focus="vm.helpModaListener(vm.vari[0].CHANGE_SOURCE, 'Change_Source', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].CHANGE_SOURCE, 'Change_Source', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:23')" >
                             <option ng-repeat="select in vm.sourceArray" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>
@@ -243,7 +243,7 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
                         <input type="text" class="form-control " ng-model="vm.domain.queryObject.reasonChangedSampling" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].REASON_CHANGED, 'Reason_Changed', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].REASON_CHANGED, 'Reason_Changed', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:24')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -252,7 +252,7 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
                         <input type="text" validate-number min="0" step="1" class="form-control " ng-model="vm.domain.queryObject.currentLevelRevision" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].CURRENT_LEVEL_REVISION, 'Current_Level_Revision', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].CURRENT_LEVEL_REVISION, 'Current_Level_Revision', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:25')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -261,20 +261,20 @@
                     </div>
                     <div class="col-md-7 col-sm-6 col-xs-12">
                         <input type="date" class="form-control " ng-model="vm.domain.queryObject.dateRevised"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:26')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-3 col-md-6 col-sm-6">
                         <div id="disContSampl" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.disContSampl"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DISCONTINUE_SAMPLING, 'Discontinue_Z14_Sampling', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].DISCONTINUE_SAMPLING, 'Discontinue_Z14_Sampling', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:27')" ></div>
                         <label>{{vm.vari[0].DISCONTINUE_SAMPLING}} </label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-3 col-md-6 col-sm-6">
                         <div id="recordUsedInSampling" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryObject.recordUsedInSampling"
-                        ng-focus="vm.helpModaListener(vm.vari[0].RECORD_USED_IN_SAMPLING, 'Record_Used_In_Sampling', vm)" ></div>
+                        ng-focus="vm.helpModalListener(vm.vari[0].RECORD_USED_IN_SAMPLING, 'Record_Used_In_Sampling', '253c1ed4d22a3970c7fdb6767e6fc9c157c6e562e7711b0b42e2449261348cd7:28')" ></div>
                         <label>{{vm.vari[0].RECORD_USED_IN_SAMPLING}} </label>
                     </div>
                 </div>

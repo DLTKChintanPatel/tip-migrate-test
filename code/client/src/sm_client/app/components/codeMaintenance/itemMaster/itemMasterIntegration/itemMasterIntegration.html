@@ -9,7 +9,7 @@
                             <label>
                                 <span>
                                     <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.proprietary"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].PROPRITERY_EXPORT_RESTRICTED, 'Proprietary_Export_Restricted', vm)" >
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].PROPRITERY_EXPORT_RESTRICTED, 'Proprietary_Export_Restricted', '84e9ed4fb280448032bb0a9b7524919269a79a08cf792603feefb31e06abe79f:0')" >
                                     {{vm.vari[0].PROPRITERY_EXPORT_RESTRICTED}}
                                 </span>
                             </label>
@@ -19,7 +19,7 @@
                             <span>
                                 <input type="text" maxlength="3" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
                                 ng-model="vm.itemMasterRecord.countryCode" capitalize="true" name="none" autocomplete="off"
-                                ng-focus="vm.helpModaListener(vm.vari[0].COUNTRY_CODE, 'Country', vm)">
+                                ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_CODE, 'Country', '84e9ed4fb280448032bb0a9b7524919269a79a08cf792603feefb31e06abe79f:1')">
                                 <span ng-hide="vm.isScreenReadOnly" ng-click="vm.openCountryCodeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -41,7 +41,7 @@
                             <span>
                                 <input type="text" maxlength="20" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
                                 ng-model="vm.itemMasterRecord.tariffCode" name="none" autocomplete="off"
-                                ng-focus="vm.helpModaListener(vm.vari[0].TARIFF_CODE, 'Tariff_Code', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].TARIFF_CODE, 'Tariff_Code', '84e9ed4fb280448032bb0a9b7524919269a79a08cf792603feefb31e06abe79f:2')" >
                             </span>
                         </div>
                         <div class="margin-btn-rows has-feedback">
@@ -49,7 +49,7 @@
                             <span>
                                 <input type="text" maxlength="10" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
                                 ng-model="vm.itemMasterRecord.designAuthority" capitalize="true" name="none" autocomplete="off"
-                                ng-focus="vm.helpModaListener(vm.vari[0].DESIGN_AUTHORITY, 'Design_Authority', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].DESIGN_AUTHORITY, 'Design_Authority', '84e9ed4fb280448032bb0a9b7524919269a79a08cf792603feefb31e06abe79f:3')" >
                                 <span ng-hide = "vm.isScreenReadOnly" ng-click="vm.openDesignAuthFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -75,7 +75,7 @@
                         <label>
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseOpenIp" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].OPEN_IP_TRANSACTION_EXIST, 'Prevent_Associated_WO_from', vm)" >
+                                ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].OPEN_IP_TRANSACTION_EXIST, 'Prevent_Associated_WO_from', '84e9ed4fb280448032bb0a9b7524919269a79a08cf792603feefb31e06abe79f:4')" >
                                 {{vm.vari[0].OPEN_IP_TRANSACTION_EXIST}}
                             </span>
                         </label>
@@ -84,7 +84,7 @@
                         <label>
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseOpenNc"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].OPEN_NCS_EXIST, 'Prevent_Associated_WO_from', vm)" >
+                                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].OPEN_NCS_EXIST, 'Prevent_Associated_WO_from', '84e9ed4fb280448032bb0a9b7524919269a79a08cf792603feefb31e06abe79f:5')" >
                                 {{vm.vari[0].OPEN_NCS_EXIST}}
                             </span>
                         </label>
@@ -93,7 +93,7 @@
                         <label>
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseMissingConfig"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST, 'Prevent_Associated_WO_from', vm)" >
+                                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST, 'Prevent_Associated_WO_from', '84e9ed4fb280448032bb0a9b7524919269a79a08cf792603feefb31e06abe79f:6')" >
                                 {{vm.vari[0].PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST}}
                             </span>
                         </label>
@@ -102,7 +102,7 @@
                         <label>
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseIncompConfig"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].INCOMPLETE_CONFIGURATIONS_EXIST, 'Prevent_Associated_WO_from', vm)" >
+                                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].INCOMPLETE_CONFIGURATIONS_EXIST, 'Prevent_Associated_WO_from', '84e9ed4fb280448032bb0a9b7524919269a79a08cf792603feefb31e06abe79f:7')" >
                                 {{vm.vari[0].INCOMPLETE_CONFIGURATIONS_EXIST}}
                             </span>
                         </label>
@@ -111,7 +111,7 @@
                         <label>
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseDeviceConfig"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].DEVICE_APPROVAL_IS_NOT_COMPLETED, 'Prevent_Associated_WO_from', vm)" >
+                                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].DEVICE_APPROVAL_IS_NOT_COMPLETED, 'Prevent_Associated_WO_from', '84e9ed4fb280448032bb0a9b7524919269a79a08cf792603feefb31e06abe79f:8')" >
                                 {{vm.vari[0].DEVICE_APPROVAL_IS_NOT_COMPLETED}}
                             </span>
                         </label>
@@ -121,7 +121,7 @@
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseRoutedQty"
                                 ng-true-value="'T'" ng-false-value="'F'"
-                                ng-focus="vm.helpModaListener(vm.vari[0].EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE, 'Prevent_Associated_WO_from', vm)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE, 'Prevent_Associated_WO_from', '84e9ed4fb280448032bb0a9b7524919269a79a08cf792603feefb31e06abe79f:9')" >
                                 {{vm.vari[0].EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE}}
                             </span>
                         </label>
@@ -172,7 +172,7 @@
                         <label>
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemMake" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].MAKE, 'RI_Planning_GB', vm)">
+                                ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].MAKE, 'RI_Planning_GB', '84e9ed4fb280448032bb0a9b7524919269a79a08cf792603feefb31e06abe79f:10')">
                                 {{vm.vari[0].MAKE}}
                             </span>
                         </label>
@@ -181,7 +181,7 @@
                         <label>
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemBuy" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].BUY, 'RI_Planning_GB', vm)">
+                                ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].BUY, 'RI_Planning_GB', '84e9ed4fb280448032bb0a9b7524919269a79a08cf792603feefb31e06abe79f:11')">
                                 {{vm.vari[0].BUY}}
                             </span>
                         </label>
@@ -190,7 +190,7 @@
                         <label>
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemCfeGfe" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].CFE_GFE, 'RI_Planning_GB', vm)">
+                                ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].CFE_GFE, 'RI_Planning_GB', '84e9ed4fb280448032bb0a9b7524919269a79a08cf792603feefb31e06abe79f:12')">
                                 {{vm.vari[0].CFE_GFE}}
                             </span>
                         </label>
@@ -199,7 +199,7 @@
                         <label>
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.inspRequired" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION_REQUIRED, 'RI_Planning_GB', vm)">
+                                ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_REQUIRED, 'RI_Planning_GB', '84e9ed4fb280448032bb0a9b7524919269a79a08cf792603feefb31e06abe79f:13')">
                                 {{vm.vari[0].INSPECTION_REQUIRED}}
                             </span>
                         </label>
@@ -208,7 +208,7 @@
                         <label>
                             <span>
                                 <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.riPlanningRequired"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModaListener(vm.vari[0].RI_PLANNING_REQUIRED, 'RI_Planning_GB', vm)">
+                                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].RI_PLANNING_REQUIRED, 'RI_Planning_GB', '84e9ed4fb280448032bb0a9b7524919269a79a08cf792603feefb31e06abe79f:14')">
                                 {{vm.vari[0].RI_PLANNING_REQUIRED}}
                             </span>
                         </label>

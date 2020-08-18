@@ -3,7 +3,7 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'b05f48e03f5aa04993d86b0589836d34d83b694f501fba0084fc94264c4eeebd:0')" ></div>
                 <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
@@ -16,7 +16,7 @@
         </div>
         <div class="col-sm-2 input-group add-on">
             <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.domain.queryData.taskCode" capitalize="true" name="none" autocomplete="off"
-            ng-focus="vm.helpModaListener(vm.vari[0].TASK_CODE, 'Task_Code', vm)" >
+            ng-focus="vm.helpModalListener(vm.vari[0].TASK_CODE, 'Task_Code', 'b05f48e03f5aa04993d86b0589836d34d83b694f501fba0084fc94264c4eeebd:1')" >
         </div>
     </div>
     <div class="row">
@@ -25,7 +25,7 @@
         </div>
         <div class="col-sm-4 input-group add-on">
             <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.taskDesc" name="none" autocomplete="off"
-            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
+            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'b05f48e03f5aa04993d86b0589836d34d83b694f501fba0084fc94264c4eeebd:2')" >
         </div>
     </div>
     <div class="row">
@@ -34,7 +34,7 @@
         </div>
         <div class="col-sm-2 input-group add-on">
             <input type="text" class="form-control input-sm" ng-model="vm.domain.queryData.skillLevel" capitalize="true" maxlength="10" name="none" autocomplete="off"
-            ng-focus="vm.helpModaListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', vm)" />
+            ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', 'b05f48e03f5aa04993d86b0589836d34d83b694f501fba0084fc94264c4eeebd:3')" />
             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.findSkillLevel()">
                 <i class="fa fa-ellipsis-v"></i>
             </span>

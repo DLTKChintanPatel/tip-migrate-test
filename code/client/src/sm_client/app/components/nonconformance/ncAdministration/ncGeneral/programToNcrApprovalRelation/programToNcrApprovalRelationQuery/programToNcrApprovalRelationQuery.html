@@ -7,18 +7,18 @@
                         <div class="col-md-12 has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
                             <input type="text" class="form-control uppercase" ng-model="vm.queryData.programCode" name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', vm)">
+                            ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', '748529955e783fc590d63896d1428da2d71f1275a6bf9c2d216b1909a0f9d27d:0')">
                             <span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].DESCRIPTION}}</label>
                             <input type="text" class="form-control uppercase" ng-model="vm.queryData.programDesc" name="none" autocomplete="off"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '748529955e783fc590d63896d1428da2d71f1275a6bf9c2d216b1909a0f9d27d:1')" >
                         </div>
                         <div class="col-md-12">
                             <label>{{vm.vari[0].NCR_REL_APPROVING_PROGRAM}}</label>
                             <div id="useProgramMrbAppr" dx-check-box ="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.queryData.useProgramMrbAppr"
-                            ng-focus="vm.helpModaListener(vm.vari[0].NCR_REL_APPROVING_PROGRAM, 'Use_Program_to_NCR', vm)" ></div>
+                            ng-focus="vm.helpModalListener(vm.vari[0].NCR_REL_APPROVING_PROGRAM, 'Use_Program_to_NCR', '748529955e783fc590d63896d1428da2d71f1275a6bf9c2d216b1909a0f9d27d:2')" ></div>
                         </div>
                     </div>
                 </div>

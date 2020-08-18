@@ -9,7 +9,7 @@
                 </div>
                 <div class="col-md-5 col-sm-4">
                     <input type="text"  ng-model="vm.domain.headerData.partNumber" class="form-control" ng-class="{'tip-red-background': vm.domain.selectedListRow.partIsOnHold == 'T'}"
-                    readonly name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" >
+                    readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '69ddeeb2d1d52789f3901091aaa1ae8612d3f9fe9c184ec8388d694d1b0a4494:0')" >
                 </div>
                 <div class="col-md-5 col-sm-5">
                     <button ng-if="vm.domain.selectedListRow.partIsOnHold == 'F'" ng-disabled="vm.userData.consolidatedSecurityGroup.allowPartHoldRelease == 'F' || vm.domain.accessType != 'E' || !vm.domain.selectedListRow || vm.userData.businessUnit != vm.domain.selectedListRow.businessUnit  || !(vm.domain.selectedListRow.gitemMasterPk > 0) || vm.domain.selectedListRow.RStatus == 'I'" class="btn btn-default"  ng-click="vm.holdPart()">{{vm.vari[0].HOLD_PART}}</button>
@@ -23,7 +23,7 @@
                 </div>
                 <div class="col-md-5 col-sm-4">
                     <input type="text"  ng-model="vm.domain.headerData.partDesc" class="form-control" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '69ddeeb2d1d52789f3901091aaa1ae8612d3f9fe9c184ec8388d694d1b0a4494:1')" >
                 </div>
             </div>      
         </div>
@@ -151,7 +151,7 @@
                     </div>
                     <div class="col-sm-6">
                         <input type="text" class="form-control input-sm" size="20"  id="partNumber" readonly ng-model="vm.currentHoldRecord.partNumber" name="partNumber"
-                        name="partNumber" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" >
+                        name="partNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '69ddeeb2d1d52789f3901091aaa1ae8612d3f9fe9c184ec8388d694d1b0a4494:2')" >
                     </div>
                     <div class="col-sm-4">
                         <div class="checkbox">
@@ -254,14 +254,14 @@
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="revision" readonly ng-model="vm.currentHoldRecord.revision" name="revision" name="revision"
-                        autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)" >
+                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '69ddeeb2d1d52789f3901091aaa1ae8612d3f9fe9c184ec8388d694d1b0a4494:3')" >
                     </div>
                     <div class="col-md-2">
                         <label for="whoModified">{{vm.vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="whoModified" readonly ng-model="vm.currentHoldRecord.whoModified" name="whoModified"
-                        name="whoModified" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)">
+                        name="whoModified" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '69ddeeb2d1d52789f3901091aaa1ae8612d3f9fe9c184ec8388d694d1b0a4494:4')">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 42px);" ng-click="vm.drilldownRevisedBy()">
                             <i class="glyphicon glyphicon-info-sign" />
                         </span>
@@ -271,7 +271,7 @@
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="dateModified" readonly ng-model="vm.dateModified" name="dateModified" name="dateModified"
-                        autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
+                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '69ddeeb2d1d52789f3901091aaa1ae8612d3f9fe9c184ec8388d694d1b0a4494:5')" >
                     </div>
                 </div>
 
@@ -281,14 +281,14 @@
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="businessUnit" readonly ng-model="vm.currentHoldRecord.businessUnit" name="businessUnit"
-                        name="businessUnit" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)">
+                        name="businessUnit" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '69ddeeb2d1d52789f3901091aaa1ae8612d3f9fe9c184ec8388d694d1b0a4494:6')">
                     </div>
                     <div class="col-sm-2">
                         <label for="whoHeld">{{vm.vari[0].HELD_BY}}</label>
                     </div>
                     <div class="col-sm-2" style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="whoHeld" readonly ng-model="vm.currentHoldRecord.whoHeld" name="whoHeld" name="whoHeld"
-                        autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].HELD_BY, 'HELD_BY', vm)">
+                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HELD_BY, 'HELD_BY', '69ddeeb2d1d52789f3901091aaa1ae8612d3f9fe9c184ec8388d694d1b0a4494:7')">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 42px);" ng-click="vm.drilldownHeldBy()">
                             <i class="glyphicon glyphicon-info-sign" />
                         </span>
@@ -298,7 +298,7 @@
                     </div>
                     <div class="col-sm-2 " style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="dateHeld" readonly ng-model="vm.dateHeld" name="dateHeld" name="dateHeld" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_HELD, 'DATE_HELD', vm)">
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_HELD, 'DATE_HELD', '69ddeeb2d1d52789f3901091aaa1ae8612d3f9fe9c184ec8388d694d1b0a4494:8')">
                     </div>
                 </div>
 
@@ -314,7 +314,7 @@
                     </div>
                     <div class="col-sm-2 " style="padding-left:0">
                         <input type="text" class="form-control input-sm" size="10" id="whoReleased" readonly ng-model="vm.currentHoldRecord.whoReleased" name="whoReleased"
-                        name="whoReleased" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].RELEASED_BY, 'RELEASED_BY', vm)" >
+                        name="whoReleased" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RELEASED_BY, 'RELEASED_BY', '69ddeeb2d1d52789f3901091aaa1ae8612d3f9fe9c184ec8388d694d1b0a4494:9')" >
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 42px);" ng-click="vm.drilldownReleasedBy()">
                             <i class="glyphicon glyphicon-info-sign" />
                         </span>
@@ -324,7 +324,7 @@
                     </div>
                     <div class="col-sm-2 " >
                         <input type="text" class="form-control input-sm" size="10" id="dateReleased" readonly ng-model="vm.dateReleased" name="dateReleased" name="dateReleased"
-                        autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].DATE_RELEASED, 'Date_Released', vm)" >
+                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_RELEASED, 'Date_Released', '69ddeeb2d1d52789f3901091aaa1ae8612d3f9fe9c184ec8388d694d1b0a4494:10')" >
                     </div>
                 </div>
 

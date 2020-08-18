@@ -6,7 +6,7 @@
                     <label>{{vm.vari[0].PART_NUMBER}}</label>
                     <div class="input-group add-on" style="width: 100%;">
                         <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.domain.query.partNumber" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '332bdbfa8f35c834f5ca18066170f3452f1f588e7611d9a61843af0f6c9dd441:0')" />
                         <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -20,7 +20,7 @@
                 <div class="col-md-4">
                     <label>{{vm.vari[0].PRIORITY}}</label>
                     <select ng-model="vm.domain.query.inspPriority" class="form-control" ng-options="item for item in vm.domain.priorityComboList" style="width: 100px;"
-                    ng-focus="vm.helpModaListener(vm.vari[0].PRIORITY, 'Priority', vm)" ></select>
+                    ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Priority', '332bdbfa8f35c834f5ca18066170f3452f1f588e7611d9a61843af0f6c9dd441:1')" ></select>
                 </div>
             </div>
         </div>

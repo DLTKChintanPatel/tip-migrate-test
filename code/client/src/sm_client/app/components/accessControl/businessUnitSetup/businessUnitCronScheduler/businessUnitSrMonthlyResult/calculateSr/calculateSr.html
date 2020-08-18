@@ -8,11 +8,11 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-2 col-md-2">
                             <input class="pull-right" type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()"
-                            ng-model="vm.isBySupplier" ng-focus="vm.helpModaListener(vm.vari[0].BY_SUPPLIER, 'BY_SUPPLIER', 283)" >
+                            ng-model="vm.isBySupplier" ng-focus="vm.helpModalListener(vm.vari[0].BY_SUPPLIER, 'BY_SUPPLIER', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:0')" >
                         </div>
                         <div class="col-sm-4 col-md-4">
                             <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly || !vm.isBySupplier" ng-change="vm.valueChanged()" ng-model="vm.TSrMonthlyResultOptions.SupplierNum"
-                            ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER_NUMBER, 'Supplier_Serial_Number', 284)">
+                            ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_NUMBER, 'Supplier_Serial_Number', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:1')">
                         </div>
                         <div class="col-sm-6 col-md-6">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER_NUMBER }}" >{{vm.vari[0].SUPPLIER_NUMBER }}</label>
@@ -25,7 +25,7 @@
                         </div>
                         <div class="col-sm-2 col-md-2">
                             <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly || !vm.isBySupplier"  ng-change="vm.valueChanged()" ng-model="vm.TSrMonthlyResultOptions.SiteCode"
-                            ng-focus="vm.helpModaListener(vm.vari[0].SITE_CODE, 'Site_Code', 285)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:2')" >
                         </div>
                         <div class="col-sm-6 col-md-6">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SITE_CODE }}">{{vm.vari[0].SITE_CODE }}</label>
@@ -36,7 +36,7 @@
                         </div>
                         <div class="col-sm-4 col-md-4">
                             <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly || !vm.isBySupplier"  ng-change="vm.valueChanged()" ng-model="vm.TSrMonthlyResultOptions.SRCategory"
-                            ng-focus="vm.helpModaListener(vm.vari[0].SM_SR_CATEGORY, 'SR_Category', 286)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].SM_SR_CATEGORY, 'SR_Category', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:3')" >
                         </div>
                         <div class="col-sm-6 col-md-6">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SM_SR_CATEGORY }}">{{vm.vari[0].SM_SR_CATEGORY }}</label>
@@ -48,11 +48,11 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-2 col-md-2">
                             <input class="pull-right" type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()"
-                            ng-model="vm.isByPartNumber" ng-focus="vm.helpModaListener(vm.vari[0].BY_PART_NUMBER, 'BY_PART_NUMBER', 287)" >
+                            ng-model="vm.isByPartNumber" ng-focus="vm.helpModalListener(vm.vari[0].BY_PART_NUMBER, 'BY_PART_NUMBER', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:4')" >
                         </div>
                         <div class="col-sm-4 col-md-4">
                             <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly || !vm.isByPartNumber" ng-change="vm.valueChanged()" ng-model="vm.TSrMonthlyResultOptions.PartNum"
-                            ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', 288)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:5')" >
                         </div>
                         <div class="col-sm-6 col-md-6">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER }}" >{{vm.vari[0].PART_NUMBER }}</label>
@@ -63,7 +63,7 @@
                         </div>
                         <div class="col-sm-4 col-md-4">
                             <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly || !vm.isByPartNumber"  ng-change="vm.valueChanged()" ng-model="vm.TSrMonthlyResultOptions.SRCategory_Partnbr"
-                            ng-focus="vm.helpModaListener(vm.vari[0].SM_SR_CATEGORY, 'SR_Category', 289)">
+                            ng-focus="vm.helpModalListener(vm.vari[0].SM_SR_CATEGORY, 'SR_Category', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:6')">
                         </div>
                         <div class="col-sm-6 col-md-6">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SM_SR_CATEGORY }}" >{{vm.vari[0].SM_SR_CATEGORY }}</label>
@@ -75,11 +75,11 @@
                     <div class="row margin-btn-rows">
                         <div class="col-sm-2 col-md-2">
                             <input class="pull-right" type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()"
-                            ng-model="vm.isByCommodityCode" ng-focus="vm.helpModaListener(vm.vari[0].BY_COMMODITY_CODE, 'Commodity_Code', 290)">
+                            ng-model="vm.isByCommodityCode" ng-focus="vm.helpModalListener(vm.vari[0].BY_COMMODITY_CODE, 'Commodity_Code', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:7')">
                         </div>
                         <div class="col-sm-4 col-md-4">
                             <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly || !vm.isByCommodityCode" ng-change="vm.valueChanged()" ng-model="vm.TSrMonthlyResultOptions.CommCode"
-                            ng-focus="vm.helpModaListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', 291)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:8')" >
                         </div>
                         <div class="col-sm-6 col-md-6">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE }}">{{vm.vari[0].COMMODITY_CODE }}</label>
@@ -90,7 +90,7 @@
                         </div>
                         <div class="col-sm-4 col-md-4">
                             <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly || !vm.isByCommodityCode"  ng-change="vm.valueChanged()" ng-model="vm.TSrMonthlyResultOptions.SRCategory_CommRef"
-                            ng-focus="vm.helpModaListener(vm.vari[0].SM_SR_CATEGORY, 'SR_Category', 292)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].SM_SR_CATEGORY, 'SR_Category', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:9')" >
                         </div>
                         <div class="col-sm-6 col-md-6">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SM_SR_CATEGORY }}">{{vm.vari[0].SM_SR_CATEGORY }}</label>
@@ -101,7 +101,7 @@
                     <div class="col-sm-3 col-md-3">
                         <input class="pull-right" type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()"
                             ng-model="vm.TSrMonthlyResultOptions.SiteLevelRating"
-                            ng-focus="vm.helpModaListener(vm.vari[0].INCLUDE_SEPERATE_SITE_LEVEL_RATING, 'INCLUDE_SEPARATE_SITE_LEVEL_RATING', 293)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_SEPERATE_SITE_LEVEL_RATING, 'INCLUDE_SEPARATE_SITE_LEVEL_RATING', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:10')" >
                     </div>
                     <div class="col-sm-8 col-md-8">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].INCLUDE_SEPERATE_SITE_LEVEL_RATING }}">{{vm.vari[0].INCLUDE_SEPERATE_SITE_LEVEL_RATING }}</label>
@@ -112,7 +112,7 @@
                     </div>
                     <div class="col-sm-2 col-md-2">
                             <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly && !vm.isByCommodityCode"  ng-change="vm.valueChanged()" ng-model="vm.TSrMonthlyResultOptions.PrintGrp"
-                            ng-focus="vm.helpModaListener(vm.vari[0].DISTRIBUTION_GROUP, 'DISTRIBUTION_GROUP', 294)" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].DISTRIBUTION_GROUP, 'DISTRIBUTION_GROUP', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:11')" >
                     </div>
                     <div class="col-sm-8 col-md-8">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DISTRIBUTION_GROUP }}">{{vm.vari[0].DISTRIBUTION_GROUP }}</label>
@@ -130,14 +130,14 @@
                             <div class="col-sm-12">
                                 <label class="radio-inline">
                                     <input type="radio" name="calculationFor" ng-change="vm.valueCalcChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.TSrMonthlyResultOptions.MonthBtns" id="trbPrevious" value="trbPrevious"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].PREVIOUS_MONTH, 'PREVIOUS_MONTH', 295)" > 
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PREVIOUS_MONTH, 'PREVIOUS_MONTH', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:12')" > 
                                     {{vm.vari[0].PREVIOUS_MONTH}}
                                 </label>
                             </div>
                             <div class="col-sm-12">
                                 <label class="radio-inline">
                                     <input type="radio" name="calculationFor" ng-change="vm.valueCalcChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.TSrMonthlyResultOptions.MonthBtns" id="trbSpecific" value="trbSpecific"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].SPECIFIC_MONTH, 'SPECIFIC_MONTH', 296)" > 
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_MONTH, 'SPECIFIC_MONTH', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:13')" > 
                                     {{vm.vari[0].SPECIFIC_MONTH}}
                                 </label>
                             </div>
@@ -145,7 +145,7 @@
                             <div class="col-sm-12">
                                 <label class="radio-inline">
                                     <input type="radio" name="calculationFor" ng-change="vm.valueCalcChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.TSrMonthlyResultOptions.MonthBtns" id="trbRange" value="trbRange"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].MONTH_RANGE, 'MONTH_RANGE', 297)" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].MONTH_RANGE, 'MONTH_RANGE', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:14')" >
                                     {{vm.vari[0].MONTH_RANGE}}
                                 </label>
                             </div>
@@ -167,14 +167,14 @@
                             </div>
                             <div class="col-sm-2 col-md-2">
                                 <input type="text" validate-number min="1" max="12" class="form-control" ng-disabled="vm.screenIsViewOnly"  ng-change="vm.valueChanged()" ng-model="vm.startMM"
-                                ng-focus="vm.helpModaListener(vm.vari[0].MONTH, 'MONTH', 298)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].MONTH, 'MONTH', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:15')" >
                             </div>
                             <div class="col-sm-2 col-md-2" style="text-align: right;">
                                 <label class="wrap-lablel" style="width:170px;vertical-align: middle" ng-attr-title="{{vm.vari[0].YEAR }}">{{vm.vari[0].YEAR }}</label>
                             </div>
                             <div class="col-sm-3 col-md-3">
                                 <input type="text" validate-number min="1900" max="3000" class="form-control" ng-disabled="vm.screenIsViewOnly"  ng-change="vm.valueChanged()" ng-model="vm.startYYYY"
-                                ng-focus="vm.helpModaListener(vm.vari[0].YEAR, 'YEAR', 299)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].YEAR, 'YEAR', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:16')" >
                             </div>
                         </div>
                         <div class="row margin-btn-rows" ng-if="vm.TSrMonthlyResultOptions.MonthBtns=='trbRange'">
@@ -186,14 +186,14 @@
                             </div>
                             <div class="col-sm-2 col-md-2">
                                 <input type="text" validate-number min="1" max="12" class="form-control" ng-disabled="vm.screenIsViewOnly"  ng-change="vm.valueChanged()" ng-model="vm.endMM"
-                                ng-focus="vm.helpModaListener(vm.vari[0].MONTH, 'MONTH', 300)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].MONTH, 'MONTH', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:17')" >
                             </div>
                             <div class="col-sm-2 col-md-2" style="text-align: right;">
                                 <label class="wrap-lablel" style="width:170px;vertical-align: middle" ng-attr-title="{{vm.vari[0].YEAR }}">{{vm.vari[0].YEAR }}</label>
                             </div>
                             <div class="col-sm-3 col-md-3">
                                 <input type="text" validate-number min="1900" max="3000" class="form-control" ng-disabled="vm.screenIsViewOnly"  ng-change="vm.valueChanged()" ng-model="vm.endYYYY"
-                                ng-focus="vm.helpModaListener(vm.vari[0].YEAR, 'YEAR', 301)" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].YEAR, 'YEAR', '0b25a4e9fe31a4fc1ed590a65daf12c49e117b6b548f7e382237639f93084ed7:18')" >
                             </div>
                         </div>
                     </div>

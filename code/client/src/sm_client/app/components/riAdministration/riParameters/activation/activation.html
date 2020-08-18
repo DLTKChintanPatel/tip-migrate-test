@@ -7,7 +7,7 @@
                     <label>
                         <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activateSrcInsp"
-                        ng-focus="vm.helpModaListener(vm.vari[0].ACTIVATE_SOURCE_INSPECTION, 'Activate_Source_Inspection', vm)"/>
+                        ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_SOURCE_INSPECTION, 'Activate_Source_Inspection', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:0')"/>
                     {{vm.vari[0].ACTIVATE_SOURCE_INSPECTION}}</label>
                 </div>
             </div>
@@ -18,7 +18,7 @@
                     <label>
                         <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.prntNonReqInsp"
-                        ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_RI_TRANSACTIONS_THAT_DO_NOT_REQUIRE_INSPECTION_TO_BE_INCLUDED_IN_REPORTS, 'Allow_RI_Transactions', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_RI_TRANSACTIONS_THAT_DO_NOT_REQUIRE_INSPECTION_TO_BE_INCLUDED_IN_REPORTS, 'Allow_RI_Transactions', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:1')" />
                     {{vm.vari[0].ALLOW_RI_TRANSACTIONS_THAT_DO_NOT_REQUIRE_INSPECTION_TO_BE_INCLUDED_IN_REPORTS}}</label>
                 </div>
             </div>
@@ -28,7 +28,7 @@
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.enableRiCriteriaImport"
-                        ng-focus="vm.helpModaListener(vm.vari[0].ENABLE_CRITERIA_IMPORT, 'ENABLE_CRITERIA_IMPORT', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_CRITERIA_IMPORT, 'ENABLE_CRITERIA_IMPORT', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:2')" />
                     {{vm.vari[0].ENABLE_CRITERIA_IMPORT}}</label>
                 </div>
             </div>
@@ -38,7 +38,7 @@
                 <label>{{vm.vari[0].DISPLAY_RI_HISTORY_NC_HISTORY_OR_BOTH_FOR_BEGIN__CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEMS}}</label>
                 <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.dispRiNcBthHst"
                 class="form-control" style="width: 15%;" ng-options="type.option as type.label for type in vm.dispRiNcBthHstOptions"
-                ng-focus="vm.helpModaListener(vm.vari[0].DISPLAY_RI_HISTORY_NC_HISTORY_OR_BOTH_FOR_BEGIN__CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEMS, 'Display_RI_NC_Both_History', vm)" ></select>
+                ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_RI_HISTORY_NC_HISTORY_OR_BOTH_FOR_BEGIN__CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEMS, 'Display_RI_NC_Both_History', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:3')" ></select>
             </div>
         </div>
         <div class="row" style="">
@@ -47,7 +47,7 @@
                     <label>
                         <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activateTimeTrac"
-                        ng-focus="vm.helpModaListener(vm.vari[0].ACTIVATE_TRANSACTION_TIME_TRACKING_FOR_BEGIN__CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEM, 'Activate_Transaction_Time_Tracking', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_TRANSACTION_TIME_TRACKING_FOR_BEGIN__CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEM, 'Activate_Transaction_Time_Tracking', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:4')" />
                     {{vm.vari[0].ACTIVATE_TRANSACTION_TIME_TRACKING_FOR_BEGIN__CONTINUE_AND_EDIT_COMPLETED_INSPECTION_MENU_ITEM}}</label>
                 </div>
             </div>
@@ -61,21 +61,21 @@
                             <label>
                                 <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePurchDetail" value="D"
                                     ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].DISABLED, 'Activate_Purchasing_Detail_button', vm)"/>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DISABLED, 'Activate_Purchasing_Detail_button', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:5')"/>
                                     {{vm.vari[0].DISABLED }}</label>
                         </div>
                         <div class="col-sm-4">
                             <label>
                                 <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePurchDetail" value="O"
                                     ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].OPTIONAL, 'Activate_Purchasing_Detail_button', vm)" />
+                                    ng-focus="vm.helpModalListener(vm.vari[0].OPTIONAL, 'Activate_Purchasing_Detail_button', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:6')" />
                                     {{vm.vari[0].OPTIONAL }}</label>
                         </div>
                         <div class="col-sm-4">
                             <label>
                                 <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePurchDetail" value="R"
                                     ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].REQUIRED, 'Activate_Purchasing_Detail_button', vm)" />
+                                    ng-focus="vm.helpModalListener(vm.vari[0].REQUIRED, 'Activate_Purchasing_Detail_button', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:7')" />
                                     {{vm.vari[0].REQUIRED }}</label>
                         </div>
                     </div>
@@ -119,7 +119,7 @@
                         <label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                             ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.firstReceipt"
-                            ng-focus="vm.helpModaListener(vm.vari[0].ACTIVATE_FIRST_RECEIPT_CHECKING, 'Activate_First_Article_Insp', vm)"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_FIRST_RECEIPT_CHECKING, 'Activate_First_Article_Insp', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:8')"/>
                         {{vm.vari[0].ACTIVATE_FIRST_RECEIPT_CHECKING}}</label>
                     </div>
                 </div>
@@ -130,7 +130,7 @@
                         <label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.firstReceipt == 'F'" ng-readonly="vm.isFieldReadOnly()"
                             ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.forceFiIfFirst"
-                            ng-focus="vm.helpModaListener(vm.vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_IF_FIRST_RECEIPT, 'Force_Type_Field_F', vm)" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_IF_FIRST_RECEIPT, 'Force_Type_Field_F', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:9')" />
                         {{vm.vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_IF_FIRST_RECEIPT}}</label>
                     </div>
                 </div>
@@ -145,7 +145,7 @@
                         <label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                             ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activateFirstArticle"
-                            ng-focus="vm.helpModaListener(vm.vari[0].ACTIVATE_AS9102_FIRST_ARTICLE_INSPECTION, 'Activate_First_Article_Insp', vm)" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_AS9102_FIRST_ARTICLE_INSPECTION, 'Activate_First_Article_Insp', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:10')" />
                         {{vm.vari[0].ACTIVATE_AS9102_FIRST_ARTICLE_INSPECTION}}</label>
                     </div>
                 </div>
@@ -156,7 +156,7 @@
                         <label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateFirstArticle == 'F'" ng-readonly="vm.isFieldReadOnly()"
                             ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.forceFiIfFirstArticle"
-                            ng-focus="vm.helpModaListener(vm.vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_FOR_AS9102_FIRST_ARTICLE_INSPECTION, 'Activate_First_Article_Insp', vm)" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_FOR_AS9102_FIRST_ARTICLE_INSPECTION, 'Activate_First_Article_Insp', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:11')" />
                         {{vm.vari[0].FORCE_THE_TYPE_FIELD_TO_BE_F_FOR_AS9102_FIRST_ARTICLE_INSPECTION}}</label>
                     </div>
                 </div>
@@ -167,7 +167,7 @@
                         <label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateFirstArticle == 'F'" ng-readonly="vm.isFieldReadOnly()"
                             ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activateFaiRslt"
-                            ng-focus="vm.helpModaListener(vm.vari[0].ACTIVATE_RESULT__TRACEABILITY_NO_ENTRY_FIELD_FOR_AS9102_FIRST_ARTICLE_INSPECTION, 'Activate_First_Article_Insp', vm)" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_RESULT__TRACEABILITY_NO_ENTRY_FIELD_FOR_AS9102_FIRST_ARTICLE_INSPECTION, 'Activate_First_Article_Insp', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:12')" />
                         {{vm.vari[0].ACTIVATE_RESULT__TRACEABILITY_NO_ENTRY_FIELD_FOR_AS9102_FIRST_ARTICLE_INSPECTION}}</label>
                     </div>
                 </div>
@@ -178,7 +178,7 @@
                         <label>
                             <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateFirstArticle == 'F'" ng-readonly="vm.isFieldReadOnly()"
                             ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.notifyFai"
-                            ng-focus="vm.helpModaListener(vm.vari[0].WARN_USER_IF_AS9102_FIRST_ARTICLE_INSPECTION_IS_NOT_COMPLETE_WHEN_AN_INSPECTION_IS_BEING_INITIATED, 'Activate_First_Article_Insp', vm)" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].WARN_USER_IF_AS9102_FIRST_ARTICLE_INSPECTION_IS_NOT_COMPLETE_WHEN_AN_INSPECTION_IS_BEING_INITIATED, 'Activate_First_Article_Insp', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:13')" />
                         {{vm.vari[0].WARN_USER_IF_AS9102_FIRST_ARTICLE_INSPECTION_IS_NOT_COMPLETE_WHEN_AN_INSPECTION_IS_BEING_INITIATED}}</label>
                     </div>
                 </div>
@@ -189,7 +189,7 @@
                     <input type="text" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateFirstArticle == 'F'" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                         max-length="3" style="width: 10%;" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.newFaiMonthsNoReceipts" ng-change="vm.valueChanged()"
                         name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].NUMBER_OF_INACTIVE_MONTHS_REQUIRING_A_NEW_AS9102_FIRST_ARTICLE_INSPECTION, 'Activate_First_Article_Insp', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_OF_INACTIVE_MONTHS_REQUIRING_A_NEW_AS9102_FIRST_ARTICLE_INSPECTION, 'Activate_First_Article_Insp', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:14')" />
                 </div>
             </div>
         </fieldset>
@@ -199,7 +199,7 @@
                     <label>
                         <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                         ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.deactivateFaiForCots"
-                        ng-focus="vm.helpModaListener(vm.vari[0].DEACTIVATE_FAIFIRST_RECEIPT_FOR_COMMERCIAL_OFF_THE_SHELF_COTS_ITEMS, 'Deactivate_FAI_FR_for_COTS_Items', vm)" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].DEACTIVATE_FAIFIRST_RECEIPT_FOR_COMMERCIAL_OFF_THE_SHELF_COTS_ITEMS, 'Deactivate_FAI_FR_for_COTS_Items', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:15')" />
                     {{vm.vari[0].DEACTIVATE_FAIFIRST_RECEIPT_FOR_COMMERCIAL_OFF_THE_SHELF_COTS_ITEMS}}</label>
                 </div>
             </div>
@@ -215,7 +215,7 @@
             <div class="col-md-2">
                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusNotify" ng-disabled="vm.isFieldDisabled()"
                     ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in vm.srStatusNotifyOptions"
-                    ng-focus="vm.helpModaListener(vm.vari[0].NOTIFY_USER_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Notify_User_Supplier_Status', vm)"></select>
+                    ng-focus="vm.helpModalListener(vm.vari[0].NOTIFY_USER_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Notify_User_Supplier_Status', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:16')"></select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vm.vari[0].OR}}</label>
@@ -223,7 +223,7 @@
             <div class="col-md-2">
                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusNotify2" ng-disabled="vm.isFieldDisabled()"
                     ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in vm.srStatusNotifyOptions"
-                    ng-focus="vm.helpModaListener(vm.vari[0].NOTIFY_USER_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Notify_User_Supplier_Status', vm)" ></select>
+                    ng-focus="vm.helpModalListener(vm.vari[0].NOTIFY_USER_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Notify_User_Supplier_Status', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:17')" ></select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vm.vari[0].OR}}</label>
@@ -231,7 +231,7 @@
             <div class="col-md-2">
                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusNotify3" ng-disabled="vm.isFieldDisabled()"
                     ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in vm.srStatusNotifyOptions"
-                    ng-focus="vm.helpModaListener(vm.vari[0].NOTIFY_USER_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Notify_User_Supplier_Status', vm)"></select>
+                    ng-focus="vm.helpModalListener(vm.vari[0].NOTIFY_USER_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Notify_User_Supplier_Status', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:18')"></select>
             </div>
         </div>
 
@@ -242,7 +242,7 @@
             <div class="col-md-2">
                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusPrevent" ng-disabled="vm.isFieldDisabled()"
                     ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in vm.srStatusNotifyOptions"
-                    ng-focus="vm.helpModaListener(vm.vari[0].PREVENT_INSPECTION_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Prevent_Inspection_Supplier_MRP_Status', vm)" ></select>
+                    ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_INSPECTION_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Prevent_Inspection_Supplier_MRP_Status', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:19')" ></select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vm.vari[0].OR}}</label>
@@ -250,7 +250,7 @@
             <div class="col-md-2">
                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusPrevent2" ng-disabled="vm.isFieldDisabled()"
                     ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in vm.srStatusNotifyOptions"
-                    ng-focus="vm.helpModaListener(vm.vari[0].PREVENT_INSPECTION_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Prevent_Inspection_Supplier_MRP_Status', vm)" ></select>
+                    ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_INSPECTION_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Prevent_Inspection_Supplier_MRP_Status', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:20')" ></select>
             </div>
             <div class="col-md-1 text-center">
                 <label>{{vm.vari[0].OR}}</label>
@@ -258,7 +258,7 @@
             <div class="col-md-2">
                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.srStatusPrevent3" ng-disabled="vm.isFieldDisabled()"
                     ng-readonly="vm.isFieldReadOnly()" class="form-control" ng-options="type.option as type.label for type in vm.srStatusNotifyOptions"
-                    ng-focus="vm.helpModaListener(vm.vari[0].PREVENT_INSPECTION_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Prevent_Inspection_Supplier_MRP_Status', vm)" ></select>
+                    ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_INSPECTION_IF_SUPPLIER_MRP_STATUS_IS_EQUAL_TO, 'Prevent_Inspection_Supplier_MRP_Status', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:21')" ></select>
             </div>
         </div>
         <div class="row" style="">
@@ -266,11 +266,11 @@
                 <label>{{vm.vari[0].DISPLAY_THE_FOLLOWING_SUPPLIER_MESSAGE}}</label>
                 <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" class="form-control"
                     max-length="60" ng-model="vm.domain.currentSelectedRevision.dfltContact1" ng-change="vm.valueChanged()"  name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DISPLAY_THE_FOLLOWING_SUPPLIER_MESSAGE, 'Display_Supplier_Disapproval', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_THE_FOLLOWING_SUPPLIER_MESSAGE, 'Display_Supplier_Disapproval', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:22')" />
                 <input style="margin-top: 5px;" type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                     class="form-control" max-length="60" ng-model="vm.domain.currentSelectedRevision.dfltContact2"
                     ng-change="vm.valueChanged()"  name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DISPLAY_THE_FOLLOWING_SUPPLIER_MESSAGE, 'Display_Supplier_Disapproval', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_THE_FOLLOWING_SUPPLIER_MESSAGE, 'Display_Supplier_Disapproval', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:23')" />
             </div>
         </div>
     </fieldset>
@@ -286,14 +286,14 @@
                             <label>
                                 <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.labelSn" ng-value="0"
                                     ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].NO_LABEL_PRINTING, 'Labels_GB', vm)" />
+                                    ng-focus="vm.helpModalListener(vm.vari[0].NO_LABEL_PRINTING, 'Labels_GB', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:24')" />
                                 {{vm.vari[0].NO_LABEL_PRINTING }}</label>
                         </div>
                         <div class="col-sm-6">
                             <label>
                                 <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.labelSn" ng-value="1"
                                     ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-focus="vm.helpModaListener(vm.vari[0].ACTIVATE_LABEL_PRINTING, 'Labels_GB', vm)" />
+                                    ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_LABEL_PRINTING, 'Labels_GB', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:25')" />
                                 {{vm.vari[0].ACTIVATE_LABEL_PRINTING }}</label>
                         </div>
                     </div>
@@ -306,7 +306,7 @@
                             <label>
                                 <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.labelSn == 0" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.labelPrompt"
-                                ng-focus="vm.helpModaListener(vm.vari[0].PROMPT_BEFORE_EACH_LABEL_PRINT, 'Prompt_before_Label_Print', vm)" />
+                                ng-focus="vm.helpModalListener(vm.vari[0].PROMPT_BEFORE_EACH_LABEL_PRINT, 'Prompt_before_Label_Print', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:26')" />
                             {{vm.vari[0].PROMPT_BEFORE_EACH_LABEL_PRINT}}</label>
                         </div>
                     </div>
@@ -317,7 +317,7 @@
                             <label>
                                 <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.labelSn == 0" ng-readonly="vm.isFieldReadOnly()"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.allowLblPrintingStarted"
-                                ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_LABEL_PRINTING_OF_ACCEPTED_PARTS_PRIOR_TO_RECEIVER_COMPLETION, 'Allow_Label_Printing_of_Accepted_Parts', vm)" />
+                                ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_LABEL_PRINTING_OF_ACCEPTED_PARTS_PRIOR_TO_RECEIVER_COMPLETION, 'Allow_Label_Printing_of_Accepted_Parts', '175798f95ed34fe6af0ae347417e1615b36dc8130efa335eae7bb75fa93afaa6:27')" />
                             {{vm.vari[0].ALLOW_LABEL_PRINTING_OF_ACCEPTED_PARTS_PRIOR_TO_RECEIVER_COMPLETION}}</label>
                         </div>
                     </div>

@@ -4,7 +4,7 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control" ng-model="vm.dateModified" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >    
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:0')" >    
             </div>
             <div>
                 <div class="equal-margin">
@@ -15,35 +15,35 @@
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}">{{vm.vari[0].OPERATION_CODE}}</label>
                     <input type="text" id="operationCodeField" class="form-control uppercase" ng-model="vm.operationRecord.operationCode" maxlength="15" ng-change="vm.dataModified()"
                     ng-readonly="vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.revision > 0"  name="operationCodeField" autocomplete="off" capitalize="true"
-                    ng-focus="vm.helpModaListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', vm)" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:1')" >
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="60" class="form-control" ng-model="vm.operationRecord.operationDesc" ng-change="vm.dataModified()"
                     ng-readonly="vm.screenIsViewOnly || vm.isPlanApproved" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].DESCRIPTION, 'Description', vm)">
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:2')">
                 </div>
                 <div class=" equal-margin has-feedback">
                     <label>{{vm.vari[0].ROUTE_CODE }}</label>
                     <input type="text" maxlength="32" ng-model="vm.operationRecord.routeCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}"
                     ng-readonly="vm.screenIsViewOnly || vm.isPlanApproved" ng-change="vm.dataModified()"  capitalize="true" name="none" autocomplete="off"
-                    ng-focus="vm.helpModaListener(vm.vari[0].ROUTE_CODE, 'Route_Code', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:3')" />
                     <span ng-click="!vm.screenIsViewOnly && vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                 </div>
                 <div class="equal-margin">
                     <label>{{vm.vari[0].OPERATION_METHOD }}</label>
                     <select ng-model="vm.operationRecord.launchExternalType" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved"
                     ng-options="key as value for (key, value) in vm.operationMethodList" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified(); vm.operationMethodChanged();"
-                    ng-focus="vm.helpModaListener(vm.vari[0].OPERATION_METHOD, 'Operation_Method', vm)"></select>
+                    ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_METHOD, 'Operation_Method', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:4')"></select>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.reworkStep" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
-                    ng-focus="vm.helpModaListener(vm.vari[0].REWORK_STEP, 'Rework', vm)"/>
+                    ng-focus="vm.helpModalListener(vm.vari[0].REWORK_STEP, 'Rework', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:5')"/>
                     <label>{{vm.vari[0].REWORK_STEP}}</label>
                 </div>
                 <div>
                     <input type="checkbox" ng-model="vm.operationRecord.useForFaiProcessing"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-change="vm.dataModified()"
-                    ng-focus="vm.helpModaListener(vm.vari[0].USE_FOR_FAI_PROCESSING, 'Use_for_FAI_Processing', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].USE_FOR_FAI_PROCESSING, 'Use_for_FAI_Processing', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:6')" />
                     <label>{{vm.vari[0].USE_FOR_FAI_PROCESSING}}</label>
                 </div>          
             </div>
@@ -55,22 +55,22 @@
     
                 <div>
                     <input type="checkbox" ng-model="vm.operationRecord.opControlFromHost"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.launchExternalType == 'P'"
-                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].FROM_HOST, 'Operation_Control_GB', vm)"/>
+                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].FROM_HOST, 'Operation_Control_GB', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:7')"/>
                     <label> {{vm.vari[0].FROM_HOST}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.opControlManufacturing" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.launchExternalType == 'P'"
-                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].MANUFACTURING, 'Operation_Control_GB', vm)" />
+                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING, 'Operation_Control_GB', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:8')" />
                     <label> {{vm.vari[0].MANUFACTURING}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.opControlInspection"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.launchExternalType == 'P'"
-                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].INSPECTION, 'Operation_Control_GB', vm)" />
+                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION, 'Operation_Control_GB', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:9')" />
                     <label> {{vm.vari[0].INSPECTION}}</label>
                 </div>
                 <div>
                     <input type="checkbox" ng-model="vm.operationRecord.opControlOsp" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved || vm.operationRecord.launchExternalType == 'P'"
-                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].OSP, 'Operation_Control_GB', vm)" />
+                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].OSP, 'Operation_Control_GB', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:10')" />
                     <label> {{vm.vari[0].OSP}}</label>
                 </div>
                 <div>
@@ -89,7 +89,7 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" maxlength="8" class="form-control" ng-model="vm.operationRecord.whoModified" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)">    
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:11')">    
             </div>
             <div>
                 <div class="equal-margin">
@@ -98,28 +98,28 @@
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.warnOfOpenNc" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].WARN_IF_OPEN_NCS_ON_SERIAL_NUMBERS, 'WARN_IF_OPEN_NCS_ON_SERIAL_NUMBERS', vm)" />
+                    ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].WARN_IF_OPEN_NCS_ON_SERIAL_NUMBERS, 'WARN_IF_OPEN_NCS_ON_SERIAL_NUMBERS', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:12')" />
                     <label>{{vm.vari[0].WARN_IF_OPEN_NCS_ON_SERIAL_NUMBERS}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.allowProWOpennc" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_PROCESS_WITH_OPEN_NC_ON_SERIAL_NUMBER, 'Allow_Process_with_Open_NCs', vm)" />
+                    ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_PROCESS_WITH_OPEN_NC_ON_SERIAL_NUMBER, 'Allow_Process_with_Open_NCs', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:13')" />
                     <label>{{vm.vari[0].ALLOW_PROCESS_WITH_OPEN_NC_ON_SERIAL_NUMBER}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.limitConfigAccess" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].LIMIT_ACCESS_TO_CONFIGURATION_RECORDS, 'Limit_Access_to_Config_recs', vm)" />
+                    ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].LIMIT_ACCESS_TO_CONFIGURATION_RECORDS, 'Limit_Access_to_Config_recs', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:14')" />
                     <label>{{vm.vari[0].LIMIT_ACCESS_TO_CONFIGURATION_RECORDS}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.preventIfPriorIncomplete"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE, 'Prevent_Processing_if_Prior_Ops', vm)" />
+                    ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE, 'Prevent_Processing_if_Prior_Ops', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:15')" />
                     <label>{{vm.vari[0].PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.allowProcessPreReleaseTcm"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'"
                     ng-change="vm.dataModified()"
-                    ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION, 'ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION, 'ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:16')" />
                     <label>{{vm.vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION}}</label>
                 </div>
                 <div>
@@ -142,7 +142,7 @@
                 <label>{{ vm.vari[0].DM_TEMPLATE_TOOLBAR }}</label>
             </div>
             <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" 
-            g-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-focus="vm.helpModaListener(vm.vari[0].DM_TEMPLATE_TOOLBAR, 'DM_Template_Toolbar', vm)" ></attachmentbar>
+            g-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-focus="vm.helpModalListener(vm.vari[0].DM_TEMPLATE_TOOLBAR, 'DM_Template_Toolbar', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:17')" ></attachmentbar>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPROVAL_STATUS}}">{{vm.vari[0].APPROVAL_STATUS}}</label>
                 <input type="text" class="form-control" ng-model="vm.operationRecord.planApprovalStatus" readonly >
@@ -168,12 +168,12 @@
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].revision}}">{{vm.vari[0].REVISION}}</label>
                         <input type="text" validate-number class="form-control" ng-model="vm.operationRecord.revision" readonly
-                        ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)" >    
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:18')" >    
                     </div>
                     <div class="col-sm-3">
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                         <input type="text" class="form-control" ng-model="vm.operationRecord.businessUnit" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)">    
+                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:19')">    
                     </div>
                     <div class="col-md-3" style="padding-top: 20px">
                         <button class="btn btn-md btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-click="vm.openAuditTrailModal()">{{ vm.vari[0].AUDIT_TRAIL}}</button>
@@ -183,37 +183,37 @@
             <div>
                 <div class="equal-margin">
                     <hr class="sqm-hr ">
-                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}" ng-focus="vm.helpModaListener(vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN, 'Applies_to', vm)" >{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</label>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN, 'Applies_to', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:20')" >{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.appliesToIp" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
-                    ng-focus="vm.helpModaListener(vm.vari[0].IP_MODULE, 'Applies_to', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Applies_to', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:21')" />
                     <label>{{vm.vari[0].IP_MODULE}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.appliesToRouting" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"
-                    ng-focus="vm.helpModaListener(vm.vari[0].SERIALIZED_TEST_INSPECTION, 'Applies_to', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].SERIALIZED_TEST_INSPECTION, 'Applies_to', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:22')" />
                     <label>{{vm.vari[0].SERIALIZED_TEST_INSPECTION}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.appliesToTc" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].TRACEABLE_CONFIGURATION, 'Applies_to', vm)" />
+                    ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_CONFIGURATION, 'Applies_to', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:23')" />
                     <label>{{vm.vari[0].TRACEABLE_CONFIGURATION}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.appliesToNc" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].NC_IDENTIFICATION_TAB, 'Applies_to', vm)" />
+                    ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].NC_IDENTIFICATION_TAB, 'Applies_to', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:24')" />
                     <label>{{vm.vari[0].NC_IDENTIFICATION_TAB}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.useAsDevhistRec" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'"
                     ng-false-value="'F'" ng-change="vm.dataModified()"
-                    ng-focus="vm.helpModaListener(vm.vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN, 'Use_Device_History_for_IP___SN', vm)" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN, 'Use_Device_History_for_IP___SN', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:25')" />
                     <label>{{vm.vari[0].USE_AS_DEVICE_HISTORY_RECORD_FOR_IP_AND_SN}}</label>
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.appliesToMfgPlan" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].MANUFACTURING_PLAN, 'Applies_to', vm)" />
+                    ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING_PLAN, 'Applies_to', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:26')" />
                     <label>{{vm.vari[0].MANUFACTURING_PLAN}}</label>
                 </div>
             </div>
@@ -225,18 +225,18 @@
                 <div>
                     <label>{{vm.vari[0].DISPLAY_ORDER}}</label>
                     <input type="text" validate-number class="form-control" ng-model="vm.operationRecord.operationOrder" ng-disabled="vm.screenIsViewOnly|| vm.isPlanApproved"
-                    ng-change="vm.dataModified()" min="-9999999999" max="9999999999" ng-focus="vm.helpModaListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', vm)" />
+                    ng-change="vm.dataModified()" min="-9999999999" max="9999999999" ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:27')" />
                 </div>
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.passFail" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'"
-                    ng-change="vm.dataModified()" ng-focus="vm.helpModaListener(vm.vari[0].PASS_OR_FAILED_STATUS_USED, 'Pass_Fail_Status', vm)" />
+                    ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].PASS_OR_FAILED_STATUS_USED, 'Pass_Fail_Status', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:28')" />
                     <label>{{vm.vari[0].PASS_OR_FAILED_STATUS_USED}}</label>
                 </div>
             </div>
             <div>
                 <div class="equal-margin">
                     <hr class="sqm-hr ">
-                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].TOOL_USAGE_CONTROL, 'Tool_Usage_Control_GB', vm)" >{{vm.vari[0].TOOL_USAGE_CONTROL}}</label>                
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" ng-focus="vm.helpModalListener(vm.vari[0].TOOL_USAGE_CONTROL, 'Tool_Usage_Control_GB', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:29')" >{{vm.vari[0].TOOL_USAGE_CONTROL}}</label>                
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
@@ -244,7 +244,7 @@
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.toolNumbersRequired" ></div> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
                             <label>
                                 <input type="checkbox" ng-model="vm.operationRecord.reqToolUsage" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-change="vm.requiredToolChanged()" ng-focus="vm.helpModaListener(vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', vm)" >
+                                ng-false-value="'F'" ng-change="vm.requiredToolChanged()" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:30')" >
                                 {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}
                             </label>
                         </div>
@@ -252,7 +252,7 @@
                             <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
                             <input type="text" validate-number ng-model="vm.operationRecord.minToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isPlanApproved || vm.isToolNumberDisable"
                             class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"
-                            ng-focus="vm.helpModaListener(vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', vm)" />                     
+                            ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Tool_Usage_Control_GB', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:31')" />                     
                         </div>
                     </div>
                 </div>
@@ -311,14 +311,14 @@
                 <div class="col-md-6">
                     <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER }}">
                         <input type="radio"  ng-change="vm.handleAssetType()" ng-model="vm.searchOnAssetType" ng-checked="vm.searchOnAssetType" value="assetNumber"
-                        ng-focus="vm.helpModaListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:32')" >
                         {{ vm.vari[0].ASSET_NUMBER }}
                     </label>                      
                 </div>
                 <div class="col-md-6">
                     <label ng-attr-title="{{vm.vari[0].ASSET_FAMILY }}" >
                         <input type="radio"  ng-change="vm.handleAssetType()" ng-model="vm.searchOnAssetType" ng-checked="vm.searchOnAssetType" value="assetFamily"
-                        ng-focus="vm.helpModaListener(vm.vari[0].ASSET_FAMILY, 'ASSET_FAMILY', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_FAMILY, 'ASSET_FAMILY', '58b4df2b9d07f6216b26a96703f275e84bdd4d96f7142dc60c4e97f66baab6d3:33')" >
                         {{ vm.vari[0].ASSET_FAMILY }}
                     </label>                      
                 </div>

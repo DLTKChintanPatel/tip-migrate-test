@@ -564,7 +564,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 <label>{{vm.vari[0].CUSTOM_DATA_CALCULATION}}</label>
             </div>
             <div class="col-sm-3">
-                <label ng-focus="vm.helpModaListener(vm.vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', 'Description_1')" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
+                <label ng-focus="vm.helpModalListener(vm.vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', 'Description_1')" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                 <div class="row">
                     <div class="col-sm-12">
                         <input type="text" class="form-control" readonly ng-model="element.label"  name="none" autocomplete="off"/>
@@ -618,11 +618,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             </div>
             <div class="row">
                 <div class="col-sm-3">
-                    <label ng-focus="vm.helpModaListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'Operation_Code_1')" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
+                    <label ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'Operation_Code_1')" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
                 </div>
                 <div class="col-sm-3" style="padding: 0px">
                     <div class="col-sm-6">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'Step_Order_Sub_Step_Order_1')" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'Step_Order_Sub_Step_Order_1')" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
                     </div>
                     <div class="col-sm-6">
                         <label>{{vm.vari[0].SUB_DASH_STEP_ORDER}}</label>

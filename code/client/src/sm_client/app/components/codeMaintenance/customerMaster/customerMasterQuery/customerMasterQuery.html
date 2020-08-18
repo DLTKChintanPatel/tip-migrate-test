@@ -3,7 +3,7 @@
         <div class="col-md-12">
             <div class="pull-right">
                 <div dx-check-box="{value: true}" ng-model="vm.domain.active"
-                ng-focus="vm.helpModaListener(vm.vari[0].ACTIVE, 'Active_Status', vm)" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '2fb4548e5827384b89cce6b43af62ed0abb7f9eb1b14f4e550ad2003d75c073f:0')" ></div>
                 <label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
@@ -17,7 +17,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
                         <input type="text" maxlength="30" class="form-control uppercase" ng-model="vm.domain.queryData.customerNumber" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER, 'Customer', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '2fb4548e5827384b89cce6b43af62ed0abb7f9eb1b14f4e550ad2003d75c073f:1')" >
                     </div>
                 </div>
             </div>
@@ -26,7 +26,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NAME}}">{{vm.vari[0].CUSTOMER_NAME}}</label>
                         <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.customerName" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER_NAME, 'Customer_Name', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_NAME, 'Customer_Name', '2fb4548e5827384b89cce6b43af62ed0abb7f9eb1b14f4e550ad2003d75c073f:2')" >
                     </div>
                 </div>
             </div>
@@ -35,7 +35,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CITY}}">{{vm.vari[0].CITY}}</label>
                         <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.city" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].CITY, 'City', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].CITY, 'City', '2fb4548e5827384b89cce6b43af62ed0abb7f9eb1b14f4e550ad2003d75c073f:3')" >
                     </div>
                 </div>
             </div>
@@ -44,7 +44,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATE}}">{{vm.vari[0].STATE}}</label>
                         <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.state" name="none" autocomplete="off" capitalize="true"
-                        ng-focus="vm.helpModaListener(vm.vari[0].STATE, 'State', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].STATE, 'State', '2fb4548e5827384b89cce6b43af62ed0abb7f9eb1b14f4e550ad2003d75c073f:4')" >
                     </div>
                 </div>
             </div>
@@ -53,7 +53,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTRY}}">{{vm.vari[0].COUNTRY}}</label>
                         <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.country" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].COUNTRY, 'Country', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY, 'Country', '2fb4548e5827384b89cce6b43af62ed0abb7f9eb1b14f4e550ad2003d75c073f:5')" >
                     </div>
                 </div>
             </div>
@@ -62,7 +62,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_ADDRESS_ID}}">{{vm.vari[0].HOST_ADDRESS_ID}}</label>
                         <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.hostAddressId" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].HOST_ADDRESS_ID, 'Host_Address_ID', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].HOST_ADDRESS_ID, 'Host_Address_ID', '2fb4548e5827384b89cce6b43af62ed0abb7f9eb1b14f4e550ad2003d75c073f:6')" >
                     </div>
                 </div>
             </div>
@@ -79,7 +79,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY_CODE}}">{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
                         <select ng-model="vm.domain.queryData.issuingAgencyCode" class="form-control" ng-options="temp.id as temp.id for temp in vm.agencyCodeList"
-                        ng-focus="vm.helpModaListener(vm.vari[0].ISSUING_AGENCY_CODE, 'Issuing_Agency_Code', vm)" ></select>
+                        ng-focus="vm.helpModalListener(vm.vari[0].ISSUING_AGENCY_CODE, 'Issuing_Agency_Code', '2fb4548e5827384b89cce6b43af62ed0abb7f9eb1b14f4e550ad2003d75c073f:7')" ></select>
                     </div>
                 </div>
             </div>
@@ -88,7 +88,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
                         <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.enterpriseIdentifier" name="none" autocomplete="off"
-                        ng-focus="vm.helpModaListener(vm.vari[0].ENTERPRISE_IDENTIFIER, 'Enterprise_Identifier', vm)" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].ENTERPRISE_IDENTIFIER, 'Enterprise_Identifier', '2fb4548e5827384b89cce6b43af62ed0abb7f9eb1b14f4e550ad2003d75c073f:8')" >
                     </div>
                 </div>
             </div>
