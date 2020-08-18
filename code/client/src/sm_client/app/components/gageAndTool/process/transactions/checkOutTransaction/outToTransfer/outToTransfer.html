@@ -80,7 +80,7 @@
                         <label ng-mouseenter="vm.openHelpInfo('Date_Transferred', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_TRANSFERRED_OUT}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="date" ng-model="vm.domain.outToTransferInfo.tranferOutDateForUI" class="form-control" readonly>
+                        <input type="datetime-local" ng-model="vm.domain.outToTransferInfo.tranferOutDateForUI" class="form-control" readonly>
                     </div>
                 </div>
 

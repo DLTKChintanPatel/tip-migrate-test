@@ -29,7 +29,7 @@
                 <div class="col-md-8">
                     <div class="col-sm-6 has-feedback">
                         <label ng-mouseenter="vm.openHelpInfo('Date_Next_Calibration_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                        <input ng-change="vm.valueChanged()" class="form-control" type="date"
+                        <input ng-change="vm.valueChanged()" class="form-control" type="datetime-local"
                             id="calDueDatebyEmployee" ng-model="vm.currentSelectedRecord.calDueDate"
                             ng-disabled="true" />
                     </div>
@@ -116,7 +116,7 @@
                             <label ng-mouseenter="vm.openHelpInfo('Date_of_Shipper_Document', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_SHIPPER_DOCUMENT}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="date" id="dateOfShipperDocument" class="form-control" ng-model="vm.domain.outToCustomerInfo.dateOfShipperDocumentForUI" ng-change="" >
+                            <input type="datetime-local" id="dateOfShipperDocument" class="form-control" ng-model="vm.domain.outToCustomerInfo.dateOfShipperDocumentForUI" ng-change="" >
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -130,7 +130,7 @@
                             <label ng-mouseenter="vm.openHelpInfo('Date_Sent', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_SENT}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="date" id="dateSent" class="form-control" ng-model="vm.domain.outToCustomerInfo.dateSentForUI" ng-change="" >
+                            <input type="datetime-local" id="dateSent" class="form-control" ng-model="vm.domain.outToCustomerInfo.dateSentForUI" ng-change="" >
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -138,7 +138,7 @@
                             <label>{{vm.vari[0].SHIPPER_AUTH_DATE}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="date" id="shipperAuthDate" class="form-control" ng-model="vm.domain.outToCustomerInfo.shipperAuthDateForUI" ng-change="" >
+                            <input type="datetime-local" id="shipperAuthDate" class="form-control" ng-model="vm.domain.outToCustomerInfo.shipperAuthDateForUI" ng-change="" >
                         </div>
                     </div>
                 </div>

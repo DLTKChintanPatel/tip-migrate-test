@@ -1,4 +1,4 @@
-// LINT_TAG D2C224C27560F7C65ABEEDB4A02E393C04C73D1C45BC9111352E7E0C361E15A6
+// LINT_TAG 2DCD34DE4F1698FCEE7C31846010A7BB562C032469E497B00FC6350CE435EE37
 'use strict';
 import $log from 'hlog';
 
@@ -6,6 +6,10 @@ const AP = new WeakMap();
 class GTMasterDomain {
     constructor () {
         AP.set( this, {} );
+        this.initialize();
+    }
+
+    initialize() {
         this.mapSource = [];
         this.active = true;
         this.queryData = [];
@@ -21,6 +25,7 @@ class GTMasterDomain {
         this.copyWizardNewRecordList = [];
         this.lockedToolNum = 0;
         this.enablePrintLable = false;
+        this.gtMaster = {};
         this.initLookUpElement();
     }
 

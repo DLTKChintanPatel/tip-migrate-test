@@ -1,4 +1,4 @@
-// LINT_TAG 2B08C6A15FE864F8428A32DC109A4034A81BB20B8F4638F8B3FF2D9DFB37B2BC
+// LINT_TAG 74994443593D2E94C0E98A39DB7313AE36B7C560B6CDA90E3F6040D92BE518F9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3776,7 +3776,7 @@ class AppController extends ComponentController {
                                     || this.userCanEditPageForGt('GTfrmCheckOutSupplier233')
                                     || this.userCanEditPageForGt('GTfrmTransferOutEmp233'), //this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
                                 "name":       lang.TRANSACTION_OUT,
-                                "url":        "app.gtcheckouttransaction", // app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                "url":        "app.gtcheckouttransaction.outbyemployee", // app.gageandtool.gtprocess app.gageandtool.gtprocess
                                 "parentName": "app.gtcheckouttransaction",
                                 // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
                             },
