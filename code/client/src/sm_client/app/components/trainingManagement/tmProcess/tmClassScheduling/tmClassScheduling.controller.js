@@ -82,7 +82,7 @@ class TmClassSchedulingController extends ComponentController {
                 .then( data => {
                     $log.info( 'saveUpdateClassScheduling: ', data );
                     if ( data.message ) {
-                        this.handleValidationErrors(data.data.message, record);
+                        this.handleValidationErrors(data.message, record);
                         // this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         // angular.element("#warningMessTmClassScheduling").modal("show");
                     } else {

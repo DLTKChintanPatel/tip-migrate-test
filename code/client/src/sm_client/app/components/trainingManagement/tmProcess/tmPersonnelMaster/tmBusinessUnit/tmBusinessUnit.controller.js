@@ -1,4 +1,4 @@
-// LINT_TAG 84FA5C8F2D8F896085296CD22946E2BEDCCA3DF89D081D304EE6D57FF15AC83C
+// LINT_TAG B76D87F28E158A9B35A893A05CB3EA27DBC28F3C70365248FA79821391D6CD63
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -287,7 +287,8 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                 "alignment":    'center',
                 "dataField":    'jobCode',
                 "dataType":     'string',
-                "caption":      lang.JOB_CODE
+                "caption":      lang.JOB_CODE,
+                validationRules: this.isJobCodeRequired() ? [{ type: "required" }]: undefined,
             },
             {
                 "allowEditing": false,
@@ -313,6 +314,10 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
 
         ];
         return columns;
+    }
+
+    isJobCodeRequired() {
+        return this.domain.tmSetup && "VL".includes(this.domain.tmSetup.jobCodeValidate);
     }
 
     createNewRelation () {
@@ -361,22 +366,41 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                     }
                 }
                 if (repeatCount <= 1) {
-                    this.saveOrUpdatePersonnelJobCode(params).then(data => {
-                        if (data.message) {
-                            this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                            angular.element("#warningMessTmClass").modal("show");
-                        } else {
-                            this.tmBusinessUnitListData = data.tmpersonnelJobDTO;
-                            this.originalTmBusinessUnitListData = angular.copy(this.tmBusinessUnitListData);
-                            this.saveData(this.domain.currentRecord);
-                        }
-                    });
+                    this.savePersonnelToJobCodeRelation(params);
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_JOB_CODE_EXIST;
                     angular.element("#warningMessTmClass").modal("show");
                 }
             });
         }
+    }
+
+    savePersonnelToJobCodeRelation(params) {
+        this.saveOrUpdatePersonnelJobCode(params).then(data => {
+            if (data.message) {
+                let message = this.getVariMessage(data.message);
+                if (data.jobCodeValidationType == "L") {
+                    this.messageDialogBoxService.show(message.replace("%1%", "Job Code"), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                        .then(clickedButton => {
+                            if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.savePersonnelToJobCodeRelation({
+                                    ...params,
+                                    "acceptWarning": true
+                                });
+                            }
+                        });
+                } else if (data.jobCodeValidationType) {
+                    this.messageDialogBoxService.show(message.replace("%1%", "Job Code"), this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.warningMessage = message;
+                    angular.element("#warningMessTmClass").modal("show");
+                }
+            } else {
+                this.tmBusinessUnitListData = data.tmpersonnelJobDTO;
+                this.originalTmBusinessUnitListData = angular.copy(this.tmBusinessUnitListData);
+                this.saveData(this.domain.currentRecord);
+            }
+        });
     }
 
     saveOrUpdatePersonnelJobCode(params) {
