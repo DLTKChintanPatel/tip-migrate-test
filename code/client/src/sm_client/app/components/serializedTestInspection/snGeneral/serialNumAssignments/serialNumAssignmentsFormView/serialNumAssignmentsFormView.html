@@ -43,7 +43,11 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6 has-feedback">
-                    <input type="text" maxlength="50" class="form-control"  ng-model="vm.domain.selectedListRow.workOrder" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk > 0" name="none" autocomplete="off"><span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.domain.selectedListRow.gserialAssignPk == 0 && vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" list="workOrderMRUList" maxlength="50" class="form-control"  ng-model="vm.domain.selectedListRow.workOrder" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk > 0" name="none" autocomplete="off">
+                    <datalist id="workOrderMRUList" ng-disabled="vm.domain.accessType != 'E' || vm.domain.selectedListRow.gserialAssignPk > 0">
+                        <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                    </datalist>
+                    <span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.domain.selectedListRow.gserialAssignPk == 0 && vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">

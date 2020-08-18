@@ -1,4 +1,4 @@
-// LINT_TAG 597F6678195B885DF5ECE2783685374A5A6FE273594C516B489D0805D7AFBDF3
+// LINT_TAG 1449F4C8BE3EED3157031BE5694280FAA4784C89FFEA722E67979D9803C2FAD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -20,6 +20,7 @@ class workOrderTravellerController extends ComponentController {
         this.record.dateCreatedTo = null;
         this.record.printOneReportForEachSerial = false;
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.activate();
         this.scope = $scope;
         $scope.$on('tip:logout', (event) => {

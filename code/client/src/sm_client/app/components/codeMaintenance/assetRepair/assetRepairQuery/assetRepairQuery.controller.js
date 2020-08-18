@@ -1,4 +1,4 @@
-// LINT_TAG A19CA4DD459C17C5CFE7A1BD708772F1C8DEB449EBADCF6E95467D862283D852
+// LINT_TAG 735532FF0C27FD114E353BD80575A9BFB0C0D3622E1607C8271D7D6B5D9E8CBD
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -23,6 +23,7 @@ class AssetRepairQueryController extends AssetRepairController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
     }
     clearQuery() {
         $log.info( 'clearQuery' );

@@ -1,4 +1,4 @@
-// LINT_TAG A7262A634D1186D79393A143C0CA10F5768A32608509B45E8F7A13F70B335560
+// LINT_TAG 5EFC97EED0E565A0B96EBFD7134D5162763AD590ED65D9950CE3DC1E982537B8
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -41,6 +41,7 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             this.initLanguage($timeout);
         }
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         var self = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self.vari = self.dataService.returnLanguage();

@@ -38,7 +38,11 @@
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
-                <input type="text" class="form-control" maxlength="50" ng-model="vm.specificInstructionQuery.workOrder" capitalize="true" name="none" autocomplete="off"/><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" list="workOrderMRUList" class="form-control" maxlength="50" ng-model="vm.specificInstructionQuery.workOrder" capitalize="true" name="none" autocomplete="off"/>
+                <datalist id="workOrderMRUList">
+                    <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                </datalist>
+                <span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ROUTING_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_NUMBER}}</label>

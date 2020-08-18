@@ -74,7 +74,11 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control"  ng-model="vm.domain.queryObject.workOrder" ng-blur="vm.workOrderUpdated()" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindFormModal('WO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" list="workOrderMRUList" class="form-control"  ng-model="vm.domain.queryObject.workOrder" ng-blur="vm.workOrderUpdated()" capitalize="true" name="none" autocomplete="off">
+                    <datalist id="workOrderMRUList">
+                        <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                    </datalist>
+                    <span ng-click="vm.openWorkOrderFindFormModal('WO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">

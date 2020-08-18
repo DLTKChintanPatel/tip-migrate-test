@@ -52,7 +52,11 @@
                                 <label for="serialAssign">{{vm.vari[0].WORK_ORDER}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.workOrder" ng-disabled="vm.isWoDisabled"  name="none" autocomplete="off"/><span ng-click="!vm.isWoDisabled && vm.workOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                                <input type="text" list="workOrderMRUList" class="form-control input-sm" ng-model="vm.findForm.workOrder" ng-disabled="vm.isWoDisabled"  name="none" autocomplete="off"/>
+                                <datalist id="workOrderMRUList" ng-disabled="vm.isWoDisabled">
+                                    <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                                </datalist>
+                                <span ng-click="!vm.isWoDisabled && vm.workOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                             </div>
                         </div>
                         <div class="row">

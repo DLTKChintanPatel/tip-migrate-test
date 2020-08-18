@@ -1,4 +1,4 @@
-// LINT_TAG 5CFD8AE23CF40CBB455F44483FDF36EC00355605F16D0519C4AD6C46BD43AF07
+// LINT_TAG D2E10A9982A07B622058028ADA25A64F6197EDD2EBFFED72F13AFE9E8058951D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -30,7 +30,7 @@ class TcmTransactionInController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
         $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();

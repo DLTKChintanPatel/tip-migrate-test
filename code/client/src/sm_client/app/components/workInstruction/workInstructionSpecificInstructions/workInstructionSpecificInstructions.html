@@ -72,7 +72,10 @@
             </div>
             <div class="col-md-4 has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
-                <input type="text" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.workOrder" class="form-control" name="none" autocomplete="off">
+                <input type="text" list="workOrderMRUList" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" capitalize="true" ng-change="vm.domain.workInstructions.recordEdited = true" ng-model="vm.domain.workInstructions.specificInstructionsHeader.workOrder" class="form-control" name="none" autocomplete="off">
+                <datalist id="workOrderMRUList" ng-disabled="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0">
+                    <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                </datalist>
                 <span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.canEditOrDeleteSpecificInstruction() || vm.domain.workInstructions.specificInstructionsHeader.snSpecInstructionsPk > 0" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>

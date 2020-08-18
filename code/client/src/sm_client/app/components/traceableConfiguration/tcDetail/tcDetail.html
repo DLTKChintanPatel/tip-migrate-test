@@ -772,7 +772,11 @@
                                 <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].WORK_ORDER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control uppercase" ng-model="vm.modifyTcRecord.workOrder" ng-disabled="vm.isScreenViewOnly" ng-blur="vm.getWorkOrder(true)" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control uppercase" list="workOrderMRUListMK" ng-model="vm.modifyTcRecord.workOrder" ng-disabled="vm.isScreenViewOnly" ng-blur="vm.getWorkOrder(true)" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" name="none" autocomplete="off">
+                                <datalist id="workOrderMRUListMK" ng-disabled="vm.isScreenViewOnly">
+                                    <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                                </datalist>
+                                <span ng-click="vm.openWorkOrderFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div> 
                         <hr style="margin-bottom: 2px">
@@ -952,7 +956,11 @@
                                     <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].WORK_ORDER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.workOrder" ng-blur="vm.getWorkOrder()" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" ng-blur="vm.getWorkOrderSerialNumber()" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input class="form-control uppercase" list="workOrderMRUList" ng-model="vm.newTcRecord.workOrder" ng-blur="vm.getWorkOrder()" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" ng-blur="vm.getWorkOrderSerialNumber()" name="none" autocomplete="off">
+                                    <datalist id="workOrderMRUList">
+                                        <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                                    </datalist>
+                                    <span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">

@@ -1,4 +1,4 @@
-// LINT_TAG 17F39FDD9D0CC89DEF0E6835F6574F80021F726883F53CCD0F38C361D2B62C4B
+// LINT_TAG B728B1EE393B3C664C008A073FC6FDA66239A981828739B61D0D891B4B9A8557
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -44,7 +44,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
         this.domain.outByEmployeeInfo.dateTakenForUI = this.domain.transactionDate;
         this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
         this.loadTreeList();
-
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
 
         $scope.$on('DATE_OF_EXPECTED_RETURN', () => {

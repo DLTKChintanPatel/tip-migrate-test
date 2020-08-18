@@ -1,4 +1,4 @@
-// LINT_TAG 91E3A303C01FC88F1985473A6996C3AF056A2613ABFFB3EB6B0521CD84166DCA
+// LINT_TAG CC4AA86694DBC0C94FC21B1C776F9EDD2D68079734BBB250A9569AF047185A6C
 'use strict';
 import $log from 'hlog';
 import InternalCustSerialNumRelController from '../internalCustSerialNumRel.controller';
@@ -26,6 +26,7 @@ class InternalCustSerialNumRelQueryController extends InternalCustSerialNumRelCo
         }
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         var self = this;
 
         $scope.$on( 'tip:logout', () => {

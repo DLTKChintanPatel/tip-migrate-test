@@ -20,7 +20,7 @@
                             {{vm.vari[0].HEADER}}
                         </button>
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input" ng-disabled="true" list="workOrderMRUList" ng-model="vm.domain.workInstructions.header.workOrder" capitalize="true" name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input" ng-disabled="true" ng-model="vm.domain.workInstructions.header.workOrder" capitalize="true" name="none" autocomplete="off"/>
                             <!-- <datalist id="workOrderMRUList">
                                 <option ng-repeat="workOrderMRUData in vm.workOrderMRUValues" value="{{workOrderMRUData}}"></option>
                             </datalist>
@@ -255,7 +255,10 @@
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
-                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.partNumber" ng-readonly="true"/>
+                                    <input type="text" list="partNumberMRUList" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.partNumber" ng-readonly="true"/>
+                                    <datalist id="partNumberMRUList">
+                                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                    </datalist>
                                 </div>
                             </div>
                         </div>
@@ -271,7 +274,10 @@
                             <div class="col-md-12 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
-                                    <input type="text" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.workOrder" ng-readonly="true"/>
+                                    <input type="text" list="workOrderMRUList" maxlength="20" class="form-control input-sm" ng-model="vm.domain.workInstructions.selectedWo.workOrder" ng-readonly="true"/>
+                                    <datalist id="workOrderMRUList">
+                                        <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                                    </datalist>
                                 </div>
                             </div>
                         </div>

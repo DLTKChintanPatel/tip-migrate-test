@@ -1,4 +1,4 @@
-// LINT_TAG F95EBADF0B01DD302B3116C242974117BA714E0BF40C5B8D40916ECBBD3C84BE
+// LINT_TAG 76A83563FB8715DDDF25051AB5E2E6F4054C613751D87B6755E91A75E0C6D351
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../../components/components.controller';
@@ -57,6 +57,7 @@ class issuedToUpdateController extends ComponentController {
         if ( this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233 && this.userData.gtData.gtAccessMap.GTfrmGtIssuedToUpdate233.accessType != "E") {
             this.viewOnly = true;
         }
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.init();
         this.domain.requestingEmployee = {
             ...this.domain.header
