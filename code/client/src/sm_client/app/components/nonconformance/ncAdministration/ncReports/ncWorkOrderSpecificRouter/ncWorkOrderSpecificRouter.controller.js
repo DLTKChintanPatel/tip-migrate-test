@@ -1,4 +1,4 @@
-// LINT_TAG 7D7FE226646C0B0A23BBC9850D907190019F41FF4D77A6618F7CF94511928718
+// LINT_TAG 89925DF6CE994AA3A45B002360F547C8927FD527F4DD5864622DEA7724BC2656
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -16,7 +16,7 @@ class ncWorkOrderSpecificRouterController extends ncReportsController {
         this.ncWorkOrderSpecificRouterService = ncWorkOrderSpecificRouterService;
         this.record = {};
         this.userData = this.dataService.getUser().getUserData();
-
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.activate();
         this.resetFields();
         let self = this;

@@ -60,7 +60,11 @@
                             <label for="nonconformance">{{vm.vari[0].WORK_ORDER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.workOrder"  name="none" autocomplete="off"/> <span ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <input type="text" list="workOrderMRUList" class="form-control input-sm " ng-model="vm.findForm.workOrder"  name="none" autocomplete="off"/> 
+                            <datalist id="workOrderMRUList">
+                                <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                            </datalist>
+                            <span ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                     <div class="row">

@@ -1,4 +1,4 @@
-// LINT_TAG 8F15CC79A065BF71290827DCFD8CE56BF9FEFB5D0E8B09CCC4392F6E525AF712
+// LINT_TAG 4FCC27FB045CF46162D5C98253210711D6227DD5F4E60DD428A5DD34B5CB955F
 
 'use strict';
 import $log from 'hlog';
@@ -31,6 +31,7 @@ class ncReportsHistoryController extends ncReportsController {
         this.setupReport();
         this.activate();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
         $scope.$on('tip:logout', () => {
             self.removeOrAddListeners(false);

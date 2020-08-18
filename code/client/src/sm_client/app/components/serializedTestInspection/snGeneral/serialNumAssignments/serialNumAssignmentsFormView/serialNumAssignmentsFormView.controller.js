@@ -1,4 +1,4 @@
-// LINT_TAG 9EC9BA71EFE3B9FE6AD5452FA34396EBAF0CA94F1420B4D745AB6ACCF0BAC244
+// LINT_TAG D728AF6C36BFB79E84F0DAF3CAFA82829494354702BB37381269D09EA610ADAF
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignments from '../serialNumAssignments.controller';
@@ -31,6 +31,7 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         this.historyList = [];
         this.itemStatus = {};
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         var self = this;
 
         $scope.$on( 'tip:logout', () => {

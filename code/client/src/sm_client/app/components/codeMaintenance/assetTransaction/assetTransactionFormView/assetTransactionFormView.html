@@ -76,8 +76,11 @@
                         <div class="col-md-6">
                             <div class="equal-margin has-feedback form-group">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
-                                <input type="text" maxlength="" class="form-control" ng-model="vm.record.workOrder" ng-change="vm.domain.recordIsEdited()"
+                                <input type="text" list="workOrderMRUList" maxlength="50" class="form-control" ng-model="vm.record.workOrder" ng-change="vm.domain.recordIsEdited()"
                                     capitalize="true" id="workOrder" name="workOrder" autocomplete="off"  ng-disabled="vm.isScreenReadOnly || vm.record.gtStatusCode != 'OE'">
+                                    <datalist id="workOrderMRUList">
+                                        <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                                    </datalist>    
                             </div>
                         </div>
                         <div class="col-md-6">

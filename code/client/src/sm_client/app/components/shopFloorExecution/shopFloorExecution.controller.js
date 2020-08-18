@@ -1,4 +1,4 @@
-// LINT_TAG 5D176748801DDEB5D268CEC0AA552E07D12A23D75D5A70679D7AFFE1ED32265D
+// LINT_TAG CF0712F9B925C35DE30C3BF5BBB743B7B8645E3F5483537EFED3B72D5799ACCC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -157,7 +157,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.materialExpirSupOverrides = [];
         this.expirationWarningFromMaterialAllocationLoad = false;
         this.overConsumptionAuthorizationFromTransactionModal = false;
-
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
         this.sfeOperationQuickGridConfig = {};
         if (this.vari) {
@@ -8055,8 +8055,8 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     initModals () {
-        $('#viewClockedTime').find('.modal-content').resizable({minWidth: 900, handles: 'e'});
-        $('#recordTraceabilityModal').find('.modal-content').resizable({minWidth: 800, handles: 'e'});
+        $('#viewClockedTime').find('.modal-content').resizable({ "minWidth": 900, "handles": 'e' });
+        $('#recordTraceabilityModal').find('.modal-content').resizable({ "minWidth": 800, "handles": 'e' });
     }
 
     getBomPartRevisionGrid ( lang ) {

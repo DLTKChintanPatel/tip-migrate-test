@@ -112,7 +112,10 @@
                         <span class="required" ng-if="vm.domain.gtSetup.woValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="workOrder" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="" name="none" autocomplete="off">
+                        <input type="text" id="workOrder" id="workOrderMRUList" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="" name="none" autocomplete="off">
+                        <datalist id="workOrderMRUList">
+                            <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                        </datalist>
                         <span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>

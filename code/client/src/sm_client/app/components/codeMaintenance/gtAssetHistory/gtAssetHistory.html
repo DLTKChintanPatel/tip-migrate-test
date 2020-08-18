@@ -47,7 +47,11 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
-                    <input type="text" class="form-control" ng-disabled = "vm.isTransferTransactionEnabled || vm.isSupplierTransactionEnabled || vm.screenIsViewOnly" capitalize="true" ng-model="vm.record.workOrder" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" list="workOrderMRUList" class="form-control" ng-disabled = "vm.isTransferTransactionEnabled || vm.isSupplierTransactionEnabled || vm.screenIsViewOnly" capitalize="true" ng-model="vm.record.workOrder" name="none" autocomplete="off">
+                    <datalist id="workOrderMRUList" ng-disabled = "vm.isTransferTransactionEnabled || vm.isSupplierTransactionEnabled || vm.screenIsViewOnly">
+                        <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                    </datalist>
+                    <span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">

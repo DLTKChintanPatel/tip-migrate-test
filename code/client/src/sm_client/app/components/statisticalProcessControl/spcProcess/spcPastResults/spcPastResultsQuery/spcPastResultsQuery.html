@@ -14,7 +14,10 @@
                     <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-sm-9 input-group add-on has-feedback">
-                    <input type="text" class="form-control input" ng-model="vm.domain.query.workOrder" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" list="workOrderMRUList" class="form-control input" ng-model="vm.domain.query.workOrder" capitalize="true" name="none" autocomplete="off">
+                    <datalist id="workOrderMRUList">
+                        <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                    </datalist>
                     <span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>

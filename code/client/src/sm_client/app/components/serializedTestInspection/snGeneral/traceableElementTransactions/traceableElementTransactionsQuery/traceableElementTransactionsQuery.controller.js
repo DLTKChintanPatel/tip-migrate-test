@@ -1,4 +1,4 @@
-// LINT_TAG 86ED1AFC831912691D1A81704BC2DE2F6AC8BE7FC9F95E865E8D352C94AD4CEA
+// LINT_TAG 983C320E5A2AD1B1EA39EAB6C457DC94438F814D431B6BFC9D6FB4D5032722BD
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -31,6 +31,7 @@ class traceableElementTransactionsQueryController extends traceableElementTransa
         }
         this.userData = this.dataService.getUser().getUserData();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         var self = this;
 
         if ($stateParams && $stateParams.accessType) {

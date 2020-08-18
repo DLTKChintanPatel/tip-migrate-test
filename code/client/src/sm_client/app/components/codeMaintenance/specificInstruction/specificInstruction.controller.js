@@ -1,4 +1,4 @@
-// LINT_TAG 9E066078FE223BBC3A042E692F18A21CBB9624F52AC7B9A0C07F79C36029C6B1
+// LINT_TAG BCF256CFF4FFA1C0859528C0456E9DE2BD17CCB5B98CBA06CDC083A54D7C8A4B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -31,6 +31,7 @@ class SpecificInstructionController extends ComponentController {
             this.$state.go('error', { "data": this.warningMessage });
         }
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.domain.accessType =
             ((!this.userData.menuAccessMap.SNfrmSnSpecInstruct218 || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType != "E") &&
              (!this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 || this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType != 'E')) ? 'V' : 'E';

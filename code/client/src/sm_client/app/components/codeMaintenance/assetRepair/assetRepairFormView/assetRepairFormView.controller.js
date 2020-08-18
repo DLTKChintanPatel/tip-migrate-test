@@ -1,4 +1,4 @@
-// LINT_TAG F6F1B2F030216E75D99F3D5930BBF2A636D88865D09646424FA89A8686CC5890
+// LINT_TAG 9B4E948910F596572B4B126855A79D2B78C1BCA36630F20C588A848F5AC42FE1
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -63,7 +63,7 @@ class assetRepairFormViewController extends AssetRepairController {
         };
         this.setupAttachBars( this.commentAttachmentSetting );
         this.commentAttachmentSetting.attachmentGrp = this.record.attachmentGrp || 0;
-
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {

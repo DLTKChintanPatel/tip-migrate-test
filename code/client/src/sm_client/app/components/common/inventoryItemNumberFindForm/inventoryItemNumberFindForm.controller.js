@@ -1,4 +1,4 @@
-// LINT_TAG A9A9CB405C9ED9C9E2EFDF2AF2A74C4E4B2AEA5D6D0C5BECC5EFE62336D727A2
+// LINT_TAG 7AD778E7FF66E87D6FD1F7B519F84E6216C6E3806E17CA3D8C8E4B0F6586628
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -24,6 +24,7 @@ class InventoryItemNumberFindFormController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.routeTypes = [];
         this.setupDone = true;
         this.forcedPartNumber = "";

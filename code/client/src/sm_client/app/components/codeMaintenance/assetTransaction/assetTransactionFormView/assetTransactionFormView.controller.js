@@ -1,4 +1,4 @@
-// LINT_TAG D78541BD0EBD79534168497CD63CAEC9717C1A1B218A35198184AE9E436D019F
+// LINT_TAG F55D2E57005AFE2E5003BE84479F308C8BB80A26D108920AC89EE1CD4E34E951
 'use strict';
 import AssetTransactionController from '../assetTransaction.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
@@ -33,7 +33,7 @@ class AssetTransactionFormViewController extends AssetTransactionController {
         if (this.userData.restrictCustomer) {
             this.record.customerName = this.userData.restrictCustomer;
         }
-
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
         this.loadMemoTexts(this);
 
