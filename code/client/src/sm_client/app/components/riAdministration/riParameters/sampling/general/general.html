@@ -7,29 +7,39 @@
                     <legend class="scheduler-border">{{vm.vari[0].SAMPLING_RELATION}}</legend>
                     <div class="row equal-margin">
                         <div class="col-sm-6">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Automatic_Sampling_Relation', vm)" ><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="S"
-                                    ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
-                                vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE }}</label>
+                            <label>
+                                <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="S"
+                                    ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE, 'Automatic_Sampling_Relation', vm)" />
+                                {{vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Automatic_Sampling_Relation', vm)" ><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="M"
-                                    ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
-                                vm.vari[0].PART_NUMBER_TO_MANUFACTURER }}</label>
+                            <label>
+                                <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="M"
+                                    ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER_TO_MANUFACTURER, 'Automatic_Sampling_Relation', vm)"/>
+                                {{vm.vari[0].PART_NUMBER_TO_MANUFACTURER }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Automatic_Sampling_Relation', vm)" ><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="B"
-                                    ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
-                                vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER }}</label>
+                            <label>
+                                <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="B"
+                                    ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER, 'Automatic_Sampling_Relation', vm)"/>
+                                {{vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Automatic_Sampling_Relation', vm)" ><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="O"
-                                    ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
-                                vm.vari[0].MANUFACTURER_ONLY }}</label>
+                            <label>
+                                <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="O"
+                                    ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].MANUFACTURER_ONLY, 'Automatic_Sampling_Relation', vm)" />
+                                {{vm.vari[0].MANUFACTURER_ONLY }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Automatic_Sampling_Relation', vm)" ><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="F"
-                                    ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" />{{
-                                vm.vari[0].PART_FAMILY_TO_SUPPLIERSITE_CODE }}</label>
+                            <label>
+                                <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.autoSampKeyRel" value="F"
+                                    ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].PART_FAMILY_TO_SUPPLIERSITE_CODE, 'Automatic_Sampling_Relation', vm)" />
+                                {{vm.vari[0].PART_FAMILY_TO_SUPPLIERSITE_CODE }}</label>
                         </div>
                     </div>
                 </fieldset>
@@ -38,8 +48,10 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_Insert_New_Record', vm)" ><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.insertAutoSamp" />
+                            <label>
+                                <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.insertAutoSamp"
+                                ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_INSERT_OF_A_NEW_RECORD_FROM_WITHIN_AN_INSPECTION, 'Allow_Insert_New_Record', vm)"/>
                             {{vm.vari[0].ALLOW_INSERT_OF_A_NEW_RECORD_FROM_WITHIN_AN_INSPECTION}}</label>
                         </div>
                     </div>
@@ -47,8 +59,10 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Allow_NCs_not_Linked_to_RI', vm)" ><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.allowAllNcSamp" />
+                            <label>
+                                <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.allowAllNcSamp"
+                                ng-focus="vm.helpModaListener(vm.vari[0].ALLOW_NCS_NO_LINKED_TO_RI_TO_BE_INCLUDED_IN_SAMPLING, 'Allow_NCs_not_Linked_to_RI', vm)" />
                             {{vm.vari[0].ALLOW_NCS_NO_LINKED_TO_RI_TO_BE_INCLUDED_IN_SAMPLING}}</label>
                         </div>
                     </div>
@@ -56,16 +70,18 @@
 
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Sampling_will_evaluate', vm)" >{{vm.vari[0].SAMPLING_WILL_EVALUATE_NC_WITH_A_STATUS_GREATER_EQUAL}}</label>
+                        <label>{{vm.vari[0].SAMPLING_WILL_EVALUATE_NC_WITH_A_STATUS_GREATER_EQUAL}}</label>
                         <select ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.ncStatusRate" class="form-control"
-                            ng-options="type for type in vm.ncStatusRateOptions" style="width: 15%;"></select>
+                            ng-options="type for type in vm.ncStatusRateOptions" style="width: 15%;"
+                            ng-focus="vm.helpModaListener(vm.vari[0].SAMPLING_WILL_EVALUATE_NC_WITH_A_STATUS_GREATER_EQUAL, 'Sampling_will_evaluate', vm)" ></select>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Last_Cron_Run', vm)" >{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
+                        <label>{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled()" ng-readonly="true" class="form-control"
-                            max-length="3" ng-model="vm.domain.currentSelectedRevision.autoSampRunDate" ng-change="vm.valueChanged()" style="width: 25%;"  name="none" autocomplete="off"/>
+                            max-length="3" ng-model="vm.domain.currentSelectedRevision.autoSampRunDate" ng-change="vm.valueChanged()" style="width: 25%;"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_LAST_CRON_RUN, 'Date_Last_Cron_Run', vm)" />
                     </div>
                 </div>
             </div>
@@ -75,34 +91,39 @@
                     <div class="row" style="">
                         <div class="col-md-12">
                             <div>
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Activate_Sample_Size_0', vm)" ><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activateSamplingOverride" />
+                                <label>
+                                    <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activateSamplingOverride"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].ACTIVATE_SAMPLE_SIZE__0_OVERRIDE_PROCESSING, 'Activate_Sample_Size_0', vm)" />
                                 {{vm.vari[0].ACTIVATE_SAMPLE_SIZE__0_OVERRIDE_PROCESSING}}</label>
                             </div>
                         </div>
                     </div>
                     <div class="row" style="">
                         <div class="col-md-12">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Set_Criteria_Size_to_0', vm)" >{{vm.vari[0].SET_THE_CRITERIA_SAMPLE_SIZE_TO_0_WHEN_THE_NUMBER_OF_GOOD_RI_RECEIPTS_IS_REACHED_FOR_EACH_CRITERIA_CODE_BASED_ON_THE_SAMPLING_RELATION}}</label>
+                            <label>{{vm.vari[0].SET_THE_CRITERIA_SAMPLE_SIZE_TO_0_WHEN_THE_NUMBER_OF_GOOD_RI_RECEIPTS_IS_REACHED_FOR_EACH_CRITERIA_CODE_BASED_ON_THE_SAMPLING_RELATION}}</label>
                             <input type="text" validate-number ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateSamplingOverride == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                 class="form-control" max-length="3" ng-model="vm.domain.currentSelectedRevision.numGoodRiSampOverride"
-                                ng-change="vm.valueChanged()" style="width: 10%;" />
+                                ng-change="vm.valueChanged()" style="width: 10%;"
+                                ng-focus="vm.helpModaListener(vm.vari[0].SET_THE_CRITERIA_SAMPLE_SIZE_TO_0_WHEN_THE_NUMBER_OF_GOOD_RI_RECEIPTS_IS_REACHED_FOR_EACH_CRITERIA_CODE_BASED_ON_THE_SAMPLING_RELATION, 'Set_Criteria_Size_to_0', vm)" />
                         </div>
                     </div>
                     <div class="row" style="">
                         <div class="col-md-12">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Number_of_NCs_Set', vm)" >{{vm.vari[0].NUMBER_OF_NONCONFORMANCES_SET_TO_AFFECT_SAMPLING_REQUIRED_TO_RESET_THE_GOOD_RECEIPTS_COUNT_BACK_TO_0}}</label>
+                            <label>{{vm.vari[0].NUMBER_OF_NONCONFORMANCES_SET_TO_AFFECT_SAMPLING_REQUIRED_TO_RESET_THE_GOOD_RECEIPTS_COUNT_BACK_TO_0}}</label>
                             <input type="text" validate-number ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateSamplingOverride == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                 class="form-control" max-length="1" ng-model="vm.domain.currentSelectedRevision.numNcStopSampOverride"
-                                ng-change="vm.valueChanged()" style="width: 10%;" />
+                                ng-change="vm.valueChanged()" style="width: 10%;"
+                                ng-focus="vm.helpModaListener(vm.vari[0].NUMBER_OF_NONCONFORMANCES_SET_TO_AFFECT_SAMPLING_REQUIRED_TO_RESET_THE_GOOD_RECEIPTS_COUNT_BACK_TO_0, 'Number_of_NCs_Set', vm)"/>
                         </div>
                     </div>
                     <div class="row" style="">
                         <div class="col-md-12">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Number_of_Failed_Crit', vm)" >{{vm.vari[0].NUMBER_OF_FAILED_CRITERIA_REQUIRED_TO_RESET_THE_GOOD_RECEIPTS_COUNT_BACK_TO_0}}</label>
+                            <label>{{vm.vari[0].NUMBER_OF_FAILED_CRITERIA_REQUIRED_TO_RESET_THE_GOOD_RECEIPTS_COUNT_BACK_TO_0}}</label>
                             <input type="text" validate-number ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.activateSamplingOverride == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                 class="form-control" max-length="2" ng-model="vm.domain.currentSelectedRevision.numBadRiStopSampOverride"
-                                ng-change="vm.valueChanged()" style="width: 10%;" />
+                                ng-change="vm.valueChanged()" style="width: 10%;"
+                                ng-focus="vm.helpModaListener(vm.vari[0].NUMBER_OF_FAILED_CRITERIA_REQUIRED_TO_RESET_THE_GOOD_RECEIPTS_COUNT_BACK_TO_0, 'Number_of_Failed_Crit', vm)" />
                         </div>
                     </div>
                 </fieldset>

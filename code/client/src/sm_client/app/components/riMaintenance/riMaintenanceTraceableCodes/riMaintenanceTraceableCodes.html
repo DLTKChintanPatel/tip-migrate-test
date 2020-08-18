@@ -4,26 +4,28 @@
             <div class="col-md-4">
                 <div class="row">
                     <div class="col-md-5">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Serialized_Receipt_Inspection', vm)" >{{vm.vari[0].SERIALIZED_RECEIPT}}</label>
+                        <label>{{vm.vari[0].SERIALIZED_RECEIPT}}</label>
                     </div>
                     <div class="col-md-1">
                         <input type="checkbox" id="serializedReceipt" ng-disabled="vm.domain.isScreenReadOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.riRecord.isSerialized"
-                            ng-change="vm.valueChanged()" />
+                            ng-change="vm.valueChanged()" ng-focus="vm.helpModaListener(vm.vari[0].SERIALIZED_RECEIPT, 'Serialized_Receipt_Inspection', vm)" />
                     </div>
                     <div class="col-md-5">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Serial_Number_from_Host', vm)" >{{vm.vari[0].SERIALIZED_NUMBERS_FROM_HOST}}</label>
+                        <label>{{vm.vari[0].SERIALIZED_NUMBERS_FROM_HOST}}</label>
                     </div>
                     <div class="col-md-1">
                         <input type="checkbox" id="serialFromHost" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.trace.serialFromHost"
-                            ng-change="vm.valueChanged()" />
+                            ng-change="vm.valueChanged()" ng-focus="vm.helpModaListener(vm.vari[0].SERIALIZED_NUMBERS_FROM_HOST, 'Serial_Number_from_Host', vm)" />
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'SN_Pattern_Format', vm)" >{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
+                        <label>{{vm.vari[0].SN_PATTERN_FORMAT}}</label>
                     </div>
                     <div class="col-md-6">
-                        <input type="text" id="snPattern" style="width: 200px;" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.riRecord.snPattern" ng-change="vm.valueChanged()" name="snPattern" autocomplete="off"/>
+                        <input type="text" id="snPattern" style="width: 200px;" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.riRecord.snPattern"
+                        ng-change="vm.valueChanged()" name="snPattern" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', vm)"/>
                     </div>
                 </div>
             </div>
@@ -34,21 +36,24 @@
                     </div>
                     <div class="col-md-2">
                         <input type="checkbox" id="lotControlled" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.traceFromHost" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.modifiedRiIdentRec.riRecord.isLotControlled"
-                            ng-change="vm.valueChanged()" />
+                            ng-change="vm.valueChanged()"
+                            ng-focus="vm.helpModaListener(vm.vari[0].TRACEABLE_ELEMENT_CONTROLLED_RECEIPT, 'TRACEABLE_ELEMENT_CONTROLLED_RECEIPT', vm)"/>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-5">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lot_Controlled_From_Host', vm)" >{{vm.vari[0].LOT_CODES_FROM_HOST}}</label>
+                        <label>{{vm.vari[0].LOT_CODES_FROM_HOST}}</label>
                     </div>
                     <div class="col-md-1">
-                        <input type="checkbox" id="lotFromHost" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.lotFromHost" ng-change="vm.valueChanged()"/>
+                        <input type="checkbox" id="lotFromHost" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.lotFromHost"
+                        ng-change="vm.valueChanged()" ng-focus="vm.helpModaListener(vm.vari[0].LOT_CODES_FROM_HOST, 'Lot_Controlled_From_Host', vm)" />
                     </div>
                     <div class="col-md-5">
                         <label>{{vm.vari[0].DATE_CODES_FROM_HOST}}</label>
                     </div>
                     <div class="col-md-1">
-                        <input type="checkbox" id="dateFromHost" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.dateFromHost" ng-change="vm.valueChanged()"/>
+                        <input type="checkbox" id="dateFromHost" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.dateFromHost"
+                        ng-change="vm.valueChanged()" ng-focus="vm.helpModaListener(vm.vari[0].DATE_CODES_FROM_HOST, 'DATE_CODES_FROM_HOST', vm)" />
                     </div>
                 </div>
                 <div class="row">
@@ -56,13 +61,15 @@
                         <label>{{vm.vari[0].HEAT_CODES_FROM_HOST}}</label>
                     </div>
                     <div class="col-md-1">
-                        <input type="checkbox" id="heatFromHost" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.heatFromHost" ng-change="vm.valueChanged()"/>
+                        <input type="checkbox" id="heatFromHost" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.heatFromHost"
+                        ng-change="vm.valueChanged()" ng-focus="vm.helpModaListener(vm.vari[0].HEAT_CODES_FROM_HOST, 'HEAT_CODES_FROM_HOST', vm)" />
                     </div>
                     <div class="col-md-5">
                         <label>{{vm.vari[0].TRACE_CODES_FROM_HOST}}</label>
                     </div>
                     <div class="col-md-1">
-                        <input type="checkbox" id="traceFromHost" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.traceFromHost" ng-change="vm.valueChanged()"/>
+                        <input type="checkbox" id="traceFromHost" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.traceFromHost"
+                        ng-change="vm.valueChanged()" ng-focus="vm.helpModaListener(vm.vari[0].TRACE_CODES_FROM_HOST, 'TRACE_CODES_FROM_HOST', vm)" />
                     </div>
                 </div>
                 <div class="row">
@@ -70,7 +77,8 @@
                         <label>{{vm.vari[0].SYSTEM_LOTS_FROM_HOST}}</label>
                     </div>
                     <div class="col-md-1">
-                        <input type="checkbox" id="systemLotFromHost" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.systemLotFromHost" ng-change="vm.valueChanged()"/>
+                        <input type="checkbox" id="systemLotFromHost" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.modifiedRiIdentRec.trace.systemLotFromHost"
+                        ng-change="vm.valueChanged()" ng-focus="vm.helpModaListener(vm.vari[0].SYSTEM_LOTS_FROM_HOST, 'SYSTEM_LOTS_FROM_HOST', vm)" />
                     </div>
                 </div>
             </div>
@@ -81,26 +89,34 @@
                 <div class="col-md-7">
                     <div class="row">
                         <div class="col-md-6">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Code', vm)" >{{vm.vari[0].DATE_CODE}}</label>
+                            <label>{{vm.vari[0].DATE_CODE}}</label>
                         </div>
                         <div class="col-md-6">
-                            <input type="text" id="defaultDateCode" style="width: 100px;" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.dateFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultDateCode" name="defaultDateCode" autocomplete="off"/>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-md-6">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lot_Code', vm)" >{{vm.vari[0].LOT_CODE}}</label>
-                        </div>
-                        <div class="col-md-6">
-                            <input type="text" id="defaultLotCode" style="width: 100px;" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.lotFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultLotCode" name="defaultLotCode" autocomplete="off"/>
+                            <input type="text" id="defaultDateCode" style="width: 100px;" capitalize="true"
+                            ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.dateFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultDateCode"
+                            name="defaultDateCode" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_CODE, 'Date_Code', vm)" />
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Heat_Code', vm)" >{{vm.vari[0].HEAT_CODE}}</label>
+                            <label>{{vm.vari[0].LOT_CODE}}</label>
                         </div>
                         <div class="col-md-6">
-                            <input type="text" id="defaultHeatCode" style="width: 100px;" capitalize="true" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.heatFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultHeatCode" name="defaultHeatCode" autocomplete="off"/>
+                            <input type="text" id="defaultLotCode" style="width: 100px;" capitalize="true"
+                            ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.lotFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultLotCode"
+                            name="defaultLotCode" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].LOT_CODE, 'Lot_Code', vm)" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <label>{{vm.vari[0].HEAT_CODE}}</label>
+                        </div>
+                        <div class="col-md-6">
+                            <input type="text" id="defaultHeatCode" style="width: 100px;" capitalize="true"
+                            ng-disabled="vm.domain.isScreenReadOnly || vm.domain.riIdentRec.trace.heatFromHost" ng-model="vm.domain.modifiedRiIdentRec.trace.defaultHeatCode"
+                            name="defaultHeatCode" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].HEAT_CODE, 'Heat_Code', vm)" />
                         </div>
                     </div>
                 </div>

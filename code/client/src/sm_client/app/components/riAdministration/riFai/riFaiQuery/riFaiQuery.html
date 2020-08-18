@@ -16,140 +16,162 @@
             <div class="col-md-5 col-sm-12">
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-5 has-feedback">
-                        <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" >
+                        <span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Revision', vm)" >{{vm.vari[0].PART_REVISION}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.partRevision" name="none" autocomplete="off">
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.partRevision" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PART_REVISION, 'Part_Revision', vm)" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Manufacturer', vm)" >{{vm.vari[0].MANUFACTURER}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}">{{vm.vari[0].MANUFACTURER}}</label>
                     </div>
                     <div class="col-md-5 has-feedback">
-                        <input type="text" maxlength="25" class="form-control" ng-model="vm.domain.queryData.manufacturer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                        <input type="text" maxlength="25" class="form-control" ng-model="vm.domain.queryData.manufacturer" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].MANUFACTURER, 'Manufacturer', vm)" >
+                        <span ng-click="vm.queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].SUPPLIER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier', vm)" >{{vm.vari[0].SUPPLIER}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                     </div>
                     <div class="col-md-5 has-feedback">
-                        <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.vnumber" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes()" name="none" autocomplete="off"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.vnumber" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes()"
+                        name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER, 'Supplier', vm)" >
+                        <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].SITE_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Site_Code', vm)" >{{vm.vari[0].SITE_CODE}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
                     </div>
                     <div class="col-md-5">
-                        <select ng-model="vm.domain.queryData.siteCode" class="form-control" ng-options="temp for temp in vm.siteCodeList"></select>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_FAI}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_first_article', vm)" >{{vm.vari[0].DATE_FAI}}</label>
-                    </div>
-                    <div class="col-md-5">
-                        <input type="date" class="form-control" ng-model="vm.domain.queryData.firstDate">
+                        <select ng-model="vm.domain.queryData.siteCode" class="form-control" ng-options="temp for temp in vm.siteCodeList"
+                        ng-focus="vm.helpModaListener(vm.vari[0].SITE_CODE, 'Site_Code', vm)" ></select>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Type', vm)" >{{vm.vari[0].PART_TYPE}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_FAI}}">{{vm.vari[0].DATE_FAI}}</label>
                     </div>
                     <div class="col-md-5">
-                        <select class="form-control" ng-model="vm.domain.queryData.partType" ng-options=' x for x in ["","D","A"]' style="width:auto; display:inline"></select>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].FAI_TYPE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'FAI_Type', vm)" >{{vm.vari[0].FAI_TYPE}}</label>
-                    </div>
-                    <div class="col-md-5">
-                        <select class="form-control" ng-model="vm.domain.queryData.faiType" ng-options=' x for x in ["","P","F"]' style="width:auto; display:inline"></select>
+                        <input type="date" class="form-control" ng-model="vm.domain.queryData.firstDate"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_FAI, 'Date_first_article', vm)" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].REVIEWED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVIEWED_BY}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_TYPE}}">{{vm.vari[0].PART_TYPE}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.reviewedBy" tolowercase="true" name="none" autocomplete="off">
+                        <select class="form-control" ng-model="vm.domain.queryData.partType" ng-options=' x for x in ["","D","A"]' style="width:auto; display:inline"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PART_TYPE, 'Part_Type', vm)" ></select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].FAI_TYPE}}">{{vm.vari[0].FAI_TYPE}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <select class="form-control" ng-model="vm.domain.queryData.faiType" ng-options=' x for x in ["","P","F"]' style="width:auto; display:inline"
+                        ng-focus="vm.helpModaListener(vm.vari[0].FAI_TYPE, 'FAI_Type', vm)" ></select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].REVIEWED_BY}}">{{vm.vari[0].REVIEWED_BY}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.reviewedBy" tolowercase="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].REVIEWED_BY, 'Revised_By_or_Reviewed_By', vm)" >
                     </div>
                 </div>
             </div>
             <div class="col-md-5 col-sm-12">
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_REVIEWED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVIEWED}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_REVIEWED}}">{{vm.vari[0].DATE_REVIEWED}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="date" class="form-control" ng-model="vm.domain.queryData.reviewDate">
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].SUPPLIER_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier_Code', vm)" >{{vm.vari[0].SUPPLIER_CODE}}</label>
-                    </div>
-                    <div class="col-md-5">
-                        <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.queryData.faiOrgCode" name="none" autocomplete="off">
+                        <input type="date" class="form-control" ng-model="vm.domain.queryData.reviewDate"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVIEWED, 'Date_Revised_or_Date_Reviewed', vm)" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PO_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'PO_Number', vm)" >{{vm.vari[0].PO_NUMBER}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].SUPPLIER_CODE}}">{{vm.vari[0].SUPPLIER_CODE}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.poNumber" capitalize="true" name="none" autocomplete="off">
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Sequence_Number', vm)" >{{vm.vari[0].SEQUENCE_NUMBER}}</label>
-                    </div>
-                    <div class="col-md-5">
-                        <input type="text" validate-number maxlength="10" class="form-control" ng-model="vm.domain.queryData.risn">
+                        <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.queryData.faiOrgCode" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER_CODE, 'Supplier_Code', vm)" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'First_Article_Insp_Complete', vm)" >{{vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
                     </div>
                     <div class="col-md-5">
-                        <div id="chargeVChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.faiComplete"></div>
-                    </div>
-                </div>
-                <div class="row margin-btn-rows">
-                    <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].COMPLETED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Completed_By', vm)" >{{vm.vari[0].COMPLETED_BY}}</label>
-                    </div>
-                    <div class="col-md-5">
-                        <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.completedBy" tolowercase="true" name="none" autocomplete="off">
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.poNumber" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PO_NUMBER, 'PO_Number', vm)" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Completed', vm)" >{{vm.vari[0].DATE_COMPLETED}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
                     </div>
                     <div class="col-md-5">
-                        <input type="date" class="form-control" ng-model="vm.domain.queryData.dateCompleted">
+                        <input type="text" validate-number maxlength="10" class="form-control" ng-model="vm.domain.queryData.risn"
+                        ng-focus="vm.helpModaListener(vm.vari[0].SEQUENCE_NUMBER, 'Sequence_Number', vm)" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5">
-                        <label class="pull-right" ng-attr-title="{{vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Hard_Copy_on_file', vm)" >{{vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE}}</label>
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE}}">{{vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE}}</label>
                     </div>
                     <div class="col-md-5">
-                        <div id="hardCopy" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.hardCopy"></div>
+                        <div id="chargeVChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.faiComplete"
+                        ng-focus="vm.helpModaListener(vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE, 'First_Article_Insp_Complete', vm)" ></div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].COMPLETED_BY}}">{{vm.vari[0].COMPLETED_BY}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.completedBy" tolowercase="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].COMPLETED_BY, 'Completed_By', vm)" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}">{{vm.vari[0].DATE_COMPLETED}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="date" class="form-control" ng-model="vm.domain.queryData.dateCompleted"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', vm)" >
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE}}">{{vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <div id="hardCopy" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.hardCopy"
+                        ng-focus="vm.helpModaListener(vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE, 'Hard_Copy_on_file', vm)"></div>
                     </div> 
                 </div>
             </div>

@@ -3,26 +3,29 @@
         <div class="col-md-8 col-sm-9">
             <div class="row margin-btn-rows">
                 <div class="col-md-6 col-sm-6">
-                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Record_used_in_First_Receipt', vm)" >{{vm.vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING}}</label>
+                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING}}">{{vm.vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING}}</label>
                 </div>
                 <div class="col-md-1 col-sm-6">
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.useAsFirstRcpt" ng-change="vm.dataModified()" ng-disabled="vm.isRiMasterViewOnly()">
+                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.useAsFirstRcpt" ng-change="vm.dataModified()"
+                    ng-disabled="vm.isRiMasterViewOnly()" ng-focus="vm.helpModaListener(vm.vari[0].RECORD_USED_IN_FIRST_RECEIPT_CHECKING, 'Record_used_in_First_Receipt', vm)">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-6 col-sm-6">
-                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_First_Receipt', vm)" >{{vm.vari[0].DATE_OF_FIRST_RECEIPT}}</label>
+                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_OF_FIRST_RECEIPT}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="date" class="form-control" ng-model="vm.domain.selectedListRow.firstDate" ng-change="vm.dataModified()"  ng-disabled="vm.isRiMasterViewOnly()">
+                    <input type="date" class="form-control" ng-model="vm.domain.selectedListRow.firstDate" ng-change="vm.dataModified()"  ng-disabled="vm.isRiMasterViewOnly()"
+                    ng-focus="vm.helpModaListener(vm.vari[0].DATE_OF_FIRST_RECEIPT, 'Date_First_Receipt', vm)">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-6 col-sm-6">
-                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Mark_Inspection_Type', vm)" >{{vm.vari[0].MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT}}</label>
+                    <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT}}">{{vm.vari[0].MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT}}</label>
                 </div>
                 <div class="col-md-1 col-sm-6">
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.forceFOnNextR" ng-change="vm.dataModified()"  ng-disabled="vm.isRiMasterViewOnly()">
+                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.forceFOnNextR" ng-change="vm.dataModified()"  ng-disabled="vm.isRiMasterViewOnly()"
+                    ng-focus="vm.helpModaListener(vm.vari[0].MARK_INSPECTION_TYPE_OF_FIRST_RECEIPT_ON_NEXT_RECEIPT, 'Mark_Inspection_Type', vm)" >
                 </div>
             </div>
         </div>
@@ -37,10 +40,11 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{vm.vari[0].REVISION}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
                     </div>
                     <div class="col-md-4 col-sm-6">
-                        <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.frstRcptRev" ng-disabled="true">
+                        <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.frstRcptRev" ng-disabled="true"
+                        ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)" >
                     </div>
                     <div class="col-md-2 col-sm-6">
                         <button class="btn btn-md btn-default" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.getFirstReceiptAuditList()">{{ vm.vari[0].AUDIT_TRAIL }}</button>
@@ -48,18 +52,20 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Revised_or_Date_Reviewed', vm)" >{{vm.vari[0].DATE_REVISED}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6">
-                        <input type="text" class="form-control" ng-model="vm.frstRcptDateMod" ng-disabled="true" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.frstRcptDateMod" ng-disabled="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', vm)" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-6">
-                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revised_By_or_Reviewed_By', vm)" >{{vm.vari[0].REVISED_BY}}</label>
+                        <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-md-7 col-sm-6">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.frstRcptWhoMod" ng-disabled="true" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.frstRcptWhoMod" ng-disabled="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', vm)" >
                     </div>
                 </div>
             </fieldset>
@@ -92,58 +98,66 @@
             <div class="modal-body" >
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.partNumber" readonly name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.partNumber" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)">
                     </div>
                     <div class="col-md-2 col-sm-2">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Manufacturer', vm)" >{{ vm.vari[0].MANUFACTURER }}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}">{{ vm.vari[0].MANUFACTURER }}</label>
                     </div>
                     <div class="col-md-3 col-sm-4">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.manufacturer" readonly name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.manufacturer" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].MANUFACTURER, 'Manufacturer', vm)" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Revision', vm)" >{{vm.vari[0].PART_REVISION}}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" maxlength = "20" ng-model="vm.domain.selectedListRow.partRevision" readonly name="none" autocomplete="off">
+                        <input type="text" class="form-control" maxlength = "20" ng-model="vm.domain.selectedListRow.partRevision" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].PART_REVISION, 'Part_Revision', vm)" >
                     </div>
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SUPPLIER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier', vm)" >{{ vm.vari[0].SUPPLIER }}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{ vm.vari[0].SUPPLIER }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.supplier" readonly name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.supplier" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER, 'Supplier', vm)" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SITE_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Site_Code', vm)" >{{vm.vari[0].SITE_CODE}}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.siteCode" readonly name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.siteCode" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].SITE_CODE, 'Site_Code', vm)" >
                     </div>
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Revision', vm)" >{{ vm.vari[0].REVISION }}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].REVISION}}">{{ vm.vari[0].REVISION }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.revision" readonly>
+                        <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.revision" readonly
+                        ng-focus="vm.helpModaListener(vm.vari[0].REVISION, 'Revision', vm)">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">  
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].STATUS}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Status_Code', vm)" >{{vm.vari[0].STATUS}}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.rstatus" readonly name="none" autocomplete="off"> 
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.rstatus" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].STATUS, 'Status_Code', vm)" > 
                     </div>
                     <div class="col-md-2 col-sm-3">
-                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Assigned_To', vm)" >{{ vm.vari[0].ASSIGNED_TO }}</label>
+                        <label class="wrap-lablel" style="float: right" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{ vm.vari[0].ASSIGNED_TO }}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.frstRcptWhoMod" readonly name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.frstRcptWhoMod" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModaListener(vm.vari[0].ASSIGNED_TO, 'Assigned_To', vm)" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   

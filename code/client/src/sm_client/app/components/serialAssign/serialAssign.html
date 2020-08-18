@@ -65,8 +65,14 @@
         <div class="row white-bk">
             <div style="font-size:170%">{{vm.vari[0].UID_GENERATION}} - {{vm.vari[0].ENTERPRISE_IDENTIFIER}}</div>
             <div>
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Business_Unit', vm)" ><input type="radio" ng-change="vm.uidChange()" ng-model="vm.choice" value="B" /> {{vm.vari[0].BUSINESS_UNIT}} </label>
-                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Customer', vm)" ><input type="radio" ng-change="vm.uidChange()" ng-model="vm.choice" value="C" /> {{vm.vari[0].CUSTOMER}} </label>
+                <label>
+                    <input type="radio" ng-change="vm.uidChange()" ng-model="vm.choice" value="B"
+                    ng-focus="vm.helpModaListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', vm)" />
+                    {{vm.vari[0].BUSINESS_UNIT}} </label>
+                <label>
+                    <input type="radio" ng-change="vm.uidChange()" ng-model="vm.choice" value="C"
+                    ng-focus="vm.helpModaListener(vm.vari[0].CUSTOMER, 'Customer', vm)" />
+                    {{vm.vari[0].CUSTOMER}} </label>
             </div>
         </div>
         <div class="row white-bk">
@@ -123,8 +129,9 @@
         <div id="serialReassign" class="tabcontent-serialassign white-bk" style="display: block;">
             <div class="row white-bk">
                 <span>
-                    <label for="reassignCnt" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Reassigned_Count', vm)" >{{vm.vari[0].REASSIGNED_CNT}}</label>
-                    <input id="reassignCnt" type="text" ng-disabled="true" ng-model="vm.reassignCount" style="text-align: right;" name="reassignCnt" autocomplete="off">
+                    <label for="reassignCnt">{{vm.vari[0].REASSIGNED_CNT}}</label>
+                    <input id="reassignCnt" type="text" ng-disabled="true" ng-model="vm.reassignCount" style="text-align: right;" name="reassignCnt" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].REASSIGNED_CNT, 'Reassigned_Count', vm)">
                 </span>
                 <span class="pull-right">
                         <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.reassignModified || vm.viewOnly || !vm.userCanEdit" ng-click="vm.reassignCancelClick()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
@@ -186,32 +193,37 @@
                 <div class="tipitem">
                     <div class="col-sm-8">
                         <div class="row">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}
-                                <input type="text" class="form-control" ng-model="vm.itemMaster.partNumber" readonly name="none" autocomplete="off">
+                            <label>{{vm.vari[0].PART_NUMBER}}
+                                <input type="text" class="form-control" ng-model="vm.itemMaster.partNumber" readonly name="none" autocomplete="off"
+                                ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" >
                             </label>
                         </div>
                         <div class="row">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Lot_Quantity', vm)" >{{vm.vari[0].LOT_QTY}}
-                                <input type="text" class="form-control" ng-model="vm.assignableSerialLotQty" readonly name="none" autocomplete="off">
+                            <label>{{vm.vari[0].LOT_QTY}}
+                                <input type="text" class="form-control" ng-model="vm.assignableSerialLotQty" readonly name="none" autocomplete="off"
+                                ng-focus="vm.helpModaListener(vm.vari[0].LOT_QTY, 'Lot_Quantity', vm)" >
                             </label>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'replace', vm)" >{{vm.vari[0].TOTAL_SNS}}
-                                <input type="text" class="form-control" ng-model="vm.totalSerialAssign" readonly name="none" autocomplete="off">
+                            <label>{{vm.vari[0].TOTAL_SNS}}
+                                <input type="text" class="form-control" ng-model="vm.totalSerialAssign" readonly name="none" autocomplete="off"
+                                ng-focus="vm.helpModaListener(vm.vari[0].TOTAL_SNS, 'replace', vm)" >
                             </label>
                         </div>
                         <div class="row">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'SN_Pattern_Format', vm)" >{{vm.vari[0].SN_PATTERN_FORMAT}}
+                            <label>{{vm.vari[0].SN_PATTERN_FORMAT}}
                                 <input id="ARM_SnPattern" type="text" class="form-control" ng-disabled="vm.currentSerialPattern" ng-model="vm.rangePattern"
-                                    name="ARM_SnPattern" autocomplete="off">
+                                    name="ARM_SnPattern" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', vm)" >
                             </label>
                         </div>
                         <div class="row">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Starting_Serial_Number', vm)" >{{vm.vari[0].STARTING_SERIAL_NUMBER}}
-                                <input id="ARM_StartSn" type="text" class="form-control" ng-model="vm.rangeStart" name="ARM_StartSn" autocomplete="off">
+                            <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}
+                                <input id="ARM_StartSn" type="text" class="form-control" ng-model="vm.rangeStart" name="ARM_StartSn" autocomplete="off"
+                                ng-focus="vm.helpModaListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', vm)" >
                             </label>
                         </div>
                         <div class="row">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Ending_Serial_Number', vm)" >{{vm.vari[0].ENDING_SN}}
-                                <input id="ARM_EndSn" type="text" class="form-control" ng-model="vm.rangeEnd" name="ARM_EndSn" autocomplete="off">
+                            <label>{{vm.vari[0].ENDING_SN}}
+                                <input id="ARM_EndSn" type="text" class="form-control" ng-model="vm.rangeEnd" name="ARM_EndSn" autocomplete="off"
+                                ng-focus="vm.helpModaListener(vm.vari[0].ENDING_SN, 'Ending_Serial_Number', vm)" >
                             </label>
                         </div>
                         <div class="row">

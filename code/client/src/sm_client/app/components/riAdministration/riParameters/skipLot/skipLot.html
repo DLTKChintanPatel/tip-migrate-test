@@ -6,8 +6,10 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Activate_Skip_Lot_Control', vm)" ><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipactive" />
+                            <label>
+                                <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipactive"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].ACTIVATE_SKIPLOT_CONTROL, 'Activate_Skip_Lot_Control', vm)" />
                                 {{vm.vari[0].ACTIVATE_SKIPLOT_CONTROL}}</label>
                         </div>
                     </div>
@@ -18,15 +20,17 @@
                     <div class="row" style="">
                         <div class="col-md-12">
                             <div>
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Reset_Skip_Lot_Status_values', vm)" >{{vm.vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON}}</label>
+                                <label ng-focus="vm.helpModaListener(vm.vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON, 'Reset_Skip_Lot_Status_values', vm)" >{{vm.vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON}}</label>
                             </div>
                         </div>
                     </div>
                     <div class="row" style="">
                         <div class="col-md-12">
                             <div>
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'RTV_Disposition_Qty', vm)" ><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotReject" />
+                                <label>
+                                    <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotReject"
+                                        ng-focus="vm.helpModaListener(vm.vari[0].RTV_DISPOSITION_QUANTITY, 'RTV_Disposition_Qty', vm)" />
                                     {{vm.vari[0].RTV_DISPOSITION_QUANTITY}}</label>
                             </div>
                         </div>
@@ -34,8 +38,10 @@
                     <div class="row" style="">
                         <div class="col-md-12">
                             <div>
-                                <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Scrap_Disposition_Qty', vm)" ><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotScrap" />
+                                <label>
+                                    <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotScrap"
+                                        ng-focus="vm.helpModaListener(vm.vari[0].SCRAP_DISPOSITION_QUANTITY, 'Scrap_Disposition_Qty', vm)" />
                                     {{vm.vari[0].SCRAP_DISPOSITION_QUANTITY}}</label>
                             </div>
                         </div>
@@ -46,25 +52,30 @@
                 <div class="row" style="">
                     <div class="col-md-12">
                         <div>
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Reset_Skip_Lot_Status_values', vm)" ><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotMrb" />
+                            <label>
+                                <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotMrb"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON_CAUSE_CODE_SETTING, 'Reset_Skip_Lot_Status_values', vm)" />
                                 {{vm.vari[0].RESET_SKIPLOT_STATUS_VALUES_LOTS_SKIPPED_AND_QUALIFICATION_LOTS_BASED_ON_CAUSE_CODE_SETTING}}</label>
                         </div>
                     </div>
                 </div>
                 <div class="row" style="">
                     <div class="col-md-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Date_Last_Cron_Run', vm)" >{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
+                        <label>{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
                         <input type="date" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                            ng-model="vm.domain.currentSelectedRevision.skipLotRunDate" ng-change="vm.valueChanged()" />
+                            ng-model="vm.domain.currentSelectedRevision.skipLotRunDate" ng-change="vm.valueChanged()"
+                            ng-focus="vm.helpModaListener(vm.vari[0].DATE_LAST_CRON_RUN, 'Date_Last_Cron_Run', vm)" />
                     </div>
                 </div>
 
                 <div class="row has-feedback" style="">
                     <div class="col-md-12">
-                        <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Login_ID', vm)" >{{vm.vari[0].LOGIN_ID_FOR_EMAIL_PROCESSING}}</label>
+                        <label>{{vm.vari[0].LOGIN_ID_FOR_EMAIL_PROCESSING}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                            ng-model="vm.domain.currentSelectedRevision.skipLotEmailTo" ng-change="vm.valueChanged()"  name="none" autocomplete="off"/><span ng-hide="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            ng-model="vm.domain.currentSelectedRevision.skipLotEmailTo" ng-change="vm.valueChanged()"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModaListener(vm.vari[0].LOGIN_ID_FOR_EMAIL_PROCESSING, 'Login_ID', vm)" />
+                            <span ng-hide="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
@@ -74,19 +85,25 @@
                     <legend class="scheduler-border">{{vm.vari[0].SKIP_LOT_RELATION}}</legend>
                     <div class="row equal-margin">
                         <div class="col-sm-6">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skip_Lot_Relation', vm)" ><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="S"
-                                    ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" />{{
-                                vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE }}</label>
+                            <label>
+                                <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="S"
+                                    ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE, 'Skip_Lot_Relation', vm)" />
+                                {{vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skip_Lot_Relation', vm)" ><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="M"
-                                    ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" />{{
-                                vm.vari[0].PART_NUMBER_TO_MANUFACTURER }}</label>
+                            <label>
+                                <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="M"
+                                    ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER_TO_MANUFACTURER, 'Skip_Lot_Relation', vm)" />
+                                {{vm.vari[0].PART_NUMBER_TO_MANUFACTURER }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <label ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Skip_Lot_Relation', vm)" ><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="B"
-                                    ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" />{{
-                                vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER }}</label>
+                            <label>
+                                <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.skipLotKeyRel" value="B"
+                                    ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                                    ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER, 'Skip_Lot_Relation', vm)" />
+                                {{vm.vari[0].PART_NUMBER_TO_SUPPLIERSITE_CODE_TO_MANUFACTURER }}</label>
                         </div>
                     </div>
                 </fieldset>

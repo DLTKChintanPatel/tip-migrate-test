@@ -45,44 +45,58 @@
         <div class="col-md-5 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-5">
-                    <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Number', vm)" >{{vm.vari[0].PART_NUMBER}}</label>
+                    <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-5 has-feedback">
-                    <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.currentRecord.partNumber" ng-disabled="!vm.domain.isNewRecord" name="none" autocomplete="off"><span ng-click="vm.openPartFind()" ng-hide="!vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span><span ng-disabled="!vm.domain.currentRecord" ng-click="vm.showInfoDrilldownFrom(vm.domain.currentRecord.partNumber, vm.vari[0].PART_NUMBER, vm.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER)" ng-hide="vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+                    <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.currentRecord.partNumber" ng-disabled="!vm.domain.isNewRecord" name="none"
+                    autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_NUMBER, 'Part_Number', vm)" >
+                    <span ng-click="vm.openPartFind()" ng-hide="!vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
+                    <span ng-disabled="!vm.domain.currentRecord" ng-click="vm.showInfoDrilldownFrom(vm.domain.currentRecord.partNumber, vm.vari[0].PART_NUMBER, vm.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER)"
+                    ng-hide="vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                        <i class="glyphicon glyphicon-info-sign"></i>
+                    </span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5">
-                    <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_REVISION}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Part_Revision', vm)" >{{vm.vari[0].PART_REVISION}}</label>
+                    <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-md-5 has-feedback">
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.currentRecord.partRevision" ng-disabled="!vm.domain.isNewRecord" name="none" autocomplete="off">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.currentRecord.partRevision" ng-disabled="!vm.domain.isNewRecord" name="none"
+                    autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].PART_REVISION, 'Part_Revision', vm)" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5">
-                    <label class="pull-right" ng-attr-title="{{vm.vari[0].SUPPLIER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Supplier', vm)" >{{vm.vari[0].SUPPLIER}}</label>
+                    <label class="pull-right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                 </div>
                 <div class="col-md-5 has-feedback">
-                    <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.currentRecord.vnumber" ng-blur="vm.validateSupplierAndGetSiteCodes()" capitalize="true" ng-disabled="!vm.domain.isNewRecord" name="none" autocomplete="off"><span ng-click="vm.openSupplierFindForm()" ng-hide="!vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span><span ng-disabled="!vm.domain.currentRecord" ng-click="vm.showInfoDrilldownFrom(vm.domain.currentRecord.vnumber, vm.vari[0].SUPPLIER, vm.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, vm.domain.currentRecord.siteCode)" ng-hide="vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+                    <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.currentRecord.vnumber" ng-blur="vm.validateSupplierAndGetSiteCodes()" capitalize="true"
+                    ng-disabled="!vm.domain.isNewRecord" name="none" autocomplete="off" ng-focus="vm.helpModaListener(vm.vari[0].SUPPLIER, 'Supplier', vm)" >
+                    <span ng-click="vm.openSupplierFindForm()" ng-hide="!vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span><span ng-disabled="!vm.domain.currentRecord" ng-click="vm.showInfoDrilldownFrom(vm.domain.currentRecord.vnumber, vm.vari[0].SUPPLIER, vm.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, vm.domain.currentRecord.siteCode)" ng-hide="vm.domain.isNewRecord" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
                 </div>
             </div>
         </div>
         <div class="col-md-5 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-5">
-                    <label class="pull-right" ng-attr-title="{{vm.vari[0].SITE_CODE}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Site_Code', vm)" >{{vm.vari[0].SITE_CODE}}</label>
+                    <label class="pull-right" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
                 </div>
                 <div class="col-md-5">
-                    <select ng-model="vm.domain.currentRecord.siteCode" class="form-control" ng-options="temp for temp in vm.domain.siteCodeList" ng-disabled="!vm.domain.isNewRecord"></select>
+                    <select ng-model="vm.domain.currentRecord.siteCode" class="form-control" ng-options="temp for temp in vm.domain.siteCodeList" ng-disabled="!vm.domain.isNewRecord"
+                    ng-focus="vm.helpModaListener(vm.vari[0].SITE_CODE, 'Site_Code', vm)"></select>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5">
-                    <label class="pull-right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}" ng-focus="vm.helpModaListener(vm.vari[0].SPRss, 'Manufacturer', vm)" >{{vm.vari[0].MANUFACTURER}}</label>
+                    <label class="pull-right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}">{{vm.vari[0].MANUFACTURER}}</label>
                 </div>
                 <div class="col-md-5">
-                    <input type="text" maxlength="25" class="form-control" ng-model="vm.domain.currentRecord.manufacturer" readonly name="none" autocomplete="off">
+                    <input type="text" maxlength="25" class="form-control" ng-model="vm.domain.currentRecord.manufacturer" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModaListener(vm.vari[0].MANUFACTURER, 'Manufacturer', vm)" >
                 </div>
             </div>
         </div>
