@@ -1,4 +1,4 @@
-// LINT_TAG 1025B9FE7CF6B825E4C2F586FCEA62E6FCC5E9D84F4AB909F12536A19C9BC9F3
+// LINT_TAG 270B65DB2A60B08F51F87DBF8B3F26AC4A47BDA73688A7257C09E51196C781B
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -323,7 +323,8 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
             {
                 "alignment": 'center',
                 "dataField": 'stdToolNum',
-                "caption":   lang.STANDARD_TOOL_NUMBER
+                "caption":   lang.STANDARD_TOOL_NUMBER,
+                "cssClass":  "uppercase"
             },
             {
                 "alignment":    'center',
@@ -627,7 +628,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 for (var j = 0; j < this.standardToolNumListGridData.length; j++) {
                     exists = false;
 
-                    if (!this.multiSelectProgramFindForm && data[i].isToolNumberUpdated && this.gridDataCopyBeforeInserting[j].stdToolNum && (this.gridDataCopyBeforeInserting[j].stdToolNum == data[i].stdToolNum)) {
+                    if (!this.multiSelectProgramFindForm && data[i].isToolNumberUpdated && this.gridDataCopyBeforeInserting[j] && this.gridDataCopyBeforeInserting[j].stdToolNum && (this.gridDataCopyBeforeInserting[j].stdToolNum == data[i].stdToolNum)) {
                         exists = true;
                         break;
                     } else if (this.multiSelectProgramFindForm && this.standardToolNumListGridData[j].stdToolNum == data[i].stdToolNum) {
