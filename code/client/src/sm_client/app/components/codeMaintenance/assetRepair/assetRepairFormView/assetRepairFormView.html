@@ -21,7 +21,7 @@
                     <datalist id="workOrderMRUList" ng-disabled="vm.isDisabled()">
                         <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                     </datalist>
-                    <span ng-click="vm.openWorkOrderFindForm()"  ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <span ng-click="vm.openWorkOrderFindForm()"  ng-if="!vm.isDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     <!-- <select class="form-control" ng-model="vm.record.workOrder" capitalize="true"><option></option></select><span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
                 </div>
             </div>
@@ -30,7 +30,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}" ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                        <input type="text" ng-change="vm.recordEdited()" maxlength="20" ng-disabled="vm.isDisabled()" class="form-control" ng-model="vm.record.purchaseOrder" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPoNumberFindForm()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" ng-change="vm.recordEdited()" maxlength="20" ng-disabled="vm.isDisabled()" class="form-control" ng-model="vm.record.purchaseOrder" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPoNumberFindForm()" ng-if="!vm.isDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -85,7 +85,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
-                    <input type="text" ng-change="vm.recordEdited()" class="form-control" maxlength="8" ng-disabled="vm.isDisabled()" ng-model="vm.record.loginid" name="none" tolowercase="true" autocomplete="off"><span ng-click="vm.openLoginIdFindForm()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-change="vm.recordEdited()" class="form-control" maxlength="8" ng-disabled="vm.isDisabled()" ng-model="vm.record.loginid" name="none" tolowercase="true" autocomplete="off"><span ng-click="vm.openLoginIdFindForm()" ng-if="!vm.isDisabled()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>

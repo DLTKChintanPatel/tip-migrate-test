@@ -1,4 +1,4 @@
-// LINT_TAG B728B1EE393B3C664C008A073FC6FDA66239A981828739B61D0D891B4B9A8557
+// LINT_TAG 82AF726283AB14FE2EFCC4ADF78EECB074732C8BD5D0AA6CA095EEAE47B46C8E
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -162,7 +162,16 @@ class OutByEmployeeController extends CheckOutTransactionController {
 
     openProgramFindFormModal() {
         angular.element( '#programQuery' ).modal( 'show' );
-        openProgramFindForm( this );
+        let lookupParams = undefined;
+        if (this.domain.gtSetup
+            && this.domain.gtSetup.useProjectToProgram == "T"
+            && this.domain.outByEmployeeInfo.project) {
+            lookupParams = {
+                "useProjectToProgram": "T",
+                "project":             this.domain.outByEmployeeInfo.project,
+            };
+        }
+        openProgramFindForm( this, lookupParams);
     }
 
     programFindFormGridClickOK ( selectedRow ) {

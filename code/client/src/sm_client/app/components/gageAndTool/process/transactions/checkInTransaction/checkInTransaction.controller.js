@@ -1,4 +1,4 @@
-// LINT_TAG 39097FF9DC0FB6FC8B6B511ABE5967B0F4493B5A40816926215B4DCA9E77DAD6
+// LINT_TAG 65F1D1DA3D5466948317156DB048C3849FC8AA8BC3E9A6C2969C7EC0DF743C8C
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -190,6 +190,9 @@ class CheckInTransactionController extends ComponentController {
                 this.promptForPassword();
             }
         } else {
+            if (this.domain.gtSetup.employeeValidateTrans != 'T') {
+                return;
+            }
             let params = {
                 "loginId":      this.domain.header.loginId,
                 "businessUnit": this.userData.businessUnit

@@ -1,4 +1,4 @@
-// LINT_TAG 56AD9C23FB3C2EC2783AFF412DB5A6FE4EE6F384034A5DD6B3D6A3FC9B4B84A1
+// LINT_TAG 60B286D0AC21FED35B11359BB8C06F076591958D6E4422905C1AEB87DBB5AB6A
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1388,7 +1388,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     allowSubscription () {
-        return this.caSubscriptionCasn && this.domain.userHasEditAccess && this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T');
+        return this.caSubscriptionCasn && this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T');
     }
 
     warningClickOk () {

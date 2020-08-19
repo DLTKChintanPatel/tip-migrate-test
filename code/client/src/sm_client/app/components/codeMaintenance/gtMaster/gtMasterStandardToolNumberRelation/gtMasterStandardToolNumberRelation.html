@@ -1,7 +1,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtMaster.calStandard" ng-disabled="vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly " ng-change="vm.dataModified()"><label ng-mouseenter="vm.openHelpInfo('Standard_Tool_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtMaster.calStandard" ng-disabled="vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly " ng-change="vm.updateStdAssetToolNum()"><label ng-mouseenter="vm.openHelpInfo('Standard_Tool_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
             {{vm.vari[0].STANDARD_TOOL_NUMBER}}</label>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
