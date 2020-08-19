@@ -1,4 +1,4 @@
-// LINT_TAG 593032AD0C92FFEB6F5464E8F6E9A6E0300EA536D855654009AF7323EEE31E34
+// LINT_TAG D774584EA36DFA4AA1077D912F3C124CF2CBED64090BA74F504C58716925B7F9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7077,19 +7077,15 @@ public class NonconformanceService {
                                 if ("L".equals(riSetup.getTraceCodeMethod())) {
                                     List<String> businessUnits = new ArrayList<>();
                                     businessUnits.add(riRecord.getBusinessUnit());
-                                    if(isNullorEmpty(trans.getTraceCode()) && trans.getRiTransactSn() == 0) {
-                                        trans.setTraceCode(receivingInspectionService.generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
-                                        latestLongTraceCode = (latestLongTraceCode + 1) % 1000;
-                                    }
+                                    trans.setTraceCode(receivingInspectionService.generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
+                                    latestLongTraceCode = (latestLongTraceCode + 1) % 1000;
                                 } else {
                                     Long latestShortTraceCode = receivingInspectionService.parseShortTraceCode(riSetup.getLastShortValueUsed());
                                     if(isNull(latestShortTraceCode)) {
                                         latestShortTraceCode = 0L;
                                     }
-                                    if(isNullorEmpty(trans.getTraceCode()) && trans.getRiTransactSn() == 0) {
-                                        trans.setTraceCode(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
-                                        latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
-                                    }
+                                    trans.setTraceCode(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
+                                    latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
                                     riSetup.setLastShortValueUsed(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
                                     riSetupDAO.saveOrUpdate(riSetup);
                                 }
