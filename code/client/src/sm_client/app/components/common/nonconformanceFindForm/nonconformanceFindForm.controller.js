@@ -32,7 +32,7 @@ class NonconformanceFindFormController {
     }
 
     initialize() {
-        $('#nonconformanceQuery').find('.modal-content').resizable();
+        $('#nonconformanceQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#nonconformanceQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#nonconformanceQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

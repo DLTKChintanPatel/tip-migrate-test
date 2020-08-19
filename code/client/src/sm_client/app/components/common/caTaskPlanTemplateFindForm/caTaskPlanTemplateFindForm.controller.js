@@ -23,7 +23,7 @@ class CaTaskPlanTemplateFindFormController {
     }
 
     initialize() {
-        $('#caTaskPlanTemplateQuery').find('.modal-content').resizable({});
+        $('#caTaskPlanTemplateQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#caTaskPlanTemplateQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#caTaskPlanTemplateQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

@@ -18,7 +18,7 @@ class CountryCodeFindFormController {
     }
 
     initialize() {
-        $('#countryCodeQuery').find('.modal-content').resizable({});
+        $('#countryCodeQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#countryCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#countryCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

@@ -25,7 +25,7 @@ class AssetClassifictaionFindFormController {
     }
 
     initialize() {
-        $('#assetClassifictaionFindFormQuery').find('.modal-content').resizable({});
+        $('#assetClassifictaionFindFormQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#assetClassifictaionFindFormQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetClassifictaionFindFormQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

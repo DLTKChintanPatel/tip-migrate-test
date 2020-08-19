@@ -1,4 +1,4 @@
-// LINT_TAG 22D2DA221F75585E6652ADB7BE0089F78B0EAFA80448394F1969A0944B01B3BB
+// LINT_TAG DC8C85AEEC7603369F202F3728E6514D6377D1A64F42543CE86AFE0E35958F46
 'use strict';
 import $log from 'hlog';
 import AssetCriticalitycodeController from '../assetCriticalitycode.controller';
@@ -44,6 +44,9 @@ class AssetCriticalitycodeQueryController extends AssetCriticalitycodeController
                     angular.element('#warningMesslistAssetCriticalityQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.toolCriticalities;
+                    for (let item of this.domain.originalGridData) {
+                        item.dateRevised = this.frmtDateToDate(item.dateRevised);
+                    }
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();

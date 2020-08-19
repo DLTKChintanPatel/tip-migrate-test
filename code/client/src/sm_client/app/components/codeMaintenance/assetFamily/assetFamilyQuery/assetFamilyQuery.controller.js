@@ -1,4 +1,4 @@
-// LINT_TAG 879AF99DFF5555EDE35D80AD5477417EDAB1E959E17621B7524441507BAD2222
+// LINT_TAG E871B3FE5A8F63DF8EF6EDCF62208916150D8F27D9F87254F8314EFE8767C7BD
 'use strict';
 
 import $log from 'hlog';
@@ -54,6 +54,9 @@ class AssetFamilyQueryController extends AssetFamilyController {
                         });
                     }
                     this.domain.originalGridData = modifiedData;
+                    for (let item of this.domain.originalGridData) {
+                        item.dateRevised = this.frmtDateToDate(item.dateRevised);
+                    }
                     this.domain.currentRecordIndex = 0;
                     if (modifiedData.length > 0) {
                         this.domain.currentSelectedRecord = modifiedData[0];

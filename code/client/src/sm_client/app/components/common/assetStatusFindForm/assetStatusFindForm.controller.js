@@ -21,7 +21,7 @@ class AssetStatusFindFormController {
     }
 
     initialize() {
-        $('#assetStatusQuery').find('.modal-content').resizable({});
+        $('#assetStatusQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#assetStatusQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetStatusQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

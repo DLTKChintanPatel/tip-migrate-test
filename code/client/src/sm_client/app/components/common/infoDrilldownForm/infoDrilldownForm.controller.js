@@ -65,7 +65,7 @@ export function showInfoDrilldown(pageScope, caption, params, id) {
 
     let actualId = id ? id : 'infoDrilldownModal';
 
-    $(actualId).find('.modal-content').resizable({});
+    $(actualId).find('.modal-content').resizable({minWidth: 400, handles: 'e'});
     $(actualId).find('.modal-dialog').draggable({ "handle": '.modal-header' });
     $(actualId).off('show.bs.modal');
     $(actualId).on('show.bs.modal', function () {

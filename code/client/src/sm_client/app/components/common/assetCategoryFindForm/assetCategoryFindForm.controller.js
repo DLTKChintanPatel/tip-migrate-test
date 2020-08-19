@@ -22,7 +22,7 @@ class AssetCategoryFindFormController {
     }
 
     initialize() {
-        $('#assetCategoryQuery').find('.modal-content').resizable({});
+        $('#assetCategoryQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#assetCategoryQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetCategoryQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

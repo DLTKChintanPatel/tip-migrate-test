@@ -1,4 +1,4 @@
-// LINT_TAG 85EB67A87720B5D64788C56A1F76DCF0669B0F28FB208CFCC8F078F6377078C3
+// LINT_TAG 472A7631068A11BA0F0A88005BFC0CA56A58250993C38A0E4150A1DEE4DF5644
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
@@ -55,12 +55,8 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
             let dataGrid = getGridInstance(self.ampfListGridContainer);
             let filter = dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-            if (filter) {
-                self.domain.currentAmPfRecord = {};
-            }
-            if (!self.isEmpty(self.domain.currentAmPfRecord)) {
-                self.changeSelectedRow();
-            } else {
+            let keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0 && self.domain.currentAmPfRecord == null) {
                 e.component.selectRowsByIndexes(0);
                 self.domain.setCurrentAmPf(e.component.getSelectedRowsData()[0], self.userData.businessUnit);
             }
@@ -74,7 +70,10 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
                         $log.info('My filtered datasource', items);
 
                         self.domain.amPfMapList = items;
+                        self.domain.currentRecordIndex = self.domain.amPfMapList.indexOf(self.domain.origAmPfRecord);
                     });
+            } else {
+                self.domain.currentRecordIndex = self.domain.amPfMapList.indexOf(self.domain.origAmPfRecord);
             }
         };
         gridConfig.onSelectionChanged = (e) => {

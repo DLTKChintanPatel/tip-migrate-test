@@ -23,7 +23,7 @@ class CriteriaClassCodeFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         childScope = this;
-        $('#criteriaClassQuery').find('.modal-content').resizable({});
+        $('#criteriaClassQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#criteriaClassQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#criteriaClassQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

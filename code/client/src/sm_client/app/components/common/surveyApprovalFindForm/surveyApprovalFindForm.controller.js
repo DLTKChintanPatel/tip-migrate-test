@@ -18,7 +18,7 @@ class SurveyApprovalFindFormController {
     }
 
     initialize() {
-        $('#surveyApprovalQuery').find('.modal-content').resizable();
+        $('#surveyApprovalQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#surveyApprovalQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#surveyApprovalQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

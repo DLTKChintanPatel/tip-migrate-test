@@ -24,7 +24,7 @@ class StockRoomFindFormController {
     }
 
     initialize() {
-        $('#stockRoomFindFormQuery').find('.modal-content').resizable();
+        $('#stockRoomFindFormQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#stockRoomFindFormQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#stockRoomFindFormQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

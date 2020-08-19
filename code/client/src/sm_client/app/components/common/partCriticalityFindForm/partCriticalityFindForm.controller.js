@@ -19,7 +19,7 @@ class PartCriticalityFindFormController {
     }
 
     initialize() {
-        $('#partCriticalityQuery').find('.modal-content').resizable();
+        $('#partCriticalityQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#partCriticalityQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#partCriticalityQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

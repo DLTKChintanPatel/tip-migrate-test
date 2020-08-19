@@ -26,7 +26,7 @@ class LocationFindFormController {
     }
 
     initialize() {
-        $('#locationQuery').find('.modal-content').resizable({});
+        $('#locationQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#locationQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#locationQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

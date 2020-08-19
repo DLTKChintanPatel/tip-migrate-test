@@ -19,7 +19,7 @@ class TrainingTypeFindFormController {
     }
 
     initialize() {
-        $('#trainingTypeQuery').find('.modal-content').resizable();
+        $('#trainingTypeQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#trainingTypeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#trainingTypeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

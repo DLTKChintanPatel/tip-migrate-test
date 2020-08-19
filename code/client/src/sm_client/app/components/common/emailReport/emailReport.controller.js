@@ -16,7 +16,7 @@ class EmailReportController {
         this.vari = this.dataService.returnLanguage();
         this.emailData = {};
         controller = this;
-        $('#emailReport').find('.modal-content').resizable({});
+        $('#emailReport').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
         $('#emailReport').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#emailReport').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
