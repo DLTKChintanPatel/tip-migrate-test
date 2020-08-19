@@ -1,4 +1,4 @@
-// LINT_TAG 597B56353662BA4FACA50DDE625B21CA57AE505656ECB716FC6C22E9F619A160
+// LINT_TAG EDDF82D196043C597CEA4732D8BA1B549EEAAB52B7C4E455A6A77DAB628E9DA8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3773,6 +3773,7 @@ public class CommonCodeMaintService {
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
                 crit.setMinimumDecimalPrecision(calHist.getMinimumDecimalPrecision());
+                crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
             } else if(("S").equals(crit.getCritType()) || ("D").equals(crit.getCritType())){
                 GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
                 //If history doesn't have criteria then return the latest crit record from regular table
@@ -3802,6 +3803,7 @@ public class CommonCodeMaintService {
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
                 crit.setMinimumDecimalPrecision(calHist.getMinimumDecimalPrecision());
+                crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
             } else {
                 //blank criteria
                 //crit.setCritDesc("INFO");
