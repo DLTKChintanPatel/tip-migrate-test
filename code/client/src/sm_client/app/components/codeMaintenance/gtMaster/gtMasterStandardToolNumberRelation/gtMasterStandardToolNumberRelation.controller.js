@@ -1,4 +1,4 @@
-// LINT_TAG 270B65DB2A60B08F51F87DBF8B3F26AC4A47BDA73688A7257C09E51196C781B
+// LINT_TAG 68CE0EFFF51CD3E7346EA4FE452D9892D6EAA1B0EF03E8DAA94BB419BD1BE1C
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -674,7 +674,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         if (params.gtStdUsedRequestList.length > 0) {
             this.dataService.saveAndUpdareGtStdUsed(params).then(result => {
                 if (result.data.message) {
-                    this.warningMessage = result.data.message;
+                    this.warningMessage = this.vari[0][result.data.message] ? this.vari[0][result.data.message] : result.data.message;
                     angular.element('#gtMasterStandardToolWarningModal').modal('show');
                 } else {
                     this.relationDataEdited = false;
@@ -686,6 +686,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                     this.standardToolNumListGridData = this.domain.GtMasterStnRelationData ? this.domain.GtMasterStnRelationData : [];
                     this.stnCurrentSelectedRecord = this.standardToolNumListGridData[0] ? this.standardToolNumListGridData[0] : {};
                     getGridInstance(this.gridStandardListContainer).refresh();
+                    this.gridDataCopyBeforeInserting = angular.copy(this.standardToolNumListGridData);
                 }
             });
         }
