@@ -1,4 +1,4 @@
-// LINT_TAG 8644AC570AD73C6DC01382E6BCBEF613F498F59087FE72628E899B4B0F586D8F
+// LINT_TAG A75DC8BD7B241EEB1221671DD4195CA3E54005EDFCC0724EF3248518F18120C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,7 @@ public class GtRepairRequestDTO extends BaseRequestDTO{
      private String commentText;
      private String ncNumber;
      private String ncStatus;
+     private String stockRoom;
 
     
 
@@ -256,7 +257,12 @@ public class GtRepairRequestDTO extends BaseRequestDTO{
     public void setNcStatus(String ncStatus) {
         this.ncStatus = ncStatus;
     }
-    
-    
-    
+
+    public String getStockRoom() {
+        return stockRoom;
+    }
+
+    public void setStockRoom(String stockRoom) {
+        this.stockRoom = stockRoom;
+    }
 }
