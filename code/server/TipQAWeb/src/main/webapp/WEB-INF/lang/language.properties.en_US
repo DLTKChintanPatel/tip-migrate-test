@@ -10289,4 +10289,11 @@ PLEASE_ENTER_A_DATE_REPAIR_STARTED_BEFORE_CONTINUING=Please enter a Date Repair 
 CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION=Cannot access Asset Type and Stock Room combination.
 PLEASE_MARK_THIS_TOOL_TO_BE_USED_AS_TEST_STATION_BEFORE_CONTINUING = Please mark this tool number to be used as a test station before continuing.
 PLEASE_ENTER_ROOM_SETUP=Please enter a valid Room Setup.
-
+CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_CUSTOMER = Asset Number %1% is currently Checked Out to Customer. Cannot Delete.
+CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_BY_EMPLOYEE = Asset Number %1% is currently Checked Out by Employee. Cannot Delete.
+CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_SUPPLIER = Asset Number %1% is currently Checked Out to Supplier. Cannot Delete.
+CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT = Asset Number %1% is currently Transferred Out. Cannot Delete.
+DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_CUSTOMER = Asset Number %1% is currently Checked Out to Customer. Do you wish to continue?
+DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_BY_EMPLOYEE = Asset Number %1% is currently Checked Out by Employee. Do you wish to continue?
+DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_SUPPLIER = Asset Number %1% is currently Checked Out to Supplier. Do you wish to continue?
+DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT = Asset Number %1% is currently Transferred Out. Do you wish to continue?
