@@ -1,4 +1,4 @@
-// LINT_TAG 808EDA3D1731E7B41CE60BAE2CB9CF199D6FFF0AA7349E4D796AC378046D9721
+// LINT_TAG FC3CC2E98A8017AE35B707762ABFAE6136A2E9EE997DE6B93876E5A5E58844C7
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -202,6 +202,26 @@ class RIInitiationController extends ReceivingInspectionController {
         return deferred.promise;
     }
 
+    checkIfFirstReceipt() {
+        let params = {};
+        params.risn = this.domain.currentSelectedRI.risn;
+        params.businessUnit = this.userData.businessUnit;
+        params.use = "F";
+        this.RIInitiationService.getRiMaster(params).then( data => {
+            $log.info("getMaster response: ", data);
+            if (data.message) {
+                this.warningMessage = this.getVariMessage(data.message);
+                $log.error(this.warningMessage);
+            } else {
+                if (!data.riMaster && this.domain.riSetup.forceFiIfFirst == 'T') {
+                    this.inspectionParams.iitype = 'F';
+                    this.oldIitype = 'F';
+                    this.setIITypeRO();
+                }
+            }
+        });
+    }
+
     setDefaultInspectionType () {
         this.oldIiType = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
         this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
@@ -212,6 +232,9 @@ class RIInitiationController extends ReceivingInspectionController {
             });
         }
         this.assignUILayoutDataSources(this.criticalView);
+        if (this.domain.riSetup.firstReceipt == 'T') {
+            checkIfFirstReceipt();
+        }
         let params1 = {
             "businessUnit": this.domain.currentSelectedRI.businessUnit ? this.domain.currentSelectedRI.businessUnit : this.userData.businessUnit,
             "partNumber":   this.domain.currentSelectedRI.partNumber
