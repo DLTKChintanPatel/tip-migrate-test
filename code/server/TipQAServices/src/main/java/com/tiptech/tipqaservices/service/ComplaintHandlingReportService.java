@@ -1,4 +1,4 @@
-// LINT_TAG 88420AC9502A3EE1DF7CA16F71BCAADADC5FA8B5F441F4D200543770C60DED8D
+// LINT_TAG 551E58814B78C91F7C34C5C697496E8FC0DBA24E105CD2C9257D2101BBA32FC9
 package com.tiptech.tipqaservices.service;
 
 
@@ -356,7 +356,7 @@ public class ComplaintHandlingReportService {
                             }
                         } else {
                             //TODO
-                            throw new IOException("No write permission");
+                            throw new IOException("No write permission: " + insideFolder.getAbsolutePath());
                         }
                     }
                 }
@@ -415,7 +415,7 @@ public class ComplaintHandlingReportService {
         params.put("authorTitle", let.getAuthorTitle());
         params.put("complimentaryClose", let.getComplimentaryClose());
         params.put("salutation", let.getSalutation());
-        if ("T".equals(let.getShowClosing()) && let.getClosingMtsn() > 0) {
+        if ("T".equals(let.getShowClosing()) && !isNull(let.getClosingMtsn()) && let.getClosingMtsn() > 0) {
             MemoRequestDTO mreq = new MemoRequestDTO("CH", null, let.getClosingMtsn());
             MemoResponseDTO dto = memoService.getMemoText(mreq, let.getBusinessUnit());
             params.put("closing", s + dto.getMemoHtml() + e);
@@ -972,15 +972,17 @@ public class ComplaintHandlingReportService {
                 ChProductDTO prod = pc.getProduct();
 
                 List<UiElemRecDTO> prodCustRec = new ArrayList<>();
-                for (UiElemRecDTO item : productRec) {
-                    UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
-                    prodCustRec.add(copy);
+                if (productRec != null && !productRec.isEmpty()) {
+                    for (UiElemRecDTO item : productRec) {
+                        UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
+                        prodCustRec.add(copy);
+                    }
                 }
 
-                List<ChCustomData> custData = customElementDAO.getChCustomElementsData(prod.getChsn(),
-                        prod.getChLetter(), "chProductComplaint", productInclude, prod.getBusinessUnit());
-                mergeCustDatatoCustRec(prodCustRec, custData);
-
+                if (productInclude != null && !productInclude.isEmpty()) {
+                    List<ChCustomData> custData = customElementDAO.getChCustomElementsData(prod.getChsn(), prod.getChLetter(), "chProductComplaint", productInclude, prod.getBusinessUnit());
+                    mergeCustDatatoCustRec(prodCustRec, custData);
+                }
 
                 ProcessReportDTO dto = fillProductData(prod, chRecord, prodMap, layoutObject, attachMgr, req, prodCustRec);
 
@@ -1028,15 +1030,18 @@ public class ComplaintHandlingReportService {
                 ChComplaintDTO complaint = pc.getComplaint();
 
                 List<UiElemRecDTO> complaintCustRec = new ArrayList<>();
-                for (UiElemRecDTO item : complaintRec) {
-                    UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
-                    complaintCustRec.add(copy);
+                if (complaintRec != null && !complaintRec.isEmpty()) {
+                    for (UiElemRecDTO item : complaintRec) {
+                        UiElemRecDTO copy = (UiElemRecDTO) deepCopy.deepCopy(item, UiElemRecDTO.class);
+                        complaintCustRec.add(copy);
+                    }
                 }
 
-                List<ChCustomData> custData = customElementDAO.getChCustomElementsData(complaint.getChsn(),
-                        complaint.getChLetter(), "chProductComplaint", complaintInclude, complaint.getBusinessUnit());
-                mergeCustDatatoCustRec(complaintCustRec, custData);
-
+                if (complaintInclude != null && !complaintInclude.isEmpty()) {
+                    List<ChCustomData> custData = customElementDAO.getChCustomElementsData(complaint.getChsn(),
+                            complaint.getChLetter(), "chProductComplaint", complaintInclude, complaint.getBusinessUnit());
+                    mergeCustDatatoCustRec(complaintCustRec, custData);
+                }
 
                 ProcessReportDTO dto = fillComplaintData(complaint, chRecord, complaintMap, layoutObject, attachMgr, req, complaintCustRec);
 
@@ -1349,7 +1354,7 @@ public class ComplaintHandlingReportService {
         parameters.put("chCcaDataSource", chCcaDataSource);
 
         parameters.put("chApprovalsDataSource", chApprovalDataSource);
-        if (approvalData != null) {
+        if (approvalData != null && approvalData.getSectContent1() != null) {
             parameters.put("chApprovalAttachments", approvalData.getSectContent1().getAttachmentNames());
             parameters.put("chApprovalText", approvalData.getSectContent1().getDescriptionText());
         } else {
@@ -1412,9 +1417,6 @@ public class ComplaintHandlingReportService {
         }
 
         StringBuilder sb = null;
-        if (req.isShowSql()) {
-            sb = new StringBuilder(768);
-        }
 
         List<ChProcessListResultDTO> chList = complaintHandlingDAO.getChProcessListResults(req.getBusinessUnit(), req.getChList(), sb);
         JRBeanCollectionDataSource chSource = new JRBeanCollectionDataSource(chList);
@@ -1509,10 +1511,32 @@ public class ComplaintHandlingReportService {
         Map<String, String> columnHeaderValues = getColumnHeadersForChPareto(request.getGroupBy());
 
         String sql = complaintHandlingDAO.prepareChParetoResultSql(request);
-        List<ChParetoReportResultDTO> chParetoData = complaintHandlingDAO.getChParetoResult(request, businessUnitList);
-        chParetoData = chParetoData.stream()
-                .filter(record -> record.getGroupValue() != null)
-                .collect(Collectors.toList());
+        List<ChParetoReportResultDTO> tParetoData = complaintHandlingDAO.getChParetoResult(request, businessUnitList);
+        // combine blank if we have 2
+        List<ChParetoReportResultDTO> chParetoData = new ArrayList<>();
+        ChParetoReportResultDTO b = null;
+        for (ChParetoReportResultDTO rec : tParetoData) {
+            if ("<BLANK>".equals(rec.getGroupValue())) {
+                if (b == null) {
+                    b = rec;
+                } else {
+                    b.setCount(b.getCount() + rec.getCount());
+                }
+            } else {
+                chParetoData.add(rec);
+            }
+        }
+        // insert blank, if we have one, in correct position
+        if (b != null) {
+            int idx = 0;
+            for (idx = 0; idx < chParetoData.size(); idx++) {
+                ChParetoReportResultDTO rec = chParetoData.get(idx);
+                if (b.getCount() >= rec.getCount()) {
+                    break;
+                }
+            }
+            chParetoData.add(idx, b);
+        }
         JRBeanCollectionDataSource chParetoGroupDataSource = new JRBeanCollectionDataSource(chParetoData);
 
         Map params = new HashMap();

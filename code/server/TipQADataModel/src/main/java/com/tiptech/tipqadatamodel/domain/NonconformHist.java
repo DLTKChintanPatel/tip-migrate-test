@@ -1,4 +1,4 @@
-// LINT_TAG 458F4EA1E6F09E5E4C4F813A44C147F63711656EE48F1C4D53B0E7BBF6386FE3
+// LINT_TAG 82379FB9EA5DD6EDFE1683C12040596ED28AC3C0DDE24250410D981158038644
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -160,6 +160,7 @@ public class NonconformHist  extends DomainBase {
      private String splitFromNc;
      private String hostMrpType;
      private Date hostLastImportDate;
+    private String owner;
 
     public NonconformHist() {
     }
@@ -291,7 +292,15 @@ public class NonconformHist  extends DomainBase {
        this.nonconformPk = nonconformPk;
        this.partExtendedCost = partExtendedCost;
     }
-   
+
+    public String getOwner() {
+        return owner;
+    }
+
+    public void setOwner(String owner) {
+        this.owner = owner;
+    }
+
     public long getNonconformHistPk() {
         return this.nonconformHistPk;
     }

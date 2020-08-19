@@ -1,4 +1,4 @@
-// LINT_TAG AED008A98E9BB3F2C8F33ECC6840A84432A269A3FDB702336B022788ABBAE0EC
+// LINT_TAG E39666F9FD5CAFFDA50FDEA9E81746957D549806ECABEB0CBAF0D63A503F560
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,9 @@ package com.tiptech.tipqaservices.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
 import java.util.Date;
 
 /**
@@ -23,15 +24,15 @@ public class CheckOutToCustScreenInfoObj {
     private String packingSlipMsNumDD250;
     private String packingSlipMsNumDD1149;
     private String shippingDocuments;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date dateOfShipperDocument;
     private String shipperAuthDoc;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateSent;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date shipperAuthDate;
     private String commentsText;
     private boolean sendNotifToProgram;

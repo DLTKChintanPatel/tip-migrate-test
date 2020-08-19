@@ -1,4 +1,4 @@
-// LINT_TAG 8B7A08EB9AE84829D5BB57CF2F472D908787DD2A198C31145AA507DA58CF7B67
+// LINT_TAG 842030E44F1DCA781900ED0EFB2FC0312FDA3B78EC50E550EE88138F2ADE965C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -2205,6 +2205,7 @@ public class CaType  extends DomainBase {
     public void setCaTypeExt(CaTypeExt caTypeExt) {
         this.caTypeExt = caTypeExt;
     }
+
 
     @Override
     public String toString() {

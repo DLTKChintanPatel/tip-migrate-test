@@ -1,4 +1,4 @@
-// LINT_TAG D6FA42E74A510E01760BB3B659A518D5A9B681C48F648931907CD7DDC3A24B4
+// LINT_TAG BF34EBEE0F83037EE58F3874F2A713338D4FA5E69442A2271661A9A199B76176
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1697,6 +1697,12 @@ public class NonconformanceService {
                 default:  // do nothing
                     break;
             }
+        }
+
+        validation = ValidationType.fromString(aType.getOwnerValidate());
+        resultPair = validationService.validateLoginidBum(aNonconformance.getOwner(), aNonconformance.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("owner", validation.getText());
         }
 
         String tempMessage = "";
@@ -5468,7 +5474,13 @@ public class NonconformanceService {
         for(NclineD nclineD :nclineDListResponse){
             nclineD.setLetterAndLine(nclineD.getNcLetter()+String.valueOf(nclineD.getLineNumber()));
         }
-        response.setNcLineCls(nonconformanceDAO.getNclinesCls(req.getNcsn(),req.getBusinessUnit()));
+
+        List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(req.getNcsn(), req.getBusinessUnit());
+        nclinesCls.forEach((ncLineCls) -> {
+            ncLineCls.setLetterAndLine(ncLineCls.getNcLetter() + String.valueOf(ncLineCls.getLineNumber()));
+        });
+
+        response.setNcLineCls(nclinesCls);
         response.setNcLineDList(nclineDListResponse);
         return response;
     }

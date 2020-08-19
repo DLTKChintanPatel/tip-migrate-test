@@ -1,4 +1,4 @@
-// LINT_TAG 5CAD36E6DFD96E01E4FD0C8990D3AB2173FD07D824F90BD7151F8BCB11C9EEBB
+// LINT_TAG 5FFF0CB44D65753A3264FA740E6DB6859B1B0FBE52DF867795E71DFD7F2BF9B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -211,6 +211,8 @@ import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberListDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
+import com.tiptech.tipqaservices.dto.SfeInstructinoDataForGroupManagementResponseDTO;
+import com.tiptech.tipqaservices.dto.SfeInstructionDataForGroupManagementRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityBatchCreateInfoDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeSetWorkingQuantityResponseDTO;
@@ -1065,6 +1067,20 @@ public class ShopFloorService {
         return changeEvent;
     }
 
+    public SfeInstructinoDataForGroupManagementResponseDTO getInstructionDataForGroupManagement(SfeInstructionDataForGroupManagementRequestDTO req) throws  SQLException {
+        SfeInstructinoDataForGroupManagementResponseDTO response = new SfeInstructinoDataForGroupManagementResponseDTO();
+        List<SFEInstructionDataResponseDTO> responseDTOS = new ArrayList<>();
+        List<SFEInstructionDataRequestDTO> requestDTOS = req.getRequestDTOs();
+        if(requestDTOS != null && requestDTOS.size() > 0) {
+            for(SFEInstructionDataRequestDTO requestDTO : requestDTOS) {
+                SFEInstructionDataResponseDTO responseDTO = getInstructionData(requestDTO);
+                responseDTOS.add(responseDTO);
+            }
+        }
+        response.setResponseDTOList(responseDTOS);
+        return response;
+    }
+
     public SFEInstructionDataResponseDTO getInstructionData ( SFEInstructionDataRequestDTO req ) throws SQLException {
         SFEInstructionDataResponseDTO response = new SFEInstructionDataResponseDTO();
 
@@ -1094,7 +1110,10 @@ public class ShopFloorService {
             if(instructions.isEmpty()){
                 instructions = shopFloorDAO.getWorkinstructionList(req.getOperationCode(), req.getPartNumber(), req.getPartRevision(), req.getWorkOrder(), req.getStepOrder(), req.getSubStepOrder(), buList, req.getRouteCode(), req.getRouteNumber());
                 if(instructions.isEmpty()) {
-                    instructions = shopFloorDAO.getSpecificInstructions( req, buList );
+                    instructions = shopFloorDAO.getSpecificInstructionsRoute(req, buList);
+                    if (instructions.isEmpty()) {
+                        instructions = shopFloorDAO.getSpecificInstructions(req, buList);
+                    }
                 }
             }
         }
@@ -1626,6 +1645,15 @@ public class ShopFloorService {
             opRev = assignStep.getOpcodeRevision();
             stepOrder = assignStep.getStepOrder();
             stepOrderSub = assignStep.getStepOrderSub();
+        } else if (!StringHelper.isNullorEmpty(assignName)){
+            GOperation operation = operationDAO.getOperation(assignName, buList);
+            if (!isNull(operation)) {
+                op = operation.getOperationCode();
+                opCtrlIns = operation.getOpControlInspection();
+                opCtrlMfg = operation.getOpControlManufacturing();
+                opCtrlOsp = operation.getOpControlOsp();
+                opRev = operation.getRevision();
+            }
         }
 
         if ( nextStep != null ) {
@@ -4665,6 +4693,7 @@ public class ShopFloorService {
                         GWorkOrders workOrderData = workOrderDAO.getActiveWorkOrder(operationStep.getWorkOrder(), buList);
                         if(workOrderData != null) {
                             GItemMaster partDetail = itemDAO.getItemMaster(workOrderData.getPartNumber(), workOrderData.getBusinessUnit());
+                            GItemMasterExt partDetailExt = partDetail != null ? itemDAO.getItemMasterExtByPk(partDetail.getGItemMasterPk()) :  null;
                             OperationStepBatchDTO batchDto = new OperationStepBatchDTO();
                             batchDto.setWorkOrder(workOrderData.getWorkOrder());
                             batchDto.setPartNumber(workOrderData.getPartNumber());
@@ -4672,6 +4701,7 @@ public class ShopFloorService {
                             batchDto.setPlanRevision(workOrderData.getPlanRevision());
                             batchDto.setPartDesc(partDetail != null ? partDetail.getPartDesc() : null);
                             batchDto.setPartRevision(partDetail != null ? partDetail.getPartRevision() : null);
+                            batchDto.setManufacturingPlanRequired(partDetailExt != null ? partDetailExt.getManufacturingPlanRequired() : null);
                             batchDto.setWorkOrderQty(workOrderData.getOrderQty());
                             batchDto.setTemplateRouteNumberUsed(workOrderData.getTemplateRouteNumberUsed());
                             batchDto.setTemplateRouterCodeUsed(workOrderData.getTemplateRouteCodeUsed());

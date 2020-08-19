@@ -1,4 +1,4 @@
-// LINT_TAG 1B261E19F9ED503819BF61B167E37D327E509F65E98D84C6FF8531D2439BFEB3
+// LINT_TAG A625C336B31DD35623D65DE0BBA578BE774DA122F1506B78FEFCDF14EB95EB4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1720,7 +1720,8 @@ public class GageAndToolService {
                     String stockRoom = gtMaster.getStockRoom();
 
                     GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
-                    Date newDueDate =  isNull(request.getEmployeeScreenInfo().getDateOfExpectedReturn()) ? assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType) : request.getEmployeeScreenInfo().getDateOfExpectedReturn();
+                    Date newDueDate = request.getEmployeeScreenInfo().getDateOfExpectedReturn();
+//                    Date newDueDate =  isNull(request.getEmployeeScreenInfo().getDateOfExpectedReturn()) ? assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType) : request.getEmployeeScreenInfo().getDateOfExpectedReturn();
                     this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnits, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
                     if(!isNullorEmpty(gtMaster.getTransOutDisplayMessage())){
@@ -1970,8 +1971,12 @@ public class GageAndToolService {
                 }
             }
         }
-        
-        gtMaster.setEscCalibDate(assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
+
+        if (isNull(newDueDate)) {
+            gtMaster.setEscCalibDate(assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
+        } else {
+            gtMaster.setEscCalibDate(null);
+        }
         gtMaster.setEscCalibLoginid(null);
         
         if(trasnactionType != ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER) {

@@ -1,4 +1,4 @@
-// LINT_TAG D720A6931F6767F7847EE9351D2170254F224F9D026D4E7471C8209B094CF279
+// LINT_TAG 2D3BE69E61032EE44ACA56E17095461940DEF66BBD9F338214E700EA4FBBA301
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -713,7 +713,8 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append("SUPREC.RECOVERY_PCT, \n");
             sql.append("G_WORK_CENTER.WC_DESC, \n");
             sql.append("G_ITEM_MASTER.PROPRIETARY, \n");
-            sql.append("G_ITEM_MASTER.COUNTRY_CODE");
+            sql.append("G_ITEM_MASTER.COUNTRY_CODE, \n");
+            sql.append("CORRECT.OWNER \n");
     
             // handle selection additions here
             for(SelectDTO s : selects) {
@@ -730,9 +731,15 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append("\n");
             }
             sql.append("LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = CORRECT.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT) \n");
-            sql.append("LEFT JOIN CALINE_D CALINE_D ON CORRECT.CASN = CALINE_D.CASN AND CALINE_D.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
-            sql.append("LEFT JOIN CALINE_CA_CO ON CORRECT.CASN = CALINE_CA_CO.CASN AND CALINE_D.CA_LETTER = CALINE_CA_CO.CA_LETTER AND CALINE_CA_CO.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
-            sql.append("LEFT JOIN CALINE_CLS CALINE_CLS ON CORRECT.CASN = CALINE_CLS.CASN AND CALINE_D.CA_LETTER = CALINE_CLS.CA_LETTER AND CALINE_CLS.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN CALINE_D ")) {
+                sql.append("LEFT JOIN CALINE_D CALINE_D ON CORRECT.CASN = CALINE_D.CASN AND CALINE_D.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            }
+            if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN CALINE_CA_CO ")) {
+                sql.append("LEFT JOIN CALINE_CA_CO ON CORRECT.CASN = CALINE_CA_CO.CASN AND CALINE_D.CA_LETTER = CALINE_CA_CO.CA_LETTER AND CALINE_CA_CO.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            }
+            if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN CALINE_CLS ")) {
+                sql.append("LEFT JOIN CALINE_CLS CALINE_CLS ON CORRECT.CASN = CALINE_CLS.CASN AND CALINE_D.CA_LETTER = CALINE_CLS.CA_LETTER AND CALINE_CLS.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n");
+            }
             sql.append("LEFT JOIN AC_IDS AC_IDS1 ON (CORRECT.CA_WHO_RESP = AC_IDS1.LOGINID) \n");
             sql.append("LEFT JOIN AC_IDS AC_IDS2 ON (CORRECT.CA_INSPECTOR = AC_IDS2.LOGINID) \n");
             sql.append("LEFT JOIN G_VENDOR ON (CORRECT.CA_SUPPLIER = G_VENDOR.V_NUMBER) \n");
@@ -937,10 +944,11 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setWorkCenterDesc((String) item[136]);
                 ca.setProprietary((String) item[137]);
                 ca.setCountryCode((String) item[138]);
+                ca.setOwner((String) item[139]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 138;
+                    int i = 139;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="chPareto" pageWidth="595" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
@@ -42,6 +43,7 @@
 						<chartLegend/>
 					</chart>
 					<categoryDataset>
+						<dataset resetType="Report"/>
 						<categorySeries>
 							<seriesExpression><![CDATA[" Group By "+$P{columnHeader2}]]></seriesExpression>
 							<categoryExpression><![CDATA[($F{groupValue} == null ) ? "<Blank>" : $F{groupValue}]]></categoryExpression>
@@ -72,10 +74,10 @@
 					<text><![CDATA[Query]]></text>
 				</staticText>
 				<rectangle>
-					<reportElement stretchType="RelativeToBandHeight" x="8" y="12" width="540" height="109" uuid="33600712-0a0a-47cc-a53b-1ae066c773ab"/>
+					<reportElement stretchType="ElementGroupHeight" x="8" y="12" width="540" height="109" isPrintWhenDetailOverflows="true" uuid="33600712-0a0a-47cc-a53b-1ae066c773ab"/>
 				</rectangle>
-				<textField isStretchWithOverflow="true">
-					<reportElement stretchType="RelativeToBandHeight" x="15" y="28" width="525" height="93" uuid="979201cf-f054-420d-837f-f0a03d385cb4"/>
+				<textField textAdjust="StretchHeight">
+					<reportElement stretchType="ElementGroupHeight" x="15" y="28" width="525" height="93" isPrintWhenDetailOverflows="true" uuid="979201cf-f054-420d-837f-f0a03d385cb4"/>
 					<textElement>
 						<font size="8"/>
 					</textElement>

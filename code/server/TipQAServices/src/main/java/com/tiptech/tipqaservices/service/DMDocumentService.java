@@ -1060,6 +1060,10 @@ public class DMDocumentService {
             saveDocument.setDateCreate(dateUtils.getCurrentDBDate());
             saveDocument.setNextEscDate(setDmEscDate("WE",dmType.getDmTypeCode(),saveDocument.getBusinessUnit()));
             saveDocument.setDmrsn(req.getUploadedAttachment().getDmrsn());
+
+            if(dmType.getAlwReleaseSecdOnly().equals("T")) {
+                saveDocument.setAlwReleaseSecdOnly("T");
+            }
             
             saveDocument = dmDocumentDAO.saveOrUpdateDmDocument(saveDocument);
                 req.setDmsn(saveDocument.getDmsn());

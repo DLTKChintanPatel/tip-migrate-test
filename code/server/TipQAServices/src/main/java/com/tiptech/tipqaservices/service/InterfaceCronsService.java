@@ -420,7 +420,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         clearEscFieldsForNC(nonconformRecord);
                                     } else {
                                         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), nonconformRecord.getBusinessUnit());
-                                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                             clearEscFieldsForNC(nonconformRecord);
                                         } else {
                                             nonconformRecord.setNextEscDate(dateEscalationDue);
@@ -463,7 +463,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.getLastSuccessfulSentId() != null) {
                                         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), nonconformRecord.getBusinessUnit());
-                                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                             clearEscFieldsForNC(nonconformRecord);
                                         } else {
                                             nonconformRecord.setNextEscDate(dateEscalationDue);
@@ -831,7 +831,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     } else {
                         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(),
                                 recordEsc.getBusinessUnit());
-                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                          if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                             clearEscFieldsForAM(recordEsc);
                         } else {
                             recordEsc.setNextEscDate(nextDateInRange.calculateNextDate(currentDate, amType.getEscOverdue().intValue(), recordEsc.getBusinessUnit()));
@@ -1012,7 +1012,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             clearEscFieldsForGT(record, notificationType,pmRecord);
                         } else {
                             AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), record.getBusinessUnit());
-                            if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                            if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                 clearEscFieldsForGT(record, notificationType,pmRecord);
                             } else {
                                 if (EnumTypes.GT_NOTIFICATION_TYPE.CALIBRATION.equals(notificationType)) {
@@ -1084,7 +1084,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     if (emailResponse != null && emailResponse.isSentSuccess()) {
                         if (emailResponse.getLastSuccessfulSentId() != null) {
                             AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), record.getBusinessUnit());
-                            if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                            if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                 clearEscFieldsForGT(record, notificationType, pmRecord);
                             } else {
                                 if (EnumTypes.GT_NOTIFICATION_TYPE.CALIBRATION.equals(notificationType)) {
@@ -1179,7 +1179,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     clearEscFieldsforNCTaskPlan(record);
                                 } else {
                                     AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), nonconformRecord.getBusinessUnit());
-                                    if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                    if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                         clearEscFieldsforNCTaskPlan(record);
                                     } else {
                                         record.setNextEscDate(dateEscalationDue);
@@ -1221,7 +1221,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             if (emailResponse != null && emailResponse.isSentSuccess()) {
                                 if (emailResponse.getLastSuccessfulSentId() != null) {
                                     AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), nonconformRecord.getBusinessUnit());
-                                    if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                    if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                         clearEscFieldsforNCTaskPlan(record);
                                     } else {
                                         record.setNextEscDate(dateEscalationDue);
@@ -1315,7 +1315,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                         "Started to send email for CaRecord : " + record.getCasn() + ".", logs);
                                 emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord,
-                                        templateDescription, null, true, true, "", false, "", "");
+                                        templateDescription, null, true, true, "", "", false, "", "");
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
                                         clearEscFieldsForCA(
@@ -1325,7 +1325,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(
                                                 emailResponse.getLastSuccessfulSentId().getLoginid(),
                                                 correctRecord.getBusinessUnit());
-                                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                             clearEscFieldsForCA(correctRecord);
                                         } else {
                                             correctRecord.setNextEscDate(dateEscalationDue);
@@ -1362,14 +1362,14 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                         "Started to send email for CaRecord :" + record.getCasn() + ".", logs);
                                 emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord,
-                                        templateDescription, null, true, false, "", false, "", "");
+                                        templateDescription, null, true, false, "", "", false, "", "");
 
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.getLastSuccessfulSentId() != null) {
                                         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(
                                                 emailResponse.getLastSuccessfulSentId().getLoginid(),
                                                 correctRecord.getBusinessUnit());
-                                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                             clearEscFieldsForCA(correctRecord);
                                         } else {
                                             correctRecord.setNextEscDate(dateEscalationDue);
@@ -1451,14 +1451,14 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     "Started to send email for CA Task Planning  : " + record.getCasn() + ".",
                                     logs);
                             emailResponse = notificationTemplateService.writeEmailRecordForCa(caRecord,
-                                    templateDescription, null, true, true, record.getAssignTo(), true, record.getCorrectCode(), record.getCorrectLongDesc());
+                                    templateDescription, null, true, true, record.getAssignTo(), record.getLastEscLoginid(), true, record.getCorrectCode(), record.getCorrectLongDesc());
 
                             if (emailResponse != null && emailResponse.isSentSuccess()) {
                                 if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
                                     clearEscFieldsforCATaskPlan(record);
                                 } else {
                                     AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), caRecord.getBusinessUnit());
-                                    if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                    if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                         clearEscFieldsforCATaskPlan(record);
                                     } else {
                                         record.setNextEscDate(dateEscalationDue);
@@ -1496,7 +1496,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     "Started to send email for CA Task Planning : " + record.getCasn() + ".",
                                     logs);
                             emailResponse = notificationTemplateService.writeEmailRecordForCa(caRecord,
-                                    templateDescription, null, false, false, record.getAssignTo(), true, record.getCorrectCode(), record.getCorrectLongDesc());
+                                    templateDescription, null, false, false, record.getAssignTo(), "", true, record.getCorrectCode(), record.getCorrectLongDesc());
                             if (emailResponse != null && emailResponse.isSentSuccess()) {
                                 if (emailResponse.getLastSuccessfulSentId() != null) {
                                     AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), caRecord.getBusinessUnit());

@@ -1,20 +1,19 @@
 /*
-   Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2019
-    mods by: Enosis
-       date: 10/08/2020
-   versions: WEB
-      issue: TWJ-845
-       desc: Add new column EDIT_CUSTOMER_WO_REVERSE in tables NC_TYPE_EXT and NC_TYPE_EXT_HIST
+   Quality Database Modification Oracle Script
+   Copyright (C) TIP Technologies, Inc. 1989-2020
+    mods by: tab
+       date: 08/14/2020
+   versions: 10.0.0.14
+      issue: TWJ-554
+       desc: Update CA and NC memo text search fields in QueryBuilder/QuickFind
 */
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
   column_exists EXCEPTION;
-  PRAGMA EXCEPTION_INIT(column_exists, -1430);
 BEGIN
-  filename := 'o200810a';
+  filename := 'o200814a';
   res := update_begin_step(filename, '10.0.0.14');
   if res = 1 then
     Begin
@@ -27,28 +26,20 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-
-	  BEGIN
-		Execute Immediate
-		'ALTER TABLE NC_TYPE_EXT ADD EDIT_CUSTOMER_WO_REVERSE VARCHAR2(1 CHAR) DEFAULT (''F'') NOT NULL';
-	  EXCEPTION
-		WHEN column_exists THEN
-		  NULL;
-	  END;
-
-	  BEGIN
-		Execute Immediate
-		'ALTER TABLE NC_TYPE_EXT_HIST ADD EDIT_CUSTOMER_WO_REVERSE VARCHAR2(1 CHAR) DEFAULT (''F'') NOT NULL';
-	  EXCEPTION
-		WHEN column_exists THEN
-		  NULL;
-	  END;
 	  
+    UPDATE Q_TYPE_FIELDS SET Q_OP_GROUP_NAME = 'fulltext' WHERE Q_FIELD_ID = 902;
+
+    UPDATE Q_TYPE_FIELDS SET Q_OP_GROUP_NAME = 'fulltext' WHERE Q_FIELD_ID = 903;
+  
+    UPDATE Q_TYPE_QUICKFIELD SET Q_OP_GROUP_NAME = 'fulltext' WHERE Q_FIELD_ID = 902;
+  
+    UPDATE Q_TYPE_QUICKFIELD SET Q_OP_GROUP_NAME = 'fulltext' WHERE Q_FIELD_ID = 903;
+
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);
-	  commit;
+      commit;
 	  
     end;
   End If;	 

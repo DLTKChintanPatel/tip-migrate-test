@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="identSubReport" pageWidth="595" pageHeight="842" columnWidth="535" columnSpacing="20" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ad275c86-9364-4439-8ccc-635fbf659135">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="identSubReport" pageWidth="612" pageHeight="792" columnWidth="538" columnSpacing="20" leftMargin="37" rightMargin="37" topMargin="20" bottomMargin="20" uuid="ad275c86-9364-4439-8ccc-635fbf659135">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
@@ -34,25 +34,28 @@
 	<detail>
 		<band height="25" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<subreport isUsingCache="true" runToBottom="true">
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="4" width="552" height="19" uuid="4ab658dc-bcd9-4ee7-9124-4d927f2e05c6">
+			<subreport isUsingCache="false" runToBottom="false">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="3" width="538" height="19" uuid="4ab658dc-bcd9-4ee7-9124-4d927f2e05c6">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{contents1})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="27" splitType="Stretch">
+		<band height="29" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<printWhenExpression><![CDATA[$F{custom1} != null && $F{custom1}.size() > 0]]></printWhenExpression>
-			<subreport>
-				<reportElement stretchType="RelativeToBandHeight" x="0" y="3" width="552" height="23" uuid="24b762df-e459-48ec-9996-b96fb356818a"/>
+			<subreport isUsingCache="false" runToBottom="false">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="3" width="538" height="23" uuid="24b762df-e459-48ec-9996-b96fb356818a">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{custom1})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["customDataSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="39">
+		<band height="39" splitType="Stretch">
 			<staticText>
-				<reportElement x="180" y="2" width="200" height="13" backcolor="#F0F0F0" uuid="4342043a-6947-4344-b199-76e0966a8d79">
+				<reportElement x="0" y="2" width="470" height="13" backcolor="#F0F0F0" uuid="4342043a-6947-4344-b199-76e0966a8d79">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -60,8 +63,8 @@
 				</textElement>
 				<text><![CDATA[Processing Dates]]></text>
 			</staticText>
-			<subreport isUsingCache="true" runToBottom="true">
-				<reportElement stretchType="RelativeToBandHeight" x="0" y="17" width="552" height="19" uuid="cc76eddb-9cde-41de-93e1-beac5ad6b541">
+			<subreport isUsingCache="false" runToBottom="false">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="17" width="538" height="19" uuid="cc76eddb-9cde-41de-93e1-beac5ad6b541">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{contents2})]]></dataSourceExpression>

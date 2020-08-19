@@ -1,4 +1,4 @@
-// LINT_TAG 1341482F38D1518834970F33BDB644502E0A20ECBB10BED458EDAFCF64B40B98
+// LINT_TAG 7509B1EEF9BFEE8669B492CD9EE282D08951461F309A2630480E0AC5912FE5E4
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -2981,6 +2981,7 @@ public class NcType  extends DomainBase {
     public void setLimitSpecificOperationSteps(String limitSpecificOperationSteps) {
         this.limitSpecificOperationSteps = limitSpecificOperationSteps;
     }
+
 
     @Override
     public String toString() {

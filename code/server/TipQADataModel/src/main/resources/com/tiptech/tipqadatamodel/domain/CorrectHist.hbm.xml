@@ -594,6 +594,11 @@
     <property name="correctPk" type="java.lang.Long">
       <column name="CORRECT_PK" precision="10" scale="0"/>
     </property>
+    <property name="owner" type="string">
+      <column length="8" name="OWNER">
+        <comment>Owner Information for identification</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

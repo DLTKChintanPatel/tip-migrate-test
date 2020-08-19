@@ -1,4 +1,4 @@
-// LINT_TAG 6D5F1BC524E3D6A9DF4CE9765A597C213F576DB177D5BAFC990938AD91A2DE46
+// LINT_TAG CA8B6307EA599D71F974A2A115E6E96DD7CE61A4C6521D6AB630ABCCBBE6CD76
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -576,7 +576,8 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.LOT_NUMBER, \n");
             sql.append("NONCONFORM.NC_DATE_DIS, \n");
             sql.append("NONCONFORM.PRODUCT_GROUP, \n");
-            sql.append("NONCONFORM.PRODUCT_SUBGROUP \n");
+            sql.append("NONCONFORM.PRODUCT_SUBGROUP, \n");
+            sql.append(" NONCONFORM.OWNER \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -747,10 +748,11 @@ public class NonconformanceListDAO extends BaseDAO {
                 }
                 ncRecord.setProductGroup((String) item[77]);
                 ncRecord.setProductSubgroup((String) item[78]);
+                ncRecord.setOwner((String) item[79]);
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 78;
+                    int i = 79;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

@@ -38,7 +38,7 @@ BEGIN
         set q_op_group_name = 'textfind', modal_name = 'skillLevelFindForm'
         where q_type = 'TM_CLS' and q_field_id = 672;
         
-        update q_type_quickfield
+        update q_type_fields
         set q_op_group_name = 'textfind', modal_name = 'skillLevelFindForm'
         where q_type = 'TM_CLS' and q_field_id = 672;
         

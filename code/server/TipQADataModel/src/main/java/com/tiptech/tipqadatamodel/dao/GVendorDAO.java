@@ -90,7 +90,7 @@ public class GVendorDAO extends BaseDAO{
     
     public GVendor getGVendor(Session session, String supplier, String businessUnit) {
         Criteria cr = session.createCriteria(GVendor.class);
-        cr.add(Restrictions.eq("VNumber", supplier));
+        cr.add(Restrictions.ilike("VNumber", supplier));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
 //        cr.add(Restrictions.eq("RStatus", "A"));
         GVendor vendor = (GVendor) cr.uniqueResult();
