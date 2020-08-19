@@ -1,4 +1,4 @@
-// LINT_TAG AE096BEE5F908AA876AB067D83B1B50D4436F26F5DCD52FE9940AC099E67CB00
+// LINT_TAG DCF0521AEA120F3E4931F781CFA12DF146B8076E879004E9C5DF80760D7C2F99
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller';
@@ -162,6 +162,7 @@ class TaskCodeFormViewController extends TaskCodeController {
             quillInstane.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
                     self.memoEdit();
+                    self.scope.$apply();
                 }
             });
         };
