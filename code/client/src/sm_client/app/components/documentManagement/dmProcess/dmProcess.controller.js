@@ -1,4 +1,4 @@
-// LINT_TAG D8315EA9F9E9CE71E837FFD0CD614D8066B8BD7F6E1C96579C21FD3F0530B4C9
+// LINT_TAG A20449B3DA30A19D3D791A2AA0B49B7DD11CA0C2DF0586D0511A14509C3F7C85
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1736,7 +1736,7 @@ class dmProcessController extends ComponentController {
 
     subscribeDisable() {
         //defaults no record or record edited
-        if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin || this.domain.screenViewOnly || !this.hasTypeEditAccess()) {
+        if (!this.domain.dmData.dmRecord || !this.domain.saveDataDisable || !this.pwAdmin) {
             return true;
         }
         if (this.$state.current.name.includes("dmreleaseddocument")) {
