@@ -1,4 +1,4 @@
-// LINT_TAG BF34EBEE0F83037EE58F3874F2A713338D4FA5E69442A2271661A9A199B76176
+// LINT_TAG 861D4861446210A8868AFF8B7D19B5D7C0111B638B09FEC5BA8701886A897083
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3929,6 +3929,15 @@ public class NonconformanceService {
         } else {
             finalStatus = getNextConfiguredStatus(null, ncTypeHistObj, originalStatus, ncPwadmin);
         }
+
+        if (finalStatus == NonconformanceStatus.WA) {
+            NcProcessToNextStatusResponseDTO approvalGroupCheck = new NcProcessToNextStatusResponseDTO();
+            approvalGroupCheck = checkForApprovalGrp(nonconformObj, acIdsBumObj, approvalGroupCheck, ncTypeHistObj, req);
+            if (ncTypeHistObj.getBypassStatusWa().equals("T") && (isNull(approvalGroupCheck.getApprovalGroups()) || approvalGroupCheck.getApprovalGroups().isEmpty())) {
+                finalStatus = getNextConfiguredStatus(null, ncTypeHistObj, finalStatus, ncPwadmin);
+            }
+        }
+
 //        NonconformanceStatus tempStatus = originalStatus;
         boolean doSave= true;
         switch (finalStatus) {
