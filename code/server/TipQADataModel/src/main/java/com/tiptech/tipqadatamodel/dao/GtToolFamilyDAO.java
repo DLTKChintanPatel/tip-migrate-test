@@ -1,4 +1,4 @@
-// LINT_TAG 88D40E3C2EFFFF20399327C3A84A73AF77F9CC50BF46C7F7E8509CD8E5F10ED3
+// LINT_TAG F71B32DF9C16854E8353F0301BCB1AE67462970F0DFD84C6A059769130446C43
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,8 +100,7 @@ public class GtToolFamilyDAO extends BaseDAO {
          if (req.getGtCronRunDate()!=null) {
                 cr.add(Restrictions.like("gtCronRunDate", req.getGtCronRunDate()));
             }
-         
-        cr.add(Restrictions.eq("RStatus", req.getStatus())); 
+
         cr.add(Restrictions.in("businessUnit", businessUnits));
         
          if(!StringHelper.isNullorEmpty(req.getStatus())) {
