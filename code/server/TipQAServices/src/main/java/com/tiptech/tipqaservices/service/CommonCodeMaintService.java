@@ -1,4 +1,4 @@
-// LINT_TAG 2816E2DDCC59BE23692C9AC18BB4A58E4D7ED4AD5634B6F6FE604DA1EA04BA23
+// LINT_TAG 85602C86C922B132AA59D81F57A7848D1F7321A2E0B50195D4B8233602E3E98
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -297,6 +297,7 @@ import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationUpdateReques
 import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
@@ -4732,6 +4733,14 @@ public class CommonCodeMaintService {
 
     }
 
+    boolean isValidStdAssetNumber(String toolNum, String businessUnit) {
+        FindFormAssetNumberRequestDTO request = new FindFormAssetNumberRequestDTO();
+        request.setBusinessUnit(businessUnit);
+        request.setToolNum(toolNum);
+        List<GtMaster> response = gtMasterDAO.findAssetNumberList(request, "A", new ArrayList<>());
+        return response.size() > 0;
+    }
+
     public GtStdUsedResponeListDTO saveAndUpdareGtStdUsed(GtStdUsedRequestListDTO request) throws SQLException {
         GtStdUsedResponeListDTO responseList = new GtStdUsedResponeListDTO();
         String toolNum = request.getToolNum();
@@ -4769,7 +4778,9 @@ public class CommonCodeMaintService {
             gtMaster.setStatusCodeDate(req.getStatusCodeDate());
             gtMaster.setLastCalBy(req.getLastCalBy());
             gtMaster.setPartRevision(req.getPartRevision());
-            if (req.isIsNew()) {
+            if(!isValidStdAssetNumber(req.getStdToolNum(), req.getBusinessUnit())) {
+                responseList.setMessage("INVALID_ASSET_NUMBER");
+            } else if (req.isIsNew()) {
                 gtStdUsed = new GtStdUsed(0, toolNum, req.getStdToolNum(), req.getAppliesToCalibration(), req.getAppliesToPm(), null, whoModified, null, req.getBusinessUnit());
                 gtStdUsedDAO.saveOrUpdate(gtStdUsed, req.isIsNew());
                 //    gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
