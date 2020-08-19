@@ -1,4 +1,4 @@
-// LINT_TAG BDCF53B6C86B1A9AE94C55BC37648FA79AC679A3453234A3A51C4C6C8B3B0491
+// LINT_TAG E9A2E34F9ACD01DC2B50A4184897757B5290EA70E2859C57123553F3200F06CA
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -238,7 +238,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 }
                 if (e.rowType == 'data' && e.column.dataField == 'pmDueDate') {
                     e.component.columnOption("pmDueDate", "dataType", "date");
-                    e.component.columnOption("pmDueDate", "allowEditing", true);
+                    e.component.columnOption("pmDueDate", "allowEditing", self.domain.gtType.lockCalDueMaint == 'F');
                 }
                 if (e.rowType == 'data' && e.column.dataField == 'intervalType') {
                     e.component.columnOption("intervalType", "allowEditing", e.data.pmType == 'Interval' ? true : false);
