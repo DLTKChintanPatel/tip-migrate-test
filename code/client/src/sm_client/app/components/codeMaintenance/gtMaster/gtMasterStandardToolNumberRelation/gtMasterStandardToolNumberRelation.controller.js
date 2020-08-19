@@ -1,4 +1,4 @@
-// LINT_TAG 68CE0EFFF51CD3E7346EA4FE452D9892D6EAA1B0EF03E8DAA94BB419BD1BE1C
+// LINT_TAG 746C046FA3A525DF52EE8BCE1CF3B97F8987DA3F4F6968224178E9CF16A771E8
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -879,6 +879,13 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
             }
         }
         return doLogout;
+    }
+
+    updateStdAssetToolNum() {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+            this.domain.recordIsEdited();
+            super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
+        }
     }
 }
 
