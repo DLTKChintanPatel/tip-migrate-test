@@ -1,4 +1,4 @@
-// LINT_TAG 230CAD0B7A5D82BD1FF6CF4636F6D06D6342F4C4D9ECC13D05C9327DE797F283
+// LINT_TAG F1DB22C47BD9A714F5E4D42C1A8E0EA7E6C7124285520A2EE50C705F73E9D9EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,8 +117,8 @@ import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
 import com.tiptech.tipqadatamodel.domain.DeltekToQAOptions;
-import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
+import com.tiptech.tipqadatamodel.domain.GAltItem;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
@@ -260,6 +260,7 @@ import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
@@ -6515,6 +6516,10 @@ public class InterfaceToTipQaDataService {
     private void updateTraceableTransactions(String businessUnit, AgentInfoDTO agentInfo, long logId,
                                              StgReceiver receiver, List<AgentLogDTO> logs) throws Exception {
         GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(businessUnit);
+        RiSetup riSetup = riSetupDAO.getSiConfig(receiver.getBusinessUnit());
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(businessUnit);
+        List<RiTransactDTO> oldList = receivingDAO.getOldRiTransactList(receiver.getReceiverNum(), businessUnits);
         List<StgSerialNum> stgSerialNums = stgSerialNumDAO.getSerialNumList(receiver.getReceiverNum(), businessUnit);
         for (StgSerialNum stgSerialNum : stgSerialNums) {
             RiSerial riSerial = stgSerialNumDAO.getRiSerial(stgSerialNum.getReceiverNum(),
@@ -6596,6 +6601,34 @@ public class InterfaceToTipQaDataService {
                 riTransact.setUidConfirmed("F");
                 riTransact.setTraceCode(stgSerialNum.getTraceCode());
                 riTransact.setHostSerialLotSubKey(stgSerialNum.getHostSerialLotSubKey());
+
+                if("T".equals(riSetup.getAllowAutoGenTraceCode())) {
+//                    GProgramCode program = programDAO.getProgram(receiver.getProgramCode(), buList);
+                    boolean proceed = true;
+//                    if(!isNull(program) && !"T".equals(program.getUseAutogenTraceInRi())) {
+//                        proceed = false;
+//                    }
+                    if(proceed) {
+                        if ("L".equals(riSetup.getTraceCodeMethod())) {
+                            long latestLongTraceCode = receivingInspectionService.getLatestLongTraceCode(receiver.getReceiverNum(), businessUnit, oldList);
+                            if(isNullorEmpty(riTransact.getTraceCode()) && riTransact.getRiTransactSn() == 0) {
+                                riTransact.setTraceCode(receivingInspectionService.generateLongTraceCode(receiver.getReceiverNum(), businessUnit, latestLongTraceCode));
+                                latestLongTraceCode = (latestLongTraceCode + 1) % 1000;
+                            }
+                        } else {
+                            Long latestShortTraceCode = receivingInspectionService.parseShortTraceCode(riSetup.getLastShortValueUsed());
+                            if(isNull(latestShortTraceCode)) {
+                                latestShortTraceCode = 0L;
+                            }
+                            if(isNullorEmpty(riTransact.getTraceCode()) && riTransact.getRiTransactSn() == 0) {
+                                riTransact.setTraceCode(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
+                                latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
+                            }
+                            riSetup.setLastShortValueUsed(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
+                            riSetupDAO.saveOrUpdate(riSetup);
+                        }
+                    }
+                }
 
                 Boolean saveResult = true;
                 String errorMessage = null;
