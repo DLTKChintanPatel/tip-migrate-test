@@ -1,4 +1,4 @@
-// LINT_TAG 6C1E98EA7F11BCA070B040ED269F269AA463A8B374A81AB9B684DD53F88A425
+// LINT_TAG 96A1470B80C924743C3BB8704904FF0C9C9202DF5036D43ECB8E9426F5FD99CA
 'use strict';
 import $log from 'hlog';
 
@@ -50,12 +50,6 @@ class gtTypeHistoryService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'typePurchPopup',
-                "caption":   lang.ACTIVATE_CALIBRATION /* modify datafield*/
-            },
-
-            {
-                "alignment": 'center',
                 "dataField": 'locValidate',
                 "caption":   lang.LOCATION_VALIDATION
             },
@@ -76,7 +70,7 @@ class gtTypeHistoryService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'typeQeAppr',
+                "dataField": 'lockNextCalDate',
                 "caption":   lang.DATE_NEXT_CALIBRATION_DUE
             },
             {
@@ -163,7 +157,7 @@ class gtTypeHistoryService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'snValidate', /* modify datafield*/
+                "dataField": 'certificateReq',
                 "caption":   lang.CERTIFICATION_VALIDATION
             },
             {
@@ -178,27 +172,27 @@ class gtTypeHistoryService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'lockProjectFld',
+                "dataField": 'chkOutIfCalFail',
                 "caption":   lang.CALIB_FAILED_MSG_BEFORE_CHECK_OUT
             },
             {
                 "alignment": 'center',
-                "dataField": 'lockContractFld',
+                "dataField": 'chkOutVIfCalFail',
                 "caption":   lang.CALIB_FAILED_MSG_BEFORE_SUP_CHECK_OUT
             },
             {
                 "alignment": 'center',
-                "dataField": 'lockPriorityFld',
+                "dataField": 'transOutIfCalFail',
                 "caption":   lang.CALIB_FAILED_MSG_BEFORE_TRANSFER_OUT
             },
             {
                 "alignment": 'center',
-                "dataField": 'lockDateCreFld',
+                "dataField": 'alwRecToolIfCalFail',
                 "caption":   lang.ALLOW_RECORD_TOOL_USE_IF_A_FAILED
             },
             {
                 "alignment": 'center',
-                "dataField": 'lockBuyerFld',
+                "dataField": 'projectValidate',
                 "caption":   lang.PROJECT_VALIDATION
             },
 
@@ -209,33 +203,33 @@ class gtTypeHistoryService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'lockPnFldGen',
+                "dataField": 'editProject',
                 "caption":   lang.ALLOW_EDIT_OF_PROJECT
             },
 
             {
                 "alignment": 'center',
-                "dataField": 'alwVdFromPre',
+                "dataField": 'editContract',
                 "caption":   lang.ALLOW_EDIT_OF_CONTRACT
             },
             {
                 "alignment": 'center',
-                "dataField": 'alwVdFromSpr',
+                "dataField": 'useProjectToProgram',
                 "caption":   lang.USE_PROJECT_TO_PROGRAM_CODE_RELATION
             },
             {
                 "alignment": 'center',
-                "dataField": 'alwVdFromCca',
+                "dataField": 'ccPrimaryLocationContact',
                 "caption":   lang.CC_PRIMARY_LOCATION_CONTACT
             },
             {
                 "alignment": 'center',
-                "dataField": 'alwVdFromDis',
+                "dataField": 'ccSecondaryLocationContact',
                 "caption":   lang.CC_SECONDARY_LOCATION_CONTACT
             },
             {
                 "alignment": 'center',
-                "dataField": 'alwVdFromApp',
+                "dataField": 'ccAlternateLocationContact',
                 "caption":   lang.CC_ALTER_LOCATION_CONTACT
             }
         ];
