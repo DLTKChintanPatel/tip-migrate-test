@@ -1,4 +1,4 @@
-// LINT_TAG A625C336B31DD35623D65DE0BBA578BE774DA122F1506B78FEFCDF14EB95EB4D
+// LINT_TAG 16717E12B8C9D1C09C84D2E101FEEBDB0845D48AAD901FCE31E1779956ADAE9B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1338,13 +1338,15 @@ public class GageAndToolService {
             }
         }
             
-//        if (warningAccepted.contains("programCode") == false) {
-//            validation = ValidationType.fromString(gtType.getPro);
-//            resultPair = validationService.validateContract(commonData.getContract(), businessUnitList, validation);
-//            if (addThisFailure(resultPair, validation, false)) {
-//                fails.put("programCode", validation.getText());
-//            }
-//        }
+        if (warningAccepted.contains("programCode") == false
+            && (!isNullorEmpty(commonData.getProject()) || !isNullorEmpty(commonData.getProgramCode()))
+            && "T".equals(gtType.getUseProjectToProgram())) {
+            validation = ValidationType.Validation;
+            resultPair = validationService.validateProgram(commonData.getProgramCode(), businessUnit, validation, "F", "", "T", commonData.getProject());
+            if (addThisFailure(resultPair, validation, false)) {
+                fails.put("programCode", validation.getText());
+            }
+        }
         if(warningAccepted.contains("recalculate") == false) {
             List<String> recalcTransactionsList = new ArrayList<>();
             for(String transactionTool : transactionToolList){
