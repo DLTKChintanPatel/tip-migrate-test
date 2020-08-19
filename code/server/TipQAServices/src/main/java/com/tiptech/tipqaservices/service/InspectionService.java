@@ -1,4 +1,4 @@
-// LINT_TAG 9D3E4E4F0061FCABFA85EFFDC4582D43612946E9BB672297DC75B1DCAEA5F7ED
+// LINT_TAG 4503652D2A0B39864E9F7B24EDD242264C65786DB717FB9004258860878E12B8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5485,7 +5485,7 @@ public class InspectionService {
             }
             critRequest.setBusinessUnit(request.getBusinessUnit());
             
-            critList = inspectionDAO.getSpecificCriteriaForImport(critRequest, businessUnits);
+            critList = inspectionDAO.getSpecificCriteriaForImport(critRequest, businessUnits, ipSetup.getDfltKeyValue());
             
             if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
                 if (critList.getIpCriteriaHistList().size() == 1) {
@@ -5496,7 +5496,7 @@ public class InspectionService {
                 if (missingCriteria.length() == 0) {
                     missingCriteria.append("Unable to Import all Criteria Results. The following Specific Criteria could not be found: ");                    
                 }
-                missingCriteria.append("/n");
+                missingCriteria.append("\n");
                 missingCriteria.append(measurementData.getCritCode());
             }
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 63AABD1D5FE6BA481B66F916B6C992666B494446DAB6D3B5A609BD058AB92CAE
+// LINT_TAG E20A3066A7D120146BE66206CD5FEBADA0D40F2FB2E36990E13DC612BA325405
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7247,7 +7247,7 @@ public class ReceivingInspectionService {
                 if (missingCriteria.length() == 0) {
                     missingCriteria.append("Unable to Import all Criteria Results. The following Specific Criteria could not be found: ");
                 }
-                missingCriteria.append("/n");
+                missingCriteria.append("\n");
                 missingCriteria.append(measurementData.getCritCode());
             }
         }
