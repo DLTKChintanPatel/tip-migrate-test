@@ -1,4 +1,4 @@
-// LINT_TAG CF0712F9B925C35DE30C3BF5BBB743B7B8645E3F5483537EFED3B72D5799ACCC
+// LINT_TAG 7E8BC5138399044B104AC416DFDADB806066E5DB9FE377E3E39102F62258BB2F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12017,7 +12017,6 @@ class ShopFloorExecutionController extends ComponentController {
                                         idx++;
                                     });
                                     this.domain.groupInfoSet = true;
-                                    //TODO: This may need to be changed
                                     this.setGroupInfo();
                                 }
                             }
@@ -12053,6 +12052,16 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     goToGroupListingTab() {
+        //Syncing group listing tab to work order tab
+        this.domain.groupManagementWoGridData.forEach(woTabRow => {
+            let correspondingGroupListingRow = this.domain.groupListingGridData.find(row => row.workOrder == woTabRow.workOrder
+                && row.operationCode == woTabRow.operationCode && row.stepOrder == woTabRow.stepOrder && row.stepOrderSub == woTabRow.stepOrderSub
+                && row.groupNumber == woTabRow.groupNumber);
+            if (correspondingGroupListingRow) {
+                correspondingGroupListingRow.operationStatus = woTabRow.operationStatus;
+                correspondingGroupListingRow.groupQuantity = woTabRow.groupQuantity;
+            }
+        });
         this.domain.showGroupManagementFooter = false;
         // this.populateGroupListing(this.domain.selectedGroupOperationListRows);
     }
@@ -12740,6 +12749,9 @@ class ShopFloorExecutionController extends ComponentController {
 
     groupManagementCancelClicked() {
         this.clearGroupManagementInfo();
+        //Need to refresh data to reflect changes made in group management
+        this.$state.go("app.shopfloorexecution.sfelist");
+        this.scope.$broadcast('GROUP_MANAGEMENT_MODAL_CLOSED');
     }
 
     clearGroupManagementInfo() {

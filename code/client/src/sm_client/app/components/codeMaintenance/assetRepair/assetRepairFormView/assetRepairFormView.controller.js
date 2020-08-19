@@ -1,4 +1,4 @@
-// LINT_TAG 9B4E948910F596572B4B126855A79D2B78C1BCA36630F20C588A848F5AC42FE1
+// LINT_TAG 1B79F22FFED52F30709535E569BA6693FC6F48B8CC4180F1122BA741ABB2F61D
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -228,7 +228,8 @@ class assetRepairFormViewController extends AssetRepairController {
             "ncRequired":        this.record.ncRequired,
             "replaceAction":     this.record.replaceAction,
             "isCommentModified": this.record.isCommentModified == "T" ? "T" : "F",
-            "commentText":       this.record.commentText
+            "commentText":       this.record.commentText,
+            "stockRoom":         this.userData.gtData.stockRoom
         };
 
         this.saveUpdateAssetRepair(params)

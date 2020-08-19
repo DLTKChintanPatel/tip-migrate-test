@@ -304,6 +304,26 @@ class RIInitiationController extends ReceivingInspectionController {
         }
     }
 
+    updateSerialList(data) {
+        this.transactList = angular.copy(data);
+        this.saveRITransactList(true, true).then(res => {
+            if (res.yes) {
+                this.reinspectRecord();
+            }
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
+            angular.element('#riserialnumber').modal('hide');
+            this.saveRiRecord();
+        }).catch(err => {
+            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                angular.element('#riserialnumber').modal('hide');
+            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                this.reinspectRecord();
+            }
+        });
+    }
+
     cancelChanges() {
         this.domain.cancelChanges();
         if (this.parentscope.RIInitiationClickCancel) {
@@ -586,34 +606,6 @@ class RIInitiationController extends ReceivingInspectionController {
 
     openAddOrRemoveSerialModal() {
         openRISerialNumberModal();
-    }
-
-    updateSerialList(data) {
-        this.transactList = angular.copy(data);
-        this.saveRITransactList(true, true).then(res => {
-            if (res.yes) {
-                this.reinspectRecord();
-            }
-            this.domain.modifiedRiIdentRec.transactList = res.transactList;
-            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
-            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
-            angular.element('#riserialnumber').modal('hide');
-            this.saveRiRecord();
-        }).catch(err => {
-            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                angular.element('#riserialnumber').modal('hide');
-            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                this.reinspectRecord();
-            }
-        });
-    }
-
-    reinspectRecord() {
-        this.domain.modifiedRiIdentRec.riRecord.reinspect = 'T';
-        this.criticalView.forEach(obj => {
-            if (obj.bindValue == 'reinspect') obj.isReadOnly = true;
-        });
-        this.assignUILayoutDataSources(this.criticalView);
     }
 
     openRITraceabilityModal() {
