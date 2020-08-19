@@ -1,4 +1,4 @@
-// LINT_TAG 861D4861446210A8868AFF8B7D19B5D7C0111B638B09FEC5BA8701886A897083
+// LINT_TAG 593032AD0C92FFEB6F5464E8F6E9A6E0300EA536D855654009AF7323EEE31E34
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -136,6 +136,7 @@ import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
+import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SaveMultipleReceiverForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveReceiverTracebilityForNcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
@@ -7042,6 +7043,21 @@ public class NonconformanceService {
         }  
         if(!serialNum){
             //lot controlled
+            RiSetup riSetup = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
+            List<String> buList = new ArrayList<>();
+            buList.add(riRecord.getBusinessUnit());
+            GProgramCode program = programDAO.getProgram(riRecord.getProgramCode(), buList);
+            boolean proceed = "T".equals(riSetup.getAllowAutoGenTraceCode());
+            if(!isNull(program) && !"T".equals(program.getUseAutogenTraceInRi())) {
+                proceed = false;
+            }
+            List<RiTransactDTO> oldList = null;
+            long latestLongTraceCode = 1;
+            if(proceed && "L".equals(riSetup.getTraceCodeMethod())) {
+                oldList = receivingDAO.getOldRiTransactList(riRecord.getReceiverNum(), buList);
+                latestLongTraceCode = receivingInspectionService.getLatestLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), oldList);
+            }
+
             List<RiTransact> riTransact = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
             for( RiTransact riTrans : riTransact) {
                 //get full closure traceable list
@@ -7057,6 +7073,27 @@ public class NonconformanceService {
                         if(!firstTrans){
                             trans.setRiTransactPk(0L);
                             trans.setRiTransactSn(0L);
+                            if(proceed) {
+                                if ("L".equals(riSetup.getTraceCodeMethod())) {
+                                    List<String> businessUnits = new ArrayList<>();
+                                    businessUnits.add(riRecord.getBusinessUnit());
+                                    if(isNullorEmpty(trans.getTraceCode()) && trans.getRiTransactSn() == 0) {
+                                        trans.setTraceCode(receivingInspectionService.generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
+                                        latestLongTraceCode = (latestLongTraceCode + 1) % 1000;
+                                    }
+                                } else {
+                                    Long latestShortTraceCode = receivingInspectionService.parseShortTraceCode(riSetup.getLastShortValueUsed());
+                                    if(isNull(latestShortTraceCode)) {
+                                        latestShortTraceCode = 0L;
+                                    }
+                                    if(isNullorEmpty(trans.getTraceCode()) && trans.getRiTransactSn() == 0) {
+                                        trans.setTraceCode(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
+                                        latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
+                                    }
+                                    riSetup.setLastShortValueUsed(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
+                                    riSetupDAO.saveOrUpdate(riSetup);
+                                }
+                            }
                         }
                         firstTrans = false;
                         riTransactList.add(trans);
