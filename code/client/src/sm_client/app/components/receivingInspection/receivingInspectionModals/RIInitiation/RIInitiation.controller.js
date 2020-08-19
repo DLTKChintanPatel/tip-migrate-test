@@ -1,4 +1,4 @@
-// LINT_TAG 808EDA3D1731E7B41CE60BAE2CB9CF199D6FFF0AA7349E4D796AC378046D9721
+// LINT_TAG 53F4388F2838F65AE016F7F2BF4709122A2EF6C334B94241661B71B0F5F22A8A
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -279,6 +279,26 @@ class RIInitiationController extends ReceivingInspectionController {
             this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
             // this.inspectionTypeChanged();
         }
+    }
+
+    updateSerialList(data) {
+        this.transactList = angular.copy(data);
+        this.saveRITransactList(true, true).then(res => {
+            if (res.yes) {
+                this.reinspectRecord();
+            }
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
+            angular.element('#riserialnumber').modal('hide');
+            this.saveRiRecord();
+        }).catch(err => {
+            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                angular.element('#riserialnumber').modal('hide');
+            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                this.reinspectRecord();
+            }
+        });
     }
 
     cancelChanges() {
@@ -563,34 +583,6 @@ class RIInitiationController extends ReceivingInspectionController {
 
     openAddOrRemoveSerialModal() {
         openRISerialNumberModal();
-    }
-
-    updateSerialList(data) {
-        this.transactList = angular.copy(data);
-        this.saveRITransactList(true, true).then(res => {
-            if (res.yes) {
-                this.reinspectRecord();
-            }
-            this.domain.modifiedRiIdentRec.transactList = res.transactList;
-            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
-            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
-            angular.element('#riserialnumber').modal('hide');
-            this.saveRiRecord();
-        }).catch(err => {
-            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                angular.element('#riserialnumber').modal('hide');
-            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                this.reinspectRecord();
-            }
-        });
-    }
-
-    reinspectRecord() {
-        this.domain.modifiedRiIdentRec.riRecord.reinspect = 'T';
-        this.criticalView.forEach(obj => {
-            if (obj.bindValue == 'reinspect') obj.isReadOnly = true;
-        });
-        this.assignUILayoutDataSources(this.criticalView);
     }
 
     openRITraceabilityModal() {

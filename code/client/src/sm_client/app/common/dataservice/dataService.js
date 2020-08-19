@@ -1,5 +1,5 @@
 
-// LINT_TAG 4AD5A634C4B3D82E770F5E761B45904DCC8D8CE0A55E327536905AA3E2FFF56D
+// LINT_TAG AD9114187C6E02E86872FC78B970253A147D43A9D4A0EC2272EAD5642786224E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5352,6 +5352,10 @@ class DataService {
 
     deleteProcessToDefectCode(params) {
         return this.doPut('ncGeneral/deleteProcessToDefectCode', params);
+    }
+
+    getProgramCode (params) {
+        return this.doPut('/cm/getProgramCode', params);
     }
 
     getNCProgramList(params) {
