@@ -59,7 +59,7 @@
                                             <input type="text" maxlength="100" class="form-control" ng-model="vm.domain.gtType.gtTypeExt.notiTempltWarnUser"
                                                 ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'"/>
                                             <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
-                                                ng-hide="vm.domain.isScreenReadOnly"
+                                                ng-hide="vm.domain.screenIsViewOnly"
                                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         </div>
                                     <!-- </div>
