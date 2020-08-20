@@ -1,4 +1,4 @@
-// LINT_TAG 62033780F3CB4AA2472D70084FF5281DAB4DA69CA4B97807BB74DE510B2D2EAE
+// LINT_TAG A5532DE1FB85A53E5AF0F7BA6DFDD27E4D07D8DA06B322CACAA92CD6BC2579DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -378,9 +378,18 @@ public class GtProcessDAO extends BaseDAO {
         cr.add( Restrictions.eq( "critType", critType ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         logger.log(Level.INFO, "27. About to check GtCalResult uniqueness");
-        GtCalResult inspection = (GtCalResult) cr.uniqueResult();
-        logger.log(Level.INFO, "28. Finished checking GtCalResult uniqueness :\n"+inspection);
-        return inspection;
+        //As there is no unique index defined on gtsn, critCode, critType and businessUnit on GT_CAL_RESULT table
+        //criteria.uniqueResult() may face exception
+        //That's why the list has been fetched and the first one has been returned to fix the exception temporarily
+        List<GtCalResult> inspections = cr.list();
+        if(inspections != null && inspections.size() > 0) {
+            return inspections.get(0);
+        } else {
+            return null;
+        }
+//        GtCalResult inspection = (GtCalResult) cr.uniqueResult();
+//        logger.log(Level.INFO, "28. Finished checking GtCalResult uniqueness :\n"+inspection);
+//        return inspection;
     }
    
     public void deleteGtCalResults(Session session, String businessUnit, long gtsn ) throws Exception {

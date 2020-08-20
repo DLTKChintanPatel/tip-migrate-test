@@ -1,4 +1,4 @@
-// LINT_TAG D809FFE0B45E2BB49636D4AC70BCF66BB6B9B2F90AEFFE853BEE0C37818D5EDA
+// LINT_TAG 26DAA3F1CAFA6B8C4E5EC0FF01F14D04BE033E8E9DE07B01ADC4CB63D14C075F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3333,8 +3333,10 @@ public class GageAndToolService {
                     saveResponseDTO = createGtToolCriteria(gtCalRecord, newCritList);
                 }
                 GtCalResult newResult = gtProcessDAO.getGtCalResult(saveResponseDTO.get(0).getBusinessUnit(), saveResponseDTO.get(0).getGtsn(), saveResponseDTO.get(0).getCritCode(), saveResponseDTO.get(0).getCritType());
-                copyProperties( newResult, updateCalRecord );
-                
+                if(newResult != null) {
+                    copyProperties( newResult, updateCalRecord );
+                }
+
             } else if (crit.isIsNewMeasurement()) {
                 gtToolCriteriaDTO gtCriteriaDTO = new gtToolCriteriaDTO();
                 copyProperties( crit, gtCriteriaDTO );
@@ -4481,8 +4483,10 @@ public class GageAndToolService {
         
         if ( dto.isDeleteCriteria() ) {
             GtCalResult gtCalResult = gtProcessDAO.getGtCalResult( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode(), dto.getCritType() );
-            gtProcessDAO.deleteObject(gtCalResult);
-            
+            if(gtCalResult != null) {
+                gtProcessDAO.deleteObject(gtCalResult);
+            }
+
             List<GtNumResult> gtNumResultList = gtProcessDAO.getGtNumResultList( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode(), dto.getCritType() );
             for ( GtNumResult gtr : gtNumResultList ) {
                 gtProcessDAO.deleteObject(gtr);
