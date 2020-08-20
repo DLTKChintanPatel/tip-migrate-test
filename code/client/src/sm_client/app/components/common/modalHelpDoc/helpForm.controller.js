@@ -51,7 +51,7 @@ class HelpFormController {
 
     //This method reads the alais.xml file to find the path to the (default) .htm file that holds the content for the modal.
     getFile() {
-        var alaisFilePath = "./views/scripts/helpDoc/WHP/Data/Alias.xml";
+        var alaisFilePath = "./scripts/helpDoc/WHP/Data/Alias.xml";
 
         $.get(alaisFilePath, function (data) {
             var dataInString = new XMLSerializer().serializeToString(data);     //Converts .xml file object to a string.
@@ -69,7 +69,7 @@ class HelpFormController {
                 dataPath = dataPath.substring(1);
             }
 
-            var filePath = "./views/scripts/helpDoc/WHP/Content/" + dataPath;       //The path of the file to read in loadContents method.
+            var filePath = "./scripts/helpDoc/WHP/Content/" + dataPath;       //The path of the file to read in loadContents method.
             childScope.loadContents(filePath);
         });
     }
@@ -211,12 +211,12 @@ class HelpFormController {
 }
 
 //The function that the component.controller calls to open the modal.
-export function showHelpForm(pageScope, name, helpPage, currentScope, element) {
+export function showHelpForm(pageScope, name, helpPage, currentScope, id) {
     $log.info("showHelpForm");
     parentScope = pageScope;
     modalName = name;
     fileHelpPage = helpPage.toUpperCase();
-    nameForFocus = element;
+    nameForFocus = id;
     scope = currentScope;
 
     childScope.update();
