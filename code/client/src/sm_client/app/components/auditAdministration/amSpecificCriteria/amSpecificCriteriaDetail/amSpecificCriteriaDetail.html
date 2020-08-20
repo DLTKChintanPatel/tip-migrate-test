@@ -94,17 +94,17 @@
                     <div class="col-sm-4">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM }}</label>
                         <input type="text" validate-number ng-model="vm.critRecord.minScore" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"
-                        ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM, 'Minimum_Score', 'be5bcde6b348da0fe01bbd404f04b97b31c651cd996bae223d01b9af904c2ef4:12')" />                
+                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM, 'Minimum_Score', 'be5bcde6b348da0fe01bbd404f04b97b31c651cd996bae223d01b9af904c2ef4:12')" />                
                     </div>
                     <div class="col-sm-4">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}">{{vm.vari[0].MAXIMUM }}</label>
                         <input type="text" validate-number ng-model="vm.critRecord.maxScore" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"
-                        ng-focus="vm.helpModalListener(vm.vari[0].MAXIMUM, 'Maximum_Score', 'be5bcde6b348da0fe01bbd404f04b97b31c651cd996bae223d01b9af904c2ef4:13')"/>                
+                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].MAXIMUM, 'Maximum_Score', 'be5bcde6b348da0fe01bbd404f04b97b31c651cd996bae223d01b9af904c2ef4:13')"/>                
                     </div>
                     <div class="col-sm-4">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].WEIGHT}}">{{vm.vari[0].WEIGHT }}</label>
                         <input type="text" validate-number ng-model="vm.critRecord.weight" ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WEIGHT, 'Weight_Score', 'be5bcde6b348da0fe01bbd404f04b97b31c651cd996bae223d01b9af904c2ef4:14')"/>                
+                        ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].WEIGHT, 'Weight_Score', 'be5bcde6b348da0fe01bbd404f04b97b31c651cd996bae223d01b9af904c2ef4:14')"/>                
                     </div>
                 </div>       
             </div>

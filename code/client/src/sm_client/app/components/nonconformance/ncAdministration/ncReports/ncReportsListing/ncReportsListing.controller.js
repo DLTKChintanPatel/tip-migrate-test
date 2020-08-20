@@ -1,4 +1,4 @@
-// LINT_TAG FE2473288629A9664389D415ADE85635BABE00FC289B2D0F35F7856E221102D
+// LINT_TAG 157322C667248E7BF9E346A048D65C52B94A4C283DEB38AE1AFA96C7536D6C9F
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -29,6 +29,8 @@ class ncReportsListingController extends ncReportsController {
         this.record = {};
         this.setupReport('init');
         this.activate();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
     }
 
     activate() {

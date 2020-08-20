@@ -1,4 +1,4 @@
-// LINT_TAG 3FAEFDD769C89EAD6C16B07D7D9218103A2F3B6F80FAA5C82EC1128CF6200C6C
+// LINT_TAG 8C5D023E794D25357EA0347B2188B4A976444C72D89F93BF0A3A12A7131B0BC3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -30,7 +30,7 @@ class OperationFindFormController extends ComponentController {
     }
 
     initialize() {
-        $('#OperationFind').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#OperationFind').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#OperationFind').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#OperationFind').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -87,11 +87,11 @@ class OperationFindFormController extends ComponentController {
 
         if (lookupParams.appliesTo && lookupParams.appliesTo.length > 0) {
             this.fixedAppliesTo = true;
-            this.findForm.appliesToIp = lookupParams.appliesTo.indexOf("APPLIES_TO_IP") != -1 ? true : false;
-            this.findForm.appliesToRouting = lookupParams.appliesTo.indexOf("APPLIES_TO_ROUTING") != -1 ? true : false;
-            this.findForm.appliesToTc = lookupParams.appliesTo.indexOf("APPLIES_TO_TC") != -1 ? true : false;
-            this.findForm.appliesToNc = lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1 ? true : false;
-            this.findForm.appliesToMfgPlan = lookupParams.appliesTo.indexOf("APPLIES_TO_MFG_PLAN") != -1 ? true : false;
+            this.findForm.appliesToIp = lookupParams.appliesTo.indexOf("APPLIES_TO_IP") != -1 ? true : undefined;
+            this.findForm.appliesToRouting = lookupParams.appliesTo.indexOf("APPLIES_TO_ROUTING") != -1 ? true : undefined;
+            this.findForm.appliesToTc = lookupParams.appliesTo.indexOf("APPLIES_TO_TC") != -1 ? true : undefined;
+            this.findForm.appliesToNc = lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1 ? true : undefined;
+            this.findForm.appliesToMfgPlan = lookupParams.appliesTo.indexOf("APPLIES_TO_MFG_PLAN") != -1 ? true : undefined;
         } else if (!lookupParams.unsetAll) {
             this.fixedAppliesTo = undefined;
             this.findForm.appliesToIp = false;

@@ -17,8 +17,11 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="mdWorkOrder">{{vm.vari[0].WORK_ORDER}}</label>
-                <input class="form-control   input-sm" ng-model="vm.dataObject.mdWorkOrder" capitalize="true"
+                <input class="form-control   input-sm" list="workOrderMRUList" ng-model="vm.dataObject.mdWorkOrder" capitalize="true"
                 ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'f3a17d0600358169347870314b5cfdf5ee2a91344d27e344375040b0d245050a:1')" >
+                <datalist id="workOrderMRUList">
+                    <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                </datalist>
                 <span ng-click="vm.queryWorkOrder('mdWorkOrder')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                     class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>

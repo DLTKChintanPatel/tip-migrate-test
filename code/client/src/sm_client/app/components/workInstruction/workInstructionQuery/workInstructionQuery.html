@@ -190,7 +190,10 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdWorkOrder" >{{vm.vari[0].WORK_ORDER}}</label>
-                        <input class="form-control   input-sm uppercase" ng-model="vm.domain.dataObject.mdWorkOrder" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '651f3e00e2e7f6e2de54431f2894dcb4bcc99bf50480827fb93f4f0f5d79d3ad:23')">
+                        <input class="form-control   input-sm uppercase" list="workOrderMRUList" ng-model="vm.domain.dataObject.mdWorkOrder" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '651f3e00e2e7f6e2de54431f2894dcb4bcc99bf50480827fb93f4f0f5d79d3ad:23')">
+                        <datalist id="workOrderMRUList">
+                            <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                        </datalist>
                         <span ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -213,7 +216,10 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdPartNumber" >{{vm.vari[0].PART_NUMBER}}</label>
-                        <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdPartNumber" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '651f3e00e2e7f6e2de54431f2894dcb4bcc99bf50480827fb93f4f0f5d79d3ad:26')">
+                        <input class="form-control   input-sm" list="partNumberMRUList" ng-model="vm.domain.dataObject.mdPartNumber" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '651f3e00e2e7f6e2de54431f2894dcb4bcc99bf50480827fb93f4f0f5d79d3ad:26')">
+                        <datalist id="partNumberMRUList">
+                            <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        </datalist>
                         <span ng-click="vm.insertPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>

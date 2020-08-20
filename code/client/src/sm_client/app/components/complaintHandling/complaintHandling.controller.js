@@ -1,4 +1,4 @@
-// LINT_TAG 412465569678B93DC7D64B8A6E946E3C8A2E1CE48FBB43117189EACC0AF7CE7
+// LINT_TAG 4F93842DC623ECD351AC4DA0D5968E6EAB2B9C60E79E8AF1F3D8E0FE35C44696
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -82,6 +82,7 @@ class ComplaintHandlingController extends ComponentController {
         this.domain.isChUpdating = false;
         this.domain.isChCreating = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
+        this.domain.userHasViewAccessForChType = this.getUserHasViewAccessForChType(this);
 
         this.setReassignButton();
 
@@ -542,14 +543,16 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     setProcessParamsWithDefaults() {
-        if (this.domain.rowCount == 1) {
+        if (this.domain.rowCount < 1) {
+            this.processParams.reportOption = "listOfAllCh";
+        } else if (this.domain.rowCount == 1) {
             this.processParams.reportOption = "selectedCh";
         } else if (this.domain.rowCount > 1) {
             this.processParams.reportOption = "allSelected";
         }
+        this.processParams.reportType = null;
         this.processParams.headerImage = true;
         this.processParams.printAttach = false;
-        this.processParams.showSql = false;
         this.processParams.businessUnit = this.userData.businessUnit;
     }
 
@@ -581,25 +584,34 @@ class ComplaintHandlingController extends ComponentController {
             case "allSelected":
                 for (let i = 0; i < this.domain.selectedRows.length; i++) {
                     let rec = this.domain.selectedRows[i];
-                    this.processParams.chList.push(rec.chsn);
+                    let idx = this.processParams.chList.findIndex( item => {
+                        return item == rec.chsn;
+                    });
+                    if (idx < 0) {
+                        this.processParams.chList.push(rec.chsn);
+                    }
                 }
                 this.getProcessReport();
                 break;
             case "allInQuery":
                 for (let i = 0; i < this.domain.chResults.length; i++) {
                     let rec = this.domain.chResults[i];
-                    this.processParams.chList.push(rec.chsn);
-
-                    let key = this.typeGetProcessKey(rec.chType);
-                    let list = this.domain.keyMap.get(key);
-                    if (list.indexOf(this.processParams.reportType) < 0) {
-                        failSet.add(rec.chType);
+                    let idx = this.processParams.chList.findIndex( item => {
+                        return item == rec.chsn;
+                    });
+                    if (idx < 0) {
+                        this.processParams.chList.push(rec.chsn);
+                        let key = this.typeGetProcessKey(rec.chType);
+                        let list = this.domain.keyMap.get(key);
+                        if (list.indexOf(this.processParams.reportType) < 0) {
+                            failSet.add(rec.chType);
+                        }
                     }
                 }
                 if (failSet.size) {
-                    let seta = failset.keys();
-                    let warningMessage = this.getVariMessage(CH_TYPE_LIMITS_WHICH_CH_REPORT_TYPES);
-                    warningMessage = warningMessage.replace("%1%", seta.join());
+                    let seta = Array.from(failSet);
+                    let warningMessage = this.vari[0].CH_TYPE_LIMITS_WHICH_CH_REPORT_TYPES;
+                    warningMessage = warningMessage.replace("%1%", seta.join(", "));
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.getProcessReport();
@@ -2933,6 +2945,10 @@ class ComplaintHandlingController extends ComponentController {
                 }
             }
         });
+    }
+
+    getUserHasViewAccessForChType(thisScope) {
+        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.CHfrmChType506) && thisScope.userData.menuAccessMap.CHfrmChType506.accessType == 'V');
     }
 }
 

@@ -59,7 +59,11 @@
                         ng-change="vm.dataChanged();vm.clearWorkOrderFields();" class="form-control" type="text"
                         ng-model="vm.record.workOrder"  maxlength="50"
                         ng-blur="vm.findWoOnBlur()"
-                        style="width:80%" name="woInput" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '227df8e61830381138b10fbbe7cd89152e898b4ae0f5cf1d92bcbe20016ecefe:1')"><span
+                        style="width:80%" list="workOrderMRUList" name="woInput" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '227df8e61830381138b10fbbe7cd89152e898b4ae0f5cf1d92bcbe20016ecefe:1')">
+                        <datalist id="workOrderMRUList" ng-disabled="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged || vm.partNumberOnly">
+                            <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                        </datalist>
+                        <span
                 ng-hide="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged"
                 ng-click="vm.openWorkOrderFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"

@@ -106,8 +106,11 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                                            <input type="text" class="form-control" ng-model="vm.record.partNumber" name="none" autocomplete="off"
+                                            <input type="text" class="form-control" id="partNumberInput" list="partNumberMRUList" ng-model="vm.record.partNumber" name="none" autocomplete="off"
                                             ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '1f9d21e9214d0dd85423b0751ca8ceb9b5e0c1d9079816e65f6e31218c45f963:11')">
+											<datalist id="partNumberMRUList">
+                                                <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                            </datalist>
                                             <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         </div>
                                     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG F0F4305D99CF2CD96BC25B63A80714C34545D22C44E58980E053BF14CD75C9F1
+// LINT_TAG 732DBE00F10697F660ECC3CC20FFF7238FEC919CB1E26119F97E216227D8134F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -31,7 +31,7 @@ class TcmTransactionOutController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
         $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
@@ -340,7 +340,7 @@ class TcmTransactionOutController extends ComponentController {
         return this.tcmSetup && this.tcmSetup.locateCodeValidate === 'V';
     }
 
-    getLocationCodesList (){
+    getLocationCodesList () {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
@@ -352,22 +352,22 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     findLocationCodeOnBlur() {
-        if(this.currentRecord && this.currentRecord.locationCode) {
-            if(this.tcmSetup && this.tcmSetup.locateCodeValidate === 'O'){
+        if (this.currentRecord && this.currentRecord.locationCode) {
+            if (this.tcmSetup && this.tcmSetup.locateCodeValidate === 'O') {
                 return;
             }
 
             let locationCodeExists = false;
             if (this.locationCodesList && this.locationCodesList.length > 0) {
                 let filteredLocationCode = this.locationCodesList.filter(value => value.locateCode == this.currentRecord.locationCode)[0];
-                if (filteredLocationCode && filteredLocationCode.locateCode){
+                if (filteredLocationCode && filteredLocationCode.locateCode) {
                     locationCodeExists = true;
                 }
             }
-            
+
             if (!locationCodeExists) {
                 this.showWarningMessage('INVALID_LOCATION_CODE');
-                this.currentRecord.locationCode="";
+                this.currentRecord.locationCode = "";
             }
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG DEF8A22CE2EAE6C878AE18693B9F4365A2B43AAE160D319EF73FBC8441D9A36B
+// LINT_TAG 1C910A180DE8D2035ACE6B554E9C91D135EC484F183CA016F61818DBF30A8F55
 'use strict';
 import $log from 'hlog';
 
@@ -518,6 +518,12 @@ class ncListService {
                 "dataField": 'productSubgroup',
                 "dataType":  'string',
                 "caption":   lang.PRODUCT_SUB_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'owner',
+                "dataType":  'string',
+                "caption":   lang.OWNER
             }
         ];
         return columns;

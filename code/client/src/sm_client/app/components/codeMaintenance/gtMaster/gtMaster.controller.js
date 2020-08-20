@@ -1,6 +1,7 @@
-// LINT_TAG C4E1E2CE6217EFD8B0978EC9A2B89BB8C8B05CB4A4BFB537D126705B08D639AA
+// LINT_TAG 46A68CD6876A86A70C288741D1AEC584C905A99732C01D07284D15BFBB52649D
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
@@ -18,6 +19,7 @@ class GTMasterController extends CodeMaintenanceController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.notificationService = notificationService;
         this.domain.enablePrintLable = false;
+        this.gtTypeDomain = gttypedomain;
 
         if (this.$state.current.name.includes("gtmasteridentification")) {
             this.domain.enablePrintLable = true;
@@ -36,9 +38,12 @@ class GTMasterController extends CodeMaintenanceController {
         }
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
         this.domain.userHasViewAccess = this.getUserHasViewAccess(this);
+        this.domain.userHasViewAccessGtType = this.gtTypeDomain && this.gtTypeDomain.accessType && this.gtTypeDomain.accessType == "V";
         let self = this;
 
         this.getAssetStatusList();
+
+        this.watchGtData();
 
         // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
         //     this.domain.userData = angular.copy(this.userData);
@@ -62,6 +67,21 @@ class GTMasterController extends CodeMaintenanceController {
         });
     }
 
+    watchGtData() {
+        this.segmentScope.$watch(() => {
+            return this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom;
+        }, (newValue, oldValue) => {
+            if (newValue != oldValue) {
+                this.domain.initialize();
+                this.domain.addCol.gtTypeStockroom.gtType = this.userData.gtData.gtype;
+                this.domain.addCol.gtTypeStockroom.stockroom = this.userData.gtData.stockRoom;
+                this.segmentScope.$on('SEND_QB_PREP', () => {
+                    this.segmentScope.$broadcast("PREP_QUERYBUILDER", this.domain.queryArg);
+                });
+            }
+        });
+    }
+
     getUserHasEditAccess ( thisScope ) {
         return ( !thisScope.objectIsEmpty( thisScope.userData.menuAccessMap.GTfrmGtMaintBase231 ) && thisScope.userData.menuAccessMap.GTfrmGtMaintBase231.accessType == 'E' );
     }
@@ -73,6 +93,27 @@ class GTMasterController extends CodeMaintenanceController {
     triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
+
+    // formatDates (data) {
+    //     for (let item of data) {
+    //         item.dateModified = self.dateToFrmtDate(item.dateModified);
+    //         item.lastActivityDate = self.dateToFrmtDate(item.lastActivityDate);
+    //         item.lastCalDate = self.dateToFrmtDate(item.lastCalDate);
+    //         item.calDueDate = self.dateToFrmtDate(item.calDueDate);
+    //         item.purchaseDate  = self.dateToFrmtDate(item.purchaseDate);
+    //         item.contractAuthDate = self.dateToFrmtDate(item.contractAuthDate);
+    //         item.contractPostDate = self.dateToFrmtDate(item.contractPostDate);
+    //         item.invDate = self.dateToFrmtDate(item.invDate);
+    //         item.invRefDocDate = self.dateToFrmtDate(item.invRefDocDate);
+    //         item.invPostDate = self.dateToFrmtDate(item.invPostDate);
+    //         item.dateService = self.dateToFrmtDate(item.dateService);
+    //         item.dueDate = self.dateToFrmtDate(item.dueDate);
+    //         item.freqChangeDate = self.dateToFrmtDate(item.freqChangeDate);
+    //         item.recalcCalDue = self.dateToFrmtDate(item.recalcCalDue);
+    //         item.recalcCalStatusDate = self.dateToFrmtDate(item.recalcCalStatusDate);
+    //         item.pmDueDate = self.dateToFrmtDate(item.pmDueDate);
+    //     }
+    // }
 
     // saveData(record) {
 
@@ -280,6 +321,76 @@ class GTMasterController extends CodeMaintenanceController {
         }
     }
 
+    getWarnMessageKeyForCheckedOut(warnDeletingCheckedOut, gtStatusCode) {
+        let messageKey = '';
+        if (warnDeletingCheckedOut === 'M') {
+            switch (gtStatusCode) {
+                case 'OC':
+                    messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_CUSTOMER';
+                    break;
+                case 'OE':
+                    messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_BY_EMPLOYEE';
+                    break;
+                case 'OS':
+                    messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_SUPPLIER';
+                    break;
+                case 'TO':
+                    messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT';
+                    break;
+                default:
+                    break;
+            }
+        } else {
+            switch (gtStatusCode) {
+                case 'OC':
+                    messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_CUSTOMER';
+                    break;
+                case 'OE':
+                    messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_BY_EMPLOYEE';
+                    break;
+                case 'OS':
+                    messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_SUPPLIER';
+                    break;
+                case 'TO':
+                    messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT';
+                    break;
+                default:
+                    break;
+            }
+        }
+        return messageKey;
+    }
+
+    isStatusCheckedOut(gtStatusCode) {
+        return [ 'OC', 'OE', 'OS', 'TO' ].includes(gtStatusCode);
+    }
+
+    showWarningBeforDeleting() {
+        let warnDeletingCheckedOut = lodash.get(this.userData, 'gtData.gtTypeObj.warnDeletingCheckedOut');
+        let gtStatusCode = lodash.get(this.domain, 'currentSelectedRecord.gtStatusCode');
+        let outStatus = this.isStatusCheckedOut(gtStatusCode);
+
+        if (warnDeletingCheckedOut === 'M' && outStatus) {
+            let messageKey = this.getWarnMessageKeyForCheckedOut(warnDeletingCheckedOut, gtStatusCode);
+            let message = this.getVariMessage(messageKey);
+            message = message.replace('%1%', this.domain.currentSelectedRecord.toolNum);
+            this.messageDialogBoxService
+                .show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(res => {
+                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.deleteSegment();
+                    }
+                });
+        } else if (warnDeletingCheckedOut === 'P' && outStatus) {
+            let messageKey = this.getWarnMessageKeyForCheckedOut(warnDeletingCheckedOut, gtStatusCode);
+            let message = this.getVariMessage(messageKey);
+            message = message.replace('%1%', this.domain.currentSelectedRecord.toolNum);
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.deleteSegment();
+        }
+    }
+
     deleteSegment() {
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -453,7 +564,7 @@ class GTMasterController extends CodeMaintenanceController {
                         errorMsg = this.vari[0].RCVR_WO_PN_ERROR;
                         this.focusId = 'workOrder';
                     } else {
-                        let item = this.lookUpUIElementById[key];
+                        let item = this.lookUpUIElementById ? this.lookUpUIElementById[key] : null;
                         if (item) {
                             item.drawRedBorder = true;
                             str = this.vari[0].ENTER_VALID_VARIABLE;
@@ -538,7 +649,7 @@ class GTMasterController extends CodeMaintenanceController {
             let displayId = key;
             let lookUpElement = this.lookUpUIElementById[key];
             if (lookUpElement) {
-                displayId = this.vari[0][lookUpElement.displayId];
+                displayId = this.vari[0][lookUpElement.displayLabelID];
             } else if ( this.vari[0][this.domain.lookUpField[displayId]]) {
                 displayId = this.vari[0][this.domain.lookUpField[displayId]];
             }
@@ -597,25 +708,7 @@ class GTMasterController extends CodeMaintenanceController {
         if (this.domain.newRecord || this.domain.recordEdited || cleanup) {
             let gtMasterParams = {};
             gtMasterParams = angular.copy(this.domain.gtMaster);
-            gtMasterParams.lastActivityDate = this.dateToFrmtDate(gtMasterParams.lastActivityDate);
-            gtMasterParams.lastCalDate = this.dateToFrmtDate(gtMasterParams.lastCalDate);
-            gtMasterParams.calDueDate = this.dateToFrmtDate(gtMasterParams.calDueDate);
-            gtMasterParams.statusCodeDate = this.dateToFrmtDate(gtMasterParams.statusCodeDate);
-            gtMasterParams.delinqNoticeDate = this.dateToFrmtDate(gtMasterParams.delinqNoticeDate);
-            gtMasterParams.purchaseDate = this.dateToFrmtDate(gtMasterParams.purchaseDate);
-            gtMasterParams.freqChangeDate = this.dateToFrmtDate(gtMasterParams.freqChangeDate);
-            gtMasterParams.escCalibDate = this.dateToFrmtDate(gtMasterParams.escCalibDate);
-            gtMasterParams.escTransDate = this.dateToFrmtDate(gtMasterParams.escTransDate);
-            gtMasterParams.contractAuthDate = this.dateToFrmtDate(gtMasterParams.contractAuthDate);
-            gtMasterParams.contractPostDate = this.dateToFrmtDate(gtMasterParams.contractPostDate);
-            gtMasterParams.dueDate = this.dateToFrmtDate(gtMasterParams.dueDate);
-            gtMasterParams.invDate = this.frmtDateDetailedToDate(gtMasterParams.invDate, true);
-            gtMasterParams.invRefDocDate = this.dateToFrmtDate(gtMasterParams.invRefDocDate, true);
-            gtMasterParams.invPostDate = this.frmtDateDetailedToDate(gtMasterParams.invPostDate, true);
-            gtMasterParams.dateService = this.dateToFrmtDate(gtMasterParams.dateService);
-            gtMasterParams.dateService = this.dateToFrmtDate(gtMasterParams.dateService);
-            gtMasterParams.recalcCalStatusDate = this.dateToFrmtDate(gtMasterParams.recalcCalStatusDate);
-            gtMasterParams.dateConfirmed = this.dateToFrmtDate(gtMasterParams.dateConfirmed);
+            this.changeDateFormatForSaving(gtMasterParams);
             gtMasterParams.userAcceptedAllWarnings = this.userAcceptedAllWarnings;
             gtMasterParams.isNew = this.domain.newRecord;
             if (!cleanup || !gMasterParams.newRecord) {
@@ -875,6 +968,8 @@ class GTMasterController extends CodeMaintenanceController {
             let newGtMasterRecord = angular.copy(this.domain.currentSelectedRecord);
             newGtMasterRecord.toolNum = this.domain.copyWizardNewRecordAssetNumber.toUpperCase();
             newGtMasterRecord.isNew = true;
+            newGtMasterRecord.calStatus = "N";
+            this.changeDateFormatForSaving(newGtMasterRecord);
             this.domain.copyWizardNewRecordList.push(newGtMasterRecord);
             let warningMessage = this.vari[0].ASSET_HAS_BEEN_ADDED_IN_QUEUE_TO_BE_COPIED;
             warningMessage = warningMessage.replace("%1%", this.domain.copyWizardNewRecordAssetNumber.toUpperCase());
@@ -1462,6 +1557,29 @@ class GTMasterController extends CodeMaintenanceController {
             "moduleCode":   moduleCode
         };
         return this.dataService.recordLockStatusWithValue(params);
+    }
+
+    changeDateFormatForSaving(newGtMasterRecord) {
+        newGtMasterRecord.lastActivityDate = this.dateToFrmtDate(newGtMasterRecord.lastActivityDate);
+        newGtMasterRecord.lastCalDate = this.dateToFrmtDate(newGtMasterRecord.lastCalDate);
+        newGtMasterRecord.calDueDate = this.dateToFrmtDate(newGtMasterRecord.calDueDate);
+        newGtMasterRecord.statusCodeDate = this.dateToFrmtDate(newGtMasterRecord.statusCodeDate);
+        newGtMasterRecord.delinqNoticeDate = this.dateToFrmtDate(newGtMasterRecord.delinqNoticeDate);
+        newGtMasterRecord.purchaseDate = this.dateToFrmtDate(newGtMasterRecord.purchaseDate);
+        newGtMasterRecord.freqChangeDate = this.dateToFrmtDate(newGtMasterRecord.freqChangeDate);
+        newGtMasterRecord.escCalibDate = this.dateToFrmtDate(newGtMasterRecord.escCalibDate);
+        newGtMasterRecord.escTransDate = this.dateToFrmtDate(newGtMasterRecord.escTransDate);
+        newGtMasterRecord.contractAuthDate = this.dateToFrmtDate(newGtMasterRecord.contractAuthDate);
+        newGtMasterRecord.contractPostDate = this.dateToFrmtDate(newGtMasterRecord.contractPostDate);
+        newGtMasterRecord.dueDate = this.dateToFrmtDate(newGtMasterRecord.dueDate);
+        newGtMasterRecord.invDate = this.frmtDateDetailedToDate(newGtMasterRecord.invDate, true);
+        newGtMasterRecord.invRefDocDate = this.dateToFrmtDate(newGtMasterRecord.invRefDocDate, true);
+        newGtMasterRecord.invPostDate = this.frmtDateDetailedToDate(newGtMasterRecord.invPostDate, true);
+        newGtMasterRecord.dateService = this.dateToFrmtDate(newGtMasterRecord.dateService);
+        newGtMasterRecord.dateService = this.dateToFrmtDate(newGtMasterRecord.dateService);
+        newGtMasterRecord.recalcCalStatusDate = this.dateToFrmtDate(newGtMasterRecord.recalcCalStatusDate);
+        newGtMasterRecord.dateConfirmed = this.dateToFrmtDate(newGtMasterRecord.dateConfirmed);
+        newGtMasterRecord.dateModified = this.dateToFrmtDate(newGtMasterRecord.dateModified);
     }
 }
 

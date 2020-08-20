@@ -2,8 +2,7 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtMaster.useAsTstStation" ng-disabled="vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly "
-            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].USE_AS_A_TEST_STATION, 'Use_as_Test_Station', '6bf39b2b82cbb3de1846c83c1b04dcd4fae872054ab90a09ecf3a8c3a31056d1:0')" >
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtMaster.useAsTstStation" ng-disabled="vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly || vm.gtMasterTestStationListGridData.length > 0" ng-change="vm.testStationToggled()" ng-focus="vm.helpModalListener(vm.vari[0].USE_AS_A_TEST_STATION, 'Use_as_Test_Station', '6bf39b2b82cbb3de1846c83c1b04dcd4fae872054ab90a09ecf3a8c3a31056d1:0')" >
             <label>{{vm.vari[0].USE_AS_A_TEST_STATION}}</label>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
@@ -15,9 +14,9 @@
             <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly || vm.relationDataEdited == true || !vm.useAsTestStation" ng-hide="vm.domain.currentSelectedRecord.status == 'I'"
+            <button class="btn" title="New" ng-disabled="vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly || vm.relationDataEdited == true || !vm.useAsTestStation" ng-hide="vm.domain.currentSelectedRecord.status == 'I'"
                 ng-click="vm.addTestStation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.disableDeleteButton()"
+            <button class="btn" title="Delete" ng-disabled="vm.disableDeleteBtn()"
                 ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.deleteTestStationData()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="!vm.domain.saveDataDisable || vm.domain.viewOnly || vm.relationDataEdited == false || vm.disSaveCancleBtn()" 
                 ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.saveTestStation()"><i class="glyphicon glyphicon-ok noMargin"></i></button>

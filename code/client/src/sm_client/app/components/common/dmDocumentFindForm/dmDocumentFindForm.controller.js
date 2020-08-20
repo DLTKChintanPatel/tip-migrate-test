@@ -1,4 +1,4 @@
-// LINT_TAG DBA0138B511355B503E43EF06C26855836FE26EC09D184D40D2F8707562D2434
+// LINT_TAG AB79355377A756D598CB82FF8FDD9032D5B2D204EC49EEEFD8185BE92CEB900E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,8 +38,9 @@ class DmDocumentFindFormController extends ComponentController {
         this.showDmDocumentFindForm = false;
         this.findDmDocumentQuery = true;
         this.findDmDocumentQueryResult = false;
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         dmTemp = this;
-        $('#dmDocumentFindFormModal').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#dmDocumentFindFormModal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#dmDocumentFindFormModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#dmDocumentFindFormModal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

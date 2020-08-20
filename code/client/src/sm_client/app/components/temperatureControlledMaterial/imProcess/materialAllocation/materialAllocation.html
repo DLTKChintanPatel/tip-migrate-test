@@ -18,7 +18,10 @@
                 <input type="text" id="workOrderMetarialAllocation" ng-model="vm.submitData.workOrder" ng-disabled="vm.domain.isScreenReadOnly"
                     class="form-control"
                     capitalize = "true"
-                    ng-keydown="vm.keypressOnWorkOrder($event)" name="workOrderMetarialAllocation" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '3ce21fa41b679df99085da27c25495ddbc36ec9d6bf223b122a4e707e68c8f5b:0')"/>
+                    ng-keydown="vm.keypressOnWorkOrder($event)" list="workOrderMRUList"  name="workOrderMetarialAllocation" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '3ce21fa41b679df99085da27c25495ddbc36ec9d6bf223b122a4e707e68c8f5b:0')"/>
+                    <datalist id="workOrderMRUList" ng-disabled="vm.domain.isScreenReadOnly">
+                        <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                    </datalist>  
                 <span
                     ng-hide="vm.domain.isScreenReadOnly"
                     ng-click="vm.openWorkOrderFindForm()"

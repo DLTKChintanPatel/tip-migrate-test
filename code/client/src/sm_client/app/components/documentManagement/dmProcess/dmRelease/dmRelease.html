@@ -107,7 +107,7 @@
                     </div>
                     <div class="col-md-4">
                         <label>
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.isStatusViewOnly || vm.domain.dmTypeInDM.lockReleaseSecdOnly === 'T' || vm.domain.selectedListRow.dmStatus === 'VD'"
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.isStatusViewOnly || (vm.domain.dmData.dmType.lockReleaseSecdOnly === 'T' && vm.domain.dmData.dmRecord.alwReleaseSecdOnly === 'T') || vm.domain.selectedListRow.dmStatus === 'VD'"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmData.dmRecord.alwReleaseSecdOnly"
                                 ng-change="vm.dataUpdated()"
                                 ng-focus="vm.helpModalListener(vm.vari[0].RELEASE_THE_SECONDARY_INSTEAD, 'RELEASE_THE_SECONDARY_INSTEAD', 'f56260a30bedeb480afc66e2ee9afd7d6c4016cb4baa99bd3f4b391b2985cd6a:11')" />

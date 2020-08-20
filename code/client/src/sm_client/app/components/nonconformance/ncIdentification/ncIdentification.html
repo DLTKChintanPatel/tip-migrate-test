@@ -523,8 +523,11 @@
                                 <label ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input type="text" class="form-control input-width" ng-model="vm.ncPn" readonly name="none" autocomplete="off"
+                                <input type="text" id="partNumberInput" list="partNumberMRUList"  class="form-control input-width" ng-model="vm.ncPn" readonly name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'b1d70f0ced315a1ec5474c94a7db1a231817afab65aa0d60bb42ce0f257b147a:13')" >
+                                <datalist id="partNumberMRUList">
+                                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                </datalist>
                             </div>
                         </div>
                         <div class="row">
@@ -1105,4 +1108,4 @@
 
 <tipsteporderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.stepOrder"></tipsteporderfindform>
 
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.workSupervisor"></tiploginidfindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.workSupervisor || vm.findFormLoaded.owner"></tiploginidfindform>

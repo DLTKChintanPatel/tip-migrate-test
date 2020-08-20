@@ -461,7 +461,10 @@
                         <form class="form-inline">
                                 <div class="form-group">
                                     <label >{{vm.vari[0].WORK_ORDER}}</label>
-                                    <input type="text" class="form-control" ng-model="vm.ctWoNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '865f4729eaa4b84455301973e34c2ec0f5b53bcb4ece4500e7ac6242c4921bee:8')"/>
+                                    <input type="text" class="form-control"  list="workOrderMRUList" ng-model="vm.ctWoNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '865f4729eaa4b84455301973e34c2ec0f5b53bcb4ece4500e7ac6242c4921bee:8')"/>
+                                    <datalist id="workOrderMRUList">
+                                        <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                                    </datalist>
                                 </div>
                                 <div class="form-group" style="margin-top:5px;">
                                     <label >{{vm.vari[0].STEP_ORDER}}  </label>
@@ -2455,7 +2458,7 @@
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="groupManagementListingTab" role="presentation" class="tablinks active" onclick="openTab(event, 'groupListing')">
-                        <a id="gmListing" ng-attr-title="{{vm.vari[0].GROUP_LISTING}}" class="inner_tab wrap-lablel " aria-controls="" ng-click="vm.goToBatchListingTab()">
+                        <a id="gmListing" ng-attr-title="{{vm.vari[0].GROUP_LISTING}}" class="inner_tab wrap-lablel " aria-controls="" ng-click="vm.goToGroupListingTab()">
                             <span>{{vm.vari[0].GROUP_LISTING}}</span>
                         </a>
                     </li>
@@ -2526,17 +2529,6 @@
                                     <button class="btn btn-md btn-sm btn-primary" ng-hide="!vm.workOrderSerializable" ng-disabled = "vm.disableSelectSerialButton(vm.domain.selectedGroupManagementWoTabListingRow)" ng-click="vm.selectSerialClicked(vm.domain.selectedGroupManagementWoTabListingRow)"> {{ vm.vari[0].SELECT_SERIAL_NUMBERS }}</button>
                                 </div>
                                 <div class="col-md-3">
-                                    <div class = "row">
-                                        <div class="col-sm-11" style="margin-left: 0;margin-right: -18px">
-                                            <label class="ng-binding wrap-lablel"> <strong>{{vm.vari[0].VIEW_SERIAL_NUMBER}} </strong> </label>
-                                            <input type="text" ng-model="vm.viewSerialValue" ng-disabled="!vm.workOrderSerializable || vm.domain.sfeViewOnly"
-                                                class="form-control"
-                                                capitalize = "true">
-                                        </div>
-                                        <div class="col-sm-1" style="margin-left: -10px; margin-top: 20px">
-                                            <button class="btn btn-md btn-default " ng-disabled="!vm.workOrderSerializable || vm.domain.sfeViewOnly"  ng-attr-title="{{vm.vari[0].REFRESH_SCREEN}}" ng-click="vm.viewSerialNumber()"> <span class="fa fa-refresh"></span></button>
-                                        </div>
-                                    </div>
                                 </div>
                                 <div class="col-md-6">
                                     <div style='display:inline-block; margin-right:15px; margin-bottom:3px' class="btn; pull-right">
@@ -2564,17 +2556,17 @@
                             <div style="display:inline-block; margin-bottom:2px">
                                 <div class="row">
                                     <!--TODO: need to update ng-properties according to prev implementation-->
-                                    <div class="col-md-5" style="margin-top: 20px">
+                                    <div class="col-md-3" style="margin-top: 20px">
                                         <button class="btn" title="New" ng-click="vm.createBatchClicked(vm.domain.selectedGroupManagementWoTabListingRow)" ng-disabled="vm.isBatchRecordEdited || (vm.domain.selectedGroupManagementWoTabListingRow && vm.domain.selectedGroupManagementWoTabListingRow.batchNumber)"
                                         ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                                        <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInitCustomElementDataFrmGroupMangement()"    ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                                        <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelChangesFromGroupManagement()" ng-disabled="vm.disableSaveDataCollection()"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                                     </div>
-                                    <div class="col-md-2">
+                                    <div class="col-md-3">
                                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WO_QUANTITY}}" >{{vm.vari[0].WO_QUANTITY}}</label>
                                         <input type="text" id="woQty" class="form-control" ng-model="vm.domain.selectedGroupManagementWoTabListingRow.workOrderQty" readonly ng-focus="vm.helpModalListener(vm.vari[0].WO_QUANTITY, 'Work_Order_Qty', '865f4729eaa4b84455301973e34c2ec0f5b53bcb4ece4500e7ac6242c4921bee:45')"/>
                                     </div>
-                                    <div class="col-md-2">
+                                    <div class="col-md-3">
                                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORKING_QUANTITY}}">{{vm.vari[0].WORKING_QUANTITY}}</label>
                                         <input type="number" id="workingQty" class="form-control" ng-model="vm.currentSelectedBatch.quantity" ng-disabled="vm.disableBatchWorkingQuantity(vm.domain.selectedGroupManagementWoTabListingRow)" ng-change="vm.batchRecordChanged()" />
                                     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG DDF1EF8030FFC28758B358C56618541DE5B4AB836255B37F6DE55BE3F0BE4B5D
+// LINT_TAG D081A79F0F0702E9C58221FB784EE912C0FEF0638159ACD8513B660222BFF15B
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -25,6 +25,8 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
         this.domain.auditTrailDisable = true;
         this.domain.isCreatingNewSpecificInstruction = false;
         this.vari = this.dataService.returnLanguage();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
 
         $scope.$on( 'tip:logout', () => {

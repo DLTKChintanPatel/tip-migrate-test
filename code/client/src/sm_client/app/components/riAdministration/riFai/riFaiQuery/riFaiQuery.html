@@ -19,8 +19,11 @@
                         <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-5 has-feedback">
-                        <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off"
+                        <input type="text" maxlength="50" list="partNumberMRUList" class="form-control uppercase" ng-model="vm.domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'f3a491196a22191f24cf77ffd2c19707996532f539f91363659cdabcba763a30:0')" >
+                        <datalist id="partNumberMRUList">
+                            <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        </datalist>
                         <span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>

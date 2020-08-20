@@ -1,5 +1,5 @@
 
-// LINT_TAG 6C447F8DBB534480085371368DCC63EC6DDB24F5D189D711D062CE451817005C
+// LINT_TAG DF005B06E81B7C26F3143BDE5A2083869F27F44FCEFA75DB7D7119E13B5CEB6B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -85,7 +85,10 @@ class AssetNumberFindFormController {
     }
 
     initialize() {
-        $('#assetNumberQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        this.clearObject.stockRoomList = this.clearObject.stockRoomList || this.userData.gtData.stockRoomList;
+        this.clearObject.gtype = this.clearObject.gtype;
+        this.clearObject.stockRoom = this.clearObject.stockRoom;
+        $('#assetNumberQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#assetNumberQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetNumberQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -146,6 +149,15 @@ class AssetNumberFindFormController {
     }
 
     findAssetNumberCodes() {
+        if (this.clearObject.stockRoomList.findIndex(item => item.gtype == this.findForm.gtype && item.stockRoom == this.findForm.stockRoom) == -1) {
+            this.messageDialogBoxService.show(this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.findForm.gtype = this.clearObject.gtype;
+                this.findForm.stockRoom = this.clearObject.stockRoom;
+                $('#findFormGtype').focus();
+            });
+            return;
+        }
+
         this.assetNumberListGridData = [];
         this.findForm.isForTransfer = this.isForTransfer;
         let params = {
@@ -158,7 +170,7 @@ class AssetNumberFindFormController {
             this.showWarningMessage('YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING');
             return;
         }
-        params.calStandard = params.calStandard == true ? 'T' : (params.calStandard == 'F' ? 'F' : null);
+        params.calStandard = params.calStandard == true ? 'T' : ((params.calStandard == 'F' || params.calStandard == false) ? 'F' : null);
         this.saveMRUItems();
         params.businessUnit = this.userData.businessUnit;
         this.dataService.findAssetNumberList(params).then(data => {
@@ -263,6 +275,7 @@ class AssetNumberFindFormController {
             {
                 "alignment": 'left',
                 "dataField": 'toolNum',
+                "minWidth":  '150',
                 "caption":   lang.ASSET_NUMBER
             },
             {
@@ -568,6 +581,7 @@ export function openAssetNumberFindForm(pageScope, selectionModeMultiple, gtData
     if (gtData) {
         clearObject.gtype = gtData.gtype;
         clearObject.stockRoom = gtData.stockRoom;
+        clearObject.stockRoomList = gtData.stockRoomList;
         clearObject.calStandard = gtData.calStandard ? true : false;
         childScope.gtDataReadOnly = gtData.readOnly;
         childScope.isForTransfer = gtData.isForTransfer ? true : false;

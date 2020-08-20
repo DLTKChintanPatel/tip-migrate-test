@@ -1,4 +1,4 @@
-// LINT_TAG 17F39FDD9D0CC89DEF0E6835F6574F80021F726883F53CCD0F38C361D2B62C4B
+// LINT_TAG 7455D60BA6DE8F8307F80E56FA17831E15FB139A2905F24FA17024C5E57E22AD
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -44,7 +44,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
         this.domain.outByEmployeeInfo.dateTakenForUI = this.domain.transactionDate;
         this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
         this.loadTreeList();
-
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
 
         $scope.$on('DATE_OF_EXPECTED_RETURN', () => {
@@ -157,12 +157,23 @@ class OutByEmployeeController extends CheckOutTransactionController {
     selectWorkOrderFind(rowData) {
         angular.element('#WorkOrderFind').modal('hide');
         this.domain.outByEmployeeInfo.workOrder = rowData.workOrder;
+        this.domain.outByEmployeeInfo.project = rowData.project;
+        this.domain.outByEmployeeInfo.contract = rowData.contract;
         // this.recordIsEdited();
     }
 
     openProgramFindFormModal() {
         angular.element( '#programQuery' ).modal( 'show' );
-        openProgramFindForm( this );
+        let lookupParams = undefined;
+        if (this.domain.gtSetup
+            && this.domain.gtSetup.useProjectToProgram == "T"
+            && this.domain.outByEmployeeInfo.project) {
+            lookupParams = {
+                "useProjectToProgram": "T",
+                "project":             this.domain.outByEmployeeInfo.project,
+            };
+        }
+        openProgramFindForm( this, lookupParams);
     }
 
     programFindFormGridClickOK ( selectedRow ) {
@@ -440,6 +451,23 @@ class OutByEmployeeController extends CheckOutTransactionController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    setProjectAndContractFromWorkOrder() {
+        if (this.isNullOrEmpty(this.domain.outByEmployeeInfo.workOrder)) {
+            return;
+        }
+
+        let params = {
+            "workOrder":    this.domain.outByEmployeeInfo.workOrder,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.gtOutByEmployeeService.getWorkOrder(params).then(data => {
+            if (data.workOrder) {
+                this.domain.outByEmployeeInfo.project = data.workOrder.project;
+                this.domain.outByEmployeeInfo.contract = data.workOrder.contract;
+            }
+        });
     }
 }
 

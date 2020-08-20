@@ -1,4 +1,4 @@
-// LINT_TAG C070B4A6A9AC22FE2C398F3770D2E2CFD2D2B74E7EA9F229A6CE40FE6179E6C2
+// LINT_TAG 7D7D7A2DBBD815DAF809B36E8C87F3439D334FE5E5AA7D3663D3871DC57DEB8
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -636,7 +636,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
     loadInspectionData () {
         if (this.selectedCriteria) {
             this.zoom = 1;
-            this.resultRemarksAttachSettings.attachmentGrp = this.selectedCriteria.resultAttachmentGrp;
+            this.resultRemarksAttachSettings.attachmentGrp = this.selectedCriteria.attachmentGrpTemplate;
             this.instructionAttachSettings.attachmentGrp = this.selectedCriteria.instAttachmentGrp;
             if ( this.selectedCriteria.attachment != null ) {
                 this.inspectionImage = this.selectedCriteria.attachment;
@@ -1314,7 +1314,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
             this.dataService.saveUpdateGtProcess( insert ).then( data =>{
                 data = data.data;
                 if ( data.message ) {
-                    this.domain.ipInspectMessage = data.message;
+                    this.warningMessage = data.message;
                     angular.element( "#gToolCriteriatWarn" ).modal( "show" );
                 } else {
                     this.domain.setToolCriteria(data.toolCriteria);
@@ -1502,13 +1502,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     openAssetNumberFindFormModal() {
         angular.element('#assetNumberQuery').modal('show');
-        let gtData = {
-            "gtype":       this.userData.gtData.gtype,
-            "stockRoom":   this.userData.gtData.stockRoom,
-            "calStandard": true,
-            "readOnly":    false
-        };
-        openAssetNumberFindForm(this, false, gtData, null);
+        openAssetNumberFindForm(this, false);
     }
 
     assetNumberFindFormGridClickOK(dataList, multiSelect) {

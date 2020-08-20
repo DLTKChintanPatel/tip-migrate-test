@@ -1,4 +1,4 @@
-// LINT_TAG F4E65596CBD03987589F26994520BA505CF70BD4BE585ECCA7D8866096159226
+// LINT_TAG 3EF9634134BDC2F2A3468323E559D6937AAB870139342235E1AA5397E9A21C2C
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../../grid/grid.controller';
 
 class TmPersonnelMasterListController extends TmPersonnelMasterController {
-    constructor ( tmPersonnelMasterListService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super( 'tmPersonnelMasterList', dataService, tmpersonnelmasterdomain, tmPersonnelMasterListService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( tmPersonnelMasterListService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
+        super( 'tmPersonnelMasterList', dataService, tmpersonnelmasterdomain, tmPersonnelMasterListService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

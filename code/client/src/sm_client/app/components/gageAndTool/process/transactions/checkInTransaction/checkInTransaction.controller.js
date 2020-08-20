@@ -1,4 +1,4 @@
-// LINT_TAG 39097FF9DC0FB6FC8B6B511ABE5967B0F4493B5A40816926215B4DCA9E77DAD6
+// LINT_TAG 43D1A9BABB233E0763AA6C962EBE7A30FE97118B700659771F178BF5AEBE3E79
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -165,12 +165,10 @@ class CheckInTransactionController extends ComponentController {
                 this.showWarningMessage(data.message);
             } else {
                 this.domain.currentUserData = data.loginIdList[0];
-                if (this.name != 'checkInTransaction' && this.name != 'ByEmployee') {
-                    this.domain.header = {
-                        ...this.domain.currentUserData
-                    };
-                    this.domain.requestingEmployee = angular.copy(this.domain.currentUserData);
-                }
+                this.domain.header = {
+                    ...this.domain.currentUserData
+                };
+                this.domain.requestingEmployee = angular.copy(this.domain.currentUserData);
             }
         });
     }
@@ -190,6 +188,9 @@ class CheckInTransactionController extends ComponentController {
                 this.promptForPassword();
             }
         } else {
+            if (this.domain.gtSetup.employeeValidateTrans != 'T') {
+                return;
+            }
             let params = {
                 "loginId":      this.domain.header.loginId,
                 "businessUnit": this.userData.businessUnit
@@ -868,7 +869,8 @@ class CheckInTransactionController extends ComponentController {
                 });
             }
         } else {
-            this.domain.header.toolNum = dataList[0].toolNum;
+            this.domain.transactionTreeData = dataList ? dataList : [];
+            this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
         }
         angular.element('#assetNumberQuery').modal('hide');
     }

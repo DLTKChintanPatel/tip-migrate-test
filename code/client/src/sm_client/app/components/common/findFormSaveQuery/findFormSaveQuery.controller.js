@@ -1,4 +1,4 @@
-// LINT_TAG 88475781CBECB57BA8709D40F0C676CC0A77BBC68C80F9311C78883BE60F290
+// LINT_TAG 2B65E1774C46380D0D2DF03D8332F327A8BC9942348F004A58B7D5E6B162EA67
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -33,7 +33,8 @@ class FindFormSaveQueryController extends ComponentController {
             };
             this.securityGroups.push(element);
         }
-        this.dataService.getGridLayoutConfigList(this.getUser(), this.findformname, "findFormSaveQuery").then(data => {
+        this.dataService.getGridLayoutConfigList(this.getUser() ? this.getUser() : this.dataService.getUser(),
+            this.findformname, "findFormSaveQuery").then(data => {
             if (data) {
                 //Create a configuration list to display in dropdown list
                 for (var i = 0; i < data.length; i++) {
@@ -102,7 +103,8 @@ class FindFormSaveQueryController extends ComponentController {
             return;
         }
         //Save the settings in database
-        this.dataService.updateGridLayoutCofig(this.getUser(), this.findformname, this.currentSelectedQuery.gUserSettingPk, this.configName, lData, this.isPublic, securityGroups, "findFormSaveQuery").then(result => {
+        this.dataService.updateGridLayoutCofig(this.getUser() ? this.getUser() : this.dataService.getUser(), this.findformname,
+            this.currentSelectedQuery.gUserSettingPk, this.configName, lData, this.isPublic, securityGroups, "findFormSaveQuery").then(result => {
             if (!result.data.message && result.data.success) {
                 let newConfig = {
                     "configName":      this.configName,

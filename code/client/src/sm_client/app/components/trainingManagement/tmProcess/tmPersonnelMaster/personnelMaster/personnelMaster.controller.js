@@ -1,4 +1,4 @@
-// LINT_TAG 498CDBEF01F7321CA2B999A22647AEC2A6EB8E91C24E8C9ED76F3EF12F700D25
+// LINT_TAG A0C56762AB9C9BE0513F58688949B3CA46390DF00F0008ABAEEBFE59A6208BE3
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -10,8 +10,8 @@ import { openPersonnelClassFindForm } from '../../../../common/personnelClassFin
 import { showInfoDrilldown } from '../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class PersonnelMasterController extends TmPersonnelMasterController {
-    constructor ( personnelMasterService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super( 'personnelMaster', dataService, tmpersonnelmasterdomain, personnelMasterService, $state, $stateParams, $q, $scope, $compile, $timeout );
+    constructor ( personnelMasterService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
+        super( 'personnelMaster', dataService, tmpersonnelmasterdomain, personnelMasterService, $state, $stateParams, $q, $scope, $compile, $timeout, $location, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -20,22 +20,22 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.domain = tmpersonnelmasterdomain;
         this.warningMessOkClickAction = null;
-        this.record = {};
+        //this.domain.currentRecord = {};
         this.findFormLoaded = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.record = angular.copy(this.domain.currentSelectedRecord);
+            this.domain.currentRecord = angular.copy(this.domain.currentSelectedRecord);
             this.personnelMasterListData = angular.copy(this.domain.currentSelectedRecord.tmpersonnelJobDTO);
-            this.convertDate(this.record);
+            this.convertDate(this.domain.currentRecord);
             // $("#commentsText").attr("contenteditable", !this.isScreenReadOnly());
         }
 
-        if (this.domain.recordEdited) {
-            this.record = {
-            };
-        }
+        // if (this.domain.recordEdited) {
+        //     this.domain.currentRecord = {
+        //     };
+        // }
 
         if (this.domain.newRecord) {
-            this.record = {
+            this.domain.currentRecord = {
                 "businessUnit":   this.userData.businessUnit,
                 "RStatus":        "A",
                 "validDl":        "F",
@@ -46,13 +46,13 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
-            self.record = angular.copy(self.domain.currentSelectedRecord);
-            self.convertDate(self.record);
+            self.domain.currentRecord = angular.copy(self.domain.currentSelectedRecord);
+            self.convertDate(self.domain.currentRecord);
             // $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if ( self.record.personnelId && self.record.personnelId.length > 0) {
-                self.saveData(self.record);
+            if ( self.domain.currentRecord.personnelId && self.domain.currentRecord.personnelId.length > 0) {
+                self.saveData(self.domain.currentRecord);
             } else {
                 self.warningMessage = self.vari[0]['PLEASE_ENTER_A_VALID_PERSONNEL_ID'];
                 angular.element('#warningMessTmClass').modal('show');
@@ -62,13 +62,13 @@ class PersonnelMasterController extends TmPersonnelMasterController {
             self.warningMessage = self.vari[0][arg];
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
-            self.record = angular.copy(self.domain.currentSelectedRecord);
-            self.convertDate(self.record);
+            self.domain.currentRecord = angular.copy(self.domain.currentSelectedRecord);
+            self.convertDate(self.domain.currentRecord);
             this.scope.$apply();
         } );
         $scope.$on( 'CREATE_DATA', function ( ) {
-            self.record = [];
-            self.record = {
+            self.domain.currentRecord = [];
+            self.domain.currentRecord = {
                 "businessUnit":   self.userData.businessUnit,
                 "RStatus":        "A",
                 "validDl":        "F",
@@ -77,12 +77,12 @@ class PersonnelMasterController extends TmPersonnelMasterController {
             // $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
-            self.record = angular.copy(self.domain.currentSelectedRecord);
-            self.convertDate(self.record);
+            self.domain.currentRecord = angular.copy(self.domain.currentSelectedRecord);
+            self.convertDate(self.domain.currentRecord);
             this.scope.$apply();
         } );
-        $scope.$on( '$stateChangeStart', function ( event ) {
-            if ( self.domain.recordEdited ) {
+        $scope.$on( '$stateChangeStart', function ( event, toState ) {
+            if ( self.domain.recordEdited && !toState.name.includes("app.trainingmanagement.tmpersonnelmaster.tmbusinessunit")) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#warningMessTmClass').modal('show');
@@ -91,13 +91,13 @@ class PersonnelMasterController extends TmPersonnelMasterController {
     }
 
     convertDate(record) {
-        this.record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
-        this.record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
-        this.record.dateAssessed = this.frmtDateToDate(record.dateAssessed);
-        this.record.dateHired = this.frmtDateToDate(record.dateHired);
-        this.record.nextAssessmentDate = this.frmtDateToDate(record.nextAssessmentDate);
-        this.record.dateAssigned = this.frmtDateToDate(record.dateAssigned);
-        this.record.dateModified = this.dateToFrmtDateDetailedCorrectHours( record.dateModified );
+        this.domain.currentRecord.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
+        this.domain.currentRecord.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
+        this.domain.currentRecord.dateAssessed = this.frmtDateToDate(record.dateAssessed);
+        this.domain.currentRecord.dateHired = this.frmtDateToDate(record.dateHired);
+        this.domain.currentRecord.nextAssessmentDate = this.frmtDateToDate(record.nextAssessmentDate);
+        this.domain.currentRecord.dateAssigned = this.frmtDateToDate(record.dateAssigned);
+        this.domain.currentRecord.dateModified = this.dateToFrmtDateDetailedCorrectHours( record.dateModified );
     }
 
     valChanged () {
@@ -118,7 +118,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
     }
     loginIdFindFormGridClickOK(rowData) {
         angular.element('#loginIdQuery').modal('hide');
-        this.record.loginid = rowData[0].loginId;
+        this.domain.currentRecord.loginid = rowData[0].loginId;
         // this.loginIdModified();
         this.domain.loginIdModified = true;
         this.domain.recordIsEdited();
@@ -133,7 +133,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
 
     workCenterFindFormGridClickOK(workCenterRec) {
         if (workCenterRec) {
-            this.record.workCenter = workCenterRec.workCenter;
+            this.domain.currentRecord.workCenter = workCenterRec.workCenter;
             this.domain.recordIsEdited();
         }
     }
@@ -149,7 +149,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
     personnelTypeFindFormGridClickOK(selectedRows) {
         angular.element('#personnelTypeQueryModal').modal('hide');
         if (selectedRows && selectedRows[0]) {
-            this.record.personnelType = selectedRows[0].personnelType;
+            this.domain.currentRecord.personnelType = selectedRows[0].personnelType;
             this.domain.recordIsEdited();
         }
     }
@@ -165,7 +165,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
     personnelClassFindFormGridClickOK(selectedRows) {
         angular.element('#personnelClassQueryModal').modal('hide');
         if (selectedRows && selectedRows[0]) {
-            this.record.personnelClass = selectedRows[0].personnelClass;
+            this.domain.currentRecord.personnelClass = selectedRows[0].personnelClass;
             this.domain.recordIsEdited();
         }
     }

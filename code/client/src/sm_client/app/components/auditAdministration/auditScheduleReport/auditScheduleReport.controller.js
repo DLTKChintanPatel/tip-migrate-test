@@ -1,4 +1,4 @@
-// LINT_TAG 5E138DBE49772A6AB05FDAF8645043A3B1469704629F8710FA2077A812B2F90D
+// LINT_TAG AFE9A12A57F42E10A68D0EE1525F05804B2A1F9083DDACC6EF7E07AE9092EBA0
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -30,6 +30,7 @@ class auditScheduleReportController extends auditAdministrationController {
         this.record.dateCreatedFrom = fromDate;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.activate();
 
         $scope.$on( 'tip:logout', () => {

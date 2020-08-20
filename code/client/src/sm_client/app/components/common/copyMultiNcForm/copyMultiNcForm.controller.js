@@ -1,4 +1,4 @@
-// LINT_TAG 1CCD1AA2106538E34A69386AC73ADD157229D4EEB2E9AF3E34558D6D43B9B3F4
+// LINT_TAG F2446A9974C3DF3D16600C7DA8F931C47DCE2DE625588B60349A38CE3B73FE0F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -37,6 +37,8 @@ class CopyMultiNcFormController {
 
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.enums =  new Enums();
         this.copyMultiNcListGridContainer = 'copyMultiNcListGridContainer';
         this.copyMultiNcListLineGridContainer = 'copyMultiNcListLineGridContainer';
@@ -66,7 +68,7 @@ class CopyMultiNcFormController {
         cmnf = this;
         //this.buildHeight();
 
-        $('#copyMultiNcModal').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#copyMultiNcModal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#copyMultiNcModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#copyMultiNcModal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

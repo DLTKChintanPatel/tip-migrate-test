@@ -91,7 +91,7 @@
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()"
-                                ng-disabled="vm.domain.selectedListRow.allowDefectCode == 'F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critInstToNc"
+                                ng-disabled="vm.domain.selectedListRow.usingNcTrace == 'F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critInstToNc"
                                 ng-focus="vm.helpModalListener(vm.vari[0].TRANSFER_CRITERIA_INSPECTIONTION_TEXT_WHEN_GENERATING_A_NONCONFORMANCE, 'Transfer_Crit_Instr_When_Gen_NC', '7e1dcf3d23050cc28990b2d44afdb01782fa29516260790a149f049a457e3622:7')" />
                             </div>
                         </div>
@@ -101,7 +101,7 @@
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()"
-                                ng-disabled=" vm.domain.selectedListRow.allowDefectCode == 'F' || vm.domain.selectedListRow.critInstToNc == 'F' || !vm.domain.setScreenAccess()"
+                                ng-disabled=" vm.domain.selectedListRow.usingNcTrace == 'F' || vm.domain.selectedListRow.critInstToNc == 'F' || !vm.domain.setScreenAccess()"
                                 ng-model="vm.domain.selectedListRow.critInstHeaderToNc"
                                 ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_A_HEADER_WHEN_INSTRUCTIONS_FLOW_OVER, 'Include_a_Header', '7e1dcf3d23050cc28990b2d44afdb01782fa29516260790a149f049a457e3622:8')" />
                             </div>
@@ -112,7 +112,7 @@
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()"
-                                ng-disabled=" vm.domain.selectedListRow.allowDefectCode == 'F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critRmrkToNc"
+                                ng-disabled=" vm.domain.selectedListRow.usingNcTrace == 'F' || !vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.critRmrkToNc"
                                 ng-focus="vm.helpModalListener(vm.vari[0].TRANSFER_CRITERIA_REMARKS_TEXT_WHEN_GENERATING_A_NONCONFORMANCE, 'Transfer_Crit_Instr_When_Gen_NC', '7e1dcf3d23050cc28990b2d44afdb01782fa29516260790a149f049a457e3622:9')" />
                             </div>
                         </div>
@@ -122,7 +122,7 @@
                             </div>
                             <div class="col-md-1 col-sm-2 col-xs-2 ">
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()"
-                                ng-disabled="vm.domain.selectedListRow.allowDefectCode == 'F' || vm.domain.selectedListRow.critRmrkToNc == 'F'  || !vm.domain.setScreenAccess()"
+                                ng-disabled="vm.domain.selectedListRow.usingNcTrace == 'F' || vm.domain.selectedListRow.critRmrkToNc == 'F'  || !vm.domain.setScreenAccess()"
                                 ng-model="vm.domain.selectedListRow.critRmrkHeaderToNc"
                                 ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_A_HEADER_WHEN_CRITERIA_REMARKS_FLOW_OVER, 'Include_a_Header', '7e1dcf3d23050cc28990b2d44afdb01782fa29516260790a149f049a457e3622:10')" />
                             </div>

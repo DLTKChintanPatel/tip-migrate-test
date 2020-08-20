@@ -1,4 +1,4 @@
-// LINT_TAG 8B8CAE9BF33AE1B7C5D025C7183BD4A6D0354D9A260502F307EFA6BA6925472D
+// LINT_TAG BD656F847B20F63F4E43AFC16AB7BE67834CC761992C5F62447B8CCDC4BBE8E0
 'use strict';
 import $log from 'hlog';
 
@@ -31,6 +31,7 @@ class CaTypeDomain {
                 'sendTaskEmailAssigned':   'T',
                 'sendTaskEmailApproved':   'F',
                 'sendTaskEmailPrior':      'F',
+                'ownerValidate':           'O',
             }
         };
         this.caTypeGridOriginalData = [];
@@ -219,6 +220,9 @@ class CaTypeDomain {
         // item.forceCostOfQuality = item.forceCostOfQuality == 'T' ? true : false;
         item.promptDateExtendedComment = item.promptDateExtendedComment == 'T' ? true : false;
         item.requireDateExtendedComment = item.requireDateExtendedComment == 'T' ? true : false;
+
+        //Ext dynamic field needs to be manually assigned
+        item.ownerValidate = item.caTypeExt.ownerValidate;
     }
 
     convertDataForServer(item) {
@@ -321,6 +325,9 @@ class CaTypeDomain {
         // item.forceCostOfQuality = item.forceCostOfQuality == true ? 'T' : 'F';
         item.promptDateExtendedComment = item.promptDateExtendedComment == true ? 'T' : 'F';
         item.requireDateExtendedComment = (item.promptDateExtendedComment == 'T' && item.requireDateExtendedComment == true) ? 'T' : 'F';
+
+        //Ext dynamic field needs to be manually assigned
+        item.caTypeExt.ownerValidate = item.ownerValidate;
     }
 
     dumpToLog () {

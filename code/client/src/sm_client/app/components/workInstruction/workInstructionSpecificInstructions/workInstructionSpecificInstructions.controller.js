@@ -1,4 +1,4 @@
-// LINT_TAG 790CC4E25880E3ECE529A6EC5C2BFD2EC7965242F6B89382E60D6DFC7DDD51A6
+// LINT_TAG 615127A86BBF1EB33395F1AB76CDD7AEE82C7440DEE64D70F36F08D6A1D0AEAB
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -25,7 +25,8 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         if (this.displaySpecInstDetail == null) {
             this.displaySpecInstDetail = false;
         }
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.initializeStateVariables();
     }
 

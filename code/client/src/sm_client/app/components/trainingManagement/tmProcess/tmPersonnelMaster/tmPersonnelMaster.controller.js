@@ -1,4 +1,4 @@
-// LINT_TAG ABD77C3F3871A2397DFF28D790A0D74BA6F0FDE027ED191E259377C8AB8E7DB7
+// LINT_TAG B5C1E46438ED46E363D8EDFE047F14FA4A05C3A99D1BE71B962ED3FAFBDD7BD9
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -8,7 +8,7 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 
 class TmPersonnelMasterController extends ComponentController {
-    constructor ( name, dataService, tmpersonnelmasterdomain, tmpersonnelmasterservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService ) {
+    constructor ( name, dataService, tmpersonnelmasterdomain, tmpersonnelmasterservice, $state, $stateParams, $q, $scope, $compile, $timeout, $location, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope, $compile );
         this.domain = tmpersonnelmasterdomain;
         if (!this.domain.startMs) {
@@ -27,7 +27,9 @@ class TmPersonnelMasterController extends ComponentController {
         this.commentSectionShow = true;
         this.tmPmModalHeaderLable = "";
         this.messageDialogBoxService = messageDialogBoxService;
-
+        if (!this.domain.tmSetup) {
+            this.getSetupParams();
+        }
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -72,7 +74,7 @@ class TmPersonnelMasterController extends ComponentController {
     }
 
     saveData(record) {
-        if (record) {
+        if (record && this.validateFields(record)) {
             let recordToSave = angular.copy(record);
 
             this.convertDateBack(recordToSave);
@@ -82,12 +84,14 @@ class TmPersonnelMasterController extends ComponentController {
                 "tmPersonnelDTO": recordToSave,
                 "businessUnit":   this.userData.businessUnit
             };
+            params.userAcceptedWarnings = this.userAcceptedAllWarnings ? true : false;
             this.saveOrUpdatePersonnelMaster( params )
                 .then( data => {
                     $log.info( 'saveOrUpdatePersonnelMaster: ', data );
                     if ( data.message ) {
-                        this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                        angular.element("#warningMessTmPersonnelMaster").modal("show");
+                        this.handleValidationErrors(data.message, record);
+                        // this.parentScope.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        // angular.element("#warningMessTmPersonnelMaster").modal("show");
                     } else {
                     //DDD 2/15/19: this creating and updating code does not work, when it is fixed the code for prompting user to skill relation update will be working
                         if (this.domain.loginIdModified && !this.domain.newRecord) {
@@ -109,9 +113,125 @@ class TmPersonnelMasterController extends ComponentController {
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('RECORD_CHANGED');
                         this.domain.loginIdModified = false;
+                        this.userAcceptedAllWarnings = false;
                     }
                 } );
         }
+    }
+
+    handleValidationErrors(message, record) {
+        if (message.indexOf("exception") >= 0 || !this.IsJsonString(message)) {
+            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            let savedDataWarningMsgs = [];
+            this.userAcceptedAllWarnings = false;
+
+            let errors = JSON.parse(message);
+            let validData = true;
+            let str = "";
+            let errorMsg = "";
+            for (let i = 0; i < errors.length; i++) {
+                if (errors[i].validationType == 'V' || errors[i].validationType == 'N') {
+                    validData = false;
+                    let element = this.getElementByBindValueForValidationOnly(errors[i].fieldName);
+
+                    // element.drawRedBorder = true;
+                    str = this.vari[0].ENTER_VALID_VARIABLE;
+                    errorMsg += str.replace("%1%", element) + '\n';
+                    // if (this.focusId == "") {
+                    //     this.focusId = errors[i].fieldName;
+                    // }
+                } else {
+                    savedDataWarningMsgs.push( errors[i].fieldName );
+                }
+            }
+
+            if (!validData) {
+                // If there are Errors, user cannot continue.
+                savedDataWarningMsgs = [];
+                this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                // If there are Warnings, user must accept them to continue
+                if (savedDataWarningMsgs && savedDataWarningMsgs.length) {
+                    this.showNextWarningMessage(savedDataWarningMsgs, record);
+                }
+            }
+        }
+    }
+
+    getElementByBindValueForValidationOnly(bindValue) {
+        if (bindValue == "personnelType") {
+            return this.vari[0].PERSONNEL_TYPE;
+        }
+        if (bindValue == "personnelClass") {
+            return this.vari[0].PERSONNEL_CLASS;
+        }
+        if (bindValue == "workCenter") {
+            return this.vari[0].WORK_CENTER;
+        }
+        if (bindValue == "locationCode") {
+            return this.vari[0].LOCATION_CODE;
+        }
+        if (bindValue == "supervisor") {
+            return this.vari[0].SUPERVISOR_PERSONNEL_ID;
+        }
+        if (bindValue == "workShift") {
+            return this.vari[0].WORK_SHIFT;
+        }
+        if (bindValue == "departmentNumber") {
+            return this.vari[0].DEPARTMENT_NUMBER;
+        }
+        return {};
+    }
+
+    showNextWarningMessage(savedDataWarningMsgs, record) {
+        if (savedDataWarningMsgs.length) {
+            let fieldName = savedDataWarningMsgs.pop();
+            let errorMsg = this.vari[0].YES_NO_VARIABLE;
+            errorMsg = errorMsg.replace("%1%", this.getElementByBindValueForValidationOnly(fieldName));
+            this.messageDialogBoxService.show(this.getVariMessage(errorMsg), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.showNextWarningMessage(savedDataWarningMsgs, record);
+                    }
+                });
+        } else {
+            this.userAcceptedAllWarnings = true;
+            this.saveData(record);
+        }
+    }
+
+    validateFields(record) {
+        let isValid = true;
+        this.warningMessage = "";
+        if (!record.personnelId) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_PERSONNEL_ID;
+        } else if (!record.firstname ) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_FIRST_NAME;
+        } else if (!record.lastname) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_LAST_NAME;
+        } else if ((this.domain.tmSetup && this.domain.tmSetup.personnelTypeValidate == 'V' ) && !record.personnelType) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_PERSONNEL_TYPE;
+        } else if ((this.domain.tmSetup && this.domain.tmSetup.personnelClassValidate == 'V' ) && !record.personnelClass) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_SKILL_PERSONNEL_CLASS;
+        } else if ((this.domain.tmSetup && this.domain.tmSetup.workCenterValidate == 'V' ) && !record.workCenter) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_WORK_CENTER;
+        } else if ((this.domain.tmSetup && this.domain.tmSetup.deptValidate == 'V' ) && !record.deptNum) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_DEPARTMENT_NUMBER;
+        } else if ((this.domain.tmSetup && this.domain.tmSetup.supervisorValidate == 'V' ) && !record.supervisor) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_SUPERVISOR;
+        } else if ((this.domain.tmSetup && this.domain.tmSetup.workShiftValidate == 'V' ) && !record.workShift) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_WORK_SHIFT;
+        } else if ((this.domain.tmSetup && this.domain.tmSetup.locationValidate == 'V' ) && !record.locationCode) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_LOCATION_CODE;
+        }
+
+        if (this.warningMessage) {
+            isValid = false;
+            //angular.element( "#warningMessTmPersonnelMaster" ).modal( "show" );
+            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
+        return isValid;
     }
 
     cancelData() {
@@ -645,6 +765,21 @@ class TmPersonnelMasterController extends ComponentController {
 
     tmPmAuditOkClicked() {
         this.showTmPmAuditModal = false;
+    }
+
+    getSetupParams() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getTmParameters(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element("#tmSkillLevelParentWarningModal").modal("show");
+            } else {
+                this.domain.tmSetup = data.data.setup;
+            }
+        });
     }
 }
 

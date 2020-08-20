@@ -1,4 +1,4 @@
-// LINT_TAG 48C2942451733348B4020A4411FB438B19AD78355635608714A2A811DDF5BFAD
+// LINT_TAG 4F3CF49F5BBB927AF87CF05F912C12328A6B93739DFA9F278B554821A1192151
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -414,6 +414,10 @@ class QueryBuilderController extends ComponentController {
                 }
                 $log.info("qfDetails: ", this.qfDetails);
 
+                this.setup.fields = this.setup.fields.filter(item => {
+                    return this.userData.businessUnitObj.allowSearchComments == 'T' || (item.displayKey != 'CA_MEMO' && item.displayKey != 'NC_MEMO');
+                });
+
                 for ( let item of this.setup.fields ) {
                     if ( "SUPPLIER_NUMBER" == item.displayKey || "SUPPLIER" == item.displayKey ) {
                         this.supplierField = item.id;
@@ -429,6 +433,10 @@ class QueryBuilderController extends ComponentController {
                     };
                     this.columns.push(newc);
                 }
+
+                this.setup.quickFields = this.setup.quickFields.filter(item => {
+                    return this.userData.businessUnitObj.allowSearchComments == 'T' || (item.displayKey != 'CA_MEMO' && item.display != 'NC_MEMO');
+                });
 
                 this.firstQuick = null;
                 for ( let item of this.setup.quickFields ) {
@@ -1216,7 +1224,7 @@ class QueryBuilderController extends ComponentController {
     captureConditions() {
         $log.info("captureConditions");
         this.idx = 0;
-        
+
         let tc = null;
 
         let row = this.rows[0];

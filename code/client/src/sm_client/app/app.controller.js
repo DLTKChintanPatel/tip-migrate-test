@@ -1,4 +1,4 @@
-// LINT_TAG 8AB247A60C493B626E0AB9EB3BAFE386ECFF11A3844881AE7645823D6B33769A
+// LINT_TAG BA4E8EA0324795CFE96F2DAD2D59B820A598830CFBD64C210AF3575383925DF0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3776,7 +3776,7 @@ class AppController extends ComponentController {
                                     || this.userCanEditPageForGt('GTfrmCheckOutSupplier233')
                                     || this.userCanEditPageForGt('GTfrmTransferOutEmp233'), //this.userCanViewPageForGt('GTfrmTransferOutEmp233'),
                                 "name":       lang.TRANSACTION_OUT,
-                                "url":        "app.gtcheckouttransaction", // app.gageandtool.gtprocess app.gageandtool.gtprocess
+                                "url":        "app.gtcheckouttransaction.outbyemployee", // app.gageandtool.gtprocess app.gageandtool.gtprocess
                                 "parentName": "app.gtcheckouttransaction",
                                 // "accessType": this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 ? this.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType : "N"
                             },
@@ -3786,7 +3786,7 @@ class AppController extends ComponentController {
                                     || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
                                     || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
                                 "name":       lang.TRANSACTION_IN,
-                                "url":        "app.gtcheckintransaction",
+                                "url":        "app.gtcheckintransaction.transferinbyemployee",
                                 "parentName": "app.gtcheckintransaction",
                             }
                         ]
@@ -5264,6 +5264,7 @@ class AppController extends ComponentController {
         this.selectedStockRoom = gtStockRoom;
         this.gtStockRoomList = gtStockRoomList;
         this.userData.gtData = this.userData.gtData ? this.userData.gtData : {};
+        this.userData.gtData.stockRoomList = this.gtStockRoomList;
         if (this.gtStockRoomList && this.gtStockRoomList.length > 0 && this.loadGtAllAccessItem) {
             this.loadGtAllAccessItem = false;
             this.loadAllGtAccessTypeOnceToCheckAccess();

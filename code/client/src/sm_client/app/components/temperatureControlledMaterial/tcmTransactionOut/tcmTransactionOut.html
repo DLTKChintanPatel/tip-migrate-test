@@ -118,7 +118,10 @@
                         class="form-control"
                         capitalize="true"
                         ng-keyup="vm.keydown($event, 'workOrder')"
-                        ng-disabled="vm.screenReadOnly" name="tcm-workorder" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'f2899fda2544c51039203982691a6e5ccd25ceabae31682362dcf9a332b75cc6:2')">
+                        ng-disabled="vm.screenReadOnly" list="workOrderMRUList" name="tcm-workorder" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'f2899fda2544c51039203982691a6e5ccd25ceabae31682362dcf9a332b75cc6:2')">
+                        <datalist id="workOrderMRUList" ng-disabled="vm.screenReadOnly">
+                            <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                        </datalist>   
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openWorkOrderFindForm()" class="btn btn-default"
                             style="line-height: inherit" ng-disabled="vm.screenReadOnly">

@@ -196,10 +196,13 @@
                         <div class="row has-feedback">
                             <div class="col-sm-12">
                                 <label>{{vm.vari[0].PART_NUMBER}}</label>
-                                <input type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.partNumber"
+                                <input type="text" list="partNumberMRUList" maxlength="{{vm.element.maxlength}}" ng-model="vm.previewCriteriaFields.partNumber"
                                     class="form-control"  name="none" autocomplete="off"
                                     ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '84ddb28c115b2a54556bc989560c2d486e0a401852fe2c4393cfb33d33671749:10')" />
-                                    <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    <datalist id="partNumberMRUList">
+                                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                    </datalist>
+                                    <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>

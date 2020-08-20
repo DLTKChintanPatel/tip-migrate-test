@@ -29,7 +29,7 @@
                 <div class="col-md-8">
                     <div class="col-sm-6 has-feedback">
                         <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                        <input ng-change="vm.valueChanged()" class="form-control" type="date"
+                        <input ng-change="vm.valueChanged()" class="form-control" type="datetime-local"
                             id="calDueDatebyEmployee" ng-model="vm.currentSelectedRecord.calDueDate"
                             ng-disabled="true"
                             ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '474865da115abf81af9c0dfdadb8215cfafbe41aac67b10ce01a99371f6a4cb7:0')" />
@@ -125,7 +125,7 @@
                             <label>{{vm.vari[0].DATE_OF_SHIPPER_DOCUMENT}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="date" id="dateOfShipperDocument" class="form-control" ng-model="vm.domain.outToCustomerInfo.dateOfShipperDocumentForUI" ng-change=""
+                            <input type="datetime-local" id="dateOfShipperDocument" class="form-control" ng-model="vm.domain.outToCustomerInfo.dateOfShipperDocumentForUI" ng-change=""
                             ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_SHIPPER_DOCUMENT, 'Date_of_Shipper_Document', '474865da115abf81af9c0dfdadb8215cfafbe41aac67b10ce01a99371f6a4cb7:7')" >
                         </div>
                     </div>
@@ -141,7 +141,7 @@
                             <label>{{vm.vari[0].DATE_SENT}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="date" id="dateSent" class="form-control" ng-model="vm.domain.outToCustomerInfo.dateSentForUI" ng-change=""
+                            <input type="datetime-local" id="dateSent" class="form-control" ng-model="vm.domain.outToCustomerInfo.dateSentForUI" ng-change=""
                             ng-focus="vm.helpModalListener(vm.vari[0].DATE_SENT, 'Date_Sent', '474865da115abf81af9c0dfdadb8215cfafbe41aac67b10ce01a99371f6a4cb7:9')" >
                         </div>
                     </div>
@@ -150,7 +150,7 @@
                             <label>{{vm.vari[0].SHIPPER_AUTH_DATE}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="date" id="shipperAuthDate" class="form-control" ng-model="vm.domain.outToCustomerInfo.shipperAuthDateForUI" ng-change=""
+                            <input type="datetime-local" id="shipperAuthDate" class="form-control" ng-model="vm.domain.outToCustomerInfo.shipperAuthDateForUI" ng-change=""
                             ng-focus="vm.helpModalListener(vm.vari[0].SHIPPER_AUTH_DATE, 'SHIPPER_AUTH_DATE', '474865da115abf81af9c0dfdadb8215cfafbe41aac67b10ce01a99371f6a4cb7:10')" >
                         </div>
                     </div>

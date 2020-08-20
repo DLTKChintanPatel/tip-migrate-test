@@ -1,4 +1,4 @@
-// LINT_TAG 7AB735E3DFC6322949A23EEC522E6673E8993143992DD60357E10FF99B7990A2
+// LINT_TAG E8576AAE1A0E7C15AB5ED94F1CAD909E8C5234359356997C50521CD396F1EBA5
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -130,7 +130,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.domain.stateToReturn = this.domain.stateToReturn ? this.domain.stateToReturn : $state.previousState.name;
         this.uidLowerEnabled = false;
         this.uidUpperEnabled = false;
-
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         $scope.$on( 'tip:logout', () => {
             $log.info( "tcDetail tip:logout" );
             self.removeOrAddListeners( false );

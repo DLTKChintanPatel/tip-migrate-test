@@ -45,7 +45,7 @@
         <div class="col-md-4 col-sm-4">
             <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.critRev > 0) || vm.domain.headerDisable" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
             <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable" ng-click="vm.openCopyWizard()">{{vm.vari[0].COPY_WIZARD}}</button>
-            <button class="btn btn-md btn-default" ng-hide="vm.domain.riSetup.enableIpCriteriaImport === 'F' || vm.domain.riPwadmin.allowIpCriteriaImport === 'F'" ng-disabled="vm.domain.createNewDisable" ng-click="vm.importRiCriteria()">{{vm.vari[0].IMPORT_CRITERIA}}</button>
+            <button class="btn btn-md btn-default" ng-hide="vm.domain.riSetup.enableRiCriteriaImport === 'F' || vm.domain.riPwadmin.allowRiCriteriaImport === 'F'" ng-disabled="vm.domain.createNewDisable" ng-click="vm.importRiCriteria()">{{vm.vari[0].IMPORT_CRITERIA}}</button>
             <!-- <button class="btn btn-md btn-primary" ng-click="vm.reactiveOperationCode()" ng-disabled="!vm.domain.currentSelectedOperationRecord || vm.domain.currentSelectedOperationRecord.rstatus != 'I'">{{vm.vari[0].REACTIVATE}}</button> -->
         </div>
         <div class="col-md-4 col-sm-4">
@@ -65,8 +65,11 @@
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].PART_NUMBER}}</label>
-            <input id="partNumber" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"
+            <input id="partNumber" list="partNumberMRUList" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable"
             capitalize="true" name="partNumber" autocomplete="off" maxlength="50" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '53043b6a7567372d27a0a5499531a63b8ce66aac94fdae5d095d2a7ef1d67092:0')" >
+            <datalist id="partNumberMRUList" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
+                <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+            </datalist>
             <span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3">
@@ -248,8 +251,11 @@
                         </div>
                         <div class="col-sm-4">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off"
+                                <input type="text" list="partNumberMRUListCC" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '53043b6a7567372d27a0a5499531a63b8ce66aac94fdae5d095d2a7ef1d67092:9')"/>
+                                <datalist id="partNumberMRUListCC">
+                                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                </datalist>
                                 <span ng-click="vm.openCopyCriteriaPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -355,8 +361,11 @@
                         </div>
                         <div class="col-sm-4">
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber" capitalize="true"  name="none" autocomplete="off"
+                                <input type="text" list="partNumberMRUListNH" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber" capitalize="true"  name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '53043b6a7567372d27a0a5499531a63b8ce66aac94fdae5d095d2a7ef1d67092:16')" />
+                                <datalist id="partNumberMRUListNH">
+                                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                </datalist>
                                 <span ng-click="vm.openNewHeaderPartFind()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
