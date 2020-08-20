@@ -46,15 +46,15 @@ Begin
 		BEGIN
 			update ca_type_hist set ca_type_pk = @typepk where type = @catype and business_unit = @bunit and ca_type_pk is null;
 			
-			FETCH NEXT FROM nc_type_list INTO 
+			FETCH NEXT FROM ca_type_list INTO 
 			@typepk,
 			@catype,
 			@bunit;
 		END;
 
-	CLOSE ca_type_hist;
+	CLOSE ca_type_list;
 
-	DEALLOCATE ca_type_hist;
+	DEALLOCATE ca_type_list;
 
 	END;
 	
