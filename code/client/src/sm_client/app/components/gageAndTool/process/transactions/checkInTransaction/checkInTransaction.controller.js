@@ -1,4 +1,4 @@
-// LINT_TAG 3B9F33E590D898D131749F642EA271CD487149E92D7D6B1F0675B368C4CEA2B6
+// LINT_TAG 43D1A9BABB233E0763AA6C962EBE7A30FE97118B700659771F178BF5AEBE3E79
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -869,7 +869,8 @@ class CheckInTransactionController extends ComponentController {
                 });
             }
         } else {
-            this.domain.header.toolNum = dataList[0].toolNum;
+            this.domain.transactionTreeData = dataList ? dataList : [];
+            this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
         }
         angular.element('#assetNumberQuery').modal('hide');
     }

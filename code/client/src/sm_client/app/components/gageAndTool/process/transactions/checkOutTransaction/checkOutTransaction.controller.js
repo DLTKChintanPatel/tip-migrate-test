@@ -1,4 +1,4 @@
-// LINT_TAG 9E1C0BC28718254C50996E8894C3FB5EB10291484BA907BE932E8A0B32EFCA53
+// LINT_TAG 99C0CD56A1599960BE04E325E6EAE6974352AF39E3C0CAC333B02223E416D9F0
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -1035,7 +1035,6 @@ class CheckOutTransactionController extends ComponentController {
             //     });
             // }
         } else {
-            this.domain.header.toolNum = dataList[0].toolNum;
             this.domain.transactionTreeData = dataList ? dataList : [];
             this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
         }
