@@ -1,5 +1,5 @@
 
-// LINT_TAG 3A84EF875047458A0621112E968EA7C4ABA9D782FF3DC68F27B072C5AA25FF45
+// LINT_TAG DAE1D4B244CFF9E62EA12A027624BD99937A044C463585B5BD088853E5DC8EA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -170,7 +170,7 @@ class AssetNumberFindFormController {
             this.showWarningMessage('YOU_MUST_SELECT_RECORD_STATUS_BEFORE_CONTINUING');
             return;
         }
-        params.calStandard = params.calStandard == true ? 'T' : (params.calStandard == ('F' || false) ? 'F' : null);
+        params.calStandard = params.calStandard == true ? 'T' : ((params.calStandard == 'F' || params.calStandard == false) ? 'F' : null);
         this.saveMRUItems();
         params.businessUnit = this.userData.businessUnit;
         this.dataService.findAssetNumberList(params).then(data => {
