@@ -1,4 +1,4 @@
-// LINT_TAG A75DC8BD7B241EEB1221671DD4195CA3E54005EDFCC0724EF3248518F18120C1
+// LINT_TAG CA41634DCC78532452E8C27479837D6D3DA76C66F63A41361602ADF63A285D32
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
+import java.util.List;
 
 /**
  *
@@ -52,10 +53,9 @@ public class GtRepairRequestDTO extends BaseRequestDTO{
      private String ncNumber;
      private String ncStatus;
      private String stockRoom;
+     private List<String> warningAccepted;
+     private boolean continueWithoutValidation;
 
-    
-
-    
 
     public String getToolNum() {
         return toolNum;
@@ -264,5 +264,21 @@ public class GtRepairRequestDTO extends BaseRequestDTO{
 
     public void setStockRoom(String stockRoom) {
         this.stockRoom = stockRoom;
+    }
+
+    public List<String> getWarningAccepted() {
+        return warningAccepted;
+    }
+
+    public void setWarningAccepted(List<String> warningAccepted) {
+        this.warningAccepted = warningAccepted;
+    }
+
+    public boolean isContinueWithoutValidation() {
+        return continueWithoutValidation;
+    }
+
+    public void setContinueWithoutValidation(boolean continueWithoutValidation) {
+        this.continueWithoutValidation = continueWithoutValidation;
     }
 }

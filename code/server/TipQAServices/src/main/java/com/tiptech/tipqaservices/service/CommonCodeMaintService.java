@@ -1,4 +1,4 @@
-// LINT_TAG D14983C52C13FFD8EBA5FFC04203C5CA05D31EB5FA0AD709AF4D0C7B18FA213
+// LINT_TAG 317A0D2101C1B4BAB7CA50142FD466A28E56BE492F82E79B114DD7FA5C5E55A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -609,6 +609,8 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.collections.map.MultiKeyMap;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -911,6 +913,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private ValidationService validationService;
 
     @Autowired
     private WarehouseDAO warehouseDAO;
@@ -4147,6 +4152,26 @@ public class CommonCodeMaintService {
         return response;
     }
 
+    public boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
+        boolean fail = (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
+        return fail;
+    }
+
+    private Map<String, String> validateToolRepair(String gType, String businessUnit, List<String> businessUnitList, String workOrder, List<String> warningAccepted){
+        Map<String, String> fails = new HashMap();
+        ResultAndMessage resultPair;
+        ValidationType validation;
+        GtType gtTypeMain = gtTypeDAO.getGtType(gType, businessUnit, businessUnitList);
+        if (warningAccepted.contains("workOrder") == false){
+            validation = ValidationType.fromString(gtTypeMain.getWoValidate());
+            resultPair = validationService.validateWorkOrder(workOrder, businessUnit, validation);
+            if (addThisFailure(resultPair, validation, false)) {
+                fails.put("workOrder", validation.getText());
+            }
+        }
+        return fails;
+    }
+
     public GtRepairResponseDTO saveOrUpdateToolRepair(GtRepairRequestDTO req) throws Exception {
         GtRepairResponseDTO response = new GtRepairResponseDTO();
         GtRepair gtRepair = null;
@@ -4156,6 +4181,12 @@ public class CommonCodeMaintService {
             return response;
         }
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        Map<String, String> fails = validateToolRepair(req.getGtype(), req.getBusinessUnit(), businessUnits, req.getWorkOrder(), req.getWarningAccepted());
+        if(!fails.isEmpty() && req.isContinueWithoutValidation() == false){
+            response.setFailsList(fails);
+            return response;
+        }
+
         gtRepair = gtRepairDAO.getToolRepair(req.getRepairSn(), businessUnits);
         GtRepair newgtRepair = new GtRepair();
         if(gtRepair == null && !req.isIsNew()) {
