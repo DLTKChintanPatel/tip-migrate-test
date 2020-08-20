@@ -1,4 +1,4 @@
-// LINT_TAG 839F190E094D9E554B354EDAEE9A1FB936CAFA06A7B748EA02265A87CA76A1A5
+// LINT_TAG F3D1210EE0DAC437FCAFBEFCC27B6333622DFA62B03FDBEDAB416CC113F06145
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1502,13 +1502,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     openAssetNumberFindFormModal() {
         angular.element('#assetNumberQuery').modal('show');
-        let gtData = {
-            "gtype":       this.userData.gtData.gtype,
-            "stockRoom":   this.userData.gtData.stockRoom,
-            "calStandard": true,
-            "readOnly":    false
-        };
-        openAssetNumberFindForm(this, false, gtData, null);
+        openAssetNumberFindForm(this, false);
     }
 
     assetNumberFindFormGridClickOK(dataList, multiSelect) {

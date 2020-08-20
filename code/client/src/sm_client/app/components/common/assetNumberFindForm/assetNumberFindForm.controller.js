@@ -1,5 +1,5 @@
 
-// LINT_TAG DAE1D4B244CFF9E62EA12A027624BD99937A044C463585B5BD088853E5DC8EA
+// LINT_TAG 9556A5BB25B358AE84A094E760E3E084020367BD1EA6504B837389C788DBD2BC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -85,9 +85,9 @@ class AssetNumberFindFormController {
     }
 
     initialize() {
-        this.clearObject.stockRoomList = this.clearObject.stockRoomList || this.userData.gtData.stockRoomList;
-        this.clearObject.gtype = this.clearObject.gtype || this.userData.gtData.gtype;
-        this.clearObject.stockRoom = this.clearObject.stockRoom || this.userData.gtData.stockRoom;
+        this.clearObject.stockRoomList = this.clearObject.stockRoomList;
+        this.clearObject.gtype = this.clearObject.gtype;
+        this.clearObject.stockRoom = this.clearObject.stockRoom;
         $('#assetNumberQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#assetNumberQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetNumberQuery').on('show.bs.modal', function () {
@@ -576,7 +576,7 @@ export function openAssetNumberFindForm(pageScope, selectionModeMultiple, gtData
         multiSelect = false;
     }
     let clearObject = {};
-    childScope.gtDataReadOnly = true;
+    childScope.gtDataReadOnly = false;
     if (gtData) {
         clearObject.gtype = gtData.gtype;
         clearObject.stockRoom = gtData.stockRoom;
