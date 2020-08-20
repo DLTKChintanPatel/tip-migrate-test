@@ -11,8 +11,9 @@
                     <div class="row">
                         <div class="col-md-3">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+                            <span class="required" ng-show="true">*</span>
                             <input id="workOrder" type="text" min="0" class="form-control" list="workOrderMRUList"
-                                   ng-model="vm.domain.workOrder" name="workOrder" autocomplete="off"><span
+                                   ng-model="vm.domain.workOrder" capitalize="true" name="workOrder" ng-class="{'required-field': true}" autocomplete="off"><span
                             ng-click="vm.openWorkOrderFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(90% - 46px); line-height: 73px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -25,21 +26,30 @@
                     <div class="row">
                         <div class="col-md-3">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
+                            <span class="required" ng-show="true">*</span>
                             <input id="operationCode" type="text" min="0" class="form-control"
-                                   ng-model="vm.domain.operationCode" name="operationCode" autocomplete="off"><span
+                                   ng-model="vm.domain.operationCode" capitalize="true" name="operationCode" ng-class="{'required-field': true}" autocomplete="off"><span
                             ng-click="vm.openWorkOrderOperationStepsFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 73px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
+                            <span class="required" ng-show="true">*</span>
                             <input id="stepOrder" type="text" min="0" class="form-control"
-                                   ng-model="vm.domain.stepOrder" name="stepOrder" autocomplete="off">
+                                   ng-model="vm.domain.stepOrder" name="stepOrder" ng-class="{'required-field': true}" autocomplete="off"><span
+                                   ng-click="vm.openStepSubStepFindForm()"
+                                   style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 73px"
+                                   class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-md-3">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER}}" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUB_STEP_ORDER}}</label>
+                            <span class="required" ng-show="true">*</span>
                             <input id="subStepOrder" type="text" min="0" class="form-control"
-                                   ng-model="vm.domain.subStepOrder" name="subStepOrder" autocomplete="off">
+                                   ng-model="vm.domain.subStepOrder" name="subStepOrder" ng-class="{'required-field': true}" autocomplete="off"><span
+                                   ng-click="vm.openStepSubStepFindForm()"
+                                   style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 73px"
+                                   class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row">
@@ -97,7 +107,8 @@
     </div>
 
     <!-- Find Forms -->
-    <tipworkorderoperationstepsfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderoperationstepsfindform>
     <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
     <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
+    <tipsteporderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.stepOrder"></tipsteporderfindform>
+    <tipoperationfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1090;"></tipoperationfindform>
 </div>

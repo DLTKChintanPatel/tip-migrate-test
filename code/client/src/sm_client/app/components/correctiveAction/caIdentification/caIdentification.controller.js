@@ -1,4 +1,4 @@
-// LINT_TAG DF5DCDD3FB0BB1B33AC0E537FBBE375DF785DDC9E76214EDC09DF5CEC8A5D9C1
+// LINT_TAG 75CB2601927D512D134269B5D6F260E97D189ED653B42CC259196C17050CA811
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1326,7 +1326,7 @@ class CaIdentificationController extends CorrectiveActionController {
             },
             {
                 "id":                      "owner",
-                "elementType":             "searchableinput",
+                "elementType":             "lowercasesearchableinput",
                 "displayLabelID":          "OWNER",
                 "isVisible":               true,
                 "isReadOnly":              false,
