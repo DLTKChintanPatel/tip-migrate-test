@@ -1,5 +1,5 @@
 
-// LINT_TAG 9556A5BB25B358AE84A094E760E3E084020367BD1EA6504B837389C788DBD2BC
+// LINT_TAG F23A58AE9A47C95397AD229C26D8A8E1DF109B1BAE3DFA0C39E419023B2DA988
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -85,7 +85,7 @@ class AssetNumberFindFormController {
     }
 
     initialize() {
-        this.clearObject.stockRoomList = this.clearObject.stockRoomList;
+        this.clearObject.stockRoomList = this.clearObject.stockRoomList || this.userData.gtData.stockRoomList;
         this.clearObject.gtype = this.clearObject.gtype;
         this.clearObject.stockRoom = this.clearObject.stockRoom;
         $('#assetNumberQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
