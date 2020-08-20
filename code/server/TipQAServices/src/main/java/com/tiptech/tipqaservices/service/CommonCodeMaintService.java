@@ -1,4 +1,4 @@
-// LINT_TAG 85602C86C922B132AA59D81F57A7848D1F7321A2E0B50195D4B8233602E3E98
+// LINT_TAG D14983C52C13FFD8EBA5FFC04203C5CA05D31EB5FA0AD709AF4D0C7B18FA213
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -402,6 +402,8 @@ import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateRequestDTO;
@@ -1662,6 +1664,14 @@ public class CommonCodeMaintService {
             programDAO.updateSaveProgramCode(request.getProgramRecord(), request.isIsNew());
             response.setProgramRecord(programDAO.getProgram(request.getProgramRecord().getProgramCode(), businessUnits));
         }
+        return response;
+    }
+
+    public ProgramCodeResponseDTO getProgramCode(ProgramCodeRequestDTO request) throws Exception {
+        ProgramCodeResponseDTO response = new ProgramCodeResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GProgramCode programCode = programDAO.getProgram(request.getProgramRecord().getProgramCode(), businessUnits);
+        response.setProgramRecord(programCode);
         return response;
     }
 

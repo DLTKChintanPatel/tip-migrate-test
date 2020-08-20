@@ -1,4 +1,4 @@
-// LINT_TAG 16717E12B8C9D1C09C84D2E101FEEBDB0845D48AAD901FCE31E1779956ADAE9B
+// LINT_TAG D809FFE0B45E2BB49636D4AC70BCF66BB6B9B2F90AEFFE853BEE0C37818D5EDA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
@@ -2252,6 +2253,11 @@ public class GageAndToolService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), businessUnitList);
         if(gWorkOrder != null) {
+            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(), Long.toString(request.getStepOrder()), Long.toString(request.getStepOrderSub()), request.getBusinessUnit(), "");
+            if(gWorkOrderOperationSteps == null) {
+                response.setMessage("INVALID_ROUTING_MESSAGE");
+                return response;
+            }
             GtMaster oldGtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
             if(oldGtMaster != null) {
                 if(gtToolUseDAO.checkGtStatusUsageMode(request.getToolNum(), request.getBusinessUnit(), businessUnitList)) {
