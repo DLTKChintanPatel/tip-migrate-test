@@ -1,5 +1,5 @@
 
-// LINT_TAG DF005B06E81B7C26F3143BDE5A2083869F27F44FCEFA75DB7D7119E13B5CEB6B
+// LINT_TAG 13C129518005D52F99BDBD3926510BDABCCAD5A074C717DDFFBCBBCB058C128C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -149,14 +149,14 @@ class AssetNumberFindFormController {
     }
 
     findAssetNumberCodes() {
-        if (this.clearObject.stockRoomList.findIndex(item => item.gtype == this.findForm.gtype && item.stockRoom == this.findForm.stockRoom) == -1) {
+        /*if (this.clearObject.stockRoomList.findIndex(item => item.gtype == this.findForm.gtype && item.stockRoom == this.findForm.stockRoom) == -1) {
             this.messageDialogBoxService.show(this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 this.findForm.gtype = this.clearObject.gtype;
                 this.findForm.stockRoom = this.clearObject.stockRoom;
                 $('#findFormGtype').focus();
             });
             return;
-        }
+        }*/
 
         this.assetNumberListGridData = [];
         this.findForm.isForTransfer = this.isForTransfer;
