@@ -1,4 +1,4 @@
-// LINT_TAG 11473667923B834EC92C5F840102FEB3BF080150782F334EAE661479771892C
+// LINT_TAG 46A68CD6876A86A70C288741D1AEC584C905A99732C01D07284D15BFBB52649D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19,6 +19,7 @@ class GTMasterController extends CodeMaintenanceController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.notificationService = notificationService;
         this.domain.enablePrintLable = false;
+        this.gtTypeDomain = gttypedomain;
 
         if (this.$state.current.name.includes("gtmasteridentification")) {
             this.domain.enablePrintLable = true;
@@ -37,6 +38,7 @@ class GTMasterController extends CodeMaintenanceController {
         }
         this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
         this.domain.userHasViewAccess = this.getUserHasViewAccess(this);
+        this.domain.userHasViewAccessGtType = this.gtTypeDomain && this.gtTypeDomain.accessType && this.gtTypeDomain.accessType == "V";
         let self = this;
 
         this.getAssetStatusList();
