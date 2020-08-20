@@ -754,12 +754,12 @@ select
                      and (UOM.CONV_FACT_RT > 0) 
                      and (UOM.S_DIR_IND_CD='M') 
                      and (UOM.S_ROUND_TYPE='D')
-               then ROUND((RL.RECV_QTY * UOM.CONV_FACT_RT),0,1)
+               then ROUND((RL.RECV_QTY * UOM.CONV_FACT_RT),1)
          when (UOM.CONV_FACT_RT is not null) 
                      and (UOM.CONV_FACT_RT > 0) 
                      and (UOM.S_DIR_IND_CD='D') 
                      and (UOM.S_ROUND_TYPE='D')
-               then ROUND((RL.RECV_QTY / UOM.CONV_FACT_RT),0,1)
+               then ROUND((RL.RECV_QTY / UOM.CONV_FACT_RT),1)
          /*CATCH WHERE NO UOM SPECIFIED*/
          ELSE RL.RECV_QTY END) as LOT_QTY_UOM, 
    (case when (RL.INVT_ABBRV_CD is not null) or
