@@ -1,6 +1,7 @@
-// LINT_TAG 99781895AF594D879AFBE06D810A3590AD3C9501B76977F18F758C4B4D883749
+// LINT_TAG 11473667923B834EC92C5F840102FEB3BF080150782F334EAE661479771892C
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { openDataSegmentFindForm } from '../../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
@@ -315,6 +316,76 @@ class GTMasterController extends CodeMaintenanceController {
         } else {
             this.domain.gtMaster.securityClassificationList = this.domain.securityClassificationList;
             this.domain.gtMaster.securityClassificationList.sort((a, b) => (a.industrialSecClass > b.industrialSecClass) ? 1 : -1);
+        }
+    }
+
+    getWarnMessageKeyForCheckedOut(warnDeletingCheckedOut, gtStatusCode) {
+        let messageKey = '';
+        if (warnDeletingCheckedOut === 'M') {
+            switch (gtStatusCode) {
+                case 'OC':
+                    messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_CUSTOMER';
+                    break;
+                case 'OE':
+                    messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_BY_EMPLOYEE';
+                    break;
+                case 'OS':
+                    messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_SUPPLIER';
+                    break;
+                case 'TO':
+                    messageKey = 'DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT';
+                    break;
+                default:
+                    break;
+            }
+        } else {
+            switch (gtStatusCode) {
+                case 'OC':
+                    messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_CUSTOMER';
+                    break;
+                case 'OE':
+                    messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_BY_EMPLOYEE';
+                    break;
+                case 'OS':
+                    messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_SUPPLIER';
+                    break;
+                case 'TO':
+                    messageKey = 'CANNOT_DELETE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT';
+                    break;
+                default:
+                    break;
+            }
+        }
+        return messageKey;
+    }
+
+    isStatusCheckedOut(gtStatusCode) {
+        return [ 'OC', 'OE', 'OS', 'TO' ].includes(gtStatusCode);
+    }
+
+    showWarningBeforDeleting() {
+        let warnDeletingCheckedOut = lodash.get(this.userData, 'gtData.gtTypeObj.warnDeletingCheckedOut');
+        let gtStatusCode = lodash.get(this.domain, 'currentSelectedRecord.gtStatusCode');
+        let outStatus = this.isStatusCheckedOut(gtStatusCode);
+
+        if (warnDeletingCheckedOut === 'M' && outStatus) {
+            let messageKey = this.getWarnMessageKeyForCheckedOut(warnDeletingCheckedOut, gtStatusCode);
+            let message = this.getVariMessage(messageKey);
+            message = message.replace('%1%', this.domain.currentSelectedRecord.toolNum);
+            this.messageDialogBoxService
+                .show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(res => {
+                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.deleteSegment();
+                    }
+                });
+        } else if (warnDeletingCheckedOut === 'P' && outStatus) {
+            let messageKey = this.getWarnMessageKeyForCheckedOut(warnDeletingCheckedOut, gtStatusCode);
+            let message = this.getVariMessage(messageKey);
+            message = message.replace('%1%', this.domain.currentSelectedRecord.toolNum);
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+        } else {
+            this.deleteSegment();
         }
     }
 
