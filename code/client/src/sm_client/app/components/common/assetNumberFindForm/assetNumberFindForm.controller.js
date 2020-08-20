@@ -1,5 +1,5 @@
 
-// LINT_TAG F23A58AE9A47C95397AD229C26D8A8E1DF109B1BAE3DFA0C39E419023B2DA988
+// LINT_TAG DF005B06E81B7C26F3143BDE5A2083869F27F44FCEFA75DB7D7119E13B5CEB6B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -275,6 +275,7 @@ class AssetNumberFindFormController {
             {
                 "alignment": 'left',
                 "dataField": 'toolNum',
+                "minWidth":  '150',
                 "caption":   lang.ASSET_NUMBER
             },
             {
