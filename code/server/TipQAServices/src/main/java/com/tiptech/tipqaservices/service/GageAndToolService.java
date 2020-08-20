@@ -1692,7 +1692,7 @@ public class GageAndToolService {
         gtMaster.setEscCalibDate(null);
         gtMaster.setEscCalibLoginid(null);
         //Clear next PM escalation date and loginid for all checked in tools
-        List<GtPreventMaintenance> resultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getToolNum(), gtMaster.getBusinessUnit(), 0);
+        List<GtPreventMaintenance> resultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), 0);
         for(GtPreventMaintenance gtPmRecord : resultList) {
             gtPmRecord.setEscPmDate(null);
             gtPmRecord.setEscPmLoginid(null);
