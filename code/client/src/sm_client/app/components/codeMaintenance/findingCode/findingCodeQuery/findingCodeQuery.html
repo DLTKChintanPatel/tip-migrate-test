@@ -3,26 +3,30 @@
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Finding_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FINDING_CODE}}</label>
-                    <input type="text" class="form-control" maxlength="20" ng-model="vm.domain.queryData.findingCode" capitalize="true" name="none" autocomplete="off"/>
+                    <label>{{vm.vari[0].FINDING_CODE}}</label>
+                    <input type="text" class="form-control" maxlength="20" ng-model="vm.domain.queryData.findingCode" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].FINDING_CODE, 'Finding_Code', 'c92559c559229a8f7cb3de246d5fb24d6faf5ff0e341c082349f9354779b20f4:0')"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" maxlength="40" ng-model="vm.domain.queryData.findingCodeDesc" name="none" autocomplete="off"/>
+                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" maxlength="40" ng-model="vm.domain.queryData.findingCodeDesc" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'c92559c559229a8f7cb3de246d5fb24d6faf5ff0e341c082349f9354779b20f4:1')"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Replacement_Finding', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPLACEMENT_FINDING}}</label>
-                    <div id="replacementFindingCheckbox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.isReplacementFinding"></div>
+                    <label>{{vm.vari[0].REPLACEMENT_FINDING}}</label>
+                    <div id="replacementFindingCheckbox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.isReplacementFinding"
+                    ng-focus="vm.helpModalListener(vm.vari[0].REPLACEMENT_FINDING, 'Replacement_Finding', 'c92559c559229a8f7cb3de246d5fb24d6faf5ff0e341c082349f9354779b20f4:2')" ></div>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-ms-6 col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Default_Mandatory_Replacement', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT}}</label>
-                    <div id="defaultMandatoryReplacementCheckBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.isDfltReplacementFinding"></div>
+                    <label>{{vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT}}</label>
+                    <div id="defaultMandatoryReplacementCheckBox" dx-check-box="{value: undefined, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.isDfltReplacementFinding"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_MANDATORY_REPLACEMENT, 'Default_Mandatory_Replacement', 'c92559c559229a8f7cb3de246d5fb24d6faf5ff0e341c082349f9354779b20f4:3')" ></div>
                 </div>
             </div>
         </div>

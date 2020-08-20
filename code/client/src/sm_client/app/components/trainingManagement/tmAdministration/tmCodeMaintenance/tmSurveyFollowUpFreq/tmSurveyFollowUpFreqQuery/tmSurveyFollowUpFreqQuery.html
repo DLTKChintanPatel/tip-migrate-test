@@ -2,7 +2,9 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '40e7a77c6bb2c6604db32dd1713950c057de79a1d0f010556526dfda6291b729:0')" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -11,16 +13,16 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SURVEY_FOLLOWUP_FREQUENCY}}" ng-mouseenter="vm.openHelpInfo('Follow_Up_Frequency', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SURVEY_FOLLOWUP_FREQUENCY}}</label>
-                <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.surveyFreq" capitalize="true" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SURVEY_FOLLOWUP_FREQUENCY}}" >{{vm.vari[0].SURVEY_FOLLOWUP_FREQUENCY}}</label>
+                <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.surveyFreq" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SURVEY_FOLLOWUP_FREQUENCY, 'Follow_Up_Frequency', '40e7a77c6bb2c6604db32dd1713950c057de79a1d0f010556526dfda6291b729:1')">
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.surveyFreqDesc" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" >{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.surveyFreqDesc" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '40e7a77c6bb2c6604db32dd1713950c057de79a1d0f010556526dfda6291b729:2')">
             </div>
         </div>
     </div>

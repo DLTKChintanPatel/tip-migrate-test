@@ -51,16 +51,18 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-2" style="text-align:right">
-                            <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+                            <label>{{vm.vari[0].REVISED_BY}}</label>
                         </div>    
                         <div class="col-md-2">
-                            <input type="input" class="form-control" ng-model="vm.ca6mPopupData.whoModified" ng-disabled="true">
+                            <input type="input" class="form-control" ng-model="vm.ca6mPopupData.whoModified" ng-disabled="true"
+                            ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '3b8479e70542e0a47606c3fcdc7fe72830b667894df96a4ae8d2ec1d2343b5c0:0')" >
                         </div> 
                         <div class="col-md-2" style="text-align:right">
-                            <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_DATE}}</label>
+                            <label>{{vm.vari[0].REVISED_DATE}}</label>
                         </div>    
                         <div class="col-md-2">
-                            <input type="input" class="form-control" ng-model="vm.ca6mPopupData.dateModified" ng-disabled="true">
+                            <input type="input" class="form-control" ng-model="vm.ca6mPopupData.dateModified" ng-disabled="true"
+                            ng-focus="vm.helpModalListener(vm.vari[0].REVISED_DATE, 'Date_Revised_or_Date_Reviewed', '3b8479e70542e0a47606c3fcdc7fe72830b667894df96a4ae8d2ec1d2343b5c0:1')" >
                         </div>
                     </div>    
                     <div class="row margin-btn-rows">

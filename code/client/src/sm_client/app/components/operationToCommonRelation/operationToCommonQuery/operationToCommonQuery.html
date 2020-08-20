@@ -3,8 +3,10 @@
         <div class="col-md-6">
             <div style="max-width:500px">
                 <div class="col-sm-12">
-                    <label class="wrap-lablel ng-binding" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" title="Operation Code" ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
-                    <input type="text" class="form-control ng-pristine ng-valid ng-empty ng-valid-maxlength ng-touched" id="operationCode" style="text-transform:uppercase" ng-model="vm.operationCode" maxlength="15" name="operationCode" autocomplete="off">
+                    <label class="wrap-lablel ng-binding" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" title="Operation Code">{{vm.vari[0].OPERATION_CODE}}</label>
+                    <input type="text" class="form-control ng-pristine ng-valid ng-empty ng-valid-maxlength ng-touched" id="operationCode" style="text-transform:uppercase"
+                    ng-model="vm.operationCode" maxlength="15" name="operationCode" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '47d6f89cbd1f6ff29a3846cd4f76a778039dbc01a4d8d4ac0b0859d891de8b73:0')">
                     <span ng-click="vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -12,8 +14,9 @@
             </div>
             <div style="max-width:500px">
                 <div class="col-sm-12">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.operationDesc" ng-change="vm.updateField()" name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" ng-model="vm.operationDesc" ng-change="vm.updateField()" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '47d6f89cbd1f6ff29a3846cd4f76a778039dbc01a4d8d4ac0b0859d891de8b73:1')" >
                 </div>
             </div>
         </div>

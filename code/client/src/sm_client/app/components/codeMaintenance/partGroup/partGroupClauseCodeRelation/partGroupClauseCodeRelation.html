@@ -31,14 +31,15 @@
     <div class="row">
         <div class="col-md-6 col-sm-6">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLAUSE_ID_NOTES}}" ng-mouseenter="vm.openHelpInfo('Clause_ID_Notes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLAUSE_ID_NOTES}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLAUSE_ID_NOTES}}">{{vm.vari[0].CLAUSE_ID_NOTES}}</label>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-12">
             <div id="clauseCodeNotesContainer" dx-html-editor="vm.getEditorConfig()"></div>
-            <attachmentbar id="clauseCodeToolbar" class="dropdown" settings="vm.clauseCodeAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="!vm.domain.currentSelectedRecord"></attachmentbar>
+            <attachmentbar id="clauseCodeToolbar" class="dropdown" settings="vm.clauseCodeAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)"
+            ng-disabled="!vm.domain.currentSelectedRecord" ng-focus="vm.helpModalListener(vm.vari[0].CLAUSE_ID_NOTES, 'Clause_ID_Notes', '8d0073d902205a9ebc61895e5acaf6131d6909b6fa7f27e944e9951b45d998f2:0')"></attachmentbar>
         </div>
     </div>
 </div>

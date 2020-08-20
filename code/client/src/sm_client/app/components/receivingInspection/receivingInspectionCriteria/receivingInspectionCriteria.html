@@ -48,26 +48,30 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Instructions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].INSTRUCTIONS }}</label>
-                    <div id="instructionsContainer" dx-html-editor="vm.getEditorConfigForIns()"></div>
+                    <label>{{ vm.vari[0].INSTRUCTIONS }}</label>
+                    <div id="instructionsContainer" dx-html-editor="vm.getEditorConfigForIns()"
+                    ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:0')" ></div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12" style="height:24px;">
-                    <attachmentbar class="dropdown" settings="vm.instructionAttachSettings" save-parent="vm.saveInstructionsAttachments(attachmentGrp)">
+                    <attachmentbar class="dropdown" settings="vm.instructionAttachSettings" save-parent="vm.saveInstructionsAttachments(attachmentGrp)"
+                    ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:1')" >
                     </attachmentbar>
                 </div>
             </div>
 
             <div class="row" ng-hide="vm.instructionsExpanded">
                 <div class="col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Results', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].RESULT }}</label>
-                    <div id="resultRemarksContainer" dx-html-editor="vm.getEditorConfigForResult()"></div>
+                    <label>{{ vm.vari[0].RESULT }}</label>
+                    <div id="resultRemarksContainer" dx-html-editor="vm.getEditorConfigForResult()"
+                    ng-focus="vm.helpModalListener(vm.vari[0].RESULT, 'Results', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:2')" ></div>
                 </div>
             </div>
             <div class="row" ng-hide="vm.instructionsExpanded">
                 <div class="col-sm-12" style="height:24px;">
-                    <attachmentbar class="dropdown" settings="vm.resultAttachSettings" save-parent="vm.saveResultRemarksAttachments(attachmentGrp)">
+                    <attachmentbar class="dropdown" settings="vm.resultAttachSettings" save-parent="vm.saveResultRemarksAttachments(attachmentGrp)"
+                    ng-focus="vm.helpModalListener(vm.vari[0].RESULT, 'Results', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:3')" >
                     </attachmentbar>
                 </div>
             </div>
@@ -75,12 +79,13 @@
             <div ng-hide="vm.domain.riSetup.activateFaiRslt == 'F' || vm.instructionsExpanded">
                 <div class="row">
                     <div class="col-sm-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Result_Traceability_No', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
+                        <label>{{vm.vari[0].RESULT_TRACEABILITY_NO}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="traceabilityContainer">
-                        <input ng-disabled="vm.fieldReadOnly" class="form-control" id="resultTraceability" ng-model="vm.domain.currentSelectedRICriteria.faiResultTrace"></input>
+                        <input ng-disabled="vm.fieldReadOnly" class="form-control" id="resultTraceability" ng-model="vm.domain.currentSelectedRICriteria.faiResultTrace"
+                        ng-focus="vm.helpModalListener(vm.vari[0].RESULT_TRACEABILITY_NO, 'Result_Traceability_No', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:4')"/>
                     </div>
                 </div>
             </div>
@@ -133,19 +138,21 @@
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-mouseenter="vm.openHelpInfo('Part_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_TYPE}}</label>
+                                <label>{{vm.vari[0].PART_TYPE}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <select readonly ng-model="vm.domain.riFirstArticle.partType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiPartTypes"></select>
+                                <select readonly ng-model="vm.domain.riFirstArticle.partType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiPartTypes"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PART_TYPE, 'Part_Type', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:5')"></select>
                             </div>
                         </div>
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-mouseenter="vm.openHelpInfo('FAI_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FAI_TYPE}}</label>
+                                <label>{{vm.vari[0].FAI_TYPE}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <select readonly ng-model="vm.domain.riFirstArticle.faiType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiFaiTypes"></select>
+                                <select readonly ng-model="vm.domain.riFirstArticle.faiType" class="form-control" ng-options="temp.id as temp.name for temp in vm.faiFaiTypes"
+                                ng-focus="vm.helpModalListener(vm.vari[0].FAI_TYPE, 'FAI_Type', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:6')" ></select>
                             </div>
                         </div>
                         <br />
@@ -154,44 +161,48 @@
                                 <label>{{vm.vari[0].FAI_SUPPLIER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input readonly type="text" class="form-control" ng-model="vm.domain.riFirstArticle.vnumber" maxlength="30">
+                                <input readonly type="text" class="form-control" ng-model="vm.domain.riFirstArticle.vnumber" maxlength="30"
+                                ng-focus="vm.helpModalListener(vm.vari[0].FAI_SUPPLIER, 'FAI_SUPPLIER', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:7')" >
                             </div>
                         </div>
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
+                                <label>{{vm.vari[0].SITE_CODE}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input readonly ng-model="vm.domain.riFirstArticle.siteCode" class="form-control"></select>
+                                <input readonly ng-model="vm.domain.riFirstArticle.siteCode" class="form-control"
+                                ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:8')"/>
                             </div>
                         </div>
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_NUMBER}}</label>
+                                <label>{{vm.vari[0].PO_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input readonly type="text" class="form-control" ng-model="vm.domain.riFirstArticle.poNumber" maxlength="20">
+                                <input readonly type="text" class="form-control" ng-model="vm.domain.riFirstArticle.poNumber" maxlength="20"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:9')" >
                             </div>
                         </div>
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                                <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
                             </div>
                             <div class="col-sm-8">
-                                <input readonly type="text" validate-number class="form-control" ng-model="vm.domain.riFirstArticle.poLine" maxlength="20">
+                                <input readonly type="text" validate-number class="form-control" ng-model="vm.domain.riFirstArticle.poLine" maxlength="20"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:10')" >
                             </div>
                         </div>
                         <br />
                         <div class="row">
                             <div class="col-sm-4" align="right">
-                                <label ng-mouseenter="vm.openHelpInfo('Reason_for_Partial_FAI', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
+                                <label>{{vm.vari[0].FAI_PARTIAL_REASON}}</label>
                             </div>
                             <div class="col-sm-8">
                                 <input readonly id="faiPartialReason" type="text" class="form-control" ng-model="vm.domain.riFirstArticle.reason"
-                                    maxlength="30">
+                                    maxlength="30" ng-focus="vm.helpModalListener(vm.vari[0].FAI_PARTIAL_REASON, 'Reason_for_Partial_FAI', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:11')" >
                             </div>
                         </div>
                         <br/>
@@ -200,12 +211,14 @@
                                 <div class="col-sm-12">
                                     <label>{{ vm.vari[0].SCOPE_FAI }}</label>
                                     <!-- <textarea readonly id="" name="" ng-model="vm.faiTextArea" class="form-control" style="height:100px"></textarea> -->
-                                    <div id="faiTextArea" dx-html-editor="vm.getEditorConfig()"></div>
+                                    <div id="faiTextArea" dx-html-editor="vm.getEditorConfig()"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SCOPE_FAI, 'SCOPE_FAI', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:12')" ></div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12" style="height:24px;">
-                                    <attachmentbar readonly class="dropdown" settings="vm.faiAttachSettings">
+                                    <attachmentbar readonly class="dropdown" settings="vm.faiAttachSettings"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SCOPE_FAI, 'SCOPE_FAI', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:13')" >
                                     </attachmentbar>
                                 </div>
                             </div>
@@ -257,9 +270,10 @@
                 <div ng-hide="vm.insertCriteriaObj.insertCommon != true">
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
-                            <label ng-mouseenter="vm.openHelpInfo('Common_Criteria_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMON_CRITERIA }}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control"  name="none" autocomplete="off"/><span
-                                ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            <label>{{vm.vari[0].COMMON_CRITERIA }}</label>
+                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:14')" />
+                            <span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v" /></span>
                         </div>
                     </div>
@@ -267,8 +281,9 @@
                 <div ng-hide="vm.insertCriteriaObj.insertBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" maxlength="30" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"/>
+                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" maxlength="30" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:15')" />
                         </div>
                     </div>
                 </div>
@@ -276,26 +291,29 @@
                 <div ng-hide="vm.insertCriteriaObj.editBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" maxlength="30" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"/>
+                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" maxlength="30" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:16')" />
                         </div>
                     </div>
                 </div>
                 <div ng-hide="vm.insertCriteriaObj.editInstructions != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Instructions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSTRUCTIONS}}</label>
+                            <label>{{vm.vari[0].INSTRUCTIONS}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="resultInstructionsContainer">
                             <textarea id="instructionsMemo" ng-readonly='false'
-                                ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller" rows="5"></textarea>
+                                ng-model="vm.instructionsEditMemo" class="form-control textarea-smaller" rows="5"
+                                ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:17')"></textarea>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
-                            <attachmentbar settings="vm.instructionEditAttachSettings"  save-parent="vm.saveEditInstructionsAttachments(attachmentGrp)"></attachmentbar>
+                            <attachmentbar settings="vm.instructionEditAttachSettings"  save-parent="vm.saveEditInstructionsAttachments(attachmentGrp)"
+                            ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:18')"></attachmentbar>
                         </div>
                     </div>
                 </div>
@@ -327,14 +345,15 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label for="txtToolNumber" ng-mouseenter="vm.openHelpInfo('Tool_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOOL_NUMBER }}:</label>
+                        <label for="txtToolNumber">{{vm.vari[0].TOOL_NUMBER }}:</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="text" class="form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated" capitalize="true" name="txtToolNumber" autocomplete="off"><span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" id="txtToolNumber" ng-model="vm.toolNumEntry.toolNum" ng-readonly="vm.toolNumEntry.toolBeingValidated" capitalize="true"
+                        name="txtToolNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TOOL_NUMBER, 'Tool_Number', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:19')" >
+                        <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-1">
-                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()">{{vm.vari[0].ADD
-                            }}</button>
+                        <button type="button" class="btn btn-sm btn-primary" ng-click="vm.addTool()">{{vm.vari[0].ADD}}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -459,10 +478,11 @@
                         <h4 class="modal-title text-center" ng-attr-title="{{vm.vari[0].CUSTOM_DATA_CALCULATION }}"><div class="fixed-length">{{ vm.vari[0].CUSTOM_DATA_CALCULATION }}</div></h4>
                     </div>
                     <div class = "col-md-2">
-                        <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
+                        <label>{{vm.vari[0].CHARACTERISTIC_DESCRIPTION}}</label>
                         <div class="row">
                             <div class="col-sm-12">
-                                <input type="text" class="form-control" readonly ng-model="vm.critCodeDesc"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control" readonly ng-model="vm.critCodeDesc"  name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].CHARACTERISTIC_DESCRIPTION, 'Description', 'e74c2ab86db66c20939fb3a6f5dd33fb28357d3e430875f38b569aeabf1985f9:20')" />
                             </div>
                         </div>
                     </div>

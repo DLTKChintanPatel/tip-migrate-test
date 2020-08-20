@@ -2,7 +2,9 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '702252dde61aca638e12a5809959b4894fdfd352695b8e17b245b9e6f8de14af:0')" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -11,16 +13,18 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BIN_LOCATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Bin_Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BIN_LOCATION_CODE}}</label>
-                <input type="text" maxlength="60" class="form-control uppercase" ng-model="vm.domain.queryData.binLocationCode" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BIN_LOCATION_CODE}}">{{vm.vari[0].BIN_LOCATION_CODE}}</label>
+                <input type="text" maxlength="60" class="form-control uppercase" ng-model="vm.domain.queryData.binLocationCode" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].BIN_LOCATION_CODE, 'Bin_Location_Code', '702252dde61aca638e12a5809959b4894fdfd352695b8e17b245b9e6f8de14af:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.binLocationCodeDesc"  autocomplete="off" name="none"/>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.binLocationCodeDesc"  autocomplete="off" name="none"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '702252dde61aca638e12a5809959b4894fdfd352695b8e17b245b9e6f8de14af:2')" />
             </div>
         </div>
     </div>

@@ -4,8 +4,10 @@
         <div class="row" style="">
             <div class="col-md-12">
                 <div>
-                    <label ng-mouseenter="vm.openHelpInfo('Is_NC_Used_within_IP_RI_SN_Mod', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.usingNcTrace" />
+                    <label>
+                        <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.usingNcTrace"
+                        ng-focus="vm.helpModalListener(vm.vari[0].IS_NC_BEING_USED_WITHIN_RI, 'Is_NC_Used_within_IP_RI_SN_Mod', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:0')" />
                     {{vm.vari[0].IS_NC_BEING_USED_WITHIN_RI}}</label>
                 </div>
             </div>
@@ -13,8 +15,10 @@
         <div class="row" style="">
             <div class="col-md-12">
                 <div>
-                    <label ng-mouseenter="vm.openHelpInfo('Prevent_Insp_Comp_with_Failed_Crit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.usingNcTrace == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.preventCompleteWoNc" />
+                    <label>
+                        <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.usingNcTrace == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.preventCompleteWoNc"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_AN_INSPECTION_FROM_BEING_COMPLETED_WITH_FAILED_CRITERIA_AND_NO_NC_LINKED_TO_THE_INSPECTION, 'Prevent_Insp_Comp_with_Failed_Crit', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:1')"/>
                     {{vm.vari[0].PREVENT_AN_INSPECTION_FROM_BEING_COMPLETED_WITH_FAILED_CRITERIA_AND_NO_NC_LINKED_TO_THE_INSPECTION}}</label>
                 </div>
             </div>
@@ -22,8 +26,10 @@
         <div class="row" style="">
             <div class="col-md-12">
                 <div>
-                    <label ng-mouseenter="vm.openHelpInfo('Prevent_Insp_Completed_NCR_is', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.holdOpenInMrb" />
+                    <label>
+                        <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.holdOpenInMrb"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_AN_INSPECTION_FROM_BEING_COMPLETED_IF_DISPOSITION_QUANTITY_NCR_IS_GREATER_THAN_ZERO, 'Prevent_Insp_Completed_NCR_is', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:2')"/>
                     {{vm.vari[0].PREVENT_AN_INSPECTION_FROM_BEING_COMPLETED_IF_DISPOSITION_QUANTITY_NCR_IS_GREATER_THAN_ZERO}}</label>
                 </div>
             </div>
@@ -31,8 +37,10 @@
         <div class="row" style="">
             <div class="col-md-12">
                 <div>
-                    <label ng-mouseenter="vm.openHelpInfo('Allow_Generation_of_NC_Quantities_Greater', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.usingNcTrace == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.allowNcWoMrb" />
+                    <label>
+                        <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.usingNcTrace == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.allowNcWoMrb"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_GENERATION_OF_NONCONFORMANCES_FOR_QUANTITIES_GREATER_THAN_THE_CURRENT_NC_FIELD, 'Allow_Generation_of_NC_Quantities_Greater', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:3')" />
                     {{vm.vari[0].ALLOW_GENERATION_OF_NONCONFORMANCES_FOR_QUANTITIES_GREATER_THAN_THE_CURRENT_NC_FIELD}}</label>
                 </div>
             </div>
@@ -40,8 +48,10 @@
         <div class="row" style="">
             <div class="col-md-12">
                 <div>
-                    <label ng-mouseenter="vm.openHelpInfo('Create_Outbound_Purchase_Detail', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePurchOutbound" />
+                    <label>
+                        <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.activatePurchOutbound"
+                        ng-focus="vm.helpModalListener(vm.vari[0].CREATE_OUTBOUND_PURCHASING_DETAIL_CHANGE_RECORDS, 'Create_Outbound_Purchase_Detail', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:4')" />
                     {{vm.vari[0].CREATE_OUTBOUND_PURCHASING_DETAIL_CHANGE_RECORDS}}</label>
                 </div>
             </div>
@@ -49,8 +59,10 @@
         <div class="row" style="">
             <div class="col-md-12">
                 <div>
-                    <label ng-mouseenter="vm.openHelpInfo('Enable_Config_Updates_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.enableConfigUpdate" />
+                    <label>
+                        <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.enableConfigUpdate"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_CONFIGURATION_UPDATES_FROM_INSPECTION_TRANSACTIONS, 'Enable_Config_Updates_from', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:5')" />
                     {{vm.vari[0].ENABLE_CONFIGURATION_UPDATES_FROM_INSPECTION_TRANSACTIONS}}</label>
                 </div>
             </div>
@@ -60,7 +72,8 @@
                 <div>
                     <label><input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
                                   ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()"
-                                  ng-model="vm.domain.currentSelectedRevision.promptToAssociateInventory"/>
+                                  ng-model="vm.domain.currentSelectedRevision.promptToAssociateInventory"
+                                  ng-focus="vm.helpModalListener(vm.vari[0].PROMPT_TO_ASSOCIATE_INVENTORY, 'PROMPT_TO_ASSOCIATE_INVENTORY', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:6')" />
                         {{vm.vari[0].PROMPT_TO_ASSOCIATE_INVENTORY}}</label>
                 </div>
             </div>
@@ -72,8 +85,10 @@
         <div class="row" style="">
             <div class="col-md-12">
                 <div>
-                    <label ng-mouseenter="vm.openHelpInfo('Transfer_Crit_Instr_When_Gen_NC', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.usingNcTrace == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.critInstToNc" />
+                    <label>
+                        <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.usingNcTrace == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.critInstToNc"
+                        ng-focus="vm.helpModalListener(vm.vari[0].TRANSFER_CRITERIA_INSTRUCTION_TEXT_WHEN_GENERATING_A_NONCONFORMANCES, 'Transfer_Crit_Instr_When_Gen_NC', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:7')" />
                     {{vm.vari[0].TRANSFER_CRITERIA_INSTRUCTION_TEXT_WHEN_GENERATING_A_NONCONFORMANCES}}</label>
                 </div>
             </div>
@@ -81,8 +96,10 @@
         <div class="row" style="">
             <div class="col-md-12">
                 <div>
-                    <label ng-mouseenter="vm.openHelpInfo('Include_a_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()|| vm.domain.currentSelectedRevision.usingNcTrace == 'F' || vm.domain.currentSelectedRevision.critInstToNc == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.critInstHeaderToNc" />
+                    <label>
+                        <input type="checkbox" ng-disabled="vm.isFieldDisabled()|| vm.domain.currentSelectedRevision.usingNcTrace == 'F' || vm.domain.currentSelectedRevision.critInstToNc == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.critInstHeaderToNc"
+                        ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_A_HEADER_WHEN_INSTRUCTIONS_FLOW_OVER, 'Include_a_Header', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:8')" />
                     {{vm.vari[0].INCLUDE_A_HEADER_WHEN_INSTRUCTIONS_FLOW_OVER}}</label>
                 </div>
             </div>
@@ -90,8 +107,10 @@
         <div class="row" style="">
             <div class="col-md-12">
                 <div>
-                    <label ng-mouseenter="vm.openHelpInfo('Transfer_Crit_Instr_When_Gen_NC', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.usingNcTrace == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.critRmrkToNc" />
+                    <label>
+                        <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.usingNcTrace == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.critRmrkToNc"
+                        ng-focus="vm.helpModalListener(vm.vari[0].TRANSFER_CRITERIA_REMARKS_TEXT_WHEN_GENERATING_A_NONCONFORMANCE, 'Transfer_Crit_Instr_When_Gen_NC', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:9')" />
                     {{vm.vari[0].TRANSFER_CRITERIA_REMARKS_TEXT_WHEN_GENERATING_A_NONCONFORMANCE}}</label>
                 </div>
             </div>
@@ -99,8 +118,10 @@
         <div class="row" style="">
             <div class="col-md-12">
                 <div>
-                    <label ng-mouseenter="vm.openHelpInfo('Include_a_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled()|| vm.domain.currentSelectedRevision.usingNcTrace == 'F' || vm.domain.currentSelectedRevision.critRmrkToNc == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.critRmrkHeaderToNc" />
+                    <label>
+                        <input type="checkbox" ng-disabled="vm.isFieldDisabled()|| vm.domain.currentSelectedRevision.usingNcTrace == 'F' || vm.domain.currentSelectedRevision.critRmrkToNc == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.critRmrkHeaderToNc"
+                        ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_A_HEADER_WHEN_REMARKS_FLOW_OVER, 'Include_a_Header', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:10')" />
                     {{vm.vari[0].INCLUDE_A_HEADER_WHEN_REMARKS_FLOW_OVER}}</label>
                 </div>
             </div>
@@ -111,27 +132,32 @@
         <legend class="scheduler-border">{{vm.vari[0].PROVIDE_OUTGOING_REJECTION_DOCUMENT_NUMBER_WHEN_DISPOSITIONING_A_RECEIVER}}</legend>
         <div class="row equal-margin">
             <div class="col-sm-4">
-                <label ng-mouseenter="vm.openHelpInfo('Provide_Outgoing_Rejection_Doc', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.outboundArdType" value="D" ng-disabled="vm.isFieldDisabled()"
-                        ng-readonly="vm.isFieldReadOnly()" />{{
-                    vm.vari[0].DISABLED }}</label>
+                <label>
+                    <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.outboundArdType" value="D" ng-disabled="vm.isFieldDisabled()"
+                        ng-readonly="vm.isFieldReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].DISABLED, 'Provide_Outgoing_Rejection_Doc', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:11')" />
+                    {{vm.vari[0].DISABLED }}</label>
             </div>
             <div class="col-sm-4">
-                <label ng-mouseenter="vm.openHelpInfo('Provide_Outgoing_Rejection_Doc', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.outboundArdType" value="A" ng-disabled="vm.isFieldDisabled()"
-                        ng-readonly="vm.isFieldReadOnly()" />{{
-                    vm.vari[0].ALTERNATE_REJECTION_DOCUMENT_WILL_BE_RECORDED }}</label>
+                <label>
+                    <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.outboundArdType" value="A" ng-disabled="vm.isFieldDisabled()"
+                        ng-readonly="vm.isFieldReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE_REJECTION_DOCUMENT_WILL_BE_RECORDED, 'Provide_Outgoing_Rejection_Doc', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:12')" />
+                    {{vm.vari[0].ALTERNATE_REJECTION_DOCUMENT_WILL_BE_RECORDED }}</label>
             </div>
             <div class="col-sm-4">
-                <label ng-mouseenter="vm.openHelpInfo('Provide_Outgoing_Rejection_Doc', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.outboundArdType" value="N" ng-disabled="vm.isFieldDisabled()"
-                        ng-readonly="vm.isFieldReadOnly()" />{{
-                    vm.vari[0].TIPQA_NC_NUMBER_WILL_BE_RECORDED }}</label>
+                <label>
+                    <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.outboundArdType" value="N" ng-disabled="vm.isFieldDisabled()"
+                        ng-readonly="vm.isFieldReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].TIPQA_NC_NUMBER_WILL_BE_RECORDED, 'Provide_Outgoing_Rejection_Doc', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:13')" />
+                    {{vm.vari[0].TIPQA_NC_NUMBER_WILL_BE_RECORDED }}</label>
             </div>
         </div>
 
         <div class="row" style="">
             <div class="col-md-12">
                 <div>
-                    <label ng-mouseenter="vm.openHelpInfo('Provide_Outgoing_Rejection_Doc', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.outboundArdType == 'D'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqArdOrNc" />
+                    <label>
+                        <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.outboundArdType == 'D'" ng-readonly="vm.isFieldReadOnly()"
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqArdOrNc"
+                        ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_AN_ALTERNATE_REJECTION_DOCUMENT_OR_NC_TO_BE_ENTERED_FOR_ANY_RTV_DISPOSITION, 'Provide_Outgoing_Rejection_Doc', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:14')" />
                     {{vm.vari[0].REQUIRE_AN_ALTERNATE_REJECTION_DOCUMENT_OR_NC_TO_BE_ENTERED_FOR_ANY_RTV_DISPOSITION}}</label>
                 </div>
             </div>
@@ -139,8 +165,10 @@
         <div class="row" style="">
             <div class="col-md-12">
                 <div>
-                    <label ng-mouseenter="vm.openHelpInfo('Provide_Outgoing_Rejection_Doc', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.outboundArdType == 'D'" ng-readonly="vm.isFieldReadOnly()"
-                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.ardNumAtTrace" />
+                    <label>
+                        <input type="checkbox" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.outboundArdType == 'D'" ng-readonly="vm.isFieldReadOnly()"
+                        ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.ardNumAtTrace"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ENTER_ALTERNATE_REJECTION_DOCUMENT_NUMBER_AT_TRACEABLE_ELEMENT_LEVEL, 'Provide_Outgoing_Rejection_Doc', 'fb0c28215ad619ba6215641e6c4c6e5cead55cf186a22b06debb621c290c640f:15')" />
                     {{vm.vari[0].ENTER_ALTERNATE_REJECTION_DOCUMENT_NUMBER_AT_TRACEABLE_ELEMENT_LEVEL}}</label>
                 </div>
             </div>

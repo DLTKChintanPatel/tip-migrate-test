@@ -1,4 +1,4 @@
-// LINT_TAG B047CA8C4D5D0765CDD62A181FD75FB396C009F21BD6959CF5AFC4C2583B702A
+// LINT_TAG AA649E983F772ED9F316DEEFF4751575A0BB39F6D8F77034FB8AB85D7BD40E45
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -480,10 +480,9 @@ class SpecificCalibrationController extends ComponentController {
         if (this.domain.recordCreationInProcess) {
             angular.element('#assetNumberQuery').modal('show');
             let gtData = {
-                "gtype":       this.userData.gtData.gtype,
-                "stockRoom":   this.userData.gtData.stockRoom,
-                "calStandard": true,
-                "readOnly":    false
+                "gtype":     this.userData.gtData.gtype,
+                "stockRoom": this.userData.gtData.stockRoom,
+                "readOnly":  false
             };
             openAssetNumberFindForm(this, false, gtData, null);
         }

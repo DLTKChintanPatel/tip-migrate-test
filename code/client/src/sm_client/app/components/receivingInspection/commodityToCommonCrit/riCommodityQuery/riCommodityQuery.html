@@ -2,11 +2,12 @@
     <div id="" class="white-bk">
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-3">
-                <label ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE}}</label>    
+                <label>{{vm.vari[0].COMMODITY_CODE}}</label>    
             </div> 
             <div class="col-md-4 co-md-6">
                 <div class="input-group add-on has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.commodityCode" capitalize="true" name="none" autocomplete="off"> <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized -->
+                    <input type="text" class="form-control" ng-model="vm.commodityCode" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', '9fcb5fb73d3db76f065eb6eb391980474e7d2744b0b4eb760c3ffc77cf767710:0')" > <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized -->
                     <span ng-click="vm.openCommodityFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div> 
@@ -17,11 +18,13 @@
         </div> 
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-4">
-                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>    
+                <label>{{vm.vari[0].DESCRIPTION}}</label>    
             </div> 
             <div class="col-md-4 co-md-8">
                 <div class="input-group add-on has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.description" name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.description" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'DESCRIPTION', '9fcb5fb73d3db76f065eb6eb391980474e7d2744b0b4eb760c3ffc77cf767710:1')"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '9fcb5fb73d3db76f065eb6eb391980474e7d2744b0b4eb760c3ffc77cf767710:2')" >
                 </div>
             </div>   
         </div> 

@@ -1,4 +1,4 @@
-// LINT_TAG 534F863347CC70734AECC330866C01403B5B5AE2FF969910ABD1BDB0D922EC71
+// LINT_TAG 92B063CCF055462DACF40CDAEE0C660B814B52A928DCC0006E997D1FE8529C9F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -368,6 +368,10 @@ class AmCommonCriteriaController extends ComponentController {
                             this.domain.currentGridResults.splice( rowIndex, 1 );
                         }
                     }
+                    this.domain.selectedListRow = null;
+                    this.domain.modifiedCritRecord = null;
+                    this.updateHeaderInfo();
+                    this.$state.go( 'app.amcommoncriteria.amcommoncriterialist' );
                 }
             }
         });

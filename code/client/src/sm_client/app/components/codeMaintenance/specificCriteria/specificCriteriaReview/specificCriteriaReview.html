@@ -6,12 +6,14 @@
                 <button class="btn btn-md btn-primary" ng-click="vm.readyForApproval()" ng-disabled="vm.isScreenReadOnly || !vm.critRecord || vm.critRecord.critStatus =='W' || vm.critRecord.critStatus =='A'">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
             </div>
             <div class="col-sm-3">
-                <label ng-mouseenter="vm.openHelpInfo('Date_Completed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_COMPLETED }}</label>
-                <input type="text" class="form-control" ng-model="vm.dateCompleted" readonly name="none" autocomplete="off">
+                <label>{{ vm.vari[0].DATE_COMPLETED }}</label>
+                <input type="text" class="form-control" ng-model="vm.dateCompleted" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', '272db1eb474590eeb579072cf89f3bec9386413db19990589a487f5bd9a85276:0')" >
             </div>
             <div class="col-sm-3">
-                <label ng-mouseenter="vm.openHelpInfo('Completed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].COMPLETED_BY }}</label>
-                <input type="text" class="form-control" ng-model="vm.critRecord.completedBy" readonly name="none" autocomplete="off">
+                <label>{{ vm.vari[0].COMPLETED_BY }}</label>
+                <input type="text" class="form-control" ng-model="vm.critRecord.completedBy" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED_BY, 'Completed_By', '272db1eb474590eeb579072cf89f3bec9386413db19990589a487f5bd9a85276:1')" >
             </div>
         </div>
     </div>
@@ -22,19 +24,22 @@
                 <button class="btn btn-md btn-primary" ng-click="vm.markAsApproved()" ng-disabled="vm.isScreenReadOnly || !vm.critRecord || vm.critRecord.critStatus !='W' ">{{vm.vari[0].MARK_AS_APPROVED}}</button>
             </div>
             <div class="col-sm-3">
-                <label ng-mouseenter="vm.openHelpInfo('Date_Approved', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_APPROVED }}</label>
-                <input type="text" class="form-control" ng-model="vm.dateApproved" readonly name="none" autocomplete="off">
+                <label>{{ vm.vari[0].DATE_APPROVED }}</label>
+                <input type="text" class="form-control" ng-model="vm.dateApproved" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_APPROVED, 'Date_Approved', '272db1eb474590eeb579072cf89f3bec9386413db19990589a487f5bd9a85276:2')" >
             </div>
             <div class="col-sm-3">
-                <label ng-mouseenter="vm.openHelpInfo('Approved_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].APPROVED_BY }}</label>
-                <input type="text" class="form-control" ng-model="vm.critRecord.approvedBy" readonly name="none" autocomplete="off">
+                <label>{{ vm.vari[0].APPROVED_BY }}</label>
+                <input type="text" class="form-control" ng-model="vm.critRecord.approvedBy" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].APPROVED_BY, 'Approved_By', '272db1eb474590eeb579072cf89f3bec9386413db19990589a487f5bd9a85276:3')">
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <label ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REVIEW_APPROVAL_COMMENTS }}</label>
-            <div id="reviewApprovalCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
+            <label>{{ vm.vari[0].REVIEW_APPROVAL_COMMENTS }}</label>
+            <div id="reviewApprovalCommentsContainer" dx-html-editor="vm.getEditorConfig()"
+            ng-focus="vm.helpModalListener(vm.vari[0].REVIEW_APPROVAL_COMMENTS, 'Comments_Global', '272db1eb474590eeb579072cf89f3bec9386413db19990589a487f5bd9a85276:4')"></div>
         </div>
     </div>
 </div>

@@ -2,8 +2,11 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}" ng-mouseenter="vm.openHelpInfo('Factory_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FACTORY_CODE}}</label><span class="red-color" ng-hide="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true">*</span>
-                <input type="text" maxlength="10" id="factoryCode" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.factoryCode" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="factoryCode" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
+                <span class="red-color" ng-hide="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true">*</span>
+                <input type="text" maxlength="10" id="factoryCode" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true"
+                class="form-control" ng-model="vm.record.factoryCode" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="factoryCode" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', 'b5e8ce5e78a31413cbac1dab082fb7eab718b637426343e4c3e1a74d7387ed9b:0')" >
             </div>
         </div>
     </div>
@@ -11,16 +14,18 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.factoryDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.factoryDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'b5e8ce5e78a31413cbac1dab082fb7eab718b637426343e4c3e1a74d7387ed9b:1')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'b5e8ce5e78a31413cbac1dab082fb7eab718b637426343e4c3e1a74d7387ed9b:2')" >
                 </div>
             </div>
         </div>
@@ -32,50 +37,56 @@
                         <div class="col-xs-12 col-sm-12 col-md-12">
                             <div class="row equal-margin has-feedback">
                                 <div class="col-md-1 col-sm-1">
-                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">AM</label>
+                                    <label>AM</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToAm"/>
-                                </div>
-                            </div>
-                            <div class="row equal-margin has-feedback">
-                                <div class="col-md-1 col-sm-1">
-                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">CA</label>
-                                </div>
-                                <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCa"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToAm"
+                                    ng-focus="vm.helpModalListener('AM', 'Applies_to', 'b5e8ce5e78a31413cbac1dab082fb7eab718b637426343e4c3e1a74d7387ed9b:3')" />
                                 </div>
                             </div>
                             <div class="row equal-margin has-feedback">
                                 <div class="col-md-1 col-sm-1">
-                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">DM</label>
+                                    <label>CA</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToDm"/>
-                                </div>
-                            </div>
-                            <div class="row equal-margin has-feedback">
-                                <div class="col-md-1 col-sm-1">
-                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">IP</label>
-                                </div>
-                                <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToIp"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToCa"
+                                    ng-focus="vm.helpModalListener('CA', 'Applies_to', 'b5e8ce5e78a31413cbac1dab082fb7eab718b637426343e4c3e1a74d7387ed9b:4')" />
                                 </div>
                             </div>
                             <div class="row equal-margin has-feedback">
                                 <div class="col-md-1 col-sm-1">
-                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">NC</label>
+                                    <label>DM</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToNc"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToDm"
+                                    ng-focus="vm.helpModalListener('DM', 'Applies_to', 'b5e8ce5e78a31413cbac1dab082fb7eab718b637426343e4c3e1a74d7387ed9b:5')" />
                                 </div>
                             </div>
                             <div class="row equal-margin has-feedback">
                                 <div class="col-md-1 col-sm-1">
-                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">RI</label>
+                                    <label>IP</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToRi"/>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToIp"
+                                    ng-focus="vm.helpModalListener('IP', 'Applies_to', 'b5e8ce5e78a31413cbac1dab082fb7eab718b637426343e4c3e1a74d7387ed9b:6')" />
+                                </div>
+                            </div>
+                            <div class="row equal-margin has-feedback">
+                                <div class="col-md-1 col-sm-1">
+                                    <label>NC</label>
+                                </div>
+                                <div class="col-md-1 col-sm-1">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToNc"
+                                    ng-focus="vm.helpModalListener('NC', 'Applies_to', 'b5e8ce5e78a31413cbac1dab082fb7eab718b637426343e4c3e1a74d7387ed9b:7')" />
+                                </div>
+                            </div>
+                            <div class="row equal-margin has-feedback">
+                                <div class="col-md-1 col-sm-1">
+                                    <label>RI</label>
+                                </div>
+                                <div class="col-md-1 col-sm-1">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToRi"
+                                    ng-focus="vm.helpModalListener('RI', 'Applies_to', 'b5e8ce5e78a31413cbac1dab082fb7eab718b637426343e4c3e1a74d7387ed9b:8')" />
                                 </div>
                             </div>
                         </div>
@@ -86,20 +97,18 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none"
-                        autocomplete="off">
+                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'b5e8ce5e78a31413cbac1dab082fb7eab718b637426343e4c3e1a74d7387ed9b:9')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                     <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"
-                    autocomplete="off">
+                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'b5e8ce5e78a31413cbac1dab082fb7eab718b637426343e4c3e1a74d7387ed9b:10')" >
                 </div>
             </div>
         </div>

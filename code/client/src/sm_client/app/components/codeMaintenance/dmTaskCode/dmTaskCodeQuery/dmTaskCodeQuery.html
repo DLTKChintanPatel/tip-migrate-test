@@ -3,7 +3,9 @@
         <div class="col-md-12">
             <div class="pull-right flex-box">
                 <div class="active-box">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.queryData.active"></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.queryData.active"
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'ced450182e67394394b10b7e486c5d98e627058333de471bbfedc9cdfe8f89e1:0')" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 </div>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
@@ -13,21 +15,23 @@
     <div class="row">
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}" ng-mouseenter="vm.openHelpInfo('Task_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TASK_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_CODE}}">{{vm.vari[0].TASK_CODE}}</label>
                 <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.domain.queryData.taskCode"
-                    capitalize="true" name="none" autocomplete="off">
+                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TASK_CODE, 'Task_Code', 'ced450182e67394394b10b7e486c5d98e627058333de471bbfedc9cdfe8f89e1:1')" >
             </div>
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.taskDesc" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.domain.queryData.taskDesc" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'ced450182e67394394b10b7e486c5d98e627058333de471bbfedc9cdfe8f89e1:2')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <div id="appliesToDmViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDM"></div>&nbsp;<label
-                    ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}" ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_DM}}</label>
+                <div id="appliesToDmViewer" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToDM"
+                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_DM, 'Applies_to', 'ced450182e67394394b10b7e486c5d98e627058333de471bbfedc9cdfe8f89e1:3')" ></div>&nbsp;
+                <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}">{{vm.vari[0].APPLIES_TO_DM}}</label>
             </div>
         </div>
     </div>
@@ -39,12 +43,14 @@
                     <div class="col-md-12 col-sm-12">
                         <div class="row" id="radioset">
                             <div class="col-md-6 col-sm-6">
-                                <input type="radio" id="radio1" name="radio" ng-model="vm.domain.queryData.exportType"
-                                    value="P"><label for="radio1" ng-mouseenter="vm.openHelpInfo('Task_Completion', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRE_APPROVAL}}</label>
+                                <input type="radio" id="radio1" name="radio" ng-model="vm.domain.queryData.exportType" value="P"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PRE_APPROVAL, 'Task_Completion', 'ced450182e67394394b10b7e486c5d98e627058333de471bbfedc9cdfe8f89e1:4')">
+                                <label for="radio1">{{vm.vari[0].PRE_APPROVAL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <input type="radio" id="radio2" name="radio" ng-model="vm.domain.queryData.exportType"
-                                    value="T"><label for="radio1" ng-mouseenter="vm.openHelpInfo('Task_Completion', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].POST_APPROVAL}}</label>
+                                <input type="radio" id="radio2" name="radio" ng-model="vm.domain.queryData.exportType" value="T"
+                                ng-focus="vm.helpModalListener(vm.vari[0].POST_APPROVAL, 'Task_Completion', 'ced450182e67394394b10b7e486c5d98e627058333de471bbfedc9cdfe8f89e1:5')">
+                                <label for="radio1">{{vm.vari[0].POST_APPROVAL}}</label>
                             </div>
                         </div>
                     </div>

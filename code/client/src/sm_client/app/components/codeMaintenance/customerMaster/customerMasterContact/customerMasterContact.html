@@ -44,49 +44,55 @@
         <div class="row">
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FIRST_NAME}}" ng-mouseenter="vm.openHelpInfo('First_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FIRST_NAME}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.firstName" name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
+                    <input type="text" maxlength="40" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()"
+                    ng-model="vm.selectedContact.firstName" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FIRST_NAME, 'First_Name', '2916c0eb5bc2ce144c77ae1a441d609c1a40702b802ee76c4b8fb44e859947cb:0')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_NAME}}" ng-mouseenter="vm.openHelpInfo('Last_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LAST_NAME}}</label><span
-                    class="required">*</span>
-                    <input type="text" maxlength="50" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.lastName" required name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
+                    <span class="required">*</span>
+                    <input type="text" maxlength="50" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()"
+                    ng-model="vm.selectedContact.lastName" required name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LAST_NAME, 'Last_Name', '2916c0eb5bc2ce144c77ae1a441d609c1a40702b802ee76c4b8fb44e859947cb:1')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PHONE}}" ng-mouseenter="vm.openHelpInfo('Phone', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PHONE}}</label>
-                    <input type="text" maxlength="25" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.phoneNumber" name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PHONE}}">{{vm.vari[0].PHONE}}</label>
+                    <input type="text" maxlength="25" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()"
+                    ng-model="vm.selectedContact.phoneNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PHONE, 'Phone', '2916c0eb5bc2ce144c77ae1a441d609c1a40702b802ee76c4b8fb44e859947cb:2')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FAX_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Fax', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FAX_NUMBER}}</label>
-                    <input type="text" maxlength="25" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.faxNumber" name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FAX_NUMBER}}">{{vm.vari[0].FAX_NUMBER}}</label>
+                    <input type="text" maxlength="25" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()"
+                    ng-model="vm.selectedContact.faxNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FAX_NUMBER, 'Fax', '2916c0eb5bc2ce144c77ae1a441d609c1a40702b802ee76c4b8fb44e859947cb:3')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EMAIL}}" ng-mouseenter="vm.openHelpInfo('Email_Address', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EMAIL}}</label>
-                    <input type="text" maxlength="240" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.emailAddress" name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EMAIL}}">{{vm.vari[0].EMAIL}}</label>
+                    <input type="text" maxlength="240" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()"
+                    ng-model="vm.selectedContact.emailAddress" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].EMAIL, 'Email_Address', '2916c0eb5bc2ce144c77ae1a441d609c1a40702b802ee76c4b8fb44e859947cb:4')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_CONTACT_ID}}" ng-mouseenter="vm.openHelpInfo('Host_Contact_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HOST_CONTACT_ID}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.hostContactId" readonly name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_CONTACT_ID}}">{{vm.vari[0].HOST_CONTACT_ID}}</label>
+                    <input type="text" maxlength="20" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()"
+                    ng-model="vm.selectedContact.hostContactId" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HOST_CONTACT_ID, 'Host_Contact_ID', '2916c0eb5bc2ce144c77ae1a441d609c1a40702b802ee76c4b8fb44e859947cb:5')" >
                 </div>
             </div>
         </div>

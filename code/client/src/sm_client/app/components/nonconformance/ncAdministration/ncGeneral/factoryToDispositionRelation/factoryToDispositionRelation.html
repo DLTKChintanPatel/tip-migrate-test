@@ -3,10 +3,11 @@
         <div class="col-md-6">
             <div class="row">
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <label ng-mouseenter="vm.openHelpInfo('Factory_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FACTORY_CODE}}</label>
+                    <label>{{vm.vari[0].FACTORY_CODE}}</label>
                 </div>
                 <div class="col-md-5 col-md-5 col-lg-5">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedFactory.factoryCode" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedFactory.factoryCode" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', 'ff3170ccb79addcce14e5719578b15e1a41887b702487a109db88648256b4933:0')" >
                 </div>
             </div>
         </div>

@@ -1,10 +1,11 @@
 <div id="reporting" class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">
         <div class="col-md-2 col-sm-3">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}" ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE}}</label>    
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>    
         </div> 
         <div class="col-md-4 co-md-6">
-            <input maxlength="81" type="text" class="form-control" ng-model="vm.domain.queryObj.commodityCode" capitalize="true" name="none" autocomplete="off">
+            <input maxlength="81" type="text" class="form-control" ng-model="vm.domain.queryObj.commodityCode" capitalize="true" name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', 'd6ecf4cc732ff421a4ad6fa62cf53b263282c6d96b362b4377552e062fd81f5e:0')" >
             <span ng-click="vm.insertCommodityCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>    
         </div> 
@@ -15,10 +16,11 @@
     </div> 
     <div class="row margin-btn-rows">
         <div class="col-md-2 col-sm-4">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>    
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>    
         </div> 
         <div class="col-md-4 co-md-8">
-            <input type="text" class="form-control" ng-model="vm.domain.queryObj.description" name="none" autocomplete="off">    
+            <input type="text" class="form-control" ng-model="vm.domain.queryObj.description" name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'd6ecf4cc732ff421a4ad6fa62cf53b263282c6d96b362b4377552e062fd81f5e:1')" >    
         </div>   
     </div> 
         <!-- <div class="col-md-6">

@@ -3,20 +3,24 @@
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Classification_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLASSIFICATION_CODE}}</label>
-                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.classification" capitalize="true" name="none" autocomplete="off"/>
+                    <label>{{vm.vari[0].CLASSIFICATION_CODE}}</label>
+                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.classification" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].CLASSIFICATION_CODE, 'Classification_Code', '41a311d224b9906cd1bf0b3abf507d5f1ac3a1666ba8cde8025d042ca46ac99c:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.queryData.description" autocomplete="off"  name="none"/>
+                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryData.description" autocomplete="off"  name="none"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '41a311d224b9906cd1bf0b3abf507d5f1ac3a1666ba8cde8025d042ca46ac99c:1')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Criticality_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CRITICALITY_CODE}}</label>
-                    <select class="form-control" ng-model="vm.domain.queryData.classCriticalityCode" ng-options="x for x in ['', 'Minor', 'Major', 'Critical']"></select>
+                    <label>{{vm.vari[0].CRITICALITY_CODE}}</label>
+                    <select class="form-control" ng-model="vm.domain.queryData.classCriticalityCode" ng-options="x for x in ['', 'Minor', 'Major', 'Critical']"
+                        ng-focus="vm.helpModalListener(vm.vari[0].CRITICALITY_CODE, 'Criticality_Code', '41a311d224b9906cd1bf0b3abf507d5f1ac3a1666ba8cde8025d042ca46ac99c:2')">
+                    </select>
                 </div>
             </div>
         </div>

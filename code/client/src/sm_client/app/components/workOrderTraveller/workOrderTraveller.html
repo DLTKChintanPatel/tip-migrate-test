@@ -25,15 +25,15 @@
             <div class="col-md-8 col-sm-12">
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
-                        <label for="serial" ng-mouseenter="vm.openHelpInfo('Serial_Number_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                        <label for="serial">{{vm.vari[0].SERIAL_NUMBER}}</label>
                         <input class="form-control input-sm" ng-model="vm.record.serialNmber" maxlength="50" 
-                            capitalize="true" >
+                            capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '3c7f9e63fed8b101ee04fb43ec040fb2a400b25ca1f08f3f8442679fbba54be1:0')" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
-                        <label for="PartNumber" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input class="form-control input-sm" maxlength="50" capitalize="true" ng-model="vm.record.partNumber" type="text"	id="partNumberInput" list="partNumberMRUList"	>
+                        <label for="PartNumber">{{vm.vari[0].PART_NUMBER}}</label>
+                        <input class="form-control input-sm" maxlength="50" capitalize="true" ng-model="vm.record.partNumber" type="text"	id="partNumberInput" list="partNumberMRUList"	 ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '3c7f9e63fed8b101ee04fb43ec040fb2a400b25ca1f08f3f8442679fbba54be1:1')">
                         <datalist id="partNumberMRUList">
                             <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                         </datalist>
@@ -43,16 +43,16 @@
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
-                        <label for="partrevision" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
+                        <label for="partrevision">{{vm.vari[0].PART_REVISION}}</label>
                         <input class="form-control input-sm" maxlength="20" ng-model="vm.record.partRevision"
-                            capitalize="true" >
+                            capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '3c7f9e63fed8b101ee04fb43ec040fb2a400b25ca1f08f3f8442679fbba54be1:2')">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
-                        <label for="workorder" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+                        <label for="workorder">{{vm.vari[0].WORK_ORDER}}</label>
                         <input class="form-control input-sm" list="workOrderMRUList" maxlength="50" 
-                            capitalize="true" ng-model="vm.record.workOrder" >
+                            capitalize="true" ng-model="vm.record.workOrder" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '3c7f9e63fed8b101ee04fb43ec040fb2a400b25ca1f08f3f8442679fbba54be1:3')">
                             <datalist id="workOrderMRUList">
                                 <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                             </datalist>
@@ -62,17 +62,17 @@
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
-                        <label for="workcenter" ng-mouseenter="vm.openHelpInfo('Work_Center', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_CENTER}}</label>
+                        <label for="workcenter">{{vm.vari[0].WORK_CENTER}}</label>
                         <input class="form-control input-sm" maxlength="50" 
-                            capitalize="true" ng-model="vm.record.workCenter" ><span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            capitalize="true" ng-model="vm.record.workCenter" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '3c7f9e63fed8b101ee04fb43ec040fb2a400b25ca1f08f3f8442679fbba54be1:4')"><span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6 has-feedback">
-                        <label for="project" ng-mouseenter="vm.openHelpInfo('Project_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT}}</label>
+                        <label for="project">{{vm.vari[0].PROJECT}}</label>
                         <input class="form-control input-sm" maxlength="50"
-                            capitalize="true" ng-model="vm.record.project"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            capitalize="true" ng-model="vm.record.project" ng-focus="vm.helpModalListener('vm.vari[0].PROJECT, 'Project_Number', '3c7f9e63fed8b101ee04fb43ec040fb2a400b25ca1f08f3f8442679fbba54be1:5')"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>

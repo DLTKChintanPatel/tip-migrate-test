@@ -5,8 +5,10 @@
                 <legend class="scheduler-border">{{vm.vari[0].REPORT_HEADER}}</legend>
                 <div class="row">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Show_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_HEADER}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.addPageHeaderValue"></div>
+                        <label>{{vm.vari[0].SHOW_HEADER}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.addPageHeaderValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_HEADER, 'Show_Header', 'df995fd8b26f4e84a6ff4293a384fbedc14331ff7ffb4123e890e8ff8bfe90cc:0')" ></div>
                     </div>
                     <div class="col-sm-9">
                         <div id="headerMemoContainer" dx-html-editor="vm.getEditorConfigForHeader()"></div>
@@ -24,18 +26,22 @@
                 <legend class="scheduler-border">{{vm.vari[0].TITLE}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Show_Report_Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_REPORT_TITLE_APP}}</label>
+                        <label>{{vm.vari[0].SHOW_REPORT_TITLE_APP}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showReportTitleValue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showReportTitleValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_REPORT_TITLE_APP, 'Show_Report_Title', 'df995fd8b26f4e84a6ff4293a384fbedc14331ff7ffb4123e890e8ff8bfe90cc:1')"></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TITLE}}</label>
+                        <label>{{vm.vari[0].TITLE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <input type="text" maxlength="225" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.reportTitle" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                        <input type="text" maxlength="225" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.reportTitle"
+                        ng-change="vm.dataModified()" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Title', 'df995fd8b26f4e84a6ff4293a384fbedc14331ff7ffb4123e890e8ff8bfe90cc:2')" >
                     </div>
                 </div>
             </fieldset>
@@ -47,18 +53,22 @@
                 <legend class="scheduler-border">{{vm.vari[0].ATTENTION}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Show_Attention', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_ATTENTION_LINE}}</label>
+                        <label>{{vm.vari[0].SHOW_ATTENTION_LINE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showAttentionValue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showAttentionValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ATTENTION_LINE, 'Show_Attention', 'df995fd8b26f4e84a6ff4293a384fbedc14331ff7ffb4123e890e8ff8bfe90cc:3')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Attention_Line', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ATTENTION_LINE}}</label>
+                        <label>{{vm.vari[0].ATTENTION_LINE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <input type="text" maxlength="225" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.attention" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                        <input type="text" maxlength="225" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-model="vm.domain.currentSelectedRecord.attention"
+                        ng-change="vm.dataModified()" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ATTENTION_LINE, 'Attention_Line', 'df995fd8b26f4e84a6ff4293a384fbedc14331ff7ffb4123e890e8ff8bfe90cc:4')" >
                     </div>
                 </div>
             </fieldset>
@@ -70,8 +80,10 @@
                 <legend class="scheduler-border">{{vm.vari[0].INTRODUCTION}}</legend>
                 <div class="row">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Show_Intro', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_INTRODUCTION_APP}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showIntroductionValue"></div>
+                        <label>{{vm.vari[0].SHOW_INTRODUCTION_APP}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showIntroductionValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_INTRODUCTION_APP, 'Show_Intro', 'df995fd8b26f4e84a6ff4293a384fbedc14331ff7ffb4123e890e8ff8bfe90cc:5')" ></div>
                     </div>
                     <div class="col-sm-9">
                         <div id="introductionMemoContainer" dx-html-editor="vm.getEditorConfigForIntro()"></div>

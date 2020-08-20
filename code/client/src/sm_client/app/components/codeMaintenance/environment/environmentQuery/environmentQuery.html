@@ -15,16 +15,18 @@
         <div class="row">
             <div class="col-sm-2">
                 <div class="equal-margin has-feedback">
-                    <label ng-mouseenter="vm.openHelpInfo('Environment', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENVIRONMENT}}</label>
-                    <input type="text" capitalize="true" class="form-control" ng-model="vm.domain.queryData.environment" maxlength='10'  name="none" autocomplete="off"/>
+                    <label>{{vm.vari[0].ENVIRONMENT}}</label>
+                    <input type="text" capitalize="true" class="form-control" ng-model="vm.domain.queryData.environment" maxlength='10'  name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].ENVIRONMENT, 'Environment', '129148f427aa9eaf972933d079f0cebbe9361eb35af7890521e5659bd1d4e578:0')"/>
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.queryData.environmentDesc" maxlength='40'  name="none" autocomplete="off"/>
+                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                    <input type="text" class="form-control" ng-model="vm.domain.queryData.environmentDesc" maxlength='40'  name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '129148f427aa9eaf972933d079f0cebbe9361eb35af7890521e5659bd1d4e578:1')" />
                 </div>
             </div>
         </div>

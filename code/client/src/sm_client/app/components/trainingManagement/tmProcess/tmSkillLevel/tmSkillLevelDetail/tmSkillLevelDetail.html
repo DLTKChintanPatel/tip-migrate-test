@@ -3,26 +3,26 @@
         <div class="col-md-6 col-sm-9">
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-4">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}" ng-mouseenter="vm.openHelpInfo('Skill_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKILL_LEVEL}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}" >{{vm.vari[0].SKILL_LEVEL}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control required-field" maxlength="10" ng-model="vm.domain.selectedListRow.skillLevel" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly() || vm.domain.selectedListRow.ginspSkillLevelPk > 0" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" class="form-control required-field" maxlength="10" ng-model="vm.domain.selectedListRow.skillLevel" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly() || vm.domain.selectedListRow.ginspSkillLevelPk > 0" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:0')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-4">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" >{{vm.vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control" maxlength="50" ng-model="vm.domain.selectedListRow.skillDesc" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-attr-title="{{ vm.domain.selectedListRow.skillDesc }}" name="none" autocomplete="off">
+                    <input type="text" class="form-control" maxlength="50" ng-model="vm.domain.selectedListRow.skillDesc" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-attr-title="{{ vm.domain.selectedListRow.skillDesc }}" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:1')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" >{{vm.vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.businessUnit" capitalize="true" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.businessUnit" capitalize="true" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:2')">
                 </div>
             </div>
         </div>
@@ -33,34 +33,34 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToAm" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"> <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AM_MODULE}} </label>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToAm" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].AM_MODULE, 'Applies_to', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:3')"> <label >{{vm.vari[0].AM_MODULE}} </label>
                             </div>
                             <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToNc" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"> <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_MODULE}} </label>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToCa" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"> <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_MODULE}} </label>
-                            </div>
-                            <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToRi" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"> <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RI_MODULE}} </label>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToNc" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].NC_MODULE, 'Applies_to', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:4')"> <label >{{vm.vari[0].NC_MODULE}} </label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToGt" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"> <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GT_MODULE}} </label>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToCa" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].CA_MODULE, 'Applies_to', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:5')"> <label >{{vm.vari[0].CA_MODULE}} </label>
                             </div>
                             <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToSn" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"> <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_MODULE}} </label>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToRi" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].RI_MODULE, 'Applies_to', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:6')"> <label >{{vm.vari[0].RI_MODULE}} </label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToIp" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"> <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IP_MODULE}} </label>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToGt" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].GT_MODULE, 'Applies_to', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:7')"> <label >{{vm.vari[0].GT_MODULE}} </label>
                             </div>
                             <div class="col-md-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToTm" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"> <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TM_MODULE}} </label>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToSn" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].SN_MODULE, 'Applies_to', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:8')"> <label >{{vm.vari[0].SN_MODULE}} </label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToIp" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Applies_to', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:9')"> <label >{{vm.vari[0].IP_MODULE}} </label>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.appliesToTm" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].TM_MODULE, 'Applies_to', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:10')"> <label >{{vm.vari[0].TM_MODULE}} </label>
                             </div>
                         </div>
                     </fieldset>
@@ -78,22 +78,22 @@
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].FREQUENCY_TYPE}}">{{vm.vari[0].FREQUENCY_TYPE}}</legend>
                                 <div class="row">
                                     <div class="col-md-3">
-                                        <input type="radio" ng-model="vm.domain.selectedListRow.frequencyType" value="D" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"> <label ng-mouseenter="vm.openHelpInfo('Frequency_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DAYS}} </label>
+                                        <input type="radio" ng-model="vm.domain.selectedListRow.frequencyType" value="D" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].DAYS, 'Frequency_Type', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:11')"> <label >{{vm.vari[0].DAYS}} </label>
                                     </div>
                                     <div class="col-md-3">
-                                        <input type="radio" ng-model="vm.domain.selectedListRow.frequencyType" value="W" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"> <label ng-mouseenter="vm.openHelpInfo('Frequency_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WEEKS}} </label>    
+                                        <input type="radio" ng-model="vm.domain.selectedListRow.frequencyType" value="W" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].WEEKS, 'Frequency_Type', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:12')"> <label >{{vm.vari[0].WEEKS}} </label>    
                                     </div>
                                     <div class="col-md-3">
-                                        <input type="radio" ng-model="vm.domain.selectedListRow.frequencyType" value="M" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"> <label ng-mouseenter="vm.openHelpInfo('Frequency_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MONTHS}} </label>    
+                                        <input type="radio" ng-model="vm.domain.selectedListRow.frequencyType" value="M" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].MONTHS, 'Frequency_Type', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:13')"> <label >{{vm.vari[0].MONTHS}} </label>    
                                     </div>
                                     <div class="col-md-3">
-                                        <input type="radio" ng-model="vm.domain.selectedListRow.frequencyType" value="N" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()"> <label ng-mouseenter="vm.openHelpInfo('Frequency_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NO_EXPIRATION}} </label>        
+                                        <input type="radio" ng-model="vm.domain.selectedListRow.frequencyType" value="N" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].NO_EXPIRATION, 'Frequency_Type', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:14')"> <label >{{vm.vari[0].NO_EXPIRATION}} </label>        
                                     </div>
                                 </div>
                             </fieldset>
                         </div>   
                         <div class="col-md-3">
-                            <label ng-mouseenter="vm.openHelpInfo('Frequency', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FREQUENCY}} </label> <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.frequency" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()">
+                            <label >{{vm.vari[0].FREQUENCY}} </label> <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.frequency" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].FREQUENCY, 'Frequency', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:15')">
                         </div>   
                     </div>
                     <div class="row">
@@ -117,24 +117,24 @@
                         <button class="btn btn-md btn-default" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-click="vm.openAuditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}} </label>  
+                        <label >{{vm.vari[0].REVISION}} </label>  
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.revision" readonly>
+                        <input type="text" validate-number class="form-control" ng-model="vm.domain.selectedListRow.revision" readonly ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:16')">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-3 col-sm-6">
-                        <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}} </label>  
+                        <label >{{vm.vari[0].REVISED_BY}} </label>  
                     </div>
                     <div class="col-md-3 col-sm-6">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.whoModified" readonly name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.whoModified" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:17')">
                     </div>
                     <div class="col-md-3 col-sm-6">
-                        <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}} </label>  
+                        <label >{{vm.vari[0].DATE_REVISED}} </label>  
                     </div>
                     <div class="col-md-3 col-sm-6">
-                        <input type="text" class="form-control" ng-model="vm.dateModified" readonly name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.dateModified" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1028db92c471ff6f5c343aa733cbdd0102789e3a8092577f53e97e92ce25051b:18')">
                     </div>
                 </div>
             </fieldset>

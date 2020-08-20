@@ -30,18 +30,20 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label ng-mouseenter="vm.openHelpInfo('Certification_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CERTIFICATION_NUMBER}}</label>
+                                <label>{{vm.vari[0].CERTIFICATION_NUMBER}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" id="certificateNumFromSupplier"
-                                    ng-model="vm.currentSelectedRecord.certificateNum" ng-disabled="vm.fieldReadOnly()"  name="certificateNumFromSupplier" autocomplete="off"/>
+                                    ng-model="vm.currentSelectedRecord.certificateNum" ng-disabled="vm.fieldReadOnly()"  name="certificateNumFromSupplier" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].CERTIFICATION_NUMBER, 'Certification_Number', 'f3105e93535c0aff22645b7ddfa81f9653e9fda3cdf8b8901fe4c0bd32554ea7:0')"/>
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label ng-mouseenter="vm.openHelpInfo('Calibration_Cost', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CALIBRATION_COST}}</label>
+                                <label>{{vm.vari[0].CALIBRATION_COST}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" validate-number id="calibrationCostFromSupplier"
-                                    ng-model="vm.currentSelectedRecord.calibrationCost" ng-disabled="vm.fieldReadOnly()" />
+                                    ng-model="vm.currentSelectedRecord.calibrationCost" ng-disabled="vm.fieldReadOnly()"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION_COST, 'Calibration_Cost', 'f3105e93535c0aff22645b7ddfa81f9653e9fda3cdf8b8901fe4c0bd32554ea7:1')"/>
                             </div>
                         </div>
                     </div>
@@ -51,46 +53,51 @@
                                 <label>{{vm.vari[0].SUPPLIER_AUTHORIZING_DOCUMENT}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true"
                                     id="supplierAuthDocFromSupplier" ng-model="vm.currentSelectedRecord.supplierAuthDoc"
-                                    ng-disabled="vm.fieldReadOnly()"  name="supplierAuthDocFromSupplier" autocomplete="off"/>
+                                    ng-disabled="vm.fieldReadOnly()"  name="supplierAuthDocFromSupplier" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_AUTHORIZING_DOCUMENT, 'SUPPLIER_AUTHORIZING_DOCUMENT', 'f3105e93535c0aff22645b7ddfa81f9653e9fda3cdf8b8901fe4c0bd32554ea7:2')"/>
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label ng-mouseenter="vm.openHelpInfo('Date_of_Authorizing_Document', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
+                                <label>{{vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="date" id="supplierAuthDateFromSupplier"
-                                    ng-model="vm.currentSelectedRecord.supplierAuthDate" ng-disabled="vm.fieldReadOnly()" />
+                                    ng-model="vm.currentSelectedRecord.supplierAuthDate" ng-disabled="vm.fieldReadOnly()"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', 'f3105e93535c0aff22645b7ddfa81f9653e9fda3cdf8b8901fe4c0bd32554ea7:3')" />
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label ng-mouseenter="vm.openHelpInfo('Date_Next_Calibration_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                                <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="date" id="calDueDateFromSupplier"
                                     ng-model="vm.currentSelectedRecord.calDueDate"
-                                    ng-disabled="vm.fieldReadOnly() || vm.gtSetup.lockCalDueInSup == 'T'" />
+                                    ng-disabled="vm.fieldReadOnly() || vm.gtSetup.lockCalDueInSup == 'T'"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'f3105e93535c0aff22645b7ddfa81f9653e9fda3cdf8b8901fe4c0bd32554ea7:4')" />
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label ng-mouseenter="vm.openHelpInfo('Date_Completed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CALIBRATION_COMPLETED}}</label>
+                                <label>{{vm.vari[0].DATE_CALIBRATION_COMPLETED}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="date" id="inDateCompletedFromSupplier"
                                     ng-model="vm.currentSelectedRecord.inDateCompleted"
-                                    ng-disabled="vm.fieldReadOnly() || vm.gtSetup.lockInDateCompleted == 'T'" />
+                                    ng-disabled="vm.fieldReadOnly() || vm.gtSetup.lockInDateCompleted == 'T'"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_CALIBRATION_COMPLETED, 'Date_Completed', 'f3105e93535c0aff22645b7ddfa81f9653e9fda3cdf8b8901fe4c0bd32554ea7:5')" />
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                                <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                                 <span ng-show="vm.gtSetup.locValidate == 'V'" class="required">*</span>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true"
-                                    id="locationFromSupplier" ng-model="vm.currentSelectedRecord.location" ng-disabled="vm.fieldReadOnly()"  name="locationFromSupplier" autocomplete="off"/>
+                                    id="locationFromSupplier" ng-model="vm.currentSelectedRecord.location" ng-disabled="vm.fieldReadOnly()"  name="locationFromSupplier" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'f3105e93535c0aff22645b7ddfa81f9653e9fda3cdf8b8901fe4c0bd32554ea7:6')"/>
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openStockRoomLocFindForm()" 
                                     style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">

@@ -1,13 +1,15 @@
 <div>
     <div class="row white-bk" style="margin:0">
         <div class="col-sm-2 col-xs-1">
-            <label ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">Commodity Code</label>
+            <label>Commodity Code</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" id="commodityCode" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commRefNum" readonly name="commodityCode" name="commodityCode" autocomplete="off">
+            <input type="text" id="commodityCode" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commRefNum" readonly name="commodityCode" name="commodityCode"
+            autocomplete="off" ng-focus="vm.helpModalListener('Commodity Code', 'Commodity_Code', '9e905eb45ff10ab043305e6161234f1472008095e43b42350a274e7b6ff19198:0')" >
         </div>
         <div class="col-sm-2">
-            <input type="text" id="commCodeDesc" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commCodeDesc" readonly name="commCodeDesc" name="commCodeDesc" autocomplete="off">
+            <input type="text" id="commCodeDesc" class="form-control" ng-model="vm.domain.currentCommodityCodeData.commCodeDesc" readonly name="commCodeDesc" name="commCodeDesc"
+            autocomplete="off" ng-focus="vm.helpModalListener('Commodity Code', 'Commodity_Code', '9e905eb45ff10ab043305e6161234f1472008095e43b42350a274e7b6ff19198:1')" >
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>

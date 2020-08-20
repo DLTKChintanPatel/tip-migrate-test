@@ -28,10 +28,11 @@
             </div>
             <div class="col-md-8">
                 <div class="col-sm-6 has-feedback">
-                    <label ng-mouseenter="vm.openHelpInfo('Date_Calibration_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                    <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
                     <input ng-change="vm.valueChanged()" class="form-control" type="datetime-local"
                         id="calDueDatebyEmployee" ng-model="vm.currentSelectedRecord.calDueDate"
-                        ng-disabled="true" />
+                        ng-disabled="true"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Calibration_Due', 'a9114a4d1b2b28c23ae5193057f3d5df77aabf1ba670083d3a61370f4dfeb11b:0')" />
                 </div>
             </div>
         </fieldset>
@@ -48,11 +49,12 @@
             <div class="col-sm-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
+                        <label>{{vm.vari[0].SUPPLIER}}</label>
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="supplier" class="form-control" capitalize="true" ng-model="vm.domain.outToSupplierInfo.supplier" ng-blur="vm.updateSiteCode()">
+                        <input type="text" id="supplier" class="form-control" capitalize="true" ng-model="vm.domain.outToSupplierInfo.supplier" ng-blur="vm.updateSiteCode()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'a9114a4d1b2b28c23ae5193057f3d5df77aabf1ba670083d3a61370f4dfeb11b:1')" >
                         <span ng-click="vm.showInfoDrilldownFrom(vm.domain.outToSupplierInfo.supplier, vm.vari[0].SUPPLIER, vm.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, vm.domain.outToSupplierInfo.siteCode)" ng-disabled="!vm.domain.outToSupplierInfo.supplier" style="pointer-events: auto;cursor:pointer;left: calc(100% - 70px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
                         <span ng-click="vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -61,20 +63,22 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE_CODE}}</label>
+                        <label>{{vm.vari[0].SITE_CODE}}</label>
                         <span class="required" ng-show="vm.userData.businessUnitObj.activateSupplierBySiteCode == 'T'">*</span>
                     </div>
                     <div class="col-sm-6">
-                        <select id="siteCode" ng-options="item for item in vm.siteCodeList" class="form-control" ng-model="vm.domain.outToSupplierInfo.siteCode"></select>
+                        <select id="siteCode" ng-options="item for item in vm.siteCodeList" class="form-control" ng-model="vm.domain.outToSupplierInfo.siteCode"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', 'a9114a4d1b2b28c23ae5193057f3d5df77aabf1ba670083d3a61370f4dfeb11b:2')" ></select>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_NUMBER}}</label>
+                        <label>{{vm.vari[0].PO_NUMBER}}</label>
                         <span class="required" ng-show="vm.domain.gtSetup.poValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="text" id="poNumber" class="form-control" capitalize="true"  ng-model="vm.domain.outToSupplierInfo.poNumber" ng-change="">
+                        <input type="text" id="poNumber" class="form-control" capitalize="true"  ng-model="vm.domain.outToSupplierInfo.poNumber" ng-change=""
+                        ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'a9114a4d1b2b28c23ae5193057f3d5df77aabf1ba670083d3a61370f4dfeb11b:3')" >
                         <span ng-click="vm.openPoNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -82,54 +86,60 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                        <label>{{vm.vari[0].PO_LINE_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8 ">
-                        <input type="text" validate-number id="poLineNumber" class="form-control"  ng-model="vm.domain.outToSupplierInfo.poLineNumber" ng-change="" ng-disabled="">
+                        <input type="text" validate-number id="poLineNumber" class="form-control"  ng-model="vm.domain.outToSupplierInfo.poLineNumber" ng-change="" ng-disabled=""
+                        ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'a9114a4d1b2b28c23ae5193057f3d5df77aabf1ba670083d3a61370f4dfeb11b:4')" >
                     </div>
                 </div>
             </div>
             <div class="col-sm-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Supplier_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER_NAME}}</label>
+                        <label>{{vm.vari[0].SUPPLIER_NAME}}</label>
                     </div>
                     <div class="col-sm-8">
-                        <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.supplierName">
+                        <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.supplierName"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_NAME, 'Supplier_Name', 'a9114a4d1b2b28c23ae5193057f3d5df77aabf1ba670083d3a61370f4dfeb11b:5')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Shipper_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHIPPER_NUMBER}}</label>
+                        <label>{{vm.vari[0].SHIPPER_NUMBER}}</label>
                     </div>
                     <div class="col-sm-8 ">
-                        <input type="text" id="shipperNumber" class="form-control" capitalize="true"  ng-model="vm.domain.outToSupplierInfo.shipperNumber" ng-change="">
+                        <input type="text" id="shipperNumber" class="form-control" capitalize="true"  ng-model="vm.domain.outToSupplierInfo.shipperNumber" ng-change=""
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHIPPER_NUMBER, 'Shipper_Number', 'a9114a4d1b2b28c23ae5193057f3d5df77aabf1ba670083d3a61370f4dfeb11b:6')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Date_of_Shipper_Document', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_SHIPPER_DOCUMENT}}</label>
+                        <label>{{vm.vari[0].DATE_OF_SHIPPER_DOCUMENT}}</label>
                     </div>
                     <div class="col-sm-6 ">
-                        <input type="datetime-local" class="form-control" ng-model="vm.domain.outToSupplierInfo.dateOfShipperDocumentForUI" ng-change="" >
+                        <input type="datetime-local" class="form-control" ng-model="vm.domain.outToSupplierInfo.dateOfShipperDocumentForUI" ng-change=""
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_SHIPPER_DOCUMENT, 'Date_of_Shipper_Document', 'a9114a4d1b2b28c23ae5193057f3d5df77aabf1ba670083d3a61370f4dfeb11b:7')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Date_Sent', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_SENT}}</label>
+                        <label>{{vm.vari[0].DATE_SENT}}</label>
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 ">
-                        <input type="datetime-local" class="form-control" ng-model="vm.domain.outToSupplierInfo.dateSentForUI" ng-change="" ng-disabled="vm.domain.gtSetup.allowModDtTaken == 'F'">
+                        <input type="datetime-local" class="form-control" ng-model="vm.domain.outToSupplierInfo.dateSentForUI" ng-change="" ng-disabled="vm.domain.gtSetup.allowModDtTaken == 'F'"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_SENT, 'Date_Sent', 'a9114a4d1b2b28c23ae5193057f3d5df77aabf1ba670083d3a61370f4dfeb11b:8')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Date_Expected_Return', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
+                        <label>{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
                         <span ng-show="vm.domain.gtSetup.allowNullDateOfReturn == 'F'" class="required">*</span>
                     </div>
                     <div class="col-sm-6 ">
-                        <input type="datetime-local" class="form-control"  ng-model="vm.domain.outToSupplierInfo.dateOfExpectedReturnForUI" ng-change="">
+                        <input type="datetime-local" class="form-control"  ng-model="vm.domain.outToSupplierInfo.dateOfExpectedReturnForUI" ng-change=""
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', 'a9114a4d1b2b28c23ae5193057f3d5df77aabf1ba670083d3a61370f4dfeb11b:9')" >
                     </div>
                 </div>
             </div>

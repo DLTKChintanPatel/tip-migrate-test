@@ -8,9 +8,11 @@
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label ng-mouseenter="vm.openHelpInfo('Complimentary_Close', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMPLIMENTARY_CLOSE}}</label>
-                    <input type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength='60' autocomplete="off" ng-model="vm.domain.modifiedRecord.complimentaryClose" ng-disabled="vm.isFieldReadOnly()" ng-change="vm.valueChanged()"/>
-                    <datalist id="complimentaryClose">
+                    <label>{{vm.vari[0].COMPLIMENTARY_CLOSE}}</label>
+                    <input type="text" name="compClose" list="complimentaryClose" class="form-control" maxlength='60' autocomplete="off"
+                    ng-model="vm.domain.modifiedRecord.complimentaryClose" ng-disabled="vm.isFieldReadOnly()" ng-change="vm.valueChanged()"
+                    ng-focus="vm.helpModalListener(vm.vari[0].COMPLIMENTARY_CLOSE, 'Complimentary_Close', 'e43614f63c19cbacaed0e23455f4eb2394ee47dcefe7fdd13a1f0f51d22253ff:0')" />
+                    <datalist id="complimentaryClose" ng-focus="vm.helpModalListener(vm.vari[0].COMPLIMENTARY_CLOSE, 'Complimentary_Close', 'e43614f63c19cbacaed0e23455f4eb2394ee47dcefe7fdd13a1f0f51d22253ff:1')" >
                         <option value="Sincerely">Sincerely</option>
                         <option value="Respectfully">Respectfully</option>
                         <option value="Regards">Regards</option>
@@ -25,9 +27,10 @@
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label ng-mouseenter="vm.openHelpInfo('Author', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTHOR}}</label>
+                    <label>{{vm.vari[0].AUTHOR}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.author" ng-disabled='vm.isFieldReadOnly()'
-                        ng-change="vm.valueChanged()" maxlength='40'  name="none" autocomplete="off"/>
+                        ng-change="vm.valueChanged()" maxlength='40'  name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].AUTHOR, 'Author', 'e43614f63c19cbacaed0e23455f4eb2394ee47dcefe7fdd13a1f0f51d22253ff:2')" />
                 </div>
             </div>
         </div>
@@ -38,9 +41,10 @@
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label ng-mouseenter="vm.openHelpInfo('Authors_Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTHORS_TITLE}}</label>
+                    <label>{{vm.vari[0].AUTHORS_TITLE}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.authorTitle" ng-disabled='vm.isFieldReadOnly()'
-                        ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/>
+                        ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].AUTHORS_TITLE, 'Authors_Title', 'e43614f63c19cbacaed0e23455f4eb2394ee47dcefe7fdd13a1f0f51d22253ff:3')" />
                 </div>
             </div>
         </div>

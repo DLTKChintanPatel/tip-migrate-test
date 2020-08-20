@@ -19,15 +19,15 @@
                     <div class="row">
                         <div class="col-md-4"></div>
                         <div class="col-md-4">
-                            <label ng-mouseenter="vm.openHelpInfo('License_Usage_Info_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AVERAGE}}</label>
+                            <label ng-focus="vm.helpModalListener(vm.vari[0].AVERAGE, 'License_Usage_Info_GB', '146125f68e0edaf13bdc3b692269a318f547b2e3354d42448c459bf17eb31955:0')" >{{vm.vari[0].AVERAGE}}</label>
                         </div>
                         <div class="col-md-4">
-                            <label ng-mouseenter="vm.openHelpInfo('License_Usage_Info_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PEAK}}</label>
+                            <label ng-focus="vm.helpModalListener(vm.vari[0].PEAK, 'License_Usage_Info_GB', '146125f68e0edaf13bdc3b692269a318f547b2e3354d42448c459bf17eb31955:1')" >{{vm.vari[0].PEAK}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-4">
-                            <label ng-mouseenter="vm.openHelpInfo('License_Usage_Info_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CURRENT_DAY}}</label>
+                            <label ng-focus="vm.helpModalListener(vm.vari[0].CURRENT_DAY, 'License_Usage_Info_GB', '146125f68e0edaf13bdc3b692269a318f547b2e3354d42448c459bf17eb31955:2')" >{{vm.vari[0].CURRENT_DAY}}</label>
                         </div>
                         <div class="col-md-4">
                             <input type="text" class="form-control uppercase" ng-model="vm.currentAvg" ng-readonly="true"  autocomplete="off">
@@ -38,7 +38,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-4">
-                            <label ng-mouseenter="vm.openHelpInfo('License_Usage_Info_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREVIOUS_7_DAYS}}</label>
+                            <label ng-focus="vm.helpModalListener(vm.vari[0].PREVIOUS_7_DAYS, 'License_Usage_Info_GB', '146125f68e0edaf13bdc3b692269a318f547b2e3354d42448c459bf17eb31955:3')" >{{vm.vari[0].PREVIOUS_7_DAYS}}</label>
                         </div>
                         <div class="col-md-4">
                             <input type="text" class="form-control uppercase" ng-model="vm.weekAvg" ng-readonly="true"  autocomplete="off">
@@ -49,7 +49,7 @@
                     </div>
                     <div class="row">
                         <div class="col-md-4">
-                            <label ng-mouseenter="vm.openHelpInfo('License_Usage_Info_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREVIOUS_30_DAYS}}</label>
+                            <label ng-focus="vm.helpModalListener(vm.vari[0].PREVIOUS_30_DAYS, 'License_Usage_Info_GB', '146125f68e0edaf13bdc3b692269a318f547b2e3354d42448c459bf17eb31955:4')" >{{vm.vari[0].PREVIOUS_30_DAYS}}</label>
                         </div>
                         <div class="col-md-4">
                             <input type="text" class="form-control uppercase" ng-model="vm.monthAvg" ng-readonly="true"  autocomplete="off">
@@ -62,12 +62,13 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].USER_COUNT_INFORMATION}}">{{vm.vari[0].USER_COUNT_INFORMATION}}</legend>
                     <div>
-                        <div id="buShowCheckBox" dx-check-box='{ onValueChanged: refresh}' ng-change="vm.refresh()" ng-model="vm.domain.showAllBu" ></div>
-                        <label ng-mouseenter="vm.openHelpInfo('User_Count_Info_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_ALL_BUSINESS_UNITS}}</label>
+                        <div id="buShowCheckBox" dx-check-box='{ onValueChanged: refresh}' ng-change="vm.refresh()" ng-model="vm.domain.showAllBu"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ALL_BUSINESS_UNITS, 'User_Count_Info_GB', '146125f68e0edaf13bdc3b692269a318f547b2e3354d42448c459bf17eb31955:5')" ></div>
+                        <label>{{vm.vari[0].SHOW_ALL_BUSINESS_UNITS}}</label>
                     </div>
                     <div>
-                        <label ng-mouseenter="vm.openHelpInfo('User_Count_Info_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_USER_COUNT}}</label>
-                        <input type="text" id="userCountTotal" class="form-control uppercase" ng-model="vm.totalUserCount" ng-readonly="true"  autocomplete="off">
+                        <label>{{vm.vari[0].TOTAL_USER_COUNT}}</label>
+                        <input type="text" id="userCountTotal" class="form-control uppercase" ng-model="vm.totalUserCount" ng-readonly="true"  autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_USER_COUNT, 'User_Count_Info_GB', '146125f68e0edaf13bdc3b692269a318f547b2e3354d42448c459bf17eb31955:6')">
                     </div>
                 </fieldset>
             </div>

@@ -31,19 +31,21 @@
                     <div class="row">
                         <div class="col-md-4">
                             <div class="col-sm-12 has-feedback">
-                                <label ng-mouseenter="vm.openHelpInfo('Date_Next_Calibration_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                                <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="date"
                                     id="calDueDatebyEmployee" ng-model="vm.currentSelectedRecord.calDueDate"
-                                    ng-disabled="true" />
+                                    ng-disabled="true"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'a2767b06f6ef4400e5a149c1c7c6bb2d124d02ff4075403b3dd8accdfafbaf78:0')" />
                             </div>
                         </div>
                         <div class="col-md-8">
                             <div class="col-sm-12 has-feedback">
-                                <label ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                                <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                                 <span ng-show="vm.gtSetup.locValidate == 'V'" class="required">*</span>
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true"
                                     id="locationbyEmployee" ng-model="vm.currentSelectedRecord.location"
-                                    ng-disabled="vm.fieldReadOnly()"  name="locationbyEmployee" autocomplete="off"/>
+                                    ng-disabled="vm.fieldReadOnly()"  name="locationbyEmployee" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'a2767b06f6ef4400e5a149c1c7c6bb2d124d02ff4075403b3dd8accdfafbaf78:1')" />
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openStockRoomLocFindForm()"
                                     style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
@@ -60,7 +62,8 @@
                             <div class="col-md-8">
                                 <select class="form-control" ng-model="vm.currentSelectedRecord.gtStatusCode"
                                     ng-change="vm.valueChanged()"
-                                    ng-options="assetStatus for assetStatus in vm.assetStatusList"></select>
+                                    ng-options="assetStatus for assetStatus in vm.assetStatusList"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].ASSET_STATUS, 'ASSET_STATUS', 'a2767b06f6ef4400e5a149c1c7c6bb2d124d02ff4075403b3dd8accdfafbaf78:2')" ></select>
                             </div>
                         </div>
                         <div class="col-md-4">
@@ -69,7 +72,8 @@
                                 <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true"
                                     id="assetCriticalityCodeByEmployee"
                                     ng-model="vm.currentSelectedRecord.toolCriticalityCode"
-                                    ng-disabled="vm.fieldReadOnly()"  name="assetCriticalityCodeByEmployee" autocomplete="off"/>
+                                    ng-disabled="vm.fieldReadOnly()"  name="assetCriticalityCodeByEmployee" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].ASSET_CRITICALITY_CODE, 'ASSET_CRITICALITY_CODE', 'a2767b06f6ef4400e5a149c1c7c6bb2d124d02ff4075403b3dd8accdfafbaf78:3')" />
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openAssetCriticalityFind()"
                                     style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
@@ -79,11 +83,12 @@
                         </div>
                         <div class="col-md-4">
                             <div class="col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY}}</label>
+                                <label>{{vm.vari[0].PRIORITY}}</label>
                             </div>
                             <div class="col-md-8">
                                 <select class="form-control" ng-model="vm.currentSelectedRecord.priority"
-                                    ng-options="priority for priority in vm.priorityList"></select>
+                                    ng-options="priority for priority in vm.priorityList"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Priority', 'a2767b06f6ef4400e5a149c1c7c6bb2d124d02ff4075403b3dd8accdfafbaf78:4')"></select>
                             </div>
                         </div>
                     </div>

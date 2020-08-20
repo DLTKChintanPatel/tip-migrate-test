@@ -3,7 +3,9 @@
         <div class="col-md-12 col-sm-12">
             <div class="pull-right flex-box">
                 <div class="active-box">
-                    <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                    <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                    ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '19754ccc02380eb653221f564e75c44b338e2e4c42c1690015ea509df38bc087:0')" ></div>
+                    <label> {{vm.vari[0].ACTIVE}}</label>
                 </div>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
@@ -13,12 +15,14 @@
     <div class="row">
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RISK_ASSESSMENT_LEVEL}}" ng-mouseenter="vm.openHelpInfo('Risk_Assessment_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RISK_ASSESSMENT_LEVEL}}</label>
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.riskAssessmentLevel" capitalize="true" ng-enter="vm.performQuery()" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RISK_ASSESSMENT_LEVEL}}">{{vm.vari[0].RISK_ASSESSMENT_LEVEL}}</label>
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.riskAssessmentLevel" capitalize="true" ng-enter="vm.performQuery()"
+                name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RISK_ASSESSMENT_LEVEL, 'Risk_Assessment_Code', '19754ccc02380eb653221f564e75c44b338e2e4c42c1690015ea509df38bc087:1')" >
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.riskAssessmentDescription" maxlength="40" ng-enter="vm.performQuery()" name="none1" autocomplete="off">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.queryData.riskAssessmentDescription" maxlength="40" ng-enter="vm.performQuery()"
+                name="none1" autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '19754ccc02380eb653221f564e75c44b338e2e4c42c1690015ea509df38bc087:2')" >
             </div>
         </div>
     </div>

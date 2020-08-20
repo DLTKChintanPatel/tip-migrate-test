@@ -7,7 +7,8 @@
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input id="notificationTemplate" type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.notiTempltReassigned"
-                        ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notiTempltReassigned')"/>
+                        ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" ng-blur="vm.validateNotificationTemplate('notiTempltReassigned')"
+                        ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', 'fbe2525cb5d0e055863b8e11aac70b11e4a70b7d473c1b22ef82d8df3e595838:0')" />
                     <span ng-click="vm.openNotificationTemplateFindForm('notiTempltReassigned')"
                         ng-hide="vm.domain.isScreenReadOnly"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -16,10 +17,11 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}" ng-mouseenter="vm.openHelpInfo('Send_Email_with_CA_reassignments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}">
                         <input type="checkbox"  ng-model="vm.domain.currentSelectedRecord.caTypeExt.useEmailForCa"
                         ng-true-value="'T'" ng-false-value="'F'"
-                        ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"/>
+                        ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS, 'Send_Email_with_CA_reassignments', 'fbe2525cb5d0e055863b8e11aac70b11e4a70b7d473c1b22ef82d8df3e595838:1')"/>
                         {{vm.vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}
                     </label>
                 </div>

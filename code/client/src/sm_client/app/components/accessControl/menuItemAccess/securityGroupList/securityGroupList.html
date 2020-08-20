@@ -37,15 +37,19 @@
             </div>
             <div class="modal-body">
                 <div class="col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Copy_Wizard_Button', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COPY_FROM}}</label>
-                    <select class="form-control" ng-model="vm.copySource" ng-options="secGroup.securityGroup for secGroup in vm.domain.securityGroupGridData"></select>
+                    <label>{{vm.vari[0].COPY_FROM}}</label>
+                    <select class="form-control" ng-model="vm.copySource" ng-options="secGroup.securityGroup for secGroup in vm.domain.securityGroupGridData"
+                    ng-focus="vm.helpModalListener(vm.vari[0].COPY_FROM, 'Copy_Wizard_Button', '8b34ab85aa2b06af176a7d493fccc600f5f5d4889d42e4400f56774b3c4593bb:0')" >
+                </select>
                 </div>
                 <div class="col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Copy_Wizard_Button', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COPY_TO}}</label>
-                    <select class="form-control" ng-model="vm.copyTarget" ng-options="secGroup.securityGroup for secGroup in vm.domain.securityGroupGridData" ng-change="vm.copyWizardCheck()"></select>
+                    <label>{{vm.vari[0].COPY_TO}}</label>
+                    <select class="form-control" ng-model="vm.copyTarget" ng-options="secGroup.securityGroup for secGroup in vm.domain.securityGroupGridData"
+                    ng-change="vm.copyWizardCheck()" ng-focus="vm.helpModalListener(vm.vari[0].COPY_TO, 'Copy_Wizard_Button', '8b34ab85aa2b06af176a7d493fccc600f5f5d4889d42e4400f56774b3c4593bb:1')" >
+                </select>
                 </div>
                 <div class="col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Copy_Wizard_Button', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COPY_WIZARD_DIALOG_TEXT}}</label>
+                    <label ng-focus="vm.helpModalListener(vm.vari[0].COPY_WIZARD_DIALOG_TEXT, 'Copy_Wizard_Button', '8b34ab85aa2b06af176a7d493fccc600f5f5d4889d42e4400f56774b3c4593bb:2')" >{{vm.vari[0].COPY_WIZARD_DIALOG_TEXT}}</label>
                 </div>
             </div>
             <div class="modal-footer">

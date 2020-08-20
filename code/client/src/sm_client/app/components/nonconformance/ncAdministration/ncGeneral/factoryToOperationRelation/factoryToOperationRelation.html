@@ -3,16 +3,18 @@
         <div class="col-md-6">
             <div class="row">
                 <div class="col-sm-2 col-md-1 col-lg-1">
-                    <label ng-mouseenter="vm.openHelpInfo('Factory_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FACTORY_CODE}}</label>
+                    <label>{{vm.vari[0].FACTORY_CODE}}</label>
                 </div>
                 <div class="col-md-4 col-md-4 col-lg-4">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedFactory.factoryCode" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedFactory.factoryCode" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', '834c5b5f17fa0a8d6dd03d5ed4e658db38dbd443d11ded431a5fdccb7bc45cb4:0')" >
                 </div>
                 <div class="col-sm-3 col-md-2 col-lg-2">
-                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                    <label>{{vm.vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-md-5 col-md-5 col-lg-5">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedFactory.factoryDesc" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedFactory.factoryDesc" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '834c5b5f17fa0a8d6dd03d5ed4e658db38dbd443d11ded431a5fdccb7bc45cb4:1')" >
                 </div>
             </div>
         </div>

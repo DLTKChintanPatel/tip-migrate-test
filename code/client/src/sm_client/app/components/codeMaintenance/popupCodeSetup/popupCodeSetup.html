@@ -6,26 +6,28 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-sm-3 col-md-1 col-lg-1">
-            <label ng-mouseenter="vm.openHelpInfo('Pop_Up_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].POPUP_NAME}}</label>
+            <label>{{vm.vari[0].POPUP_NAME}}</label>
         </div>
         <div class="col-sm-5 col-md-3 col-lg-3">
             <select class="form-control" ng-disabled="vm.popupCodeSetupDataEdited == true" ng-model="vm.currentSelectedPopupName" ng-change="vm.updatePopupName()"
-                ng-options="item.formDesc for item in vm.listOfPopupForms"></select>
+                ng-options="item.formDesc for item in vm.listOfPopupForms"
+                ng-focus="vm.helpModalListener(vm.vari[0].POPUP_NAME, 'Pop_Up_Name', '8fb755f7cc459490e57f5ab789e57ed5d8f02b78e0a360be0d13f47fcd5bba45:0')"></select>
         </div>
         <div class="col-md-6">
-            <label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+            <label>
                 {{vm.vari[0].ACTIVE}}
-                <input type="checkbox" ng-disabled="vm.popupCodeSetupDataEdited == true" ng-change="vm.populatePopupCodeSetupGridData()" ng-model="vm.displayActiveRecords" ng-true-value="'T'" ng-false-value="'F'" > 
+                <input type="checkbox" ng-disabled="vm.popupCodeSetupDataEdited == true" ng-change="vm.populatePopupCodeSetupGridData()" ng-model="vm.displayActiveRecords"
+                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '8fb755f7cc459490e57f5ab789e57ed5d8f02b78e0a360be0d13f47fcd5bba45:1')" > 
             </label>                                  
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-sm-3 col-md-1 col-lg-1">
-            <label ng-mouseenter="vm.openHelpInfo('Pop_Up_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].POPUP_CODE}}</label>
+            <label>{{vm.vari[0].POPUP_CODE}}</label>
         </div>
         <div class="col-sm-5 col-md-3 col-lg-3">
             <select class="form-control" ng-disabled="vm.popupCodeSetupDataEdited == true" ng-model="vm.currentSelectedPopupCode" ng-change="vm.updatePopupCode()"
-                ng-options="item.codeName for item in vm.listOfPopupCodes"></select>
+                ng-options="item.codeName for item in vm.listOfPopupCodes" ng-focus="vm.helpModalListener(vm.vari[0].POPUP_CODE, 'Pop_Up_Code', '8fb755f7cc459490e57f5ab789e57ed5d8f02b78e0a360be0d13f47fcd5bba45:2')"></select>
         </div>
     </div>
     <div class="row margin-btn-rows">

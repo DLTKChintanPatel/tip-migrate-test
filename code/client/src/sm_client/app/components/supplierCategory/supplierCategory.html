@@ -73,41 +73,41 @@
             <div class="row ">
                 <div class="col-md-4 col-sm-6 col-xs-12">
                     <div>
-                        <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-mouseenter="vm.openHelpInfo('Scale_Factors', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SCALE_FACTOR}}</label>
+                        <label class="sr-cat-header-fontsize" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-focus="vm.helpModalListener(vm.vari[0].SCALE_FACTOR, 'Scale_Factors', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:0')" >{{vm.vari[0].SCALE_FACTOR}}</label>
                         <hr class="sqm-hr">
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].SR_CATEGORY}}">
-                            <label class="wrap-lablel" style="width:95px" ng-mouseenter="vm.openHelpInfo('SR_Category', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SR_CATEGORY}}</label>
-                            <input type="text"  id="generalSrCategory" class="form-control uppercase" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.srCategory" ng-change="vm.updateField()" name="generalSrCategory" autocomplete="off">
+                            <label class="wrap-lablel" style="width:95px" >{{vm.vari[0].SR_CATEGORY}}</label>
+                            <input type="text"  id="generalSrCategory" class="form-control uppercase" ng-readonly="vm.isSrSetupReadOnly" ng-model="vm.srCategory" ng-change="vm.updateField()" name="generalSrCategory" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SR_CATEGORY, 'SR_Category', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:1')">
                         </div>
                         <div class="row ">
                         <div class="col-xs-12">
                         <div ng-attr-title="{{vm.vari[0].DESCRIPTION}}">
                             <span>
-                            <label class="wrap-lablel" style="width:95px" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                            <label class="wrap-lablel" style="width:95px" >{{vm.vari[0].DESCRIPTION}}</label>
                             <label ng-click="vm.openZoomMemoForm(vm.descElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                            <textarea id="" class="form-control" cols="30" rows="5" ng-model="vm.ta.srCategoryDescription" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></textarea>
+                            <textarea id="" class="form-control" cols="30" rows="5" ng-model="vm.ta.srCategoryDescription" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:2')"></textarea>
                         </div>
                         </div>
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}">
-                            <label ng-mouseenter="vm.openHelpInfo('Use_Active_Cal_Months', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>
-                            <select ng-options="key as value for (key, value) in vm.activeOrCalendarMonths" class="form-control" ng-model="vm.calcActiveOrCal" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                            <label >{{vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS}}</label>
+                            <select ng-options="key as value for (key, value) in vm.activeOrCalendarMonths" class="form-control" ng-model="vm.calcActiveOrCal" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].USE_ACTIVE_OR_CALENDAR_MONTHS_WHEN_PROCESSING_BLENDED_RATINGS, 'Use_Active_Cal_Months', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:3')"></select>
                         </div>
                         <div class="equal-margin" ng-attr-title="{{vm.vari[0].RATINGS_UTILIZE_WORK_DAY_CALENDAR}}">
                             <label>NOTE:{{vm.vari[0].RATINGS_UTILIZE_WORK_DAY_CALENDAR}}</label>
                         </div>
                         <div class="equal-margin">
-                            <label ng-attr-title="{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}" ng-mouseenter="vm.openHelpInfo('Consider_a_supplier_dormant', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}</label>
-                            <input type="text" validate-number class="form-control" ng-model="vm.dormantInactiveMonths" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                            <label ng-attr-title="{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}" >{{vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A}}</label>
+                            <input type="text" validate-number class="form-control" ng-model="vm.dormantInactiveMonths" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].CONSIDER_A_SUPPLIER_DORMANT_WHEN_THE_NUMBER_OF_CONSECUTIVE_INACTIVE_MONTHS_N_OR_A, 'Consider_a_supplier_dormant', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:4')">
                         </div>
                     </div>
                     <div>
-                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:95px" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
+                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:95px" ng-attr-title="{{vm.vari[0].REVISION}}" >{{vm.vari[0].REVISION}}</label>
                         <hr class="sqm-hr">
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].VERSION}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].VERSION}}</label>
-                            <input type="text" class="form-control" ng-readonly="true" ng-disabled="true" ng-model="vm.srCategoryRevision" ng-change="vm.updateField()" name="none" autocomplete="off">
+                            <input type="text" class="form-control" ng-readonly="true" ng-disabled="true" ng-model="vm.srCategoryRevision" ng-change="vm.updateField()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:5')">
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].REVISION_BY}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].REVISION_BY}}</label>
@@ -119,8 +119,8 @@
                             </div>
                         </div>
                         <div class="equal-margin">
-                            <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}" class="wrap-lablel" style="width:95px" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
-                            <input type="text" class="form-control" ng-readonly="true" ng-disabled="true" ng-model="vm.srCategoryDateRevised" ng-change="vm.updateField()" name="none" autocomplete="off">
+                            <label ng-attr-title="{{vm.vari[0].DATE_REVISED}}" class="wrap-lablel" style="width:95px" >{{vm.vari[0].DATE_REVISED}}</label>
+                            <input type="text" class="form-control" ng-readonly="true" ng-disabled="true" ng-model="vm.srCategoryDateRevised" ng-change="vm.updateField()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:6')">
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].INTERNAL_CONTACT}}" class="wrap-lablel" style="width:95px">{{vm.vari[0].INTERNAL_CONTACT}}</label>
@@ -149,55 +149,55 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:112px" ng-attr-title="{{vm.vari[0].BID_CALCULATOR}}">{{vm.vari[0].BID_CALCULATOR}}</label>
                     <hr class="sqm-hr">
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}" ng-mouseenter="vm.openHelpInfo('Use_certif_value_from', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}</label>
-                        <select ng-options="key as value for (key, value) in vm.certValue" class="form-control" ng-model="vm.srCertFromSmPn" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                        <label ng-attr-title="{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}" >{{vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH}}</label>
+                        <select ng-options="key as value for (key, value) in vm.certValue" class="form-control" ng-model="vm.srCertFromSmPn" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].EVALUATE_CERTIFICATION_VALUE_FROM_SUPPLIER_MASTER_PART_NUM_OR_BOTH, 'Use_certif_value_from', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:7')"></select>
                     </div>
                     <div class="row">
                         <div class="col-sm-9">
                             <label class="sr-cat-header-fontsize wrap-lablel" style="width:150px" ng-attr-title="{{vm.vari[0].CREDIT_CERTIFICATION}}">{{vm.vari[0].CREDIT_CERTIFICATION}}</label>
                             <hr class="sqm-hr">
                             <div class="">
-                                <label class="wrap-lablel" style="width:100px" ng-attr-title="{{vm.vari[0].DOLLAR_AMOUNT}}" ng-mouseenter="vm.openHelpInfo('Credit_Dollar', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DOLLAR_AMOUNT}}</label>
-                                <input type="text" validate-number class="form-control" ng-model="vm.certCreditAmount" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                <label class="wrap-lablel" style="width:100px" ng-attr-title="{{vm.vari[0].DOLLAR_AMOUNT}}" >{{vm.vari[0].DOLLAR_AMOUNT}}</label>
+                                <input type="text" validate-number class="form-control" ng-model="vm.certCreditAmount" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].DOLLAR_AMOUNT, 'Credit_Dollar', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:8')">
                             </div>
                             <div >
-                                <label class="wrap-lablel" style="width:95px" ng-attr-title="{{vm.vari[0].PERCENTAGE}}" ng-mouseenter="vm.openHelpInfo('Credit_Percentage', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERCENTAGE}}</label>
-                                <input type="text" validate-number class="form-control" ng-model="vm.certCreditPercnt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                <label class="wrap-lablel" style="width:95px" ng-attr-title="{{vm.vari[0].PERCENTAGE}}" >{{vm.vari[0].PERCENTAGE}}</label>
+                                <input type="text" validate-number class="form-control" ng-model="vm.certCreditPercnt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].PERCENTAGE, 'Credit_Percentage', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:9')">
                             </div>
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-9">
-                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].USE_RATING_OF}}" ng-mouseenter="vm.openHelpInfo('Use_Rating_Of', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_RATING_OF}}</label>
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].USE_RATING_OF}}" >{{vm.vari[0].USE_RATING_OF}}</label>
                             <hr class="sqm-hr">
-                            <select ng-options="key as value for (key, value) in vm.ratingOptions" class="form-control" ng-model="vm.bidcalcUseRate" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                            <select ng-options="key as value for (key, value) in vm.ratingOptions" class="form-control" ng-model="vm.bidcalcUseRate" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].USE_RATING_OF, 'Use_Rating_Of', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:10')"></select>
                         </div>
                     </div>
                     <!--<div class="row equal-margin">
                         <div class="col-sm-9">
-                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-mouseenter="vm.openHelpInfo('If_No_Activity_Receipts', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IF_NO_ACTIVITY_IN_PERIOD}}</label>
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-focus="vm.helpModalListener(vm.vari[0].IF_NO_ACTIVITY_IN_PERIOD, 'If_No_Activity_Receipts', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:11')" >{{vm.vari[0].IF_NO_ACTIVITY_IN_PERIOD}}</label>
                             <hr class="sqm-hr">
                             <div class="equal-margin">
-                                <label ng-attr-title="{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}" ng-mouseenter="vm.openHelpInfo('If_No_Activity_Receipts', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
-                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoActiv"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.onCarryOverPrevMonthNoActivity()">
+                                <label ng-attr-title="{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}" >{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
+                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoActiv"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.onCarryOverPrevMonthNoActivity()" ng-focus="vm.helpModalListener(vm.vari[0].CARRY_OVER_PREVIOUS_MONTH, 'If_No_Activity_Receipts', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:12')">
                             </div>
                             <div class="equal-margin">
-                                <label ng-attr-title="{{vm.vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px" ng-mouseenter="vm.openHelpInfo('If_No_Activity_Receipts', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RATING_APPLIED}}</label>
-                                <input type="text" validate-number class="form-control" ng-readonly="vm.carryoverForNoActiv != 'F'" ng-model="vm.valueForNoActiv" ng-change="vm.updateField()">
+                                <label ng-attr-title="{{vm.vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px" >{{vm.vari[0].RATING_APPLIED}}</label>
+                                <input type="text" validate-number class="form-control" ng-readonly="vm.carryoverForNoActiv != 'F'" ng-model="vm.valueForNoActiv" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].RATING_APPLIED, 'If_No_Activity_Receipts', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:13')">
                             </div>
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-9">
-                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].IF_NO_ACTIVITY_IN_PERIOD}}" ng-mouseenter="vm.openHelpInfo('If_No_Activity_Receipts', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IF_NO_RECEIPTS_IN_PERIOD}}</label>
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].IF_NO_ACTIVITY_IN_PERIOD}}" ng-focus="vm.helpModalListener(vm.vari[0].IF_NO_RECEIPTS_IN_PERIOD, 'If_No_Activity_Receipts', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:14')" >{{vm.vari[0].IF_NO_RECEIPTS_IN_PERIOD}}</label>
                             <hr class="sqm-hr">
                             <div class="equal-margin">
-                                <label ng-attr-title="{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}" ng-mouseenter="vm.openHelpInfo('If_No_Activity_Receipts', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
-                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoRecpt"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.onCarryOverPrevMonthNoReceipt()">
+                                <label ng-attr-title="{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}" >{{vm.vari[0].CARRY_OVER_PREVIOUS_MONTH}}</label>
+                                <input type="checkbox" class="sqm-checkbox" ng-model="vm.carryoverForNoRecpt"  ng-true-value="'T'" ng-false-value="'F'" style="float:right" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.onCarryOverPrevMonthNoReceipt()" ng-focus="vm.helpModalListener(vm.vari[0].CARRY_OVER_PREVIOUS_MONTH, 'If_No_Activity_Receipts', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:15')">
                             </div>
                             <div class="equal-margin">
-                                <label ng-attr-title="{{vm.vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px" ng-mouseenter="vm.openHelpInfo('If_No_Activity_Receipts', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RATING_APPLIED}}</label>
-                                <input type="text" validate-number class="form-control" ng-readonly="vm.carryoverForNoRecpt != 'F'" ng-model="vm.valueForNoRecpt" ng-change="vm.updateField()">
+                                <label ng-attr-title="{{vm.vari[0].RATING_APPLIED}}" class="wrap-lablel" style="width:95px" >{{vm.vari[0].RATING_APPLIED}}</label>
+                                <input type="text" validate-number class="form-control" ng-readonly="vm.carryoverForNoRecpt != 'F'" ng-model="vm.valueForNoRecpt" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].RATING_APPLIED, 'If_No_Activity_Receipts', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:16')">
                             </div>
                         </div>
                     </div>-->
@@ -205,7 +205,7 @@
 
                 <div class="col-md-4 col-sm-6 col-xs-12">
                     
-                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:175px" ng-attr-title="{{vm.vari[0].SKIP_LOT_MANAGEMENT}}" ng-mouseenter="vm.openHelpInfo('Skip_Lot_Management_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKIP_LOT_MANAGEMENT}}</label>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:175px" ng-attr-title="{{vm.vari[0].SKIP_LOT_MANAGEMENT}}" ng-focus="vm.helpModalListener(vm.vari[0].SKIP_LOT_MANAGEMENT, 'Skip_Lot_Management_GB', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:17')" >{{vm.vari[0].SKIP_LOT_MANAGEMENT}}</label>
                     <hr class="sqm-hr">
                     <div>
                         <div >
@@ -237,19 +237,19 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-9">
-                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:117px" ng-attr-title="{{vm.vari[0].SKIP_PARAMETERS}}" ng-mouseenter="vm.openHelpInfo('SKIP_PARAMETERS', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKIP_PARAMETERS}}</label>
+                            <label class="sr-cat-header-fontsize wrap-lablel" style="width:117px" ng-attr-title="{{vm.vari[0].SKIP_PARAMETERS}}" ng-focus="vm.helpModalListener(vm.vari[0].SKIP_PARAMETERS, 'SKIP_PARAMETERS', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:18')" >{{vm.vari[0].SKIP_PARAMETERS}}</label>
                             <hr class="sqm-hr">
                             <div>   
-                                <label ng-attr-title="{{vm.vari[0].SKIP_LOTS}}" class="wrap-lablel" style="width:117px" ng-mouseenter="vm.openHelpInfo('Skip_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKIP_LOTS}}</label>
-                                <input type="text" validate-number class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.skipFrequency" ng-click="alert(vm.skipLotUseRating)" ng-change="vm.updateField()">
+                                <label ng-attr-title="{{vm.vari[0].SKIP_LOTS}}" class="wrap-lablel" style="width:117px" >{{vm.vari[0].SKIP_LOTS}}</label>
+                                <input type="text" validate-number class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.skipFrequency" ng-click="alert(vm.skipLotUseRating)" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SKIP_LOTS, 'Skip_Lots', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:19')">
                             </div>
                             <div class="equal-margin">
-                                <label ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}" class="wrap-lablel" style="width:190px" ng-mouseenter="vm.openHelpInfo('Qualifying_Lots_Rqstd', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
-                                <input type="text" validate-number  class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.qualLotsReq" ng-change="vm.updateField()">
+                                <label ng-attr-title="{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}" class="wrap-lablel" style="width:190px" >{{vm.vari[0].QUALIFYING_LOTS_REQUESTED}}</label>
+                                <input type="text" validate-number  class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.qualLotsReq" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].QUALIFYING_LOTS_REQUESTED, 'Qualifying_Lots_Rqstd', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:20')">
                             </div>
                             <div >
-                                <label ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}" class="wrap-lablel" style="width:170px" ng-mouseenter="vm.openHelpInfo('Override_Num_Days', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
-                                <input type="text" validate-number  class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.overrideDays" ng-change="vm.updateField()">
+                                <label ng-attr-title="{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}" class="wrap-lablel" style="width:170px" >{{vm.vari[0].OVERRIDE_NUMBER_OF_DAYS}}</label>
+                                <input type="text" validate-number  class="form-control" ng-readonly="vm.isSrSetupReadOnly || vm.useInSkipLot == 'F'" ng-model="vm.overrideDays" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].OVERRIDE_NUMBER_OF_DAYS, 'Override_Num_Days', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:21')">
                             </div>
                             <div class="equal-margin">
                                 <label ng-attr-title="{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}" >{{vm.vari[0].WHEN_RATINGS_DROP_BELOW_ELIGIBLE_RATINGS_TURN_OFF_SKIP_LOT_FOR_SUPPLIERS_PARTS}}</label>
@@ -278,33 +278,33 @@
                         <hr class="sqm-hr">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}" class="wrap-lablel" style="width:405px" ng-mouseenter="vm.openHelpInfo('Points_Subtracted_for_CAs_Gen', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.caPoints" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}" class="wrap-lablel" style="width:405px" >{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED}}</label>
+                        <input type="text" validate-number class="form-control" ng-model="vm.caPoints" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_CORRECTIVE_ACTION_GENERATED, 'Points_Subtracted_for_CAs_Gen', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:22')">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}" class="wrap-lablel" style="width:465px" ng-mouseenter="vm.openHelpInfo('Points_Subtracted_for_Late_Response', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}</label>
-                        <input type="text" validate-number  class="form-control" ng-model="vm.caLatePoints" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}" class="wrap-lablel" style="width:465px" >{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION}}</label>
+                        <input type="text" validate-number  class="form-control" ng-model="vm.caLatePoints" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_RESPONSE_TO_A_CORRECTIVE_ACTION, 'Points_Subtracted_for_Late_Response', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:23')">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}" class="wrap-lablel" style="width:440px" ng-mouseenter="vm.openHelpInfo('Points_Subtracted_for_Late_Action', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.caLateFlwPnts" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label ng-attr-title="{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}" class="wrap-lablel" style="width:440px" >{{vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION}}</label>
+                        <input type="text" validate-number class="form-control" ng-model="vm.caLateFlwPnts" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].POINTS_TO_BE_SUBTRACTED_FOR_EACH_LATE_ACTION_ON_A_CORRECTIVE_ACTION, 'Points_Subtracted_for_Late_Action', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:24')">
                     </div>
                     <div class="equal-margin">
                         <label ng-attr-title="{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}" class="wrap-lablel" style="width:517px">{{vm.vari[0].INCLUDE_LATE_TASK_PLANNING_TASKS_WHEN_ACTION_DUE_POINTS_ARE_BEING_SUBTRACTED}}</label>
                         <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.includeLateTasks" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].CA_STATUS_RATE}}" class="wrap-lablel" style="width:440px" ng-mouseenter="vm.openHelpInfo('Base_rating_CA_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_STATUS_RATE}}</label>
-						<select ng-options="key as value for (key, value) in vm.caStatusRates" class="form-control" ng-model="vm.caStatusRate" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                        <label ng-attr-title="{{vm.vari[0].CA_STATUS_RATE}}" class="wrap-lablel" style="width:440px" >{{vm.vari[0].CA_STATUS_RATE}}</label>
+						<select ng-options="key as value for (key, value) in vm.caStatusRates" class="form-control" ng-model="vm.caStatusRate" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].CA_STATUS_RATE, 'Base_rating_CA_Status', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:25')"></select>
                         <!-- <input type="text" class="form-control" ng-model="vm.caStatusRate" ng-readonly="" ng-change="vm.updateField()" name="none" autocomplete="off"> -->
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}" class="wrap-lablel" style="width:517px" ng-mouseenter="vm.openHelpInfo('Use_Cause_Code_from_CCA', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}</label>
-                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useCaCcaCode" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly ">
+                        <label ng-attr-title="{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}" class="wrap-lablel" style="width:517px" >{{vm.vari[0].USE_CAUSE_CODE_FOR_COUNT}}</label>
+                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useCaCcaCode" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly " ng-focus="vm.helpModalListener(vm.vari[0].USE_CAUSE_CODE_FOR_COUNT, 'Use_Cause_Code_from_CCA', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:26')">
                     </div>
                     <div class="equal-margin">
-                        <label ng-attr-title="{{vm.vari[0].TREAT_NEG_TRUE_CA_RATING}}" class="wrap-lablel" style="width:517px" ng-mouseenter="vm.openHelpInfo('Treat_negative_True_CA_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TREAT_NEG_TRUE_CA_RATING}}</label>
-                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.ncAllowNegative" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly">
+                        <label ng-attr-title="{{vm.vari[0].TREAT_NEG_TRUE_CA_RATING}}" class="wrap-lablel" style="width:517px" >{{vm.vari[0].TREAT_NEG_TRUE_CA_RATING}}</label>
+                        <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.ncAllowNegative" ng-change="vm.updateField()" ng-disabled="vm.isSrSetupReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].TREAT_NEG_TRUE_CA_RATING, 'Treat_negative_True_CA_Rating', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:27')">
                     </div>
                 </div>
             </div>
@@ -325,82 +325,82 @@
                     <div class="col-sm-12 col-md-12">
                         <div class="col-sm-5 col-md-5">
                             <div class="equal-margin">
-                                <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-mouseenter="vm.openHelpInfo('Scale_Factors', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SCALE_FACTOR}}</label> 
+                                <label class="sr-cat-header-fontsize wrap-lablel" style="width:110px" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-focus="vm.helpModalListener(vm.vari[0].SCALE_FACTOR, 'Scale_Factors', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:28')" >{{vm.vari[0].SCALE_FACTOR}}</label> 
                                 <hr class="sqm-hr">
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
-                                    <label ng-attr-title="{{vm.vari[0].RATE_METHOD}}" class="wrap-lablel" style="width:105px" ng-mouseenter="vm.openHelpInfo('Rate_Method', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RATE_METHOD}}</label>
-                                    <select  ng-options="key as value for (key, value) in vm.RateMethod" class="form-control" ng-model="vm.winOrScaleDel" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                                    <label ng-attr-title="{{vm.vari[0].RATE_METHOD}}" class="wrap-lablel" style="width:105px" >{{vm.vari[0].RATE_METHOD}}</label>
+                                    <select  ng-options="key as value for (key, value) in vm.RateMethod" class="form-control" ng-model="vm.winOrScaleDel" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].RATE_METHOD, 'Rate_Method', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:29')"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
-                                    <label ng-attr-title="{{vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}" class="wrap-lablel" style="width:250px" ng-mouseenter="vm.openHelpInfo('Exclude_Receivers_with', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}</label>
-                                    <input type="text" class="form-control uppercase" ng-model="vm.recPurchaseTypes" ng-attr-title="{{vm.vari[0].ENTER_PURCHASE_SEP_SEMI_S_O}}" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
+                                    <label ng-attr-title="{{vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}" class="wrap-lablel" style="width:250px" >{{vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER}}</label>
+                                    <input type="text" class="form-control uppercase" ng-model="vm.recPurchaseTypes" ng-attr-title="{{vm.vari[0].ENTER_PURCHASE_SEP_SEMI_S_O}}" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].EXCLUDE_RECEIVERS_WITH_THIS_BUYER, 'Exclude_Receivers_with', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:30')">
                                 </div>
                             </div>
                             <div class="equal-margin">
-                                <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.qualUsesDateRec" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
-                                <label ng-attr-title="{{vm.vari[0].QUAL_USES_DATE_REC}}" class="wrap-lablel" style="width:517px" ng-mouseenter="vm.openHelpInfo('Base_Quality_ratings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUAL_USES_DATE_REC}}</label>
+                                <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.qualUsesDateRec" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].QUAL_USES_DATE_REC, 'Base_Quality_ratings', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:31')">
+                                <label ng-attr-title="{{vm.vari[0].QUAL_USES_DATE_REC}}" class="wrap-lablel" style="width:517px" >{{vm.vari[0].QUAL_USES_DATE_REC}}</label>
                             </div>
                             <div class="equal-margin">
-                                <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useWorkDays" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
-                                <label ng-attr-title="{{vm.vari[0].USE_WORK_DAYS_FOR_CALCULATION}}" class="wrap-lablel" style="width:517px" ng-mouseenter="vm.openHelpInfo('Use_Work_Days_for_Calculations', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_WORK_DAYS_FOR_CALCULATION}}</label>
+                                <input type="checkbox" style="float:right" class="sqm-checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.useWorkDays" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].USE_WORK_DAYS_FOR_CALCULATION, 'Use_Work_Days_for_Calculations', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:32')">
+                                <label ng-attr-title="{{vm.vari[0].USE_WORK_DAYS_FOR_CALCULATION}}" class="wrap-lablel" style="width:517px" >{{vm.vari[0].USE_WORK_DAYS_FOR_CALCULATION}}</label>
                             </div>
                             <div class="row">
                                 <div class="col-sm-6 col-md-6">
                                     <div class="equal-margin">
-                                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:180px" ng-attr-title="{{vm.vari[0].DATE_TYPE}}" ng-mouseenter="vm.openHelpInfo('Date_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_TYPE}}</label> 
+                                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:180px" ng-attr-title="{{vm.vari[0].DATE_TYPE}}" ng-focus="vm.helpModalListener(vm.vari[0].DATE_TYPE, 'Date_Type', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:33')" >{{vm.vari[0].DATE_TYPE}}</label> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateScheduled"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateRecDate('dateScheduled')">
-                                        <label ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}" ng-mouseenter="vm.openHelpInfo('Date_Scheduled', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_SCHEDULED}}</label>
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateScheduled"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateRecDate('dateScheduled')" ng-focus="vm.helpModalListener(vm.vari[0].DATE_SCHEDULED, 'Date_Scheduled', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:34')">
+                                        <label ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}" >{{vm.vari[0].DATE_SCHEDULED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDatePromised"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateRecDate('datePromised')">
-                                        <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}" ng-mouseenter="vm.openHelpInfo('Date_Originally_Promised', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDatePromised"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateRecDate('datePromised')" ng-focus="vm.helpModalListener(vm.vari[0].DATE_ORIGINALLY_PROMISED, 'Date_Originally_Promised', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:35')">
+                                        <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}" >{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateMRP"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateRecDate('dateMRP')">
-                                        <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}" ng-mouseenter="vm.openHelpInfo('Date_MRP_Needs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useRecDateMRP"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateRecDate('dateMRP')" ng-focus="vm.helpModalListener(vm.vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:36')">
+                                        <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}" >{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                                     </div>
                                     <div class="equal-margin">
                                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:150px" ng-attr-title="{{vm.vari[0].QUALITY_WEIGHTING}}">{{vm.vari[0].QUALITY_WEIGHTING}}</label> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div class="equal-margin">
-                                        <label ng-attr-title="{{vm.vari[0].PIECES}}" class="wrap-lablel" style="width:50px" ng-mouseenter="vm.openHelpInfo('Quality_Weighting_Pieces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PIECES}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.riWeightPieces" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <label ng-attr-title="{{vm.vari[0].PIECES}}" class="wrap-lablel" style="width:50px" >{{vm.vari[0].PIECES}}</label>
+                                        <input type="text" validate-number class="form-control" ng-model="vm.riWeightPieces" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].PIECES, 'Quality_Weighting_Pieces', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:37')">
                                     </div>
                                     <div class="equal-margin">
-                                        <label ng-attr-title="{{vm.vari[0].LOTS}}" class="wrap-lablel" style="width:50px" ng-mouseenter="vm.openHelpInfo('Quality_Weighting_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOTS}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.riWeightLots" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <label ng-attr-title="{{vm.vari[0].LOTS}}" class="wrap-lablel" style="width:50px" >{{vm.vari[0].LOTS}}</label>
+                                        <input type="text" validate-number class="form-control" ng-model="vm.riWeightLots" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].LOTS, 'Quality_Weighting_Lots', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:38')">
                                     </div>
                                 </div>
                                 <div class="col-sm-6 col-md-6">
                                     <div class="equal-margin">
-                                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:205px" ng-attr-title="{{vm.vari[0].RECEIVERS_WITH_NO_DATE}}" ng-mouseenter="vm.openHelpInfo('Receivers_with_No_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECEIVERS_WITH_NO_DATE}}</label> 
+                                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:205px" ng-attr-title="{{vm.vari[0].RECEIVERS_WITH_NO_DATE}}">{{vm.vari[0].RECEIVERS_WITH_NO_DATE}}</label> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div> 
-                                        <input type="radio" class="sqm-radio" ng-model="vm.nullDateOntime" value="F" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
-                                        <label ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" ng-mouseenter="vm.openHelpInfo('Receivers_with_No_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IGNORE_BLANK_DATES}}</label>
+                                        <input type="radio" class="sqm-radio" ng-model="vm.nullDateOntime" value="F" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].IGNORE_BLANK_DATES, 'Receivers_with_No_Date', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:39')">
+                                        <label ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" >{{vm.vari[0].IGNORE_BLANK_DATES}}</label>
                                     </div>
                                     <div>  
-                                        <input type="radio" class="sqm-radio" ng-model="vm.nullDateOntime" value="T" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
-                                        <label ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}" ng-mouseenter="vm.openHelpInfo('Receivers_with_No_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>
+                                        <input type="radio" class="sqm-radio" ng-model="vm.nullDateOntime" value="T" ng-attr-title="{{vm.vari[0].IGNORE_BLANK_DATES}}" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME, 'Receivers_with_No_Date', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:40')">
+                                        <label ng-attr-title="{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}" >{{vm.vari[0].TREAT_BLANK_DATES_AS_ON_TIME}}</label>
                                     </div>
                                     <div class="equal-margin" style="padding-top: 30px;">
                                         <label class="sr-cat-header-fontsize wrap-lablel" ng-attr-title="{{vm.vari[0].DELIVERY_WEIGHTING}}" style="width:205px">{{vm.vari[0].DELIVERY_WEIGHTING}}</label> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div class="equal-margin">
-                                        <label ng-attr-title="{{vm.vari[0].PIECES}}" class="wrap-lablel" style="width:205px" ng-mouseenter="vm.openHelpInfo('Delivery_Weighting_Pieces', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PIECES}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.riDelivPieces" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <label ng-attr-title="{{vm.vari[0].PIECES}}" class="wrap-lablel" style="width:205px" >{{vm.vari[0].PIECES}}</label>
+                                        <input type="text" validate-number class="form-control" ng-model="vm.riDelivPieces" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].PIECES, 'Delivery_Weighting_Pieces', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:41')">
                                     </div>
                                     <div class="equal-margin">
-                                        <label ng-attr-title="{{vm.vari[0].LOTS}}" class="wrap-lablel" style="width:205px" ng-mouseenter="vm.openHelpInfo('Delivery_Weighting_Lots', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOTS}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.riDelivLots" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <label ng-attr-title="{{vm.vari[0].LOTS}}" class="wrap-lablel" style="width:205px" >{{vm.vari[0].LOTS}}</label>
+                                        <input type="text" validate-number class="form-control" ng-model="vm.riDelivLots" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].LOTS, 'Delivery_Weighting_Lots', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:42')">
                                     </div>
                                 </div>
                             </div>    
@@ -413,14 +413,14 @@
                             <div class="row">
                                 <div class="col-sm-6 col-md-6">
                                     <div>
-                                        <label ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}" class="wrap-lablel" style="width:145px" ng-mouseenter="vm.openHelpInfo('Allowable_Days_Early', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.earlyShipDays" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <label ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}" class="wrap-lablel" style="width:145px" >{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
+                                        <input type="text" validate-number class="form-control" ng-model="vm.earlyShipDays" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_DAYS_EARLY, 'Allowable_Days_Early', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:43')">
                                     </div>
                                 </div> 
                                 <div class="col-sm-6 col-md-6">
                                     <div>
-                                        <label ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}" class="wrap-lablel" style="width:105px" ng-mouseenter="vm.openHelpInfo('Allowable_Days_Late', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOWABLE_LATE}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.lateShipDays" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <label ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}" class="wrap-lablel" style="width:105px" >{{vm.vari[0].ALLOWABLE_LATE}}</label>
+                                        <input type="text" validate-number class="form-control" ng-model="vm.lateShipDays" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_LATE, 'Allowable_Days_Late', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:44')">
                                     </div>
                             </div> 
                         </div>
@@ -428,7 +428,7 @@
                             <div class="col-sm-1 col-md-3"> </div>
                             <div class="col-sm-11 col-md-9">
                                 <div class="equal-margin">
-                                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:105px" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-mouseenter="vm.openHelpInfo('Scale_Factors', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SCALE_FACTOR}}</label>
+                                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:105px" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-focus="vm.helpModalListener(vm.vari[0].SCALE_FACTOR, 'Scale_Factors', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:45')" >{{vm.vari[0].SCALE_FACTOR}}</label>
                                     <hr class="sqm-hr">
                                 </div>
                             <tipgrid gridcontainer="vm.recDeliveryGridContainer" gridconfig="vm.recDeliveryScaleGridConfig" results="vm.recDeliveryScaleData" gridcanedit="vm.recDeliveryGridCanEdit"></tipgrid>
@@ -455,8 +455,8 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:200px" ng-attr-title="{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}">{{vm.vari[0].DISPOSITION_SCALE_FACTORS}}</label>
                     <hr class="sqm-hr">
                     <div>
-                        <label ng-attr-title="{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}" ng-mouseenter="vm.openHelpInfo('Use_NC_Scales_for_Calculations', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}</label>
-                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useNcScales"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"/>
+                        <label ng-attr-title="{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}" >{{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}</label>
+                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.useNcScales"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS, 'Use_NC_Scales_for_Calculations', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:46')"/>
                     </div>
                     <tipgrid gridcontainer="vm.ncScaleGridContainer" gridconfig="vm.ncScaleGridConfig" results="vm.ncScaleData" gridcanedit="vm.ncScaleGridCanEdit"></tipgrid>
                 </div>
@@ -504,67 +504,67 @@
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:135px" ng-attr-title="{{vm.vari[0].QUALITY_SETTINGS}}" ng-mouseenter="vm.openHelpInfo('Quality_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALITY_SETTINGS}}</label>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:135px" ng-attr-title="{{vm.vari[0].QUALITY_SETTINGS}}" ng-focus="vm.helpModalListener(vm.vari[0].QUALITY_SETTINGS, 'Quality_Settings', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:47')" >{{vm.vari[0].QUALITY_SETTINGS}}</label>
                     <hr class="sqm-hr">
                     <div>
-                        <label class="wrap-lablel" style="width:225px" ng-attr-title="{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Quality_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qualitativeAnalysisWeight" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label class="wrap-lablel" style="width:225px" ng-attr-title="{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}" >{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qualitativeAnalysisWeight" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT, 'Blended_Ratings_Quality_Settings', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:48')">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Quality_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qriQual" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}" >{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qriQual" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].RI_QUALITY_RATING_WEIGHT, 'Blended_Ratings_Quality_Settings', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:49')">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Quality_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.finalNcRatingWeight" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}" >{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.finalNcRatingWeight" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_NC_RATING_WEIGHT, 'Blended_Ratings_Quality_Settings', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:50')">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Quality_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qca" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}" >{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qca" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_CA_RATING_WEIGHT, 'Blended_Ratings_Quality_Settings', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:51')">
                     </div>
                     <!-- <div class="equal-margin">
                         <label class="wrap-lablel" style="width:230px"  ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
                         <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.dpmoWeight" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div> -->
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:50px"  ng-attr-title="{{vm.vari[0].TOTAL}}" ng-mouseenter="vm.openHelpInfo('Total_Quality_Setting', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-readonly="true" ng-model="vm.qualityTotal" ng-change="vm.updateField()" ng-value="vm.qualityTotal = vm.parseFloat(vm.qualitativeAnalysisWeight) + vm.parseFloat(vm.qriQual) + vm.parseFloat(vm.finalNcRatingWeight) + vm.parseFloat(vm.qca) + vm.parseFloat(vm.dpmoWeight)">
+                        <label class="wrap-lablel" style="width:50px"  ng-attr-title="{{vm.vari[0].TOTAL}}" >{{vm.vari[0].TOTAL}}</label>
+                        <input type="text" validate-number class="form-control custom-input-size" ng-readonly="true" ng-model="vm.qualityTotal" ng-change="vm.updateField()" ng-value="vm.qualityTotal = vm.parseFloat(vm.qualitativeAnalysisWeight) + vm.parseFloat(vm.qriQual) + vm.parseFloat(vm.finalNcRatingWeight) + vm.parseFloat(vm.qca) + vm.parseFloat(vm.dpmoWeight)" ng-focus="vm.helpModalListener(vm.vari[0].TOTAL, 'Total_Quality_Setting', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:52')">
                     </div>
                 </div>
                 <div class="col-md-4">
-                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:135px" ng-attr-title="{{vm.vari[0].OVERALL_SETTINGS}}" ng-mouseenter="vm.openHelpInfo('Overall_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OVERALL_SETTINGS}}</label>
+                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:135px" ng-attr-title="{{vm.vari[0].OVERALL_SETTINGS}}" ng-focus="vm.helpModalListener(vm.vari[0].OVERALL_SETTINGS, 'Overall_Settings', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:53')" >{{vm.vari[0].OVERALL_SETTINGS}}</label>
                     <hr class="sqm-hr">
                     <div>
-                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Overall_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.rriDel" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}" >{{vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT}}</label>
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.rriDel" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVING_DELIVERY_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:54')">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Overall_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.poLineDeliveryWeightOverall" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}" >{{vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT}}</label>
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.poLineDeliveryWeightOverall" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_DELIVERY_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:55')">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:225px"  ng-attr-title="{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Overall_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qualitativeAnalysisWeightOverall" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label class="wrap-lablel" style="width:225px"  ng-attr-title="{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}" >{{vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT}}</label>
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.qualitativeAnalysisWeightOverall" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].QUALITATIVE_ANALYSIS_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:56')">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Overall_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.rriQual" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}" >{{vm.vari[0].RI_QUALITY_RATING_WEIGHT}}</label>
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.rriQual" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].RI_QUALITY_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:57')">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Overall_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.finalNcRatingWeightOverall" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}" >{{vm.vari[0].FINAL_NC_RATING_WEIGHT}}</label>
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.finalNcRatingWeightOverall" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_NC_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:58')">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}" ng-mouseenter="vm.openHelpInfo('Blended_Ratings_Overall_Settings', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.rca" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}" >{{vm.vari[0].FINAL_CA_RATING_WEIGHT}}</label>
+                        <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.rca" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].FINAL_CA_RATING_WEIGHT, 'Blended_Ratings_Overall_Settings', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:59')">
                     </div>
                     <!-- <div class="equal-margin">
                         <label class="wrap-lablel" style="width:220px"  ng-attr-title="{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}">{{vm.vari[0].DEFECTS_PER_MILLION_RATING_WEIGHT}}</label>
                         <input type="text" validate-number class="form-control custom-input-size" ng-model="vm.dpmoWeightOverall" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
                     </div> -->
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:50px"  ng-attr-title="{{vm.vari[0].TOTAL}}" ng-mouseenter="vm.openHelpInfo('Totals_Overall_Setting', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL}}</label>
-                        <input type="text" validate-number class="form-control custom-input-size" ng-readonly="true" ng-model="vm.overallTotal" ng-change="vm.updateField()" ng-value="vm.overallTotal = vm.parseFloat(vm.rriDel) + vm.parseFloat(vm.poLineDeliveryWeightOverall) + vm.parseFloat(vm.qualitativeAnalysisWeightOverall) + vm.parseFloat(vm.rriQual) + vm.parseFloat(vm.finalNcRatingWeightOverall) + vm.parseFloat(vm.rca) + vm.parseFloat(vm.dpmoWeightOverall)">
+                        <label class="wrap-lablel" style="width:50px"  ng-attr-title="{{vm.vari[0].TOTAL}}" >{{vm.vari[0].TOTAL}}</label>
+                        <input type="text" validate-number class="form-control custom-input-size" ng-readonly="true" ng-model="vm.overallTotal" ng-change="vm.updateField()" ng-value="vm.overallTotal = vm.parseFloat(vm.rriDel) + vm.parseFloat(vm.poLineDeliveryWeightOverall) + vm.parseFloat(vm.qualitativeAnalysisWeightOverall) + vm.parseFloat(vm.rriQual) + vm.parseFloat(vm.finalNcRatingWeightOverall) + vm.parseFloat(vm.rca) + vm.parseFloat(vm.dpmoWeightOverall)" ng-focus="vm.helpModalListener(vm.vari[0].TOTAL, 'Totals_Overall_Setting', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:60')">
                     </div>
                 </div>
             </div>
@@ -586,30 +586,30 @@
                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:140px;" ng-attr-title="{{vm.vari[0].VALIDATION_CODES}}">{{vm.vari[0].VALIDATION_CODES}}</label>
                         <hr class="sqm-hr">
                         <ul class="no-bullets">
-                            <li><label ng-attr-title="{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label></li>
-                            <li><label ng-attr-title="{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label></li>
-                            <li><label ng-attr-title="{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label></li>
-                            <li><label ng-attr-title="{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_TO_ALLOW_NULL_VALUES}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_TO_ALLOW_NULL_VALUES}}</label></li>
+                            <li><label ng-attr-title="{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}" ng-focus="vm.helpModalListener(vm.vari[0].O_TO_TURN_VALIDATIONS_OFF, 'Validation', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:61')" >{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label></li>
+                            <li><label ng-attr-title="{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}" ng-focus="vm.helpModalListener(vm.vari[0].L_TO_TURN_LOOKUPS_ON, 'Validation', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:62')" >{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label></li>
+                            <li><label ng-attr-title="{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}" ng-focus="vm.helpModalListener(vm.vari[0].V_TO_TURN_VALIDATIONS_ON, 'Validation', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:63')" >{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label></li>
+                            <li><label ng-attr-title="{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_TO_ALLOW_NULL_VALUES}}" ng-focus="vm.helpModalListener(vm.vari[0].N_TO_TURN_VALIDATIONS_ON_TO_ALLOW_NULL_VALUES, 'Validation', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:64')" >{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_TO_ALLOW_NULL_VALUES}}</label></li>
                         </ul>
                 </div>
                 <div class="col-md-offset-1 col-md-4 col-sm-12">
                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:40px;" ng-attr-title="{{vm.vari[0].LOCK}}">{{vm.vari[0].LOCK}}</label>
                         <hr class="sqm-hr">
                         <div>
-                            <label class="wrap-lablel" style="width:90px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
-                            <select ng-model="vm.pnValidate" ng-options="code for code in vm.partNumberValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                            <label class="wrap-lablel" style="width:90px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" >{{vm.vari[0].PART_NUMBER}}</label>
+                            <select ng-model="vm.pnValidate" ng-options="code for code in vm.partNumberValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Validation', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:65')"></select>
                         </div>
                         <div class="equal-margin">
-                            <label class="wrap-lablel" style="width:70px;" ng-attr-title="{{vm.vari[0].CAPABILITY}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CAPABILITY}}</label>
-                            <select ng-model="vm.capabilityValidate" ng-options="code for code in vm.capabilityValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                            <label class="wrap-lablel" style="width:70px;" ng-attr-title="{{vm.vari[0].CAPABILITY}}" >{{vm.vari[0].CAPABILITY}}</label>
+                            <select ng-model="vm.capabilityValidate" ng-options="code for code in vm.capabilityValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].CAPABILITY, 'Validation', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:66')"></select>
                         </div>
                         <div class="equal-margin">
-                            <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SUPPLIER_TYPE}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER_TYPE}}</label>
-                            <select ng-model="vm.vendorTypeValidate" ng-options="code for code in vm.supplierTypeValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                            <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SUPPLIER_TYPE}}" >{{vm.vari[0].SUPPLIER_TYPE}}</label>
+                            <select ng-model="vm.vendorTypeValidate" ng-options="code for code in vm.supplierTypeValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_TYPE, 'Validation', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:67')"></select>
                         </div>
                         <div class="equal-margin">
-                            <label class="wrap-lablel" style="width:120px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE}}</label>
-                            <select ng-model="vm.commodityValidate" ng-options="code for code in vm.commodityCodeValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                            <label class="wrap-lablel" style="width:120px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}" >{{vm.vari[0].COMMODITY_CODE}}</label>
+                            <select ng-model="vm.commodityValidate" ng-options="code for code in vm.commodityCodeValidations" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Validation', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:68')"></select>
                         </div>
                         <div class="equal-margin">
                             <label ng-attr-title="{{vm.vari[0].PART_STATUS_EFFECTIVE_FROM}}">{{vm.vari[0].PART_STATUS_EFFECTIVE_FROM}}</label>
@@ -638,10 +638,10 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:265px;" ng-attr-title="{{vm.vari[0].DEFAULT_RATING_ALERT_NOTIFICATION}}">{{vm.vari[0].DEFAULT_RATING_ALERT_NOTIFICATION}}</label>
                     <hr class="sqm-hr">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}" ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}" >{{vm.vari[0].EMAIL_RECIPIENT_LOGINID}}</label>
                         <div class="row">
                             <div class="col-xs-12">
-                                <input type="text" class="form-control" ng-model="vm.ratingAlertUser" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" maxlength="8" name="none" autocomplete="off"/>
+                                <input type="text" class="form-control" ng-model="vm.ratingAlertUser" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" maxlength="8" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].EMAIL_RECIPIENT_LOGINID, 'Login_ID', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:69')"/>
                                 <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"  ng-click="vm.openLoginIdFindForm('ratingAlertUser', 'rptTab')"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -658,12 +658,12 @@
                     <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].SUPPLIER_RATING_SCORECARD_REPORT}}">{{vm.vari[0].SUPPLIER_RATING_SCORECARD_REPORT}}</label>
                     <hr class="sqm-hr">
                     <div>
-                        <label class="wrap-lablel" style="width:155px;" ng-attr-title="{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}" ng-mouseenter="vm.openHelpInfo('Del_Perf_Target', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.gblDlvrPrfmTrgt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label class="wrap-lablel" style="width:155px;" ng-attr-title="{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}" >{{vm.vari[0].DEFAULT_DELIVERY_TARGET}}</label>
+                        <input type="text" validate-number class="form-control" ng-model="vm.gblDlvrPrfmTrgt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_DELIVERY_TARGET, 'Del_Perf_Target', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:70')">
                     </div>
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:190px;" ng-attr-title="{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}" ng-mouseenter="vm.openHelpInfo('Qual_Perf_Target', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.gblQltyPrfmTrgt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                        <label class="wrap-lablel" style="width:190px;" ng-attr-title="{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}" >{{vm.vari[0].DEFAULT_PERFORMANCE_TARGET}}</label>
+                        <input type="text" validate-number class="form-control" ng-model="vm.gblQltyPrfmTrgt" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_PERFORMANCE_TARGET, 'Qual_Perf_Target', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:71')">
                     </div>
                 </div>
             </div>
@@ -684,13 +684,13 @@
                     <div class="col-sm-12 col-md-12">
                         <div class="col-sm-5 col-md-5">
                             <div class="equal-margin">
-                                <label class="sr-cat-header-fontsize wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-mouseenter="vm.openHelpInfo('Scale_Factors', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SCALE_FACTOR}}</label> 
+                                <label class="sr-cat-header-fontsize wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-focus="vm.helpModalListener(vm.vari[0].SCALE_FACTOR, 'Scale_Factors', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:72')" >{{vm.vari[0].SCALE_FACTOR}}</label> 
                                 <hr class="sqm-hr">
                             </div>
                             <div class="row equal-margin">
                                 <div class="col-sm-4 col-md-4">
-                                    <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].RATE_METHOD }}" ng-mouseenter="vm.openHelpInfo('Rate_Method', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RATE_METHOD}}</label>
-                                    <select ng-model="vm.poRateMethod" ng-options="poRate for poRate in vm.PoRateMethods" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()"></select>
+                                    <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].RATE_METHOD }}" >{{vm.vari[0].RATE_METHOD}}</label>
+                                    <select ng-model="vm.poRateMethod" ng-options="poRate for poRate in vm.PoRateMethods" class="form-control" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].RATE_METHOD, 'Rate_Method', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:73')"></select>
                                 </div>
                                 <div class="col-sm-8 col-md-8">
                                     <label class="wrap-lablel" style="width:256px;" ng-attr-title="{{vm.vari[0].EXCLUDE_POS_WITH_THIS_BUYER}}">{{vm.vari[0].EXCLUDE_POS_WITH_THIS_BUYER}}</label>
@@ -700,20 +700,20 @@
                             <div class="row">
                                 <div class="col-sm-6 col-md-6">
                                     <div class="equal-margin">
-                                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:85px;" ng-attr-title="{{vm.vari[0].DATE_TYPE}}" ng-mouseenter="vm.openHelpInfo('Date_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_TYPE}}</label> 
+                                        <label class="sr-cat-header-fontsize wrap-lablel" style="width:85px;" ng-attr-title="{{vm.vari[0].DATE_TYPE}}" ng-focus="vm.helpModalListener(vm.vari[0].DATE_TYPE, 'Date_Type', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:74')" >{{vm.vari[0].DATE_TYPE}}</label> 
                                         <hr class="sqm-hr">
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateScheduled"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updatePoDate('dateScheduled')">
-                                        <label ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}" ng-mouseenter="vm.openHelpInfo('Date_Scheduled', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_SCHEDULED}}</label>
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateScheduled"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updatePoDate('dateScheduled')" ng-focus="vm.helpModalListener(vm.vari[0].DATE_SCHEDULED, 'Date_Scheduled', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:75')">
+                                        <label ng-attr-title="{{vm.vari[0].DATE_SCHEDULED}}" >{{vm.vari[0].DATE_SCHEDULED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDatePromised"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updatePoDate('datePromised')">
-                                        <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}" ng-mouseenter="vm.openHelpInfo('Date_Originally_Promised', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDatePromised"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updatePoDate('datePromised')" ng-focus="vm.helpModalListener(vm.vari[0].DATE_ORIGINALLY_PROMISED, 'Date_Originally_Promised', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:76')">
+                                        <label ng-attr-title="{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}" >{{vm.vari[0].DATE_ORIGINALLY_PROMISED}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateMRP"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updatePoDate('dateMRP')">
-                                        <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}" ng-mouseenter="vm.openHelpInfo('Date_MRP_Needs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_MRP_NEEDED}}</label>
+                                        <input type="checkbox" class="sqm-checkbox" ng-model="vm.usePoDateMRP"  ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isSrSetupReadOnly" ng-change="vm.updatePoDate('dateMRP')" ng-focus="vm.helpModalListener(vm.vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:77')">
+                                        <label ng-attr-title="{{vm.vari[0].DATE_MRP_NEEDED}}" >{{vm.vari[0].DATE_MRP_NEEDED}}</label>
                                     </div>
                                     <!-- <div class="equal-margin">
                                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DELIVERY_WEIGHTING}}">{{vm.vari[0].DELIVERY_WEIGHTING}}</label> 
@@ -752,14 +752,14 @@
                             <div class="row">
                                 <div class="col-sm-6 col-md-6">
                                     <div>
-                                        <label class="wrap-lablel" style="width:140px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}" ng-mouseenter="vm.openHelpInfo('Allowable_Days_Early', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.poEarlyShipDays" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <label class="wrap-lablel" style="width:140px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}" >{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
+                                        <input type="text" validate-number class="form-control" ng-model="vm.poEarlyShipDays" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_DAYS_EARLY, 'Allowable_Days_Early', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:78')">
                                     </div>
                                 </div> 
                                 <div class="col-sm-6 col-md-6">
                                     <div>
-                                        <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}" ng-mouseenter="vm.openHelpInfo('Allowable_Days_Late', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOWABLE_LATE}}</label>
-                                        <input type="text" validate-number class="form-control" ng-model="vm.poLateShipDays" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()">
+                                        <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].ALLOWABLE_LATE}}" >{{vm.vari[0].ALLOWABLE_LATE}}</label>
+                                        <input type="text" validate-number class="form-control" ng-model="vm.poLateShipDays" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_LATE, 'Allowable_Days_Late', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:79')">
                                     </div>
                             </div> 
                         </div>
@@ -767,7 +767,7 @@
                             <div class="col-sm-1 col-md-3"> </div>
                             <div class="col-sm-11 col-md-9">
                                 <div class="equal-margin">
-                                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-mouseenter="vm.openHelpInfo('Scale_Factors', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SCALE_FACTOR}}</label>
+                                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SCALE_FACTOR}}" ng-focus="vm.helpModalListener(vm.vari[0].SCALE_FACTOR, 'Scale_Factors', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:80')" >{{vm.vari[0].SCALE_FACTOR}}</label>
                                     <hr class="sqm-hr">
                                 </div>
                             <tipgrid gridcontainer="vm.poDeliveryGridContainer" gridconfig="vm.poDeliveryGridConfig" results="vm.poDeliveryScaleData" gridcanedit="vm.poScaleGridCanEdit"></tipgrid>
@@ -822,9 +822,9 @@
         <div id="comments" class="tabcontent white-bk" style="padding:20px">
             <div class="row">
                 <div class="col-md-10 col-sm-12">
-                    <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMENTS}}</label>
+                    <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}" >{{vm.vari[0].COMMENTS}}</label>
                     <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
-                    <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"></attachmentbar>
+                    <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:81')"></attachmentbar>
                 </div>
             </div>
             <div class="row">
@@ -843,9 +843,9 @@
         </div>
         <div class="row equal-margin">
             <div class="col-md-12 col-sm-12">
-                <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].COMMENTS}}</label>
+                <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}" > {{vm.vari[0].COMMENTS}}</label>
                 <textarea id="" class="form-control" rows="6" ng-model="vm.historyCommentsData" readonly></textarea>
-                <attachmentbar class="dropdown" settings="vm.historyAttachSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)"></attachmentbar>
+                <attachmentbar class="dropdown" settings="vm.historyAttachSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '5b5d20131b41de3c60a8a9fb3643d8329e235cdec97e5b567efc5d3211d4f444:82')"></attachmentbar>
             </div>
         </div>
     </div>

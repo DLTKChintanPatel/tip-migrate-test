@@ -1,4 +1,4 @@
-// LINT_TAG 9E1C0BC28718254C50996E8894C3FB5EB10291484BA907BE932E8A0B32EFCA53
+// LINT_TAG 47923D12613662E99ABFEF7CE6587A269D0C11A0248DA7E0EB6F3792F4A1707
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -47,9 +47,7 @@ class CheckOutTransactionController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-        if (this.objectIsEmpty(this.domain.gtSetup) || this.domain.gtSetup.gtType) {
-            this.getGtType();
-        }
+        this.getGtType();
 
         this.getAssetStatusList();
         this.getDateOfExpectedReturn();
@@ -1035,7 +1033,6 @@ class CheckOutTransactionController extends ComponentController {
             //     });
             // }
         } else {
-            this.domain.header.toolNum = dataList[0].toolNum;
             this.domain.transactionTreeData = dataList ? dataList : [];
             this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
         }

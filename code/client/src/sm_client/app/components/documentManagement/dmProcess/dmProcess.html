@@ -246,35 +246,31 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-8 col-md-8">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}" ng-mouseenter="vm.openHelpInfo('Document_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DOCUMENT_REVISION
-                            }}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].DOCUMENT_REVISION}}</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <input type="text" ng-model="vm.createDm.documentRevision" maxlength="30" name="none" autocomplete="off">
+                        <input type="text" ng-model="vm.createDm.documentRevision" maxlength="30" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DOCUMENT_REVISION, 'Document_Revision', '45966059417c97c9b057dfb1dd79e1967199403f520857910bdf437ad055c3a2:0')" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <p ng-attr-title="{{vm.vari[0].USER_MANAGED_DOCUMENT_REVISION }}">{{vm.vari[0].USER_MANAGED_DOCUMENT_REVISION
-                            }}</p>
-
+                        <p ng-attr-title="{{vm.vari[0].USER_MANAGED_DOCUMENT_REVISION }}">{{vm.vari[0].USER_MANAGED_DOCUMENT_REVISION}}</p>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-8 col-md-8">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}" ng-mouseenter="vm.openHelpInfo('Set_Initial_DM_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_REVISION
-                            }}</label>
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].DM_REVISION}}</label>
                     </div>
                     <div class="col-sm-3 col-md-3">
-                        <input type="text" ng-model="vm.createDm.docRev" maxlength="5" name="none" autocomplete="off">
+                        <input type="text" ng-model="vm.createDm.docRev" maxlength="5" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DM_REVISION, 'Set_Initial_DM_Revision', '45966059417c97c9b057dfb1dd79e1967199403f520857910bdf437ad055c3a2:1')">
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <p ng-attr-title="{{vm.vari[0].PLEASE_SET_THE_INITIAL_DOCUMENT_REVISION }}">{{vm.vari[0].PLEASE_SET_THE_INITIAL_DOCUMENT_REVISION
-                            }}</p>
-                        <p ng-attr-title="{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE }}">{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE
-                            }}</p>
+                        <p ng-attr-title="{{vm.vari[0].PLEASE_SET_THE_INITIAL_DOCUMENT_REVISION }}">{{vm.vari[0].PLEASE_SET_THE_INITIAL_DOCUMENT_REVISION}}</p>
+                        <p ng-attr-title="{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE }}">{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE}}</p>
                         <!-- <p ng-attr-title="{{vm.vari[0].SYSTEM_MANAGED_AFTER_CREATE }}">{{vm.vari[0].SYSTEM_MANAGED_AFTER_CREATE }}</p> -->
                     </div>
                 </div>
@@ -299,30 +295,32 @@
                     <div class="col-sm-4">
                         <div class="row">
                             <div class="col-sm-3" style="padding-right: 0px">
-                                <label ng-mouseenter="vm.openHelpInfo('DM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DM_TYPE}}</label>
+                                <label>{{ vm.vari[0].DM_TYPE}}</label>
                             </div>
                             <div class="col-sm-9" style="padding-left: 20px">
                                 <input type="text" ng-model="vm.createDm.dmTypeCode" class="form-control" ng-disabled="true"
-                                    capitalize="true" name="none" autocomplete="off">
+                                    capitalize="true" name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DM_TYPE, 'DM_Type', '45966059417c97c9b057dfb1dd79e1967199403f520857910bdf437ad055c3a2:2')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-3" style="padding-right: 0px">
-                                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DESCRIPTION}}</label>
+                                <label>{{ vm.vari[0].DESCRIPTION}}</label>
                             </div>
                             <div class="col-sm-9" style="padding-left: 20px">
                                 <input type="text" ng-model="vm.createDm.type.typeDesc" class="form-control"
-                                    ng-disabled="true" name="none" autocomplete="off">
+                                    ng-disabled="true" name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '45966059417c97c9b057dfb1dd79e1967199403f520857910bdf437ad055c3a2:3')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-3" style="padding-right: 0px">
-                                <label ng-mouseenter="vm.openHelpInfo('Author', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].AUTHOR}}</label>
+                                <label>{{ vm.vari[0].AUTHOR}}</label>
                             </div>
                             <div class="col-sm-9" style="padding-left: 20px">
                                 <input type="text" ng-model="vm.createDm.docAuthor" class="form-control" ng-change="vm.createMultipleModified()"
                                     ng-disabled="vm.createDm.type.autoAssignDocAuthor == 'T'" ng-class="{'required-field': true}"
-                                    name="none" autocomplete="off">
+                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].AUTHOR, 'Author', '45966059417c97c9b057dfb1dd79e1967199403f520857910bdf437ad055c3a2:4')" >
                                 <span ng-click="vm.openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>

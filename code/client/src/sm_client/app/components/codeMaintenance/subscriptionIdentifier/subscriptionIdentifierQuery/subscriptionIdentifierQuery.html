@@ -18,18 +18,20 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Subscription_Identifier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUBSCRIPTION_IDENTIFIER}}</label>
+                <label>{{vm.vari[0].SUBSCRIPTION_IDENTIFIER}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.queryData.subscriptionIdent"  capitalize="true"
-                    maxlength='20'  name="none" autocomplete="off"/>
+                    maxlength='20'  name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].SUBSCRIPTION_IDENTIFIER, 'Subscription_Identifier', '71c77907b0a7e30c0eccc0f2a2d4a29f357e702fadde73232d24b9f0ae0c7af1:0')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                <label>{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.queryData.subscriptionDesc"
-                    maxlength='40'  name="none" autocomplete="off"/>
+                    maxlength='40'  name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '71c77907b0a7e30c0eccc0f2a2d4a29f357e702fadde73232d24b9f0ae0c7af1:1')" />
             </div>
         </div>
     </div>

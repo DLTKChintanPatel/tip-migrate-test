@@ -3,7 +3,9 @@
         <div class="col-md-12 col-sm-12">
             <div class="pull-right flex-box">
                 <div class="active-box">
-                    <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                    <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                    ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '269a636c7d69100cdcb6b6b5bc7d76012ce843892b661e9b65a9df5e5a3fefcb:0')" ></div>
+                    <label> {{vm.vari[0].ACTIVE}}</label>
                 </div>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
@@ -13,12 +15,14 @@
     <div class="row">
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].HUMAN_FACTORY_CATEGORY}}" ng-mouseenter="vm.openHelpInfo('Human_Factor_Category_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HUMAN_FACTORY_CATEGORY}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.humanFactorCategory" capitalize="true" maxlength="10" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].HUMAN_FACTORY_CATEGORY}}">{{vm.vari[0].HUMAN_FACTORY_CATEGORY}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.queryData.humanFactorCategory" capitalize="true" maxlength="10" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].HUMAN_FACTORY_CATEGORY, 'Human_Factor_Category_Code', '269a636c7d69100cdcb6b6b5bc7d76012ce843892b661e9b65a9df5e5a3fefcb:1')" >
             </div>
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.humanFactorCategoryDesc" maxlength="40" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.queryData.humanFactorCategoryDesc" maxlength="40" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '269a636c7d69100cdcb6b6b5bc7d76012ce843892b661e9b65a9df5e5a3fefcb:2')" >
             </div>
         </div>
     </div>

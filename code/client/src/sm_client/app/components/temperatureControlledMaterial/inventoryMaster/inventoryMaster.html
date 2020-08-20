@@ -200,10 +200,10 @@
                         <fieldset>
                             <div class="row mt50">
                                 <div class="col-md-12">
-                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REQUALIFICATION_COMMENTS}}</label>
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}" >{{vm.vari[0].REQUALIFICATION_COMMENTS}}</label>
                                     <div id="inventoryMasterMemoContainer" dx-html-editor="vm.getEditorConfigInvMasMemo()"></div>
                                     <attachmentbar class="dropup" settings="vm.requalificationAttachSettings"
-                                                   save-parent="vm.saveRequalificationAttachments(attachmentGrp)"></attachmentbar>
+                                                   save-parent="vm.saveRequalificationAttachments(attachmentGrp)" ng-focus="vm.helpModalListener(vm.vari[0].REQUALIFICATION_COMMENTS, 'Comments_Global', '04b01d2e1432d9c6e840eb0e8178e32289d7a31b05ed50f1bdf7c68decff8714:0')"></attachmentbar>
                                 </div>
                             </div>
                         </fieldset>
@@ -259,10 +259,10 @@
                             <fieldset>
                                 <div class="row mt50">
                                     <div class="col-md-12">
-                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMENTS}}</label>
+                                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}" >{{vm.vari[0].COMMENTS}}</label>
                                         <div id="changeStatusMemoContainer" dx-html-editor="vm.getEditorConfigChangeStatusMemo()"></div>
                                         <attachmentbar class="dropup" settings="vm.changeStatusAttachmentSettings"
-                                                       save-parent="vm.saveChangeStatusAttachment(attachmentGrp)"></attachmentbar>
+                                                       save-parent="vm.saveChangeStatusAttachment(attachmentGrp)" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '04b01d2e1432d9c6e840eb0e8178e32289d7a31b05ed50f1bdf7c68decff8714:1')"></attachmentbar>
                                     </div>
                                 </div>
                             </fieldset>

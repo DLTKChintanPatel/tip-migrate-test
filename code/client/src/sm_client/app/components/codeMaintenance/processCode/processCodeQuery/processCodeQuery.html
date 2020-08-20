@@ -2,7 +2,9 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:0')" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -11,56 +13,63 @@
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}" ng-mouseenter="vm.openHelpInfo('Process_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROCESS_CODE}}</label>
-                <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.processCode" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
+                <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.processCode" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Process_Code', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.processDesc" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.queryData.processDesc" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:2')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SPECIFICATION}}" ng-mouseenter="vm.openHelpInfo('Specification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPECIFICATION}}</label>
-                <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.processSpec" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SPECIFICATION}}">{{vm.vari[0].SPECIFICATION}}</label>
+                <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.processSpec" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].SPECIFICATION, 'Specification', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:3')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SPECIFICATION_REVISION}}" ng-mouseenter="vm.openHelpInfo('Specification_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPECIFICATION_REVISION}}</label>
-                <input type="text" maxlength="4" class="form-control" ng-model="vm.domain.queryData.processSRev" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SPECIFICATION_REVISION}}">{{vm.vari[0].SPECIFICATION_REVISION}}</label>
+                <input type="text" maxlength="4" class="form-control" ng-model="vm.domain.queryData.processSRev" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].SPECIFICATION_REVISION, 'Specification_Revision', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:4')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CATEGORY_CODE}}" ng-mouseenter="vm.openHelpInfo('Category_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROCESS_CATEGORY_CODE}}</label>
-                <input type="text" maxlength="10" class="form-control uppercase" ng-model="vm.domain.queryData.processCategory" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CATEGORY_CODE}}">{{vm.vari[0].PROCESS_CATEGORY_CODE}}</label>
+                <input type="text" maxlength="10" class="form-control uppercase" ng-model="vm.domain.queryData.processCategory" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CATEGORY_CODE, 'Category_Code', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:5')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERNAL_SPECIFICATION}}" ng-mouseenter="vm.openHelpInfo('Internal_Specification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERNAL_SPECIFICATION}}</label>
-                <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.processIntS" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERNAL_SPECIFICATION}}">{{vm.vari[0].INTERNAL_SPECIFICATION}}</label>
+                <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.processIntS" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].INTERNAL_SPECIFICATION, 'Internal_Specification', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:6')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERNAL_SPECIFICATION_REVISION}}" ng-mouseenter="vm.openHelpInfo('Internal_Specification_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERNAL_SPECIFICATION_REVISION}}</label>
-                <input type="text" maxlength="4" class="form-control uppercase" ng-model="vm.domain.queryData.processIntSRev" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERNAL_SPECIFICATION_REVISION}}">{{vm.vari[0].INTERNAL_SPECIFICATION_REVISION}}</label>
+                <input type="text" maxlength="4" class="form-control uppercase" ng-model="vm.domain.queryData.processIntSRev" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].INTERNAL_SPECIFICATION_REVISION, 'Internal_Specification_Revision', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:7')" >
             </div>
         </div>
     </div>
@@ -68,7 +77,8 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_APPROVAL_REQUIRED}}">{{vm.vari[0].CUSTOMER_APPROVAL_REQUIRED}}</label>
-                <select class="form-control" ng-model="vm.domain.queryData.customerApproval">
+                <select class="form-control" ng-model="vm.domain.queryData.customerApproval"
+                ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_APPROVAL_REQUIRED, 'CUSTOMER_APPROVAL_REQUIRED', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:8')">
                     <option value=""></option>
                     <option value="Yes">{{vm.vari[0].YES}}</option>
                     <option value="No">{{vm.vari[0].NO}}</option>
@@ -81,7 +91,8 @@
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SPECIAL_PROCESSES}}">{{vm.vari[0].SPECIAL_PROCESSES}}</label>
-                <input type="text" maxlength="30" class="form-control uppercase" ng-model="vm.domain.queryData.specialProcess" name="none" autocomplete="off">
+                <input type="text" maxlength="30" class="form-control uppercase" ng-model="vm.domain.queryData.specialProcess" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].SPECIAL_PROCESSES, 'SPECIAL_PROCESSES', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:9')">
             </div>
         </div>
     </div>
@@ -92,8 +103,9 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_AM}}</label>
-                                <div id="appliesToAm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToAm"></div>
+                                <label>{{vm.vari[0].APPLIES_TO_AM}}</label>
+                                <div id="appliesToAm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToAm"
+                                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_AM, 'Applies_to', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:10')" ></div>
                             </div>
                         </div>
                     </div>
@@ -102,8 +114,9 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_CA}}</label>
-                                <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa"></div> 
+                                <label>{{vm.vari[0].APPLIES_TO_CA}}</label>
+                                <div id="appliesToCa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToCa"
+                                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_CA, 'Applies_to', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:11')" ></div> 
                             </div>
                         </div>
                     </div>
@@ -112,8 +125,9 @@
                     <div class="col-md-12">
                         <div class="equal-margin has-feedback">
                             <div class="pull-right">
-                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_IP}}</label>
-                                <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIp"></div>
+                                <label>{{vm.vari[0].APPLIES_TO_IP}}</label>
+                                <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToIp"
+                                ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_IP, 'Applies_to', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:12')" ></div>
                             </div>
                         </div>
                     </div>
@@ -122,8 +136,9 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_NC_CREATE_PRESDISP}}</label>
-                                    <div id="appliesToNcCreate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNcCreate"></div>
+                                    <label>{{vm.vari[0].APPLIES_TO_NC_CREATE_PRESDISP}}</label>
+                                    <div id="appliesToNcCreate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNcCreate"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_NC_CREATE_PRESDISP, 'Applies_to', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:13')"></div>
                                 </div>
                             </div>
                         </div>
@@ -132,8 +147,9 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_NC_IDENTIFICATION}}</label>
-                                    <div id="appliesToNcIdent" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNcIdent"></div> 
+                                    <label>{{vm.vari[0].APPLIES_TO_NC_IDENTIFICATION}}</label>
+                                    <div id="appliesToNcIdent" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToNcIdent"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_NC_IDENTIFICATION, 'Applies_to', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:14')" ></div> 
                                 </div>
                             </div>
                         </div>
@@ -142,8 +158,9 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_SR}}</label>
-                                    <div id="appliesToSr" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSr"></div>
+                                    <label>{{vm.vari[0].APPLIES_TO_SR}}</label>
+                                    <div id="appliesToSr" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.appliesToSr"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_SR, 'Applies_to', 'ff8d5578626fbcd7d5ab0b365943386a22e8e1e4f308abba9a4b5067054e99c9:15')" ></div>
                                 </div>
                             </div>
                         </div>

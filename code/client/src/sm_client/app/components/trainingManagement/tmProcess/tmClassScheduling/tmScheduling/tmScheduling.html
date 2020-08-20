@@ -3,8 +3,8 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-12">
             <div class="pull-right">
-                <lable ng-mouseenter="vm.openHelpInfo('Number_Registered', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NUMBER_REGISTERED}}</lable> <input type="text" validate-number ng-model="vm.numRegisted" readonly class="form-control" style="width: 60px;display: inline-block">
-                <lable ng-mouseenter="vm.openHelpInfo('Number_Scheduled', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NUMBER_SCHEDULED}}</lable> <input type="text" validate-number ng-model="vm.numScheduled" readonly class="form-control" style="width: 60px;display: inline-block">
+                <lable >{{vm.vari[0].NUMBER_REGISTERED}}</lable> <input type="text" validate-number ng-model="vm.numRegisted" readonly class="form-control" style="width: 60px;display: inline-block" ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_REGISTERED, 'Number_Registered', '1959c60d49dcba9aefed982688482fd20ec6235b3ae09ac7d3485f7a8d864207:0')">
+                <lable >{{vm.vari[0].NUMBER_SCHEDULED}}</lable> <input type="text" validate-number ng-model="vm.numScheduled" readonly class="form-control" style="width: 60px;display: inline-block" ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_SCHEDULED, 'Number_Scheduled', '1959c60d49dcba9aefed982688482fd20ec6235b3ae09ac7d3485f7a8d864207:1')">
                 <button class="btn" ng-disabled="vm.domain.recordEdited || !vm.isClassScheduleEditAllowed()" ng-click="vm.openExpiredSkillSearchFormModal()">{{ vm.vari[0].EXPIRED_SKILLS_SEARCH}}</button>
                 <button class="btn" title="New" ng-disabled="vm.domain.recordEdited || !vm.isClassScheduleEditAllowed()  " ng-click="vm.createNewRelation()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-disabled="vm.domain.recordEdited || !vm.isClassScheduleEditAllowed() " ng-click="vm.triggerDeleteRelation()"><i class="glyphicon glyphicon-minus noMargin"></i></button>

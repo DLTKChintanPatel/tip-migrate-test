@@ -1,10 +1,10 @@
-// LINT_TAG 176969A125C9077D656A2CEA621C857899764CE8856A4CCAEE0A16E4DABAC6E9
+// LINT_TAG B94B51C105BF26C1FCE17CF244EB41AC2132CFE6D4EA3ED284346A3E0DB6EDA4
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class AssetRepairController extends CodeMaintenanceController {
-    constructor(assetrepairservice, dataService, $state, assetrepairdomain, $stateParams, $q, $scope) {
+    constructor(assetrepairservice, dataService, $state, assetrepairdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('assetsStatus', dataService, assetrepairdomain, $state, $stateParams, $q, $scope);
         this.domain = assetrepairdomain;
         this.Scope = $scope.vm;
@@ -13,6 +13,9 @@ class AssetRepairController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.assetRepairService = assetrepairservice;
         this.vari = this.dataService.returnLanguage();
+        if (messageDialogBoxService) {
+            this.domain.messageDialogBoxService = messageDialogBoxService;
+        }
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -23,6 +26,8 @@ class AssetRepairController extends CodeMaintenanceController {
         } else {
             this.domain.viewOnly = true;
         }
+
+        this.getGtType();
 
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
@@ -248,6 +253,16 @@ class AssetRepairController extends CodeMaintenanceController {
 
     deleteAssetRepair(params) {
         return this.dataService.saveUpdateAssetRepair(params).then(result => result.data);
+    }
+
+    getGtType() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "gtType":       this.userData.gtData.gtype
+        };
+        this.dataService.getGtType(params).then(result => {
+            this.domain.gtSetup = result.data.gtType;
+        });
     }
 }
 

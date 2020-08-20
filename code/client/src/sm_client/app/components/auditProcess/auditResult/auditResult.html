@@ -81,32 +81,37 @@
                                             <div class="panel-body">
                                                     <div class="row audit-result-accordian-internal-margin" >
                                                         <div class="col-md-12 col-sm-12" >
-                                                            <label ng-mouseenter="vm.openHelpInfo('Total_Possible_Score', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_POSSIBLE_SCORE}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalPossible" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
+                                                            <label>{{vm.vari[0].TOTAL_POSSIBLE_SCORE}}</label>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalPossible" ng-readonly="true" class="form-control" name="none" autocomplete="off"
+                                                            ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_POSSIBLE_SCORE, 'Total_Possible_Score', '1a2e1388fd09028c3c1527e117994f3ae1b54cc698a2a48365ca2a1caf9c1ce9:0')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin" >
                                                         <div class="col-md-12 col-sm-12" >
-                                                            <label ng-mouseenter="vm.openHelpInfo('Total_Score', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_SCORE}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalScore" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
+                                                            <label>{{vm.vari[0].TOTAL_SCORE}}</label>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalScore" ng-readonly="true" class="form-control" name="none" autocomplete="off"
+                                                            ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_SCORE, 'Total_Score', '1a2e1388fd09028c3c1527e117994f3ae1b54cc698a2a48365ca2a1caf9c1ce9:1')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label ng-mouseenter="vm.openHelpInfo('Total_Possible_Weighted_Score', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_POSSIBLE_WEIGHTED_SCORE}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalPosWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
+                                                            <label>{{vm.vari[0].TOTAL_POSSIBLE_WEIGHTED_SCORE}}</label>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalPosWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"
+                                                            ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_POSSIBLE_WEIGHTED_SCORE, 'Total_Possible_Weighted_Score', '1a2e1388fd09028c3c1527e117994f3ae1b54cc698a2a48365ca2a1caf9c1ce9:2')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label ng-mouseenter="vm.openHelpInfo('Total_Weighted_Score', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_WEIGHTED_SCORE}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
+                                                            <label>{{vm.vari[0].TOTAL_WEIGHTED_SCORE}}</label>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalWeighted" ng-readonly="true" class="form-control" name="none" autocomplete="off"
+                                                            ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_WEIGHTED_SCORE, 'Total_Weighted_Score', '1a2e1388fd09028c3c1527e117994f3ae1b54cc698a2a48365ca2a1caf9c1ce9:3')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label ng-mouseenter="vm.openHelpInfo('Percent_Quality_Passed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERCENT_QUANTITY_PASSED}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.qtyPassedPercent" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
+                                                            <label>{{vm.vari[0].PERCENT_QUANTITY_PASSED}}</label>
+                                                            <input type="text" ng-model="vm.uiDataSource.qtyPassedPercent" ng-readonly="true" class="form-control" name="none" autocomplete="off"
+                                                            ng-focus="vm.helpModalListener(vm.vari[0].PERCENT_QUANTITY_PASSED, 'Percent_Quality_Passed', '1a2e1388fd09028c3c1527e117994f3ae1b54cc698a2a48365ca2a1caf9c1ce9:4')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
@@ -117,14 +122,16 @@
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label ng-mouseenter="vm.openHelpInfo('Total_Passed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_PASSED}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalPassed" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
+                                                            <label>{{vm.vari[0].TOTAL_PASSED}}</label>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalPassed" ng-readonly="true" class="form-control" name="none" autocomplete="off"
+                                                            ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_PASSED, 'Total_Passed', '1a2e1388fd09028c3c1527e117994f3ae1b54cc698a2a48365ca2a1caf9c1ce9:5')" />
                                                         </div>
                                                     </div>
                                                     <div class="row audit-result-accordian-internal-margin">
                                                         <div class="col-md-12 col-sm-12" style="">
-                                                            <label ng-mouseenter="vm.openHelpInfo('Total_Failed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOTAL_FAILED}}</label>
-                                                            <input type="text" ng-model="vm.uiDataSource.totalFailed" ng-readonly="true" class="form-control" name="none" autocomplete="off"/>
+                                                            <label>{{vm.vari[0].TOTAL_FAILED}}</label>
+                                                            <input type="text" ng-model="vm.uiDataSource.totalFailed" ng-readonly="true" class="form-control" name="none" autocomplete="off"
+                                                            ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_FAILED, 'Total_Failed', '1a2e1388fd09028c3c1527e117994f3ae1b54cc698a2a48365ca2a1caf9c1ce9:6')" />
                                                         </div>
                                                     </div>
                                             </div>
@@ -315,16 +322,19 @@
                 <div ng-hide="vm.insertCriteriaObj.insertCommon != true">  
                     <div class="row">
                         <div class="col-sm-12 has-feedback">
-                            <label ng-mouseenter="vm.openHelpInfo('Common_Criteria_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMON_CRITERIA }}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"/><span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            <label>{{vm.vari[0].COMMON_CRITERIA }}</label>
+                            <input type="text" ng-model="vm.insertCriteriaObj.commonCriteria" class="form-control" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].COMMON_CRITERIA, 'Common_Criteria_Code', '1a2e1388fd09028c3c1527e117994f3ae1b54cc698a2a48365ca2a1caf9c1ce9:7')" />
+                            <span ng-click="vm.findFormCommonCrit()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                 </div>
                 <div ng-hide="vm.insertCriteriaObj.insertBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"/>
+                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" ng-model="vm.insertCriteriaObj.blankCriteria" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '1a2e1388fd09028c3c1527e117994f3ae1b54cc698a2a48365ca2a1caf9c1ce9:8')" />
                         </div> 
                     </div>
                 </div>
@@ -332,20 +342,22 @@
                 <div ng-hide="vm.insertCriteriaObj.editBlank != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"/>
+                            <label>{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text" ng-model="vm.insertCriteriaObj.blankDescription" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '1a2e1388fd09028c3c1527e117994f3ae1b54cc698a2a48365ca2a1caf9c1ce9:9')"/>
                         </div> 
                     </div>
                 </div>
                 <div ng-hide="vm.insertCriteriaObj.editInstructions != true">
                     <div class="row">
                         <div class="col-sm-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Instructions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSTRUCTIONS}}</label>
+                            <label>{{vm.vari[0].INSTRUCTIONS}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12" id="resultInstructionsContainer">
-                            <textarea id="instructionsMemo" ng-readonly='false' ng-model="vm.insertCriteriaObj.blankInstructions" class="form-control textarea-smaller" rows="5"></textarea>
+                            <textarea id="instructionsMemo" ng-readonly='false' ng-model="vm.insertCriteriaObj.blankInstructions" class="form-control textarea-smaller" rows="5"
+                            ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '1a2e1388fd09028c3c1527e117994f3ae1b54cc698a2a48365ca2a1caf9c1ce9:10')" ></textarea>
                         </div>
                     </div>
                     <!-- <div class="row">

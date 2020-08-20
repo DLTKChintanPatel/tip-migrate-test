@@ -1,8 +1,9 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtMaster.calStandard" ng-disabled="vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly " ng-change="vm.updateStdAssetToolNum()"><label ng-mouseenter="vm.openHelpInfo('Standard_Tool_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-            {{vm.vari[0].STANDARD_TOOL_NUMBER}}</label>
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtMaster.calStandard" ng-disabled="vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly "
+            ng-change="vm.updateStdAssetToolNum()" ng-focus="vm.helpModalListener(vm.vari[0].STANDARD_TOOL_NUMBER, 'Standard_Tool_Number', '91a9e675ebd1ac3dc6487e1c7fa482ac7ec96076d1c21cf3328c3032fa84f402:0')" >
+            <label>{{vm.vari[0].STANDARD_TOOL_NUMBER}}</label>
         </div>
         <div class="col-xs-4 col-md-4 col-sm-4 col-lg-4">
             <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(vm.relationDataEdited == true) || vm.domain.viewOnly || vm.domain.isGtMasterRecReadOnly " ng-click="vm.openAssetNumberFindForm()">{{vm.vari[0].INSERT_MULTIPLE}}</button>

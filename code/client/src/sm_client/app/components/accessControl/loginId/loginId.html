@@ -4,18 +4,24 @@
         <div class="col-md-7 col-sm-6">
             <div class="row">
                 <div class="col-md-2">
-                    <label ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
+                    <label>{{vm.vari[0].LOGIN_ID}}</label>
                 </div>
                 <div class="col-md-4">
                     <input type="text" class="form-control" readonly
-                    ng-value="vm.domain.isCreatingNew ? vm.domain.currentSelectedLoginIdDetail.loginid : vm.domain.currentSelectedLoginIdRecord.loginid" name="none" autocomplete="off">
+                    ng-value="vm.domain.isCreatingNew ? vm.domain.currentSelectedLoginIdDetail.loginid : vm.domain.currentSelectedLoginIdRecord.loginid" name="none"
+                    autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', 'c21e7735e0878ea8b5875ed2abf7f13045d5902d19eed34204c61b9925f2218e:0')">
                 </div>
                 <div class="col-md-2">
-                    <label ng-mouseenter="vm.openHelpInfo('Personnel_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERSONNEL_ID}}</label>
+                    <label>{{vm.vari[0].PERSONNEL_ID}}</label>
                 </div>
                 <div class="col-md-4 has-feedback">
                     <input type="text" maxlength="20" class="form-control" id="personnelIdFld"
-                    ng-model="vm.domain.currentSelectedLoginIdDetail.personnelId" ng-disabled="vm.domain.isScreenReadOnly || !(!vm.domain.currentSelectedLoginIdDetail.personnelId)" ng-change="vm.domain.loginIdDataModified = true;vm.dataModified()" ng-blur="!vm.domain.isScreenReadOnly && vm.personnelIdValidate()" name="personnelIdFld" autocomplete="off"><span ng-click="!vm.domain.isScreenReadOnly && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    ng-model="vm.domain.currentSelectedLoginIdDetail.personnelId" ng-disabled="vm.domain.isScreenReadOnly || !(!vm.domain.currentSelectedLoginIdDetail.personnelId)"
+                    ng-change="vm.domain.loginIdDataModified = true;vm.dataModified()" ng-blur="!vm.domain.isScreenReadOnly && vm.personnelIdValidate()" name="personnelIdFld"
+                    autocomplete="off"><span ng-click="!vm.domain.isScreenReadOnly && vm.openPersonnelIdFindFormModal()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly"
+                    class="form-control-feedback" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_ID, 'Personnel_ID', 'c21e7735e0878ea8b5875ed2abf7f13045d5902d19eed34204c61b9925f2218e:1')">
+                </span>><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
@@ -110,7 +116,8 @@
                                 <label for="passWord">{{vm.vari[0].ENTER_YOUR_PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="password" id="passWord" ng-model="vm.modifyPassword.password" />
+                                <input type="password" id="passWord" ng-model="vm.modifyPassword.password"
+                                ng-focus="vm.helpModalListener(vm.vari[0].ENTER_YOUR_PASSWORD, 'ENTER_YOUR_PASSWORD', 'c21e7735e0878ea8b5875ed2abf7f13045d5902d19eed34204c61b9925f2218e:2')"/>
                             </div>
                         </div>
                         <div class="row">
@@ -118,7 +125,8 @@
                                 <label for="loginId">{{vm.vari[0].USERNAME}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" id="loginId" ng-model="vm.modifyPassword.loginIdToChangePassword" readonly  name="loginId" name="loginId" autocomplete="off"/>
+                                <input type="text" id="loginId" ng-model="vm.modifyPassword.loginIdToChangePassword" readonly  name="loginId" name="loginId" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].USERNAME, 'USERNAME', 'c21e7735e0878ea8b5875ed2abf7f13045d5902d19eed34204c61b9925f2218e:3')"/>
                             </div>
                         </div>
                         <div class="row">
@@ -126,7 +134,8 @@
                                 <label for="newPassword">{{vm.vari[0].NEW_PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="password" id="newPassword" ng-model="vm.modifyPassword.newpassword" />
+                                <input type="password" id="newPassword" ng-model="vm.modifyPassword.newpassword"
+                                ng-focus="vm.helpModalListener(vm.vari[0].NEW_PASSWORD, 'NEW_PASSWORD', 'c21e7735e0878ea8b5875ed2abf7f13045d5902d19eed34204c61b9925f2218e:4')"/>
                             </div>
                         </div>
                         <div class="row">
@@ -134,7 +143,8 @@
                                 <label for="confirmPassword">{{vm.vari[0].RE_ENTER_PASSWORD}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="password" id="confirmPassword" ng-model="vm.modifyPassword.confirmpassword" />
+                                <input type="password" id="confirmPassword" ng-model="vm.modifyPassword.confirmpassword"
+                                ng-focus="vm.helpModalListener(vm.vari[0].RE_ENTER_PASSWORD, 'RE_ENTER_PASSWORD', 'c21e7735e0878ea8b5875ed2abf7f13045d5902d19eed34204c61b9925f2218e:5')"/>
                             </div>
                         </div>
                         <div class="row">

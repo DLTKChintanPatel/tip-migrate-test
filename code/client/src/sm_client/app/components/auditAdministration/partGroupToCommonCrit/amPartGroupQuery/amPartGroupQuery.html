@@ -2,23 +2,29 @@
     <div id="" class="white-bk">
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-3">
-                <label ng-mouseenter="vm.openHelpInfo('Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_GROUP}}</label>    
+                <label>{{vm.vari[0].PART_GROUP}}</label>    
             </div> 
             <div class="col-md-4 co-md-6">
-                <input type="text" class="form-control" ng-model="vm.partGroup" capitalize="true" name="none" autocomplete="off">    
+                <input type="text" class="form-control" ng-model="vm.partGroup" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group', '09397f37e1b38d6bfca660012c16f6543407424fcf9a54b4f27d6c043a24f4e1:0')" >    
             </div> 
             <div class="col-md-offset-3 col-md-3 co-md-4">
-                <span ng-if="vm.showChildBUCheckBox()"><input type="checkbox" ng-model="vm.usingChildren"><label ng-mouseenter="vm.openHelpInfo('Include_Child_BU', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INCLUDE_CHILD_BU}}</label></span>
+                <span ng-if="vm.showChildBUCheckBox()">
+                    <input type="checkbox" ng-model="vm.usingChildren"
+                    ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_CHILD_BU, 'Include_Child_BU', '09397f37e1b38d6bfca660012c16f6543407424fcf9a54b4f27d6c043a24f4e1:1')" >
+                    <label>{{vm.vari[0].INCLUDE_CHILD_BU}}</label>
+                </span>
                 <button class="btn btn-default" ng-click="vm.clearFields()">{{ vm.vari[0].CLEAR }}</button>   
                 <button class="btn btn-primary" ng-click="vm.query()">{{ vm.vari[0].OK }}</button>  
             </div>  
         </div> 
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-4">
-                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>    
+                <label>{{vm.vari[0].DESCRIPTION}}</label>    
             </div> 
             <div class="col-md-4 co-md-8">
-                <input type="text" class="form-control" ng-model="vm.partGroupDesc" autocomplete="off"  name="none"/>     
+                <input type="text" class="form-control" ng-model="vm.partGroupDesc" autocomplete="off"  name="none"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '09397f37e1b38d6bfca660012c16f6543407424fcf9a54b4f27d6c043a24f4e1:2')" />     
             </div>   
         </div> 
     </div>

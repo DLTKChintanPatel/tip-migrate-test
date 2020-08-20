@@ -3,13 +3,15 @@
         <div class="col-md-8 col-sm-8">
             <div class="row" style="margin-bottom: 10px !important;">
                 <div class="col-sm-3">
-                    <label ng-mouseenter="vm.openHelpInfo('Inspection_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSPECTION_LEVEL}}</label>
+                    <label>{{vm.vari[0].INSPECTION_LEVEL}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.inspectionLevel" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.inspectionLevel" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_LEVEL, 'Inspection_Level', 'f152139559833e94ede91cbf157df0f675383c7cad916ba8de5aa00a5ab4ffd2:0')" >
                 </div>
                 <div class="col-sm-4">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.inspLevelName" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.inspLevelName" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_LEVEL, 'Inspection_Level', 'f152139559833e94ede91cbf157df0f675383c7cad916ba8de5aa00a5ab4ffd2:1')" >
                 </div>
             </div>
         </div>

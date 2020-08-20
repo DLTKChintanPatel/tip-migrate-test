@@ -2,8 +2,9 @@
     <div id="NCDiscrepancyParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-5">
-                <label ng-mouseenter="vm.openHelpInfo('Document_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DOCUMENT_REVISION}}</label>
-                <input type="text" id="docRev" ng-model="vm.domain.dmData.dmRecord.docRev" class="form-control" ng-disabled="true"  name="docRev" autocomplete="off"/>
+                <label>{{ vm.vari[0].DOCUMENT_REVISION}}</label>
+                <input type="text" id="docRev" ng-model="vm.domain.dmData.dmRecord.docRev" class="form-control" ng-disabled="true"  name="docRev" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DOCUMENT_REVISION, 'Document_Revision', 'f56260a30bedeb480afc66e2ee9afd7d6c4016cb4baa99bd3f4b391b2985cd6a:0')" />
             </div>
             <div class="col-sm-3">
                 <label>&nbsp;</label>
@@ -16,10 +17,11 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
                     <div class="has-feedback col-md-4">
-                        <label for="programCode" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
+                        <label for="programCode">{{vm.vari[0].REVISION}}</label>
                         <div class="row">
                             <div class="col-md-6">
-                                <input class="form-control input-sm" ng-disabled="true" ng-model="vm.domain.dmData.dmRecord.revision">
+                                <input class="form-control input-sm" ng-disabled="true" ng-model="vm.domain.dmData.dmRecord.revision"
+                                ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'f56260a30bedeb480afc66e2ee9afd7d6c4016cb4baa99bd3f4b391b2985cd6a:1')" >
                             </div>
                             <div class="col-md-6">
                                 <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="" ng-click="vm.showAuditTrail('DM', vm.domain.dmData.dmRecord.dmsn, vm.domain.dmData.dmRecord.businessUnit)">
@@ -30,15 +32,17 @@
                         </div>
                     </div>
                     <div class="col-md-4">
-                        <label for="dateReleased" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+                        <label for="dateReleased">{{vm.vari[0].REVISED_BY}}</label>
                         <input type="text" class="form-control open-assignTo input-sm" ng-model="vm.domain.dmData.dmRecord.whoModified"
-                            readonly name="none" autocomplete="off"><span ng-click="vm.drilldownAssignedTo(vm.domain.dmData.dmRecord.whoModified)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
+                            readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'f56260a30bedeb480afc66e2ee9afd7d6c4016cb4baa99bd3f4b391b2985cd6a:2')" >
+                            <span ng-click="vm.drilldownAssignedTo(vm.domain.dmData.dmRecord.whoModified)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
                             class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-md-4">
-                        <label for="dateReleased" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+                        <label for="dateReleased">{{vm.vari[0].DATE_REVISED}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.dmData.dmRecord.dateModified"
-                            readonly name="none" autocomplete="off">
+                            readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'f56260a30bedeb480afc66e2ee9afd7d6c4016cb4baa99bd3f4b391b2985cd6a:3')" >
                     </div>
                 </fieldset>
             </div>
@@ -49,48 +53,55 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DOCUMENT_REVIEW_REVISION}}">{{vm.vari[0].DOCUMENT_REVIEW_REVISION}}</legend>
                     <div class="col-md-4" style="height: 58px; padding-top: 30px;">
-                        <label ng-mouseenter="vm.openHelpInfo('Revision_Supersedes_Previous', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.isStatusViewOnly || vm.domain.dmData.dmType.lockSupersededFld === 'T' || vm.domain.selectedListRow.dmStatus === 'VD'"
+                        <label>
+                            <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.isStatusViewOnly || vm.domain.dmTypeInDM.lockSupersededFld === 'T' || vm.domain.selectedListRow.dmStatus === 'VD'"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmData.dmRecord.revSupersedesPreRev"
-                                ng-change="vm.dataUpdated()" />
+                                ng-change="vm.dataUpdated()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].REVISION_SUPERSEDES_PREVIOUS_REVISIONS, 'Revision_Supersedes_Previous', 'f56260a30bedeb480afc66e2ee9afd7d6c4016cb4baa99bd3f4b391b2985cd6a:4')" />
                             {{vm.vari[0].REVISION_SUPERSEDES_PREVIOUS_REVISIONS}}
                         </label>
                     </div>
                     <div class="col-md-4">
-                        <label for="docReviewDate" ng-mouseenter="vm.openHelpInfo('Date_Document_Expires', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_PERIODIC_REVIEW_DUE}}</label>
-                        <input type="date" class="form-control input-sm" ng-disabled="vm.isStatusViewOnly || vm.domain.dmData.dmType.alwEditPeriodicReview === 'P' || vm.domain.selectedListRow.dmStatus === 'VD'"
-                            ng-model="vm.domain.dmData.dmRecord.docReviewDate" ng-change="vm.dataUpdated()" min="{{vm.currentDate}}">
+                        <label for="docReviewDate">{{vm.vari[0].DATE_PERIODIC_REVIEW_DUE}}</label>
+                        <input type="date" class="form-control input-sm" ng-disabled="vm.isStatusViewOnly || vm.domain.dmTypeInDM.alwEditPeriodicReview === 'P' || vm.domain.selectedListRow.dmStatus === 'VD'"
+                            ng-model="vm.domain.dmData.dmRecord.docReviewDate" ng-change="vm.dataUpdated()" min="{{vm.currentDate}}"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_PERIODIC_REVIEW_DUE, 'Date_Document_Expires', 'f56260a30bedeb480afc66e2ee9afd7d6c4016cb4baa99bd3f4b391b2985cd6a:5')" >
                     </div>
                     <div class="col-md-4" style="height: 58px; padding-top: 30px;" ng-click="vm.verifyNoUpdate()">
-                        <label ng-mouseenter="vm.openHelpInfo('Verified', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label>
                             <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.isStatusViewOnly || vm.domain.selectedListRow.dmStatus === 'VD'"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmData.dmRecord.isVerified"
-                                ng-change="vm.dataUpdated()" />
+                                ng-change="vm.dataUpdated()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].VERIFIED_NO_UPDATE_NEEDED, 'Verified', 'f56260a30bedeb480afc66e2ee9afd7d6c4016cb4baa99bd3f4b391b2985cd6a:6')" />
                             {{vm.vari[0].VERIFIED_NO_UPDATE_NEEDED}}
                         </label>
                     </div>
                     <div class="col-md-4">
-                        <label for="verifiedBy" ng-mouseenter="vm.openHelpInfo('Verified_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].VERIFIED_BY}}</label>
+                        <label for="verifiedBy">{{vm.vari[0].VERIFIED_BY}}</label>
                         <input type="text" class="form-control open-assignTo input-sm" ng-model="vm.domain.dmData.dmRecord.verifiedBy"
-                            readonly name="none" autocomplete="off"><span ng-click="vm.drilldownAssignedTo(vm.domain.dmData.dmRecord.verifiedBy)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
+                            readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].VERIFIED_BY, 'Verified_By', 'f56260a30bedeb480afc66e2ee9afd7d6c4016cb4baa99bd3f4b391b2985cd6a:7')" >
+                            <span ng-click="vm.drilldownAssignedTo(vm.domain.dmData.dmRecord.verifiedBy)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);top: 25px;"
                             class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 
                     </div>
                     <div class="col-md-4">
-                        <label for="dateVerified" ng-mouseenter="vm.openHelpInfo('Date_Verified', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_VERIFIED}}</label>
+                        <label for="dateVerified">{{vm.vari[0].DATE_VERIFIED}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.dmData.dmRecord.dateVerified"
-                            readonly name="none" autocomplete="off">
+                            readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_VERIFIED, 'Date_Verified', 'f56260a30bedeb480afc66e2ee9afd7d6c4016cb4baa99bd3f4b391b2985cd6a:8')" >
                     </div>
                     <div class="col-md-4">
-                        <label for="dateReleased" ng-mouseenter="vm.openHelpInfo('Date_Last_Released', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_LAST_RELEASED}}</label>
+                        <label for="dateReleased">{{vm.vari[0].DATE_LAST_RELEASED}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.dmData.dmRecord.dateReleased"
-                            readonly name="none" autocomplete="off">
+                            readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_RELEASED, 'Date_Last_Released', 'f56260a30bedeb480afc66e2ee9afd7d6c4016cb4baa99bd3f4b391b2985cd6a:9')" >
                     </div>
                     <div class="col-md-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Document_Viewed_from_Portal', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label>
                             <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.isStatusViewOnly || vm.domain.selectedListRow.dmStatus === 'VD'"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmData.dmRecord.allowViewFromPortal"
-                                ng-change="vm.dataUpdated()" />
+                                ng-change="vm.dataUpdated()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL, 'Allow_Document_Viewed_from_Portal', 'f56260a30bedeb480afc66e2ee9afd7d6c4016cb4baa99bd3f4b391b2985cd6a:10')" />
                             {{vm.vari[0].ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL}}
                         </label>
                     </div>
@@ -98,7 +109,8 @@
                         <label>
                             <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.isStatusViewOnly || (vm.domain.dmData.dmType.lockReleaseSecdOnly === 'T' && vm.domain.dmData.dmRecord.alwReleaseSecdOnly === 'T') || vm.domain.selectedListRow.dmStatus === 'VD'"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmData.dmRecord.alwReleaseSecdOnly"
-                                ng-change="vm.dataUpdated()" />
+                                ng-change="vm.dataUpdated()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].RELEASE_THE_SECONDARY_INSTEAD, 'RELEASE_THE_SECONDARY_INSTEAD', 'f56260a30bedeb480afc66e2ee9afd7d6c4016cb4baa99bd3f4b391b2985cd6a:11')" />
                             {{vm.vari[0].RELEASE_THE_SECONDARY_INSTEAD}}
                         </label>
                     </div>
@@ -160,7 +172,8 @@
             <div class=" col-sm-6 col-md-6 col-xs-12">
                 <fieldset class="scheduler-border tipitem">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                    <textarea id="commentArea" class="form-control" rows="4" ng-model="vm.domain.dmData.dmRecord.relStringMtsn" ng-change="vm.commentChanged()" ng-disabled="vm.isStatusViewOnly"></textarea>
+                    <textarea id="commentArea" class="form-control" rows="4" ng-model="vm.domain.dmData.dmRecord.relStringMtsn" ng-change="vm.commentChanged()" ng-disabled="vm.isStatusViewOnly"
+                    ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'COMMENTS', 'f56260a30bedeb480afc66e2ee9afd7d6c4016cb4baa99bd3f4b391b2985cd6a:12')" ></textarea>
                     <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" ng-disabled="vm.isStatusViewOnly"></attachmentbar>
                 </fieldset>
             </div>

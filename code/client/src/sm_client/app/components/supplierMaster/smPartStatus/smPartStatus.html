@@ -48,10 +48,10 @@
 
                 <div class="row">
                     <div class="col-sm-4">
-                        <label for="multiStatus" ng-mouseenter="vm.openHelpInfo('Status_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STATUS}}</label><span class="required">*</span>
+                        <label for="multiStatus" >{{vm.vari[0].STATUS}}</label><span class="required">*</span>
                     </div>
                     <div class="col-sm-8">
-                        <select class="input-sm" id="multiStatus" ng-model="vm.multiStatus" ng-options="rec.supplierStatus as rec.supplierStatus for rec in vm.supplierStatusList"></select>
+                        <select class="input-sm" id="multiStatus" ng-model="vm.multiStatus" ng-options="rec.supplierStatus as rec.supplierStatus for rec in vm.supplierStatusList" ng-focus="vm.helpModalListener(vm.vari[0].STATUS, 'Status_Code', 'cace36055b9d3ffdc903eff784de5e3d7906fc9feb13bafcc60b04001d05a8eb:0')" ></select>
                     </div>
                 </div>
             </div>

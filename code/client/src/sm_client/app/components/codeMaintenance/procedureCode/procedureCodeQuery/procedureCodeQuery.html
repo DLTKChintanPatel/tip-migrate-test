@@ -2,7 +2,9 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '75dd73fd4552b74379808da756d11d7e3bbd1c6938d862faf977137df9978f99:0')" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -11,17 +13,18 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}" ng-mouseenter="vm.openHelpInfo('Procedure_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROCEDURE_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}">{{vm.vari[0].PROCEDURE_CODE}}</label>
                 <input type="text" maxlength="81" class="form-control" ng-model="vm.domain.queryData.commRefNum"
-                    capitalize="true" name="none" autocomplete="off">
+                    capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROCEDURE_CODE, 'Procedure_Code', '75dd73fd4552b74379808da756d11d7e3bbd1c6938d862faf977137df9978f99:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="120" class="form-control" ng-model="vm.domain.queryData.commDesc" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="120" class="form-control" ng-model="vm.domain.queryData.commDesc" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '75dd73fd4552b74379808da756d11d7e3bbd1c6938d862faf977137df9978f99:2')" >
             </div>
         </div>
     </div>
@@ -34,13 +37,15 @@
                         <div class="equal-margin form-group-checkbox pl10">
 
                             <div id="appliesToCalibration" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                ng-model="vm.domain.queryData.appliesToCalibration"></div>&nbsp;
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION}}" ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CALIBRATION}}</label>
+                                ng-model="vm.domain.queryData.appliesToCalibration"
+                                ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION, 'Applies_to', '75dd73fd4552b74379808da756d11d7e3bbd1c6938d862faf977137df9978f99:3')" ></div>&nbsp;
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION}}">{{vm.vari[0].CALIBRATION}}</label>
                         </div>
                         <div class="equal-margin form-group-checkbox pl10">
                             <div id="appliesToPm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                                ng-model="vm.domain.queryData.appliesToPm"></div>&nbsp;
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENTIVE_MAINTENANCE}}" ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
+                                ng-model="vm.domain.queryData.appliesToPm"
+                                ng-focus="vm.helpModalListener(vm.vari[0].PREVENTIVE_MAINTENANCE, 'Applies_to', '75dd73fd4552b74379808da756d11d7e3bbd1c6938d862faf977137df9978f99:4')" ></div>&nbsp;
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENTIVE_MAINTENANCE}}">{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
                         </div>
 
                     </div>

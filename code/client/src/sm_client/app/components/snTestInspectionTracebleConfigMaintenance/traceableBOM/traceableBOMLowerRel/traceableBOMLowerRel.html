@@ -1,12 +1,12 @@
 <div id="traceableBOMLowerRel" class="white-bk" style="padding:20px">
     <div class="row ">
         <div class="col-md-4">
-            <label class="wrap-lablel text-right" ng-attr-title="{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}" ng-mouseenter="vm.openHelpInfo('Traceable_Items_Only', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+            <label class="wrap-lablel text-right" ng-attr-title="{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}" >
                 {{vm.vari[0].TRACEABLE_ITEMS_ONLY}}
                 <input type="checkbox"class="ng-pristine ng-untouched ng-valid ng-empty" 
                     ng-disabled="vm.screenIsViewOnly"
                     ng-model="vm.traceableOnly"
-                    ng-click="vm.filterTraceable()"
+                    ng-click="vm.filterTraceable()" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '3f7ac7890b1fbef45edd8c21165a4a6781d39f40dfac8b001416fe1918d84c86:0')"
                 />  
             </label>
         </div>
@@ -89,7 +89,7 @@
     <div class="margin-btn-rows">
         <div class="row">
             <div class="col-sm-12">
-                <label ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].COMMENTS }}</label>
+                <label >{{ vm.vari[0].COMMENTS }}</label>
                     <div id="llCommentsMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 </div>
             </div>
@@ -99,7 +99,7 @@
                 <attachmentbar class="dropdown" 
                     settings="vm.commentsAttachSettings" 
                     save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)" 
-                    ng-disabled="vm.domain.isScreenReadOnly">
+                    ng-disabled="vm.domain.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '3f7ac7890b1fbef45edd8c21165a4a6781d39f40dfac8b001416fe1918d84c86:1')">
                 </attachmentbar>
             </div>
         </div>

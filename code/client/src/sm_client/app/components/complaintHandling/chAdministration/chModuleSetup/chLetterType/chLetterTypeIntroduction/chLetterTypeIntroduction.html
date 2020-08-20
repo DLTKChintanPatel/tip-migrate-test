@@ -26,9 +26,10 @@
             </div>
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
-                    <label ng-mouseenter="vm.openHelpInfo('Salutation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SALUTATION}}</label>
+                    <label>{{vm.vari[0].SALUTATION}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.modifiedRecord.salutation" ng-disabled='vm.isFieldReadOnly()'
-                        ng-change="vm.valueChanged()" maxlength='30'  name="none" autocomplete="off"/>
+                        ng-change="vm.valueChanged()" maxlength='30'  name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SALUTATION, 'Salutation', '795428f5e18e1e6d52263093386b55b08f8b3cfa73290a8a949a3bb81a48f8b1:0')" />
                 </div>
             </div>
         </div>

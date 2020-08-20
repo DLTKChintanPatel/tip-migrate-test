@@ -15,22 +15,25 @@
             <div class="col-md-8 col-sm-12">
                 <div class="row margin-btn-rows">
                     <div class="col-md-2 col-sm-6">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REVISION}}</label>
+                        <label style="float:right">{{ vm.vari[0].REVISION}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" ng-model="vm.domain.selectedListRow.ipsetupSn" class="form-control" ng-disabled="true" name="none" autocomplete="off">
+                        <input type="text" ng-model="vm.domain.selectedListRow.ipsetupSn" class="form-control" ng-disabled="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '25e797e2e0167f330cc597720ab98d8935fd2b04dd59b6483e7deb3d31f95807:0')">
                     </div>
                     <div class="col-md-2 col-sm-6">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_REVISED}}</label>
+                        <label style="float:right">{{ vm.vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" ng-model="vm.domain.selectedListRow.revisionDate" class="form-control" ng-disabled="true"  name="none" autocomplete="off">
+                        <input type="text" ng-model="vm.domain.selectedListRow.revisionDate" class="form-control" ng-disabled="true"  name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '25e797e2e0167f330cc597720ab98d8935fd2b04dd59b6483e7deb3d31f95807:1')" >
                     </div>
                     <div class="col-md-2 col-sm-6">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REVISED_BY}}</label>
+                        <label style="float:right">{{ vm.vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6">
-                        <input type="text" ng-model="vm.domain.selectedListRow.revisedBy" class="form-control" ng-disabled="true"  name="none" autocomplete="off">
+                        <input type="text" ng-model="vm.domain.selectedListRow.revisedBy" class="form-control" ng-disabled="true"  name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '25e797e2e0167f330cc597720ab98d8935fd2b04dd59b6483e7deb3d31f95807:2')" >
                     </div>
                 </div>
             </div>

@@ -2,7 +2,9 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active" ></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '27b911a046143cb25d1e389a154c1c9fd21c97e1fe32abeba08f7b6bc4999b37:0')"></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -11,16 +13,16 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PERSONNEL_CLASS}}" ng-mouseenter="vm.openHelpInfo('Personnel_Class', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERSONNEL_CLASS}}</label>
-                <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.personnelClass" capitalize="true" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PERSONNEL_CLASS}}" >{{vm.vari[0].PERSONNEL_CLASS}}</label>
+                <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.personnelClass" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_CLASS, 'Personnel_Class', '27b911a046143cb25d1e389a154c1c9fd21c97e1fe32abeba08f7b6bc4999b37:1')">
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.personnelClassDesc" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" >{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.personnelClassDesc" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '27b911a046143cb25d1e389a154c1c9fd21c97e1fe32abeba08f7b6bc4999b37:2')">
             </div>
         </div>
     </div>

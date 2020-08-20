@@ -91,18 +91,20 @@
             <div class="modal-body" >
                 <div class="row margin-btn-rows">   
                     <div class="col-md-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Serial_Number_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SERIAL_NUMBER}}</label>
+                        <label>{{vm.vari[0].SERIAL_NUMBER}}</label>
                     </div>
                     <div class="col-md-8">
-                        <input type="text" class="form-control" ng-model="vm.newSn" ng-change="vm.recordChanged('S',vm.newSn)" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.newSn" ng-change="vm.recordChanged('S',vm.newSn)" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'c287f5b17ab525c4fd88b85261061c36001086be4121063aa11fd89d7c236a22:0')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                        <label>{{vm.vari[0].PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-8 has-feedback">
-                        <input type="text" list="partNumberMRUList" class="form-control" ng-model="vm.newPn" ng-change="vm.recordChanged('P',vm.newPn)" name="none" autocomplete="off">
+                        <input type="text" list="partNumberMRUList" class="form-control" ng-model="vm.newPn" ng-change="vm.recordChanged('P',vm.newPn)" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'c287f5b17ab525c4fd88b85261061c36001086be4121063aa11fd89d7c236a22:1')" >
                         <datalist id="partNumberMRUList">
                             <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                         </datalist>
@@ -111,10 +113,11 @@
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+                        <label>{{vm.vari[0].WORK_ORDER}}</label>
                     </div>
                     <div class="col-md-8 has-feedback">
-                        <input type="text" list="workOrderMRUList" class="form-control" ng-model="vm.newWo" ng-change="vm.recordChanged('W',vm.newWo)" name="none" autocomplete="off">
+                        <input type="text" list="workOrderMRUList" class="form-control" ng-model="vm.newWo" ng-change="vm.recordChanged('W',vm.newWo)" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'c287f5b17ab525c4fd88b85261061c36001086be4121063aa11fd89d7c236a22:2')" >
                         <datalist id="workOrderMRUList">
                             <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                         </datalist>

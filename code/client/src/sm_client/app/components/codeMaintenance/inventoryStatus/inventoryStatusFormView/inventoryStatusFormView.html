@@ -42,8 +42,10 @@
                         </label>
                     </div>
                     <div class="col-md-10">
-                        <label class="checkbox-inline" ng-mouseenter="vm.openHelpInfo('Prevent_Transaction_Checkout', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preventCheckOut" ng-disabled="vm.disabledState.inventoryStatusDesc"/>{{ vm.vari[0].PREVENT_TRANSACTION_CHECKOUT }}
+                        <label class="checkbox-inline">
+                            <input type="checkbox"  ng-change="vm.valueChanged()" ng-model="vm.preventCheckOut" ng-disabled="vm.disabledState.inventoryStatusDesc"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_TRANSACTION_CHECKOUT, 'Prevent_Transaction_Checkout', '845af5a62ced767188f93825cc9e356bf6a69f9e315bbbf4004b2c69679c1bf2:0')" />
+                            {{ vm.vari[0].PREVENT_TRANSACTION_CHECKOUT }}
                         </label>
                     </div>
                     <div class="col-md-10">
@@ -77,48 +79,52 @@
                 <div class="row">
                     <div class="col-md-10 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DESCRIPTION }}</label>
+                            <label class="ng-binding">{{ vm.vari[0].DESCRIPTION }}</label>
                             <input type="text"
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.desc"
                                 maxlength="80"
                                 ng-change="vm.valueChanged()" 
-                                ng-disabled="vm.disabledState.inventoryStatusDesc" name="none" autocomplete="off">
+                                ng-disabled="vm.disabledState.inventoryStatusDesc" name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '845af5a62ced767188f93825cc9e356bf6a69f9e315bbbf4004b2c69679c1bf2:1')" >
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-10 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].BUSINESS_UNIT }}</label>
+                            <label class="ng-binding">{{ vm.vari[0].BUSINESS_UNIT }}</label>
                             <input type="text"
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.businessUnit"
                                 ng-change="vm.valueChanged()" 
                                 ng-disabled="true" 
-                                 readonly name="none" autocomplete="off">
+                                readonly name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '845af5a62ced767188f93825cc9e356bf6a69f9e315bbbf4004b2c69679c1bf2:2')" >
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-10 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REVISED_BY }}</label>
+                            <label class="ng-binding">{{ vm.vari[0].REVISED_BY }}</label>
                             <input type="text"
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.revisedBy"
-                                ng-disabled="true" readonly name="none" autocomplete="off">
+                                ng-disabled="true" readonly name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '845af5a62ced767188f93825cc9e356bf6a69f9e315bbbf4004b2c69679c1bf2:3')">
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-10 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_REVISED }}</label>
+                            <label class="ng-binding">{{ vm.vari[0].DATE_REVISED }}</label>
                             <input type="text"
                                 class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-model="vm.record.revisedAt"
-                                ng-disabled="true" readonly name="none" autocomplete="off">
+                                ng-disabled="true" readonly name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '845af5a62ced767188f93825cc9e356bf6a69f9e315bbbf4004b2c69679c1bf2:4')" >
                         </div>
                     </div>
                 </div>

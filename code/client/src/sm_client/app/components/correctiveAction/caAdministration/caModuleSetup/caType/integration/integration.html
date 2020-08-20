@@ -5,20 +5,26 @@
                 <legend class="scheduler-border">{{vm.vari[0].SUPPLIER_RATING}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_CA_in_SR_Letters', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_CA_IN_SR_LETTERS}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.allowCaInSrRptValue"></div>
+                        <label>{{vm.vari[0].ALLOW_CA_IN_SR_LETTERS}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.allowCaInSrRptValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_CA_IN_SR_LETTERS, 'Allow_CA_in_SR_Letters', 'ad1611083e08a20bdcba0f517a27a0d70bc6245a567d8ff99787cd964ada8c15:0')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Applies_to_SR', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_SR}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.appliesToSrValue"></div>
+                        <label>{{vm.vari[0].APPLIES_TO_SR}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.appliesToSrValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_SR, 'Applies_to_SR', 'ad1611083e08a20bdcba0f517a27a0d70bc6245a567d8ff99787cd964ada8c15:1')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Use_Date_Response_Received', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_DATE_RESPONSE_RECEIVED}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useDateResponseReceivedValue"></div>
+                        <label>{{vm.vari[0].USE_DATE_RESPONSE_RECEIVED}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.useDateResponseReceivedValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].USE_DATE_RESPONSE_RECEIVED, 'Use_Date_Response_Received', 'ad1611083e08a20bdcba0f517a27a0d70bc6245a567d8ff99787cd964ada8c15:2')" ></div>
                     </div>
                 </div>
             </fieldset>
@@ -28,14 +34,18 @@
                 <legend class="scheduler-border">{{vm.vari[0].TYPE_INTEGRATION}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Generate_From_Portal', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GENERATE_FROM_PORTAL}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.appliesToPsValue"></div>
+                        <label>{{vm.vari[0].GENERATE_FROM_PORTAL}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.appliesToPsValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].GENERATE_FROM_PORTAL, 'Generate_From_Portal', 'ad1611083e08a20bdcba0f517a27a0d70bc6245a567d8ff99787cd964ada8c15:3')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-12 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Allow_Record_View_from_Portal', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.allowPortalViewWoCauseValue"></div>
+                        <label>{{vm.vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.allowPortalViewWoCauseValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_RECORD_TO_BE_VIEWED_FROM_THE_PORTAL_WITHOUT_AN_ASSIGNED_CAUSE_CODE, 'Allow_Record_View_from_Portal', 'ad1611083e08a20bdcba0f517a27a0d70bc6245a567d8ff99787cd964ada8c15:4')" ></div>
                     </div>
                 </div>
             </fieldset>

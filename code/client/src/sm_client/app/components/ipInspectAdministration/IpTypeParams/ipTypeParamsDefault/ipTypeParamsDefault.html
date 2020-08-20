@@ -5,20 +5,23 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].IN_PROCESS_INSPECTION}}">{{vm.vari[0].IN_PROCESS_INSPECTION}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <label ng-mouseenter="vm.openHelpInfo('Default_Inspection_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_INSPECTION_TYPE}}</label>
+                        <label>{{vm.vari[0].DEFAULT_INSPECTION_TYPE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6 col-xs-6  ">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.dfltNewInspType" ng-options="x.id as x.name for x in vm.defaultInspTypeArray" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                        <select class="form-control" ng-model="vm.domain.selectedListRow.dfltNewInspType" ng-options="x.id as x.name for x in vm.defaultInspTypeArray"
+                        ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_INSPECTION_TYPE, 'Default_Inspection_Type', '0d139479742da1c3db05ed64d1a4da088cc70c168b67395b14698ff0321995f0:0')">
                             <!-- <option ng-repeat="select in vm.defaultInspTypeArray" value="{{select}}">{{select}}</option> -->
                         </select>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3 col-xs-6 ">
-                        <label ng-mouseenter="vm.openHelpInfo('Country_of_Origin', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COUNTRY_OF_ORIGIN}}</label>
+                        <label>{{vm.vari[0].COUNTRY_OF_ORIGIN}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6 ">
-                        <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.country" name="none" autocomplete="off"/>
+                        <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.country"
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_OF_ORIGIN, 'Country_of_Origin', '0d139479742da1c3db05ed64d1a4da088cc70c168b67395b14698ff0321995f0:1')" />
                     </div>
                 </div>
             </fieldset>

@@ -42,22 +42,24 @@
             <div class="col-md-4 col-sm-2">
                 <div class="row">
                     <div class="col-md-3">
-                        <label ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].OPERATION_CODE}}</label>
+                        <label>{{ vm.vari[0].OPERATION_CODE}}</label>
                     </div>
                     <div class="col-md-4">
                         <input type="text" ng-model="vm.domain.currentSelectedOperationRecord.operationCode"
-                            class="form-control" readonly name="none" autocomplete="off">
+                            class="form-control" readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '8bbcf0123ccfae648954af06e2b6788538f28ce73e73a12a24b3e43d2751ee8f:0')" >
                     </div>
                 </div>
             </div>
             <div class="col-md-3 col-sm-4">
                 <div class="row">
                     <div class="col-md-3">
-                        <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DESCRIPTION}}</label>
+                        <label>{{ vm.vari[0].DESCRIPTION}}</label>
                     </div>
                     <div class="col-md-7">
                         <input type="text" ng-model="vm.domain.currentSelectedOperationRecord.operationDesc"
-                            class="form-control" readonly name="none" autocomplete="off">
+                            class="form-control" readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '8bbcf0123ccfae648954af06e2b6788538f28ce73e73a12a24b3e43d2751ee8f:1')" >
                     </div>
                 </div>
             </div>

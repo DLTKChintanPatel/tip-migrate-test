@@ -5,8 +5,9 @@
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-6 has-feedback">
-                            <label ng-mouseenter="vm.openHelpInfo('Contract', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTRACT}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.selectedContract.contract" readonly name="none" autocomplete="off">
+                            <label>{{vm.vari[0].CONTRACT}}</label>
+                            <input type="text" class="form-control" ng-model="vm.domain.selectedContract.contract" readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', '720851782b9d7ef54ed3b1d60635c26679dd204fbc73fc518a008b3a0bc1cfe4:0')" >
                         </div>
                     </div>
                 </div>

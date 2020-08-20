@@ -5,28 +5,36 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DEFAULT_CRITERIA}}">{{vm.vari[0].DEFAULT_CRITERIA}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-7 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Use_Default_Criteria_Indicator', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].USE_DEFAULT_CRITERIA_IF_NONE_IS_ON_FILE_FOR_A_PART_NUMBER}}</label>
+                        <label style="float:right">{{ vm.vari[0].USE_DEFAULT_CRITERIA_IF_NONE_IS_ON_FILE_FOR_A_PART_NUMBER}}</label>
                     </div>
                     <div class="col-md-1 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useDefIfnoCrit"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
+                        ng-model="vm.domain.selectedListRow.useDefIfnoCrit"
+                        ng-focus="vm.helpModalListener(vm.vari[0].USE_DEFAULT_CRITERIA_IF_NONE_IS_ON_FILE_FOR_A_PART_NUMBER, 'Use_Default_Criteria_Indicator', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:0')" />
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-7 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Comments_When_No_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE}}</label>
+                        <label style="float:right">{{ vm.vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6 col-xs-6 ">
-                        <input maxlength="60" type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.noCritCmnt1" name="none" autocomplete="off"/> 
+                        <input maxlength="60" type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
+                        ng-model="vm.domain.selectedListRow.noCritCmnt1" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE, 'Comments_When_No_Criteria', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:1')" /> 
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-7 col-md-5 col-sm-12 col-xs-12 ">
-                        <input maxlength="60" type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.noCritCmnt2" name="none" autocomplete="off"/> 
+                        <input maxlength="60" type="text" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
+                        ng-model="vm.domain.selectedListRow.noCritCmnt2" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE, 'Comments_When_No_Criteria', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:2')" /> 
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-7 col-md-5  col-sm-12 col-xs-12 ">
-                        <input maxlength="60" type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.noCritCmnt3" name="none" autocomplete="off"/> 
+                        <input maxlength="60" type="text" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
+                        ng-model="vm.domain.selectedListRow.noCritCmnt3" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS_WHEN_NO_CRITERIA_ON_FILE, 'Comments_When_No_Criteria', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:3')" /> 
                     </div>
                 </div>
             </fieldset>
@@ -38,86 +46,101 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INSPECTION_CRITERIA}}">{{vm.vari[0].INSPECTION_CRITERIA}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-7 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REQURIE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD}}</label>
+                        <label style="float:right">{{ vm.vari[0].REQURIE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.reqResultText" ng-options="x.id as x.name for x in vm.messageTypeArray" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                        <select class="form-control" ng-model="vm.domain.selectedListRow.reqResultText" ng-options="x.id as x.name for x in vm.messageTypeArray"
+                        ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].REQURIE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD, 'Requirement_Verification', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:4')" >
                             <!-- <option ng-repeat="select in vm.messageTypeArray" value="{{select}}">{{select}}</option> -->
                         </select>                     
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-7 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REQUIRE_PASS_OR_FAIL_TOTAL_TO_BE_GREATER_THEN_OR_EQUAL_TO_THE_RECOMMENDED_SAMPLE_SIZE}}</label>
+                        <label style="float:right">{{ vm.vari[0].REQUIRE_PASS_OR_FAIL_TOTAL_TO_BE_GREATER_THEN_OR_EQUAL_TO_THE_RECOMMENDED_SAMPLE_SIZE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.reqPassFail" ng-options="x.id as x.name for x in vm.messageTypeArray" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                        <select class="form-control" ng-model="vm.domain.selectedListRow.reqPassFail" ng-options="x.id as x.name for x in vm.messageTypeArray"
+                        ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_PASS_OR_FAIL_TOTAL_TO_BE_GREATER_THEN_OR_EQUAL_TO_THE_RECOMMENDED_SAMPLE_SIZE, 'Requirement_Verification', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:5')">
                             <!-- <option ng-repeat="select in vm.messageTypeArray" value="{{select}}">{{select}}</option> -->
                         </select> 
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-7 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Requirement_Verification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].ALLOW_PASS_OR_FAIL_QUANTITY_EDIT_AFTER_MESASUREMENT_RESULTS_ARE_ENTERED}}</label>
+                        <label style="float:right">{{ vm.vari[0].ALLOW_PASS_OR_FAIL_QUANTITY_EDIT_AFTER_MESASUREMENT_RESULTS_ARE_ENTERED}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.alwPfEdAftMeas" ng-options="x.id as x.name for x in vm.messageTypeArray" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                        <select class="form-control" ng-model="vm.domain.selectedListRow.alwPfEdAftMeas" ng-options="x.id as x.name for x in vm.messageTypeArray"
+                        ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_PASS_OR_FAIL_QUANTITY_EDIT_AFTER_MESASUREMENT_RESULTS_ARE_ENTERED, 'Requirement_Verification', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:6')" >
                             <!-- <option ng-repeat="select in vm.messageTypeArray" value="{{select}}">{{select}}</option> -->
                         </select> 
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-7 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Require_entering_serial_numbers', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REQUIRE_ENTERING_SERIAL_NUMBERS_WHEN_RECORDING_MEASURMENTS_ON_SERIALIZED_INSPECTIONS}}</label>
+                        <label style="float:right">{{ vm.vari[0].REQUIRE_ENTERING_SERIAL_NUMBERS_WHEN_RECORDING_MEASURMENTS_ON_SERIALIZED_INSPECTIONS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.requireSerialMeasurements"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
+                        ng-model="vm.domain.selectedListRow.requireSerialMeasurements"
+                        ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_ENTERING_SERIAL_NUMBERS_WHEN_RECORDING_MEASURMENTS_ON_SERIALIZED_INSPECTIONS, 'Require_entering_serial_numbers', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:7')"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-7 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Set_Default_Criteria_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SET_DEFAULT_CRITERIA_STATUS}}</label>
+                        <label style="float:right">{{ vm.vari[0].SET_DEFAULT_CRITERIA_STATUS}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.dfltCritStatus" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                        <select class="form-control" ng-model="vm.domain.selectedListRow.dfltCritStatus" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SET_DEFAULT_CRITERIA_STATUS, 'Set_Default_Criteria_Status', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:8')" >
                             <option ng-repeat="select in vm.domain.criteriaStatusList" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-7 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Set_Criteria_Status_for_Pass', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SET_CRITERIA_STATUS_FOR_PASS_QUANTITY}}</label>
+                        <label style="float:right">{{ vm.vari[0].SET_CRITERIA_STATUS_FOR_PASS_QUANTITY}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.dfltCritStatusOnPass" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                        <select class="form-control" ng-model="vm.domain.selectedListRow.dfltCritStatusOnPass" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SET_CRITERIA_STATUS_FOR_PASS_QUANTITY, 'Set_Criteria_Status_for_Pass', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:9')">
                             <option ng-repeat="select in vm.domain.criteriaStatusList" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-7 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Set_Criteria_Status_for_Fail', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SET_CRITERIA_STATUS_FOR_FAIL_QUANTITY}}</label>
+                        <label style="float:right">{{ vm.vari[0].SET_CRITERIA_STATUS_FOR_FAIL_QUANTITY}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.dfltCritStatusOnFail" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
+                        <select class="form-control" ng-model="vm.domain.selectedListRow.dfltCritStatusOnFail" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SET_CRITERIA_STATUS_FOR_FAIL_QUANTITY, 'Set_Criteria_Status_for_Fail', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:10')" >
                             <option ng-repeat="select in vm.domain.criteriaStatusList" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-7 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Activate_Component_Replacement_Counting', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].ACTIVATE_COMPONENT_REPLACEMENT_COURTING}}</label>
+                        <label style="float:right">{{ vm.vari[0].ACTIVATE_COMPONENT_REPLACEMENT_COURTING}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.activateCompReplacement"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
+                        ng-model="vm.domain.selectedListRow.activateCompReplacement"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_COMPONENT_REPLACEMENT_COURTING, 'Activate_Component_Replacement_Counting', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:11')" />
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-7 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Require_Criteria_Status_Field', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_BEFORE_COMPLETING_INSPECTION}}</label>
+                        <label style="float:right">{{ vm.vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_BEFORE_COMPLETING_INSPECTION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.statusRequired"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
+                        ng-model="vm.domain.selectedListRow.statusRequired"
+                        ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_CRITERIA_STATUS_FIELD_TO_BE_FILLED_BEFORE_COMPLETING_INSPECTION, 'Require_Criteria_Status_Field', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:12')" />
                     </div>
                 </div>
                 <!-- <div class="row margin-btn-rows">
@@ -137,47 +160,52 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INSPECTION_RESULTS}}">{{vm.vari[0].INSPECTION_RESULTS}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <label ng-mouseenter="vm.openHelpInfo('Display_Order_Specific_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DISPLAY_ORDER_OF_SPECIFIC_CRITERIA}}</label>
+                        <label>{{ vm.vari[0].DISPLAY_ORDER_OF_SPECIFIC_CRITERIA}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
                         <select class="form-control" ng-model="vm.domain.selectedListRow.specGrpOrd" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
-						 ng-options="type for type in vm.specGrpOrdOptions">
+                         ng-options="type for type in vm.specGrpOrdOptions"
+                         ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER_OF_SPECIFIC_CRITERIA, 'Display_Order_Specific_Criteria', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:13')" >
                         </select> 
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <label ng-mouseenter="vm.openHelpInfo('Display_Order_Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DISPLAY_ORDER_OF_PART_GROUP_CRITERIA}}</label>
+                        <label>{{ vm.vari[0].DISPLAY_ORDER_OF_PART_GROUP_CRITERIA}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
                         <select class="form-control" ng-model="vm.domain.selectedListRow.pgrpGrpOrd" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
-                         ng-options="type for type in vm.pgrpGrpOrdOptions"></select>
+                         ng-options="type for type in vm.pgrpGrpOrdOptions"
+                         ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER_OF_PART_GROUP_CRITERIA, 'Display_Order_Part_Group', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:14')" ></select>
                         </select> 
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <label ng-mouseenter="vm.openHelpInfo('Display_Order_Commodity_Criteria', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DISPLAY_ORDER_OF_COMMODITY_CRITERIA}}</label>
+                        <label>{{ vm.vari[0].DISPLAY_ORDER_OF_COMMODITY_CRITERIA}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
                         <select class="form-control" ng-model="vm.domain.selectedListRow.commGrpOrd" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
-                         ng-options="type for type in vm.commGrpOrdOptions">
+                         ng-options="type for type in vm.commGrpOrdOptions"
+                         ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER_OF_COMMODITY_CRITERIA, 'Display_Order_Commodity_Criteria', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:15')" >
                         </select> 
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <label ng-mouseenter="vm.openHelpInfo('Display_Order_Process_Codes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DISPLAY_ORDER_OF_PROCESS_CODE_CRITERIA}}</label>
+                        <label>{{ vm.vari[0].DISPLAY_ORDER_OF_PROCESS_CODE_CRITERIA}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
                         <select class="form-control" ng-model="vm.domain.selectedListRow.processGrpOrd" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
-                         ng-options="type for type in vm.processGrpOrdOptions">
+                         ng-options="type for type in vm.processGrpOrdOptions"
+                         ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER_OF_PROCESS_CODE_CRITERIA, 'Display_Order_Process_Codes', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:16')" >
                         </select> 
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <label ng-mouseenter="vm.openHelpInfo('Display_Order_Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DISPLAY_ORDER_OF_OPERATION_CODE_CRITERIA}}</label>
+                        <label>{{ vm.vari[0].DISPLAY_ORDER_OF_OPERATION_CODE_CRITERIA}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
                         <select class="form-control" ng-model="vm.domain.selectedListRow.operationGrpOrd" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()"
-                         ng-options="type for type in vm.operationGrpOrdOptions">
+                         ng-options="type for type in vm.operationGrpOrdOptions"
+                         ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER_OF_OPERATION_CODE_CRITERIA, 'Display_Order_Operation_Code', 'f008760cf3aeaca6b18f8bc537f7a50687911a793f6c8f7f1030fc525a191306:17')" >
                         </select> 
                     </div>
                     

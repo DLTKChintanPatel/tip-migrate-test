@@ -15,7 +15,9 @@
         <span class="left-menu-icon">
             <img src="images/icons/black_icons/supplier_management_black.png" title="Supplier Management">
         </span>
-        <label ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}: </label> <span class="blue-text"  style="display: inline-block;">{{vm.domain.currentSupplier.supplier}} - {{vm.domain.currentSupplier.supplierName }}</span>  
+        <!-- ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'a02c81bb07356dff406231e37e3f564da75e230272cf11a9d002aebcf7566862:0')" Removed tag from label below -->
+        <label>{{vm.vari[0].SUPPLIER}}: </label> 
+        <span class="blue-text"  style="display: inline-block;">{{vm.domain.currentSupplier.supplier}} - {{vm.domain.currentSupplier.supplierName }}</span>  
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a> 
         <div style="padding-left:.74em;" ng-show="vm.activateBySiteCode">
             {{vm.vari[0].SITE_CODE}}: <span class="blue-text"  style="width: 400px; display: inline-block;">{{vm.domain.currentSiteCode}}</span> 

@@ -3,61 +3,63 @@
         <div class="col-md-8 col-sm-12">
             <div class="row">
                 <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CA_NUMBER}}" ng-mouseenter="vm.openHelpInfo('CA_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_NUMBER}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CA_NUMBER}}">{{vm.vari[0].CA_NUMBER}}</label>
                     <input type="text" class="form-control" ng-model="vm.resultObject.canumber" ng-disabled="vm.domain.screenIsViewOnly"
-                        readonly name="none" autocomplete="off">
+                        readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CA_NUMBER, 'CA_Number', '5f94d0077b96d3219f0fb944ccb258998cf66a66fbe88000031da8a7a7350e8d:0')" >
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-6 col-sm-6 col-lg-2 col-md-2">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATUS}}" ng-mouseenter="vm.openHelpInfo('Status_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STATUS}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATUS}}">{{vm.vari[0].STATUS}}</label>
                     <input type="text" class="form-control" ng-model="vm.resultObject.caStatus" ng-disabled="vm.domain.screenIsViewOnly"
-                        readonly name="none" autocomplete="off">
+                        readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STATUS, 'Status_Code', '5f94d0077b96d3219f0fb944ccb258998cf66a66fbe88000031da8a7a7350e8d:1')" >
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_ACTION_DUE}}" ng-mouseenter="vm.openHelpInfo('Date_Action_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_ACTION_DUE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.caFlwActionDue" readonly>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_ACTION_DUE}}">{{vm.vari[0].DATE_ACTION_DUE}}</label>
+                    <input type="date" class="form-control" ng-model="vm.caFlwActionDue" readonly ng-focus="vm.helpModalListener(vm.vari[0].DATE_ACTION_DUE, 'Date_Action_Due', '5f94d0077b96d3219f0fb944ccb258998cf66a66fbe88000031da8a7a7350e8d:2')" >
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_RESPONSE_DUE}}" ng-mouseenter="vm.openHelpInfo('Date_Response', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_RESPONSE_DUE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.caDateReq" readonly>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_RESPONSE_DUE}}">{{vm.vari[0].DATE_RESPONSE_DUE}}</label>
+                    <input type="date" class="form-control" ng-model="vm.caDateReq" readonly ng-focus="vm.helpModalListener(vm.vari[0].DATE_RESPONSE_DUE, 'Date_Response', '5f94d0077b96d3219f0fb944ccb258998cf66a66fbe88000031da8a7a7350e8d:3')" >
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_EXTENDED}}" ng-mouseenter="vm.openHelpInfo('Date_Extension', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_EXTENDED}}</label>
-                    <input type="date" class="form-control" ng-model="vm.caExtension" readonly>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_EXTENDED}}">{{vm.vari[0].DATE_EXTENDED}}</label>
+                    <input type="date" class="form-control" ng-model="vm.caExtension" readonly ng-focus="vm.helpModalListener(vm.vari[0].DATE_EXTENDED, 'Date_Extension', '5f94d0077b96d3219f0fb944ccb258998cf66a66fbe88000031da8a7a7350e8d:4')" >
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_DUE_DATE}}" ng-mouseenter="vm.openHelpInfo('Customer_Due_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER_DUE_DATE}}</label>
-                    <input type="date" class="form-control" ng-model="vm.customerDueDate" readonly>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_DUE_DATE}}">{{vm.vari[0].CUSTOMER_DUE_DATE}}</label>
+                    <input type="date" class="form-control" ng-model="vm.customerDueDate" readonly ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_DUE_DATE, 'Customer_Due_Date', '5f94d0077b96d3219f0fb944ccb258998cf66a66fbe88000031da8a7a7350e8d:5')" >
                 </div>
             </div>
             <div class="row">
                 <div class="col-xs-10 col-sm-9 col-lg-6 col-md-6">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}" ng-mouseenter="vm.openHelpInfo('Date_Next_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_NEXT_ESC_DUE}}">{{vm.vari[0].DATE_NEXT_ESC_DUE}}</label>
                     <input type="date" class="form-control" ng-model="vm.nextEscDate" ng-change="vm.escalationUpdated()"
-                        ng-disabled="vm.domain.screenIsViewOnly">
+                        ng-disabled="vm.domain.screenIsViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_ESC_DUE, 'Date_Next_Escalation', '5f94d0077b96d3219f0fb944ccb258998cf66a66fbe88000031da8a7a7350e8d:6')" >
                 </div>
             </div>
             <div class="row">
                     <div class="col-xs-12 col-sm-12 col-lg-6 col-md-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control" ng-model="vm.resultObject.businessUnit" ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control" ng-model="vm.resultObject.businessUnit" ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '5f94d0077b96d3219f0fb944ccb258998cf66a66fbe88000031da8a7a7350e8d:7')" >
                     </div>
             </div>
             <div class="row">
                 <div class="col-xs-6 col-sm-6 col-lg-3 col-md-3">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_ESC_ID}}" ng-mouseenter="vm.openHelpInfo('Last_Escalation_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LAST_ESC_ID}}</label>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_ESC_ID}}">{{vm.vari[0].LAST_ESC_ID}}</label>
                     <div class="col-sm-12 input-group add-on has-feedback">
                         <input type="text" class="form-control" ng-model="vm.lastEscLoginid" maxlength="8" ng-change="vm.escalationUpdated()"
-                            ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
+                            ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].LAST_ESC_ID, 'Last_Escalation_ID', '5f94d0077b96d3219f0fb944ccb258998cf66a66fbe88000031da8a7a7350e8d:8')" >
                         <span ng-click="vm.openLoginIdFindForm()" ng-if="!vm.domain.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 55px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.drilldownEscalationId()"><i
@@ -70,7 +72,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <div class="tipitem margin-betn-divs">
-                        <label class="section-font-size-header" ng-mouseenter="vm.openHelpInfo('Task_Planning_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].TASK_PLANNING }}</label>    
+                        <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].TASK_PLANNING, 'Task_Planning_GB', '5f94d0077b96d3219f0fb944ccb258998cf66a66fbe88000031da8a7a7350e8d:9')" >{{ vm.vari[0].TASK_PLANNING }}</label>    
                         <div class="tipitem margin-betn-divs">
                             <tipgrid gridcontainer="vm.caTaskPlanGridContainer" gridconfig="vm.caTaskPlanGridConfig" results="vm.caTaskPlanGridData" gridcanedit="vm.gridCanEdit"></tipgrid>
                         </div>

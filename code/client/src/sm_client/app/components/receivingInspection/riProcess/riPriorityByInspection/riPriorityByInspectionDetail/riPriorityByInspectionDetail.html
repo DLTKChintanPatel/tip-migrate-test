@@ -3,90 +3,101 @@
         <div class="col-md-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PRIORITY }}</label>
+                    <label class="pull-right">{{ vm.vari[0].PRIORITY }}</label>
                 </div>
                 <div class="col-md-2 col-sm-2 has-feedback">
-                    <select class="form-control" style="width: 100px;" ng-model="vm.domain.currentSelectedRecord.inspPriority" ng-change="vm.dataChanged()" ng-disabled="vm.domain.readOnly" ng-options="x for x in vm.inspPriorities"></select>
+                    <select class="form-control" style="width: 100px;" ng-model="vm.domain.currentSelectedRecord.inspPriority" ng-change="vm.dataChanged()" ng-disabled="vm.domain.readOnly"
+                    ng-options="x for x in vm.inspPriorities" ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Priority', '0aa0c3c76ea7c3fbe402e63c3a47c8370e6d790e1e318186ff429b9d570422e0:0')" ></select>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Receiver_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].RECEIVER_NUMBER }}</label>
+                    <label class="pull-right">{{ vm.vari[0].RECEIVER_NUMBER }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.receiverNum" readonly name="none" autocomplete="off"/>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.receiverNum" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', '0aa0c3c76ea7c3fbe402e63c3a47c8370e6d790e1e318186ff429b9d570422e0:1')" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('PO_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PO_NUMBER }}</label>
+                    <label class="pull-right">{{ vm.vari[0].PO_NUMBER }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.poNumber" readonly name="none" autocomplete="off"/>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.poNumber" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', '0aa0c3c76ea7c3fbe402e63c3a47c8370e6d790e1e318186ff429b9d570422e0:2')" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('PO_Line_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PO_LINE_NUMBER }}</label>
+                    <label class="pull-right">{{ vm.vari[0].PO_LINE_NUMBER }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
-                    <input type="text" validate-number class="form-control" ng-model="vm.domain.currentSelectedRecord.lineNumber" readonly/>
+                    <input type="text" validate-number class="form-control" ng-model="vm.domain.currentSelectedRecord.lineNumber" readonly
+                    ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', '0aa0c3c76ea7c3fbe402e63c3a47c8370e6d790e1e318186ff429b9d570422e0:3')" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Lot_Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOT_QUANTITY }}</label>
+                    <label class="pull-right">{{ vm.vari[0].LOT_QUANTITY }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.lotQty" readonly name="none" autocomplete="off"/>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.lotQty" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].LOT_QUANTITY, 'Lot_Quantity', '0aa0c3c76ea7c3fbe402e63c3a47c8370e6d790e1e318186ff429b9d570422e0:4')" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOCATION_CODE }}</label>
+                    <label class="pull-right">{{ vm.vari[0].LOCATION_CODE }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.location" readonly name="none" autocomplete="off"/>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.location" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '0aa0c3c76ea7c3fbe402e63c3a47c8370e6d790e1e318186ff429b9d570422e0:5')" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_NUMBER }}</label>
+                    <label class="pull-right">{{ vm.vari[0].PART_NUMBER }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.partNumber" readonly name="none" autocomplete="off"/>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.partNumber" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '0aa0c3c76ea7c3fbe402e63c3a47c8370e6d790e1e318186ff429b9d570422e0:6')" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUPPLIER }}</label>
+                    <label class="pull-right">{{ vm.vari[0].SUPPLIER }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.supplier" readonly name="none" autocomplete="off"/>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.supplier" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '0aa0c3c76ea7c3fbe402e63c3a47c8370e6d790e1e318186ff429b9d570422e0:7')" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SITE_CODE }}</label>
+                    <label class="pull-right">{{ vm.vari[0].SITE_CODE }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.siteCode" readonly name="none" autocomplete="off"/>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.siteCode" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '0aa0c3c76ea7c3fbe402e63c3a47c8370e6d790e1e318186ff429b9d570422e0:8')" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Date_MRP_Needs', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_MRP_NEEDED }}</label>
+                    <label class="pull-right">{{ vm.vari[0].DATE_MRP_NEEDED }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.dueDate" readonly name="none" autocomplete="off"/>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.dueDate" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', '0aa0c3c76ea7c3fbe402e63c3a47c8370e6d790e1e318186ff429b9d570422e0:9')" />
                 </div>
             </div> 
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-4">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Date_Received', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_RECEIVED }}</label>
+                    <label class="pull-right">{{ vm.vari[0].DATE_RECEIVED }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.dateRec" readonly name="none" autocomplete="off"/>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.dateRec" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_RECEIVED, 'Date_Received', '0aa0c3c76ea7c3fbe402e63c3a47c8370e6d790e1e318186ff429b9d570422e0:10')" />
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -94,7 +105,8 @@
                     <label class="pull-right">{{ vm.vari[0].INSPECTION_STATUS }}</label>
                 </div>
                 <div class="col-md-2 col-sm-4 has-feedback">
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.inspStatus" readonly name="none" autocomplete="off"/>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.inspStatus" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_STATUS, 'INSPECTION_STATUS', '0aa0c3c76ea7c3fbe402e63c3a47c8370e6d790e1e318186ff429b9d570422e0:11')" />
                 </div>
             </div>
         </div>

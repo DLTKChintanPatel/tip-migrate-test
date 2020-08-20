@@ -5,16 +5,16 @@
                 <label>{{vm.vari[0].GLOBAL_PRODUCT_PARAMETERS}}</label>
             </div>
             <div class="col-md-3">
-                <label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.gsetupSn" readonly name="none" autocomplete="off">
+                <label>{{vm.vari[0].REVISION}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.gsetupSn" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'fbcea2d219e30f8315e467b995a2cfb3385f366d98b5e3a02bb8d0ef344c19ea:0')">
             </div>
             <div class="col-md-3">
-                <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.revisionDate" readonly name="none" autocomplete="off">
+                <label>{{vm.vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.revisionDate" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'fbcea2d219e30f8315e467b995a2cfb3385f366d98b5e3a02bb8d0ef344c19ea:1')">
             </div>
             <div class="col-md-3">
-                <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.revisedBy" readonly name="none" autocomplete="off">
+                <label>{{vm.vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.revisedBy" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'fbcea2d219e30f8315e467b995a2cfb3385f366d98b5e3a02bb8d0ef344c19ea:2')">
             </div>
         </div>
         <div class="col-md-4">

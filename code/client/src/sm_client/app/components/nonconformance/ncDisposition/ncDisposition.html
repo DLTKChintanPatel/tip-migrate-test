@@ -383,7 +383,8 @@
                 <div class="row form-inline">
                     <div class="col-sm-9">
                         <label for="">{{vm.vari[0].NC_LETTER}}</label>
-                        <input type="text" class="form-control input-sm" placeholder="" readonly ng-model="vm.tempHighestLetter" name="none" autocomplete="off">
+                        <input type="text" class="form-control input-sm" placeholder="" readonly ng-model="vm.tempHighestLetter" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].NC_LETTER, 'NC_LETTER', '82669f16d677a41495b5e3a56119c68980635aa8a2f4b53d7dd1754964689bc6:0')" >
                     </div>   
                     <div class="col-sm-3"> 
                         <button type="button" class="btn-sm" data-dismiss="modal" ng-click="">Cancel</button>
@@ -393,18 +394,22 @@
                 <br> 
                 <div class="row form-inline">
                     <div class="col-sm-12">
-                        <label for="txtDefectQty" ng-mouseenter="vm.openHelpInfo('Defect_Qty', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_QUANTITY}}</label>
-                        <input type="text" validate-number id="txtDefectQty" min="0" ng-model="vm.defectQty">
+                        <label for="txtDefectQty">{{vm.vari[0].DEFECT_QUANTITY}}</label>
+                        <input type="text" validate-number id="txtDefectQty" min="0" ng-model="vm.defectQty"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_QUANTITY, 'Defect_Qty', '82669f16d677a41495b5e3a56119c68980635aa8a2f4b53d7dd1754964689bc6:1')" >
                     </div>
                 </div>  
                 <br>  
                 <div class="row form-inline">
                     <div class="col-sm-12">
-                        <label for="defectCode" ng-mouseenter="vm.openHelpInfo('Defect_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_CODE}}</label>
-                        <select id="defectCode" class="form-control input-sm" ng-class="{'required-field': vm.validations.defectCode.required}" ng-model="vm.defectCode.defectCodes" ng-change="vm.updateDefectCodeFromSelect()"  ng-attr-title="{{vm.validations.defectCode.tooltip}}"> 
+                        <label for="defectCode">{{vm.vari[0].DEFECT_CODE}}</label>
+                        <select id="defectCode" class="form-control input-sm" ng-class="{'required-field': vm.validations.defectCode.required}" ng-model="vm.defectCode.defectCodes"
+                        ng-change="vm.updateDefectCodeFromSelect()"  ng-attr-title="{{vm.validations.defectCode.tooltip}}"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_CODE, 'Defect_Code', '82669f16d677a41495b5e3a56119c68980635aa8a2f4b53d7dd1754964689bc6:2')" > 
                             <option ng-repeat="option in vm.defectCodes" value="{{option.defectCodes}}" title="{{option.defLongDesc}}">{{option.defectCodes}}</option>
                         </select>
-                        <input type="text" class="form-control input-sm" readonly ng-model="vm.defectCode.defLongDesc" style="width: 340px;" name="none" autocomplete="off">
+                        <input type="text" class="form-control input-sm" readonly ng-model="vm.defectCode.defLongDesc" style="width: 340px;" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_CODE, 'Defect_Code', '82669f16d677a41495b5e3a56119c68980635aa8a2f4b53d7dd1754964689bc6:3')">
                     </div>
                 </div>  
                 <br>
@@ -436,22 +441,27 @@
                 <div class="row form-inline">
                     <div class="col-sm-12">
                         <label for="ncLetterSelect">{{vm.vari[0].SELECT_NC_LETTER}}</label>
-                        <select id="ncLetterSelect" class="form-control input-sm" ng-class="{'required-field': vm.validations.ncLetter.required}" ng-model="vm.ncLetter" ng-change="vm.updateNcLineFromSelect()"  ng-attr-title="{{vm.validations.ncLetter.tooltip}}"> 
+                        <select id="ncLetterSelect" class="form-control input-sm" ng-class="{'required-field': vm.validations.ncLetter.required}" ng-model="vm.ncLetter"
+                        ng-change="vm.updateNcLineFromSelect()"  ng-attr-title="{{vm.validations.ncLetter.tooltip}}"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SELECT_NC_LETTER, 'SELECT_NC_LETTER', '82669f16d677a41495b5e3a56119c68980635aa8a2f4b53d7dd1754964689bc6:4')" > 
                             <option ng-repeat="option in vm.ncLetters" value="{{option.ncLetter}}" title="{{option.ncLetter}}">{{option.ncLetter}}</option>
                         </select>
-                        <input type="text" class="form-control input-sm" readonly ng-model="vm.ncLetterLine" style="width: 340px;" name="none" autocomplete="off">
+                        <input type="text" class="form-control input-sm" readonly ng-model="vm.ncLetterLine" style="width: 340px;" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SELECT_NC_LETTER, 'SELECT_NC_LETTER', '82669f16d677a41495b5e3a56119c68980635aa8a2f4b53d7dd1754964689bc6:5')">
                     </div>
                 </div>  
                 <br>
                 <div class="row form-inline">
                     <div class="col-sm-12">
-                        <label for="taskCodeSelect" ng-mouseenter="vm.openHelpInfo('Task_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TASK_CODE}}</label>
-                        <select id="taskCodeSelect" class="form-control input-sm" ng-class="{'required-field': vm.validations.taskCode.required}" ng-model="vm.taskCode" ng-attr-title="{{vm.validations.taskCode.tooltip}}"> 
+                        <label for="taskCodeSelect">{{vm.vari[0].TASK_CODE}}</label>
+                        <select id="taskCodeSelect" class="form-control input-sm" ng-class="{'required-field': vm.validations.taskCode.required}" ng-model="vm.taskCode"
+                        ng-attr-title="{{vm.validations.taskCode.tooltip}}" ng-focus="vm.helpModalListener(vm.vari[0].TASK_CODE, 'Task_Code', '82669f16d677a41495b5e3a56119c68980635aa8a2f4b53d7dd1754964689bc6:6')" > 
                             <option value="A">{{vm.vari[0].ACTION_ONLY}}</option>
                             <option value="I">{{vm.vari[0].INSPECTION_ONLY}}</option>
                             <option value="B">{{vm.vari[0].BOTH}}</option>
                         </select>
-                        <input type="text" class="form-control input-sm" readonly ng-model="vm.taskCodeMessage" style="width: 340px;" name="none" autocomplete="off">
+                        <input type="text" class="form-control input-sm" readonly ng-model="vm.taskCodeMessage" style="width: 340px;" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].TASK_CODE, 'Task_Code', '82669f16d677a41495b5e3a56119c68980635aa8a2f4b53d7dd1754964689bc6:7')" >
                     </div>
                 </div> 
                 <br>
@@ -718,16 +728,18 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <div dx-check-box='{value: false}' ng-change="vm.toggleFilterPartNum()" ng-model="vm.ncTraceableHistoryFilterPart"></div>
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Filter', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}</label>
+                            <div dx-check-box='{value: false}' ng-change="vm.toggleFilterPartNum()" ng-model="vm.ncTraceableHistoryFilterPart"
+                            ng-focus="vm.helpModalListener(vm.vari[0].FILTER_BY_COMPONENT_PART_NUMBER, 'Filter', '82669f16d677a41495b5e3a56119c68980635aa8a2f4b53d7dd1754964689bc6:8')" ></div>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}">{{vm.vari[0].FILTER_BY_COMPONENT_PART_NUMBER}}</label>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <div class="equal-margin has-feedback">
-                            <div dx-check-box='{value: false}' ng-change="vm.toggleFilterByDisp()" ng-model="vm.ncTraceableHistoryFilterDisp"></div>
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}" ng-mouseenter="vm.openHelpInfo('Filter', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}</label>
+                            <div dx-check-box='{value: false}' ng-change="vm.toggleFilterByDisp()" ng-model="vm.ncTraceableHistoryFilterDisp"
+                            ng-focus="vm.helpModalListener(vm.vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY, 'Filter', '82669f16d677a41495b5e3a56119c68980635aa8a2f4b53d7dd1754964689bc6:9')"></div>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}">{{vm.vari[0].FILTER_BY_DISPOSITION_CODE_HISTORY}}</label>
                         </div>
                     </div>
                 </div>

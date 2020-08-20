@@ -4,8 +4,8 @@
             <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.domain.screenIsViewOnly)" ng-click="vm.openGtTypeGroupFindFormToInsertMultiple()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div> -->
         <div class="col-md-9 col-xs-12">
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowCombAccessToTooltypes" ng-disabled="vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.objectIsEmpty(vm.domain.currentSelectedRecord.securityGroup) || vm.domain.viewOnly "/>
-            <label ng-mouseenter="vm.openHelpInfo('Allow_Users_Combined_Access_to_TT', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_USERS_COMBINED_ACCESS_TO_TOOL_TYPES}}</label>
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowCombAccessToTooltypes" ng-disabled="vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.objectIsEmpty(vm.domain.currentSelectedRecord.securityGroup) || vm.domain.viewOnly " ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_USERS_COMBINED_ACCESS_TO_TOOL_TYPES, 'Allow_Users_Combined_Access_to_TT', '6b97e8847b4281282b1dcc3951b23b400d826ca0f60dd94035be20ba3ec41c2e:0')"/>
+            <label>{{vm.vari[0].ALLOW_USERS_COMBINED_ACCESS_TO_TOOL_TYPES}}</label>
         </div>
         <div class="col-md-3 col-xs-12">
             <div class="pull-right">

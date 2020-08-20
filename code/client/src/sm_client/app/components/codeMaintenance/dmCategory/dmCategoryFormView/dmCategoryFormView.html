@@ -17,22 +17,23 @@
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin form-group">
                 <label class="wrap-lablel"
-                    ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}" ng-mouseenter="vm.openHelpInfo('DM_Category_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
-                <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly || vm.disabledState.dmCategory" maxlength="30"
-                    class="form-control input-sm" ng-model="vm.record.dmCategory" ng-change="vm.valueChanged()"
-                    capitalize="true" name="none" autocomplete="off">
+                    ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
+                <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly || vm.disabledState.dmCategory" maxlength="30" class="form-control input-sm"
+                    ng-model="vm.record.dmCategory" ng-change="vm.valueChanged()" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DM_CATEGORY_CODE, 'DM_Category_Code', '1e71ea1a606da6338ba67815cd5c2a9a0c713660d92f5fa7906eef89c0b06ca9:0')" >
             </div>
             <div class="equal-margin form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly || vm.disabledState.dmCategoryDesc" maxlength="40"
-                    class="form-control input-sm" ng-model="vm.record.dmCategoryDesc" ng-change="vm.valueChanged()" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly || vm.disabledState.dmCategoryDesc" maxlength="40" class="form-control input-sm"
+                    ng-model="vm.record.dmCategoryDesc" ng-change="vm.valueChanged()" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '1e71ea1a606da6338ba67815cd5c2a9a0c713660d92f5fa7906eef89c0b06ca9:1')" >
             </div>
             <div class="equal-margin form-group"></div>
             <div class="row">
                 <div class="col-md-6 col-sm-6">
-                    <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '1e71ea1a606da6338ba67815cd5c2a9a0c713660d92f5fa7906eef89c0b06ca9:2')" >
                 </div>
             </div>
         </div>
@@ -40,11 +41,12 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin form-group-checkbox pl128 active-box">
-                <input type="checkbox" ng-disabled="vm.domain.viewOnly || vm.disabledState.appliesToDmViewer" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.checkBoxToggled()" ng-model="vm.record.appliesToDmViewer"/>
+                <input type="checkbox" ng-disabled="vm.domain.viewOnly || vm.disabledState.appliesToDmViewer" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.checkBoxToggled()" ng-model="vm.record.appliesToDmViewer"
+                ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN, 'Allow_DM_Category_Code_to_be_available', '1e71ea1a606da6338ba67815cd5c2a9a0c713660d92f5fa7906eef89c0b06ca9:3')" />
                 <!-- <div id="" dx-check-box='{value: undefined, disabled:"vm.disabledState.appliesToDmViewer"}'
                     ng-change="vm.checkBoxToggled()" ng-model="vm.record.appliesToDmViewer"></div>&nbsp; -->
                 <label
-                    ng-attr-title="{{vm.vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN}}" ng-mouseenter="vm.openHelpInfo('Allow_DM_Category_Code_to_be_available', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    ng-attr-title="{{vm.vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN}}">
                     {{vm.vari[0].ALLOW_DM_CATEGORY_CODE_ON_THE_AVAILABLE_ON_DM_VIEWER_QUERY_DROPDOWN}}
                 </label>
             </div>
@@ -53,14 +55,16 @@
     <div class="row">
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none"
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '1e71ea1a606da6338ba67815cd5c2a9a0c713660d92f5fa7906eef89c0b06ca9:4')" >
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" >
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1e71ea1a606da6338ba67815cd5c2a9a0c713660d92f5fa7906eef89c0b06ca9:5')" >
             </div>
         </div>
     </div>

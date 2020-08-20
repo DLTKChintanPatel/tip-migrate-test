@@ -2,9 +2,10 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}" ng-mouseenter="vm.openHelpInfo('Procedure_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROCEDURE_CODE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}">{{vm.vari[0].PROCEDURE_CODE}}</label>
                 <input type="text" maxlength="81" id="commRefNum" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
-                class="form-control" ng-model="vm.record.commRefNum" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="commRefNum" autocomplete="off">
+                class="form-control" ng-model="vm.record.commRefNum" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="commRefNum" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].PROCEDURE_CODE, 'Procedure_Code', '7f95f635a5322d79f71d1fee54d96205037c16ffd8d8d8a018556b69aa434897:0')" >
             </div>
         </div>
     </div>
@@ -12,16 +13,18 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="120" class="form-control" ng-model="vm.record.commDesc" ng-change="vm.domain.recordIsEdited()" id="commDesc" name="commDesc" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="120" class="form-control" ng-model="vm.record.commDesc" ng-change="vm.domain.recordIsEdited()" id="commDesc" name="commDesc"
+                    autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '7f95f635a5322d79f71d1fee54d96205037c16ffd8d8d8a018556b69aa434897:1')" >
                 </div>
             </div>
         </div>
         <div class="row">
             <div class="col-md-6 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '7f95f635a5322d79f71d1fee54d96205037c16ffd8d8d8a018556b69aa434897:2')" >
                 </div>
             </div>
         </div>
@@ -34,12 +37,20 @@
                             <div class="equal-margin form-group-checkbox pl10">
                                 <!-- <div id="appliesToCalibration" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.appliesToCalibration" ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CALIBRATION}}">{{vm.vari[0].CALIBRATION}}</label> -->
-                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-model="vm.record.appliesToCalibration" id="appliesToCalibration" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].CALIBRATION}}</label>
+                                <label>
+                                    <input type="checkbox" ng-model="vm.record.appliesToCalibration" id="appliesToCalibration" ng-true-value="'T'" ng-false-value="'F'"
+                                    ng-change="vm.domain.recordIsEdited()" ng-focus="vm.helpModalListener(vm.vari[0].CALIBRATION, 'Applies_to', '7f95f635a5322d79f71d1fee54d96205037c16ffd8d8d8a018556b69aa434897:3')">
+                                    {{vm.vari[0].CALIBRATION}}
+                                </label>
                             </div>
                             <div class="equal-margin form-group-checkbox pl10">
                                 <!-- <div id="appliesToPm" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.appliesToPm" ng-change="vm.domain.recordIsEdited()"></div>&nbsp;
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENTIVE_MAINTENANCE}}">{{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>                               -->
-                                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-model="vm.record.appliesToPm" id="appliesToPm" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].PREVENTIVE_MAINTENANCE}}</label>
+                                <label>
+                                    <input type="checkbox" ng-model="vm.record.appliesToPm" id="appliesToPm" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PREVENTIVE_MAINTENANCE, 'Applies_to', '7f95f635a5322d79f71d1fee54d96205037c16ffd8d8d8a018556b69aa434897:4')">
+                                    {{vm.vari[0].PREVENTIVE_MAINTENANCE}}
+                                </label>
                             </div>
                         </div>
                     </div>
@@ -49,14 +60,16 @@
         <div class="row">
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '7f95f635a5322d79f71d1fee54d96205037c16ffd8d8d8a018556b69aa434897:5')">
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                    <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7f95f635a5322d79f71d1fee54d96205037c16ffd8d8d8a018556b69aa434897:6')">
                 </div>
             </div>
         </div>

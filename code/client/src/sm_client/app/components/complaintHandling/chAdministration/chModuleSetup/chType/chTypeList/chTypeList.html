@@ -1,10 +1,11 @@
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-sm-2 text-right">
-            <label ng-mouseenter="vm.openHelpInfo('Filter', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_TYPE_FILTER}}</label>
+            <label>{{vm.vari[0].CH_TYPE_FILTER}}</label>
         </div>
         <div class="col-sm-2">
-            <input type="text" class="form-control" ng-keyup="vm.chTypeFilter()" ng-model="vm.domain.chTypeFilterValue" capitalize="true" name="none" autocomplete="off">
+            <input type="text" class="form-control" ng-keyup="vm.chTypeFilter()" ng-model="vm.domain.chTypeFilterValue" capitalize="true" name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].CH_TYPE_FILTER, 'Filter', 'b59989c2eedcf2f03124ea8614e29da8f54395a0360d440d0cda31ee206010f7:0')" >
         </div>
     </div>
     <div class="row eqaul-margin">

@@ -102,19 +102,19 @@
                                 <div class="row">
                                     <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsNcRatingView" ng-model="vm.ncRating">
                                         <div>
-                                            <label ng-mouseenter="vm.openHelpInfo('Nonconformance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NONCONFORMANCE}}</label>
+                                            <label>{{vm.vari[0].NONCONFORMANCE}}</label>
                                         </div>
                                         <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.ncRating">
-                                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                                            <tipqaui element="element" lang="vm.vari[0]" ng-focus="vm.helpModalListener(vm.vari[0].NONCONFORMANCE, 'Nonconformance', 'b0fde04f92307e6a571edb27e8ab6d557b1b2e31f5649774195194380e5b3544:0')" ></tipqaui>
                                         </div>
                                         <div style="clear: both;"></div>
                                     </div>
                                     <div class="tipitem col-md-2" ui-sortable="vm.sortableOptionsCaRatingView" ng-model="vm.caRating">
                                         <div>
-                                            <label ng-mouseenter="vm.openHelpInfo('Corrective_Action', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CORRECTIVE_ACTION}}
+                                            <label>{{vm.vari[0].CORRECTIVE_ACTION}}
                                             </label>
                                         </div>
-                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.caRating">
+                                        <div class="form-group col-xs-12 col-sm-12 col-md-12" ng-repeat="element in vm.caRating" ng-focus="vm.helpModalListener(vm.vari[0].CORRECTIVE_ACTION, 'Corrective_Action', 'b0fde04f92307e6a571edb27e8ab6d557b1b2e31f5649774195194380e5b3544:1')" >
                                             <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                                         </div>
                                     </div>

@@ -17,12 +17,14 @@
                     {{vm.vari[0].DATE_PREVENTIVE_MAINTENANCE_COMPLETED}}</legend>
                 <div class="row">
                     <div class="col-md-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}" ng-mouseenter="vm.openHelpInfo('Date_Range', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FROM}}</label>
-                        <input type="date" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.maintenanceDateFrom">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                        <input type="date" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.maintenanceDateFrom"
+                        ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Range', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:0')">
                     </div>
                     <div class="col-md-6">
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}" ng-mouseenter="vm.openHelpInfo('Date_Range', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TO}}</label>
-                        <input type="date" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.maintenanceDateTo">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                        <input type="date" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.maintenanceDateTo"
+                        ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Range', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:1')">
                     </div>
                 </div>
             </fieldset>
@@ -31,9 +33,10 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
+                            ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                         <input type="text" class="form-control" name="none" autocomplete="off"
-                            ng-model="vm.record.assetNumber" ng-disabled = "vm.screenIsViewOnly" capitalize="true">
+                            ng-model="vm.record.assetNumber" ng-disabled = "vm.screenIsViewOnly" capitalize="true"
+                            ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:2')">
                         <span ng-click="vm.openAssetNumberFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -42,17 +45,17 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                            ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                         <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" name="none" autocomplete="off"
-                            ng-model="vm.record.description">
+                            ng-model="vm.record.description" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:3')" >
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}" ng-mouseenter="vm.openHelpInfo('Category_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CATEGORY_CODE}}</label>
+                            ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
                         <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" name="none" autocomplete="off"
-                            ng-model="vm.record.categoryCode"  capitalize="true">
+                            ng-model="vm.record.categoryCode"  capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].CATEGORY_CODE, 'Category_Code', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:4')" >
                         <span ng-click="vm.openAssetCategoryFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -61,9 +64,9 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                            ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                         <input type="text" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.stockRoomlocation" name="none"
-                             capitalize="true" capitalize="true" autocomplete="off">
+                             capitalize="true" capitalize="true" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:5')">
                         <span ng-click="vm.openStockRoomLocationFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -74,7 +77,7 @@
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].ASSET_STATUS}}">{{vm.vari[0].ASSET_STATUS}}</label>
                         <input type="text" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.gtStatusCode" 
-                            capitalize="true" name="none" autocomplete="off">
+                            capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_STATUS, 'ASSET_STATUS', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:6')" >
                         <span ng-click="vm.openAssetStatusFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -83,9 +86,9 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].WORK_CENTER}}" ng-mouseenter="vm.openHelpInfo('Work_Center', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_CENTER}}</label>
+                            ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
                         <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.workCenter" name="none"
-                            autocomplete="off" capitalize="true">
+                            autocomplete="off" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:7')" >
                         <span ng-click="vm.openWorkCenterFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -94,9 +97,9 @@
                 <div class="row">
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
-                            ng-attr-title="{{vm.vari[0].LOCATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
+                            ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
                         <input type="text" ng-disabled = "vm.screenIsViewOnly" class="form-control"  capitalize="true"
-                            ng-model="vm.record.locationCode" name="none" autocomplete="off">
+                            ng-model="vm.record.locationCode" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:8')" >
                         <span ng-click="vm.openLocationCodeFindForm()" ng-hide=""
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -113,16 +116,16 @@
                             <label class="wrap-lablel"
                                 ng-attr-title="{{vm.vari[0].ASSET_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
                             <input type="text" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.gtype" name="none"
-                                capitalize="true" autocomplete="off">
+                                capitalize="true" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_TYPE, 'ASSET_TYPE', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:9')" >
                             <span ng-click="vm.openAssetTypeFindForm()"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                         <div class="col-md-6 col-sm-12">
                             <label class="wrap-lablel"
-                                ng-attr-title="{{vm.vari[0].STOCK_ROOM}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM}}</label>
+                                ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
                             <input type="text" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.stockRoom" name="none"
-                                capitalize="true" maxlength="2" autocomplete="off">
+                                capitalize="true" maxlength="2" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:10')">
                             <span ng-click="vm.openStockRoomForm()"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                 class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -135,32 +138,38 @@
                             {{vm.vari[0].GROUP_BY}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.groupBy" value="Asset Number" />
-                                <label ng-mouseenter="vm.openHelpInfo('Group_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
+                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.groupBy" value="Asset Number"
+                                ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Group_By', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:11')" />
+                                <label>{{vm.vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-md-12">
-                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.groupBy" value="Date Started" />
-                                <label ng-mouseenter="vm.openHelpInfo('Group_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_STARTED}}</label>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.groupBy" value="Work Center" />
-                                <label ng-mouseenter="vm.openHelpInfo('Group_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_CENTER}}</label>
-                            </div>
-                            <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.groupBy" ng-disabled = "vm.screenIsViewOnly" value="Date Completed" />
-                                <label ng-mouseenter="vm.openHelpInfo('Group_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_COMPLETED}}</label>
+                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.groupBy" value="Date Started"
+                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_STARTED, 'Group_By', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:12')" />
+                                <label>{{vm.vari[0].DATE_STARTED}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.groupBy" ng-disabled = "vm.screenIsViewOnly" value="Date Last PM" />
-                                <label ng-mouseenter="vm.openHelpInfo('Group_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_LAST_PM}}</label>
+                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.groupBy" value="Work Center"
+                                ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Group_By', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:13')" />
+                                <label>{{vm.vari[0].WORK_CENTER}}</label>
                             </div>
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.groupBy" ng-disabled = "vm.screenIsViewOnly" value="Date Next PM Due" />
-                                <label ng-mouseenter="vm.openHelpInfo('Group_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_PM_DUE}}</label>
+                                <input type="radio" ng-model="vm.record.groupBy" ng-disabled = "vm.screenIsViewOnly" value="Date Completed"
+                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMPLETED, 'Group_By', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:14')" />
+                                <label>{{vm.vari[0].DATE_COMPLETED}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" ng-disabled = "vm.screenIsViewOnly" value="Date Last PM"
+                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_PM, 'Group_By', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:15')" />
+                                <label>{{vm.vari[0].DATE_LAST_PM}}</label>
+                            </div>
+                            <div class="col-md-12">
+                                <input type="radio" ng-model="vm.record.groupBy" ng-disabled = "vm.screenIsViewOnly" value="Date Next PM Due"
+                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_PM_DUE, 'Group_By', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:16')" />
+                                <label>{{vm.vari[0].DATE_NEXT_PM_DUE}}</label>
                             </div>
                         </div>
                     </fieldset>
@@ -174,44 +183,53 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PM_TYPE}}">
                     {{vm.vari[0].PM_TYPE}}</legend>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addNewArticle" />
-                    <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEW_ARTICLE}}</label>
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addNewArticle"
+                    ng-focus="vm.helpModalListener(vm.vari[0].NEW_ARTICLE, 'PM_Type', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:17')" />
+                    <label>{{vm.vari[0].NEW_ARTICLE}}</label>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addWeekly" />
-                    <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WEEKLY}}</label>
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addWeekly"
+                    ng-focus="vm.helpModalListener(vm.vari[0].WEEKLY, 'PM_Type', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:18')" />
+                    <label>{{vm.vari[0].WEEKLY}}</label>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addMonthLy" />
-                    <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MONTHLY}}</label>
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addMonthLy"
+                    ng-focus="vm.helpModalListener(vm.vari[0].MONTHLY, 'PM_Type', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:19')" />
+                    <label>{{vm.vari[0].MONTHLY}}</label>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addQuarterly" />
-                    <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUARTERLY}}</label>
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addQuarterly"
+                    ng-focus="vm.helpModalListener(vm.vari[0].QUARTERLY, 'PM_Type', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:20')" />
+                    <label>{{vm.vari[0].QUARTERLY}}</label>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addSemiAnnual" />
-                    <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SEMI_ANNUAL}}</label>
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addSemiAnnual"
+                    ng-focus="vm.helpModalListener(vm.vari[0].SEMI_ANNUAL, 'PM_Type', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:21')" />
+                    <label>{{vm.vari[0].SEMI_ANNUAL}}</label>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addAnnual" />
-                    <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ANNUAL}}</label>
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addAnnual"
+                    ng-focus="vm.helpModalListener(vm.vari[0].ANNUAL, 'PM_Type', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:22')" />
+                    <label>{{vm.vari[0].ANNUAL}}</label>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addUses" />
-                    <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USES}}</label>
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addUses"
+                    ng-focus="vm.helpModalListener(vm.vari[0].USES, 'PM_Type', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:23')" />
+                    <label>{{vm.vari[0].USES}}</label>
                 </div>
                 <div class="col-md-4 col-sm-12">
-                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addInterval" />
-                    <label ng-mouseenter="vm.openHelpInfo('PM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERVAL}}</label>
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addInterval"
+                    ng-focus="vm.helpModalListener(vm.vari[0].INTERVAL, 'PM_Type', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:24')" />
+                    <label>{{vm.vari[0].INTERVAL}}</label>
                 </div>
             </fieldset>
         </div>
         <div class="col-md-4 col-sm-12">
             <div class="row">
                 <div class="col-md-12">
-                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.showSqlQuery" />
-                    <label ng-mouseenter="vm.openHelpInfo('Show_SQL_Query', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.showSqlQuery"
+                    ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'e66a110b70a9590e087e70d0f5d2951ab79dd70c828060e46c0da07034bb0d02:25')" />
+                    <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                 </div>
             </div>
         </div>

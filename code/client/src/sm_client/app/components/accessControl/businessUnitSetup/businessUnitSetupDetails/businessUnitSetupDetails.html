@@ -5,34 +5,38 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GENERAL}}">{{vm.vari[0].GENERAL}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-5  col-xs-3">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Business_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_NAME}}</label>
+                        <label style="float:right">{{vm.vari[0].BUSINESS_NAME}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <input type="input" maxlength="80" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessName" ng-change="vm.dataModified()"/>
+                        <input type="input" maxlength="80" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessName"
+                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_NAME, 'Business_Name', 'a7ce91b0c258507849c42c6441fbda3be46fc915ddd9765fd47d7e451dba300e:0')"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Address', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADDRESS_LINE_1}}</label>
+                        <label style="float:right">{{vm.vari[0].ADDRESS_LINE_1}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" maxlength="35" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessAdd1" ng-change="vm.dataModified()"/>
+                        <input type="input" maxlength="35" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessAdd1"
+                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ADDRESS_LINE_1, 'Address', 'a7ce91b0c258507849c42c6441fbda3be46fc915ddd9765fd47d7e451dba300e:1')" />
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Address', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADDRESS_LINE_2}}</label>
+                        <label style="float:right">{{vm.vari[0].ADDRESS_LINE_2}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" maxlength="35" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessAdd2" ng-change="vm.dataModified()"/>
+                        <input type="input" maxlength="35" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessAdd2"
+                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ADDRESS_LINE_2, 'Address', 'a7ce91b0c258507849c42c6441fbda3be46fc915ddd9765fd47d7e451dba300e:2')" />
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Address', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADDRESS_LINE_3}}</label>
+                        <label style="float:right">{{vm.vari[0].ADDRESS_LINE_3}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" maxlength="35" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessAdd3" ng-change="vm.dataModified()"/>
+                        <input type="input" maxlength="35" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessAdd3"
+                        ng-change="vm.dataModified()"  ng-focus="vm.helpModalListener(vm.vari[0].ADDRESS_LINE_3, 'Address', 'a7ce91b0c258507849c42c6441fbda3be46fc915ddd9765fd47d7e451dba300e:3')"/>
                     </div>
                 </div>
             </fieldset>
@@ -50,7 +54,7 @@
                         <button class="btn btn-sm btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.removeImage()">{{ vm.vari[0].REMOVE_IMAGE }}</button>
                     </div>
                     <div class="col-md-8 col-sm-8  col-xs-8">
-                        <label ng-mouseenter="vm.openHelpInfo('Report_Header_Graphic_Image', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IMAGE_FILE_NAME}}</label>
+                        <label ng-focus="vm.helpModalListener(vm.vari[0].IMAGE_FILE_NAME, 'Report_Header_Graphic_Image', 'a7ce91b0c258507849c42c6441fbda3be46fc915ddd9765fd47d7e451dba300e:4')" >{{vm.vari[0].IMAGE_FILE_NAME}}</label>
                         <span ng-hide="vm.domain.currentBuRecord.reportImageFilename == null || vm.domain.currentBuRecord.reportImageFilename == '' ">{{ vm.domain.currentBuRecord.reportImageFilename }} </span> 
                         <div class="row">
                             <div class="col-md-7 col-sm-7 col-xs-7">

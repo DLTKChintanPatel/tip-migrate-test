@@ -1,4 +1,4 @@
-// LINT_TAG 1B79F22FFED52F30709535E569BA6693FC6F48B8CC4180F1122BA741ABB2F61D
+// LINT_TAG 5E830AEF40952E9A00F847C801B69CA69719BA8CF61844790004181168F33AFB
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -204,32 +204,34 @@ class assetRepairFormViewController extends AssetRepairController {
         selfRef.record.repairEndDate = selfRef.frmtDateToDate(selfRef.record.repairEndDate);
     }
 
-    saveDataAsset(record) {
+    saveDataAsset(record, warningAccepted = [], contDespiteFails = false) {
         let params = {
-            "isNew":             this.domain.newRecord,
+            "isNew":                     this.domain.newRecord,
             //isNew: false,
-            "businessUnit":      this.userData.businessUnit,
-            "toolNum":           this.record.toolNum,
-            "repairStartDate":   this.dateToFrmtDate(this.record.repairStartDate),
-            "repairHrs":         this.record.repairHrs,
-            "repairEndDate":     this.dateToFrmtDate(this.record.repairEndDate),
-            "repairCost":        this.record.repairCost,
-            "repairCode":        this.record.repairCode,
-            "loginid":           this.record.loginid,
-            "repairMtsn":        this.record.repairMtsn,
-            "ncsn":              this.record.ncsn,
-            "repairedBy":        this.record.repairedBy,
-            "repairSn":          this.record.repairSn,
-            "workOrder":         this.record.workOrder,
-            "attachmentGrp":     this.record.attachmentGrp,
-            "gtype":             this.record.gtype,
-            "replaceByToolNum":  this.record.replaceByToolNum,
-            "purchaseOrder":     this.record.purchaseOrder,
-            "ncRequired":        this.record.ncRequired,
-            "replaceAction":     this.record.replaceAction,
-            "isCommentModified": this.record.isCommentModified == "T" ? "T" : "F",
-            "commentText":       this.record.commentText,
-            "stockRoom":         this.userData.gtData.stockRoom
+            "businessUnit":              this.userData.businessUnit,
+            "toolNum":                   this.record.toolNum,
+            "repairStartDate":           this.dateToFrmtDate(this.record.repairStartDate),
+            "repairHrs":                 this.record.repairHrs,
+            "repairEndDate":             this.dateToFrmtDate(this.record.repairEndDate),
+            "repairCost":                this.record.repairCost,
+            "repairCode":                this.record.repairCode,
+            "loginid":                   this.record.loginid,
+            "repairMtsn":                this.record.repairMtsn,
+            "ncsn":                      this.record.ncsn,
+            "repairedBy":                this.record.repairedBy,
+            "repairSn":                  this.record.repairSn,
+            "workOrder":                 this.record.workOrder,
+            "attachmentGrp":             this.record.attachmentGrp,
+            "gtype":                     this.record.gtype,
+            "replaceByToolNum":          this.record.replaceByToolNum,
+            "purchaseOrder":             this.record.purchaseOrder,
+            "ncRequired":                this.record.ncRequired,
+            "replaceAction":             this.record.replaceAction,
+            "isCommentModified":         this.record.isCommentModified == "T" ? "T" : "F",
+            "commentText":               this.record.commentText,
+            "stockRoom":                 this.userData.gtData.stockRoom,
+            "warningAccepted":           warningAccepted,
+            "continueWithoutValidation": contDespiteFails,
         };
 
         this.saveUpdateAssetRepair(params)
@@ -238,6 +240,8 @@ class assetRepairFormViewController extends AssetRepairController {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessassetRepairFormView').modal('show');
+                } else if (!this.objectIsEmpty(data.failsList)) {
+                    this.validateAssetRepairServerSide(data.failsList);
                 } else {
                     if (this.domain.newRecord == true) {
                         this.domain.originalGridData.push(data.gtrepair);
@@ -396,6 +400,60 @@ class assetRepairFormViewController extends AssetRepairController {
 
     isDisabled() {
         return this.domain.viewOnly || (!this.domain.currentSelectedRecord && !this.domain.newRecord);
+    }
+
+    validateAssetRepairServerSide(fails) {
+        let mapFieldToTools = [];
+        let preventList = [];
+        this.fieldLabels = {
+            "workOrder": this.vari[0].WORK_ORDER,
+        };
+
+        for (let field in fails) {
+            if (fails[field] == this.enums.VALIDATION_TYPE.VALIDATION || fails[field] == this.enums.VALIDATION_TYPE.NULL_ALLOW) {
+                if (!preventList.includes(field)) {
+                    preventList.push(field);
+                }
+                continue;
+            }
+            mapFieldToTools.push(field);
+        }
+
+        if (preventList.length) {
+            let message = this.getVariMessage('ENTER_VALID_VARIABLE');
+            message = message.replace('%1%', preventList.map(field => this.fieldLabels[field]).join(', '));
+            this.domain.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.doFocus(preventList[0]);
+        } else if (mapFieldToTools.length) {
+            let failList = mapFieldToTools;
+            this.showNextWarningMessage(0, failList);
+        }
+    }
+
+    doFocus (id) {
+        if ( id ) { //set focus for validation.
+            $( '#' + id).focus();
+        }
+    }
+
+    showNextWarningMessage(index, failList, acceptedWarnings = []) {
+        if (index == failList.length) {
+            this.saveDataAsset(this.record, acceptedWarnings, true);
+            return;
+        }
+        let field = failList[index];
+        let message = "";
+        message = this.getVariMessage('YES_NO_VARIABLE');
+        message = message.replace('%1%', this.fieldLabels[field]);
+
+        this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                acceptedWarnings.push(field);
+                this.showNextWarningMessage(index + 1, failList,  acceptedWarnings);
+            } else {
+                this.doFocus(failList[0]);
+            }
+        });
     }
 }
 

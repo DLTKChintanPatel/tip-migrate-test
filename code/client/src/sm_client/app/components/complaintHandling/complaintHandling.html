@@ -316,10 +316,11 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
                     <div class="col-md-1">
-                        <label for="chSubscriptionChsn" ng-attr-title="{{vm.vari[0].CHSN}}" ng-mouseenter="vm.openHelpInfo('CH_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHSN}}</label>
+                        <label for="chSubscriptionChsn" ng-attr-title="{{vm.vari[0].CHSN}}">{{vm.vari[0].CHSN}}</label>
                     </div>
                     <div class="col-md-2">
-                        <input type="text" id="chSubscriptionChsn" class="form-control input-sm" ng-model="vm.chSubscriptionChsn" readonly name="chSubscriptionChsn" name="chSubscriptionChsn" autocomplete="off"/>
+                        <input type="text" id="chSubscriptionChsn" class="form-control input-sm" ng-model="vm.chSubscriptionChsn" readonly name="chSubscriptionChsn"
+                        name="chSubscriptionChsn" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CHSN, 'CH_Number', '278dcfa807b1c6c85f5832d077ce7ecc0a53ff3fe2a23c7bf00b9d6a46d805ab:0')"/>
                     </div>
                     <div class="col-md-9">
                         <div class="pull-right">

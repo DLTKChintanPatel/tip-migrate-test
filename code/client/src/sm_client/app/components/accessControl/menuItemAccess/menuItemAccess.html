@@ -2,12 +2,14 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <label ng-mouseenter="vm.openHelpInfo('Security_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SECURITY_GROUP}}</label>
+            <label>{{ vm.vari[0].SECURITY_GROUP}}</label>
             <input type="text" ng-model="vm.domain.currentSelectedSecurityGroupRecord.securityGroup" class="form-control"
-                ng-readonly="true"  name="none" autocomplete="off"/>
-            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DESCRIPTION}}</label>
+                ng-readonly="true"  name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].SECURITY_GROUP, 'Security_Group', '1dcc43f1d48f2fbd4ce8d2a673045e69045b7f2a1e6c38e5beb3c0cf465bb106:0')" />
+            <label>{{ vm.vari[0].DESCRIPTION}}</label>
             <input type="text" ng-model="vm.domain.currentSelectedSecurityGroupRecord.securityDesc" class="form-control"
-                ng-readonly="true"  name="none" autocomplete="off"/>
+                ng-readonly="true"  name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '1dcc43f1d48f2fbd4ce8d2a673045e69045b7f2a1e6c38e5beb3c0cf465bb106:1')" />
         </div>
         <div class="col-md-4 col-sm-4">
             <fieldset class="scheduler-border" ng-hide="vm.domain.gtTool.hideTool">
@@ -42,15 +44,17 @@
                 </div>
                 <div class="row" style="padding-top:8px">
                     <div class="col-sm-3 col-md-3 text-right">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">
                             {{vm.vari[0].STOCK_ROOM}}
                         </label>
                     </div>
                     <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.gtTool.menuGtAccessRecord.stockRoom" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.gtTool.menuGtAccessRecord.stockRoom" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', '1dcc43f1d48f2fbd4ce8d2a673045e69045b7f2a1e6c38e5beb3c0cf465bb106:2')">
                     </div>
                     <div class="col-sm-7 col-md-7" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.gtTool.menuGtAccessRecord.stockRoomDesc" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.gtTool.menuGtAccessRecord.stockRoomDesc" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', '1dcc43f1d48f2fbd4ce8d2a673045e69045b7f2a1e6c38e5beb3c0cf465bb106:3')">
                     </div>
                 </div>
             </fieldset>
@@ -64,11 +68,12 @@
             <p></p>
             <div class="row">
                 <div class="col-md-2">
-                    <label ng-mouseenter="vm.openHelpInfo('Module', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MODULE}}</label>
+                    <label>{{vm.vari[0].MODULE}}</label>
                 </div>
                 <div class="col-md-4">
                     <select class="form-control" ng-model="vm.domain.currentSelectedModule" ng-change="vm.moduleTypeChanged('{{vm.domain.currentSelectedModule}}')"
-                        ng-options="module for module in vm.domain.moduleList"></select>
+                        ng-options="module for module in vm.domain.moduleList" ng-focus="vm.helpModalListener(vm.vari[0].MODULE, 'Module', '1dcc43f1d48f2fbd4ce8d2a673045e69045b7f2a1e6c38e5beb3c0cf465bb106:4')" >
+                    </select>
                 </div>
             </div>
             <p></p>

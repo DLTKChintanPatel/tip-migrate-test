@@ -2,7 +2,9 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '9c938f6367aa717ee7303cae8d26238495d8362b127b1db01561b7d2e854ab88:0')" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -11,17 +13,19 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERVAL_TYPE}}" ng-mouseenter="vm.openHelpInfo('Interval_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INTERVAL_TYPE}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INTERVAL_TYPE}}">{{vm.vari[0].INTERVAL_TYPE}}</label>
                 <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.intervalType"
-                    capitalize="true" id="intervalType" name="intervalType" autocomplete="off">
+                    capitalize="true" id="intervalType" name="intervalType" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].INTERVAL_TYPE, 'Interval_Type', '9c938f6367aa717ee7303cae8d26238495d8362b127b1db01561b7d2e854ab88:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.intervalDesc" id="intervalDesc" name="intervalDesc" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.intervalDesc" id="intervalDesc" name="intervalDesc" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '9c938f6367aa717ee7303cae8d26238495d8362b127b1db01561b7d2e854ab88:2')" >
             </div>
         </div>
     </div>
@@ -31,13 +35,15 @@
                 <div class="col-xs-12 col-sm-12 col-md-12">
                     <div class="row equal-margin form-group-checkbox">
                         <div id="alwInterQtyCheckInUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                            ng-model="vm.domain.queryData.alwInterQtyCheckInUpdate"></div>&nbsp;
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}" ng-mouseenter="vm.openHelpInfo('Allow_Current_Interval_Check_In_Screen', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}</label>
+                            ng-model="vm.domain.queryData.alwInterQtyCheckInUpdate"
+                            ng-focus="vm.helpModalListener(vm.vari[0].ALW_CUR_INTR_CHK_SCR, 'Allow_Current_Interval_Check_In_Screen', '9c938f6367aa717ee7303cae8d26238495d8362b127b1db01561b7d2e854ab88:3')" ></div>&nbsp;
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}">{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}</label>
                     </div>
                     <div class="row equal-margin form-group-checkbox">
                         <div id="alwInterQtyPmUpdate" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'
-                            ng-model="vm.domain.queryData.alwInterQtyPmUpdate"></div>&nbsp;
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}" ng-mouseenter="vm.openHelpInfo('Allow_Current_Interval_PM_Results_Screen', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}</label>
+                            ng-model="vm.domain.queryData.alwInterQtyPmUpdate"
+                            ng-focus="vm.helpModalListener(vm.vari[0].ALW_CUR_INTR_PM_SCR, 'Allow_Current_Interval_PM_Results_Screen', '9c938f6367aa717ee7303cae8d26238495d8362b127b1db01561b7d2e854ab88:4')"></div>&nbsp;
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}">{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}</label>
                     </div>
                 </div>
 

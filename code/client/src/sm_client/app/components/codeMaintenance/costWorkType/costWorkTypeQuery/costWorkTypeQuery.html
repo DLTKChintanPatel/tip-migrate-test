@@ -3,14 +3,16 @@
         <div class="col-sm-6">
             <div class="row equal-margin">
                 <div class="col-sm-4">
-                    <label ng-mouseenter="vm.openHelpInfo('Cost_Work_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COST_WORK_TYPE}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.costWorkType" capitalize="true" name="none" autocomplete="off"/>
+                    <label>{{vm.vari[0].COST_WORK_TYPE}}</label>
+                    <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.costWorkType" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].COST_WORK_TYPE, 'Cost_Work_Type', '9ddf3519534dbb8d2d2de917cdb5e8fccd77dab8b0a2c1bcdf93a58873bd13de:0')" />
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.costWorkTypeDesc" autocomplete="off" name="none"/>
+                    <label>{{vm.vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.costWorkTypeDesc" autocomplete="off" name="none"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '9ddf3519534dbb8d2d2de917cdb5e8fccd77dab8b0a2c1bcdf93a58873bd13de:1')" />
                 </div>
             </div>
         </div>

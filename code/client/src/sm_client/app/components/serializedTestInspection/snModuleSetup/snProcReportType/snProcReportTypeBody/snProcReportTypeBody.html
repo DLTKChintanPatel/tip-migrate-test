@@ -1,7 +1,7 @@
 <div id="body" class=" white-bk" style="padding:20px">
     <div class="row margin-btn-rows">   
         <div class="col-md-2 col-sm-2">
-            <label ng-mouseenter="vm.openHelpInfo('Show_Footer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SHOW_FOOTER}}</label><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.addPageFooter" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()">
+            <label >{{ vm.vari[0].SHOW_FOOTER}}</label><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.addPageFooter" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_FOOTER, 'Show_Footer', '938a0a8ff1f3bf9900b31732e7813370aada97c99fe6ec7e4c548d4f6140a7ed:0')">
         </div>
         <div class="col-md-9 col-sm-9">
             <div id="footerTextContainer" dx-html-editor="vm.getEditorConfig()"></div>

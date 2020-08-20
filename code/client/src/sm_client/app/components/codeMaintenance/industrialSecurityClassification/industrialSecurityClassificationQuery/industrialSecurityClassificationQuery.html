@@ -2,7 +2,9 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'ada97152f34de2d8edbb87d10ab908d11671db4081453ed9f6fc1017a7932599:0')" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -11,17 +13,19 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION}}" ng-mouseenter="vm.openHelpInfo('Industrial_Security_Classification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION}}">{{vm.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION}}</label>
                 <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.industrialSecClass"
-                    capitalize="true" id="industrialSecClass" name="industrialSecClass" autocomplete="off">
+                    capitalize="true" id="industrialSecClass" name="industrialSecClass" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION, 'Industrial_Security_Classification', 'ada97152f34de2d8edbb87d10ab908d11671db4081453ed9f6fc1017a7932599:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.industrialSecClassDesc" id="industrialSecClassDesc" name="industrialSecClassDesc" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.industrialSecClassDesc" id="industrialSecClassDesc" name="industrialSecClassDesc"
+                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'ada97152f34de2d8edbb87d10ab908d11671db4081453ed9f6fc1017a7932599:2')">
             </div>
         </div>
     </div>

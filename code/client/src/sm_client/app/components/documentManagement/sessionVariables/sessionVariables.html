@@ -5,8 +5,9 @@
                 <fieldset class="scheduler-border">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12 col-md-12" style="padding-left: 0;">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.canEdit" ng-model="vm.sessionVar.enable">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}" ng-mouseenter="vm.openHelpInfo('Enable_Session_Variables', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENABLE_SESSION_VARIABLES}}</label>
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.canEdit" ng-model="vm.sessionVar.enable"
+                            ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_SESSION_VARIABLES, 'Enable_Session_Variables', '30f3dda7e397c32d128dc6dd6c8a3a5fbd2add13b4196b991c57854fec820de5:0')" >
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].ENABLE_SESSION_VARIABLES}}</label>
                         </div>
                     </div>
                 </fieldset><br>
@@ -14,10 +15,11 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WHEN_CRATING_A_DOCUMENT}}">{{vm.vari[0].WHEN_CRATING_A_DOCUMENT}}</legend>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-9 col-md-9 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_TYPE_SELECT }}" ng-mouseenter="vm.openHelpInfo('DM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_TYPE_SELECT}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_TYPE_SELECT }}">{{vm.vari[0].DM_TYPE_SELECT}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" ng-disabled="!vm.canEdit" class="form-control" ng-model="vm.sessionVar.dmType" name="none" autocomplete="off">
+                            <input type="text" ng-disabled="!vm.canEdit" class="form-control" ng-model="vm.sessionVar.dmType" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DM_TYPE_SELECT, 'DM_Type', '30f3dda7e397c32d128dc6dd6c8a3a5fbd2add13b4196b991c57854fec820de5:1')">
                             <span ng-click="vm.openDmTypeFindForm()" ng-if="vm.canEdit" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -35,16 +37,18 @@
                     </div> -->
                     <div class="row margin-btn-rows">
                         <div class="col-sm-9 col-md-9 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}" ng-mouseenter="vm.openHelpInfo('Set_Initial_DM_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO}}</label>
-                            <input type="checkbox" ng-disabled="!vm.canEdit" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.sessionVar.enableRev">
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO }}">{{vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO}}</label>
+                            <input type="checkbox" ng-disabled="!vm.canEdit" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.sessionVar.enableRev"
+                            ng-focus="vm.helpModalListener(vm.vari[0].SET_THE_INITIAL_DM_REVISION_TO, 'Set_Initial_DM_Revision', '30f3dda7e397c32d128dc6dd6c8a3a5fbd2add13b4196b991c57854fec820de5:2')" >
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" maxlength="5" class="form-control" ng-disabled="vm.sessionVar.enableRev == 'F'" ng-model="vm.sessionVar.initalRev" maxlength="5" name="none" autocomplete="off">
+                            <input type="text" maxlength="5" class="form-control" ng-disabled="vm.sessionVar.enableRev == 'F'" ng-model="vm.sessionVar.initalRev" maxlength="5" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE, 'Set_Initial_DM_Revision', '30f3dda7e397c32d128dc6dd6c8a3a5fbd2add13b4196b991c57854fec820de5:3')" >
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12 col-md-12 text-right">
-                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE }}" ng-mouseenter="vm.openHelpInfo('Set_Initial_DM_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE}}</label>
+                            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE }}">{{vm.vari[0].ACCEPTABLE_ENTRY_EXAMPLE}}</label>
                         </div>
                         <!-- <div class="col-sm-3 col-md-3" style="padding-left: 0;">
                             {{vm.vari[0].LABEL_FOR_SESSION}}
@@ -71,7 +75,8 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TIME_UPDATED }}">{{vm.vari[0].TIME_UPDATED}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.sessionVar.time" readonly name="none" autocomplete="off">
+                            <input type="text" class="form-control" ng-model="vm.sessionVar.time" readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].TIME_UPDATED, 'TIME_UPDATED', '30f3dda7e397c32d128dc6dd6c8a3a5fbd2add13b4196b991c57854fec820de5:4')" >
                         </div>
                     </div>
                 </fieldset>

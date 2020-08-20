@@ -4,66 +4,66 @@
         <div class="col-md-12 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" >{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control" max-length="10" ng-model="vm.domain.selectedListRow.partNumber" capitalize="true" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" max-length="10" ng-model="vm.domain.selectedListRow.partNumber" capitalize="true" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '8f74206117ae0c692b1a56a4ac43e017d75bcd497b95956bac76b282c03a0c1a:0')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_GROUP}}" ng-mouseenter="vm.openHelpInfo('Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_GROUP}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].PART_GROUP}}" >{{vm.vari[0].PART_GROUP}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control" max-length="20" ng-model="vm.domain.selectedListRow.partGroup" capitalize="true" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" max-length="20" ng-model="vm.domain.selectedListRow.partGroup" capitalize="true" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group', '8f74206117ae0c692b1a56a4ac43e017d75bcd497b95956bac76b282c03a0c1a:1')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" >{{vm.vari[0].OPERATION_CODE}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control" max-length="15" ng-model="vm.domain.selectedListRow.operationCode" capitalize="true" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" max-length="15" ng-model="vm.domain.selectedListRow.operationCode" capitalize="true" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '8f74206117ae0c692b1a56a4ac43e017d75bcd497b95956bac76b282c03a0c1a:2')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OPPORTUNITIES}}" ng-mouseenter="vm.openHelpInfo('Opportunities', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPPORTUNITIES}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].OPPORTUNITIES}}" >{{vm.vari[0].OPPORTUNITIES}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.selectedListRow.opportunityQty" readonly>
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.selectedListRow.opportunityQty" readonly ng-focus="vm.helpModalListener(vm.vari[0].OPPORTUNITIES, 'Opportunities', '8f74206117ae0c692b1a56a4ac43e017d75bcd497b95956bac76b282c03a0c1a:3')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DEFECTS}}" ng-mouseenter="vm.openHelpInfo('Defects', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECTS}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DEFECTS}}" >{{vm.vari[0].DEFECTS}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.selectedListRow.defectQty" readonly>
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.selectedListRow.defectQty" readonly ng-focus="vm.helpModalListener(vm.vari[0].DEFECTS, 'Defects', '8f74206117ae0c692b1a56a4ac43e017d75bcd497b95956bac76b282c03a0c1a:4')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ONE_POINT_DPM}}" ng-mouseenter="vm.openHelpInfo('One_Point_DPM', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ONE_POINT_DPM}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].ONE_POINT_DPM}}" >{{vm.vari[0].ONE_POINT_DPM}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.selectedListRow.dpm1" capitalize="true" readonly>
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.selectedListRow.dpm1" capitalize="true" readonly ng-focus="vm.helpModalListener(vm.vari[0].ONE_POINT_DPM, 'One_Point_DPM', '8f74206117ae0c692b1a56a4ac43e017d75bcd497b95956bac76b282c03a0c1a:5')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].THRE_POINT_DPM}}" ng-mouseenter="vm.openHelpInfo('Three_Point_DPM', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].THREE_POINT_DPM}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].THRE_POINT_DPM}}" >{{vm.vari[0].THREE_POINT_DPM}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.selectedListRow.dpm3" capitalize="true" readonly>
+                    <input type="text" validate-number class="form-control"  ng-model="vm.domain.selectedListRow.dpm3" capitalize="true" readonly ng-focus="vm.helpModalListener(vm.vari[0].THREE_POINT_DPM, 'Three_Point_DPM', '8f74206117ae0c692b1a56a4ac43e017d75bcd497b95956bac76b282c03a0c1a:6')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-2 col-sm-6">
-                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_CALCULATED}}" ng-mouseenter="vm.openHelpInfo('Date_Calculated', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CALCULATED}}</label>
+                    <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].DATE_CALCULATED}}" >{{vm.vari[0].DATE_CALCULATED}}</label>
                 </div>
                 <div class="col-md-5 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.calcDateString" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.calcDateString" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CALCULATED, 'Date_Calculated', '8f74206117ae0c692b1a56a4ac43e017d75bcd497b95956bac76b282c03a0c1a:7')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -72,17 +72,17 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.domain.selectedListRow.appliesTo" value="B" ng-disabled="true"> <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALL}} </label> 
+                                <input type="radio" ng-model="vm.domain.selectedListRow.appliesTo" value="B" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].ALL, 'Applies_to', '8f74206117ae0c692b1a56a4ac43e017d75bcd497b95956bac76b282c03a0c1a:8')"> <label >{{vm.vari[0].ALL}} </label> 
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.domain.selectedListRow.appliesTo" value="I" ng-disabled="true"><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IP_MODULE}} </label> 
+                                <input type="radio" ng-model="vm.domain.selectedListRow.appliesTo" value="I" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Applies_to', '8f74206117ae0c692b1a56a4ac43e017d75bcd497b95956bac76b282c03a0c1a:9')"><label >{{vm.vari[0].IP_MODULE}} </label> 
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.domain.selectedListRow.appliesTo" value="S" ng-disabled="true"><label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_MODULE}} </label> 
+                                <input type="radio" ng-model="vm.domain.selectedListRow.appliesTo" value="S" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].SN_MODULE, 'Applies_to', '8f74206117ae0c692b1a56a4ac43e017d75bcd497b95956bac76b282c03a0c1a:10')"><label >{{vm.vari[0].SN_MODULE}} </label> 
                             </div>
                         </div>
                     </fieldset>

@@ -5,12 +5,16 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_LAYOUT}}">{{vm.vari[0].REPORT_LAYOUT}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="radio"  value="S" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defaultReportLayout"/><label ng-mouseenter="vm.openHelpInfo('Standard_Inspection_Report', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STANDARD_INSPECTION_REPORT}}</label>
+                        <input type="radio"  value="S" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defaultReportLayout"
+                        ng-focus="vm.helpModalListener(vm.vari[0].STANDARD_INSPECTION_REPORT, 'Standard_Inspection_Report', 'e9def7b1f1699952cd61da0d44b70c345b0f0b00d49978af600a0c98a75896b4:0')" />
+                        <label>{{vm.vari[0].STANDARD_INSPECTION_REPORT}}</label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="radio" value="A"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defaultReportLayout"/><label ng-mouseenter="vm.openHelpInfo('Report_Layout', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ABBREVIATED_SUMMARY_FOR_REPORT}}</label>
+                        <input type="radio" value="A"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.defaultReportLayout"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ABBREVIATED_SUMMARY_FOR_REPORT, 'Report_Layout', 'e9def7b1f1699952cd61da0d44b70c345b0f0b00d49978af600a0c98a75896b4:1')" />
+                        <label>{{vm.vari[0].ABBREVIATED_SUMMARY_FOR_REPORT}}</label>
                     </div>
                 </div>
             </fieldset>
@@ -22,8 +26,10 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_HEADER}}">{{vm.vari[0].REPORT_HEADER}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-2 col-sm-3 col-xs-4 ">
-                        <label ng-mouseenter="vm.openHelpInfo('Show_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_HEADER}}</label>
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.addPageHeader"/>
+                        <label>{{vm.vari[0].SHOW_HEADER}}</label>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
+                        ng-model="vm.domain.selectedListRow.addPageHeader"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_HEADER, 'Show_Header', 'e9def7b1f1699952cd61da0d44b70c345b0f0b00d49978af600a0c98a75896b4:2')"/>
                     </div>
                     <div class="col-md-10 col-sm-9 col-xs-8">
                         <div id="reportHeaderCommentsContainer" dx-html-editor="vm.getEditorConfigHeader()"></div>
@@ -38,8 +44,10 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_FOOTER}}">{{vm.vari[0].REPORT_FOOTER}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-2 col-sm-3 col-xs-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Show_Footer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_FOOTER}}</label>
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.addPageFooter"/>
+                        <label>{{vm.vari[0].SHOW_FOOTER}}</label>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()"
+                        ng-model="vm.domain.selectedListRow.addPageFooter"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_FOOTER, 'Show_Footer', 'e9def7b1f1699952cd61da0d44b70c345b0f0b00d49978af600a0c98a75896b4:3')" />
                     </div>
                     <div class="col-md-10 col-sm-9 col-xs-8">
                         <div id="reportFooterCommentsContainer" dx-html-editor="vm.getEditorConfigFooter()"></div>

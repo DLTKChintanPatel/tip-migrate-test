@@ -54,9 +54,9 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12"> 
-                        <label for="" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].COMMENTS }}</label>
+                        <label for="" >{{ vm.vari[0].COMMENTS }}</label>
                         <div id="massCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
-                        <attachmentbar class="dropdown" settings="vm.attachmentSettings" save-parent="vm.attachmentSaveEvent(attachmentGrp)"></attachmentbar>
+                        <attachmentbar class="dropdown" settings="vm.attachmentSettings" save-parent="vm.attachmentSaveEvent(attachmentGrp)" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '2457a2479ce7b77910fad6ac66cdd5abaa2100abd43cb7928e9294a4fe2d2f72:0')"></attachmentbar>
                     </div>
                 </div>
             </div>

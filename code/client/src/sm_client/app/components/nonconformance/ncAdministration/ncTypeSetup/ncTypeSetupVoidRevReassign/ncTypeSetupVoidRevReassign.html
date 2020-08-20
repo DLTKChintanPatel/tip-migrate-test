@@ -6,36 +6,44 @@
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromNew" ng-change="vm.dataModified()"/>
-                            <label ng-mouseenter="vm.openHelpInfo('Allow_Void_From_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEW_ONLY}}</label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromNew"
+                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].NEW_ONLY, 'Allow_Void_From_Status', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:0')" />
+                            <label>{{vm.vari[0].NEW_ONLY}}</label>
                         </div>
                         <div>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromPre" ng-change="vm.dataModified()"/>
-                            <label ng-mouseenter="vm.openHelpInfo('Allow_Void_From_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WPD_ONLY}}</label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromPre"
+                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].WPD_ONLY, 'Allow_Void_From_Status', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:1')" />
+                            <label>{{vm.vari[0].WPD_ONLY}}</label>
                         </div>
                         <div>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromSpr" ng-change="vm.dataModified()"/>
-                            <label ng-mouseenter="vm.openHelpInfo('Allow_Void_From_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPR_ONLY}}</label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromSpr"
+                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SPR_ONLY, 'Allow_Void_From_Status', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:2')" />
+                            <label>{{vm.vari[0].SPR_ONLY}}</label>
                         </div>
                         <div>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromCca" ng-change="vm.dataModified()"/>
-                            <label ng-mouseenter="vm.openHelpInfo('Allow_Void_From_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WCA_ONLY}}</label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromCca"
+                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].WCA_ONLY, 'Allow_Void_From_Status', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:3')" />
+                            <label>{{vm.vari[0].WCA_ONLY}}</label>
                         </div>
                         <div>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromDis" ng-change="vm.dataModified()"/>
-                            <label ng-mouseenter="vm.openHelpInfo('Allow_Void_From_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WD_ONLY}}</label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromDis"
+                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].WD_ONLY, 'Allow_Void_From_Status', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:4')" />
+                            <label>{{vm.vari[0].WD_ONLY}}</label>
                         </div>
                         <div>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromApp" ng-change="vm.dataModified()"/>
-                            <label ng-mouseenter="vm.openHelpInfo('Allow_Void_From_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WA_ONLY}}</label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromApp"
+                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].WA_ONLY, 'Allow_Void_From_Status', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:5')" />
+                            <label>{{vm.vari[0].WA_ONLY}}</label>
                         </div>
                         <div>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromWcl" ng-change="vm.dataModified()"/>
-                            <label ng-mouseenter="vm.openHelpInfo('Allow_Void_From_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WCL_ONLY}}</label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromWcl"
+                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].WCL_ONLY, 'Allow_Void_From_Status', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:6')" />
+                            <label>{{vm.vari[0].WCL_ONLY}}</label>
                         </div>
                         <div>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromCls" ng-change="vm.dataModified()"/>
-                            <label ng-mouseenter="vm.openHelpInfo('Allow_Void_From_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLS_ONLY}}</label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwVdFromCls"
+                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].CLS_ONLY, 'Allow_Void_From_Status', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:7')" />
+                            <label>{{vm.vari[0].CLS_ONLY}}</label>
                         </div>
                     </div>
                 </div>
@@ -50,26 +58,32 @@
                             <div class="col-xs-12 col-sm-12  col-md-12">
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.restrictCls" ng-change="vm.dataModified();"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Restrict_Closure_Editing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESTRICT_CLOSURE_EDITING_TO_GROUP_USER}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.restrictCls"
+                                        ng-change="vm.dataModified();" ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_CLOSURE_EDITING_TO_GROUP_USER, 'Restrict_Closure_Editing', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:8')" />
+                                        <label>{{vm.vari[0].RESTRICT_CLOSURE_EDITING_TO_GROUP_USER}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.rvrsCmntPrmpt" ng-change="vm.dataModified();"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('When_Reversing_or_Reassigning', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WHEN_REVERSING_THIS_DOC_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.rvrsCmntPrmpt"
+                                        ng-change="vm.dataModified();"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REVERSING_THIS_DOC_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:9')" />
+                                        <label>{{vm.vari[0].WHEN_REVERSING_THIS_DOC_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.rvrsCmntPrmpt == 'F'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.forceReverseComment" ng-change="vm.dataModified();"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Force_Reversal_Reassignment', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FORCE_REVERSAL_COMMENT}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.rvrsCmntPrmpt == 'F'" ng-true-value="'T'" ng-false-value="'F'"
+                                        ng-model="vm.domain.ncType.forceReverseComment" ng-change="vm.dataModified();"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].FORCE_REVERSAL_COMMENT, 'Force_Reversal_Reassignment', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:10')" />
+                                        <label>{{vm.vari[0].FORCE_REVERSAL_COMMENT}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwRvrsFromCls" ng-change="vm.dataModified();"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_NC_or_CH_Reversed_Closed_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_NC_TO_BE_REVERSED_FROM_CLS_STATUS}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.alwRvrsFromCls"
+                                        ng-change="vm.dataModified();"  ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_NC_TO_BE_REVERSED_FROM_CLS_STATUS, 'Allow_NC_or_CH_Reversed_Closed_Status', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:11')" />
+                                        <label>{{vm.vari[0].ALLOW_NC_TO_BE_REVERSED_FROM_CLS_STATUS}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -85,20 +99,24 @@
                             <div class="col-xs-12 col-sm-12 col-md-12">
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.reasCmntPrmpt" ng-change="vm.dataModified();"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('When_Reversing_or_Reassigning', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WHEN_REASSIGNMENT_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.reasCmntPrmpt" ng-change="vm.dataModified();"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REASSIGNMENT_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT, 'When_Reversing_or_Reassigning', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:12')" />
+                                        <label>{{vm.vari[0].WHEN_REASSIGNMENT_THIS_DOCUMENT_TYPE_PROMPT_USER_FOR_COMMENT_INPUT}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.reasCmntPrmpt == 'F'" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.forceReassignComment" ng-change="vm.dataModified();"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Force_Reversal_Reassignment', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.reasCmntPrmpt == 'F'" ng-true-value="'T'" ng-false-value="'F'"
+                                        ng-model="vm.domain.ncType.forceReassignComment" ng-change="vm.dataModified();"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].FORCE_REASSIGNMENT_COMMENT, 'Force_Reversal_Reassignment', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:13')" />
+                                        <label>{{vm.vari[0].FORCE_REASSIGNMENT_COMMENT}}</label>
                                     </div>
                                 </div>
                                 <div class="row equal-margin">
                                     <div class="col-md-12 col-sm-12">
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.resetEscIfReassign" ng-change="vm.dataModified();"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('When_reassigning_doc_Reset_Escalation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WHEN_REASSIGNMENT_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.resetEscIfReassign" ng-change="vm.dataModified();"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].WHEN_REASSIGNMENT_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION, 'When_reassigning_doc_Reset_Escalation', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:14')"/>
+                                        <label>{{vm.vari[0].WHEN_REASSIGNMENT_THIS_DOCUMENT_TYPE_RESET_ESCALATION_INFORMATION}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -119,39 +137,47 @@
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12 col-md-12">
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editSupplierWoReverse" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER_SITE_CODE}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editSupplierWoReverse"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_SITE_CODE, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:15')" />
+                                        <label>{{vm.vari[0].SUPPLIER_SITE_CODE}}</label>
                                     </div>
                                     <div>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].THIS_PARAMS_APPLIES_TO_NC_STATUS_WA_WCL_CLS_ONLY}}</label>
+                                        <label ng-focus="vm.helpModalListener(vm.vari[0].THIS_PARAMS_APPLIES_TO_NC_STATUS_WA_WCL_CLS_ONLY, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:16')" >{{vm.vari[0].THIS_PARAMS_APPLIES_TO_NC_STATUS_WA_WCL_CLS_ONLY}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editFactoryWoReverse" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FACTORY_CODE}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editFactoryWoReverse"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:17')" />
+                                        <label>{{vm.vari[0].FACTORY_CODE}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editNcPriorityWoReverse" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editNcPriorityWoReverse"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:18')" />
+                                        <label>{{vm.vari[0].PRIORITY}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editProcessCodeWoReverse" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROCESS_CODE}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editProcessCodeWoReverse"
+                                        ng-change="vm.dataModified()"  ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:19')" />
+                                        <label>{{vm.vari[0].PROCESS_CODE}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editProgramCodeWoReverse" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROGRAM_CODE}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editProgramCodeWoReverse"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:20')" />
+                                        <label>{{vm.vari[0].PROGRAM_CODE}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editLocationCodeWoReverse" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editLocationCodeWoReverse"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:21')" />
+                                        <label>{{vm.vari[0].LOCATION_CODE}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editDateDueWoReverse" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_DUE}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editDateDueWoReverse"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_DUE, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:22')" />
+                                        <label>{{vm.vari[0].DATE_DUE}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editCustomerWoReverse" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editCustomerWoReverse"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:23')" />
+                                        <label>{{vm.vari[0].CUSTOMER}}</label>
                                     </div>
                                 </div>
                         </fieldset>
@@ -162,32 +188,39 @@
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12 col-md-12">
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editDefectOnCreateTab" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_CODE}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editDefectOnCreateTab"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_CODE, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:24')" />
+                                        <label>{{vm.vari[0].DEFECT_CODE}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editDispOnCreateTab" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREDISPOSITION_CODE}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editDispOnCreateTab"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].PREDISPOSITION_CODE, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:25')" />
+                                        <label>{{vm.vari[0].PREDISPOSITION_CODE}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editCauseOnCreateTab" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CAUSE_CODE}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editCauseOnCreateTab"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].CAUSE_CODE, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:26')" />
+                                        <label>{{vm.vari[0].CAUSE_CODE}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editProcessOnCreateTab" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROCESS_CODE}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editProcessOnCreateTab"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:27')" />
+                                        <label>{{vm.vari[0].PROCESS_CODE}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editNcDescOnCreateTab" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NONCONFORMANCE_DESCRIPTION}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editNcDescOnCreateTab"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].NONCONFORMANCE_DESCRIPTION, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:28')" />
+                                        <label>{{vm.vari[0].NONCONFORMANCE_DESCRIPTION}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editInvestOnCreateTab" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INVESTIGATION}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editInvestOnCreateTab"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].INVESTIGATION, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:29')" />
+                                        <label>{{vm.vari[0].INVESTIGATION}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editDefectLocOnCreateTab" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_LOCATION}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editDefectLocOnCreateTab"
+                                        ng-change="vm.dataModified()"  ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_LOCATION, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:30')" />
+                                        <label>{{vm.vari[0].DEFECT_LOCATION}}</label>
                                     </div>
                                 </div>
                         </fieldset>
@@ -198,20 +231,24 @@
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12 col-md-12">
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editCauseOnCauseTab" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CAUSE_CODE}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editCauseOnCauseTab"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].CAUSE_CODE, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:31')" />
+                                        <label>{{vm.vari[0].CAUSE_CODE}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editCauseDescOnCauseTab" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CAUSE_DESCRIPTION}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editCauseDescOnCauseTab"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].CAUSE_DESCRIPTION, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:32')" />
+                                        <label>{{vm.vari[0].CAUSE_DESCRIPTION}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editCaOnCauseTab" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CORRECTIVE_ACTION_CODE}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editCaOnCauseTab"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].CORRECTIVE_ACTION_CODE, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:33')" />
+                                        <label>{{vm.vari[0].CORRECTIVE_ACTION_CODE}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editCaDescOnCauseTab" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CORRECTIVE_ACTION_DESCRIPTION}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editCaDescOnCauseTab"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].CORRECTIVE_ACTION_DESCRIPTION, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:34')"/>
+                                        <label>{{vm.vari[0].CORRECTIVE_ACTION_DESCRIPTION}}</label>
                                     </div>
                                 </div>
                         </fieldset>
@@ -222,20 +259,24 @@
                             <div class="row">
                                 <div class="col-xs-12 col-sm-12 col-md-12">
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editCauseOnDispTab" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CAUSE_CODE}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editCauseOnDispTab"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].CAUSE_CODE, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:35')" />
+                                        <label>{{vm.vari[0].CAUSE_CODE}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editDispOnDispTab" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPOSITION_CODE}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editDispOnDispTab"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION_CODE, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:36')" />
+                                        <label>{{vm.vari[0].DISPOSITION_CODE}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editDispInstOnDispTab" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DISPOSITION_INSTRUCTIONS}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editDispInstOnDispTab"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].DISPOSITION_INSTRUCTIONS, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:37')"/>
+                                        <label>{{vm.vari[0].DISPOSITION_INSTRUCTIONS}}</label>
                                     </div>
                                     <div>
-                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editInvestOnDispTab" ng-change="vm.dataModified()"/>
-                                        <label ng-mouseenter="vm.openHelpInfo('Allow_Edit_of_these_fields', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INVESTIGATION}}</label>
+                                        <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.ncType.editInvestOnDispTab"
+                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].INVESTIGATION, 'Allow_Edit_of_these_fields', '29042ea018c696b59665ecba98fd2b5e02f9941466b82fddd3a956fb269e31f6:38')" />
+                                        <label>{{vm.vari[0].INVESTIGATION}}</label>
                                     </div>
                                 </div>
                         </fieldset>

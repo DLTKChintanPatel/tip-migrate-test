@@ -111,34 +111,40 @@
                 <legend class="scheduler-border">{{vm.vari[0].AUTHOR}}</legend>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Show_Author', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_AUTHOR_APP}}</label>
+                        <label>{{vm.vari[0].SHOW_AUTHOR_APP}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showAuthorValue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showAuthorValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_AUTHOR_APP, 'Show_Author', '7ccbca6012f586088d300948c5c56192bd1034b95ccda03d304a7dc718e44322:0')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Author', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTHOR}}</label>
+                        <label>{{vm.vari[0].AUTHOR}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" maxlength="225" class="form-control" ng-model="vm.domain.currentSelectedRecord.author" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" maxlength="225" class="form-control" ng-model="vm.domain.currentSelectedRecord.author"
+                        ng-change="vm.dataModified()" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].AUTHOR, 'Author', '7ccbca6012f586088d300948c5c56192bd1034b95ccda03d304a7dc718e44322:1')" >
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Show_Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_TITLE}}</label>
+                        <label>{{vm.vari[0].SHOW_TITLE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showAuthorTitleValue"></div>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showAuthorTitleValue"  ng-focus="vm.helpModalListener(vm.vari[0].SHOW_TITLE, 'Show_Title', '7ccbca6012f586088d300948c5c56192bd1034b95ccda03d304a7dc718e44322:2')" ></div>
                     </div>
                 </div>
                 <div class="row equal-margin">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TITLE}}</label>
+                        <label>{{vm.vari[0].TITLE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" maxlength="225" class="form-control" ng-model="vm.domain.currentSelectedRecord.authorTitle" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                        <input type="text" ng-disabled="vm.domain.isScreenReadOnly" maxlength="225" class="form-control" ng-model="vm.domain.currentSelectedRecord.authorTitle"
+                        ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Title', '7ccbca6012f586088d300948c5c56192bd1034b95ccda03d304a7dc718e44322:3')" >
                     </div>
                 </div>
             </fieldset>
@@ -150,8 +156,10 @@
                 <legend class="scheduler-border">{{vm.vari[0].CLOSING}}</legend>
                 <div class="row">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Show_Closing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_CLOSING}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showClosingValue"></div>
+                        <label>{{vm.vari[0].SHOW_CLOSING}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.showClosingValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_CLOSING, 'Show_Closing', '7ccbca6012f586088d300948c5c56192bd1034b95ccda03d304a7dc718e44322:4')"></div>
                     </div>
                     <div class="col-sm-9">
                         <div id="closeMemoContainer" dx-html-editor="vm.getEditorConfigCorClose()"></div>
@@ -169,8 +177,10 @@
                 <legend class="scheduler-border">{{vm.vari[0].REPORT_FOOTER}}</legend>
                 <div class="row">
                     <div class="col-sm-2 text-right">
-                        <label ng-mouseenter="vm.openHelpInfo('Show_Footer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SHOW_FOOTER}}</label>
-                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.addPageFooterValue"></div>
+                        <label>{{vm.vari[0].SHOW_FOOTER}}</label>
+                        <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                        ng-model="vm.domain.currentSelectedRecord.addPageFooterValue"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHOW_FOOTER, 'Show_Footer', '7ccbca6012f586088d300948c5c56192bd1034b95ccda03d304a7dc718e44322:5')" ></div>
                     </div>
                     <div class="col-sm-9">
                         <div id="pageFooterMemoContainer" dx-html-editor="vm.getEditorConfigForFooter()"></div>

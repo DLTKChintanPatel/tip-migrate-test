@@ -7,46 +7,49 @@
                 <div class="col-md-8 col-sm-12">
                     <div class="row margin-btn-rows">
                         <div class="col-md-2 col-sm-6">
-                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                            <label style="float:right">{{vm.vari[0].BUSINESS_UNIT}}</label>
                         </div>
                         <div class="col-md-2 col-sm-6">
                             <input ng-disabled="true" type="input" class="form-control" ng-model="vm.domain.currentBuRecord.businessUnit"
-                                ng-change="vm.dataModified()" />
+                                ng-change="vm.dataModified()" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:0')" />
                         </div>
                         <div class="col-md-2 col-sm-6">
-                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Administrator', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ADMINISTRATOR}}</label>
+                            <label style="float:right">{{vm.vari[0].ADMINISTRATOR}}</label>
                         </div>
                         <div class="col-md-2 col-sm-6">
                             <input type="input" class="form-control" maxlength="8" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.administrator"
-                                ng-change="vm.dataModified()" />
+                                ng-change="vm.dataModified()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR, 'Administrator', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:1')" />
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-2 col-sm-3">
-                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                            <label style="float:right" >{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-md-9 col-sm-9">
                             <input type="input" class="form-control"  maxlength="60" ng-disabled="vm.screenIsViewOnly" ng-model="vm.domain.currentBuRecord.businessUnitDesc"
-                                ng-change="vm.dataModified()" autocomplete="off" />
+                                ng-change="vm.dataModified()" autocomplete="off" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:2')"/>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <div class="row">
                         <div class="col-md-4 col-sm-6">
-                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Issuing_Agency_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
+                            <label style="float:right">{{vm.vari[0].ISSUING_AGENCY_CODE}}</label>
                         </div>
                         <div class="col-md-8 col-sm-6">
-                            <select ng-options="key as value for (key , value) in vm.agencyCodeList" class="form-control" ng-model="vm.domain.currentBuRecord.issuingAgencyCode" ng-disabled="vm.screenIsViewOnly"  ng-change="vm.dataModified()"></select> 
+                            <select ng-options="key as value for (key , value) in vm.agencyCodeList" class="form-control" ng-model="vm.domain.currentBuRecord.issuingAgencyCode" ng-disabled="vm.screenIsViewOnly"  ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ISSUING_AGENCY_CODE, 'Issuing_Agency_Code', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:3')" ></select> 
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-4 col-sm-6">
-                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Enterprise_Identifier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
+                            <label style="float:right">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
                         </div>
                         <div class="col-md-8 col-sm-6">
                             <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" maxlength="10" ng-model="vm.domain.currentBuRecord.enterpriseIdentifier"
-                                ng-change="vm.dataModified()" />
+                                ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ENTERPRISE_IDENTIFIER, 'Enterprise_Identifier', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:4')" />
                         </div>
                     </div>
                 </div>
@@ -63,10 +66,11 @@
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-md-4 col-sm-6">
-                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Master_Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT_TYPE}}</label>
+                                    <label style="float:right" >{{vm.vari[0].BUSINESS_UNIT_TYPE}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
-                                    <input type="input" class="form-control" ng-disabled="true" ng-model="vm.currentBuType" ng-disabled="vm.screenIsViewOnly"/>
+                                    <input type="input" class="form-control" ng-disabled="true" ng-model="vm.currentBuType" ng-disabled="vm.screenIsViewOnly"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT_TYPE, 'Master_Business_Unit', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:5')" />
                                 </div>
                             </div>
                         </div>
@@ -75,11 +79,12 @@
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-md-4 col-sm-6">
-                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Master_Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MASTER_BUSINESS_UNIT}}</label>
+                                    <label style="float:right" >{{vm.vari[0].MASTER_BUSINESS_UNIT}}</label>
                                 </div>
                                 <div class="col-md-4 col-sm-6">
                                     <input type="input" class="form-control" ng-disabled="true" ng-model="vm.domain.currentBuRecord.parentBu"
-                                        ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"/>
+                                        ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].MASTER_BUSINESS_UNIT, 'Master_Business_Unit', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:6')"/>
                                 </div>
                             </div>
                         </div>
@@ -115,50 +120,52 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="row" ng-if="vm.currentBuType == 'CHILD'">
                         <div class="col-md-11 col-sm-11">
-                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Master_Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTROL_SAMPLING_FIRST_ARTICLE_SKIP_LOT_INSP_MBU_LEVEL}}</label>
+                            <label style="float:right" >{{vm.vari[0].CONTROL_SAMPLING_FIRST_ARTICLE_SKIP_LOT_INSP_MBU_LEVEL}}</label>
                         </div>
                         <div class="col-md-1 col-sm-1">
                             <input type="checkbox" ng-model="vm.domain.currentBuRecord.controlInspectionsAtMbu" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].CONTROL_SAMPLING_FIRST_ARTICLE_SKIP_LOT_INSP_MBU_LEVEL, 'Master_Business_Unit', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:7')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-11 col-sm-11">
-                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Master_Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENABLE_DATA_ARCHIVING}}</label>
+                            <label style="float:right">{{vm.vari[0].ENABLE_DATA_ARCHIVING}}</label>
                         </div>
                         <div class="col-md-1 col-sm-1">
                             <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateArchiveData" ng-true-value="'T'"
-                                ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.currentBuRecord.activatePurgeData = 'F';vm.dataModified()">
+                                ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.currentBuRecord.activatePurgeData = 'F';vm.dataModified()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_DATA_ARCHIVING, 'Master_Business_Unit', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:8')" >
                         </div>
                     </div>
                     <div class="row" ng-if="vm.domain.currentBuRecord.activateArchiveData != 'F'">
                         <div class="col-md-11 col-sm-11">
-                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Enable_Data_Purging', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENABLE_DATA_PURGING}}</label>
+                            <label style="float:right">{{vm.vari[0].ENABLE_DATA_PURGING}}</label>
                         </div>
                         <div class="col-md-1 col-sm-1">
                             <input type="checkbox" ng-model="vm.domain.currentBuRecord.activatePurgeData" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateArchiveData == 'F'"
-                                ng-change="vm.dataModified()">
+                                ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_DATA_PURGING, 'Enable_Data_Purging', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:9')" >
                         </div>
                     </div>
                     <div class="row" ng-if="vm.domain.currentBuRecord.activatePurgeData == 'T'">
                         <div class="col-md-5 col-sm-6"></div>
                         <div class="col-md-4 col-sm-6">
-                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Approval_Group_Allow_Purging', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPROVAL_GRP_ALLOW_PURGING}}</label>
+                            <label style="float:right">{{vm.vari[0].APPROVAL_GRP_ALLOW_PURGING}}</label>
                         </div>
                         <div class="col-md-3 col-sm-5 has-feedback">
                             <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activatePurgeData == 'F'" ng-model="vm.domain.currentBuRecord.approvalGroup"
-                                ng-change="vm.dataModified()" />
+                                ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GRP_ALLOW_PURGING, 'Approval_Group_Allow_Purging', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:10')"/>
                             <span ng-click="!vm.screenIsViewOnly && vm.openApprovalGroupFindForm('APPROVAL_FIND_FORM')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-11 col-sm-11">
-                            <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_Synchronization_Item_Master_s', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_SYNC_ITEM_MASTER_PG_IC_DN}}</label>
+                            <label style="float:right">{{vm.vari[0].ALLOW_SYNC_ITEM_MASTER_PG_IC_DN}}</label>
                         </div>
                         <div class="col-md-1 col-sm-1">
                             <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowMassUpdateItemMaster" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                                ng-change="vm.dataModified()">
+                                ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_SYNC_ITEM_MASTER_PG_IC_DN, 'Allow_Synchronization_Item_Master_s', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:11')" >
                         </div>
                     </div>
                 </div>
@@ -175,24 +182,24 @@
                             <fieldset class="scheduler-border">
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INCREASE_LEVEL_PROCESS_SCREEN_AUDIT_TRAIL_RECORDING}}">{{vm.vari[0].INCREASE_LEVEL_PROCESS_SCREEN_AUDIT_TRAIL_RECORDING}}</legend>
                                 <div class="col-md-2 col-sm-6">
-                                    <label ng-mouseenter="vm.openHelpInfo('Increase_level_of_process_screen', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AM_}}</label>
+                                    <label>{{vm.vari[0].AM_}}</label>
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateAmAudit" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].AM_, 'Increase_level_of_process_screen', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:12')" >
                                 </div>
                                 <div class="col-md-2 col-sm-6">
-                                    <label ng-mouseenter="vm.openHelpInfo('Increase_level_of_process_screen', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_}}</label>
+                                    <label>{{vm.vari[0].CA_}}</label>
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateCaAudit" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].CA_, 'Increase_level_of_process_screen', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:13')" >
                                 </div>
                                 <div class="col-md-2 col-sm-6">
-                                    <label ng-mouseenter="vm.openHelpInfo('Increase_level_of_process_screen', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_}}</label>
+                                    <label>{{vm.vari[0].CH_}}</label>
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateChAudit" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].CH_, 'Increase_level_of_process_screen', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:14')" >
                                 </div>
                                 <div class="col-md-2 col-sm-6">
-                                    <label ng-mouseenter="vm.openHelpInfo('Increase_level_of_process_screen', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_}}</label>
+                                    <label>{{vm.vari[0].NC_}}</label>
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateNcAudit" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].NC_, 'Increase_level_of_process_screen', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:15')" >
                                 </div>
                             </fieldset>
                         </div>
@@ -205,18 +212,18 @@
                                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].INCREASE_LEVEL_PROCESS_SCREEN_AUDIT_TRAIL_RECORDING}}">{{vm.vari[0].COMPLAINT_HANDLING_VERSION}}</legend>
                                 <div class="row">
                                     <div class="col-md-4 col-sm-6">
-                                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Complaint_Handling_Version_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MEDICAL_DEVICE_MFG}}</label>
+                                        <label style="float:right">{{vm.vari[0].MEDICAL_DEVICE_MFG}}</label>
                                     </div>
                                     <div class="col-md-1 col-sm-1">
-                                        <input type="radio" ng-model="vm.domain.currentBuRecord.complaintHandlingType" value="MED" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        <input type="radio" ng-model="vm.domain.currentBuRecord.complaintHandlingType" value="MED" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].MEDICAL_DEVICE_MFG, 'Complaint_Handling_Version_GB', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:16')" >
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-4 col-sm-6">
-                                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Complaint_Handling_Version_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STANDARD_COMPLAINT_HANDLING}}</label>
+                                        <label style="float:right">{{vm.vari[0].STANDARD_COMPLAINT_HANDLING}}</label>
                                     </div>
                                     <div class="col-md-1 col-sm-1">
-                                        <input type="radio" ng-model="vm.domain.currentBuRecord.complaintHandlingType" value="STD" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        <input type="radio" ng-model="vm.domain.currentBuRecord.complaintHandlingType" value="STD" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].STANDARD_COMPLAINT_HANDLING, 'Complaint_Handling_Version_GB', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:17')" >
                                     </div>
                                 </div>
                             </fieldset>
@@ -236,48 +243,52 @@
                                         <div class="col-sm-12">
                                             <div class="row">
                                                 <div class="col-md-5 col-sm-6">
-                                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Mass_NC_CA_Comments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STARTING_INSERT_TAG}}</label>
+                                                    <label style="float:right" >{{vm.vari[0].STARTING_INSERT_TAG}}</label>
                                                 </div>
                                                 <div class="col-md-7 col-sm-6">
                                                     <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
-                                                        ng-model="vm.domain.currentBuRecord.insertTagStart" maxlength="4" ng-change="vm.dataModified()" />
+                                                        ng-model="vm.domain.currentBuRecord.insertTagStart" maxlength="4" ng-change="vm.dataModified()" 
+                                                        ng-focus="vm.helpModalListener(vm.vari[0].STARTING_INSERT_TAG, 'Mass_NC_CA_Comments', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:18')" />
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-5 col-sm-6">
-                                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Mass_NC_CA_Comments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENDING_INSERT_TAG}}</label>
+                                                    <label style="float:right">{{vm.vari[0].ENDING_INSERT_TAG}}</label>
                                                 </div>
                                                 <div class="col-md-7 col-sm-6">
                                                     <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
-                                                        ng-model="vm.domain.currentBuRecord.insertTagEnd" maxlength="4" ng-change="vm.dataModified()" />
+                                                        ng-model="vm.domain.currentBuRecord.insertTagEnd" maxlength="4" ng-change="vm.dataModified()" 
+                                                        ng-focus="vm.helpModalListener(vm.vari[0].ENDING_INSERT_TAG, 'Mass_NC_CA_Comments', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:19')" />
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-5 col-sm-6">
-                                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Mass_NC_CA_Comments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STARTING_UPDATE_TAG}}</label>
+                                                    <label style="float:right">{{vm.vari[0].STARTING_UPDATE_TAG}}</label>
                                                 </div>
                                                 <div class="col-md-7 col-sm-6">
                                                     <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
-                                                        ng-model="vm.domain.currentBuRecord.updateTagStart" maxlength="4" ng-change="vm.dataModified()" />
+                                                        ng-model="vm.domain.currentBuRecord.updateTagStart" maxlength="4" ng-change="vm.dataModified()" 
+                                                        ng-focus="vm.helpModalListener(vm.vari[0].STARTING_UPDATE_TAG, 'Mass_NC_CA_Comments', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:20')" />
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-5 col-sm-6">
-                                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Mass_NC_CA_Comments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENDING_UPDATE_TAG}}</label>
+                                                    <label style="float:right">{{vm.vari[0].ENDING_UPDATE_TAG}}</label>
                                                 </div>
                                                 <div class="col-md-7 col-sm-6">
                                                     <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
-                                                        ng-model="vm.domain.currentBuRecord.updateTagEnd" maxlength="4" ng-change="vm.dataModified()" />
+                                                        ng-model="vm.domain.currentBuRecord.updateTagEnd" maxlength="4" ng-change="vm.dataModified()" 
+                                                        ng-focus="vm.helpModalListener(vm.vari[0].ENDING_UPDATE_TAG, 'Mass_NC_CA_Comments', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:21')" />
                                                 </div>
                                             </div>
                                             <div class="row">
                                                 <div class="col-md-5 col-sm-6">
-                                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_Comment_Search', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_COMMENT_SEARCH}}</label>
+                                                    <label style="float:right">{{vm.vari[0].ALLOW_COMMENT_SEARCH}}</label>
                                                 </div>
                                                 <div class="col-md-7 col-sm-2">
                                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowSearchComments" ng-true-value="'T'"
                                                         ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"
-                                                        ng-change="vm.dataModified()">
+                                                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_COMMENT_SEARCH, 'Allow_Comment_Search', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:22')" >
                                                 </div>
                                             </div>
                                         </div>
@@ -300,38 +311,38 @@
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-md-11 col-sm-11">
-                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_Inserting_Attachments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_INSERTING_ATTACHMENTS}}</label>
+                                    <label style="float:right">{{vm.vari[0].ALLOW_INSERTING_ATTACHMENTS}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentInsert" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_INSERTING_ATTACHMENTS, 'Allow_Inserting_Attachments', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:23')" >
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-11 col-sm-11">
-                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_Linking_Attachments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_LINKING_ATTACHMENTS}}</label>
+                                    <label style="float:right">{{vm.vari[0].ALLOW_LINKING_ATTACHMENTS}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentLink" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_LINKING_ATTACHMENTS, 'Allow_Linking_Attachments', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:24')" >
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-11 col-sm-11">
-                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_Linking_DM_Documents', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_LINKING_DM_DOCUMENTS}}</label>
+                                    <label style="float:right">{{vm.vari[0].ALLOW_LINKING_DM_DOCUMENTS}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentDoc" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_LINKING_DM_DOCUMENTS, 'Allow_Linking_DM_Documents', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:25')" >
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-11 col-sm-11">
-                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_Attachment_Search_NC_CA', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_ATTACHMENT_FOR_NC_CA_ORACLE}}</label>
+                                    <label style="float:right">{{vm.vari[0].ALLOW_ATTACHMENT_FOR_NC_CA_ORACLE}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowSearchAttachments" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_ATTACHMENT_FOR_NC_CA_ORACLE, 'Allow_Attachment_Search_NC_CA', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:26')" >
                                 </div>
                             </div>
                         </div>
@@ -342,20 +353,20 @@
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-md-11 col-sm-11">
-                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_Removing_Attachments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_REMOVING_ATTACHMENTS}}</label>
+                                    <label style="float:right">{{vm.vari[0].ALLOW_REMOVING_ATTACHMENTS}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentRemove" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_REMOVING_ATTACHMENTS, 'Allow_Removing_Attachments', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:27')" >
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-11 col-sm-11">
-                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_Web_Linking_Attachments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_WEB_LINKING_ATTACHMENTS}}</label>
+                                    <label style="float:right">{{vm.vari[0].ALLOW_WEB_LINKING_ATTACHMENTS}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentWeb" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_WEB_LINKING_ATTACHMENTS, 'Allow_Web_Linking_Attachments', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:28')" >
                                 </div>
                             </div>
                             <!-- <div class="row">
@@ -369,29 +380,29 @@
                             </div> -->
                             <div class="row">
                                 <div class="col-md-11 col-sm-11">
-                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_ability_to_Obtain_DM_Templates', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_ABILITY_TO_OBTAIN_DM_TEMPLATES}}</label>
+                                    <label style="float:right">{{vm.vari[0].ALLOW_ABILITY_TO_OBTAIN_DM_TEMPLATES}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.attachmentObtainTemplate" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_ABILITY_TO_OBTAIN_DM_TEMPLATES, 'Allow_ability_to_Obtain_DM_Templates', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:29')" >
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-11 col-sm-11">
-                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Prompt_user_if_Attachment', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROMPT_USER_CONFIRM_ATTACHMENT_CONSIDERED_PROP_EXPORT_RESTRICTED}}</label>
+                                    <label style="float:right">{{vm.vari[0].PROMPT_USER_CONFIRM_ATTACHMENT_CONSIDERED_PROP_EXPORT_RESTRICTED}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.proprietaryAttachments" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"  ng-focus="vm.helpModalListener(vm.vari[0].PROMPT_USER_CONFIRM_ATTACHMENT_CONSIDERED_PROP_EXPORT_RESTRICTED, 'Prompt_user_if_Attachment', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:30')" >
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-11 col-sm-11">
-                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Allow_ability_to_Link_DM_Templates', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALLOW_ABILITY_LINK_DM_TEMPLATES_SPEC_MAINTENANCE}}</label>
+                                    <label style="float:right">{{vm.vari[0].ALLOW_ABILITY_LINK_DM_TEMPLATES_SPEC_MAINTENANCE}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-1">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowAttachLinkTemplate" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_ABILITY_LINK_DM_TEMPLATES_SPEC_MAINTENANCE, 'Allow_ability_to_Link_DM_Templates', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:31')" >
                                 </div>
                             </div>
                         </div>
@@ -411,11 +422,11 @@
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-md-6 col-sm-10">
-                                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Activate_Time_Labor_Charging', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACTIVATE_TIME_CHARGING_DATA_COLLECTION}}</label>
+                                    <label style="float:right">{{vm.vari[0].ACTIVATE_TIME_CHARGING_DATA_COLLECTION}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-2">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateTimeCharging" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.timeChargingModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.timeChargingModified()" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_TIME_CHARGING_DATA_COLLECTION, 'Activate_Time_Labor_Charging', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:32')" >
                                 </div>
                             </div>
                         </div>
@@ -430,7 +441,7 @@
                                 </div>
                                 <div class="col-md-1 col-sm-2">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowMultiTime" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateTimeCharging != 'T'" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateTimeCharging != 'T'" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_MULTI_TIME, 'ALLOW_MULTI_TIME', 'da8d7596b8f879c8ef0923627b804613ecbcce016ae6cb4cecd47c5f9deb852b:33')" >
                                 </div>
                             </div>
                         </div>

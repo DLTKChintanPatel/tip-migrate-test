@@ -2,10 +2,11 @@
     <div id="" class="white-bk">
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-3">
-                <label ng-mouseenter="vm.openHelpInfo('Commodity_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMODITY_CODE}}</label>    
+                <label>{{vm.vari[0].COMMODITY_CODE}}</label>    
             </div> 
             <div class="col-md-4 co-md-6">
-                <input type="text" class="form-control" ng-model="vm.commodityCode" capitalize="true" name="none" autocomplete="off"> <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized -->
+                <input type="text" class="form-control" ng-model="vm.commodityCode" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Commodity_Code', '875a7b6d9382792470888fa89b44836cf8aec507ef4c8cf6dd8892be25fff056:0')" > <!-- This is an example of capitalize="true" being used to specify a user-editable non-description, non-login Id field as being capitalized -->
             </div> 
             <div class="col-md-offset-3 col-md-3 co-md-4">
                 <span ng-if="vm.showChildBUCheckBox()"><input type="checkbox" ng-model="vm.usingChildren"><label>{{vm.vari[0].INCLUDE_CHILD_BU}}</label></span>
@@ -15,10 +16,11 @@
         </div> 
         <div class="row margin-btn-rows">
             <div class="col-md-2 col-sm-4">
-                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>    
+                <label>{{vm.vari[0].DESCRIPTION}}</label>    
             </div> 
             <div class="col-md-4 co-md-8">
-                <input type="text" class="form-control" ng-model="vm.description" autocomplete="off"  name="none"/>    
+                <input type="text" class="form-control" ng-model="vm.description" autocomplete="off"  name="none"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '875a7b6d9382792470888fa89b44836cf8aec507ef4c8cf6dd8892be25fff056:1')" />    
             </div>   
         </div> 
     </div>

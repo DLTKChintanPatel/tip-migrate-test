@@ -1,30 +1,35 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_contractToLocation">
     <div class="row">
         <div class="col-sm-6 col-md-2 col-lg-2">
-            <label ng-mouseenter="vm.openHelpInfo('Template_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
+            <label>{{vm.vari[0].TASK_PLAN_TEMPLATE_NAME}}</label>
         </div>
         <div class="col-sm-6 col-md-3 col-lg-3">
-            <input type="text" class="form-control" ng-model="vm.dataObject.templateName" maxlength="30" ng-disabled="vm.disabledUpperDataField || vm.domain.screenIsViewOnly" capitalize="true" name="none" autocomplete="off">
+            <input type="text" class="form-control" ng-model="vm.dataObject.templateName" maxlength="30" ng-disabled="vm.disabledUpperDataField || vm.domain.screenIsViewOnly"
+            capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TASK_PLAN_TEMPLATE_NAME, 'Template_Name', 'f44516a5581293c6a24e27a6db2c02c4058dce59b749e9c30892c7b76fd3becf:0')" >
         </div>
         <div class="col-sm-6 col-md-1 col-lg-1">
-            <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+            <label>{{vm.vari[0].REVISED_BY}}</label>
         </div>
         <div class="col-sm-6 col-md-2 col-lg-2">
-            <input type="text" class="form-control" ng-model="vm.dataObject.whoModified" readonly name="none" autocomplete="off">
+            <input type="text" class="form-control" ng-model="vm.dataObject.whoModified" readonly name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'f44516a5581293c6a24e27a6db2c02c4058dce59b749e9c30892c7b76fd3becf:1')" >
         </div>
         <div class="col-sm-6 col-md-1 col-lg-1">
-            <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+            <label>{{vm.vari[0].DATE_REVISED}}</label>
         </div>
         <div class="col-sm-6 col-md-2 col-lg-2">
-            <input type="date" class="form-control" ng-model="vm.dateModified" readonly>
+            <input type="date" class="form-control" ng-model="vm.dateModified" readonly
+            ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'f44516a5581293c6a24e27a6db2c02c4058dce59b749e9c30892c7b76fd3becf:2')" >
         </div>
     </div>
     <div class="row">
         <div class="col-sm-3 col-md-2 col-lg-2">
-            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+            <label>{{vm.vari[0].DESCRIPTION}}</label>
         </div>
         <div class="col-sm-9 col-md-6 col-lg-6">
-            <input ng-change="vm.updateTemplateDesc()" type="text" maxlength="80" class="form-control" ng-disabled="vm.domain.screenIsViewOnly || !vm.dataObject || vm.dataObject.businessUnit != vm.userData.businessUnit" ng-model="vm.dataObject.templateDesc" name="none" autocomplete="off">
+            <input ng-change="vm.updateTemplateDesc()" type="text" maxlength="80" class="form-control"
+            ng-disabled="vm.domain.screenIsViewOnly || !vm.dataObject || vm.dataObject.businessUnit != vm.userData.businessUnit" ng-model="vm.dataObject.templateDesc" name="none"
+            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'f44516a5581293c6a24e27a6db2c02c4058dce59b749e9c30892c7b76fd3becf:3')" >
         </div>
     </div>
     <hr/>
@@ -62,19 +67,22 @@
     </div>
     <div class="row">
         <div class="col-xs-12">
-            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CORRECTIVE_ACTION_PREVENTATIVE_ACTION_DESCRIPTION}}</label>
+            <label>{{vm.vari[0].CORRECTIVE_ACTION_PREVENTATIVE_ACTION_DESCRIPTION}}</label>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
             <!-- <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.screenIsViewOnly == true || vm.disabledLowerDataField || !vm.dataObject || vm.dataObject.businessUnit != vm.userData.businessUnit" id="instructionsMemo" class="form-control textarea-smaller"
                 rows="7" ng-model="vm.caCodeNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea> -->
-            <div id="caCodeNotesContainer" dx-html-editor="vm.getEditorConfig()"></div>
+            <div id="caCodeNotesContainer" dx-html-editor="vm.getEditorConfig()"
+            ng-focus="vm.helpModalListener(vm.vari[0].CORRECTIVE_ACTION_PREVENTATIVE_ACTION_DESCRIPTION, 'Description', 'f44516a5581293c6a24e27a6db2c02c4058dce59b749e9c30892c7b76fd3becf:4')" ></div>
         </div>
     </div>
     <div class="row">
         <div class="col-sm-12 col-md-12 col-lg-12">
-            <attachmentbar settings="vm.caCodeAttachSettings" save-parent="vm.saveAttachments(attachmentGrp)" ng-disabled="vm.domain.screenIsViewOnly == true || vm.disabledLowerDataField"></attachmentbar>
+            <attachmentbar settings="vm.caCodeAttachSettings" save-parent="vm.saveAttachments(attachmentGrp)"
+            ng-disabled="vm.domain.screenIsViewOnly == true || vm.disabledLowerDataField"
+            ng-focus="vm.helpModalListener(vm.vari[0].CORRECTIVE_ACTION_PREVENTATIVE_ACTION_DESCRIPTION, 'Description', 'f44516a5581293c6a24e27a6db2c02c4058dce59b749e9c30892c7b76fd3becf:5')" ></attachmentbar>
         </div>
     </div>
 </div>

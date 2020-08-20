@@ -17,24 +17,27 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Department_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.deptNumber" maxlength="20" name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.queryData.deptNumber" maxlength="20" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', '76257b4c3bff5d56c1fd2cb9fbd86c837db0fa6426b0021710dab178ed5bd74b:0')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Department_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEPARTMENT_CODE}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.deptCode" maxlength="20" name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].DEPARTMENT_CODE}}</label>
+                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.deptCode" maxlength="20" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_CODE, 'Department_Code', '76257b4c3bff5d56c1fd2cb9fbd86c837db0fa6426b0021710dab178ed5bd74b:1')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Department_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEPARTMENT_NAME}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.deptName" maxlength="20" name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].DEPARTMENT_NAME}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.queryData.deptName" maxlength="20" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NAME, 'Department_Name', '76257b4c3bff5d56c1fd2cb9fbd86c837db0fa6426b0021710dab178ed5bd74b:2')" />
             </div>
         </div>
     </div>

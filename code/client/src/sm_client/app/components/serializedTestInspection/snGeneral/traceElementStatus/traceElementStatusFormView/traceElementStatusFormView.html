@@ -3,18 +3,18 @@
         <div class="col-md-7 col-sm-12">
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Serial_Number_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SERIAL_NUMBER}}</label>
+                    <label style="float:right" >{{ vm.vari[0].SERIAL_NUMBER}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" maxlength="40" ng-model="vm.domain.selectedListRow.serialnum" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly() || vm.domain.selectedListRow.snTransCurrPk > 0" name="none" autocomplete="off">
+                    <input type="text" maxlength="40" ng-model="vm.domain.selectedListRow.serialnum" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly() || vm.domain.selectedListRow.snTransCurrPk > 0" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:0')">
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_NUMBER}}</label>
+                    <label style="float:right" >{{ vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
-                    <input type="text" list="partNumberMRUList" maxlength="50" ng-model="vm.domain.selectedListRow.partNumber" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly() || vm.domain.selectedListRow.snTransCurrPk > 0" name="none" autocomplete="off">
+                    <input type="text" maxlength="50" list="partNumberMRUList" ng-model="vm.domain.selectedListRow.partNumber" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly() || vm.domain.selectedListRow.snTransCurrPk > 0" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:1')">
                     <datalist id="partNumberMRUList" ng-disabled="vm.isTraceElementStatusViewOnly() || vm.domain.selectedListRow.snTransCurrPk > 0">
                         <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
@@ -23,10 +23,10 @@
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{ vm.vari[0].WORK_ORDER}}</label>
+                    <label style="float:right" > {{ vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
-                    <input type="text" list="workOrderMRUList" maxlength="50" ng-model="vm.domain.selectedListRow.workOrder" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off">
+                    <input type="text" list="workOrderMRUList" maxlength="50" ng-model="vm.domain.selectedListRow.workOrder" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:2')">
                     <datalist id="workOrderMRUList" ng-disabled="vm.isTraceElementStatusViewOnly()">
                         <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                     </datalist>
@@ -39,13 +39,13 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ITEM_TYPE}}">{{vm.vari[0].ITEM_TYPE}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4">
-                                <input type="radio" ng-model="vm.domain.selectedListRow.itemType" value="E"  ng-disabled="true"> <label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ENGINEERING}} </label> 
+                                <input type="radio" ng-model="vm.domain.selectedListRow.itemType" value="E"  ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].ENGINEERING, 'Item_Type_GB', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:3')"> <label >{{vm.vari[0].ENGINEERING}} </label> 
                             </div>
                             <div class="col-md-4">
-                                <input type="radio" ng-model="vm.domain.selectedListRow.itemType" value="M"  ng-disabled="true"><label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MANUFACTURING}} </label> 
+                                <input type="radio" ng-model="vm.domain.selectedListRow.itemType" value="M"  ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING, 'Item_Type_GB', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:4')"><label >{{vm.vari[0].MANUFACTURING}} </label> 
                             </div>
                             <div class="col-md-4">
-                                <input type="radio" ng-model="vm.domain.selectedListRow.itemType" value="P"  ng-disabled="true"><label ng-mouseenter="vm.openHelpInfo('Item_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PHANTOM}} </label> 
+                                <input type="radio" ng-model="vm.domain.selectedListRow.itemType" value="P"  ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].PHANTOM, 'Item_Type_GB', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:5')"><label >{{vm.vari[0].PHANTOM}} </label> 
                             </div>
                         </div>
                     </fieldset>
@@ -53,18 +53,18 @@
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_REVISION}}</label>
+                    <label style="float:right" >{{ vm.vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="text" maxlength="20" ng-model="vm.domain.selectedListRow.partRevision" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off">
+                    <input type="text" maxlength="20" ng-model="vm.domain.selectedListRow.partRevision" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:6')">
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Last_Operation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LAST_OPERATION}}</label>
+                    <label style="float:right" >{{ vm.vari[0].LAST_OPERATION}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback">
-                    <input type="text" maxlength="8" ng-model="vm.domain.selectedListRow.lastOperation" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openOperationFindFormModal('LO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="8" ng-model="vm.domain.selectedListRow.lastOperation" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LAST_OPERATION, 'Last_Operation', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:7')"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openOperationFindFormModal('LO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">   
@@ -77,18 +77,18 @@
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].STEP_ORDER}}</label>
+                    <label style="float:right" >{{ vm.vari[0].STEP_ORDER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" validate-number ng-model="vm.domain.selectedListRow.stepOrder" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                    <input type="text" validate-number ng-model="vm.domain.selectedListRow.stepOrder" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:8')">
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUB_STEP_ORDER}}</label>
+                    <label style="float:right" >{{ vm.vari[0].SUB_STEP_ORDER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" validate-number ng-model="vm.domain.selectedListRow.stepOrderSub" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                    <input type="text" validate-number ng-model="vm.domain.selectedListRow.stepOrderSub" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:9')">
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -97,13 +97,13 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPERATION_CONTROL}}">{{vm.vari[0].OPERATION_CONTROL}}</legend>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSPECTION}} </label> <input type="checkbox" ng-model="vm.domain.selectedListRow.opControlInspection" ng-true-value="'T'" ng-false-true="'F'"  ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                                <label >{{vm.vari[0].INSPECTION}} </label> <input type="checkbox" ng-model="vm.domain.selectedListRow.opControlInspection" ng-true-value="'T'" ng-false-true="'F'"  ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION, 'Operation_Control_GB', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:10')">
                             </div>
                             <div class="col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MANUFACTURING}} </label> <input type="checkbox" ng-model="vm.domain.selectedListRow.opControlManufacturing" ng-true-value="'T'" ng-false-true="'F'"  ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                                <label >{{vm.vari[0].MANUFACTURING}} </label> <input type="checkbox" ng-model="vm.domain.selectedListRow.opControlManufacturing" ng-true-value="'T'" ng-false-true="'F'"  ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING, 'Operation_Control_GB', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:11')">
                             </div>
                             <div class="col-md-4">
-                                <label ng-mouseenter="vm.openHelpInfo('Operation_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OSP}} </label> <input type="checkbox" ng-model="vm.domain.selectedListRow.opControlOsp" ng-true-value="'T'" ng-false-true="'F'"  ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                                <label >{{vm.vari[0].OSP}} </label> <input type="checkbox" ng-model="vm.domain.selectedListRow.opControlOsp" ng-true-value="'T'" ng-false-true="'F'"  ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].OSP, 'Operation_Control_GB', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:12')">
                             </div>
                         </div>
                     </fieldset>
@@ -111,106 +111,106 @@
         </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Pass_Fail_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PASS_OR_FAIL}}</label>
+                    <label style="float:right" >{{ vm.vari[0].PASS_OR_FAIL}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" maxlength="1" ng-model="vm.domain.selectedListRow.passFail" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off">
+                    <input type="text" maxlength="1" ng-model="vm.domain.selectedListRow.passFail" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PASS_OR_FAIL, 'Pass_Fail_Status', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:13')">
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Next_Operation_Local', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].NEXT_OPERATION}}</label>
+                    <label style="float:right" >{{ vm.vari[0].NEXT_OPERATION}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
-                    <input type="text" maxlength="15" ng-model="vm.domain.selectedListRow.nextOperation" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openOperationFindFormModal('NO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="15" ng-model="vm.domain.selectedListRow.nextOperation" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NEXT_OPERATION, 'Next_Operation_Local', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:14')"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openOperationFindFormModal('NO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
+                    <label style="float:right" >{{ vm.vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" validate-number ng-model="vm.domain.selectedListRow.nextOperationStepOrder" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                    <input type="text" validate-number ng-model="vm.domain.selectedListRow.nextOperationStepOrder" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].NEXT_OPERATION_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:15')">
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}</label>
+                    <label style="float:right" >{{ vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" validate-number ng-model="vm.domain.selectedListRow.nextOperationStepOrderSub" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                    <input type="text" validate-number ng-model="vm.domain.selectedListRow.nextOperationStepOrderSub" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:16')">
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Factory_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].FACTORY_CODE}}</label>
+                    <label style="float:right" >{{ vm.vari[0].FACTORY_CODE}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback">
-                    <input type="text" maxlength="10" ng-model="vm.domain.selectedListRow.factoryCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="10" ng-model="vm.domain.selectedListRow.factoryCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:17')"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOCATION_CODE}}</label>
+                    <label style="float:right" >{{ vm.vari[0].LOCATION_CODE}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
-                    <input type="text" maxlength="60" ng-model="vm.domain.selectedListRow.locateCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="60" ng-model="vm.domain.selectedListRow.locateCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:18')"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Operator_Local', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].OPERATOR}}</label>
+                    <label style="float:right" >{{ vm.vari[0].OPERATOR}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" maxlength="8" ng-model="vm.domain.selectedListRow.operator" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off">
+                    <input type="text" maxlength="8" ng-model="vm.domain.selectedListRow.operator" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATOR, 'Operator_Local', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:19')">
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Date_of_Operation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_OF_OPERATION}}</label>
+                    <label style="float:right" >{{ vm.vari[0].DATE_OF_OPERATION}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <input type="date" ng-model="vm.domain.selectedListRow.opdatetime" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                    <input type="date" ng-model="vm.domain.selectedListRow.opdatetime" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_OPERATION, 'Date_of_Operation', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:20')">
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('NC_Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].NC_SEQUENCE_NUMBER}}</label>
+                    <label style="float:right" >{{ vm.vari[0].NC_SEQUENCE_NUMBER}}</label>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                    <input type="text" validate-number ng-model="vm.domain.selectedListRow.ncsn" class="form-control" ng-change="vm.dataModified()" ng-disabled="true">
+                    <input type="text" validate-number ng-model="vm.domain.selectedListRow.ncsn" class="form-control" ng-change="vm.dataModified()" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].NC_SEQUENCE_NUMBER, 'NC_Sequence_Number', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:21')">
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Work_Center', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].WORK_CENTER}}</label>
+                    <label style="float:right" >{{ vm.vari[0].WORK_CENTER}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
-                    <input type="text" maxlength="30" ng-model="vm.domain.selectedListRow.workCenter" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="30" ng-model="vm.domain.selectedListRow.workCenter" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:22')"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Stored_UID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].STORED_UID}}</label>
+                    <label style="float:right" >{{ vm.vari[0].STORED_UID}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.storedUid" class="form-control" ng-change="vm.dataModified()" ng-disabled="true" name="none" autocomplete="off">
+                    <input type="text" ng-model="vm.domain.selectedListRow.storedUid" class="form-control" ng-change="vm.dataModified()" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STORED_UID, 'Stored_UID', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:23')">
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Concatenated_UID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CONCATENATED_UID}}</label>
+                    <label style="float:right" >{{ vm.vari[0].CONCATENATED_UID}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.concatenatedUid" class="form-control" ng-change="vm.dataModified()" ng-disabled="true" name="none" autocomplete="off">
+                    <input type="text" ng-model="vm.domain.selectedListRow.concatenatedUid" class="form-control" ng-change="vm.dataModified()" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONCATENATED_UID, 'Concatenated_UID', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:24')">
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('UID_Confirmed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].UID_CONFIRMED_BY}}</label>
+                    <label style="float:right" >{{ vm.vari[0].UID_CONFIRMED_BY}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" ng-model="vm.domain.selectedListRow.whoUidConfirmed" class="form-control" ng-change="vm.dataModified()" ng-disabled="true" name="none" autocomplete="off">
+                    <input type="text" ng-model="vm.domain.selectedListRow.whoUidConfirmed" class="form-control" ng-change="vm.dataModified()" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].UID_CONFIRMED_BY, 'UID_Confirmed', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:25')">
                 </div>
             </div>
             <div class="row margin-btn-rows">   
@@ -223,34 +223,34 @@
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Date_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_CODE}}</label>
+                    <label style="float:right" >{{ vm.vari[0].DATE_CODE}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" maxlength="20" ng-model="vm.domain.selectedListRow.dateCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off">
+                    <input type="text" maxlength="20" ng-model="vm.domain.selectedListRow.dateCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Date_Code', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:26')">
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Lot_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].LOT_CODE}}</label>
+                    <label style="float:right" > {{vm.vari[0].LOT_CODE}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" maxlength="50" ng-model="vm.domain.selectedListRow.lotCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off">
+                    <input type="text" maxlength="50" ng-model="vm.domain.selectedListRow.lotCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:27')">
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Heat_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].HEAT_CODE}}</label>
+                    <label style="float:right" >{{ vm.vari[0].HEAT_CODE}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" maxlength="20" ng-model="vm.domain.selectedListRow.heatCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off">
+                    <input type="text" maxlength="20" ng-model="vm.domain.selectedListRow.heatCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Heat_Code', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:28')">
                 </div>
             </div>
             <div class="row margin-btn-rows">   
                 <div class="col-md-4 col-sm-6">
-                    <label style="float:right" ng-mouseenter="vm.openHelpInfo('Trace_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{ vm.vari[0].TRACE_CODE}}</label>
+                    <label style="float:right" > {{ vm.vari[0].TRACE_CODE}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" maxlength="60" ng-model="vm.domain.selectedListRow.traceCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off">
+                    <input type="text" maxlength="60" ng-model="vm.domain.selectedListRow.traceCode" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRACE_CODE, 'Trace_Code', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:29')">
                 </div>
             </div>
         </div>
@@ -264,26 +264,26 @@
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-4 col-sm-6">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REVISION}}</label>
+                        <label style="float:right" >{{ vm.vari[0].REVISION}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <input type="text" ng-model="vm.domain.selectedListRow.revision" class="form-control"  ng-disabled="true" name="none" autocomplete="off">
+                        <input type="text" ng-model="vm.domain.selectedListRow.revision" class="form-control"  ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:30')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-4 col-sm-6">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].REVISED_BY}}</label>
+                        <label style="float:right" >{{ vm.vari[0].REVISED_BY}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <input type="text" ng-model="vm.domain.selectedListRow.whoModified" class="form-control" ng-disabled="true" name="none" autocomplete="off">
+                        <input type="text" ng-model="vm.domain.selectedListRow.whoModified" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:31')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   
                     <div class="col-md-4 col-sm-6">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_REVISED}}</label>
+                        <label style="float:right" >{{ vm.vari[0].DATE_REVISED}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <input type="text" ng-model="vm.domain.selectedListRow.dateModifiedString" class="form-control" ng-disabled="true" name="none" autocomplete="off">
+                        <input type="text" ng-model="vm.domain.selectedListRow.dateModifiedString" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:32')">
                     </div>
                 </div>
             </fieldset>

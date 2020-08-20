@@ -5,14 +5,17 @@
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-12 has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}" ng-mouseenter="vm.openHelpInfo('Program_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROGRAM_CODE}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.programCode" name="none" autocomplete="off"><span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 27px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.programCode" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', '855cc038466ea93a3b191a24e07c2b55a3b32e2d1c128bdc2b67de9710b0c7a5:0')" >
+                            <span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 27px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row">
                             <div class="col-md-12 has-feedback">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                                <input type="text" class="form-control" ng-model="vm.queryData.description" name="none" autocomplete="off">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                                <input type="text" class="form-control" ng-model="vm.queryData.description" name="none" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '855cc038466ea93a3b191a24e07c2b55a3b32e2d1c128bdc2b67de9710b0c7a5:1')">
                             </div>
                         </div>
                 </div>

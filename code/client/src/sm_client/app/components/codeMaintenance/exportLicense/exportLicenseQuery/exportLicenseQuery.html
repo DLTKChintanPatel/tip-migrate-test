@@ -2,8 +2,12 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true, text: vm.vari[0].INCLUDE_CHILD_BU}' class="dx-check-box-font-fix" ng-show="vm.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && vm.userData.businessUnitObj.buIsMasterBu == 'T'" ng-model="vm.domain.queryData.includeChildBU"></div>
-                <div dx-check-box="{value: true}" ng-model="vm.domain.active"></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true, text: vm.vari[0].INCLUDE_CHILD_BU}' class="dx-check-box-font-fix"
+                ng-show="vm.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint == 'T' && vm.userData.businessUnitObj.buIsMasterBu == 'T'" ng-model="vm.domain.queryData.includeChildBU"
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:0')" ></div>
+                <div dx-check-box="{value: true}" ng-model="vm.domain.active"
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:1')" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clearQuery()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
             </div>
@@ -11,61 +15,71 @@
     </div>
     <div class="row">
         <div class="equal-margin col-md-8 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}" ng-mouseenter="vm.openHelpInfo('Export_License', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EXPORT_LICENSE}}</label>
-            <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.exportLicense" name="none" autocomplete="off">
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}">{{vm.vari[0].EXPORT_LICENSE}}</label>
+            <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.queryData.exportLicense" name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].EXPORT_LICENSE, 'Export_License', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:2')" >
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-10 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.exportLicenseDesc" autocomplete="off"  name="none"/>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+            <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.queryData.exportLicenseDesc" autocomplete="off"  name="none"
+            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:3')"/>
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-8 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY}}" ng-mouseenter="vm.openHelpInfo('Issuing_Agency_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ISSUING_AGENCY}}</label>
-            <input type="text" maxlength="15" class="form-control uppercase" ng-model="vm.domain.queryData.exportAgency" name="none" autocomplete="off">
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY}}">{{vm.vari[0].ISSUING_AGENCY}}</label>
+            <input type="text" maxlength="15" class="form-control uppercase" ng-model="vm.domain.queryData.exportAgency" name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].ISSUING_AGENCY, 'Issuing_Agency_Code', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:4')">
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-5 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESTINATION_COUNTRY}}" ng-mouseenter="vm.openHelpInfo('Destination_Country', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESTINATION_COUNTRY}}</label>
-            <input type="text" maxlength="3" class="form-control uppercase" ng-model="vm.domain.queryData.exportDestCountry" name="none" autocomplete="off">
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESTINATION_COUNTRY}}">{{vm.vari[0].DESTINATION_COUNTRY}}</label>
+            <input type="text" maxlength="3" class="form-control uppercase" ng-model="vm.domain.queryData.exportDestCountry" name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].DESTINATION_COUNTRY, 'Destination_Country', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:5')" >
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-5 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EXPORT_CLASSIFICATION_US}}">{{vm.vari[0].EXPORT_CLASSIFICATION_US}}</label>
-            <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.queryData.exportClassificationUs" name="none" autocomplete="off">
+            <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.queryData.exportClassificationUs" name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].EXPORT_CLASSIFICATION_US, 'EXPORT_CLASSIFICATION_US', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:6')" >
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-5 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EXPORT_CLASSIFICATION_UK}}">{{vm.vari[0].EXPORT_CLASSIFICATION_UK}}</label>
-            <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.queryData.exportClassificationUk" name="none" autocomplete="off">
+            <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.queryData.exportClassificationUk" name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].EXPORT_CLASSIFICATION_UK, 'EXPORT_CLASSIFICATION_UK', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:7')" >
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_PREPARED }}" ng-mouseenter="vm.openHelpInfo('Date_Prepared', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_PREPARED}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_PREPARED }}">{{vm.vari[0].DATE_PREPARED}}</label>
         </div>
         <div class="equal-margin col-md-5 col-sm-12">
-            <input type="date" class="form-control input-sm" id="preparesFromDate" ng-model="vm.domain.queryData.exportDatePreparedFrom">
+            <input type="date" class="form-control input-sm" id="preparesFromDate" ng-model="vm.domain.queryData.exportDatePreparedFrom"
+            ng-focus="vm.helpModalListener(vm.vari[0].DATE_PREPARED, 'Date_Prepared', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:8')" >
         </div>
         <div class="equal-margin col-md-5 col-sm-12">
-            <input type="date" class="form-control input-sm" id="preparesToDate" ng-model="vm.domain.queryData.exportDatePreparedTo">
+            <input type="date" class="form-control input-sm" id="preparesToDate" ng-model="vm.domain.queryData.exportDatePreparedTo"
+            ng-focus="vm.helpModalListener(vm.vari[0].DATE_PREPARED, 'Date_Prepared', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:9')" >
         </div>
 
     </div>
     <div class="row">
         <div class="equal-margin col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LICENSE_VALID_UNTIL}}" ng-mouseenter="vm.openHelpInfo('License_Valid_Until', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LICENSE_VALID_UNTIL}}</label>
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LICENSE_VALID_UNTIL}}">{{vm.vari[0].LICENSE_VALID_UNTIL}}</label>
         </div>
         <div class="equal-margin col-md-5 col-sm-12">
-            <input type="date" class="form-control input-sm" id="validFromDate"  ng-model="vm.domain.queryData.exportDateValidFrom">
+            <input type="date" class="form-control input-sm" id="validFromDate"  ng-model="vm.domain.queryData.exportDateValidFrom"
+            ng-focus="vm.helpModalListener(vm.vari[0].LICENSE_VALID_UNTIL, 'License_Valid_Until', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:10')" >
         </div>
         <div class="equal-margin col-md-5 col-sm-12">
-            <input type="date" class="form-control input-sm" id="validToDate"  ng-model="vm.domain.queryData.exportDateValidTo">
+            <input type="date" class="form-control input-sm" id="validToDate"  ng-model="vm.domain.queryData.exportDateValidTo"
+            ng-focus="vm.helpModalListener(vm.vari[0].LICENSE_VALID_UNTIL, 'License_Valid_Until', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:11')" >
         </div>
     </div>
     <!-- License Type Fieldset -->
@@ -76,17 +90,24 @@
                 <div class="col-md-10 col-sm-12">
                     <div class="row" id="radioset">
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio1" name="radio" ng-model="vm.domain.queryData.exportType" value="A"><label for="radio1" ng-mouseenter="vm.openHelpInfo('License_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALL_LICENSE_TYPES}}</label>
+                            <input type="radio" id="radio1" name="radio" ng-model="vm.domain.queryData.exportType" value="A"
+                            ng-focus="vm.helpModalListener(vm.vari[0].ALL_LICENSE_TYPES, 'License_Type_GB', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:12')" >
+                            <label for="radio1">{{vm.vari[0].ALL_LICENSE_TYPES}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio2" name="radio"  ng-model="vm.domain.queryData.exportType" value="P"><label for="radio1" ng-mouseenter="vm.openHelpInfo('License_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERMANENT_EXPORT}}</label>
+                            <input type="radio" id="radio2" name="radio"  ng-model="vm.domain.queryData.exportType" value="P"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PERMANENT_EXPORT, 'License_Type_GB', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:13')">
+                            <label for="radio1">{{vm.vari[0].PERMANENT_EXPORT}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio3" name="radio" ng-model="vm.domain.queryData.exportType" value="T"><label for="radio1" ng-mouseenter="vm.openHelpInfo('License_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TEMPORARY_EXPORT
-                                }}</label>
+                            <input type="radio" id="radio3" name="radio" ng-model="vm.domain.queryData.exportType" value="T"
+                            ng-focus="vm.helpModalListener(vm.vari[0].TEMPORARY_EXPORT, 'License_Type_GB', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:14')" >
+                            <label for="radio1">{{vm.vari[0].TEMPORARY_EXPORT}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio4" name="radio" ng-model="vm.domain.queryData.exportType" value="I"><label for="radio1" ng-mouseenter="vm.openHelpInfo('License_Type_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TEMPORARY_IMPORT}}</label>
+                            <input type="radio" id="radio4" name="radio" ng-model="vm.domain.queryData.exportType" value="I"
+                            ng-focus="vm.helpModalListener(vm.vari[0].TEMPORARY_IMPORT, 'License_Type_GB', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:15')" >
+                            <label for="radio1">{{vm.vari[0].TEMPORARY_IMPORT}}</label>
                         </div>
                     </div>
                 </div>
@@ -95,8 +116,9 @@
     </div>
     <div class="row">
         <div class="equal-margin col-md-8 col-sm-12">
-            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}" ng-mouseenter="vm.openHelpInfo('PM_DDTC_App_Registrant_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}</label>
-            <input type="text" maxlength="10" class="form-control uppercase" ng-model="vm.domain.queryData.pmddtcCode" name="none" autocomplete="off">
+            <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}">{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}</label>
+            <input type="text" maxlength="10" class="form-control uppercase" ng-model="vm.domain.queryData.pmddtcCode" name="none" autocomplete="off"
+            ng-focus="vm.helpModalListener(vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE, 'PM_DDTC_App_Registrant_Code', 'b5fea26059861d5ee687379dd0443864d4940331fd5d011a0c81085f7b7fc4ab:16')" >
         </div>
     </div>
 </div>
