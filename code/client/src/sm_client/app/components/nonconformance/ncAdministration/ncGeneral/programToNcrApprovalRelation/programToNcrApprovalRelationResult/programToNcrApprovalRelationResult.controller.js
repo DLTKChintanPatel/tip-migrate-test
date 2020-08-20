@@ -1,4 +1,4 @@
-// LINT_TAG 4D804264F94E761B39C733665D1ECD337C0D862C397F21994870324009525CF2
+// LINT_TAG 743BF0967199FCFC002D86CD509F1BE8836010B8B0AA41A77AE873AB77C59BEB
 'use strict';
 import $log from 'hlog';
 import programToNcrApprovalRelationController from '../programToNcrApprovalRelation.controller';
@@ -279,6 +279,7 @@ class programToNcrApprovalRelationResultController extends programToNcrApprovalR
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.loginid,
+                                "maxLength": 8,
                                 "inputAttr": {
                                     'style': "text-transform: lowercase"
                                 },

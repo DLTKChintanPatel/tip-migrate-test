@@ -1,4 +1,4 @@
-// LINT_TAG FAAAC0618B7BC0D89FC93720EFA30942D8E186A837A44DCF6F2198347204F979
+// LINT_TAG 32819D00D7C16637730332A7937EF1A5E33FC7880AE7769D8ED93101EA107B80
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -26,6 +26,7 @@ class gtAssetHistoryController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         // this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245.accessType || this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245.accessType != 'E';
         this.initialization();
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.activate();
     }
 

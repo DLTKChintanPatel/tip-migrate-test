@@ -1,4 +1,4 @@
-// LINT_TAG 6FFEE69ED23B28B2883316942FAAE6445F58070267A13D29C1E824F34CCF282C
+// LINT_TAG 799DBE348FA2FFED93024C172E58D4F1278B449118E071F228D4E19AF019A892
 'use strict';
 import $log from 'hlog';
 import AssetTransactionController from '../assetTransaction.controller';
@@ -72,6 +72,7 @@ class AssetTransactionQueryController extends AssetTransactionController {
             "dtContractPosted":      "",
 
         };
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );

@@ -1,4 +1,4 @@
-// LINT_TAG 5942BD9E7A18ABEFA2525CDD6E5B3E33C96F4A36E1BDD07D4B98BCA301D2F78F
+// LINT_TAG 79AE9F697E3FF2E775003B203B3C6BCEC548F2DD1E72FF3099D679F01290AF14
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -35,6 +35,7 @@ class inventoryController extends InventoryMasterController {
         this.poNumChanged = false;
 
         this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         const self = this;
 
         if (this.domain.newRecord && !this.domain.copyRecordWIP) {

@@ -1,4 +1,4 @@
-// LINT_TAG 5C2B8663E3A07A362FCD6331A8BF2C43B76D48DE41525D28AA89ACDA128F5A4C
+// LINT_TAG 8D8CC99EBC16930A16904CABAEA110BDBA97B0068EB6C3A0AC43BE6A26FA3B1F
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -47,7 +47,8 @@ class WorkInstructionQueryController extends WorkInstructionController {
         this.loadDropDownInfo();
 
         this.domain.workInstructions.disallowApprove = true;
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
         this.findFormLoaded = {};
 

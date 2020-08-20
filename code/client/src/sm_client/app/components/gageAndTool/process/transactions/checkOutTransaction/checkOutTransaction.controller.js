@@ -1,4 +1,4 @@
-// LINT_TAG 10DA803DBB1CEBB32B796792DEB5BE14E34BC1242A58868D4B9DAA0803FCBD12
+// LINT_TAG 9E1C0BC28718254C50996E8894C3FB5EB10291484BA907BE932E8A0B32EFCA53
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -37,6 +37,7 @@ class CheckOutTransactionController extends ComponentController {
                     } else {
                         this.domain.transactionDate = new Date(data.currentDate);
                     }
+                    this.resetScreenData();
                 });
             }
         }
@@ -165,6 +166,7 @@ class CheckOutTransactionController extends ComponentController {
             };
             this.checkOutTransactionService.getDateOfExpectedReturnForCheckOut(params).then(data => {
                 this.domain.dateOfExpectedReturn = data.dateOfExpectedReturn ? new Date(data.dateOfExpectedReturn) : null;
+                this.resetScreenData();
                 this.$scope.$broadcast('DATE_OF_EXPECTED_RETURN');
             });
         }
@@ -804,8 +806,8 @@ class CheckOutTransactionController extends ComponentController {
             this.showWarningMessage(this.vari[0].PLEASE_ENTER_DATE_OF_EXPECTED_RETURN);
             return false;
         }
-        this.domain.outByEmployeeInfo.dateTaken = this.dateToFrmtDate(this.domain.outByEmployeeInfo.dateTakenForUI);
-        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.dateToFrmtDate(this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI);
+        this.domain.outByEmployeeInfo.dateTaken = this.dateToFrmtDateDetailed(this.domain.outByEmployeeInfo.dateTakenForUI);
+        this.domain.outByEmployeeInfo.dateOfExpectedReturn = this.dateToFrmtDateDetailed(this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI);
         return true;
     }
 
@@ -823,9 +825,9 @@ class CheckOutTransactionController extends ComponentController {
             return false;
         }
         this.domain.outToSupplierInfo.activateSuppBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode;
-        this.domain.outToSupplierInfo.dateOfShipperDocument = this.dateToFrmtDate(this.domain.outToSupplierInfo.dateOfShipperDocumentForUI);
-        this.domain.outToSupplierInfo.dateSent = this.dateToFrmtDate(this.domain.outToSupplierInfo.dateSentForUI);
-        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.dateToFrmtDate(this.domain.outToSupplierInfo.dateOfExpectedReturnForUI);
+        this.domain.outToSupplierInfo.dateOfShipperDocument = this.dateToFrmtDateDetailed(this.domain.outToSupplierInfo.dateOfShipperDocumentForUI);
+        this.domain.outToSupplierInfo.dateSent = this.dateToFrmtDateDetailed(this.domain.outToSupplierInfo.dateSentForUI);
+        this.domain.outToSupplierInfo.dateOfExpectedReturn = this.dateToFrmtDateDetailed(this.domain.outToSupplierInfo.dateOfExpectedReturnForUI);
         return true;
     }
 
@@ -836,9 +838,9 @@ class CheckOutTransactionController extends ComponentController {
             this.showWarningMessage(this.vari[0].WARRING_PLEASE_ENTER_CUSTOMER);
             return false;
         }
-        this.domain.outToCustomerInfo.dateOfShipperDocument = this.dateToFrmtDate(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI);
-        this.domain.outToCustomerInfo.dateSent = this.dateToFrmtDate(this.domain.outToCustomerInfo.dateSentForUI);
-        this.domain.outToCustomerInfo.shipperAuthDate = this.dateToFrmtDate(this.domain.outToCustomerInfo.shipperAuthDateForUI);
+        this.domain.outToCustomerInfo.dateOfShipperDocument = this.dateToFrmtDateDetailed(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI);
+        this.domain.outToCustomerInfo.dateSent = this.dateToFrmtDateDetailed(this.domain.outToCustomerInfo.dateSentForUI);
+        this.domain.outToCustomerInfo.shipperAuthDate = this.dateToFrmtDateDetailed(this.domain.outToCustomerInfo.shipperAuthDateForUI);
         return true;
     }
 
@@ -852,7 +854,7 @@ class CheckOutTransactionController extends ComponentController {
             this.showWarningMessage(this.vari[0].PLEASE_SELECT_DIFFERENT_STOCK_ROOM);
             return false;
         }
-        this.domain.outToTransferInfo.dateTransferOut = this.dateToFrmtDate(this.domain.outToTransferInfo.dateTransferOutForUI);
+        this.domain.outToTransferInfo.dateTransferOut = this.dateToFrmtDateDetailed(this.domain.outToTransferInfo.dateTransferOutForUI);
         return true;
     }
 
@@ -882,7 +884,7 @@ class CheckOutTransactionController extends ComponentController {
             "workOrder":           this.vari[0].WORK_ORDER,
             "project":             this.vari[0].PROJECT,
             "contract":            this.vari[0].CONTRACT,
-            "programCode":         this.vari[0].PROGRAM_CODE,
+            "programCode":         this.vari[0].PROJECT_TO_PROGRAM_RELATION, // since only validation for program code is relation with project
             "supplier":            this.vari[0].SUPPLIER,
             "supplierAndSiteCode": this.vari[0].SUPPLIER_SITE_COMBINATION,
             "supplierAndPoNum":    this.vari[0].SUPPLIER_PO_NUM_COMBINATION,

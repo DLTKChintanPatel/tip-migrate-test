@@ -1,11 +1,11 @@
-// LINT_TAG FFA12BB4D41088470BC28C04740DC25EE37A552A9AB5D3256860D03003D18531
+// LINT_TAG 65CD933ED4A3A3D046E81C33B3ACE060FE75FA344654D858EA613B0DF2909C89
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
 
 class TmSkillLevelQueryController extends TmSkillLevelController {
-    constructor(tmSkillLevelQueryService, dataService, $state, tmskillleveldomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('tmSkillLevelQuery', dataService, tmskillleveldomain, tmSkillLevelQueryService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(tmSkillLevelQueryService, dataService, $state, tmskillleveldomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('tmSkillLevelQuery', dataService, tmskillleveldomain, tmSkillLevelQueryService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;

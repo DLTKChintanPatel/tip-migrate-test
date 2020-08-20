@@ -1,11 +1,11 @@
-// LINT_TAG D8C5292AD449FC0E6B1AC4615B165065DC463A43E107C6E4E1823B512BA4FFA9
+// LINT_TAG A63D485F59053C32E3C4418C0415F0C791F7C7E0B53C0F1B4AB65B683E01B7F9
 'use strict';
 import $log from 'hlog';
-import ChVoidComplaintController from '../chVoidComplaint.controller'
+import ChVoidComplaintController from '../chVoidComplaint.controller';
 
 class ChVoidComplaintFormViewController extends ChVoidComplaintController {
     constructor(chVoidComplaintFormViewService, dataService, $state, chVoidComplaintDomain, $stateParams, $q, $scope, $location, $timeout, chVoidComplaintService, messageDialogBoxService) {
-        super("chVoidComplaintFormView", chVoidComplaintService, dataService, $state, chVoidComplaintDomain, $stateParams, $q, $scope, $timeout)
+        super("chVoidComplaintFormView", chVoidComplaintService, dataService, $state, chVoidComplaintDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -15,6 +15,7 @@ class ChVoidComplaintFormViewController extends ChVoidComplaintController {
         this.chVoidComplaintService = chVoidComplaintService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.timeout = $timeout;
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
     }
 
     clickVoidComplaint() {
@@ -27,9 +28,9 @@ class ChVoidComplaintFormViewController extends ChVoidComplaintController {
 
     voidComplaint() {
         let params = {
-            chsn: this.domain.currentSelectedRecord.chsn,
-            commentText: this.domain.currentSelectedRecord.voidComment,
-            businessUnit: this.userData.businessUnit
+            "chsn":         this.domain.currentSelectedRecord.chsn,
+            "commentText":  this.domain.currentSelectedRecord.voidComment,
+            "businessUnit": this.userData.businessUnit
         };
         this.chVoidComplaintFormViewService.chVoidChIdentificationStatus(params).then(data => {
             if (data.message) {
@@ -45,7 +46,7 @@ class ChVoidComplaintFormViewController extends ChVoidComplaintController {
         });
     }
 
-    disableVoid(){
+    disableVoid() {
         return this.domain.screenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRecord);
     }
 }

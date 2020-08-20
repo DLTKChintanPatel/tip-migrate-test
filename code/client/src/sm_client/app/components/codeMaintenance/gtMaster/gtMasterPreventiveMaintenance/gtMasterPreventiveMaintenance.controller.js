@@ -1,4 +1,4 @@
-// LINT_TAG 69B006384827B9C37092FEF466786A1B356EF21B6BD59F5D947254F8CBAAA9FD
+// LINT_TAG E9A2E34F9ACD01DC2B50A4184897757B5290EA70E2859C57123553F3200F06CA
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -33,7 +33,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         // if (this.preventiveMaintenanceListGridData) {
         //     this.preventiveMaintenanceListGridData = this.preventiveMaintenanceListGridData;
         // }
-        if (self.domain.currentSelectedRecord.toolNum) {
+        if (self.domain.currentSelectedRecord && self.domain.currentSelectedRecord.toolNum) {
             self.getMasterPreventiveMaintenance();
         }
         $scope.$on('RECORD_CHANGED', function () {
@@ -238,7 +238,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 }
                 if (e.rowType == 'data' && e.column.dataField == 'pmDueDate') {
                     e.component.columnOption("pmDueDate", "dataType", "date");
-                    e.component.columnOption("pmDueDate", "allowEditing", true);
+                    e.component.columnOption("pmDueDate", "allowEditing", self.domain.gtType.lockCalDueMaint == 'F');
                 }
                 if (e.rowType == 'data' && e.column.dataField == 'intervalType') {
                     e.component.columnOption("intervalType", "allowEditing", e.data.pmType == 'Interval' ? true : false);

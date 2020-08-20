@@ -1,4 +1,4 @@
-// LINT_TAG 5AA851C32D05CF9A5B2D3448B2D38E9695B3885ED72CB3228BB2C024EA653D22
+// LINT_TAG 6153FD22E01A45C50E61CC029A41A1B81F5AE9A56FC27582FA59CB2F2682712E
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -31,7 +31,7 @@ class DeviceApprovalController extends TraceableConfigurationController {
         this.deviceApprHistGridContainer = "deviceApprHistGridContainer";
         this.deviceApprHistGridData = [];
         this.upperLevelIndex = 0;
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.setWarningVisitedFlags();
 
         if ( !this.vari ) {

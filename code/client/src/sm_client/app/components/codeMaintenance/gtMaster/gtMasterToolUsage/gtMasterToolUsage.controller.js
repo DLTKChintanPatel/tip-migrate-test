@@ -1,4 +1,4 @@
-// LINT_TAG AE55D4484955064CB7F766DA08921B54DCD7EA19CDB5C5545325AA65C3EF0753
+// LINT_TAG CC31B1F1F4364F9A263216A305B259383F6E3785D4C089CAE53573DDA0D1BD64
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -7,7 +7,7 @@ import { initGridStateStoring, getToolBarConfig } from './../../../grid/grid.con
 
 class GTMasterToolUsageController extends GTMasterController {
     constructor(gtMasterToolUsageService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice) {
-        super(gtMasterToolUsageService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice)
+        super(gtMasterToolUsageService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gtmasterservice);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -23,7 +23,7 @@ class GTMasterToolUsageController extends GTMasterController {
 
         self.routingListGridData = [];
 
-        if (self.domain.currentSelectedRecord) {
+        if (self.domain.currentSelectedRecord && self.domain.currentSelectedRecord.toolNum) {
             self.getMasterToolUsageData();
         }
         self.gridToolUsageListConfig = self.getToolUsageListGridConfigs();

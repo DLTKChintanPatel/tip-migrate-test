@@ -1,4 +1,4 @@
-// LINT_TAG 9764265320B29683634733E130F31D8EBAAC4A6769FD49AD289E37FA0077D896
+// LINT_TAG C6CDA400B3521C558A1375EB6E74D6821CF19045F2253200E3BDBF3ABDF8FEEE
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../../grid/grid.controller';
 
 class ClassSchedulingListController extends TmClassSchedulingController {
-    constructor ( classSchedulingListService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super( 'classSchedulingList', dataService, tmclassschedulingdomain, classSchedulingListService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( classSchedulingListService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
+        super( 'classSchedulingList', dataService, tmclassschedulingdomain, classSchedulingListService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

@@ -1,4 +1,4 @@
-// LINT_TAG B81BD45438BAB98DB595FBAEB8077598AB21D10BF64FE153F3DE94258613A68A
+// LINT_TAG 5B81BB81471963DB163E889EF9AA38B93176A6873D5207618167E25F914BD667
 'use strict';
 import RepairOrderController from '../repairOrder.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -31,7 +31,7 @@ class RepairOrderFormViewController extends RepairOrderController {
                 "RStatus":             "A"
             };
         }
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {

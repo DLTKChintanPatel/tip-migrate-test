@@ -1,4 +1,4 @@
-// LINT_TAG 3709B3A1E61D9DD14732722EF446E0A238ECA736296EEE33956A616388982246
+// LINT_TAG 3C86BC6E16BB8A777E8F7FDB5B9F6F94CDD4B6A463D602B524C5E36D0659A94D
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -27,6 +27,7 @@ class amToCaRelationReportController extends auditAdministrationController {
         this.record.dateCreatedFrom = fromDate;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.activate();
 
         this.siteCodeList = [];

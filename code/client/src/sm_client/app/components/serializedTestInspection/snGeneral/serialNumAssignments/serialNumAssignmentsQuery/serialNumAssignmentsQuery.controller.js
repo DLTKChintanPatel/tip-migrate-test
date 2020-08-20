@@ -1,4 +1,4 @@
-// LINT_TAG 3CD7E366CC18F0BC2839367233C12A430BC80768C2C99FB04ED8EF8D93E0071B
+// LINT_TAG 15C7D7D38004840EB7BF22DCEA0FDFD583C85ED1B91E45CA38C27D8E35092F57
 'use strict';
 import $log from 'hlog';
 import SerialNumAssignmentsController from '../serialNumAssignments.controller';
@@ -26,6 +26,8 @@ class SerialNumAssignmentsQueryController extends SerialNumAssignmentsController
             this.domain.accessType = $stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         var self = this;
 
         $scope.$on( 'tip:logout', () => {

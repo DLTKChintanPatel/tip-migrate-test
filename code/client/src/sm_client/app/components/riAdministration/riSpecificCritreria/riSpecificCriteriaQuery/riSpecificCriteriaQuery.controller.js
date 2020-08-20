@@ -1,4 +1,4 @@
-// LINT_TAG 3A52D2BE7CB386C3B7B2F33AB7987AC29730804F30D100B12BC49C089BDF2F43
+// LINT_TAG 82BBFE6D534CDB4E40D92C23FA2B9D0D2468C8DA1FED3082DF590104C923312A
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -25,6 +25,7 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
             this.domain.accessType = $stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         var self = this;
         // this.critStatusArray =['','A','W','N'];
         this.accountabilityArray = [ "", "C", "P" ];

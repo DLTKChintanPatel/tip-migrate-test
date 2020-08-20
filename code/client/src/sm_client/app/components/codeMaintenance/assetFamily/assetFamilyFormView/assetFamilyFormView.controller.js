@@ -1,4 +1,4 @@
-// LINT_TAG 65BAC322C473BB3D479955EC62FB9C48405850AA747159C33E73B8BC0274F8E6
+// LINT_TAG 79B00FA9320DC9266570166F9357D853BCD10A6A2F0B09A058325EBE78E31B6B
 'use strict';
 
 import $log from 'hlog';
@@ -113,8 +113,8 @@ class AssetFamilyFormViewController extends AssetFamilyController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data) {
                 let assetFamilyRecord = data;
-                assetFamilyRecord.dateModifiedValue = self.dateToFrmtDateDetailed(assetFamilyRecord.dateModified);
-                assetFamilyRecord.gtCronRunDateValue = self.dateToFrmtDateDetailed(assetFamilyRecord.gtCronRunDate);
+                assetFamilyRecord.dateModified = self.frmtDateToDate(assetFamilyRecord.dateModified);
+                assetFamilyRecord.gtCronRunDate = self.frmtDateToDate(assetFamilyRecord.gtCronRunDate);
                 let index = self.domain.originalGridData.findIndex(item => item.toolFamily == assetFamilyRecord.toolFamily);
                 console.log("INDEX : " + index);
                 if (index != -1) {

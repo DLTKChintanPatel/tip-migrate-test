@@ -1,4 +1,4 @@
-// LINT_TAG E6990B99165AC67AA311559EFA260210B67284ED80305FDA3805B6EBE0899E4F
+// LINT_TAG 56B08254474A6A69536876E29EF39681434C97FA2FFE351AFE4AA4ACEFE7FEDC
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -7,8 +7,8 @@ import TmClassSchedulingController from '../tmClassScheduling.controller';
 import GridController, { getGridInstance, getToolBarConfig, gridDeleteRow, gridGetRowIndexByKey, initGridStateStoring } from './../../../../grid/grid.controller';
 
 class TmSchedulingController extends TmClassSchedulingController {
-    constructor ( tmSchedulingService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super( 'tmScheduling', dataService, tmclassschedulingdomain, tmSchedulingService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( tmSchedulingService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
+        super( 'tmScheduling', dataService, tmclassschedulingdomain, tmSchedulingService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService );
         super.activate();
         this.tmSchedulingService = tmSchedulingService;
         this.domain = tmclassschedulingdomain;
@@ -367,7 +367,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                 let params = {
                     "tmClassScheduleDTO": this.domain.currentSelectedRecord,
                     "businessUnit":       this.userData.businessUnit,
-                    "isClassUpdated":     false
+                    "isClassUpdated":     !this.newRelation
                 };
                 let repeatCount = 0;
                 for (var i = 0; i < this.tmClassSchedulingListData.length; i++) {
@@ -394,14 +394,20 @@ class TmSchedulingController extends TmClassSchedulingController {
                             this.selectedRelationKey = null;
                             this.newRelation = false;
                             this.updateHeaderData();
+                            this.domain.currentGridResults[this.domain.currentRecordIndex] = data.tmClassScheduleDTO[0];
+                            this.domain.currentSelectedRecord = data.tmClassScheduleDTO[0];
+                            this.domain.currentGridResults[this.domain.currentRecordIndex].tmSchedulingDTO = angular.copy(this.originalClassSchedulingData);
                         }
+                        this.domain.currentSelectedRecord.tmSchedulingDTO = angular.copy(this.originalClassSchedulingData);
                     });
                 } else if (repeatCount > 1) {
                     this.warningMessage = this.vari[0].DUPLICATE_PERSONNEL_ID_EXIST;
                     angular.element("#tmClassSchedulingWarningModal").modal("show");
+                    this.domain.currentSelectedRecord.tmSchedulingDTO = angular.copy(this.originalClassSchedulingData);
                 } else if (!keyData.personnelId || keyData.personnelId == "") {
                     this.warningMessage = this.vari[0].PERSONNEL_ID_CAN_NOT_BE_BLANK;
                     angular.element("#tmClassSchedulingWarningModal").modal("show");
+                    this.domain.currentSelectedRecord.tmSchedulingDTO = angular.copy(this.originalClassSchedulingData);
                 }
             });
         }

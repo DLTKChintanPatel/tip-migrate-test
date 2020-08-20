@@ -1,4 +1,4 @@
-// LINT_TAG B7209F1F0966A0C86A9C0D638D68B460E3CA3EA975E7977607734560CBAC2A42
+// LINT_TAG 83032D0BDB415AC2BC51720D4169ADCE409E83299D119E70DBF601A948E88D72
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -24,6 +24,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         $scope.name = 'mdManufacturingPlanFromView';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.domain.currentSelectedRecord.dateModified = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
         this.$timeout = $timeout;
 

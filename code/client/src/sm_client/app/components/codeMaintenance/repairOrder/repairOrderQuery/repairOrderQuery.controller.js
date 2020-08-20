@@ -1,4 +1,4 @@
-// LINT_TAG 9CF7D9EF874167B761A667869B55F2805B74C75ADE5A352CD04C451CD76D38BC
+// LINT_TAG 113D90CDD9AA06AC3F250FEE23A776AED35F365C571F4E15C1D3B9F6E32EAA6E
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
@@ -22,7 +22,7 @@ class RepairOrderQueryController extends RepairOrderController {
         } else {
             this.domain.viewOnly = true;
         }
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 17F39FDD9D0CC89DEF0E6835F6574F80021F726883F53CCD0F38C361D2B62C4B
+// LINT_TAG 82AF726283AB14FE2EFCC4ADF78EECB074732C8BD5D0AA6CA095EEAE47B46C8E
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -44,7 +44,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
         this.domain.outByEmployeeInfo.dateTakenForUI = this.domain.transactionDate;
         this.domain.outByEmployeeInfo.dateOfExpectedReturnForUI = this.domain.dateOfExpectedReturn ? this.domain.dateOfExpectedReturn : null;
         this.loadTreeList();
-
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
 
         $scope.$on('DATE_OF_EXPECTED_RETURN', () => {
@@ -162,7 +162,16 @@ class OutByEmployeeController extends CheckOutTransactionController {
 
     openProgramFindFormModal() {
         angular.element( '#programQuery' ).modal( 'show' );
-        openProgramFindForm( this );
+        let lookupParams = undefined;
+        if (this.domain.gtSetup
+            && this.domain.gtSetup.useProjectToProgram == "T"
+            && this.domain.outByEmployeeInfo.project) {
+            lookupParams = {
+                "useProjectToProgram": "T",
+                "project":             this.domain.outByEmployeeInfo.project,
+            };
+        }
+        openProgramFindForm( this, lookupParams);
     }
 
     programFindFormGridClickOK ( selectedRow ) {

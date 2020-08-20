@@ -1,4 +1,4 @@
-// LINT_TAG 1AF6EDE37A222E2E92874518F4D01FBC9F225DB38910216A16CB427E5E5FCF73
+// LINT_TAG B59380D7FE017E3451820E73D0F3370BA3CC2CFBF7E455490F267B0E132A9A4E
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -416,14 +416,16 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                 "allowEditing": false,
                 "caption":      lang.DATE_REVISED,
                 "dataType":     "date",
-                "cssClass":     'readonly'
+                "cssClass":     'readonly',
+                "visible" :     false
             },
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
                 "allowEditing": false,
                 "caption":      lang.REVISED_BY,
-                "cssClass":     'readonly'
+                "cssClass":     'readonly',
+                "visible":      false
             }
         ];
         return columns;

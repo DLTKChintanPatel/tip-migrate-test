@@ -34,7 +34,7 @@
         <div class="col-lg-4 col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
-                <input type="text" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control"
+                <input type="text" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtCronRunDate" readonly name="none" autocomplete="off"
                 ng-model="vm.record.gtCronRunDateValue" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_LAST_CRON_RUN, 'Date_Last_Cron_Run', '5e009cf84cf8004567455de2908c4cd6ded73d77ce096ef8bf5abce663e5cb1e:2')" >
             </div>
         </div>
@@ -137,7 +137,7 @@
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-model="vm.record.dateModifiedValue" readonly name="none" autocomplete="off"
+                <input type="datetime" class="form-control" ng-model="vm.record.dateModified" readonly name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5e009cf84cf8004567455de2908c4cd6ded73d77ce096ef8bf5abce663e5cb1e:11')" >
             </div>
         </div>

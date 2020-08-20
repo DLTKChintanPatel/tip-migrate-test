@@ -1,4 +1,4 @@
-// LINT_TAG C885E12D975CFE077B79049EB97209C2591891449B279B0603E0B852808EBE98
+// LINT_TAG 38BC572866B914B22C70D4B74D199478A916E859CA1D7EEF0828003721C92914
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -25,7 +25,7 @@ class GageRRController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.domain.viewOnly = this.userData.menuAccessMap.GTfrmGageRRAnalysis231.accessType == 'E' ? false : true;
 
         // this.gageRRListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;

@@ -1,5 +1,5 @@
 
-// LINT_TAG 70513659482CC9AFFBA750B4ECBDE753D80241242C2C63A06179B72923AF02C2
+// LINT_TAG AD9114187C6E02E86872FC78B970253A147D43A9D4A0EC2272EAD5642786224E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3839,6 +3839,10 @@ class DataService {
         return this.doPut('find/getLoginIdList', params);
     }
 
+    getLoginIdForValidation(params) {
+        return this.doPut('find/getLoginIdForValidation', params);
+    }
+
     findProductGroupList(params) {
         return this.doPut('find/getProductGroupList', params);
     }
@@ -5348,6 +5352,10 @@ class DataService {
 
     deleteProcessToDefectCode(params) {
         return this.doPut('ncGeneral/deleteProcessToDefectCode', params);
+    }
+
+    getProgramCode (params) {
+        return this.doPut('/cm/getProgramCode', params);
     }
 
     getNCProgramList(params) {
