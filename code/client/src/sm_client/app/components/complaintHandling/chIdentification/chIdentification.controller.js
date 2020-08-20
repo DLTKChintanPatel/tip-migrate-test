@@ -1,4 +1,4 @@
-// LINT_TAG 123DA86F6B10E0E1675A55B413A9C0F10DEB5A23138BD3E392A1964B8FBA46B4
+// LINT_TAG 5287C65F3C4837DE8EFC254A5695DAEFD0D09152D7372E05A50085DB2DDE14FA
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1254,6 +1254,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessForChType;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {
