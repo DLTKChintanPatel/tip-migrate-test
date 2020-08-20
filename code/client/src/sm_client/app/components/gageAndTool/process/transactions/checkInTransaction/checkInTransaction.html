@@ -60,13 +60,6 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active" ng-hide="vm.customerTabIsDisabled">
-                <a id="nav_tab_checkintransaction_1" ng-attr-title="{{vm.vari[0].IN_FROM_CUSTOMER}}"
-                    class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinfromcustomer"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].IN_FROM_CUSTOMER}}
-                </a>
-            </li>
             <li role="presentation" ui-sref-active="active" ng-hide="vm.employeeTabIsDisabled">
                 <a id="nav_tab_checkintransaction_2" ng-attr-title="{{vm.vari[0].IN_BY_EMPLOYEE}}"
                     class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinbyemployee"
@@ -79,6 +72,13 @@
                     class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinfromsupplier"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].IN_FROM_SUPPLIER}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active" ng-hide="vm.customerTabIsDisabled">
+                <a id="nav_tab_checkintransaction_1" ng-attr-title="{{vm.vari[0].IN_FROM_CUSTOMER}}"
+                    class="inner_tab wrap-lablel" ui-sref="app.gtcheckintransaction.transferinfromcustomer"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].IN_FROM_CUSTOMER}}
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active" ng-hide="vm.transferTabIsDisabled">

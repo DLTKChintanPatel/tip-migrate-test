@@ -1,4 +1,4 @@
-// LINT_TAG 65F1D1DA3D5466948317156DB048C3849FC8AA8BC3E9A6C2969C7EC0DF743C8C
+// LINT_TAG 3B9F33E590D898D131749F642EA271CD487149E92D7D6B1F0675B368C4CEA2B6
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -165,12 +165,10 @@ class CheckInTransactionController extends ComponentController {
                 this.showWarningMessage(data.message);
             } else {
                 this.domain.currentUserData = data.loginIdList[0];
-                if (this.name != 'checkInTransaction' && this.name != 'ByEmployee') {
-                    this.domain.header = {
-                        ...this.domain.currentUserData
-                    };
-                    this.domain.requestingEmployee = angular.copy(this.domain.currentUserData);
-                }
+                this.domain.header = {
+                    ...this.domain.currentUserData
+                };
+                this.domain.requestingEmployee = angular.copy(this.domain.currentUserData);
             }
         });
     }

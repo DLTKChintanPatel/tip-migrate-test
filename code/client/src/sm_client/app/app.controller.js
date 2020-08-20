@@ -1,4 +1,4 @@
-// LINT_TAG 74994443593D2E94C0E98A39DB7313AE36B7C560B6CDA90E3F6040D92BE518F9
+// LINT_TAG BA4E8EA0324795CFE96F2DAD2D59B820A598830CFBD64C210AF3575383925DF0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3786,7 +3786,7 @@ class AppController extends ComponentController {
                                     || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
                                     || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
                                 "name":       lang.TRANSACTION_IN,
-                                "url":        "app.gtcheckintransaction",
+                                "url":        "app.gtcheckintransaction.transferinbyemployee",
                                 "parentName": "app.gtcheckintransaction",
                             }
                         ]
