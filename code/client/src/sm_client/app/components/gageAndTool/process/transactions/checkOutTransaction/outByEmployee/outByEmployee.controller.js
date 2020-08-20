@@ -1,4 +1,4 @@
-// LINT_TAG 82AF726283AB14FE2EFCC4ADF78EECB074732C8BD5D0AA6CA095EEAE47B46C8E
+// LINT_TAG 7455D60BA6DE8F8307F80E56FA17831E15FB139A2905F24FA17024C5E57E22AD
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -157,6 +157,8 @@ class OutByEmployeeController extends CheckOutTransactionController {
     selectWorkOrderFind(rowData) {
         angular.element('#WorkOrderFind').modal('hide');
         this.domain.outByEmployeeInfo.workOrder = rowData.workOrder;
+        this.domain.outByEmployeeInfo.project = rowData.project;
+        this.domain.outByEmployeeInfo.contract = rowData.contract;
         // this.recordIsEdited();
     }
 
@@ -449,6 +451,23 @@ class OutByEmployeeController extends CheckOutTransactionController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    setProjectAndContractFromWorkOrder() {
+        if (this.isNullOrEmpty(this.domain.outByEmployeeInfo.workOrder)) {
+            return;
+        }
+
+        let params = {
+            "workOrder":    this.domain.outByEmployeeInfo.workOrder,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.gtOutByEmployeeService.getWorkOrder(params).then(data => {
+            if (data.workOrder) {
+                this.domain.outByEmployeeInfo.project = data.workOrder.project;
+                this.domain.outByEmployeeInfo.contract = data.workOrder.contract;
+            }
+        });
     }
 }
 

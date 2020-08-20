@@ -1,4 +1,4 @@
-// LINT_TAG 99C0CD56A1599960BE04E325E6EAE6974352AF39E3C0CAC333B02223E416D9F0
+// LINT_TAG 47923D12613662E99ABFEF7CE6587A269D0C11A0248DA7E0EB6F3792F4A1707
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -47,9 +47,7 @@ class CheckOutTransactionController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-        if (this.objectIsEmpty(this.domain.gtSetup) || this.domain.gtSetup.gtType) {
-            this.getGtType();
-        }
+        this.getGtType();
 
         this.getAssetStatusList();
         this.getDateOfExpectedReturn();

@@ -86,8 +86,9 @@
                         <label ng-mouseenter="vm.openHelpInfo('Project_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT}}</label>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="project" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.project" ng-change="" name="none" autocomplete="off">
-                        <span ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                        <input type="text" id="project" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.project" 
+                            ng-disabled="vm.domain.gtSetup.editProject !== 'T'" name="none" autocomplete="off">
+                        <span ng-hide="vm.domain.gtSetup.editProject !== 'T'" ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
@@ -98,8 +99,9 @@
                         <span class="required" ng-if="vm.domain.gtSetup.contractValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="contract" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.contract" ng-change="" name="none" autocomplete="off">
-                        <span ng-click="vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                        <input type="text" id="contract" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.contract" 
+                            ng-disabled="vm.domain.gtSetup.editContract !== 'T'" name="none" autocomplete="off">
+                        <span ng-hide="vm.domain.gtSetup.editContract !== 'T'" ng-click="vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
@@ -112,7 +114,8 @@
                         <span class="required" ng-if="vm.domain.gtSetup.woValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="workOrder" id="workOrderMRUList" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="" name="none" autocomplete="off">
+                        <input type="text" id="workOrder" id="workOrderMRUList" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="" 
+                            ng-blur="vm.setProjectAndContractFromWorkOrder()" name="none" autocomplete="off">
                         <datalist id="workOrderMRUList">
                             <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                         </datalist>
