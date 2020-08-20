@@ -1964,13 +1964,19 @@ public class GageAndToolService {
                 List<GtPreventMaintenance> usesPmList = gtPreventMaintenance.stream().filter(pmRec -> "Uses".equals(pmRec.getPmType())).collect(Collectors.toList());
                 if(usesPmList !=null && !usesPmList.isEmpty()){
                     // There can be only one "Uses" record hence 0
-                    usesPmList.get(0).getIntervalsQtyToDate().add(BigDecimal.ONE);
-                    usesPmList.get(0).setPmTotalNumUses(usesPmList.get(0).getPmTotalNumUses()  != null ? usesPmList.get(0).getPmTotalNumUses() + 1L : 1L);
-                    usesPmList.get(0).setPmCalUses(usesPmList.get(0).getPmCalUses()  != null ? usesPmList.get(0).getPmCalUses() + 1L : 1L);
-                    if( usesPmList.get(0).getPmCalUses() == usesPmList.get(0).getIntervalsQtyToDate().longValue()){
-                        usesPmList.get(0).setPmDueDate(currentDbDate);
+                    GtPreventMaintenance gtPreventMaintenanceUse = usesPmList.get(0);
+                    if(gtPreventMaintenanceUse.getIntervalsQtyToDate() == null) {
+                        gtPreventMaintenanceUse.setIntervalsQtyToDate(BigDecimal.ONE);
+                    } else {
+                        gtPreventMaintenanceUse.getIntervalsQtyToDate().add(BigDecimal.ONE);
                     }
-                    gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(usesPmList.get(0), false);
+
+                    gtPreventMaintenanceUse.setPmTotalNumUses(gtPreventMaintenanceUse.getPmTotalNumUses()  != null ? gtPreventMaintenanceUse.getPmTotalNumUses() + 1L : 1L);
+                    gtPreventMaintenanceUse.setPmCalUses(gtPreventMaintenanceUse.getPmCalUses()  != null ? gtPreventMaintenanceUse.getPmCalUses() + 1L : 1L);
+                    if( gtPreventMaintenanceUse.getPmCalUses() == gtPreventMaintenanceUse.getIntervalsQtyToDate().longValue()){
+                        gtPreventMaintenanceUse.setPmDueDate(currentDbDate);
+                    }
+                    gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(gtPreventMaintenanceUse, false);
                 }
             }
         }
