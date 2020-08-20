@@ -96,9 +96,9 @@ public class GtProcessDAO extends BaseDAO {
         sql.append("GT_CAL_RECORD.TEMPERATURE, \n");
         sql.append("GT_CAL_RECORD.HUMIDITY, \n");
         sql.append("GT_CAL_RECORD.COMM_REF_NUM AS CAL_COMM_REF_NUM, \n");
-        sql.append("G_VENDOR.V_NAME, \n");
+        sql.append("G_VENDOR.V_NAME \n");
         if(("P".equals(inspType) && ("W".equals(inspStatus) || "S".equals(inspStatus))) || "C".equals(inspType)) {	//Load from GT_PREVENT_MAINTENANCE if status is W or S else GT_PREVENT_MAINTENANCE_HIST
-            sql.append("GT_PREVENT_MAINTENANCE.PM_TYPE, \n");
+            sql.append(", GT_PREVENT_MAINTENANCE.PM_TYPE, \n");
             sql.append("GT_PREVENT_MAINTENANCE.LAST_PM_DATE, \n");
             sql.append("GT_PREVENT_MAINTENANCE.NEXT_PM_DATE, \n");
             sql.append("GT_PREVENT_MAINTENANCE.PM_DUE_DATE, \n");
@@ -109,8 +109,8 @@ public class GtProcessDAO extends BaseDAO {
             sql.append("GT_PREVENT_MAINTENANCE.MAINTAINED_INT_OR_EXT, \n");
             sql.append("GT_PREVENT_MAINTENANCE.COMM_REF_NUM AS CR_COMM_REF_NUM, \n");
             sql.append("GT_PREVENT_MAINTENANCE.GT_PM_SN");
-        } else {
-            sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_TYPE, \n");
+        } else if (inspType != null) {
+            sql.append(", GT_PREVENT_MAINTENANCE_HIST.PM_TYPE, \n");
             sql.append("GT_PREVENT_MAINTENANCE_HIST.LAST_PM_DATE, \n");
             sql.append("GT_PREVENT_MAINTENANCE_HIST.NEXT_PM_DATE, \n");
             sql.append("GT_PREVENT_MAINTENANCE_HIST.PM_DUE_DATE, \n");
@@ -121,7 +121,9 @@ public class GtProcessDAO extends BaseDAO {
             sql.append("GT_PREVENT_MAINTENANCE_HIST.MAINTAINED_INT_OR_EXT, \n");
             sql.append("GT_PREVENT_MAINTENANCE_HIST.COMM_REF_NUM AS CR_COMM_REF_NUM, \n");
             sql.append("GT_PREVENT_MAINTENANCE_HIST.GT_PM_SN");
-        }
+        } else {
+            //Do Nothing
+    }
         
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -233,40 +235,42 @@ public class GtProcessDAO extends BaseDAO {
             idx++;
             dto.setvName((String)item[idx]);
             idx++;
-            dto.setPmType((String)item[idx]);
-            idx++;
-            dto.setLastPmDate(item[idx] != null ? (Date)item[idx] : null);
-            idx++;
-            dto.setNextPmDate(item[idx] != null ? (Date)item[idx] : null);
-            idx++;
-            dto.setPmDueDate(item[idx] != null ? (Date)item[idx] : null);
-            idx++;
-            dto.setPmStatus((String)item[idx]);
-            idx++;
-            dto.setPmComplete((String)item[idx]);
-            idx++;
-            dto.setIntervalType((String)item[idx]);
-            idx++;
-            dto.setPmIntervalFrequency(item[idx] != null ? (BigDecimal)item[idx] : null);
-            idx++;
-            dto.setMaintainedIntOrExt((String)item[idx]);
-            idx++;
-            dto.setCrCommRefNum((String)item[idx]);
-            idx++;
-            dto.setGtPmSn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
-            
-            List<CustomDataDTO> addFields = new ArrayList<>();
-            if ( selects != null && selects.size() > 0 ) {
-                for ( SelectDTO s : selects ) {
-                    idx++;
-                    CustomDataDTO data = new CustomDataDTO();
-                    data.setName(s.getSelectAs());
-                    data.setDisplayName(s.getDisplayKey());
-                    data.setCustomValue(item[idx]);
-                    addFields.add(data);
+            if(item.length > 143) {
+                dto.setPmType((String) item[idx]);
+                idx++;
+                dto.setLastPmDate(item[idx] != null ? (Date) item[idx] : null);
+                idx++;
+                dto.setNextPmDate(item[idx] != null ? (Date) item[idx] : null);
+                idx++;
+                dto.setPmDueDate(item[idx] != null ? (Date) item[idx] : null);
+                idx++;
+                dto.setPmStatus((String) item[idx]);
+                idx++;
+                dto.setPmComplete((String) item[idx]);
+                idx++;
+                dto.setIntervalType((String) item[idx]);
+                idx++;
+                dto.setPmIntervalFrequency(item[idx] != null ? (BigDecimal) item[idx] : null);
+                idx++;
+                dto.setMaintainedIntOrExt((String) item[idx]);
+                idx++;
+                dto.setCrCommRefNum((String) item[idx]);
+                idx++;
+                dto.setGtPmSn(item[idx] != null ? ((BigDecimal) item[idx]).longValue() : null);
+
+                List<CustomDataDTO> addFields = new ArrayList<>();
+                if (selects != null && selects.size() > 0) {
+                    for (SelectDTO s : selects) {
+                        idx++;
+                        CustomDataDTO data = new CustomDataDTO();
+                        data.setName(s.getSelectAs());
+                        data.setDisplayName(s.getDisplayKey());
+                        data.setCustomValue(item[idx]);
+                        addFields.add(data);
+                    }
                 }
+                dto.setAdditionalFields(addFields);
             }
-            dto.setAdditionalFields(addFields);
             
             records.add(dto);
         }

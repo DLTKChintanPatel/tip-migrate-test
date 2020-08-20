@@ -253,7 +253,7 @@ public class NonconformanceReportService {
             Nonconform nc = nonconformanceDAO.getNonconformance(session, triple.getLeft(), busUnit);
             if (StringUtils.isBlank(pr.getMassEmailSelection())) {
                 unsent.add(triple);
-            } else if (!isNull(nc) && !nc.getNcSupplier().isEmpty()) {
+            } else if (!isNull(nc) && nc.getNcSupplier() != null && !nc.getNcSupplier().isEmpty()) {
                 reportsNc.add(ImmutableTriple.of(nc, triple.getMiddle(), triple.getRight()));
             } else {
                 unsent.add(triple);
