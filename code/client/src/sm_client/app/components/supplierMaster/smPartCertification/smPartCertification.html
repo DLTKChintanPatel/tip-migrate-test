@@ -138,8 +138,11 @@
                             <label for="routeCode">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-8">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.partNumberToFind"  name="none" autocomplete="off"
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.partNumberToFind" list="partNumberMRUList"  name="none" autocomplete="off"
                             ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '9dccaae15488130047e0af48c3c7437d4e9c5078daede67685ea25e023a71b85:3')" />
+                            <datalist id="partNumberMRUList">
+                                <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                     <div class="row">

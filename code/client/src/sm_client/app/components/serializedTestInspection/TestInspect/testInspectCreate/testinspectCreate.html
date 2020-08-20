@@ -84,15 +84,16 @@
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vm.vari[0].OPERATOR}}</label>
-                                <div class="col-sm-4 col-xs-6">
-                                    <input type="text" class="form-control input-sm" ng-change="vm.loginIdFieldChange()" ng-disabled="vm.inspectionViewOnly" ng-model="vm.dataObject.loginId" name="none" autocomplete="off">
-                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.dataObject.loginId, vm.vari[0].OPERATOR, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
-                                </div>
-                            </div>
-
+                                <div class="row">
+                                    <div class="col-sm-12 col-md-12 col-lg-12">
+                                        <input type="text" class="form-control input-sm" ng-change="vm.loginIdFieldChange()" ng-disabled="vm.inspectionViewOnly" ng-model="vm.dataObject.loginId" name="none" autocomplete="off">
+                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.dataObject.loginId, vm.vari[0].OPERATOR, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
+                                    </div>
+                                </div>    
+                            </div>        
                             <div class="has-feedback">
                                 <label style="display: block">{{vm.vari[0].OPERATION_CODE}}</label>
-                                <input type="text" id="operationCode" class="form-control uppercase" ng-model="vm.dataObject.operationCode" ng-disabled="vm.inspectionViewOnly || vm.dataObject.snSetup.lockOpcodeOnFailChain == 'T'" ng-blur="vm.operationCodeBlurred()" name="none" autocomplete="off">
+                                <input type="text" id="operationCode" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" ng-model="vm.dataObject.operationCode" ng-disabled="vm.inspectionViewOnly || vm.dataObject.snSetup.lockOpcodeOnFailChain == 'T'" ng-blur="vm.operationCodeBlurred()" name="none" autocomplete="off">
                                 <span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                       class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -100,11 +101,11 @@
                             </div>
                             <div ng-if="vm.dataObject.isSerialOnly">
                                 <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label><span class="required"> *</span>
-                                <input type="text" class="form-control uppercase" ng-model="vm.dataObject.serialNumberList[0]" ng-disabled="vm.inspectionViewOnly" name="none" ng-blur="vm.getWorkOrder()"  autocomplete="off">
+                                <input type="text" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" ng-model="vm.dataObject.serialNumberList[0]" ng-disabled="vm.inspectionViewOnly" name="none" ng-blur="vm.getWorkOrder()"  autocomplete="off">
                             </div>
                             <div ng-if="!vm.dataObject.isSerialOnly" class="has-feedback">
                                 <label>{{vm.vari[0].WORK_ORDER }}</label> <span class="required"> *</span>
-                                <input type="text" class="form-control uppercase" ng-model="vm.dataObject.workOrder" ng-disabled="vm.inspectionViewOnly" ng-blur="vm.validateWorkOrder()" name="none" autocomplete="off">
+                                <input type="text" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" ng-model="vm.dataObject.workOrder" ng-disabled="vm.inspectionViewOnly" ng-blur="vm.validateWorkOrder()" name="none" autocomplete="off">
                                 <span ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                       class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -122,13 +123,13 @@
                             </div>
                             <div ng-if="vm.dataObject.isSerialOnly">
                                 <label>{{vm.vari[0].ENDING_SN}}</label>
-                                <input type="text" class="form-control uppercase" ng-model="vm.dataObject.serialNumberList[vm.dataObject.serialNumberList.length-1]" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
+                                <input type="text" class="form-control uppercase"onchange="this.value = this.value.toUpperCase()"  ng-model="vm.dataObject.serialNumberList[vm.dataObject.serialNumberList.length-1]" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
                             <div>
                                 <label>{{vm.vari[0].WORK_CENTER}}</label>
-                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.workCenter" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
+                                <input type="text" class="form-control input-sm uppercase" onchange="this.value = this.value.toUpperCase()" ng-model="vm.domain.currentOperationInfo.woOperationStepRecord.workCenter" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
                             </div>
                             <div>
                                 <label>{{vm.vari[0].SUB_STEP_ORDER}}</label>
@@ -136,7 +137,10 @@
                             </div>
                             <div class="has-feedback">
                                 <label>{{vm.vari[0].PART_NUMBER}}</label> <span class="required"> *</span>
-                                <input type="text" class="form-control uppercase" ng-model="vm.dataObject.partNumber" ng-disabled="vm.inspectionViewOnly" ng-blur="vm.getPartNumber()" name="none" autocomplete="off">
+                                <input type="text" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" ng-model="vm.dataObject.partNumber" list="partNumberMRUList" ng-disabled="vm.inspectionViewOnly" ng-blur="vm.getPartNumber()" name="none" autocomplete="off">
+                                <datalist id="partNumberMRUList" ng-disabled="vm.inspectionViewOnly">
+                                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                </datalist>
                                 <span ng-click="vm.openPartFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                       class="form-control-feedback">
                                      <i class="fa fa-ellipsis-v"></i>
@@ -167,7 +171,7 @@
                 <div class="col-lg-4 col-md-4 col-sm-12">
                     <div>
                         <label for="" ng-hide="vm.hidePartRevision">{{vm.vari[0].PART_REVISION}}</label>
-                        <input class="form-control input-sm uppercase" id="partRev" maxlength = "20" size = "20" ng-model="vm.dataObject.itemMasterPartRev" readonly ng-hide="vm.hidePartRevision" ng-disabled="vm.inspectionViewOnly">
+                        <input class="form-control input-sm uppercase" onchange="this.value = this.value.toUpperCase()" id="partRev" maxlength = "20" size = "20" ng-model="vm.dataObject.itemMasterPartRev" readonly ng-hide="vm.hidePartRevision" ng-disabled="vm.inspectionViewOnly">
                     </div>
                     <div>
                         <label for="">{{vm.vari[0].INSPECTION_QTY}}</label>
@@ -332,7 +336,10 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="partNumber" ng-hide="vm.dataObject.snSetup.componentValidate === 'D'">{{vm.vari[0].PART_NUMBER}}</label><span ng-show="vm.validations.comPartNumber.required" class="required">*</span>
-                                <input class="form-control   input-sm" id="partNumber" ng-model="vm.componentDetails.partNumber"  ng-hide="vm.dataObject.snSetup.componentValidate === 'D'" ng-blur="vm.partNumberExit()" ng-disabled="vm.inspectionViewOnly" capitalize="true">
+                                <input class="form-control   input-sm" id="partNumber" list="partNumberMRUListComp" ng-model="vm.componentDetails.partNumber"  ng-hide="vm.dataObject.snSetup.componentValidate === 'D'" ng-blur="vm.partNumberExit()" ng-disabled="vm.inspectionViewOnly" capitalize="true">
+                                <datalist id="partNumberMRUListComp" ng-disabled="vm.dataObject.snSetup.componentValidate === 'D' || vm.inspectionViewOnly">
+                                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                </datalist>
                             </div>
                             <div class="col-sm-12 col-md-4 col-lg-4">
                                 <label for="serialNumber" ng-hide="vm.dataObject.snSetup.componentSnValidate === 'D'">{{vm.vari[0].SERIAL_NUMBERS}}</label>
@@ -752,7 +759,10 @@
                     </div>
                     <label class="col-xs-12 col-sm-4 form-group">{{vm.vari[0].PART_NUMBER}}</label>
                     <div class="col-xs-12 col-sm-8">
-                        <input type="text" class="col-xs-12 col-sm-8 form-control form-group  ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.currentDateCodeEntry.partNumber" id="datePartNumber" capitalize="true" name="datePartNumber" autocomplete="off">
+                        <input type="text" list="partNumberMRUList" class="col-xs-12 col-sm-8 form-control form-group  ng-pristine ng-untouched ng-valid ng-empty" ng-model="vm.currentDateCodeEntry.partNumber" id="datePartNumber" capitalize="true" name="datePartNumber" autocomplete="off">
+                        <datalist id="partNumberMRUList">
+                            <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        </datalist>
                     </div>
                     <label class="col-xs-12 col-sm-4 form-group">{{vm.vari[0].DATE_CODE}}</label>
                     <div class="col-xs-12 col-sm-8">

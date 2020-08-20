@@ -113,11 +113,14 @@
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding" >{{vm.vari[0].WORK_ORDER}}</label>
                 <div class="input-group">
-                    <input type="text" id="tcm-workorder" ng-model="vm.currentRecord.workOrder"
+                    <input type="text" id="tcm-workorder" list="workOrderMRUList" ng-model="vm.currentRecord.workOrder"
                         class="form-control"
                         capitalize="true"
                         ng-keydown="vm.keydown($event, 'workOrder')"
                         ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly" name="tcm-workorder" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '39ee51912b4f487a0aea824cb780f7094dce96d5fa820059f15a96a7fad546eb:1')">
+                        <datalist id="workOrderMRUList" ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly">
+                            <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                        </datalist>
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openWorkOrderFindForm()" class="btn btn-default"
                             style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly">

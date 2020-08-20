@@ -1,4 +1,4 @@
-// LINT_TAG 60B286D0AC21FED35B11359BB8C06F076591958D6E4422905C1AEB87DBB5AB6A
+// LINT_TAG 849F038B4E20A1DECBD552D889D5139D507B00EAA012D5E1E36B3AB411717AC9
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -827,7 +827,8 @@ class CorrectiveActionController extends ComponentController {
     }
 
     canCreateCorrectiveAction () {
-        return (  this.domain.getCaPwadmin() && this.domain.userHasEditAccess && !this.isEditingRecord() && ( this.domain.getCaPwadmin().allowDocumentCreation == 'T' ) );
+        return (  this.domain.getCaPwadmin() && this.domain.userHasEditAccess && !this.isEditingRecord() && ( this.domain.getCaPwadmin().allowDocumentCreation == 'T' )
+            && (this.userData.menuAccessMap.CAtsDiscrepancy336 && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N'));
     }
 
     //no CA delete functionality

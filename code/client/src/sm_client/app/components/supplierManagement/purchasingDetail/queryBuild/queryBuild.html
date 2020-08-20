@@ -53,7 +53,10 @@
                     </div>
                     <div class="col-sm-7">
                         <div class="input-group add-on" style="width: 100%;">
-                            <input type="text" class="form-control input-sm" id="partNumSearch" ng-model="vm.purchaseData.partNumSearch" capitalize="true" name="partNumSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:4')">
+                            <input type="text" class="form-control input-sm" id="partNumSearch" list="partNumberMRUList" ng-model="vm.purchaseData.partNumSearch" capitalize="true" name="partNumSearch" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '70caa63de3d76ed76c22a4e1482f32c05d5e4b03a5a0b9d3e69f9e6668350b0e:4')">
+                            <datalist id="partNumberMRUList">
+                                <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                            </datalist>
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;" ng-click="vm.openPartNumberFindForm()">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>

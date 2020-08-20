@@ -1,4 +1,4 @@
-// LINT_TAG CD6DFEBC222DB4DBAFD461F4F6219D40F52A885D051B3ABCA166A537456D1902
+// LINT_TAG 46EB27968C281203E8EA48BE78763745BCADE30A70421E0C0662C0DD1C9ABE5C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -438,6 +438,7 @@ class CaTypeController extends ComponentController {
             //whoModified: this.userData.loginId,
             "woValidate":                      "O",
             "workSupervisorValidate":          "O",
+            'ownerValidate':                   'O',
             "caTypeExt":                       {
                 'notiTempltWarnUser':      'Default CA Escalation Template',
                 'notiTempltEscalation':    'Default CA Escalation Template',
@@ -451,6 +452,7 @@ class CaTypeController extends ComponentController {
                 'sendTaskEmailAssigned':   'T',
                 'sendTaskEmailApproved':   'F',
                 'sendTaskEmailPrior':      'F',
+                'ownerValidate':           'O',
             }
         };
     }

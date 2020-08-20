@@ -43,7 +43,7 @@
                         <div>
                             <label>
                                 <input type="checkbox" ng-disabled="vm.isFieldDisabled()" ng-readonly="vm.isFieldReadOnly()"
-                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.allowAutoGenTraceCode"
+                                ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.defaultShortValueUsed(); vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.allowAutoGenTraceCode"
                                 ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_AUTO_GENERATION_OF_TRACE_CODES, 'Activate_AutoGen_Trace_Code', 'ce8b546f0c349d7ab4b91e828587ac5c2764e31ee930bb098f26562c2ed25657:3')" />
                             {{vm.vari[0].ACTIVATE_AUTO_GENERATION_OF_TRACE_CODES}}</label>
                         </div>
@@ -61,7 +61,7 @@
                         </div>
                         <div class="col-sm-6">
                             <label>
-                                <input type="radio" ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.traceCodeMethod" value="S"
+                                <input type="radio" ng-change="vm.defaultShortValueUsed(); vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.traceCodeMethod" value="S"
                                     ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.allowAutoGenTraceCode == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                     ng-focus="vm.helpModalListener(vm.vari[0].SHORT_VERSION, 'Trace_Code_Method_GB', 'ce8b546f0c349d7ab4b91e828587ac5c2764e31ee930bb098f26562c2ed25657:5')" />
                                 {{vm.vari[0].SHORT_VERSION }}</label>

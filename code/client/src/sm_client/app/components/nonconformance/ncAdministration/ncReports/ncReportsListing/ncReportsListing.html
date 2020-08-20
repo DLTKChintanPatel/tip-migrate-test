@@ -53,8 +53,11 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                                <input type="text" maxlength="50" class="form-control" ng-model="vm.record.ncPn" name="none" autocomplete="off"
+                                <input type="text" list="partNumberMRUList" maxlength="50" class="form-control" ng-model="vm.record.ncPn" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'd3c0f904494b29e8797fd70edd1dfcc8321f346898668dea24383becf2bcc084:4')" >
+                                <datalist id="partNumberMRUList">
+                                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                </datalist>
                                 <span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -255,8 +258,11 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-                                <input type="text" maxlength="50" class="form-control" ng-model="vm.record.workOrder" name="none" autocomplete="off"
+                                <input type="text" list="workOrderMRUList" maxlength="50" class="form-control" ng-model="vm.record.workOrder" name="none" autocomplete="off"
                                 ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'd3c0f904494b29e8797fd70edd1dfcc8321f346898668dea24383becf2bcc084:28')" >
+                                <datalist id="workOrderMRUList">
+                                    <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                                </datalist>
                                 <span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>

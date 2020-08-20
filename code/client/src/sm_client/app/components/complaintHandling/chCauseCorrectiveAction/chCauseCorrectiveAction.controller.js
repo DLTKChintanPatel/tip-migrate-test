@@ -1,4 +1,4 @@
-// LINT_TAG 4966BBE9DE491363B8DD7A483BAB06D7E632A718F30C1B6C86CE2A9A6CA0073C
+// LINT_TAG 4B96644F86905FCEF996996B6B185623FB1FC30AF06F87D8DEA382E191F8C12C
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -1022,6 +1022,7 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
         this.lookUpUIElementById[element].isLocked = readOnlyValue == 'T' ? true : false;
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById[element].isRequired = ( readOnlyValue != 'T' ) && ( validateValue == 'V' || ( validateValue != 'D' && forceRequired == 'T' ) ) ? true : false;
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessForChType;
     }
 
     enableDisableFields () {

@@ -40,7 +40,11 @@
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].PART_NUMBER}}</label>
-            <input id="partNumber" type="text" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="partNumber" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) &&  vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input id="partNumber" type="text" ng-model="vm.domain.headerData.partNumber" list="partNumberMRUList" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="partNumber" autocomplete="off">
+            <datalist id="partNumberMRUList" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
+                <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+            </datalist>
+            <span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) &&  vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3">
             <label>{{ vm.vari[0].PART_REVISION}}</label>
@@ -192,7 +196,10 @@
                             <label >{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off"/>
+                            <input type="text" list="partNumberMRUListCW" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off"/>
+                            <datalist id="partNumberMRUListCW">
+                                <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -277,7 +284,10 @@
                             <label >{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber"  capitalize="true" name="none" autocomplete="off"/>
+                            <input type="text" list="partNumberMRUListNH" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber"  capitalize="true" name="none" autocomplete="off"/>
+                            <datalist list="partNumberMRUListNH">
+                                <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

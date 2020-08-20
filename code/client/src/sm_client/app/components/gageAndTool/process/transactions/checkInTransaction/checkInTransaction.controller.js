@@ -1,4 +1,4 @@
-// LINT_TAG 65F1D1DA3D5466948317156DB048C3849FC8AA8BC3E9A6C2969C7EC0DF743C8C
+// LINT_TAG 43D1A9BABB233E0763AA6C962EBE7A30FE97118B700659771F178BF5AEBE3E79
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -165,12 +165,10 @@ class CheckInTransactionController extends ComponentController {
                 this.showWarningMessage(data.message);
             } else {
                 this.domain.currentUserData = data.loginIdList[0];
-                if (this.name != 'checkInTransaction' && this.name != 'ByEmployee') {
-                    this.domain.header = {
-                        ...this.domain.currentUserData
-                    };
-                    this.domain.requestingEmployee = angular.copy(this.domain.currentUserData);
-                }
+                this.domain.header = {
+                    ...this.domain.currentUserData
+                };
+                this.domain.requestingEmployee = angular.copy(this.domain.currentUserData);
             }
         });
     }
@@ -871,7 +869,8 @@ class CheckInTransactionController extends ComponentController {
                 });
             }
         } else {
-            this.domain.header.toolNum = dataList[0].toolNum;
+            this.domain.transactionTreeData = dataList ? dataList : [];
+            this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
         }
         angular.element('#assetNumberQuery').modal('hide');
     }

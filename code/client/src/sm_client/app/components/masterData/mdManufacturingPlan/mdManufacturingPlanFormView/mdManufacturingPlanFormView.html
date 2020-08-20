@@ -41,9 +41,12 @@
                     <div class="col-md-4 has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                         <span class="required">*</span>
-                        <input id="partNumber" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partNumber"
+                        <input id="partNumber" list="partNumberMRUList" type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partNumber"
                         ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" capitalize="true" maxlength="50" ng-blur="vm.loadPartNumberDetails()"
                         ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '596f6559147d11c228dea226190cfea73256925679de4a5bb51b123c49e452b3:0')" >
+                        <datalist id="partNumberMRUList" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
+                            <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        </datalist>
                         <span style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-click="vm.insertPartNumber()" ng-hide="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>

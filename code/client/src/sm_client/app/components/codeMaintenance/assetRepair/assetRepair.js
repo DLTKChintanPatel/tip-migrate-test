@@ -1,4 +1,4 @@
-// LINT_TAG A9B320802F94AA817EC1D87FCD9867F06A86A42911F059C3016261FA2E7CEE17
+// LINT_TAG 403A50EC041A34D7120C69B05B29E0B1D2B4119EFEAB6F501B98E9FC48996FD9
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,13 +11,15 @@ import assetRepairList from './assetRepairList/assetRepairList';
 import assetRepairFormView from './assetRepairFormView/assetRepairFormView';
 import assetRepairDomain from './assetRepair.domain';
 import 'angular-ui-sortable';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 let assetRepair = angular.module('app.assetrepair', [
     'ui.router',
     'ui.bootstrap',
     assetRepairQuery.name,
     assetRepairList.name,
-    assetRepairFormView.name
+    assetRepairFormView.name,
+    messageDialogBox.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -29,7 +29,7 @@
             <div class="col-md-8">
                 <div class="col-sm-6 has-feedback">
                     <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                    <input ng-change="vm.valueChanged()" class="form-control" type="date"
+                    <input ng-change="vm.valueChanged()" class="form-control" type="datetime-local"
                         id="calDueDatebyEmployee" ng-model="vm.currentSelectedRecord.calDueDate"
                         ng-disabled="true"
                         ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:0')" />
@@ -90,9 +90,10 @@
                         <label>{{vm.vari[0].PROJECT}}</label>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="project" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.project" ng-change="" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:4')" >
-                        <span ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                        <input type="text" id="project" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.project" 
+                            ng-disabled="vm.domain.gtSetup.editProject !== 'T'" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:4')" >
+                        <span ng-hide="vm.domain.gtSetup.editProject !== 'T'" ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
@@ -103,9 +104,10 @@
                         <span class="required" ng-if="vm.domain.gtSetup.contractValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="contract" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.contract" ng-change="" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:5')" >
-                        <span ng-click="vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                        <input type="text" id="contract" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.contract" 
+                            ng-disabled="vm.domain.gtSetup.editContract !== 'T'" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:5')" >
+                        <span ng-hide="vm.domain.gtSetup.editContract !== 'T'" ng-click="vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
@@ -118,8 +120,12 @@
                         <span class="required" ng-if="vm.domain.gtSetup.woValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="workOrder" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:6')" >
+                        <input type="text" id="workOrder" id="workOrderMRUList" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="" 
+                            ng-blur="vm.setProjectAndContractFromWorkOrder()" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:6')" >
+                        <datalist id="workOrderMRUList">
+                            <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                        </datalist>
                         <span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -131,7 +137,7 @@
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="date" id="dateTaken" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateTakenForUI" ng-change=""
+                        <input type="date" id="datetime-local" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateTakenForUI" ng-change=""
                         ng-disabled="vm.domain.gtSetup.allowModDtTaken == 'F'"
                         ng-focus="vm.helpModalListener(vm.vari[0].DATE_TAKEN, 'Date_Taken', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:7')" >
                     </div>
@@ -142,7 +148,7 @@
                         <span ng-show="vm.domain.gtSetup.allowNullDateOfReturn == 'F'" class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="date" id="dateOfExpectedReturnForUI" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateOfExpectedReturnForUI" ng-change=""
+                        <input type="datetime-local" id="dateOfExpectedReturnForUI" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateOfExpectedReturnForUI" ng-change=""
                         ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', '1300f7c665d23f951c2c9ff1cd228ed253b057652ba7576eed471bef86bd29d3:8')" >
                     </div>
                 </div>

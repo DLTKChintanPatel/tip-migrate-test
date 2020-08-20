@@ -35,8 +35,11 @@
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].PART_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.partNumber"
+                <input type="text" list="partNumberMRUList" class="form-control" ng-model="vm.domain.currentSelectedRecord.partNumber"
                     ng-disabled='true'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '4d02a8b7b2ca2d58576be5a6d49c2f1d732ca549fde1e1ab356699a4ac20275b:4')" />
+                    <datalist id="partNumberMRUList">
+                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    </datalist>   
             </div>
         </div>
 

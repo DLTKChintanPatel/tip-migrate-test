@@ -1,4 +1,4 @@
-// LINT_TAG FD7BE2DD70F21DAA26A7D3165E4624139256286641DE473D03378261BB743376
+// LINT_TAG F604125AC11257CE34359D8A5D796F17BA2D94C9E6D38BEA997F0DF908E4874F
 'use strict';
 
 class outByEmployee {
@@ -109,6 +109,10 @@ class outByEmployee {
         }
         ];
         return columns;
+    }
+
+    getWorkOrder(params) {
+        return this.dataService.getWorkOrder(params).then(result => result.data);
     }
 
     static factory(dataService) {

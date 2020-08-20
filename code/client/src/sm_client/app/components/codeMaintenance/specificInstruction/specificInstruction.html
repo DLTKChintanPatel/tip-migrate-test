@@ -64,9 +64,12 @@
                 </div>
                 <div class="equal-margin has-feedback" >
                     <label>{{ vm.vari[0].PART_NUMBER}}</label>
-                    <input type="text" ng-change="vm.domain.dataModified()" maxlength="50" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partNumber" class="form-control"
+                    <input type="text" id="partNumberInput" list="partNumberMRUList" ng-change="vm.domain.dataModified()" maxlength="50" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partNumber" class="form-control"
                     ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.isSpecficInstructionAddToPlan == true"
                     ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'e68948c549de065f06a2e980ffe301b26ec3723692db221e71350a35ebafebd0:2')" >
+                    <datalist id="partNumberMRUList" ng-disabled="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.isSpecficInstructionAddToPlan == true">
+                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    </datalist>
                     <span ng-click="vm.openPartNumber()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div ng-hide="vm.domain.hideField.routeCode" class="equal-margin has-feedback" >
@@ -136,10 +139,13 @@
                 </div>
                 <div class="equal-margin has-feedback">
                     <label>{{ vm.vari[0].WORK_ORDER}}</label>
-                    <input type="text" maxlength="50" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control"
+                    <input type="text" list="workOrderMRUList" maxlength="50" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control"
                     ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan == true"
                     ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'e68948c549de065f06a2e980ffe301b26ec3723692db221e71350a35ebafebd0:13')" >
-                    <span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <datalist id="workOrderMRUList" ng-disabled="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan == true">
+                        <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                    </datalist>
+                    <span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>>
                 </div>
                 <div ng-hide="vm.domain.hideField.planRevision" class="equal-margin has-feedback" >
                     <label>{{ vm.vari[0].PLAN_REVISION}}</label>

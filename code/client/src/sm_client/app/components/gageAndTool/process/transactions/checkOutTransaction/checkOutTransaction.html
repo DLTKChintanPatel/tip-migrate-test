@@ -64,13 +64,6 @@
 <div id="print-view-container">
     <div class="Header-drawable-wrapper">
         <ul class="nav nav-tabs" role="tablist">
-            <li role="presentation" ui-sref-active="active" ng-hide="!vm.userData.gtData || !vm.userData.gtData.gtAccessMap.GTfrmCheckOutCustomer233 || vm.userData.gtData.gtAccessMap.GTfrmCheckOutCustomer233.accessType != 'E'">
-                <a id="nav_tab_checkouttransaction_1" ng-attr-title="{{vm.vari[0].OUT_TO_CUSTOMER}}"
-                    class="inner_tab wrap-lablel" ui-sref="app.gtcheckouttransaction.outtocustomer"
-                    aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].OUT_TO_CUSTOMER}}
-                </a>
-            </li>
             <li role="presentation" ui-sref-active="active" ng-hide="!vm.userData.gtData || !vm.userData.gtData.gtAccessMap.GTfrmCheckOutEmp233 || vm.userData.gtData.gtAccessMap.GTfrmCheckOutEmp233.accessType != 'E'">
                 <a id="nav_tab_checkouttransaction_2" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE}}"
                     class="inner_tab wrap-lablel" ui-sref="app.gtcheckouttransaction.outbyemployee"
@@ -83,6 +76,13 @@
                     class="inner_tab wrap-lablel" ui-sref="app.gtcheckouttransaction.outtosupplier"
                     aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].OUT_TO_SUPPLIER}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active" ng-hide="!vm.userData.gtData || !vm.userData.gtData.gtAccessMap.GTfrmCheckOutCustomer233 || vm.userData.gtData.gtAccessMap.GTfrmCheckOutCustomer233.accessType != 'E'">
+                <a id="nav_tab_checkouttransaction_1" ng-attr-title="{{vm.vari[0].OUT_TO_CUSTOMER}}"
+                    class="inner_tab wrap-lablel" ui-sref="app.gtcheckouttransaction.outtocustomer"
+                    aria-controls="tab_disposition" role="tab">
+                    {{vm.vari[0].OUT_TO_CUSTOMER}}
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active" ng-hide="!vm.userData.gtData || !vm.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233 || vm.userData.gtData.gtAccessMap.GTfrmTransferOutEmp233.accessType != 'E'">

@@ -14,7 +14,10 @@
                     <label style="float:right" >{{ vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
-                    <input type="text" maxlength="50" ng-model="vm.domain.selectedListRow.partNumber" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly() || vm.domain.selectedListRow.snTransCurrPk > 0" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:1')">
+                    <input type="text" maxlength="50" list="partNumberMRUList" ng-model="vm.domain.selectedListRow.partNumber" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly() || vm.domain.selectedListRow.snTransCurrPk > 0" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:1')">
+                    <datalist id="partNumberMRUList" ng-disabled="vm.isTraceElementStatusViewOnly() || vm.domain.selectedListRow.snTransCurrPk > 0">
+                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    </datalist>
                     <!-- <span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
                 </div>
             </div>
@@ -23,7 +26,11 @@
                     <label style="float:right" > {{ vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6 has-feedback">
-                    <input type="text" maxlength="50" ng-model="vm.domain.selectedListRow.workOrder" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:2')"><span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" list="workOrderMRUList" maxlength="50" ng-model="vm.domain.selectedListRow.workOrder" class="form-control" ng-change="vm.dataModified()" ng-disabled="vm.isTraceElementStatusViewOnly()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'e46ef229082350b939e6f7e91c207c0a262b946db539c533e2cf27e1b4d6bb9e:2')">
+                    <datalist id="workOrderMRUList" ng-disabled="vm.isTraceElementStatusViewOnly()">
+                        <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                    </datalist>
+                    <span ng-click="!vm.isTraceElementStatusViewOnly() && vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">

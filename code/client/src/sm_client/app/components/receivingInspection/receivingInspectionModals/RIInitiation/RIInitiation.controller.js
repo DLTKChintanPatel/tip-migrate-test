@@ -240,8 +240,8 @@ class RIInitiationController extends ReceivingInspectionController {
         }
         self.assignUILayoutDataSources(self.criticalView);
 
-        let checkIfFirstReceiptPromise = self.checkIfFirstReceipt();
-        Promise.all([ checkIfFirstReceiptPromise ]).then(() => {
+        // let checkIfFirstReceiptPromise = self.checkIfFirstReceipt();
+        // Promise.all([ checkIfFirstReceiptPromise ]).then(() => {
             let params1 = {
                 "businessUnit": self.domain.currentSelectedRI.businessUnit ? self.domain.currentSelectedRI.businessUnit : self.userData.businessUnit,
                 "partNumber":   self.domain.currentSelectedRI.partNumber
@@ -289,7 +289,7 @@ class RIInitiationController extends ReceivingInspectionController {
                     self.modalHeader = self.vari[0][self.headerList[self.inspectionParams.iitype]];
                 }
             });
-        });
+        // });
         self.modalHeader = self.vari[0][self.headerList[self.inspectionParams.iitype]];
     }
 

@@ -63,7 +63,7 @@
                                                 ng-change="vm.dataModified()" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.gtType.activateCls == 'F'"
                                                 ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'Warn_User_local_GT', 'f14e94f264c32150d9b043e896dac8568a0d526351a7e29426f488d0f92c523e:3')" />
                                             <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
-                                                ng-hide="vm.domain.isScreenReadOnly"
+                                                ng-hide="vm.domain.screenIsViewOnly"
                                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                         </div>
                                     <!-- </div>

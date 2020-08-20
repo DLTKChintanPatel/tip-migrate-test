@@ -18,8 +18,11 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
                             <span class="required">*</span>
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" maxlength="50" id="partNumber" class="form-control input" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.partNumber"
-                                capitalize="true" name="partNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '07841e1bfb63bfcc6bd23d479708023eba4a3c86dc7d697022c7bfcd0dd791be:1')" >
+                                <input type="text" maxlength="50" id="partNumber" list="partNumberMRUList" class="form-control input" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.partNumber"
+                                capitalize="true" name="partNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '07841e1bfb63bfcc6bd23d479708023eba4a3c86dc7d697022c7bfcd0dd791be:1')">
+                                <datalist id="partNumberMRUList">
+                                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                </datalist>
                                 <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer; z-index: 20;" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>

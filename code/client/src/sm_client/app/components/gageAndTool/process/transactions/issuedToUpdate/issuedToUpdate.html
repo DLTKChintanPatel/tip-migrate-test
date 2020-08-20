@@ -102,10 +102,14 @@
                                 <div class="col-md-4">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                                     <span ng-show="vm.domain.gtSetup.woValidate == 'V'" class="required">*</span>
-                                    <input id="workOrderIssuedToUpdateId" type="text" class="form-control" capitalize="true"
+                                    <input id="workOrderIssuedToUpdateId" list="workOrderMRUList" type="text" class="form-control" capitalize="true"
                                            ng-model="vm.domain.queryData.workOrder" ng-disabled="vm.viewOnly" name="workOrderIssuedToUpdateId" autocomplete="off"
                                            ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'd84cb3d96ec5d37beae45028a2d23dcaeef7429ad97adbccaec8445f53691ee5:5')" >
-                                    <span ng-click="vm.openWorkOrderFindForm()" ng-if="!vm.viewOnly"
+                                           <datalist id="workOrderMRUList">
+                                            <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                                        </datalist>
+                                        <span
+                                    ng-click="vm.openWorkOrderFindForm()" ng-if="!vm.viewOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
