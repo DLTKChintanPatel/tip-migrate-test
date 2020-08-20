@@ -1,4 +1,4 @@
-// LINT_TAG F3D1210EE0DAC437FCAFBEFCC27B6333622DFA62B03FDBEDAB416CC113F06145
+// LINT_TAG 7D7D7A2DBBD815DAF809B36E8C87F3439D334FE5E5AA7D3663D3871DC57DEB8
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1314,7 +1314,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
             this.dataService.saveUpdateGtProcess( insert ).then( data =>{
                 data = data.data;
                 if ( data.message ) {
-                    this.domain.ipInspectMessage = data.message;
+                    this.warningMessage = data.message;
                     angular.element( "#gToolCriteriatWarn" ).modal( "show" );
                 } else {
                     this.domain.setToolCriteria(data.toolCriteria);
