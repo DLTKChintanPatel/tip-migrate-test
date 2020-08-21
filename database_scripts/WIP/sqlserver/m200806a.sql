@@ -22,7 +22,7 @@ DECLARE @AgentNameTable TABLE(AGENT_NAME NVARCHAR(25));
 DECLARE @AgentNameCursor CURSOR;
 DECLARE @AgentType NVARCHAR(25);
 -- add or remove agent
-INSERT INTO @AgentNameTable VALUES ('ASL'),( 'BOM'),( 'Commodity'),( 'Project'),( 'Customer'),( 'Department'),( 'ItemMaster'),( 'Operation'),( 'Personnel'),( 'POClause'),( 'POLine'),( 'Receiver'),( 'Routing'),( 'SNAssign'),( 'Vendor'),( 'WorkCenter'),('WorkOrder');
+INSERT INTO @AgentNameTable VALUES ('ASL'),( 'BOM'),( 'Commodity'),( 'Contract'),( 'Customer'),( 'Department'),( 'ItemMaster'),( 'Operation'),( 'Personnel'),( 'POClause'),( 'POLine'),( 'Receiver'),( 'Routing'),( 'SNAssign'),( 'Vendor'),( 'WorkCenter'),('WorkOrder');
 
 
 

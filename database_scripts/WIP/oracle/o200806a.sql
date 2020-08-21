@@ -26,7 +26,7 @@ DECLARE
     SELECT DISTINCT BUSINESS_UNIT FROM G_BUSINESS_UNIT;
 	
   type AgentNameArray IS VARRAY(17) of VARCHAR2(25 char);
-  ARRAY AgentNameArray := AgentNameArray('ASL', 'BOM', 'Commodity', 'Project', 'Customer', 'Department', 'ItemMaster', 'Operation', 'Personnel', 'POClause', 'POLine', 'Receiver', 'Routing', 'SNAssign', 'Vendor', 'WorkCenter','WorkOrder');
+  ARRAY AgentNameArray := AgentNameArray('ASL', 'BOM', 'Commodity', 'Contract', 'Customer', 'Department', 'ItemMaster', 'Operation', 'Personnel', 'POClause', 'POLine', 'Receiver', 'Routing', 'SNAssign', 'Vendor', 'WorkCenter','WorkOrder');
   
   
 BEGIN
