@@ -1,4 +1,4 @@
-// LINT_TAG 2D18C68B99403817B4D800E6FE4965DF782D25DDBEDFF515B67123DACE617DF7
+// LINT_TAG E38EAD9E266F573753F6E776BE315B81F9DFA1FA72A06503518C4419AE723CD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1181,7 +1181,7 @@ public class LookupService {
     public PersonnelTitleFindFormResponseDTO getPersonnelTitles(PersonnelTitleFindFormRequestDTO request) {
         PersonnelTitleFindFormResponseDTO personnelTitleFindFormResponseDTO = new PersonnelTitleFindFormResponseDTO();
         List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        personnelTitleFindFormResponseDTO.setPersonnelTitleList(accessControlDAO.getPersonnelTitles(request.getPersonnelTitle(), request.getPersonnelTitleDesc(), "", businessUnits));
+        personnelTitleFindFormResponseDTO.setPersonnelTitleList(accessControlDAO.getPersonnelTitles(request.getPersonnelTitle(), request.getPersonnelTitleDesc(), "A", businessUnits));
         return personnelTitleFindFormResponseDTO;
     }
 
