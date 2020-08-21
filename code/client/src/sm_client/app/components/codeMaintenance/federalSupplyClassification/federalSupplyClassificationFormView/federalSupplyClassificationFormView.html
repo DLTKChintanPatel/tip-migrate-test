@@ -15,7 +15,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="40" class="form-control" ng-model="vm.record.fedSupplyClassDesc" ng-change="vm.domain.recordIsEdited()" id="fedSupplyClassDesc"
-                    name="fedSupplyClassDesc" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '25f65b055c6beea9899648e61e52ead4a8ba1b7b5da03bc307e331b7fbddfdfc:1')" >
+                    name="fedSupplyClassDesc" ng-disabled="vm.domain.viewOnly || vm.record.status != 'A'" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '25f65b055c6beea9899648e61e52ead4a8ba1b7b5da03bc307e331b7fbddfdfc:1')" >
                 </div>
             </div>
         </div>
