@@ -1,4 +1,4 @@
-// LINT_TAG DAAD164C5C73F3E9E120FA3487476BB168946845730DFCB529E85431207C123D
+// LINT_TAG 1992ECF9339285A3CFD5EFD8CE97FA16EC98382018EF645C5A6A2547E3DBAC7E
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -808,6 +808,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         }
         this.updateButtons();
         this.dataChanged();
+        this.getAssetClasification();
     }
 
     handleTolearenceTypeSelection() {
