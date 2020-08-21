@@ -1,4 +1,4 @@
-// LINT_TAG 56B08254474A6A69536876E29EF39681434C97FA2FFE351AFE4AA4ACEFE7FEDC
+// LINT_TAG AD735D99A8D9D8316564FB944990F97776F3C7B1BFF36E7A853519FA7288400F
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -212,6 +212,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                     e.component.columnOption("dateClassTaken", "allowEditing", true);
                     e.component.columnOption("testScore", "allowEditing", true);
                     e.component.columnOption("dateTested", "allowEditing", true);
+                    this.allowEditingReasonForAbsence(e);
                 } else {
                     self.disableDeleteButton = true;
                     e.component.columnOption("personnelId", "allowEditing", false);
@@ -222,7 +223,10 @@ class TmSchedulingController extends TmClassSchedulingController {
                     e.component.columnOption("dateClassTaken", "allowEditing", false);
                     e.component.columnOption("testScore", "allowEditing", false);
                     e.component.columnOption("dateTested", "allowEditing", false);
+                    e.component.columnOption("reasonForAbsence", "allowEditing", false);
                 }
+            } else {
+                this.allowEditingReasonForAbsence(e);
             }
         };
 
@@ -262,6 +266,8 @@ class TmSchedulingController extends TmClassSchedulingController {
                         e.row.data.dateTested = args.value;
                     } else if (e.dataField == 'testResults') {
                         e.row.data.testResults = args.value;
+                    } else if (e.dataField == 'reasonForAbsence') {
+                        e.row.data.reasonForAbsence = args.value;
                     }
                     self.domain.recordEdited = true;
                     self.domain.saveDataDisable = false;
@@ -530,11 +536,10 @@ class TmSchedulingController extends TmClassSchedulingController {
                 "caption":   lang.ATTENDANCE
             },
             {
-                "allowEditing": false,
-                "alignment":    'center',
-                "dataField":    'reasonForAbsence',
-                "dataType":     'string',
-                "caption":      lang.REASON_FOR_ABSENCE
+                "alignment": 'center',
+                "dataField": 'reasonForAbsence',
+                "dataType":  'string',
+                "caption":   lang.REASON_FOR_ABSENCE
             },
             {
                 "alignment": 'center',
@@ -653,6 +658,12 @@ class TmSchedulingController extends TmClassSchedulingController {
 
     isClassScheduleEditAllowed() {
         return !this.isScreenReadOnly() && this.userData.menuAccessMap.TMtsScheduling671 && this.userData.menuAccessMap.TMtsScheduling671.accessType === 'E';
+    }
+
+    allowEditingReasonForAbsence (e) {
+        if (e.data && e.rowType == 'data' && e.column.dataField == 'reasonForAbsence') {
+            e.component.columnOption("reasonForAbsence", "allowEditing", this.domain.currentSelectedRecord.dateCompleted && e.data.attendance == 'A');
+        }
     }
 }
 
