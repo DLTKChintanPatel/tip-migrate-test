@@ -6,7 +6,7 @@
     <id name="chTypeToProdSubgroupPk" type="long">
       <column name="CH_TYPE_TO_PROD_SUBGROUP_PK" precision="10" scale="0"/>
       <generator class="native">
-          <param name="sequence">CH_TYPE_TO_PRODUCT_SUBGROUP_SEQ</param>
+          <param name="sequence">CH_TYPE_TO_PROD_SUBGROUP_SEQ</param>
       </generator>
     </id>
     <property name="chType" type="string">
