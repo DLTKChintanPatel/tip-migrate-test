@@ -1,4 +1,4 @@
-// LINT_TAG 26DAA3F1CAFA6B8C4E5EC0FF01F14D04BE033E8E9DE07B01ADC4CB63D14C075F
+// LINT_TAG C593B9C9282352AD29317667C3F316392487BC3AD207E1298BE3B11C4086D62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2737,9 +2737,15 @@ public class GageAndToolService {
             
             if(request.isIsCompleting()){
                 if(!request.isToolValidWarningAccepted()){
-                    String toolValidationResp = toolAndCritStatusValidateForCriteria(request.getGtsn(), request.getBusinessUnit(), gtType);
+                    List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+                    List<gtToolCriteriaDTO> critList = commonCodeMaintService.transformToolCriteriaResults(businessUnits, request.getGtsn(), false);
+                    String toolValidationResp = toolAndCritStatusValidateForCriteria(request.getGtsn(), request.getBusinessUnit(), gtType, critList);
+                    response = new GtProcCalibResultsResponseDTO();
+                    criteriaResultDescValidate(gtType, critList, response);
+                    if(isNullorEmpty(toolValidationResp) && response.isCritResultDescValidFailed()) {
+                        toolValidationResp = "CRIT_RESULT_VALID_FAILED";
+                    }
                     if (!("".equals(toolValidationResp))) {
-                        response =  new GtProcCalibResultsResponseDTO();
                         response.setMessage(toolValidationResp);
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                         return response;
@@ -2984,10 +2990,27 @@ public class GageAndToolService {
         return errorString;
     }
     
-    private String toolAndCritStatusValidateForCriteria(long gtsn, String businessUnit, GtType gtType) throws SQLException, Exception{
+    private void criteriaResultDescValidate(GtType gtType, List<gtToolCriteriaDTO> critListParam, GtProcCalibResultsResponseDTO response) throws Exception{
+        List<String>  failedCritCodes = new ArrayList<>();
+        if("PM".contains(gtType.getReqResultText()) ){
+            for(gtToolCriteriaDTO critRec: critListParam){
+                if(isNullorEmpty(critRec.getResultText())){
+                    failedCritCodes.add(critRec.getCritCode());
+                }
+            }
+            if(!failedCritCodes.isEmpty()){
+                response.setCritResultDescValidFailed(true);
+                response.setCritResultDescFailedCriteriaList(failedCritCodes);
+            }
+        }
+    }
+    private String toolAndCritStatusValidateForCriteria(long gtsn, String businessUnit, GtType gtType, List<gtToolCriteriaDTO> critListParam) throws SQLException, Exception{
         String errorMsg = "";
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-        List<gtToolCriteriaDTO> critList = commonCodeMaintService.transformToolCriteriaResults(businessUnits, gtsn, false);
+        List<gtToolCriteriaDTO> critList = critListParam;
+        if(critListParam == null) {
+            critList = commonCodeMaintService.transformToolCriteriaResults(businessUnits, gtsn, false);
+        }
         List<String>  failedCritCodes = new ArrayList<>();
         if("T".equals(gtType.getStatusRequired())){
             for(gtToolCriteriaDTO critRec: critList){

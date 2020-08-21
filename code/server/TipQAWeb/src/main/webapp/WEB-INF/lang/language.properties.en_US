@@ -10297,3 +10297,5 @@ DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_BY_EMPLOYEE = Asse
 DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_CHECKED_OUT_TO_SUPPLIER = Asset Number %1% is currently Checked Out to Supplier. Do you wish to continue?
 DO_YOU_WISH_TO_CONTINUE_ASSET_NUMBER_IS_CURRENTLY_TRANSFERRED_OUT = Asset Number %1% is currently Transferred Out. Do you wish to continue?
 DUPLICATE_FED_SUPPLY_CLASS_CODE=A duplicate Active or Inactive Federal Supply Classification record exists. Please re-enter
+GT_CRIT_RESULT_VALID_YES_NO = Warning: A result description for code %1% should be entered. Do you wish to continue?
+GT_CRIT_RESULT_VALID_PREVENT = Please enter a Result Description for Code %1% before continuing.
