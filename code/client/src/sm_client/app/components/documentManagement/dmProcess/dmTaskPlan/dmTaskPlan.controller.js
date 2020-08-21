@@ -1,4 +1,4 @@
-// LINT_TAG DD1AB28D73C7AA2875D19806A31CD55A6BD81F8EEFE5D39BBCB4958CE4BDAF8D
+// LINT_TAG 71E99B2C7CF773EA47A72D1E29694F8C6EDDBFF08BC6D3CE2C531D93EA0D435A
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -33,6 +33,7 @@ class DmTaskPlanController extends dmProcessController {
         // this.canAddFollowupComments = true;
         this.currentLetter = $stateParams.currentLetter;
         this.lineNumber = $stateParams.lineNumber;
+        this.dmRecordLocked = false;
 
         let self = this;
         if ( this.vari ) {
@@ -900,7 +901,10 @@ class DmTaskPlanController extends dmProcessController {
     }
 
     updateResultText () {
-        super.lockDm(this.domain.dmData.dmRecord.dmsn);
+        if (!this.dmRecordLocked) {
+            super.lockDm(this.domain.dmData.dmRecord.dmsn);
+            this.dmRecordLocked = true;
+        }
         $log.info( 'updateResultText ' );
         let row = this.getSelectedRow();
         if ( row != null ) {
@@ -1375,6 +1379,7 @@ class DmTaskPlanController extends dmProcessController {
                 $log.info("goingtostate=", super.getGoingToState());
                 if ( this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn ) {
                     this.unlockDocument();
+                    this.dmRecordLocked = false;
                 }
                 this.domain.lockedByOther = false;
                 doLogout = false;
@@ -1383,6 +1388,7 @@ class DmTaskPlanController extends dmProcessController {
             case "tip:logout":
                 super.cleanup();
                 this.unlockDocument(true);
+                this.dmRecordLocked = false;
                 doLogout = false;
                 break;
         }
