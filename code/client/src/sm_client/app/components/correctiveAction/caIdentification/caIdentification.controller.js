@@ -1,4 +1,4 @@
-// LINT_TAG 75CB2601927D512D134269B5D6F260E97D189ED653B42CC259196C17050CA811
+// LINT_TAG 944134590D1A56C245B1FE61F57D3B179D63D0752A378E9605405D8CC1438C9A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1832,7 +1832,7 @@ class CaIdentificationController extends CorrectiveActionController {
     applyMenuItemAccess() {
         this.domain.userHasEditAccess = false;
         if (this.isFromCaUIConfig == false) {
-            if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
+            if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsDiscrepancy336) || this.caRecord.caStatus != "NEW") {
                 if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
                     this.setIsStatusViewOnly(false);
                     this.domain.userHasEditAccess = true;
