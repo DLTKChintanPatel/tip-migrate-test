@@ -1,7 +1,8 @@
-// LINT_TAG CE0F976D0CDF6938098229D41D804A992914B93B42EA910ADD4F3FDE6986A0AC
+// LINT_TAG F984F606A59C7F1279CBF5B13229FC92A2AE33A0C2914C97023A0057D83DEC5F
 'use strict';
 
 import $log from 'hlog';
+import lodash from 'lodash';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from '../../../../grid/grid.controller';
@@ -232,6 +233,15 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                                     cellInfo.setValue(e.value);
                                     self.domain.relationDataEdited = true;
                                 },
+                                "onKeyDown": (e) => {
+                                    if (e.event.keyCode == 9) {
+                                        let childDmsn = lodash.get(e, 'event.target.value');
+                                        cellInfo.setValue(childDmsn);
+                                        if (childDmsn) {
+                                            self.getDmDocument(childDmsn, cellInfo);
+                                        }
+                                    }
+                                }
                             })
                             .appendTo(cellElement);
 
@@ -669,6 +679,23 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         } else {
             this.saveRelationChanges();
         }
+    }
+
+    getDmDocument(childDmsn, cellInfo) {
+        let params = {
+            "dmsn":         childDmsn,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getDmDocument(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data) {
+                    cellInfo.data.childTitile = data.docTitle;
+                } else {
+                    cellInfo.data.childTitile = null;
+                }
+                cellInfo.component.saveEditData();
+            });
     }
 }
 
