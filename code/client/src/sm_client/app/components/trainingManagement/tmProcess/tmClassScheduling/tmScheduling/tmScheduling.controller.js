@@ -1,4 +1,4 @@
-// LINT_TAG AD735D99A8D9D8316564FB944990F97776F3C7B1BFF36E7A853519FA7288400F
+// LINT_TAG F489B2031133AA18DB330CCD77F661EC4FC8D57C8D17972A6AC1CF4F5DC9724D
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -268,6 +268,10 @@ class TmSchedulingController extends TmClassSchedulingController {
                         e.row.data.testResults = args.value;
                     } else if (e.dataField == 'reasonForAbsence') {
                         e.row.data.reasonForAbsence = args.value;
+                    }
+                    if (self.domain.recordEdited == false) {
+                        self.selectedRelationKey = e.row.data;
+                        e.component.selectRows(self.selectedRelationKey, false);
                     }
                     self.domain.recordEdited = true;
                     self.domain.saveDataDisable = false;
