@@ -1,6 +1,7 @@
-// LINT_TAG 9D1723771C5357BCEB8FDCE0784F9DD5737C6C0FDD415C9AD69DE35D148427B7
+// LINT_TAG E31CD235D69ADE1C0F57671CDB07CF9C251C8EC4CCC8EC6D37ECB1CD1A317854
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -210,6 +211,15 @@ class DmAssociatedCustomersController extends dmEvaluationController {
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.domain.relationDataEdited = true;
+                                },
+                                "onKeyDown": (e) => {
+                                    if (e.event.keyCode == 9) {
+                                        let customerNumber = lodash.get(e, 'event.target.value');
+                                        options.setValue(customerNumber ? customerNumber.toUpperCase() : null);
+                                        if (customerNumber) {
+                                            self.getcustomer(customerNumber, options);
+                                        }
+                                    }
                                 }
                             });
                         if (!self.isScreenReadOnlyGrid && options.data.businessUnit == self.userData.businessUnit && !self.userData.restrictCustomer) {
@@ -516,6 +526,23 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             }
         ];
         return columns;
+    }
+
+    getcustomer(customerNumber, options) {
+        let params = {
+            "customerNumber": customerNumber,
+            "businessUnit":   this.userData.businessUnit
+        };
+        this.dataService.getCustomerData(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.customer) {
+                    options.data.customerName = data.customer.customerName;
+                } else {
+                    options.data.customerName = null;
+                }
+                options.component.saveEditData();
+            });
     }
 
     cleanup(eventType, event) {
