@@ -1,6 +1,7 @@
-// LINT_TAG 610B16DAED48DA04A3187C5AF55805BFF3B08CA057A501CC096CD8BC3C366ABC
+// LINT_TAG 6DD1078C523CB293719D6BCD5EACE5B7DC3431C83AEA0976BEBC5E5265D9B85E
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -168,6 +169,15 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.gridData[self.selectedRelationIndex].modified = true;
+                                },
+                                "onKeyDown": (e) => {
+                                    if (e.event.keyCode == 9) {
+                                        let partNumber = lodash.get(e, 'event.target.value');
+                                        options.setValue(partNumber ? partNumber.toUpperCase() : null);
+                                        if (partNumber) {
+                                            self.getPartNumber(partNumber, options);
+                                        }
+                                    }
                                 }
                             });
                         if (!self.isScreenReadOnlyGrid && options.data.businessUnit == self.userData.businessUnit) {
@@ -471,6 +481,23 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             },
         ];
         return columns;
+    }
+
+    getPartNumber(partNumber, options) {
+        let params = {
+            "partNumber":   partNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getItemMaster(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.itemMaster) {
+                    options.data.partDesc = data.itemMaster.partDesc;
+                } else {
+                    options.data.partDesc = null;
+                }
+                options.component.saveEditData();
+            });
     }
 
     cleanup(eventType, event) {
