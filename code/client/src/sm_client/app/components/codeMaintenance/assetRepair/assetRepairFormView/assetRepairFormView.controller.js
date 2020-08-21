@@ -1,4 +1,4 @@
-// LINT_TAG 5E830AEF40952E9A00F847C801B69CA69719BA8CF61844790004181168F33AFB
+// LINT_TAG 9CC3D0340B315DDC5326D56D310033CD7FF89098482AC4E63B5165CC4BA849AA
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -312,7 +312,7 @@ class assetRepairFormViewController extends AssetRepairController {
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 550;
+        editorConfig.height = 200;
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
