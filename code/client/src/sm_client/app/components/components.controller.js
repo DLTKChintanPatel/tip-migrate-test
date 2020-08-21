@@ -15,7 +15,7 @@ import { showHelpForm } from './common/modalHelpDoc/helpForm.controller';
 /** Contains the USER information */
 const USER = new WeakMap();
 const MYSCOPE = new WeakMap();
-var currentElementID = "";      //Used in helpModalListener() to hold the current listener. Used to check with a local var, so only one listen runs at once.
+var currentElement = "";      //Used in helpModalListener() to hold the current listener. Used to check with a local var, so only one will listen runs at once.
 class ComponentController {
     constructor(name, dataService, $state, $q, $scope, domain) {
         USER.set(this, dataService.getUser());
@@ -2162,22 +2162,29 @@ class ComponentController {
     //Create listeners for the modal help and calls the help. Only one will run at a time (the last thing the user gets into focus).
     helpModalListener(name, helpPage, element) {
         let scope = MYSCOPE.get(this);      //The current scope.
-
-        currentElementID = element;         //The checker for only the last thing in focus and only one modal.
-
-        var map = { "18": false, "112": false };    //The keys Alt and F1.
+        var map = { "18": false, "112": false };    //The keys Alt (18) and F1 (112).
 
         function helpEventListener(e) {
-            if (currentElementID == element) {      //If false then the user clicked on more then one thing.
+            if (currentElement == element) {      //If false then the user clicked on more then one thing.
                 if (e.keyCode in map) {
                     map[e.keyCode] = true;
 
                     if (map[18] && map[112]) {
-                        showHelpForm(this, name, helpPage, scope, element);
+                        map[18] = false;
+                        map[112] = false;
 
+                        var id = "";        //Holds the id of the html tag to regain focus after the modal closes, if one is present.
+
+                        try {
+                            if (e.target.id != null && e.target.id.trim() != "") {      //If an id exists. If not then no focus will be set.
+                                if (e.target.id != "helpmodal") {       //This makes sure the modal id does not try to gain focus.
+                                    id = e.target.id;
+                                }
+                            }
+                        } catch (ex) {}
+
+                        showHelpForm(this, name, helpPage, scope, id);
                         scope.$apply();
-
-                        map[e.keyCode] = false;
                     }
                 }
             } else {
@@ -2186,11 +2193,16 @@ class ComponentController {
         }
 
         function helpEventListenerKeyup(e) {    //Resets the keys to false when they are not currently pussed down.
-            map[e.keyCode] = false;
+            map[18] = false;
+            map[112] = false;
         }
 
-        document.addEventListener("keydown", helpEventListener);
-        document.addEventListener("keyup", helpEventListenerKeyup);
+        if (currentElement != element) {      //Used to check for multiple of the same listeners are trying to run. Like holding down keys to repeatedly run more of them.
+            currentElement = element;         //The checker for only the last thing in focus and only one modal.
+
+            document.addEventListener("keydown", helpEventListener);
+            document.addEventListener("keyup", helpEventListenerKeyup);
+        }
 
         if (scope) {
             scope.$on('$destroy', () => {       //Destroy any listeners when a new page is loaded.
