@@ -1,4 +1,4 @@
-// LINT_TAG 3F1DF3724602E62FD75E82992F6BAC09373F9FC6E257A88ADB0C81879C78485E
+// LINT_TAG 358B88F4DA7B9A19E6D4B5991C53C57ED3A37A54FFEF76FD461EC9A7A97E8377
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -784,7 +784,9 @@ class ncDispositionController extends NonconformanceController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "numMaxValue":             "99999999",
+                "numMinValue":             "0"
             },
             {
                 "id":                      "subtierSupplier",
