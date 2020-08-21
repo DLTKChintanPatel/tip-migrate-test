@@ -1,4 +1,4 @@
-// LINT_TAG 750996BE7B47BECED9411AEBC24595AD31E2F1258A236989043B4783C9C7CB29
+// LINT_TAG 533E62BF38A667E1F18A7516B326C6553D4A0FEF5466CABC91C8DBA482F431D3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -59,8 +59,10 @@ class CommonCalibrationController extends ComponentController {
         this.domain.modifiedCritRecord = null;
         this.domain.selectedListRow = record;
         this.domain.recordCreationInProcess = false;
-        this.domain.deleteDisable = false;
-        this.domain.createNewDisable = false;
+        if (this.domain.accessType == 'E') {
+            this.domain.deleteDisable = false;
+            this.domain.createNewDisable = false;
+        }
         //this.domain.createNewDisable = false;
         this.updateButtons();
         this.updateHeaderInfo( record );
