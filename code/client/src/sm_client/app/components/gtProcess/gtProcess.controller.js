@@ -1,4 +1,4 @@
-// LINT_TAG B86B2DCFE6986D509E0E9502C46900F063A6CCEED3DE91FFCF6E24C9FCED4C70
+// LINT_TAG 4960FA0BB89E937ED25F658AB48FC2C5A9FEA0600A162D9B2599A3D504268E7D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -195,7 +195,10 @@ class GtProcessController extends ComponentController {
                 //     this.reloadData(data.toolCriteria[0]);
                 // }
                 self.scope.$broadcast('GT_PROCESS_CHANGED');
-                //this.navigateToState('app.gtprocess.gtprocesstoolcriteria');
+                if (this.isInit) {
+                    this.isInit = false;
+                    this.navigateToState('app.gtprocess.gtprocesstoolcriteria', {}, true);
+                }
             }
         });
     }
