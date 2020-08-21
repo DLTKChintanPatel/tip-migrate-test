@@ -1,4 +1,4 @@
-// LINT_TAG 842A62FFE6585A44C3420328236D1A99025A920FD397181500BF19242ADD4822
+// LINT_TAG 3ADFC5E712B6C6CE02BC0E6608EEEE03118B9F6DA0F233DF97AE6AB6832024E9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -806,6 +806,37 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.loadDefectCodeBasedOnProc();
             } else if ( ncType.useDefToTypeRel == "T" ) {
                 this.loadDefectCodeBasedOnNcType();
+            } else if ( ncType.useFactoryToDef == "T") {
+                this.loadDefectCodeBasedOnFactoryCode();
+            }
+        }
+    }
+
+    loadDefectCodeBasedOnFactoryCode() {
+        let ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
+        if ( ncType ) {
+            if ( ncType.useFactoryToDef == "T" ) {
+                this.ncData.ncDefectCodes = [];
+                this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+                if (!this.isNullOrEmpty(this.ncRecord.ncFactoryCode)) {
+                    let req = {
+                        "businessUnit": this.userData.businessUnit,
+                        "factoryCode":  this.ncRecord.ncFactoryCode
+                    };
+                    this.dataService.getDefectCodeBasedOnFactoryForNc( req )
+                        .then( data =>{
+                            if ( data.data.message ) {
+                                this.warningMessage = data.data.message;
+                                angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+                            } else if (data.data.defectCodeList && data.data.defectCodeList.length > 0) {
+                                this.ncData.ncDefectCodes = data.data.defectCodeList;
+                                this.ncLineItem.ncDefectCodes = this.ncData.ncDefectCodes;
+                                if (this.ncLineItem && this.ncLineItem.ncDefectCodes) {
+                                    this.ncLineItem.ncDefectCodes.sort((a, b) => (a.defectCode > b.defectCode) ? 1 : -1);
+                                }
+                            }
+                        } );
+                }
             }
         }
     }
