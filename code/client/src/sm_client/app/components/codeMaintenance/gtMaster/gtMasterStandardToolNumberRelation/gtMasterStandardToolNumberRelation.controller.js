@@ -1,4 +1,4 @@
-// LINT_TAG 746C046FA3A525DF52EE8BCE1CF3B97F8987DA3F4F6968224178E9CF16A771E8
+// LINT_TAG 99FF737AAB39BDB9333DC0EE8B3AFCA19254740E2715927A8B9B10CB467DD2EC
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -771,9 +771,16 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
             this.multiSelectProgramFindForm = false;
             let key = datagrid.getKeyByRowIndex(index);
             if (key) {
+                let gtData = {
+                    "gtype":       this.userData.gtData.gtype,
+                    "stockRoom":   this.userData.gtData.stockRoom,
+                    "calStandard": "T",
+                    "readOnly":    true
+                };
+
                 datagrid.byKey(key).then(data => {
                     angular.element('#assetNumberQuery').modal('show');
-                    openAssetNumberFindForm(this, false);
+                    openAssetNumberFindForm(this, false, gtData, null);
                 });
             }
         }
@@ -782,7 +789,13 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
     openAssetNumberFindForm() {
         angular.element('#assetNumberQuery').modal('show');
         this.multiSelectProgramFindForm = true;
-        openAssetNumberFindForm(this, true);
+        let gtData = {
+            "gtype":       this.userData.gtData.gtype,
+            "stockRoom":   this.userData.gtData.stockRoom,
+            "calStandard": "T",
+            "readOnly":    true
+        };
+        openAssetNumberFindForm(this, true, gtData, null);
     }
 
     assetNumberFindFormGridClickOK(data) {
