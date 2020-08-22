@@ -281,7 +281,7 @@ class SpecificInstructionController extends ComponentController {
             state = "app.operationcode.operationcodequery";
         }
         this.$state.go( state,
-            { "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null) });
+            { "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null),"accessType": this.domain.accessType });
     }
 
     showWarningMessage(msg, decision) {
