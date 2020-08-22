@@ -1285,7 +1285,7 @@ class ncDispositionController extends NonconformanceController {
         $log.info( "isValidField" );
         if ( this.lookUpUIElementById[element].isRequired && this.isNullOrEmpty( value ) ) {
             this.lookUpUIElementById[element].drawRedBorder = true;
-            this.warningMessage = message + ": " + this.ncLineItem.ncLetter;
+            this.warningMessage = message + ": " + this.ncLineItem.ncLetter + this.ncLineItem.lineNumber;
             this.focusId = element;
             //angular.element( '#warningMessNcDisp' ).modal( 'show' );
             this.displayErrorMessage(this.warningMessage);

@@ -1433,7 +1433,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 deferred.reject( "nclines validation failed" );
                 return;
             }
-            if ( this.isRequired( "disposition", this.ncLineItem.disposition, this.vari[0].DISPOSITION_REQUIRED ) ) {
+            if ( this.isRequired( "disposition", this.ncLineItem.disposition, this.vari[0].PREDISPOSITION_REQUIRED ) ) {
                 this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;
