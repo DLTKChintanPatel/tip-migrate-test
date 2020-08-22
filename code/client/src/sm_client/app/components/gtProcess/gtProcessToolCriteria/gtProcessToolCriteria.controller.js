@@ -1,4 +1,4 @@
-// LINT_TAG 7D7D7A2DBBD815DAF809B36E8C87F3439D334FE5E5AA7D3663D3871DC57DEB8
+// LINT_TAG 1717273B860B75BF7BED8BEF4F632E2C0B780A186D609D9BF3D584288CCB40F7
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -636,7 +636,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
     loadInspectionData () {
         if (this.selectedCriteria) {
             this.zoom = 1;
-            this.resultRemarksAttachSettings.attachmentGrp = this.selectedCriteria.attachmentGrpTemplate;
+            this.resultRemarksAttachSettings.attachmentGrp = this.selectedCriteria.resultAttachmentGrp;
             this.instructionAttachSettings.attachmentGrp = this.selectedCriteria.instAttachmentGrp;
             if ( this.selectedCriteria.attachment != null ) {
                 this.inspectionImage = this.selectedCriteria.attachment;
