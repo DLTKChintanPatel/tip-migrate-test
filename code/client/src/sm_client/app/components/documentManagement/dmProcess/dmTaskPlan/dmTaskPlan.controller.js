@@ -1,4 +1,4 @@
-// LINT_TAG 71E99B2C7CF773EA47A72D1E29694F8C6EDDBFF08BC6D3CE2C531D93EA0D435A
+// LINT_TAG 2966E6CD975740BC97E0D61F6BB8B4B305BBC56F5B612479165BA0E577AD34DF
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -891,7 +891,10 @@ class DmTaskPlanController extends dmProcessController {
     }*/
 
     updateTaskPlanText () {
-        super.lockDm(this.domain.dmData.dmRecord.dmsn);
+        if (!this.dmRecordLocked) {
+            super.lockDm(this.domain.dmData.dmRecord.dmsn);
+            this.dmRecordLocked = true;
+        }
         $log.info( 'updateTaskPlanText ' );
         let row = this.getSelectedRow();
         if ( row != null ) {
