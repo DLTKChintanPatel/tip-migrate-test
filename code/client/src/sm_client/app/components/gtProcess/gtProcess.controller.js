@@ -1,4 +1,4 @@
-// LINT_TAG 4960FA0BB89E937ED25F658AB48FC2C5A9FEA0600A162D9B2599A3D504268E7D
+// LINT_TAG 5AEA9C689F9AA399396C8FD9780B52F4EEDA4B76328CA9E5D4FB82749F5FD256
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -85,6 +85,10 @@ class GtProcessController extends ComponentController {
                     angular.element('#gtWarn').modal('show');
                 } else {
                     this.domain.gtType = data.gtType;
+                    this.domain.criteriaTabName = this.domain.gtType && this.domain.gtType.calScreenDesc
+                        ?  (this.domain.gtType.calScreenDesc + " " + this.vari[0].CRITERIA) : this.vari[0].TOOL_CRITERIA;
+                    this.domain.resultTabName = this.domain.gtType && this.domain.gtType.calScreenDesc
+                        ?  (this.domain.gtType.calScreenDesc + " " + this.vari[0].RESULTS) : this.vari[0].CALIBRATION_RESULTS;
                 }
             });
         }

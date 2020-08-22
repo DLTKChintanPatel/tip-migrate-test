@@ -62,7 +62,7 @@
             <li id="ipToolCriteria" role="presentation" ui-sref-active="active" style="max-width:12em">
                 <a id="ipIdent" ng-attr-title="{{vm.vari[0].TOOL_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.gtprocess.gtprocesstoolcriteria"
                     aria-controls="tab_disposition" role="tab">
-                        {{vm.vari[0].TOOL_CRITERIA}}
+                        {{vm.domain.criteriaTabName}}
                     </a>
             </li>
             <!-- <li id="ipInspection" role="presentation" ui-sref-active="active" style="max-width:12em">
@@ -81,7 +81,7 @@
             <li id="gtCaliResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.processChoice == 'C'">
                 <a id="caliResults" ng-attr-title="{{vm.vari[0].CALIBRATION_RESULTS}}" class="inner_tab wrap-lablel" ui-sref="app.gtprocess.gtprocesscaliresults"
                     aria-controls="tab_disposition" role="tab">
-                    {{vm.vari[0].CALIBRATION_RESULTS}}
+                    {{vm.domain.resultTabName}}
                 </a>
             </li>
             <li id="gtPmResult" role="presentation" ui-sref-active="active" style="max-width:12em" ng-if="vm.domain.processChoice == 'P'">
