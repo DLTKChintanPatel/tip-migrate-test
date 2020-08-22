@@ -1,4 +1,4 @@
-// LINT_TAG 1717273B860B75BF7BED8BEF4F632E2C0B780A186D609D9BF3D584288CCB40F7
+// LINT_TAG 5BCD9361EAE26A41C01E454E3BDBD337603B62F2580EC9E977B16F933EB81027
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1317,7 +1317,21 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     this.warningMessage = data.message;
                     angular.element( "#gToolCriteriatWarn" ).modal( "show" );
                 } else {
-                    this.domain.setToolCriteria(data.toolCriteria);
+                    //remove duplicate blank criteria
+                    //As two blank criteria can only be differentiated by criteria desc and GT_NUM_RESULT table
+                    //in database does not have CRIT_DESC, therefore joining GT_CAL_RESULT with GT_NUM_RESULT can return duplicate records
+                    let toolCriteria = [];
+                    if (data.toolCriteria && data.toolCriteria.length  > 0) {
+                        data.toolCriteria.forEach(crit => {
+                            let alreadyEnteredCrit = toolCriteria.find(row => row.gtsn == crit.gtsn && row.critCode == crit.critCode
+                                && row.businessUnit == crit.businessUnit && row.rstatus == crit.rstatus
+                                && row.critType == crit.critType && row.critDesc == crit.critDesc);
+                            if (this.isNullOrEmpty(alreadyEnteredCrit)) {
+                                toolCriteria.push(crit);
+                            }
+                        });
+                    }
+                    this.domain.setToolCriteria(toolCriteria);
                     //this.domain.toolCriteria = data.toolCriteria;
                     this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
                     this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
