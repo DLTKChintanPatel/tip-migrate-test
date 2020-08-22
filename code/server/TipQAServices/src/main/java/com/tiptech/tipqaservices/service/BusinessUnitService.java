@@ -1,4 +1,4 @@
-// LINT_TAG D4E8DE3939C142318AF560584E3F1F337C135348D190BB108527D92576C1DE17
+// LINT_TAG 448395A2239483A5F622E515E7DE5BD107D497A8B2423AF26DCDE6D44D51C081
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -407,7 +407,8 @@ public class BusinessUnitService {
             GBusinessUnit buFromDbOld = businessUnitDao.getGBusinessUnit(reqBuObj.getBusinessUnit(), session);
             
             buFromDb = new GBusinessUnit();
-            BeanUtils.copyProperties(buFromDbOld, buFromDb);
+            String[] ignoreProperties = {"reportHeaderImage"};
+            BeanUtils.copyProperties(buFromDbOld, buFromDb, ignoreProperties);
             
             BeanUtils.copyProperties(reqBuObj, buFromDb, PropertyHelper.getNullPropertyNames(reqBuObj));
             if (reqBuObj.getReportImageFilename() == null ) {
@@ -430,6 +431,7 @@ public class BusinessUnitService {
             }
             buFromDbOld.setRStatus("I");
             businessUnitDao.updateBusinessUnit(session, buFromDb, request.getStrReportHeaderImage(), buFromDbOld);
+            buFromDbOld.setReportHeaderImage(null);
             
             /**
              * This is a one-time execution at the business unit. Once the parameter is
