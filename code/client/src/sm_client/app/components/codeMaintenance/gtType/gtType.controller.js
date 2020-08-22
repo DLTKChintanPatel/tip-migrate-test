@@ -1,4 +1,4 @@
-// LINT_TAG D9574A14857B854138FB0D9EDEF6A56415CBB734028C456949E7646B275F9E7
+// LINT_TAG DB337E9B93E5C12A13175D4AB694DEF744FE3EBFFD7AADB4D693BC46D6796614
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -46,7 +46,8 @@ class GTTypeController extends ComponentController {
     getToolFamilyList() {
         let self = this;
         let params = {
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit,
+            "status":       "A"
         };
         this.dataService.getToolFamilyList(params).then( result => {
             $log.info("getToolFamilyList result: ", result);
