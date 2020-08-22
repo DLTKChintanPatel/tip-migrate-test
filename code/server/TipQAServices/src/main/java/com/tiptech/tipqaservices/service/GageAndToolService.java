@@ -1,4 +1,4 @@
-// LINT_TAG C593B9C9282352AD29317667C3F316392487BC3AD207E1298BE3B11C4086D62
+// LINT_TAG 988B5A70131326A682A6886F8DBF54441FE5C1F6B7A80C0295939CC18D68F99B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3713,7 +3713,7 @@ public class GageAndToolService {
             calResult.setIsTextRevised( "F" );
             calResult.setCritCode(crit.getCritCode());
             calResult.setInsertedCriteriaSn(crit.getInstMtsn() != null ? crit.getInstMtsn() : 0L);
-            calResult.setResultAttachmentGrp(0L);
+            calResult.setResultAttachmentGrp(gtCalRecord.getAttachmentGrp());
             calResult.setInstAttachmentGrp(crit.getAttachmentGrp());
             calResult.setCritGroupOrder(0L);
             calResult.setCritDesc(!isNullorEmpty(crit.getCritDesc()) ? crit.getCritDesc() : null);
