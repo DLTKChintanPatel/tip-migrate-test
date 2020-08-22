@@ -1,4 +1,4 @@
-// LINT_TAG F9BD1F74636B31B827DA7F111807ED7CB5BEAA3C54569070CD68FCCB5A65833A
+// LINT_TAG EEA095E0ADEC79DBFBEA00AE99C596CE8C968D1EB10DAA4C37D4F0CDD46C143A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2521,7 +2521,7 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             sql.append(" and doc.dm_status = 'WR' \n");
         }
-        
+        sql.append("and d2.dm_status not in ('WR', 'REL') \n");
         sql.append("and (chd.BUSINESS_UNIT=:BU)\n"
                 + "and CHD.OWNED_BY_PARENT = 'T'"
                 + "and chd.child_use_group = \n"
