@@ -1,4 +1,4 @@
-// LINT_TAG DCA601881E5335C5BF59196A71ABF00FB8A7F06481CAE716FBCF656DF3D4F791
+// LINT_TAG E2788B34ADEE5970CBF43EBC9E2BD0B7EBFF6FE9D92988BDC7E0704037FB42CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4772,12 +4772,23 @@ public class CommonCodeMaintService {
 
     }
 
-    boolean isValidStdAssetNumber(String toolNum, String businessUnit) {
+    boolean isValidStdAssetNumber(GtStdUsedRequestDTO req, GtStdUsedResponeListDTO responseList) {
+        if(req.isIsDeleted()){
+            return true;
+        }
         FindFormAssetNumberRequestDTO request = new FindFormAssetNumberRequestDTO();
-        request.setBusinessUnit(businessUnit);
-        request.setToolNum(toolNum);
+        request.setBusinessUnit(req.getBusinessUnit());
+        request.setToolNum(req.getStdToolNum());
         List<GtMaster> response = gtMasterDAO.findAssetNumberList(request, "A", new ArrayList<>());
-        return response.size() > 0;
+        if(response.size() == 0){
+            responseList.setMessage("INVALID_ASSET_NUMBER");
+            return false;
+        }
+        if(!response.get(0).getGtype().equals(req.getGtype()) || !response.get(0).getStockRoom().equals(req.getStockRoom())){
+            responseList.setMessage("PLEASE_ENTER_A_VALID_STANDARD_ASSET_NUMBER_FROM_THE_CURRENTLY_SELECTED_STOCK_ROOM_ASSET_TYPE_COMBINATION");
+            return false;
+        }
+        return true;
     }
 
     public GtStdUsedResponeListDTO saveAndUpdareGtStdUsed(GtStdUsedRequestListDTO request) throws SQLException {
@@ -4788,6 +4799,8 @@ public class CommonCodeMaintService {
         String whoModified = userInfo.getLoginId();
         for (GtStdUsedRequestDTO req : request.getGtStdUsedRequestList()) {
             GtStdUsed gtStdUsed = null;
+            req.setStockRoom(gtMaster.getStockRoom());
+            req.setGtype(gtMaster.getGtype());
             gtMaster.setToolNumDesc(req.getToolNumDesc());
             gtMaster.setGtype(req.getGtype());
             gtMaster.setStockRoom(req.getStockRoom());
@@ -4817,25 +4830,26 @@ public class CommonCodeMaintService {
             gtMaster.setStatusCodeDate(req.getStatusCodeDate());
             gtMaster.setLastCalBy(req.getLastCalBy());
             gtMaster.setPartRevision(req.getPartRevision());
-            if(!isValidStdAssetNumber(req.getStdToolNum(), req.getBusinessUnit())) {
-                responseList.setMessage("INVALID_ASSET_NUMBER");
-            } else if (req.isIsNew()) {
-                gtStdUsed = new GtStdUsed(0, toolNum, req.getStdToolNum(), req.getAppliesToCalibration(), req.getAppliesToPm(), null, whoModified, null, req.getBusinessUnit());
-                gtStdUsedDAO.saveOrUpdate(gtStdUsed, req.isIsNew());
-                //    gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
-            } else if (req.isIsDeleted()) {
-                gtStdUsedDAO.deleteGtStdUsed(req.getBusinessUnit(), req.getToolNum(), req.getStdToolNum());
-            } else {
-                gtStdUsed = gtStdUsedDAO.getGtStdUsed(req.getBusinessUnit(), toolNum, req.getStdToolNum());
+
+            if(isValidStdAssetNumber(req, responseList)) {
+                if (req.isIsNew()) {
+                    gtStdUsed = new GtStdUsed(0, toolNum, req.getStdToolNum(), req.getAppliesToCalibration(), req.getAppliesToPm(), null, whoModified, null, req.getBusinessUnit());
+                    gtStdUsedDAO.saveOrUpdate(gtStdUsed, req.isIsNew());
+                    //    gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
+                } else if (req.isIsDeleted()) {
+                    gtStdUsedDAO.deleteGtStdUsed(req.getBusinessUnit(), req.getToolNum(), req.getStdToolNum());
+                } else {
+                    gtStdUsed = gtStdUsedDAO.getGtStdUsed(req.getBusinessUnit(), toolNum, req.getStdToolNum());
 //                gtStdUsed.setToolNum(toolNum);
-                gtStdUsed.setStdToolNum(req.getStdToolNum());
-                gtStdUsed.setAppliesToCalibration(req.getAppliesToCalibration());
-                gtStdUsed.setAppliesToPm(req.getAppliesToPm());
-                gtStdUsed.setBusinessUnit(req.getBusinessUnit());
-                gtStdUsed.setDateModified(dateUtils.getCurrentDBDate());
-                gtStdUsed.setWhoModified(whoModified);
-                gtStdUsedDAO.saveOrUpdate(gtStdUsed, req.isIsNew());
-                //  gtMasterDAO.saveOrUpdate(gtMaster, false);
+                    gtStdUsed.setStdToolNum(req.getStdToolNum());
+                    gtStdUsed.setAppliesToCalibration(req.getAppliesToCalibration());
+                    gtStdUsed.setAppliesToPm(req.getAppliesToPm());
+                    gtStdUsed.setBusinessUnit(req.getBusinessUnit());
+                    gtStdUsed.setDateModified(dateUtils.getCurrentDBDate());
+                    gtStdUsed.setWhoModified(whoModified);
+                    gtStdUsedDAO.saveOrUpdate(gtStdUsed, req.isIsNew());
+                    //  gtMasterDAO.saveOrUpdate(gtMaster, false);
+                }
             }
             GtStdUsedRequestDTO gtStdUsedRequestDTO = new GtStdUsedRequestDTO();
             gtStdUsedRequestDTO.setToolNum(toolNum);
