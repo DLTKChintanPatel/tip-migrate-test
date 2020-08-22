@@ -1,4 +1,4 @@
-// LINT_TAG B7FF9DE31C41CB75D9B173FBC45F534AF03BF68CC2CF70A071465A52BA6DEDF2
+// LINT_TAG 42DDF975357F63835FFFEAE57C74909215392AB70B20C2A5898B0342A60CCDEC
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -525,13 +525,16 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     saveKeywordRelation() {
-        if (this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword !== null && this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword !== '') {
-            this.keywordGridEdited = false;
-            this.keywordGridNew = false;
-        } else {
-            this.warningMessage = this.vari[0].ENTER_KEYWORD;
-            angular.element("#warningMess").modal("show");
-        }
+        let dataGrid = getGridInstance(this.keywordDmGridContainer);
+        dataGrid.saveEditData().then(() => {
+            if (this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword !== null && this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword !== '') {
+                this.keywordGridEdited = false;
+                this.keywordGridNew = false;
+            } else {
+                this.warningMessage = this.vari[0].ENTER_KEYWORD;
+                angular.element("#warningMess").modal("show");
+            }
+        });
     }
 
     cancelKeywordChanges() {
@@ -632,7 +635,13 @@ class DmParentDocumentController extends dmEvaluationController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : null);
+                                },
+                                "onKeyDown": (e) => {
+                                    if (e.event.keyCode == 9) {
+                                        let keyword = lodash.get(e, 'event.target.value');
+                                        options.setValue(keyword ? keyword.toUpperCase() : null);
+                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
