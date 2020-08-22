@@ -1,4 +1,4 @@
-// LINT_TAG 551E58814B78C91F7C34C5C697496E8FC0DBA24E105CD2C9257D2101BBA32FC9
+// LINT_TAG 57FB421B14BDAC1FEE8621E4A1B88740D42899F0428AB0C008794D59228FD36A
 package com.tiptech.tipqaservices.service;
 
 
@@ -222,18 +222,18 @@ public class ComplaintHandlingReportService {
             }
             if ("T".equals(rptTemplate.getShowIntroduction())) {
                 rptTemplate.setIntroductionText(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
-                        new MemoRequestDTO("CA", "A", isNull(rptTemplate.getIntroductionMtsn()) ? 0 : rptTemplate.getIntroductionMtsn(),
+                        new MemoRequestDTO("CH", "A", isNull(rptTemplate.getIntroductionMtsn()) ? 0 : rptTemplate.getIntroductionMtsn(),
                                 rptTemplate.getBusinessUnit()), rptTemplate.getBusinessUnit(), false).getMemoHtml()));
             }
             if ("T".equals(rptTemplate.getAddPageFooter())) {
                 rptTemplate.setPageFooterText(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
-                        new MemoRequestDTO("CA", "A",
+                        new MemoRequestDTO("CH", "A",
                                 isNull(rptTemplate.getPageFooterMtsn()) ? 0 : rptTemplate.getPageFooterMtsn(),
                                 rptTemplate.getBusinessUnit()), rptTemplate.getBusinessUnit(), false).getMemoHtml()));
             }
             if ("T".equals(rptTemplate.getShowClosing())) {
                 rptTemplate.setClosingText(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
-                        new MemoRequestDTO("CA", "A", isNull(rptTemplate.getClosingMtsn()) ? 0 : rptTemplate.getClosingMtsn(),
+                        new MemoRequestDTO("CH", "A", isNull(rptTemplate.getClosingMtsn()) ? 0 : rptTemplate.getClosingMtsn(),
                                 rptTemplate.getBusinessUnit()), rptTemplate.getBusinessUnit(), false).getMemoHtml()));
             }
 
@@ -1207,7 +1207,7 @@ public class ComplaintHandlingReportService {
                 ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
                 chCcaData.add(exp);
             }
-            chEvalDataSource = new JRBeanCollectionDataSource(chCcaData);
+            chCcaDataSource = new JRBeanCollectionDataSource(chCcaData);
         }
 
         //CH Approval Data
@@ -1310,7 +1310,7 @@ public class ComplaintHandlingReportService {
         parameters.put("chProcessReportPk", rptTemplate.getChProcessReportPk());
         parameters.put("closingText", rptTemplate.getClosingText());
         parameters.put("introduction", rptTemplate.getIntroductionText());
-        parameters.put("pageFooter", rptTemplate.getPageFooterText());
+        parameters.put("reportFooter", rptTemplate.getPageFooterText());
         parameters.put("pageHeader", rptTemplate.getPageHeaderText());
         parameters.put("reportStyle", rptTemplate.getReportStyle());
         parameters.put("reportTitle", rptTemplate.getReportTitle());
@@ -1353,7 +1353,7 @@ public class ComplaintHandlingReportService {
 
         parameters.put("chCcaDataSource", chCcaDataSource);
 
-        parameters.put("chApprovalsDataSource", chApprovalDataSource);
+        parameters.put("chApprovalDataSource", chApprovalDataSource);
         if (approvalData != null && approvalData.getSectContent1() != null) {
             parameters.put("chApprovalAttachments", approvalData.getSectContent1().getAttachmentNames());
             parameters.put("chApprovalText", approvalData.getSectContent1().getDescriptionText());
