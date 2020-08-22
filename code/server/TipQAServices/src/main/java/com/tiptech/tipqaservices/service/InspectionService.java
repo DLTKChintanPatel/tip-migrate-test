@@ -1,4 +1,4 @@
-// LINT_TAG 4503652D2A0B39864E9F7B24EDD242264C65786DB717FB9004258860878E12B8
+// LINT_TAG 6852EC40ECB71DC3466DA0D6C620B2394622B47652262ACF56E6873E7D8E3ACA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4938,7 +4938,7 @@ public class InspectionService {
     
     //Sample Size calculation
     public  BigDecimal getSampleSizeByCalulation(Session session, String planCode, String currentLevel, String inspectLevel, BigDecimal aql, String businessUnit, Long percentQty, String measurementType, BigDecimal lotQty) {
-        BigDecimal sampleSize = null;
+        BigDecimal sampleSize = BigDecimal.ZERO;
         String letter = null;
         //BigDecimal pq;
         GAqlSample gas;
@@ -4959,18 +4959,20 @@ public class InspectionService {
                 } else {
                     autoLevel = gAutoLevelDAO.getAutoLevel(currentLevel, businessUnit);
                 }
-                switch(autoLevel.getPlanCode()) {
-                    case "%":
-                        //pq = new BigDecimal(autoLevel.getPercentQty());
+                if (autoLevel != null) {
+                    switch(autoLevel.getPlanCode()) {
+                        case "%":
+                            //pq = new BigDecimal(autoLevel.getPercentQty());
 //                        sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
-                        sampleSize = new BigDecimal(((double) autoLevel.getPercentQty()/100) * (lotQty).longValue()); //DDD: changed to mach iframe calculation
-                        break;
-                    case "F":
-                        sampleSize = new BigDecimal(autoLevel.getPercentQty());
-                        break;
-                    default:
-                        sampleSize = BigDecimal.ZERO;
-                        break;
+                            sampleSize = new BigDecimal(((double) autoLevel.getPercentQty()/100) * (lotQty).longValue()); //DDD: changed to mach iframe calculation
+                            break;
+                        case "F":
+                            sampleSize = new BigDecimal(autoLevel.getPercentQty());
+                            break;
+                        default:
+                            sampleSize = BigDecimal.ZERO;
+                            break;
+                    }
                 }
                 break;
             case "Z14":
