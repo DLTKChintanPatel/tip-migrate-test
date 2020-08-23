@@ -3,6 +3,9 @@
         <div class="col-md-4 col-sm-4">
             <h4>{{ vm.vari[0].RECORD_TOOL_USAGE}}</h4>
         </div>
+        <div class="col-md-8 text-right">
+            <button class="btn btn-primary" ng-disabled="vm.domain.recordToolEdited == true" ng-click="vm.clear()">{{vm.vari[0].CLEAR}}</button>
+        </div>
     </div>  
     <div class="row margin-btn-rows">
         <div class="col-md-12 col-lg-12">
@@ -13,9 +16,8 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                             <span class="required" ng-show="true">*</span>
                             <input id="workOrder" type="text" min="0" class="form-control" list="workOrderMRUList"
-                                   ng-model="vm.domain.workOrder" name="workOrder" autocomplete="off"
-                                   ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '7e1bc08555c026f85cb00aa39ee8f60435b683a57d957358447fa78ebd152f32:0')"><span
-                                   ng-model="vm.domain.workOrder" capitalize="true" name="workOrder" ng-class="{'required-field': true}" autocomplete="off">
+                                   ng-model="vm.domain.workOrder" capitalize="true" name="workOrder" ng-class="{'required-field': true}" autocomplete="off"
+                                   ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '7e1bc08555c026f85cb00aa39ee8f60435b683a57d957358447fa78ebd152f32:0')" ng-blur="vm.validateWorkOrder()">
                             <span ng-click="vm.openWorkOrderFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(90% - 46px); line-height: 73px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
