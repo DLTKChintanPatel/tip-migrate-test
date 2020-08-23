@@ -1,4 +1,4 @@
-// LINT_TAG B6548FF744D3008EF6935BE259DB8B994F4E88AF011713A132184164AAFCC64E
+// LINT_TAG 330790861200E91BD5744CAD96D26BF8BDA85F132A57EA6C7844B8EBC50AC67C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisObj;
 import com.tiptech.tipqadatamodel.dto.GtAssetHistoryDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalStdUsedReport;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubSubReportDTO;
@@ -64,11 +65,11 @@ import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessReportToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByEmployeeDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtCalStdUsedReport;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTestStationReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCurrentlyInUseReportRequestDTO;
@@ -88,7 +89,6 @@ import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportToolsStatusDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRAnalysisReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRReportTableChartDTO;
 import com.tiptech.tipqaservices.dto.GtRRReportTableDTO;
@@ -589,15 +589,30 @@ public class GtReportService {
         return response;
     }
     
-    public ReportResponseDTO downloadTransactionOutPdf(GtTransactionOutCvsDTO request) throws JRException {
+    public ReportResponseDTO downloadTransactionOutPdf(GtTransactionOutCvsDTO request) throws Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "gtTransactionOut" + File.separator + "gtTransactionOut.jasper";
-        response = this.fillTransactionOutPdf(compiledReportFilePath, request);
+        List<ReportRequestToWriteDTO> fileListToZip = new ArrayList<>();
+        for(int i=0;i<request.getCvsList().size();i++) {
+            GtTransactionOutCvsDTO singleRequest = new GtTransactionOutCvsDTO();
+            copyProperties(request, singleRequest);
+            singleRequest.setCvsList(request.getCvsList().subList(i, i+1));
+            String fileName = request.getCvsList().get(i).getToolNum() + "_transactionOut.pdf";
+            ReportRequestToWriteDTO fileResponse = new ReportRequestToWriteDTO();
+            fileResponse.setReportResponse(this.fillTransactionOutPdf(compiledReportFilePath, singleRequest, fileName));
+            fileListToZip.add(fileResponse);
+        }
+        if(fileListToZip.size() == 1) {
+            response = fileListToZip.get(0).getReportResponse();
+            response.setFilename("transactionOut.pdf");
+        } else if (fileListToZip.size() > 1){
+            response = reportService.generateZipReport(fileListToZip, "TransactionOutReport", userInfo.getBusinessUnit(), false);
+        }
         return response;
     }
     
-    public ReportResponseDTO fillTransactionOutPdf(String compiledReportFilePath, GtTransactionOutCvsDTO request) throws JRException {
+    public ReportResponseDTO fillTransactionOutPdf(String compiledReportFilePath, GtTransactionOutCvsDTO request, String fileName) throws JRException {
         List<JasperPrint> printList = new ArrayList<>();
         for(GtTransactionOutCvsListDTO csv : request.getCvsList()) {
             Map parameters = new HashMap();
@@ -613,7 +628,10 @@ public class GtReportService {
             printList.add(jasperPrint);
         }
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(printList, response, "transactionOut.pdf");
+        if(isNullorEmpty(fileName)) {
+            fileName = "transactionOut.pdf";
+        }
+        reportService.exportToPdf(printList, response, fileName);
         
         return response;
     }
