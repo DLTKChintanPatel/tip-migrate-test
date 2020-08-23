@@ -1,4 +1,4 @@
-// LINT_TAG 735532FF0C27FD114E353BD80575A9BFB0C0D3622E1607C8271D7D6B5D9E8CBD
+// LINT_TAG D208FE2370FB294B279424946F1E06E48379B7C43DE6B99816A02AE689D25A5
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -9,7 +9,7 @@ import { openPoNumberFindForm } from '../../../common/poNumberFindForm/poNumberF
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class AssetRepairQueryController extends AssetRepairController {
-    constructor(assetRepairQueryService, dataService, $state, assetrepairdomain, $stateParams, $q, $scope, $location, $timeout, assetrepairservice) {
+    constructor(assetRepairQueryService, dataService, $state, assetrepairdomain, $stateParams, $q, $scope, $location, $timeout, assetrepairservice, messageDialogBoxService) {
         super(assetRepairQueryService, dataService, $state, assetrepairdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
@@ -18,6 +18,7 @@ class AssetRepairQueryController extends AssetRepairController {
         this.assetrepairQueryService = assetRepairQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.assetRepairService = assetrepairservice;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.domain = assetrepairdomain;
         this.record = [];
         $scope.$on( 'RECORD_CHANGED', function ( ) {
@@ -82,6 +83,38 @@ class AssetRepairQueryController extends AssetRepairController {
     assetNumberFindFormGridClickOK(rows, multi) {
         angular.element('#assetNumberQuery').modal('hide');
         this.record.toolNum = rows[0].toolNum;
+    }
+
+    validateAssetNumber() {
+        if (this.record.toolNum) {
+            let params = {
+                "toolNum":      this.record.toolNum,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getGTMasterRecord(params).then(result => result.data).then(data => {
+                if (data) {
+                    if (this.userData.gtData.stockRoomList.findIndex(item => item.gtype == data.gtype && item.stockRoom == data.stockRoom) == -1) {
+                        this.messageDialogBoxService.show(this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            setTimeout(() => {
+                                $('#repairAssetNumber').focus();
+                            }, 100);
+                        });
+                    } else if (this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T' && (data.gtype != this.userData.gtData.gtype || data.stockRoom != this.userData.gtData.stockRoom)) {
+                        this.messageDialogBoxService.show(this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            setTimeout(() => {
+                                $('#repairAssetNumber').focus();
+                            }, 100);
+                        });
+                    }
+                } else {
+                    this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        setTimeout(() => {
+                            $('#repairAssetNumber').focus();
+                        }, 100);
+                    });
+                }
+            });
+        }
     }
 
     queryData() {

@@ -1,5 +1,5 @@
 
-// LINT_TAG 13C129518005D52F99BDBD3926510BDABCCAD5A074C717DDFFBCBBCB058C128C
+// LINT_TAG FC56BE9BD8D645541632BEFF4E1BA210F6697A6D07EE17E735BA09343A0F8E67
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -85,9 +85,9 @@ class AssetNumberFindFormController {
     }
 
     initialize() {
-        this.clearObject.stockRoomList = this.clearObject.stockRoomList || this.userData.gtData.stockRoomList;
-        this.clearObject.gtype = this.clearObject.gtype;
-        this.clearObject.stockRoom = this.clearObject.stockRoom;
+        this.clearObject.stockRoomList = this.clearObject.stockRoomList || null;
+        this.clearObject.gtype = this.clearObject.gtype || null ;
+        this.clearObject.stockRoom = this.clearObject.stockRoom || null;
         $('#assetNumberQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#assetNumberQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#assetNumberQuery').on('show.bs.modal', function () {
@@ -149,14 +149,16 @@ class AssetNumberFindFormController {
     }
 
     findAssetNumberCodes() {
-        /*if (this.clearObject.stockRoomList.findIndex(item => item.gtype == this.findForm.gtype && item.stockRoom == this.findForm.stockRoom) == -1) {
-            this.messageDialogBoxService.show(this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                this.findForm.gtype = this.clearObject.gtype;
-                this.findForm.stockRoom = this.clearObject.stockRoom;
-                $('#findFormGtype').focus();
-            });
-            return;
-        }*/
+        if (this.clearObject.stockRoomList) {
+            if (this.clearObject.stockRoomList.findIndex(item => item.gtype == this.findForm.gtype && item.stockRoom == this.findForm.stockRoom) == -1) {
+                this.messageDialogBoxService.show(this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.findForm.gtype = this.clearObject.gtype;
+                    this.findForm.stockRoom = this.clearObject.stockRoom;
+                    $('#findFormGtype').focus();
+                });
+                return;
+            }
+        }
 
         this.assetNumberListGridData = [];
         this.findForm.isForTransfer = this.isForTransfer;

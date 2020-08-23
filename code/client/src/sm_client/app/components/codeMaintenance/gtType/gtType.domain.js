@@ -1,4 +1,4 @@
-// LINT_TAG 1E9C43A7EB5307245D7693C01C892B816B417D99463DC9FDF843F222BDDBDD74
+// LINT_TAG 49A759C09163F23CA7E5ABC7843CEF005FF0A632FDF54E81CCDE0BD868BC68E0
 'use strict';
 import $log from 'hlog';
 import Enums from '../../common/enums';
@@ -147,6 +147,10 @@ class gtTypeDomain {
             "custNcNumberValidate":       "O",
             "customerNumberValidate":     "O",
             "defLocValidate":             "O",
+            "locValidate":                "O",
+            "repairValidate":             "O",
+            "supValidate":                "O",
+            "issuedToValidate":           "O",
             "dfltApprGrpWca":             null,
             "dfltApprGrpWcaCc":           null,
             "dfltApprGrpWcl":             null,

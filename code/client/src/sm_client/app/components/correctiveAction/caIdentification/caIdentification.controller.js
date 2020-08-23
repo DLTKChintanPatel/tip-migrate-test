@@ -1,4 +1,4 @@
-// LINT_TAG 944134590D1A56C245B1FE61F57D3B179D63D0752A378E9605405D8CC1438C9A
+// LINT_TAG 8456DEE9B757C8E01E752343AE2F12565836213C2710788A8BE1210F74EA42A4
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1841,8 +1841,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
             } else {
                 this.setScreenViewOnly();
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
-                this.$state.go('error', { "data": this.warningMessage });
+                // this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
+                // this.$state.go('error', { "data": this.warningMessage });
             }
         } else {
             this.domain.userHasEditAccess = !this.caTypeDomain.isScreenReadOnly;

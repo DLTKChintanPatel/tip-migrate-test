@@ -1,4 +1,4 @@
-// LINT_TAG F489B2031133AA18DB330CCD77F661EC4FC8D57C8D17972A6AC1CF4F5DC9724D
+// LINT_TAG 7DC8C8FF82491BE0600B4807C99D061B27D2B5BCD74375C17A16F2D10C6E6BCE
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -666,7 +666,7 @@ class TmSchedulingController extends TmClassSchedulingController {
 
     allowEditingReasonForAbsence (e) {
         if (e.data && e.rowType == 'data' && e.column.dataField == 'reasonForAbsence') {
-            e.component.columnOption("reasonForAbsence", "allowEditing", this.domain.currentSelectedRecord.dateCompleted && e.data.attendance == 'A');
+            e.component.columnOption("reasonForAbsence", "allowEditing", e.data.attendance == 'A');
         }
     }
 }
