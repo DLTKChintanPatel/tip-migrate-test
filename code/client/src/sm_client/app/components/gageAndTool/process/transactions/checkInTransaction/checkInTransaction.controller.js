@@ -1,4 +1,4 @@
-// LINT_TAG 43D1A9BABB233E0763AA6C962EBE7A30FE97118B700659771F178BF5AEBE3E79
+// LINT_TAG B463FA3EA6B66872334C99CE2E8B2662D18A9CF103B3EDA5819C8CBA5FD366F1
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -46,10 +46,7 @@ class CheckInTransactionController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-        if (this.objectIsEmpty(this.domain.gtSetup) || this.domain.gtSetup.gtType) {
-            this.getGtType();
-        }
-
+        this.getGtType();
         let self = this;
 
         if (this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233 && this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233.accessType == 'E') {
@@ -187,10 +184,7 @@ class CheckInTransactionController extends ComponentController {
             if (this.domain.invalidPassword) {
                 this.promptForPassword();
             }
-        } else {
-            if (this.domain.gtSetup.employeeValidateTrans != 'T') {
-                return;
-            }
+        } else if (this.domain.gtSetup.employeeValidateTrans === 'T') {
             let params = {
                 "loginId":      this.domain.header.loginId,
                 "businessUnit": this.userData.businessUnit
