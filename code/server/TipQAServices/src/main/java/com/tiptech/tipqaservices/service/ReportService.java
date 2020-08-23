@@ -1,4 +1,4 @@
-// LINT_TAG 10FF413220C4D9A05A7957FA2C53E9D87E31CFB57894B1D5F1E6FA43BCDD39E5
+// LINT_TAG BD4D2843784086E3E6EF197A13CB3C0FD361A867765E17C73D760B00C70737E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -440,6 +440,9 @@ public class ReportService {
     }
    
     public ReportResponseDTO generateZipReport(List<ReportRequestToWriteDTO> reportToWriteList, String reportName, String businessUnit) throws  Throwable  {
+        return generateZipReport(reportToWriteList, reportName, businessUnit, true);
+    }
+    public ReportResponseDTO generateZipReport(List<ReportRequestToWriteDTO> reportToWriteList, String reportName, String businessUnit, boolean createSubFolder) throws  Throwable  {
         if (reportToWriteList.size() == 1 && isNull(reportToWriteList.get(0).getAttachmentList())) {
             return reportToWriteList.get(0).getReportResponse();
         }
@@ -459,14 +462,15 @@ public class ReportService {
                     List<AttachmentRequestDTO> attachmentList = report.getAttachmentList();
                     String insideFolderName = responsePdf.getFilename().replace(".pdf","");
                     File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
-                    if(insideFolder.mkdir()) {
-                        OutputStream pdfOutStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
+                    if(createSubFolder == false || insideFolder.mkdir()) {
+                        OutputStream pdfOutStream = new FileOutputStream(actualfolderPath +
+                                    (createSubFolder ? (File.separator + insideFolderName) : "")
                                     +File.separator + responsePdf.getFilename());
                         if(responsePdf.getAttachment() != null) {
                             pdfOutStream.write(responsePdf.getAttachment());
                         }
                         pdfOutStream.close();
-                        if (!isNull(attachmentList)) {
+                        if (createSubFolder && !isNull(attachmentList)) {
                             for (AttachmentRequestDTO attachmentGroup : attachmentList) {
                                 if(attachmentGroup.getAttachmentGrp() == 0) {
                                     continue;
