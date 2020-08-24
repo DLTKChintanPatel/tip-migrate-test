@@ -10303,3 +10303,5 @@ DISPOSITION_REQUIRED=Disposition Code required and found empty for letter
 WHEN_CHANGING_OPERATION_CODE_USING_THE_MODIFY_KEY_DATA_SCREEN_UPDATE_THE_OPERATION_CODE_FOR_THE_ENTIRE_TC_CHAIN = When changing Operation Code using the Modify Key Data screen, update the Operation Code for the entire Traceable Configuration Chain
 GT_MASTER_COPY_WIZARD = GT Master Copy Wizard
 EXCLUDE_THE_FOLLOWING_FIELDS_WHEN_GENERATING_NEW_TOOL_NUMBERS = Exclude the following fields when generating new Tool Number(s)
+PLEASE_ENTER_A_VALID_ASSET_TYPE=Please enter a valid Asset Type
+CANNOT_ACCESS_ASSET_TYPE=Cannot access Asset Type
