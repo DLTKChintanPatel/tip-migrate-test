@@ -1,4 +1,4 @@
-// LINT_TAG A27B67B812E762AE7F8BDBD06B54F730A8D81870179673BE7632DC21BE95CE87
+// LINT_TAG D3936C0134DE95AE4ADC904700EB27377806D06C52962B746923E0CF0722DFCB
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -1633,7 +1633,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "id":                      "poNumber",
                 "elementType":             "input",
                 "displayLabelID":          "PO_NUMBER",
-                "isVisible":               this.gtType.maintScreen == 5,
+                "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSourceName":          "domain.gtMaster",
@@ -1650,7 +1650,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "id":                      "lineNumber",
                 "elementType":             "input",
                 "displayLabelID":          "PO_LINE",
-                "isVisible":               this.gtType.maintScreen == 5,
+                "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSourceName":          "domain.gtMaster",
@@ -1667,7 +1667,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "id":                      "purchaseDate",
                 "elementType":             "date",
                 "displayLabelID":          "DATE_OF_PO",
-                "isVisible":               this.gtType.maintScreen == 5,
+                "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSourceName":          "domain.gtMaster",

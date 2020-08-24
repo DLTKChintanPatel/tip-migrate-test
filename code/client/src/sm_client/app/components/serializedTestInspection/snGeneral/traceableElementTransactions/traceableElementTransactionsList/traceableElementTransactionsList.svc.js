@@ -1,4 +1,4 @@
-// LINT_TAG DD4DB4523643A18C76485981F23AC0BBDAADCB044A8F1E5C94F376AE9C09841D
+// LINT_TAG 45CCE6A00BF6AA98E8EEF432866A67B0A734C053DF6F0945FE9B65D50D997C42
 'use strict';
 import $log from 'hlog';
 
@@ -335,6 +335,11 @@ class traceableElementTransactionsListService {
                 "alignment": 'center',
                 "dataField": 'failureGrouping',
                 "caption":   lang.FAILURE_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'groupNumber',
+                "caption":   lang.GROUP_NUMBER
             }
         ];
 
