@@ -1,4 +1,4 @@
-// LINT_TAG B673035E1F311B32D996B5E83736E8C6137C2EEAE778A27B32C5B9861EA2A5AA
+// LINT_TAG 96094A5CB775688D714EC4A2E901A6E8D4D0722263B2E1BA124B4EFB08B4A5B8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1867,11 +1867,11 @@ public class ReceivingInspectionService {
                     break;
                 case "M":
                     validationType = ValidationType.Lookup;
-                    resultPair = validationService.validatePartRev(session, riRecord.getPartNumber(), riRecord.getPartRevision(), buList, validationType);
+                    resultPair = validationService.validatePartRev(session, riRecord.getPartNumber(), req.getPartRevision(), buList, validationType);
                     break;
                 case "P":
                     validationType = ValidationType.Validation;
-                    resultPair = validationService.validatePartRev(session, riRecord.getPartNumber(), riRecord.getPartRevision(), buList, validationType);
+                    resultPair = validationService.validatePartRev(session, riRecord.getPartNumber(), req.getPartRevision(), buList, validationType);
                     break;
                 default:
                     validationType = ValidationType.Off;
