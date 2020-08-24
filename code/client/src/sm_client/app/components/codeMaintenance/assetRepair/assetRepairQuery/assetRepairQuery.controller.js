@@ -1,4 +1,4 @@
-// LINT_TAG D208FE2370FB294B279424946F1E06E48379B7C43DE6B99816A02AE689D25A5
+// LINT_TAG 980FBE1C79CE4FD87946D3A7C84DA9475F3D55B7BFA936FE01C1D783838F0115
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -20,6 +20,7 @@ class AssetRepairQueryController extends AssetRepairController {
         this.assetRepairService = assetrepairservice;
         this.messageDialogBoxService = messageDialogBoxService;
         this.domain = assetrepairdomain;
+        this.warningMessOkClickAction = null;
         this.record = [];
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
@@ -85,6 +86,14 @@ class AssetRepairQueryController extends AssetRepairController {
         this.record.toolNum = rows[0].toolNum;
     }
 
+    warningMessOkClick() {
+        let action = this.warningMessOkClickAction;
+        this.warningMessOkClickAction = null;
+        if (action) {
+            action();
+        }
+    }
+
     validateAssetNumber() {
         if (this.record.toolNum) {
             let params = {
@@ -94,24 +103,30 @@ class AssetRepairQueryController extends AssetRepairController {
             this.dataService.getGTMasterRecord(params).then(result => result.data).then(data => {
                 if (data) {
                     if (this.userData.gtData.stockRoomList.findIndex(item => item.gtype == data.gtype && item.stockRoom == data.stockRoom) == -1) {
-                        this.messageDialogBoxService.show(this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.warningMessage = this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION;
+                        this.warningMessOkClickAction = () => {
                             setTimeout(() => {
                                 $('#repairAssetNumber').focus();
                             }, 100);
-                        });
+                        };
+                        angular.element('#warningMesslistAssetRepairQuery').modal('show');
                     } else if (this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T' && (data.gtype != this.userData.gtData.gtype || data.stockRoom != this.userData.gtData.stockRoom)) {
-                        this.messageDialogBoxService.show(this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        this.warningMessage = this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION;
+                        this.warningMessOkClickAction = () => {
                             setTimeout(() => {
                                 $('#repairAssetNumber').focus();
                             }, 100);
-                        });
+                        };
+                        angular.element('#warningMesslistAssetRepairQuery').modal('show');
                     }
                 } else {
-                    this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER;
+                    this.warningMessOkClickAction = () => {
                         setTimeout(() => {
                             $('#repairAssetNumber').focus();
                         }, 100);
-                    });
+                    };
+                    angular.element('#warningMesslistAssetRepairQuery').modal('show');
                 }
             });
         }
