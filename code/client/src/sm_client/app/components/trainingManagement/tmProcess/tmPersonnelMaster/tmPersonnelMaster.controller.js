@@ -1,4 +1,4 @@
-// LINT_TAG B5C1E46438ED46E363D8EDFE047F14FA4A05C3A99D1BE71B962ED3FAFBDD7BD9
+// LINT_TAG F34770C39C2572AAC4E76D488C125C511250AD8677FFC3904912F041EF1DD933
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -27,9 +27,7 @@ class TmPersonnelMasterController extends ComponentController {
         this.commentSectionShow = true;
         this.tmPmModalHeaderLable = "";
         this.messageDialogBoxService = messageDialogBoxService;
-        if (!this.domain.tmSetup) {
-            this.getSetupParams();
-        }
+        this.getSetupParams();
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -100,6 +98,7 @@ class TmPersonnelMasterController extends ComponentController {
                         }
                         let oldIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         this.domain.currentSelectedRecord = data.tmPersonnelDTO;
+                        this.domain.currentRecord = angular.copy(this.domain.currentSelectedRecord);
                         if ( this.domain.newRecord == true ) {
                             this.domain.originalGridData.push( data.tmPersonnelDTO );
                             this.domain.currentGridResults.push( data.tmPersonnelDTO );

@@ -1,4 +1,4 @@
-// LINT_TAG F984F606A59C7F1279CBF5B13229FC92A2AE33A0C2914C97023A0057D83DEC5F
+// LINT_TAG 1984F6B9683F47755866E50AEB00B67920AE8CF44189566C92EDC138ABD7978
 'use strict';
 
 import $log from 'hlog';
@@ -234,12 +234,9 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                                     self.domain.relationDataEdited = true;
                                 },
                                 "onKeyDown": (e) => {
-                                    if (e.event.keyCode == 9) {
+                                    if (e.event.keyCode == 9 || e.event.keyCode == 13) {
                                         let childDmsn = lodash.get(e, 'event.target.value');
                                         cellInfo.setValue(childDmsn);
-                                        if (childDmsn) {
-                                            self.getDmDocument(childDmsn, cellInfo);
-                                        }
                                     }
                                 }
                             })
@@ -249,6 +246,20 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                     };
                 }
             });
+        };
+
+        gridConfig.onRowUpdating = (e) => {
+            $log.info('onRowUpdating', e);
+            let d = $.Deferred();
+            e.cancel = d.promise();
+            if ( ( e.oldData.childDmsn != e.newData.childDmsn ) && e.newData.childDmsn ) {
+                self.getDmDocument(e.newData.childDmsn).then(docTitle => {
+                    e.key.childTitile = docTitle;
+                    d.resolve();
+                });
+            } else {
+                d.resolve();
+            }
         };
 
         gridConfig.onEditorPreparing = (e) => {
@@ -674,27 +685,25 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
     }
 
     saveChildRelations() {
-        if (this.hasDuplicateChildRelation()) {
-            this.showWarningMessage("A_DUPLICATE_RECORD_EXISTS_IN_DATABASE");
-        } else {
-            this.saveRelationChanges();
-        }
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.saveEditData().then(() => {
+            if (this.hasDuplicateChildRelation()) {
+                this.showWarningMessage("A_DUPLICATE_RECORD_EXISTS_IN_DATABASE");
+            } else {
+                this.saveRelationChanges();
+            }
+        });
     }
 
-    getDmDocument(childDmsn, cellInfo) {
+    getDmDocument(childDmsn) {
         let params = {
             "dmsn":         childDmsn,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getDmDocument(params)
+        return this.dataService.getDmDocument(params)
             .then(result => result.data)
             .then(data => {
-                if (data) {
-                    cellInfo.data.childTitile = data.docTitle;
-                } else {
-                    cellInfo.data.childTitile = null;
-                }
-                cellInfo.component.saveEditData();
+                return data.docTitle;
             });
     }
 }

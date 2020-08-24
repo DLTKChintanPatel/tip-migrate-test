@@ -1,4 +1,4 @@
-// LINT_TAG 3ADFC5E712B6C6CE02BC0E6608EEEE03118B9F6DA0F233DF97AE6AB6832024E9
+// LINT_TAG A188A3E4E5D4250709202EDFF5F2B2C5181BFEEF345ED03BFFB19788C653AA12
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1257,8 +1257,8 @@ class ncDiscrepancyController extends NonconformanceController {
         ) {
             let msg = this.vari[0].THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED;
             return this.messageDialogBoxService
-                .show(msg, this.enums.MESSAGE_DIALOG_BOX.OKCANCEL)
-                .then(res => res == this.enums.MESSAGE_DIALOG_BOX.OK);
+                .show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(res => res == this.enums.MESSAGE_DIALOG_BOX.YES);
         }
         return Promise.resolve(false);
     }
@@ -1433,7 +1433,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 deferred.reject( "nclines validation failed" );
                 return;
             }
-            if ( this.isRequired( "disposition", this.ncLineItem.disposition, this.vari[0].DISPOSITION_REQUIRED ) ) {
+            if ( this.isRequired( "disposition", this.ncLineItem.disposition, this.vari[0].PREDISPOSITION_REQUIRED ) ) {
                 this.checkModifyNcline();
                 deferred.reject( "nclines validation failed" );
                 return;

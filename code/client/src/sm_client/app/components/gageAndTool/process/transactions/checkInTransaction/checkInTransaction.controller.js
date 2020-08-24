@@ -1,4 +1,4 @@
-// LINT_TAG 43D1A9BABB233E0763AA6C962EBE7A30FE97118B700659771F178BF5AEBE3E79
+// LINT_TAG 8A5247A9E04779955350F07C955B0E020D0C94D10440B9F40DFD821A5D7EBB61
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -46,10 +46,7 @@ class CheckInTransactionController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-        if (this.objectIsEmpty(this.domain.gtSetup) || this.domain.gtSetup.gtType) {
-            this.getGtType();
-        }
-
+        this.getGtType();
         let self = this;
 
         if (this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233 && this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233.accessType == 'E') {
@@ -97,6 +94,9 @@ class CheckInTransactionController extends ComponentController {
                     item.maintenanceDetailsNeeded = item.usesCount && item.usesCount > 0 && self.domain.gtSetup.calculateToolUsage != 'I';
                     item.maintenanceDetailsUpdated = false;
                     return item;
+                });
+                this.domain.transactionTreeData.forEach(row => {
+                    row.customerNumber = row.owningOrganization;
                 });
                 this.domain.originalTreeListData = this.domain.originalTreeListData.concat(this.domain.transactionTreeData);
                 let size = this.domain.originalTreeListData.length;
@@ -187,10 +187,7 @@ class CheckInTransactionController extends ComponentController {
             if (this.domain.invalidPassword) {
                 this.promptForPassword();
             }
-        } else {
-            if (this.domain.gtSetup.employeeValidateTrans != 'T') {
-                return;
-            }
+        } else if (this.domain.gtSetup.employeeValidateTrans === 'T') {
             let params = {
                 "loginId":      this.domain.header.loginId,
                 "businessUnit": this.userData.businessUnit

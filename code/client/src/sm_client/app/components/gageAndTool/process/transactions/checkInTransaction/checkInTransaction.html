@@ -7,7 +7,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-2 has-feedback"> 
             <label ng-attr-title="{{vm.vari[0].REQUESTING_EMPLOYEE}}">{{vm.vari[0].REQUESTING_EMPLOYEE}}</label>
-            <span ng-show="vm.gtSetup.employeeValidateTrans == 'T' || vm.gtSetup.employeeValidate == 'V'" class="required">*</span>
+            <span ng-show="vm.domain.gtSetup.employeeValidateTrans == 'T' || vm.domain.gtSetup.employeeValidate == 'V'" class="required">*</span>
             <input id="CheckInTransactionRequestEmployee" type="text" class="form-control" maxlength="8" ng-model="vm.domain.header.loginId"
                 ng-blur="vm.getRequestEmployee()" ng-change="vm.requestEmployeeChanged()" name="CheckInTransactionRequestEmployee" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee_Login_ID', '1ec020216dcac3c26c97130008bf47f2502a94c0982e9b380ca427264adb9498:0')">

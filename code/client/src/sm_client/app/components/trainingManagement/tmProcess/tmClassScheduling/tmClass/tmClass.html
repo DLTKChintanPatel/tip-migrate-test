@@ -69,7 +69,7 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRAINING_METHOD}}" >{{vm.vari[0].TRAINING_METHOD}}</label>
                             <select class="form-control" ng-class="{'required-field': vm.domain.tmSetup.trainingMethodValidate == 'V'}" ng-model="vm.record.trainingMethod" 
                                 ng-change="vm.valChanged()"  
-                                ng-options="x for x in vm.domain.trainingMethodList" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].TRAINING_METHOD, 'Training_Method', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:3')">
+                                ng-options="x for x in vm.domain.trainingMethodList" ng-disabled ="vm.isScreenReadOnly()  || vm.domain.tmSetup.trainingMethodValidate == 'D'" ng-focus="vm.helpModalListener(vm.vari[0].TRAINING_METHOD, 'Training_Method', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:3')">
                                 <option value=""></option>
                             </select>
                         </div>
@@ -90,7 +90,7 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ROOM_SETUP}}" >{{vm.vari[0].ROOM_SETUP}}</label>
                             <select class="form-control" ng-model="vm.record.roomSetup" 
                                 ng-change="vm.valChanged()"
-                                ng-options="x for x in vm.domain.roomSetupList" ng-class="{'required-field': vm.domain.tmSetup.roomSetupValidate == 'V'}" ng-disabled ="vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].ROOM_SETUP, 'Room_Setup', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:5')">
+                                ng-options="x for x in vm.domain.roomSetupList" ng-class="{'required-field': vm.domain.tmSetup.roomSetupValidate == 'V'}" ng-disabled ="vm.isScreenReadOnly() || vm.domain.tmSetup.roomSetupValidate == 'D'" ng-focus="vm.helpModalListener(vm.vari[0].ROOM_SETUP, 'Room_Setup', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:5')">
                                 <option value=""></option>
                             </select>
                         </div>
@@ -258,7 +258,7 @@
                                     ng-class="{'required-field': vm.domain.tmSetup.surveyFreqValidate == 'V'}"
                                     ng-change="vm.valChanged()"
                                     ng-options="x for x in vm.domain.followUpFrequencyList"
-                                    ng-disabled="vm.record.surveyReq != 'T' || vm.record.followupSurveyReq != 'T' || vm.isScreenReadOnly()" ng-focus="vm.helpModalListener(vm.vari[0].FOLLOWUP_FREQUENCY, 'Follow_Up_Frequency', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:24')">
+                                    ng-disabled="vm.record.surveyReq != 'T' || vm.record.followupSurveyReq != 'T' || vm.isScreenReadOnly() || vm.domain.tmSetup.surveyFreqValidate == 'D'" ng-focus="vm.helpModalListener(vm.vari[0].FOLLOWUP_FREQUENCY, 'Follow_Up_Frequency', 'ac480904191ed84cef84886c89fce5dbef2ab673755c9442c05fc198e3ad2a91:24')">
                                     <option value="" ></option>
                                 </select>
                             </div>

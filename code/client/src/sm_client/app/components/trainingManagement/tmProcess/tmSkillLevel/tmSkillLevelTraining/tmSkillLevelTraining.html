@@ -54,7 +54,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].TRAINING_TYPE}}" >{{vm.vari[0].TRAINING_TYPE}}</label>
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control" ng-class="{'required-field': vm.domain.tmSetup.trainingTypeValidate == 'V'}" ng-model="vm.domain.selectedListRow.trainingType" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRAINING_TYPE, 'Training_Type', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:5')"><span ng-click="!vm.isTmSkillLevelViewOnly() && vm.openTrainingTypeModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" ng-class="{'required-field': vm.domain.tmSetup.trainingTypeValidate == 'V'}" ng-model="vm.domain.selectedListRow.trainingType" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly() || vm.domain.tmSetup.trainingTypeValidate == 'D'" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRAINING_TYPE, 'Training_Type', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:5')"><span ng-click="!vm.isTmSkillLevelViewOnly() && vm.domain.tmSetup.trainingTypeValidate != 'D' && vm.openTrainingTypeModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -62,7 +62,7 @@
                     <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].SKILL_CLASSIFICATION}}" >{{vm.vari[0].SKILL_CLASSIFICATION}} </label>  
                 </div>
                 <div class="col-md-6 col-sm-6 has-feedback">
-                    <input type="text" class="form-control" ng-class="{'required-field': vm.domain.tmSetup.skillClassValidate == 'V'}" ng-model="vm.domain.selectedListRow.skillClass" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly()" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_CLASSIFICATION, 'Skill_Classification_Code', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:6')"><span ng-click="!vm.isTmSkillLevelViewOnly() && vm.openSkillClassModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" class="form-control" ng-class="{'required-field': vm.domain.tmSetup.skillClassValidate == 'V'}" ng-model="vm.domain.selectedListRow.skillClass" ng-change="vm.dataModified()" ng-disabled="vm.isTmSkillLevelViewOnly() || vm.domain.tmSetup.skillClassValidate == 'D'" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_CLASSIFICATION, 'Skill_Classification_Code', '478e8cbe603b896e886c2ea573e21279c7a185e5dea98af830c7e6b4acb96f0d:6')"><span ng-click="!vm.isTmSkillLevelViewOnly() &&  vm.domain.tmSetup.skillClassValidate != 'D' && vm.openSkillClassModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>

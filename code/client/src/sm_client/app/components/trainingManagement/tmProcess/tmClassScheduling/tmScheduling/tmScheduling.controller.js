@@ -1,4 +1,4 @@
-// LINT_TAG F489B2031133AA18DB330CCD77F661EC4FC8D57C8D17972A6AC1CF4F5DC9724D
+// LINT_TAG 1AE7DA4F7C853FAAAE215930BD9CA770A94159A64D4423FB88F27BA29E57CF04
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -182,26 +182,27 @@ class TmSchedulingController extends TmClassSchedulingController {
         // };
 
         gridConfig.onEditingStart = ( e ) => {
-            if ( e.parentType == 'dataRow' ) {
-                $log.info( 'onEditingStart', e );
-                var index = self.tmClassSchedulingListData.indexOf( e.data );
-                if (self.domain.recordEdited == false) {
-                    self.selectedRelationOriginalData = angular.copy(self.tmClassSchedulingListData.indexOf( self.selectedRelationKey ));
-                }
-                if (self.domain.recordEdited == true && index != self.tmClassSchedulingListData.indexOf( self.selectedRelationKey )) {
-                    e.cancel = true;
-                }
+            $log.info( 'onEditingStart', e );
+            let index = self.tmClassSchedulingListData.indexOf( e.data );
+            if (self.domain.recordEdited == false) {
+                self.selectedRelationOriginalData = angular.copy(self.tmClassSchedulingListData.indexOf( self.selectedRelationKey ));
+            }
+            if (self.domain.recordEdited == true && index != self.tmClassSchedulingListData.indexOf( self.selectedRelationKey )) {
+                e.cancel = true;
             }
         };
 
         gridConfig.onCellClick = ( e ) => {
-            if ( e.parentType == 'dataRow' ) {
-                if (self.domain.recordEdited == false) {
+            if ( e.rowType == 'data' ) {
+                let index = self.tmClassSchedulingListData.indexOf( e.data );
+                if (self.domain.recordEdited == true && index != self.tmClassSchedulingListData.indexOf( self.selectedRelationKey )) {
+                    e.cancel = true;
+                } else {
                     if (e.data) {
                         self.selectedRelationKey = e.data;
+                        e.component.selectRows(e.data, false);
                     }
                 }
-                e.component.selectRows(self.selectedRelationKey, false);
                 if (self.gridcanedit == true) {
                     self.disableDeleteButton = false;
                     e.component.columnOption("personnelId", "allowEditing", true);
@@ -619,14 +620,16 @@ class TmSchedulingController extends TmClassSchedulingController {
     }
 
     openPersonnelIdFindFormModal(index) {
-        this.findFormLoaded.tippersonnelidfindform = true;
-        this.timeout(() => {
-            let datagrid = getGridInstance(this.tmClassSchedulingListGridContainer);
-            this.gridDataKey = datagrid.getKeyByRowIndex(index);
+        if (this.domain.recordEdited == false || index === this.tmClassSchedulingListData.indexOf( this.selectedRelationKey )) {
+            this.findFormLoaded.tippersonnelidfindform = true;
+            this.timeout(() => {
+                let datagrid = getGridInstance(this.tmClassSchedulingListGridContainer);
+                this.gridDataKey = datagrid.getKeyByRowIndex(index);
 
-            angular.element("#personnelIdQuery").modal("show");
-            openPersonnelIdFindForm(this, false);
-        }, 0);
+                angular.element("#personnelIdQuery").modal("show");
+                openPersonnelIdFindForm(this, false);
+            }, 0);
+        }
     }
 
     personnelIdFindFormGridClickOK(selectedRow) {
@@ -666,7 +669,7 @@ class TmSchedulingController extends TmClassSchedulingController {
 
     allowEditingReasonForAbsence (e) {
         if (e.data && e.rowType == 'data' && e.column.dataField == 'reasonForAbsence') {
-            e.component.columnOption("reasonForAbsence", "allowEditing", this.domain.currentSelectedRecord.dateCompleted && e.data.attendance == 'A');
+            e.component.columnOption("reasonForAbsence", "allowEditing", e.data.attendance == 'A');
         }
     }
 }

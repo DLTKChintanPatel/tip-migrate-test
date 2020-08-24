@@ -1,4 +1,4 @@
-// LINT_TAG 20D955A310BCED21C9E9EE21110F2FFCBC569B7C73618A55C05B21F3B7DDD01E
+// LINT_TAG ED17F64649C35EA98C0DAD477BBFC844480FB75E7F98DDE174B9DD725075E17
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -40,6 +40,7 @@ class RecordToolUsageController extends ComponentController {
         this.gridGenericName = this.enums.RECORD_TOOL_USAGE_GRID_GENERIC_NAME;
         this.domain.workOrderMRUValues = this.dataService.getMRUList('workOrderMRU');
         this.findFormLoaded = {};
+        this.watchGtData();
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
@@ -210,6 +211,9 @@ class RecordToolUsageController extends ComponentController {
     openWorkOrderFindForm() {
         angular.element('#WorkOrderFind').modal('show');
         openWorkOrderFindForm(this);
+        if (this.domain.workOrder != this.domain.oldWorkOrder) {
+            this.domain.workOrderChanged();
+        }
     }
 
     selectWorkOrderFind(data) {
@@ -375,6 +379,43 @@ class RecordToolUsageController extends ComponentController {
         if (rowData && rowData.length > 0) {
             this.domain.operationCode = rowData[0].operationCode;
         }
+    }
+
+    validateWorkOrder() {
+        if (this.domain.workOrder && this.domain.workOrder != this.domain.oldWorkOrder) {
+            let params = {
+                "workOrder":    this.domain.workOrder,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getWorkOrder(params).then(data => {
+                if (data.data.message) {
+                    let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    let shouldUpdateWorkOrder = false;
+                    this.domain.workOrderChanged(shouldUpdateWorkOrder);
+                } else {
+                    this.domain.workOrderChanged();
+                }
+            });
+        } else if (!this.domain.workOrder || this.domain.workOrder != this.domain.oldWorkOrder) {
+            this.domain.workOrderChanged();
+        }
+    }
+
+    watchGtData() {
+        this.scope.$watch(() => {
+            return this.userData.gtData.gtype + '#' + this.userData.gtData.stockRoom;
+        }, (newValue, oldValue) => {
+            if (newValue != oldValue) {
+                this.clear();
+            }
+        });
+    }
+
+    clear() {
+        this.domain.clear();
+        this.gridData = [];
+        this.selectedRecordTool = {};
     }
 }
 

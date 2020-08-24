@@ -5,10 +5,10 @@
                 <button type="button" class="btn btn-primary" ng-click="vm.initSubmitDocument()" ng-hide="vm.internalUser || vm.restrictCustomer" ng-disabled="vm.dmPwadmin.allowDocumentCreation == 'F'" ng-attr-title="{{ vm.vari[0].SUBMIT_DOC }}">
                     <div class="fixed-length" style="width: 150px;">{{vm.vari[0].SUBMIT_DOC}}</div>
                 </button>
-                <button class="btn btn-default" ng-hide="!vm.internalUser || vm.restrictCustomer" ng-disabled="vm.isSmCommodityViewOnly" ng-click="vm.openDmDocumentFindForm()">
+                <button class="btn btn-default" ng-hide="!vm.internalUser || vm.restrictCustomer" ng-disabled="vm.isSmAssocViewOnly" ng-click="vm.openDmDocumentFindForm()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-hide="!vm.internalUser || vm.restrictCustomer" ng-disabled="vm.isSmCommodityViewOnly || vm.disableDeleteButton()" ng-click="vm.clickDelete()">
+                <button class="btn btn-default" ng-hide="!vm.internalUser || vm.restrictCustomer" ng-disabled="vm.isSmAssocViewOnly || vm.disableDeleteButton()" ng-click="vm.clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
             </div>

@@ -1,4 +1,4 @@
-// LINT_TAG A20449B3DA30A19D3D791A2AA0B49B7DD11CA0C2DF0586D0511A14509C3F7C85
+// LINT_TAG 9870B41542BE042F5D6D19BA3FE83A073BFC7080AF223053E3B3F344AB828C56
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -2241,7 +2241,7 @@ class dmProcessController extends ComponentController {
     }
 
     reassignModalOkDisabled() {
-        return this.isNullOrEmpty(this.reassign.loginId) ||  this.errorShow ||  this.errorShowForEmail;
+        return this.objectIsEmpty(this.reassign) || this.isNullOrEmpty(this.reassign.loginId) ||  this.errorShow ||  this.errorShowForEmail;
     }
 }
 

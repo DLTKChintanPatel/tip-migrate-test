@@ -3,7 +3,7 @@
         <div class="row col-md-4">
             <label>{{vm.vari[0].PROJECT_ACCESS}}</label>
             <select class="form-control col-md-2" id="allow-deny"
-                ng-disabled="vm.domain.isScreenReadOnly || !vm.loginIdProjectAccessGridData.length"
+                ng-disabled="vm.domain.isScreenReadOnly"
                 ng-change="vm.projectAccessChanged()"
                 ng-model="vm.domain.currentBusinessUnitDetail.projectAccess"
                 ng-focus="vm.helpModalListener(vm.vari[0].PROJECT_ACCESS, 'Project_Access_Privilege', '70d9d475d005f1a0fd664bede3a8fed7566d659baa92df69b3327d811f6488b2:0')">

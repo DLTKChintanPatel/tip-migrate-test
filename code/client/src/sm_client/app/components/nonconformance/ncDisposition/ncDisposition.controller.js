@@ -1285,7 +1285,7 @@ class ncDispositionController extends NonconformanceController {
         $log.info( "isValidField" );
         if ( this.lookUpUIElementById[element].isRequired && this.isNullOrEmpty( value ) ) {
             this.lookUpUIElementById[element].drawRedBorder = true;
-            this.warningMessage = message + ": " + this.ncLineItem.ncLetter;
+            this.warningMessage = message + ": " + this.ncLineItem.ncLetter + this.ncLineItem.lineNumber;
             this.focusId = element;
             //angular.element( '#warningMessNcDisp' ).modal( 'show' );
             this.displayErrorMessage(this.warningMessage);
@@ -1563,7 +1563,7 @@ class ncDispositionController extends NonconformanceController {
             }
             let overWriteTaskPlan = false;
             promise1 = new Promise((resolve, reject) => {
-                if (this.checkForTaskPlan && this.ncLineItem.nclineDPk) {
+                if (this.checkForTaskPlan && this.ncLineItem.nclineDPk && this.ncLineItem.detailTaskPlanReq == 'T') {
                     let warningMessage = this.vari[0].CLEAR_OVERWRITE_TASK_PLANS;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {

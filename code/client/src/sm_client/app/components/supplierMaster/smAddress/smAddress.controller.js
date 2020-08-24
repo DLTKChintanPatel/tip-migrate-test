@@ -960,7 +960,11 @@ class SmAddressController extends SupplierMasterController {
         if ((!this.activateBySiteCode) && (this.smRecord.siteCode == this.userData.businessUnitObj.defaultSiteCode)) {
             this.setScreenViewOnly();
         } else {
-            this.enableFields();
+            if (this.isSmAddressViewOnly) {
+                this.setScreenViewOnly();
+            } else {
+                this.enableFields();
+            }
         }
     }
 

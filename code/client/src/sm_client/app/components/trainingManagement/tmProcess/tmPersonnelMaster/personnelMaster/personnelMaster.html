@@ -91,8 +91,8 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PERSONNEL_TYPE}}" >{{vm.vari[0].PERSONNEL_TYPE}}</label>
-                        <input type="text" class="form-control" ng-class="{'required-field': vm.domain.tmSetup.personnelTypeValidate == 'V'}" maxlength="20"  ng-model="vm.domain.currentRecord.personnelType" ng-disabled="vm.isScreenReadOnly()" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_TYPE, 'Personnel_Type', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:11')">
-                        <span ng-click="!vm.isScreenReadOnly() && vm.openPersonnelTypeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" ng-class="{'required-field': vm.domain.tmSetup.personnelTypeValidate == 'V'}" maxlength="20"  ng-model="vm.domain.currentRecord.personnelType" ng-disabled="vm.isScreenReadOnly() || vm.domain.tmSetup.personnelTypeValidate == 'D'" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_TYPE, 'Personnel_Type', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:11')">
+                        <span ng-click="!vm.isScreenReadOnly() && vm.domain.tmSetup.personnelTypeValidate != 'D' && vm.openPersonnelTypeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -100,8 +100,8 @@
                 <div class="col-md-4 col-sm-12">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PERSONNEL_CLASS}}" >{{vm.vari[0].PERSONNEL_CLASS}}</label>
-                        <input type="text" class="form-control" ng-class="{'required-field': vm.domain.tmSetup.personnelClassValidate == 'V'}" maxlength="20"  ng-model="vm.domain.currentRecord.personnelClass" ng-disabled="vm.isScreenReadOnly()" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_CLASS, 'Personnel_Class', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:12')">
-                        <span ng-click="!vm.isScreenReadOnly() && vm.openPersonnelClassFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" ng-class="{'required-field': vm.domain.tmSetup.personnelClassValidate == 'V'}" maxlength="20"  ng-model="vm.domain.currentRecord.personnelClass" ng-disabled="vm.isScreenReadOnly() || vm.domain.tmSetup.personnelClassValidate == 'D'" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_CLASS, 'Personnel_Class', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:12')">
+                        <span ng-click="!vm.isScreenReadOnly() && vm.domain.tmSetup.personnelClassValidate != 'D' && vm.openPersonnelClassFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -117,9 +117,9 @@
                 <div class="col-md-5 col-sm-12">
                     <div class="equal-margin has-feedback">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                        <input type="text" ng-class="{'required-field': vm.domain.tmSetup.workCenterValidate == 'V'}" class="form-control" maxlength="30" ng-model="vm.domain.currentRecord.workCenter" ng-disabled="vm.isScreenReadOnly()" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
+                        <input type="text" ng-class="{'required-field': vm.domain.tmSetup.workCenterValidate == 'V'}" class="form-control" maxlength="30" ng-model="vm.domain.currentRecord.workCenter" ng-disabled="vm.isScreenReadOnly() || vm.domain.tmSetup.workCenterValidate == 'D'" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
                         ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', 'ea7db8f773c6b0db4b11e0400353a15a32e6fba35c6f70344f2d8203971d3ad8:14')" >
-                        <span ng-click="!vm.isScreenReadOnly() && vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span ng-click="!vm.isScreenReadOnly() && vm.domain.tmSetup.workCenterValidate != 'D' && vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 30px);top:20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>

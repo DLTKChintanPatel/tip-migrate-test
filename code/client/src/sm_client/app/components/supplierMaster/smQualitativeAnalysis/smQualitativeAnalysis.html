@@ -48,7 +48,7 @@
             </div>
             <div class=" col-sm-6 col-md-6 col-xs-6">
                 <label>{{ vm.vari[0].COMMENTS }}</label>
-            <textarea id="commentArea" class="form-control" rows="4" ng-model="vm.selectedRow.commentText" ng-change="vm.memoChanged()" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:4')" ></textarea>
+            <textarea id="commentArea" class="form-control" rows="4" ng-model="vm.selectedRow.commentText" ng-disabled="vm.isSmQualitativeViewOnly" ng-change="vm.memoChanged()" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '84d3767acf785ba280eda63891ca7400f93052005a760de04df61618a8afe5fb:4')" ></textarea>
             <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" ng-disabled="vm.isSmQualitativeViewOnly"></attachmentbar>
             </div>
         </div>
