@@ -1,4 +1,4 @@
-// LINT_TAG 5BCD9361EAE26A41C01E454E3BDBD337603B62F2580EC9E977B16F933EB81027
+// LINT_TAG F92D8702EF96C265053238F98643BA63D53F09B7F77E339149708CF7B4584318
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1093,7 +1093,6 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 this.validationData.whoApprovedOverride =  whoApproved;
             }
         }
-        this.attachmentBarSetup();
     }
 
     getGtCritToolData() {
