@@ -5,11 +5,11 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].VALIDATION_CODES}}">{{vm.vari[0].VALIDATION_CODES}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-5 col-sm-12 col-xs-12 ">
-                        <label ng-attr-title="{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}" ng-focus="vm.helpModalListener(vm.vari[0].O_TO_TURN_VALIDATIONS_OFF, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:0')" >{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label>
-                        <label ng-attr-title="{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}" ng-focus="vm.helpModalListener(vm.vari[0].L_TO_TURN_LOOKUPS_ON, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:1')" >{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
-                        <label ng-attr-title="{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}" ng-focus="vm.helpModalListener(vm.vari[0].V_TO_TURN_VALIDATIONS_ON, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:2')" >{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
-                        <label ng-attr-title="{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}" ng-focus="vm.helpModalListener(vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:3')" >{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label>
-                        <label ng-attr-title="{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}" ng-focus="vm.helpModalListener(vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:4')" >{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}</label>
+                        <label ng-attr-title="{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}" ng-focus="vm.helpModalListener(vm.vari[0].O_TO_TURN_VALIDATIONS_OFF, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:0')" >{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label>
+                        <label ng-attr-title="{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}" ng-focus="vm.helpModalListener(vm.vari[0].L_TO_TURN_LOOKUPS_ON, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:1')" >{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
+                        <label ng-attr-title="{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}" ng-focus="vm.helpModalListener(vm.vari[0].V_TO_TURN_VALIDATIONS_ON, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:2')" >{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
+                        <label ng-attr-title="{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}" ng-focus="vm.helpModalListener(vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:3')" >{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label>
+                        <label ng-attr-title="{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}" ng-focus="vm.helpModalListener(vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:4')" >{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}</label>
                     </div>
                     <div class="col-md-7 col-sm-12 col-xs-12">
                        <div class="row margin-btn-rows">
@@ -17,7 +17,7 @@
                                 <label >{{ vm.vari[0].PART_NUMBER }}</label>
                             </div>
                             <div class="col-md-4">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.pnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:5')">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.pnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:5')">
                                     <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
@@ -27,7 +27,7 @@
                                 <label >{{ vm.vari[0].WORK_ORDER }}</label>
                             </div>
                             <div class="col-md-4">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.woValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:6')">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.woValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:6')">
                                     <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
@@ -37,7 +37,7 @@
                                 <label >{{ vm.vari[0].DEFECT_CODE }}</label>
                             </div>
                             <div class="col-md-4">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.defectValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_CODE, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:7')">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.defectValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:7')">
                                     <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
@@ -47,7 +47,7 @@
                                 <label >{{ vm.vari[0].OPERATOR }}</label>
                             </div>
                             <div class="col-md-4">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.employeeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].OPERATOR, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:8')">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.employeeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].OPERATOR, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:8')">
                                     <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
@@ -57,7 +57,7 @@
                                 <label >{{ vm.vari[0].OPERATION_CODE }}</label>
                             </div>
                             <div class="col-md-4">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.operationValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:9')">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.operationValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:9')">
                                     <option ng-repeat="select in ['O','L','V']" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
@@ -67,7 +67,7 @@
                                 <label >{{ vm.vari[0].WORK_CENTER }}</label>
                             </div>
                             <div class="col-md-4">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.workCenterValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:10')">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.workCenterValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:10')">
                                     <option ng-repeat="select in ['O','L','V','N','D']" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
@@ -77,7 +77,7 @@
                                 <label >{{ vm.vari[0].PHANTOM_NEXT_ASSEMBLY }}</label>
                             </div>
                             <div class="col-md-4">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.validatePhantomNextAssembly" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].PHANTOM_NEXT_ASSEMBLY, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:11')">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.validatePhantomNextAssembly" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].PHANTOM_NEXT_ASSEMBLY, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:11')">
                                     <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
@@ -87,12 +87,12 @@
                                 <label >{{ vm.vari[0].CONTRACT }}</label>
                             </div>
                             <div class="col-md-4">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.contractValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:12')">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.contractValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:12')">
                                     <option ng-repeat="select in ['O','L','V','N','D']" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
                             <div class="col-md-2">
-                               <label >{{vm.vari[0].LOCK}}</label> <input type="checkbox" ng-model="vm.domain.selectedListRow.lockContractFld" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].LOCK, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:13')">
+                               <label >{{vm.vari[0].LOCK}}</label> <input type="checkbox" ng-model="vm.domain.selectedListRow.lockContractFld" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].LOCK, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:13')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -100,12 +100,12 @@
                                 <label >{{ vm.vari[0].PROJECT }}</label>
                             </div>
                             <div class="col-md-4">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.projectValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:14')">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.projectValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:14')">
                                     <option ng-repeat="select in ['O','L','V','N','D']" value="{{select}}">{{select}}</option>
                                 </select>
                             </div>
                             <div class="col-md-2">
-                                <label >{{vm.vari[0].LOCK}}</label><input type="checkbox" ng-model="vm.domain.selectedListRow.lockProjectFld" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].LOCK, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:15')">
+                                <label >{{vm.vari[0].LOCK}}</label><input type="checkbox" ng-model="vm.domain.selectedListRow.lockProjectFld" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].LOCK, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:15')">
                             </div>
                         </div>
                     </div>
@@ -119,7 +119,7 @@
                                     <label >{{ vm.vari[0].HEAT_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.componentHeatValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:16')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.componentHeatValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:16')">
                                         <option ng-repeat="select in ['O','D']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -127,7 +127,7 @@
                                     <label >{{ vm.vari[0].PART_NUMBER }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.componentValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:17')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.componentValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:17')">
                                         <option ng-repeat="select in ['O','L','V','N','D']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -137,7 +137,7 @@
                                     <label >{{ vm.vari[0].TRACE_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.componentTraceValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].TRACE_CODE, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:18')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.componentTraceValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].TRACE_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:18')">
                                         <option ng-repeat="select in ['O','D']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -145,7 +145,7 @@
                                     <label >{{ vm.vari[0].SERIAL_NUMBER }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.componentSnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:19')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.componentSnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:19')">
                                         <option ng-repeat="select in ['O','D']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -155,7 +155,7 @@
                                     <label >{{ vm.vari[0].DATE_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.componentDateValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:20')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.componentDateValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:20')">
                                         <option ng-repeat="select in ['O','D']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -163,7 +163,7 @@
                                     <label >{{ vm.vari[0].SUPPLIER }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.supplierValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:21')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.supplierValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:21')">
                                         <option ng-repeat="select in ['O','L','V','N','D']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -173,7 +173,7 @@
                                     <label >{{ vm.vari[0].LOT_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.componentLotValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:22')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.componentLotValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:22')">
                                         <option ng-repeat="select in ['O','D']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -181,7 +181,7 @@
                                     <label >{{ vm.vari[0].REFERENCE_DESIGNATOR }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.componentRefDesigValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].REFERENCE_DESIGNATOR, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:23')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.componentRefDesigValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].REFERENCE_DESIGNATOR, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:23')">
                                         <option ng-repeat="select in ['O','D']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -198,7 +198,7 @@
                                     <label >{{ vm.vari[0].HEAT_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.heatCodeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:24')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.heatCodeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:24')">
                                         <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -206,7 +206,7 @@
                                     <label >{{ vm.vari[0].RECEIVER_NUMBER }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.receiverValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:25')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.receiverValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:25')">
                                         <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -216,7 +216,7 @@
                                     <label >{{ vm.vari[0].TRACE_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.traceCodeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].TRACE_CODE, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:26')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.traceCodeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].TRACE_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:26')">
                                         <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -224,7 +224,7 @@
                                     <label >{{ vm.vari[0].DATE_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.dateCodeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:27')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.dateCodeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:27')">
                                         <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -234,7 +234,7 @@
                                     <label >{{ vm.vari[0].WORK_ORDER }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.lowerWorkOrderValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:28')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.lowerWorkOrderValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:28')">
                                         <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -242,7 +242,7 @@
                                     <label >{{ vm.vari[0].LOT_CODE }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.lotCodeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:29')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.lotCodeValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:29')">
                                         <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -252,7 +252,7 @@
                                     <label >{{ vm.vari[0].SHELF_LIFE_WIP_EXPIRATION }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.shelfLifeWipExpireValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SHELF_LIFE_WIP_EXPIRATION, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:30')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.shelfLifeWipExpireValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SHELF_LIFE_WIP_EXPIRATION, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:30')">
                                         <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -260,7 +260,7 @@
                                     <label >{{ vm.vari[0].SHELF_LIFE_EXPIRATION }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.shelfLifeExpireValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SHELF_LIFE_EXPIRATION, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:31')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.shelfLifeExpireValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SHELF_LIFE_EXPIRATION, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:31')">
                                         <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -270,7 +270,7 @@
                                     <label >{{ vm.vari[0].INVENTORY_ITEM_NUMBER }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.inventoryItemNumberValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_ITEM_NUMBER, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:32')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.inventoryItemNumberValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].INVENTORY_ITEM_NUMBER, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:32')">
                                         <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -288,7 +288,7 @@
                                     <label >{{ vm.vari[0].TOOL_NUMBER }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.gageValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].TOOL_NUMBER, 'Requirement_Verification', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:33')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.gageValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].TOOL_NUMBER, 'Requirement_Verification', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:33')">
                                         <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                     </select>
                                 </div>
@@ -298,7 +298,7 @@
                                     <label >{{ vm.vari[0].VALIDATE_NUMBERS_OF_TOOLS_ENTERED }}</label>
                                 </div>
                                 <div class="col-md-3">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.toolNumbersEntered" ng-disabled="!vm.domain.setScreenAccess()" ng-options="item.id as item.name for item in vm.nmpOptions" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].VALIDATE_NUMBERS_OF_TOOLS_ENTERED, 'Requirement_Verification', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:34')">
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.toolNumbersEntered" ng-disabled="!vm.domain.setScreenAccess()" ng-options="item.id as item.name for item in vm.nmpOptions" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].VALIDATE_NUMBERS_OF_TOOLS_ENTERED, 'Requirement_Verification', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:34')">
                                     </select>
                                 </div>
                             </div>
@@ -317,7 +317,7 @@
                                 <label style="float:right" >{{vm.vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_COMBO}}</label>
                             </div>
                             <div class="col-md-4 col-sm-4 col-xs-3 ">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.snUniqueOrSnPn" ng-options="item.id as item.name for item in vm.SerialPartNumberOptions" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_COMBO, 'Internal_Assembly_Unq_SN', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:35')">
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.snUniqueOrSnPn" ng-options="item.id as item.name for item in vm.SerialPartNumberOptions" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_COMBO, 'Internal_Assembly_Unq_SN', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:35')">
                                 </select>
                             </div>
                         </div>
@@ -330,7 +330,7 @@
                                             <label style="float:right" >{{vm.vari[0].SERIALIZED_ASSEMBLY_VALIDATION}}</label>
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                            <select class="form-control" ng-model="vm.domain.selectedListRow.snValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SERIALIZED_ASSEMBLY_VALIDATION, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:36')">
+                                            <select class="form-control" ng-model="vm.domain.selectedListRow.snValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SERIALIZED_ASSEMBLY_VALIDATION, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:36')">
                                                 <option ng-repeat="select in ['O','L','V']" value="{{select}}">{{select}}</option>
                                             </select>       
                                         </div>
@@ -347,7 +347,7 @@
                                             <label style="float:right" >{{vm.vari[0].UPPER_LEVEL_SERIALIZED_ASSEMBLY}}</label>
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                            <select class="form-control" ng-model="vm.domain.selectedListRow.cnfgUSnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].UPPER_LEVEL_SERIALIZED_ASSEMBLY, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:37')">
+                                            <select class="form-control" ng-model="vm.domain.selectedListRow.cnfgUSnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].UPPER_LEVEL_SERIALIZED_ASSEMBLY, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:37')">
                                                 <option ng-repeat="select in ['O','L','V']" value="{{select}}">{{select}}</option>
                                             </select>       
                                         </div>
@@ -358,7 +358,7 @@
                                                 <label style="float:right" >{{vm.vari[0].LOWER_LEVEL_SERIALIZED_ASSEMBLY}}</label>
                                             </div>
                                             <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                                <select class="form-control" ng-model="vm.domain.selectedListRow.cnfgLSnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].LOWER_LEVEL_SERIALIZED_ASSEMBLY, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:38')">
+                                                <select class="form-control" ng-model="vm.domain.selectedListRow.cnfgLSnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].LOWER_LEVEL_SERIALIZED_ASSEMBLY, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:38')">
                                                     <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                                 </select>       
                                             </div>
@@ -368,7 +368,7 @@
                                                 <label style="float:right" >{{vm.vari[0].ALSO_VALIDATE_USING_SERIAL_NUMBERS_ENTERED_IN_RECEIVING_INSPECTION}}</label>
                                             </div>
                                             <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                                <input type="checkbox" ng-model="vm.domain.selectedListRow.useSnFromRi" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ALSO_VALIDATE_USING_SERIAL_NUMBERS_ENTERED_IN_RECEIVING_INSPECTION, 'Also_Validate_Using_Serial_Numbers_Entered', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:39')">  
+                                                <input type="checkbox" ng-model="vm.domain.selectedListRow.useSnFromRi" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ALSO_VALIDATE_USING_SERIAL_NUMBERS_ENTERED_IN_RECEIVING_INSPECTION, 'Also_Validate_Using_Serial_Numbers_Entered', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:39')">  
                                             </div>
                                         </div>
                                     </fieldset>
@@ -378,7 +378,7 @@
                                                 <label style="float:right" >{{vm.vari[0].ALLOW_A_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_MULTIPLE_LOWER_LEVEL_CONFIGS}}</label>
                                             </div>
                                             <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                                    <input type="checkbox" ng-model="vm.domain.selectedListRow.allowDupLl" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_A_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_MULTIPLE_LOWER_LEVEL_CONFIGS, 'Allow_Unique_serial_config_Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:40')">    
+                                                    <input type="checkbox" ng-model="vm.domain.selectedListRow.allowDupLl" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_A_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_MULTIPLE_LOWER_LEVEL_CONFIGS, 'Allow_Unique_serial_config_Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:40')">    
                                             </div>
                                         </div>
                                         <div class="row margin-btn-rows">
@@ -386,7 +386,7 @@
                                                 <label style="float:right" >{{vm.vari[0].PERFORM_NON_NULL_VALIDATION_WHEN_POSTING_OR_APPLYING_CHANGES_TO_A_CONFIGURATION__INSTEAD_OF_WAITING_UNITL_PRESSING_COMPLETE_BUTTON}}</label>
                                             </div>
                                             <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                                <input type="checkbox" ng-model="vm.domain.selectedListRow.validateConfigAfterChange" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].PERFORM_NON_NULL_VALIDATION_WHEN_POSTING_OR_APPLYING_CHANGES_TO_A_CONFIGURATION__INSTEAD_OF_WAITING_UNITL_PRESSING_COMPLETE_BUTTON, 'Perform_Validation_when_Applying', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:41')">  
+                                                <input type="checkbox" ng-model="vm.domain.selectedListRow.validateConfigAfterChange" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].PERFORM_NON_NULL_VALIDATION_WHEN_POSTING_OR_APPLYING_CHANGES_TO_A_CONFIGURATION__INSTEAD_OF_WAITING_UNITL_PRESSING_COMPLETE_BUTTON, 'Perform_Validation_when_Applying', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:41')">  
                                             </div>
                                         </div>
                                     </fieldset>
@@ -402,7 +402,7 @@
                                             <label style="float:right" >{{vm.vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_NUMBER_COMB}}</label>
                                         </div>
                                         <div class="col-md-4 col-sm-4 col-xs-3 ">
-                                            <select class="form-control" ng-model="vm.domain.selectedListRow.csnUniqOrSnPn" ng-options="item.id as item.name for item in vm.SerialPartNumberOptions" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_NUMBER_COMB, 'Customer_Assembly_Unique_Serial_Number', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:42')">
+                                            <select class="form-control" ng-model="vm.domain.selectedListRow.csnUniqOrSnPn" ng-options="item.id as item.name for item in vm.SerialPartNumberOptions" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].UNIQUE_SERIAL_NUMBER_OR_UNIQUE_SERIAL_PART_NUMBER_COMB, 'Customer_Assembly_Unique_Serial_Number', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:42')">
                                             </select>       
                                         </div>
                                     </div>
@@ -411,7 +411,7 @@
                                             <label style="float:right" >{{vm.vari[0].SERIALIZED_ASSEMBLY_DUPLICATION}}</label>
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                            <select class="form-control" ng-model="vm.domain.selectedListRow.custSnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SERIALIZED_ASSEMBLY_DUPLICATION, 'Validation', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:43')">
+                                            <select class="form-control" ng-model="vm.domain.selectedListRow.custSnValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SERIALIZED_ASSEMBLY_DUPLICATION, 'Validation', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:43')">
                                                 <option ng-repeat="select in ['O','L','V','N']" value="{{select}}">{{select}}</option>
                                             </select>       
                                         </div>
@@ -428,7 +428,7 @@
                                             <label style="float:right" >{{vm.vari[0].ALLOW_PHANTOM_PART_SERIAL_NUMBER_ASSIGNMENT}}</label>
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                            <input type="checkbox" ng-model="vm.domain.selectedListRow.allowPhantomSnAssign" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_PHANTOM_PART_SERIAL_NUMBER_ASSIGNMENT, 'Allow_Phantom_Part_SN_Assignment', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:44')">     
+                                            <input type="checkbox" ng-model="vm.domain.selectedListRow.allowPhantomSnAssign" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_PHANTOM_PART_SERIAL_NUMBER_ASSIGNMENT, 'Allow_Phantom_Part_SN_Assignment', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:44')">     
                                         </div>
                                     </div>
                                     <div class="row margin-btn-rows">
@@ -436,7 +436,7 @@
                                             <label style="float:right" >{{vm.vari[0].ALLOW_SUPPRESSION_OF_EXTERNALLY_MANAGED_PART_NUMBERS}}</label>
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                            <input type="checkbox" ng-model="vm.domain.selectedListRow.allowSuppressExtParts" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_SUPPRESSION_OF_EXTERNALLY_MANAGED_PART_NUMBERS, 'Allow_Suppression_Externally_Managed', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:45')">     
+                                            <input type="checkbox" ng-model="vm.domain.selectedListRow.allowSuppressExtParts" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_SUPPRESSION_OF_EXTERNALLY_MANAGED_PART_NUMBERS, 'Allow_Suppression_Externally_Managed', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:45')">     
                                         </div>
                                     </div>
                                     <div class="row margin-btn-rows">
@@ -444,7 +444,7 @@
                                             <label style="float:right" >{{vm.vari[0].ALLOW_MORE_SERIAL_NUMBER_ASSIGNMENTS_THAN_WO_QTY}}</label>
                                         </div>
                                         <div class="col-md-3 col-sm-4 col-xs-2 ">
-                                            <select class="form-control" ng-model="vm.domain.selectedListRow.snGtrThanWoQty" ng-disabled="!vm.domain.setScreenAccess()" ng-options="item.id as item.name for item in vm.nmpOptions" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_MORE_SERIAL_NUMBER_ASSIGNMENTS_THAN_WO_QTY, 'Allow_More_Serial_Number_Entries', '04a6e04af43df56d97c3de8fd5fe0e296ecdce46f2a91c30f1c045f4eeba04ac:46')">                            
+                                            <select class="form-control" ng-model="vm.domain.selectedListRow.snGtrThanWoQty" ng-disabled="!vm.domain.setScreenAccess()" ng-options="item.id as item.name for item in vm.nmpOptions" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_MORE_SERIAL_NUMBER_ASSIGNMENTS_THAN_WO_QTY, 'Allow_More_Serial_Number_Entries', '84c223feaa15ae66b54f12550cb9248282d2dfb767c37ea0153f4d798342cedc:46')">                            
                                             </select>       
                                         </div>
                                     </div>

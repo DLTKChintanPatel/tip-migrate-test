@@ -3,7 +3,7 @@
         <div class="col-md-12 col-sm-12">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '66ca15564d0f307249f6a963138cf5e55409ab78e59d225626a4cbb8b52585f8:0')" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '51f31ad6032a92f3410e657c84f6763d87cb14d0fda7356b45cdf60418ec42d9:0')" ></div>
                 <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
@@ -15,24 +15,24 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}">{{vm.vari[0].APPROVAL_GROUP}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.queryData.approvalGroup" maxlength="8" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP, 'Approval_Group', '66ca15564d0f307249f6a963138cf5e55409ab78e59d225626a4cbb8b52585f8:1')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP, 'Approval_Group', '51f31ad6032a92f3410e657c84f6763d87cb14d0fda7356b45cdf60418ec42d9:1')" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.queryData.groupName" maxlength="40" autocomplete="off"  name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '66ca15564d0f307249f6a963138cf5e55409ab78e59d225626a4cbb8b52585f8:2')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '51f31ad6032a92f3410e657c84f6763d87cb14d0fda7356b45cdf60418ec42d9:2')" />
             </div>
         </div>
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
                 <div id="forceLoginidUse" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.forceLoginidUse"
-                ng-focus="vm.helpModalListener(vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP, 'Force_Login_ID_to_be_used', '66ca15564d0f307249f6a963138cf5e55409ab78e59d225626a4cbb8b52585f8:3')" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP, 'Force_Login_ID_to_be_used', '51f31ad6032a92f3410e657c84f6763d87cb14d0fda7356b45cdf60418ec42d9:3')" ></div>
                 &nbsp;
                 <label>{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}</label>
             </div>
             <div class="equal-margin">
                 <div id="sendReminderEmail" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.sendReminderEmail"
-                ng-focus="vm.helpModalListener(vm.vari[0].SEND_REMINDER_TO_LAST_ACTION, 'When_Not_Performing_Escalations', '66ca15564d0f307249f6a963138cf5e55409ab78e59d225626a4cbb8b52585f8:4')" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].SEND_REMINDER_TO_LAST_ACTION, 'When_Not_Performing_Escalations', '51f31ad6032a92f3410e657c84f6763d87cb14d0fda7356b45cdf60418ec42d9:4')" ></div>
                 &nbsp;
                 <label>{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}</label>
             </div>

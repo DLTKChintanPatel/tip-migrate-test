@@ -10,12 +10,12 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <input type="radio" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.vupdateResults" ng-change="vm.dataChanged()" value="M"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].MANUAL, 'Update_Supplier_Survey_Results', '6d8064d8cb07f6ee7cffe6d67820473390f0e54d31ea56ce6a3ef0da3c1197b0:0')" />
+                                    ng-focus="vm.helpModalListener(vm.vari[0].MANUAL, 'Update_Supplier_Survey_Results', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:0')" />
                                     <label>{{vm.vari[0].MANUAL}}</label>
                                 </div>
                                 <div class="col-md-6">
                                     <input ng-disabled="vm.isScreenReadOnly" type="radio" ng-model="vm.domain.currentSelectedRecord.vupdateResults" ng-change="vm.dataChanged()" value="A"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATIC, 'Update_Supplier_Survey_Results', '6d8064d8cb07f6ee7cffe6d67820473390f0e54d31ea56ce6a3ef0da3c1197b0:1')" />
+                                    ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATIC, 'Update_Supplier_Survey_Results', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:1')" />
                                     <label>{{vm.vari[0].AUTOMATIC}}</label>
                                 </div>
                             </div>
@@ -33,7 +33,7 @@
                                     ng-change="vm.dataChanged()"
                                     ng-class="{'required-field': vm.element.drawRedBorder}"
                                  name="none" autocomplete="off"
-                                 ng-focus="vm.helpModalListener(vm.vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_GT_OR_EQ, 'Percent_Quality_Passed', '6d8064d8cb07f6ee7cffe6d67820473390f0e54d31ea56ce6a3ef0da3c1197b0:2')" />
+                                 ng-focus="vm.helpModalListener(vm.vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_GT_OR_EQ, 'Percent_Quality_Passed', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:2')" />
                             </div>
                             <div class="col-sm-6">
                                 <!-- <select class="form-control"
@@ -65,7 +65,7 @@
                                 <select ng-model="vm.domain.currentSelectedRecord.vlowRating" ng-change="vm.dataChanged()" class="form-control" 
                                 ng-options="temp['supplierStatus'] as (temp['supplierStatus'] + ' - ' + (temp['statusDesc'] ? temp['statusDesc'] : '')) for temp in vm.statusCodeList"
                                 ng-disabled="vm.isScreenReadOnly"
-                                ng-focus="vm.helpModalListener(vm.vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_LT, 'Supplier_Status', '6d8064d8cb07f6ee7cffe6d67820473390f0e54d31ea56ce6a3ef0da3c1197b0:3')" ></select>
+                                ng-focus="vm.helpModalListener(vm.vari[0].SET_SUPPLIER_STATUS_EQUAL_TO_IF_PERCENT_OF_PASSED_AUDIT_STEPS_IS_LT, 'Supplier_Status', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:3')" ></select>
                             </div>
                         </div>
                     </div>
@@ -76,7 +76,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <div class="tipitem margin-betn-divs">
-                <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].CA, 'Corrective_Action', '6d8064d8cb07f6ee7cffe6d67820473390f0e54d31ea56ce6a3ef0da3c1197b0:4')" >{{ vm.vari[0].CA }}</label>
+                <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].CA, 'Corrective_Action', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:4')" >{{ vm.vari[0].CA }}</label>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>
@@ -86,7 +86,7 @@
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.pventClsWOpnCa"
-                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_AUDIT, 'Require_Linked_CA_Closure', '6d8064d8cb07f6ee7cffe6d67820473390f0e54d31ea56ce6a3ef0da3c1197b0:5')" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_AUDIT, 'Require_Linked_CA_Closure', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:5')" 
                             />
                             {{vm.vari[0].REQUIRE_LINKED_CA_TO_BE_CLOSED_BEFORE_COMPLETING_AUDIT}}
                         </label>
@@ -98,7 +98,7 @@
                             ng-change="vm.dataChanged()"
                             ng-options="x.id as x.name for x in vm.nmpOptions"
                             ng-disabled="vm.isScreenReadOnly"
-                            ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_AUDIT_TO_BE_COMPLETED_WHEN_A_CRITERIA_LINE_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED, 'Requirement_Verification', '6d8064d8cb07f6ee7cffe6d67820473390f0e54d31ea56ce6a3ef0da3c1197b0:6')" 
+                            ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_AUDIT_TO_BE_COMPLETED_WHEN_A_CRITERIA_LINE_REQUIRES_A_CA_AND_NO_CA_HAS_BEEN_CREATED, 'Requirement_Verification', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:6')" 
                         >
                         </select>               
                     </div>
@@ -110,7 +110,7 @@
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.passCritInstToCa"
-                                ng-focus="vm.helpModalListener(vm.vari[0].TRANSFER_CRITERIA_INSTRUCTION_AND_RESULT_TEXT_WHEN_GENERATING_A_CORRECTIVE_ACTION, 'Transfer_Crit_Instr_when_gen_CA', '6d8064d8cb07f6ee7cffe6d67820473390f0e54d31ea56ce6a3ef0da3c1197b0:7')" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].TRANSFER_CRITERIA_INSTRUCTION_AND_RESULT_TEXT_WHEN_GENERATING_A_CORRECTIVE_ACTION, 'Transfer_Crit_Instr_when_gen_CA', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:7')" 
                             />
                             {{vm.vari[0].TRANSFER_CRITERIA_INSTRUCTION_AND_RESULT_TEXT_WHEN_GENERATING_A_CORRECTIVE_ACTION}}
                         </label>
@@ -123,7 +123,7 @@
                                 ng-false-value="'F'"
                                 ng-change="vm.dataChanged()"
                                 ng-model="vm.domain.currentSelectedRecord.useTypeToCaTypeRel"
-                                ng-focus="vm.helpModalListener(vm.vari[0].USE_AM_TYPE_TO_CA_TYPE_RELATION, 'Use_AM_to_CA_Type_Rel', '6d8064d8cb07f6ee7cffe6d67820473390f0e54d31ea56ce6a3ef0da3c1197b0:8')" 
+                                ng-focus="vm.helpModalListener(vm.vari[0].USE_AM_TYPE_TO_CA_TYPE_RELATION, 'Use_AM_to_CA_Type_Rel', '64638135475aec351c2a9970a450b9f28db09cd66aa88d0d7c0fb7c6fac76ce5:8')" 
                             />
                             {{vm.vari[0].USE_AM_TYPE_TO_CA_TYPE_RELATION}}
                         </label>

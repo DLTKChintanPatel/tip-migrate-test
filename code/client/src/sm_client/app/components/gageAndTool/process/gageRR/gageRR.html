@@ -29,7 +29,7 @@
                 <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
                     <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.customerName"
                     maxlength="80" class="form-control" capitalize="true" ng-change="vm.markChanged()" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', 'f286cf88c61a8a9fc67791fc61830bba4e3f23c20f39b22fdaf1a96a7464befb:0')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:0')" >
                     <span ng-click="vm.openCustomerFindFormModal()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-2 col-sm-6">
@@ -38,7 +38,7 @@
                 <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
                     <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.toolNum" maxlength="32"
                     class="form-control" capitalize="true" ng-change="vm.markChanged()" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Tool_Number', 'f286cf88c61a8a9fc67791fc61830bba4e3f23c20f39b22fdaf1a96a7464befb:1')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Tool_Number', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:1')" >
                     <span ng-click="vm.openAssetNumberFindFormModal()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -49,7 +49,7 @@
                 <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
                     <input type="text" id="partNumberInput" list="partNumberMRUList" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.partNumber" maxlength="50"
                     class="form-control" capitalize="true" ng-change="vm.markChanged()" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'f286cf88c61a8a9fc67791fc61830bba4e3f23c20f39b22fdaf1a96a7464befb:2')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:2')" >
                     <datalist id="partNumberMRUList" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"'>
                         <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
@@ -61,7 +61,7 @@
                 <div class="col-md-4 col-sm-6">
                     <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.toolDesc"
                     class="form-control" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].GAGE_NAME, 'Gage_Name', 'f286cf88c61a8a9fc67791fc61830bba4e3f23c20f39b22fdaf1a96a7464befb:3')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].GAGE_NAME, 'Gage_Name', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:3')" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -71,7 +71,7 @@
                 <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
                     <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' maxlength="80" ng-model="vm.domain.selectedListRow.toolFamily"
                     class="form-control" capitalize="true" ng-change="vm.markChanged()" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].ASSET_FAMILY, 'ASSET_FAMILY', 'f286cf88c61a8a9fc67791fc61830bba4e3f23c20f39b22fdaf1a96a7464befb:4')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].ASSET_FAMILY, 'ASSET_FAMILY', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:4')" >
                     <span ng-click="vm.openAssetFamilyFindFormModal()" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-2 col-sm-6">
@@ -80,7 +80,7 @@
                 <div class="col-md-4 col-sm-6" ng-disabled="vm.domain.viewOnly">
                     <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' maxlength="20"
                     ng-model="vm.domain.selectedListRow.characteristic" class="form-control" ng-change="vm.markChanged()" name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CHARECTERISTIC, 'Characteristic', 'f286cf88c61a8a9fc67791fc61830bba4e3f23c20f39b22fdaf1a96a7464befb:5')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].CHARECTERISTIC, 'Characteristic', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:5')" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -90,7 +90,7 @@
                 <div class="col-md-4 col-sm-6 has-feedback">
                     <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.toolType"
                     class="form-control" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].GAGE_TYPE, 'Gage_Tool_Type', 'f286cf88c61a8a9fc67791fc61830bba4e3f23c20f39b22fdaf1a96a7464befb:6')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].GAGE_TYPE, 'Gage_Tool_Type', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:6')" >
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <label style="float:right">{{ vm.vari[0].NOMINAL}}</label>
@@ -98,7 +98,7 @@
                 <div class="col-md-4 col-sm-6" ng-disabled="vm.domain.viewOnly">
                     <input type="text" validate-number ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.nominal"
                     class="form-control" ng-change="vm.markChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NOMINAL, 'Nominal', 'f286cf88c61a8a9fc67791fc61830bba4e3f23c20f39b22fdaf1a96a7464befb:7')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].NOMINAL, 'Nominal', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:7')" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -108,7 +108,7 @@
                 <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
                     <input type="text" validate-number ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"'
                     ng-model="vm.domain.selectedListRow.tolerancePlus" class="form-control" ng-change="vm.markChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].TOL_PLUS, 'Tolerance', 'f286cf88c61a8a9fc67791fc61830bba4e3f23c20f39b22fdaf1a96a7464befb:8')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].TOL_PLUS, 'Tolerance', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:8')" >
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <label style="float:right">{{ vm.vari[0].TOL_MINUS}}</label>
@@ -116,7 +116,7 @@
                 <div class="col-md-4 col-sm-6" ng-disabled="vm.domain.viewOnly">
                     <input type="text" validate-number ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"'
                     ng-model="vm.domain.selectedListRow.toleranceMinus" class="form-control" ng-change="vm.markChanged()"
-                    ng-focus="vm.helpModalListener(vm.vari[0].TOL_MINUS, 'Tolerance', 'f286cf88c61a8a9fc67791fc61830bba4e3f23c20f39b22fdaf1a96a7464befb:9')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].TOL_MINUS, 'Tolerance', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:9')" >
                 </div>
             </div>
         </div>
@@ -127,7 +127,7 @@
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.dateModifiedString" class="form-control" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE, 'Date_Started', 'f286cf88c61a8a9fc67791fc61830bba4e3f23c20f39b22fdaf1a96a7464befb:10')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE, 'Date_Started', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:10')" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -136,7 +136,7 @@
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input type="text" ng-model="vm.domain.selectedListRow.whoModified" class="form-control" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].PERFORMED_BY, 'Performed_By', 'f286cf88c61a8a9fc67791fc61830bba4e3f23c20f39b22fdaf1a96a7464befb:11')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].PERFORMED_BY, 'Performed_By', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:11')" >
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -201,7 +201,7 @@
                                     <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}
                                         <input type="checkbox"
                                             ng-model="vm.processReport.showSqlQueryOnReport"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', 'f286cf88c61a8a9fc67791fc61830bba4e3f23c20f39b22fdaf1a96a7464befb:12')" />
+                                            ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '9744e5672cfbd70e1dde4fc013a6bab6f91bbf08a4d4b4a96a4c4f5309685671:12')" />
                                         </label>
                                 </div>
                             </div>

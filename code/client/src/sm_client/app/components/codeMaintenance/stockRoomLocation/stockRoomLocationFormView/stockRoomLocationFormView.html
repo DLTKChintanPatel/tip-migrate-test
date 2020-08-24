@@ -5,7 +5,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                 <input type="text" maxlength="25" id="location" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
                 class="form-control" ng-model="vm.record.location" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="location" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'c886135f777851d8b2e9621278f86c4e954b05362a570e413ef6b01e1b4a4c06:0')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:0')" >
             </div>
         </div>
     </div>
@@ -16,7 +16,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="40" class="form-control" ng-model="vm.record.locationDesc" ng-change="vm.domain.recordIsEdited()" id="locationDesc"
                     ng-disabled="vm.domain.viewOnly" name="locationDesc" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'c886135f777851d8b2e9621278f86c4e954b05362a570e413ef6b01e1b4a4c06:1')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:1')" >
                 </div>
             </div>
         </div>
@@ -37,11 +37,11 @@
                 <div class="col-xs-2 col-sm-3 col-lg-2 col-md-2">
                     <select class="form-control" ng-model="vm.record.stockRoom" ng-options="option.stockRoom as option.stockRoom for option in vm.gtStockRoomList"
                     ng-change="vm.domain.recordIsEdited(); vm.stockRoomModified()" ng-disabled="vm.domain.viewOnly"
-                    ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', 'c886135f777851d8b2e9621278f86c4e954b05362a570e413ef6b01e1b4a4c06:2')" ></select>
+                    ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:2')" ></select>
                 </div>
                 <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
                     <input type="text" class="form-control" ng-model="vm.stockRoomObj.stockRoomDesc" readonly  name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', 'c886135f777851d8b2e9621278f86c4e954b05362a570e413ef6b01e1b4a4c06:3')" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:3')" />
                 </div>
             </div>
         </div>
@@ -61,11 +61,11 @@
                 <div class="col-xs-2 col-sm-3 col-lg-2 col-md-2">
                     <select class="form-control" ng-model="vm.record.gtype" ng-options="option.gtype as option.gtype for option in vm.toolTypeList"
                         ng-change="vm.domain.recordIsEdited(); vm.toolTypeModified()" ng-disabled="vm.domain.viewOnly"
-                        ng-focus="vm.helpModalListener(vm.vari[0].TOOL_TYPE, 'Tool_Type', 'c886135f777851d8b2e9621278f86c4e954b05362a570e413ef6b01e1b4a4c06:4')" ></select>
+                        ng-focus="vm.helpModalListener(vm.vari[0].TOOL_TYPE, 'Tool_Type', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:4')" ></select>
                 </div>
                 <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
                     <input type="text" class="form-control" ng-model="vm.toolTypeObj.gtypeDesc" readonly  name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].TOOL_TYPE, 'Tool_Type', 'c886135f777851d8b2e9621278f86c4e954b05362a570e413ef6b01e1b4a4c06:5')" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].TOOL_TYPE, 'Tool_Type', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:5')" />
                 </div>
             </div>
         </div>
@@ -79,11 +79,11 @@
                     
                                 <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.primaryGtLocationContact"
                                     tolowercase="true" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].PRIMARY_CONTACT, 'Stock_Room_Contact', 'c886135f777851d8b2e9621278f86c4e954b05362a570e413ef6b01e1b4a4c06:6')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PRIMARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:6')" >
                                     <span ng-click="vm.openLoginIdFindForm('primary')" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     
-                                <datalist id="partNumberMRUList" ng-focus="vm.helpModalListener(vm.vari[0].PRIMARY_CONTACT, 'Stock_Room_Contact', 'c886135f777851d8b2e9621278f86c4e954b05362a570e413ef6b01e1b4a4c06:7')" >
+                                <datalist id="partNumberMRUList" ng-focus="vm.helpModalListener(vm.vari[0].PRIMARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:7')" >
                                     <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
@@ -95,11 +95,11 @@
                                 <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.secondaryGtLocationContact"
                                     tolowercase="true" id="secondaryGtLocationContact" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.viewOnly"
                                     name="secondaryGtLocationContact" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].SECONDARY_CONTACT, 'Stock_Room_Contact', 'c886135f777851d8b2e9621278f86c4e954b05362a570e413ef6b01e1b4a4c06:8')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SECONDARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:8')" >
                                     <span ng-click="vm.openLoginIdFindForm('second')" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     
-                                <datalist id="partNumberMRUList" ng-focus="vm.helpModalListener(vm.vari[0].SECONDARY_CONTACT, 'Stock_Room_Contact', 'c886135f777851d8b2e9621278f86c4e954b05362a570e413ef6b01e1b4a4c06:9')" >
+                                <datalist id="partNumberMRUList" ng-focus="vm.helpModalListener(vm.vari[0].SECONDARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:9')" >
                                     <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
@@ -112,11 +112,11 @@
                                 <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.alternateGtLocationContact"
                                     tolowercase="true" ng-disabled="vm.domain.viewOnly" id="alternateGtLocationContact" ng-change="vm.domain.recordIsEdited()"
                                     name="alternateGtLocationContact" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE_CONTACT, 'Stock_Room_Contact', 'c886135f777851d8b2e9621278f86c4e954b05362a570e413ef6b01e1b4a4c06:10')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:10')" >
                                     <span ng-click="vm.openLoginIdFindForm('alternate')" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     
-                                <datalist id="partNumberMRUList" ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE_CONTACT, 'Stock_Room_Contact', 'c886135f777851d8b2e9621278f86c4e954b05362a570e413ef6b01e1b4a4c06:11')" >
+                                <datalist id="partNumberMRUList" ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:11')" >
                                     <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
@@ -129,14 +129,14 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'c886135f777851d8b2e9621278f86c4e954b05362a570e413ef6b01e1b4a4c06:12')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:12')" >
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                     <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c886135f777851d8b2e9621278f86c4e954b05362a570e413ef6b01e1b4a4c06:13')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:13')" >
                 </div>
             </div>
         </div>

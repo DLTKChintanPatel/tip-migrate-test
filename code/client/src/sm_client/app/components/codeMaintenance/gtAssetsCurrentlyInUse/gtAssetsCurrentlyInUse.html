@@ -17,12 +17,12 @@
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
                         <input type="date" class="form-control" ng-model="vm.record.dateTakenFrom"
-                            ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Taken', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:0')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Taken', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:0')" >
                     </div>
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
                         <input type="date"  class="form-control" ng-model="vm.record.dateTakenTo"
-                            ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Taken', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:1')">
+                            ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Taken', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:1')">
                     </div>
                 </div>
             </fieldset>
@@ -30,7 +30,7 @@
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                     <input type="text"  class="form-control" capitalize="true" name="none" autocomplete="off" ng-model="vm.record.toolNum"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:2')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:2')" >
                     <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -38,7 +38,7 @@
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                     <input type="text"  class="form-control" capitalize="true" ng-model="vm.record.stockRoomLocation" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:3')">
+                        ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:3')">
                     <span ng-click="vm.openStockRoomLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -53,7 +53,7 @@
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SHIPPER_NUMBER}}">{{vm.vari[0].SHIPPER_NUMBER}}</label>
                     <input type="text" ng-disabled="vm.record.transaction != 'S'" class="form-control" capitalize="true" ng-model="vm.record.shipperNumber" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SHIPPER_NUMBER, 'Shipper_Number', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:4')">
+                        ng-focus="vm.helpModalListener(vm.vari[0].SHIPPER_NUMBER, 'Shipper_Number', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:4')">
                 </div>
             </div>
             <fieldset class="scheduler-border">
@@ -62,12 +62,12 @@
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
                         <input type="date" ng-disabled="vm.record.transaction != 'S'" class="form-control" ng-model="vm.record.shipperDocFrom"
-                            ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_of_Shipper_Document', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:5')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_of_Shipper_Document', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:5')" >
                     </div>
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
                         <input type="date" ng-disabled="vm.record.transaction != 'S'" class="form-control" ng-model="vm.record.shipperDocTo"
-                            ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_of_Shipper_Document', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:6')">
+                            ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_of_Shipper_Document', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:6')">
                     </div>
                 </div>
             </fieldset>
@@ -77,12 +77,12 @@
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
                         <input type="date" ng-disabled="vm.record.transaction == 'T'" class="form-control" ng-model="vm.record.dateDueFrom"
-                            ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Due', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:7')">
+                            ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Due', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:7')">
                     </div>
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
                         <input type="date" ng-disabled="vm.record.transaction == 'T'" class="form-control" ng-model="vm.record.dateDueTo"
-                            ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Due', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:8')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Due', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:8')" >
                     </div>
                 </div>
             </fieldset>
@@ -90,7 +90,7 @@
                 <div class="col-md-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
                     <input ng-disabled="vm.record.transaction != 'E'" type="text" class="form-control" capitalize="true" ng-model="vm.record.factoryCode" name="none"
-                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:9')">
+                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:9')">
                     <span ng-click="vm.openFactoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -100,7 +100,7 @@
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
                     <input type="text" ng-disabled="vm.record.transaction != 'E'" class="form-control" capitalize="true" ng-model="vm.record.workCenter" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:10')">
+                        ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:10')">
                     <span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -110,7 +110,7 @@
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
                     <input type="text" ng-disabled="vm.record.transaction != 'S'" class="form-control" capitalize="true" list="supplierMRUList" ng-model="vm.record.supplier" ng-blur="vm.supplierChanged()"
-                        capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:11')">
+                        capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:11')">
                     <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -123,7 +123,7 @@
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
                     <select ng-disabled="vm.record.transaction != 'S'" class="form-control" capitalize="true" ng-model="vm.record.siteCode"
-                    ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:12')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:12')" >
                         <option ng-repeat="select in vm.siteCodeList" value="{{select}}">{{select}}</option>
                     </select> 
                 </div>
@@ -132,7 +132,7 @@
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ISSUED_TO_LOCATION_CODE}}">{{vm.vari[0].ISSUED_TO_LOCATION_CODE}}</label>
                     <input type="text" ng-disabled="vm.record.transaction != 'E'" class="form-control" capitalize="true" ng-model="vm.record.locationCode" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].ISSUED_TO_LOCATION_CODE, 'Location_Code', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:13')">
+                        ng-focus="vm.helpModalListener(vm.vari[0].ISSUED_TO_LOCATION_CODE, 'Location_Code', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:13')">
                     <span ng-click="vm.openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
@@ -145,7 +145,7 @@
                     <div class="col-md-12 col-sm-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
                         <input type="text" class="form-control" capitalize="true" ng-model="vm.record.gtype" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].ASSET_TYPE, 'ASSET_TYPE', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:14')">
+                            ng-focus="vm.helpModalListener(vm.vari[0].ASSET_TYPE, 'ASSET_TYPE', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:14')">
                         <span ng-click="vm.openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -155,7 +155,7 @@
                     <div class="col-md-12 col-sm-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
                         <input type="text" class="form-control" capitalize="true" ng-model="vm.record.stockRoom" name="none" autocomplete="off" maxlength="2"
-                            ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Location', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:15')">
+                            ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Location', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:15')">
                         <span ng-click="vm.openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -172,21 +172,21 @@
                 <div class="row">
                     <div class="col-md-12">
                         <input type="radio" ng-model="vm.record.transaction" ng-change="vm.transactionChanged()" value="E"
-                            ng-focus="vm.helpModalListener(vm.vari[0].BY_EMPLOYEE, 'Transaction_Type', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:16')"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].BY_EMPLOYEE, 'Transaction_Type', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:16')"/>
                         <label>{{vm.vari[0].BY_EMPLOYEE}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
                         <input type="radio" ng-model="vm.record.transaction" ng-change="vm.transactionChanged()" value="S"
-                            ng-focus="vm.helpModalListener(vm.vari[0].BY_SUPPLIER, 'Transaction_Type', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:17')" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].BY_SUPPLIER, 'Transaction_Type', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:17')" />
                         <label>{{vm.vari[0].BY_SUPPLIER}}</label>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
                         <input type="radio" ng-model="vm.record.transaction" ng-change="vm.transactionChanged()" value="T"
-                            ng-focus="vm.helpModalListener(vm.vari[0].TRANSFER, 'Transaction_Type', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:18')"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].TRANSFER, 'Transaction_Type', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:18')"/>
                         <label>{{vm.vari[0].TRANSFER}}</label>
                     </div>
                 </div>
@@ -196,7 +196,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <input type="checkbox" ng-disabled="vm.record.transaction != 'E'" ng-model="vm.record.groupByFactoryCode"
-                            ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE_OR_WORK_CENTER, 'Group_By_Factory_Code_WC', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:19')"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE_OR_WORK_CENTER, 'Group_By_Factory_Code_WC', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:19')"/>
                         <label>{{vm.vari[0].FACTORY_CODE_OR_WORK_CENTER}}</label>
                     </div>
                 </div>
@@ -204,7 +204,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
-                    <input type="checkbox" ng-model="vm.record.showQuery" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '1754d08e0842563b1726286bf52e4c0e950dd9aabf51cbfecffa20d3ffe16211:20')"/>
+                    <input type="checkbox" ng-model="vm.record.showQuery" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '3427d9872e6732f4e1ba0d677ee32b3aa7844b458694fd636e77679f05bbbd50:20')"/>
                 </div>
             </div>
         </div>

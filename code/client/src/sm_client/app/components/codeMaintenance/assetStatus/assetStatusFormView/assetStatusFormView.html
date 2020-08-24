@@ -13,7 +13,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="40" class="form-control" ng-model="vm.record.statusDesc" ng-change="vm.domain.recordIsEdited()" id="statusDesc"  autocomplete="off" name="statusDesc"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'fae36962d27ce5234f54b3802c2c902ad20cdc566f47662536c80e5a56b058fd:0')" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:0')" />
                 </div>
             </div>
         </div>
@@ -22,7 +22,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'fae36962d27ce5234f54b3802c2c902ad20cdc566f47662536c80e5a56b058fd:1')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:1')" >
                 </div>
             </div>
         </div>
@@ -42,7 +42,7 @@
 
                                 <label>
                                     <input type="checkbox" ng-model="vm.record.preventTransChkOut" id="preventTransChkOut" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_TRANSACTION_CHECKOUT, 'Prevent_Transaction_Checkout', 'fae36962d27ce5234f54b3802c2c902ad20cdc566f47662536c80e5a56b058fd:2')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_TRANSACTION_CHECKOUT, 'Prevent_Transaction_Checkout', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:2')" >
                                     {{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}
                                 </label>
                         </div>
@@ -64,7 +64,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}">{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label> -->
                                 <label>
                                     <input type="checkbox" ng-model="vm.record.recalcCalDueChkOutEmp" id="recalcCalDueChkOutEmp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS, 'Recalculate_CalDueDate', 'fae36962d27ce5234f54b3802c2c902ad20cdc566f47662536c80e5a56b058fd:3')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS, 'Recalculate_CalDueDate', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:3')" >
                                     {{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}
                                 </label>
                             </div>
@@ -73,7 +73,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}">{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>                               -->
                                 <label>
                                     <input type="checkbox" ng-model="vm.record.recalcCalDueChkOutSup" id="recalcCalDueChkOutSup" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS, 'Recalculate_CalDueDate', 'fae36962d27ce5234f54b3802c2c902ad20cdc566f47662536c80e5a56b058fd:4')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS, 'Recalculate_CalDueDate', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:4')" >
                                     {{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}
                                 </label>
                             </div>
@@ -81,7 +81,7 @@
                                     <!-- <div id="recalcCalDueTransOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.recalcCalDueTransOut"  ng-change="vm.domain.recordIsEdited()" ></div>&nbsp;<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANS_OUT_TRANSACTION}}">{{vm.vari[0].TRANS_OUT_TRANSACTION}}</label> -->
                                      <label>
                                          <input type="checkbox" ng-model="vm.record.recalcCalDueTransOut" id="recalcCalDueTransOut" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
-                                         ng-focus="vm.helpModalListener(vm.vari[0].TRANS_OUT_TRANSACTION, 'Recalculate_CalDueDate', 'fae36962d27ce5234f54b3802c2c902ad20cdc566f47662536c80e5a56b058fd:5')" >
+                                         ng-focus="vm.helpModalListener(vm.vari[0].TRANS_OUT_TRANSACTION, 'Recalculate_CalDueDate', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:5')" >
                                          {{vm.vari[0].TRANS_OUT_TRANSACTION}}
                                     </label>
                                 
@@ -98,7 +98,7 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}">{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}</label> -->
                         <label>
                             <input type="checkbox" ng-model="vm.record.preventToolsFromReport" id="preventToolsFromReport" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
-                            ng-focus="vm.helpModalListener(vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS, 'Filter_Tools_with', 'fae36962d27ce5234f54b3802c2c902ad20cdc566f47662536c80e5a56b058fd:6')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS, 'Filter_Tools_with', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:6')" >
                             {{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}
                         }</label>
                   
@@ -110,14 +110,14 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'fae36962d27ce5234f54b3802c2c902ad20cdc566f47662536c80e5a56b058fd:7')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:7')" >
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                     <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'fae36962d27ce5234f54b3802c2c902ad20cdc566f47662536c80e5a56b058fd:8')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'cfebc16dd004539090463a29ae7e047d1121540cafe12b215af7ba2843ca763a:8')" >
                 </div>
             </div>
         </div>

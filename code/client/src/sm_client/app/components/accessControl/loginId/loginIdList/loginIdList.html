@@ -34,14 +34,16 @@
                 <div class="row">
                     <div class="col-md-4"></div>
                     <div style="border: 1px solid #e2e0e1; padding: 10px;" class="col-md-8">
-                        <label class="wrap-label equal-margin" ng-attr-title="{{vm.vari[0].SHOW_PART_COST}}" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_PART_COST, 'Show_Part_Cost', '4f5f40c1153def006e0152ffa13108d5c9be9213f24e612c65f452c35a89714a:0')" >{{vm.vari[0].SHOW_PART_COST}}</label>
+                        <label class="wrap-label equal-margin" ng-attr-title="{{vm.vari[0].SHOW_PART_COST}}" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_PART_COST, 'Show_Part_Cost', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:0')" >{{vm.vari[0].SHOW_PART_COST}}</label>
                         <div class="row">
                             <div class="col-sm-8 col-md-8 text-right">
-                                <div dx-check-box="{value: false}" ng-model="vm.massUpdateWhenViewingScreen"></div>
+                                <div dx-check-box="{value: false}" ng-model="vm.massUpdateWhenViewingScreen"
+                                ng-focus="vm.helpModalListener(vm.vari[0].WHEN_VIEWING_A_SCREEN, 'WHEN_VIEWING_A_SCREEN', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:1')" ></div>
                                 <label>{{vm.vari[0].WHEN_VIEWING_A_SCREEN}}</label>
                             </div>
                             <div class="col-sm-8 col-md-8 text-right">
-                                <div dx-check-box="{value: false}" ng-model="vm.massUpdateWhenPrintingReport"></div>
+                                <div dx-check-box="{value: false}" ng-model="vm.massUpdateWhenPrintingReport"
+                                ng-focus="vm.helpModalListener(vm.vari[0].WHEN_PRINTING_A_REPORT, 'WHEN_PRINTING_A_REPORT', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:2')" ></div>
                                 <label>{{vm.vari[0].WHEN_PRINTING_A_REPORT}}</label>
                             </div>
                         </div>
@@ -53,7 +55,7 @@
                     </div>
                     <div class="col-md-8 col-sm-8 has-feedback">
                         <input type="text" class="form-control" maxlength="20" ng-model="vm.massUpdateDepartmentNumber"  name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', '4f5f40c1153def006e0152ffa13108d5c9be9213f24e612c65f452c35a89714a:1')" ><span
+                        ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:3')" ><span
                             ng-click="vm.openDepartmentFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -64,7 +66,7 @@
                     </div>
                     <div class="col-md-8 col-sm-8 has-feedback">
                         <input type="text" class="form-control" maxlength="8" ng-model="vm.massUpdateSupervisor"  name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR, 'Supervisor', '4f5f40c1153def006e0152ffa13108d5c9be9213f24e612c65f452c35a89714a:2')" ><span
+                        ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR, 'Supervisor', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:4')" ><span
                             ng-click="vm.openLoginIdFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -72,7 +74,7 @@
                 <!--
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-4">
-                        <label class="pull-right" ng-focus="vm.helpModalListener(vm.vari[0].SPRsss, 'Job_Code', '4f5f40c1153def006e0152ffa13108d5c9be9213f24e612c65f452c35a89714a:3')" >{{ vm.vari[0].JOB_CODE }}</label>
+                        <label class="pull-right" ng-focus="vm.helpModalListener(vm.vari[0].SPRsss, 'Job_Code', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:5')" >{{ vm.vari[0].JOB_CODE }}</label>
                     </div>
                     <div class="col-md-8 col-sm-8 has-feedback">
                         <input type="text" class="form-control" ng-model="vm.massUpdateJobCode" ng-disabled="true"  name="none" autocomplete="off"><span
@@ -82,7 +84,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-4">
-                        <label class="pull-right" ng-focus="vm.helpModalListener(vm.vari[0].SPRsss, 'Location_Code', '4f5f40c1153def006e0152ffa13108d5c9be9213f24e612c65f452c35a89714a:4')" >{{ vm.vari[0].LOCATION_CODE }}</label>
+                        <label class="pull-right" ng-focus="vm.helpModalListener(vm.vari[0].SPRsss, 'Location_Code', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:6')" >{{ vm.vari[0].LOCATION_CODE }}</label>
                     </div>
                     <div class="col-md-8 col-sm-8 has-feedback">
                         <input type="text" class="form-control" ng-model="vm.massUpdateLocationCode" ng-disabled="true"  name="none" autocomplete="off"><span
@@ -92,7 +94,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-4">
-                        <label class="pull-right" ng-focus="vm.helpModalListener(vm.vari[0].SPRsss, 'Work_Center', '4f5f40c1153def006e0152ffa13108d5c9be9213f24e612c65f452c35a89714a:5')" >{{ vm.vari[0].WORK_CENTER }}</label>
+                        <label class="pull-right" ng-focus="vm.helpModalListener(vm.vari[0].SPRsss, 'Work_Center', '3d552c992e6a5701de0f79a891a0008f00bb4cc5842c9353d24a2776633ad32c:7')" >{{ vm.vari[0].WORK_CENTER }}</label>
                     </div>
                     <div class="col-md-8 col-sm-8 has-feedback">
                         <input type="text" class="form-control" ng-model="vm.massUpdateWorkCenter" ng-disabled="true"  name="none" autocomplete="off"><span

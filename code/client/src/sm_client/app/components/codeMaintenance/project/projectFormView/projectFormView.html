@@ -5,7 +5,7 @@
                 <label>{{vm.vari[0].PROJECT}}</label>
                 <span class="required">*</span>
                 <input id="project" type="text" class="form-control" capitalize="true" ng-model="vm.record.project" ng-disabled='!vm.domain.newRecord' ng-change="vm.valueChanged()"
-                    maxlength='50'  name="project" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '966980cf5645c5a4f753c30184ca6096a2fd63162eee1e761b1bc0759c7d4950:0')" />
+                    maxlength='50'  name="project" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '840ee53a83361c1c20346a2d32ee9e15588b58496f3dd6086a621bdc5bd040d0:0')" />
             </div>
         </div>
     </div>
@@ -14,7 +14,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].PROJECT_DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.projectDesc" ng-disabled='vm.isFieldReadOnly()' ng-change="vm.valueChanged()"
-                    maxlength='60'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT_DESCRIPTION, 'Description', '966980cf5645c5a4f753c30184ca6096a2fd63162eee1e761b1bc0759c7d4950:1')" />
+                    maxlength='60'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT_DESCRIPTION, 'Description', '840ee53a83361c1c20346a2d32ee9e15588b58496f3dd6086a621bdc5bd040d0:1')" />
             </div>
         </div>
     </div>
@@ -23,7 +23,7 @@
             <div class="equal-margin has-feedback">
                 <label >{{vm.vari[0].CONTRACT}}</label>
                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.contract" ng-disabled='vm.isFieldReadOnly()' ng-change="vm.valueChanged()"
-                    maxlength='130'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', '966980cf5645c5a4f753c30184ca6096a2fd63162eee1e761b1bc0759c7d4950:2')"/>
+                    maxlength='130'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', '840ee53a83361c1c20346a2d32ee9e15588b58496f3dd6086a621bdc5bd040d0:2')"/>
             </div>
         </div>
     </div>
@@ -32,7 +32,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].PRIORITY_RATING}}</label>
                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.priorityRating" ng-disabled='vm.isFieldReadOnly()'
-                    ng-change="vm.valueChanged()" maxlength='30'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_RATING, 'Priority_Rating', '966980cf5645c5a4f753c30184ca6096a2fd63162eee1e761b1bc0759c7d4950:3')" />
+                    ng-change="vm.valueChanged()" maxlength='30'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_RATING, 'Priority_Rating', '840ee53a83361c1c20346a2d32ee9e15588b58496f3dd6086a621bdc5bd040d0:3')" />
             </div>
         </div>
     </div>
@@ -41,7 +41,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].CONTRACT_TYPE}}</label>
                 <select class="form-control" ng-model="vm.record.contractType" ng-disabled="vm.isFieldReadOnly()" ng-change="vm.valueChanged()"
-                ng-options="option for option in vm.domain.contractCodeOptions" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT_TYPE, 'Contract', '966980cf5645c5a4f753c30184ca6096a2fd63162eee1e761b1bc0759c7d4950:4')" ></select>
+                ng-options="option for option in vm.domain.contractCodeOptions" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT_TYPE, 'Contract', '840ee53a83361c1c20346a2d32ee9e15588b58496f3dd6086a621bdc5bd040d0:4')" ></select>
             </div>
         </div>
     </div>
@@ -50,7 +50,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.valueChanged()"
-                    maxlength='3'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '966980cf5645c5a4f753c30184ca6096a2fd63162eee1e761b1bc0759c7d4950:5')" />
+                    maxlength='3'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '840ee53a83361c1c20346a2d32ee9e15588b58496f3dd6086a621bdc5bd040d0:5')" />
             </div>
         </div>
     </div>
@@ -72,8 +72,8 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" class="form-control input-sm" ng-model="vm.record.whoModified" readonly name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'REVISED_BY', '966980cf5645c5a4f753c30184ca6096a2fd63162eee1e761b1bc0759c7d4950:6')"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '966980cf5645c5a4f753c30184ca6096a2fd63162eee1e761b1bc0759c7d4950:7')"/>
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'REVISED_BY', '840ee53a83361c1c20346a2d32ee9e15588b58496f3dd6086a621bdc5bd040d0:6')"
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '840ee53a83361c1c20346a2d32ee9e15588b58496f3dd6086a621bdc5bd040d0:7')"/>
             </div>
         </div>
     </div>
@@ -82,8 +82,8 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control input-sm" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateModified)" readonly name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'DATE_REVISED', '966980cf5645c5a4f753c30184ca6096a2fd63162eee1e761b1bc0759c7d4950:8')"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '966980cf5645c5a4f753c30184ca6096a2fd63162eee1e761b1bc0759c7d4950:9')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'DATE_REVISED', '840ee53a83361c1c20346a2d32ee9e15588b58496f3dd6086a621bdc5bd040d0:8')"
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '840ee53a83361c1c20346a2d32ee9e15588b58496f3dd6086a621bdc5bd040d0:9')" />
             </div>
         </div>
     </div>

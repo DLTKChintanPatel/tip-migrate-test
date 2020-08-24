@@ -96,7 +96,7 @@
             <select class="form-control" id="partNumberFld"
                 ng-options="type for type in vm.pnList"
                 ng-model="vm.currentRecord.partNumber"
-                ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'f2899fda2544c51039203982691a6e5ccd25ceabae31682362dcf9a332b75cc6:0')">
+                ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:0')">
             </select>
         </div>
     </div>
@@ -107,7 +107,7 @@
                 <input type="text" class="form-control" ng-model="vm.currentRecord.locationCode"
                     ng-disabled="vm.screenReadOnly"
                     ng-change="vm.valueChanged($event,'locationCode')"  name="none" autocomplete="off"
-                    ng-class="{'required-field': vm.isValidationRequired()}" ng-blur="vm.findLocationCodeOnBlur()" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', 'f2899fda2544c51039203982691a6e5ccd25ceabae31682362dcf9a332b75cc6:1')"/>
+                    ng-class="{'required-field': vm.isValidationRequired()}" ng-blur="vm.findLocationCodeOnBlur()" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:1')"/>
             </div>
         </div>
         <div class="col-md-4">
@@ -118,7 +118,7 @@
                         class="form-control"
                         capitalize="true"
                         ng-keyup="vm.keydown($event, 'workOrder')"
-                        ng-disabled="vm.screenReadOnly" list="workOrderMRUList" name="tcm-workorder" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'f2899fda2544c51039203982691a6e5ccd25ceabae31682362dcf9a332b75cc6:2')">
+                        ng-disabled="vm.screenReadOnly" list="workOrderMRUList" name="tcm-workorder" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:2')">
                         <datalist id="workOrderMRUList" ng-disabled="vm.screenReadOnly">
                             <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                         </datalist>   
@@ -358,14 +358,14 @@
                         <label >{{ vm.vari[0].LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" ng-model="vm.supervisorLoginId" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', 'f2899fda2544c51039203982691a6e5ccd25ceabae31682362dcf9a332b75cc6:3')">
+                        <input type="text" ng-model="vm.supervisorLoginId" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:3')">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <label >{{ vm.vari[0].PASSWORD }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="password" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', 'f2899fda2544c51039203982691a6e5ccd25ceabae31682362dcf9a332b75cc6:4')">
+                        <input type="password" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:4')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -405,7 +405,7 @@
                                     ng-attr-title="{{vm.vari[0].WORK_ORDER}}" >{{vm.vari[0].WORK_ORDER}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.workOrder" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'f2899fda2544c51039203982691a6e5ccd25ceabae31682362dcf9a332b75cc6:5')"/>
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.workOrder" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:5')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -414,7 +414,7 @@
                                     ng-attr-title="{{vm.vari[0].PART_NUMBER}}" >{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.partNumber" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'f2899fda2544c51039203982691a6e5ccd25ceabae31682362dcf9a332b75cc6:6')"/>
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.partNumber" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:6')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -433,7 +433,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}" >{{vm.vari[0].PROJECT}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.project" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', 'f2899fda2544c51039203982691a6e5ccd25ceabae31682362dcf9a332b75cc6:7')"/>
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedTcmBomRecord.project" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:7')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -501,7 +501,7 @@
                                     ng-attr-title="{{vm.vari[0].PART_NUMBER}}" >{{vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.partNumber" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'f2899fda2544c51039203982691a6e5ccd25ceabae31682362dcf9a332b75cc6:8')"/>
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.partNumber" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:8')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -520,7 +520,7 @@
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}" >{{vm.vari[0].PROJECT}}</label>
                             </div>
                             <div class="col-md-7">
-                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.project" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', 'f2899fda2544c51039203982691a6e5ccd25ceabae31682362dcf9a332b75cc6:9')"/>
+                                <input class="form-control" ng-disabled="true" ng-model="vm.currentSelectedAvailableMaterialRecord.project" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '9b0f2ab50775816a86bafb4dc0905450fa925b0a83bd0a302de215b85e9f11a0:9')"/>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">

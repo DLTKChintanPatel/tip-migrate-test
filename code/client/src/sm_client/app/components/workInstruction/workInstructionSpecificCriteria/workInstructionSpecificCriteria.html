@@ -22,25 +22,25 @@
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
             <label >{{ vm.vari[0].OPERATION_CODE}}</label>
-            <input type="text" id="operationCode" ng-model="vm.domain.headerData.operationCode" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="operationCode" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:0')"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) &&  vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input type="text" id="operationCode" ng-model="vm.domain.headerData.operationCode" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="operationCode" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:0')"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) &&  vm.openOperationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3">
             <label >{{ vm.vari[0].STEP_ORDER}}</label>
-            <input type="text" validate-number ng-model="vm.domain.headerData.stepOrder" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:1')">
+            <input type="text" validate-number ng-model="vm.domain.headerData.stepOrder" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:1')">
         </div>
         <div class="col-md-3 col-sm-3">
             <label >{{ vm.vari[0].SUB_STEP_ORDER}}</label>
-            <input type="text" validate-number ng-model="vm.domain.headerData.stepOrderSub" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:2')">
+            <input type="text" validate-number ng-model="vm.domain.headerData.stepOrderSub" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:2')">
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label >{{ vm.vari[0].CUSTOMER}}</label>
-            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:3')"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) &&  vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:3')"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) &&  vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
             <label >{{ vm.vari[0].PART_NUMBER}}</label>
-            <input id="partNumber" type="text" list="partNumberMRUList" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="partNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:4')">
+            <input id="partNumber" type="text" list="partNumberMRUList" ng-model="vm.domain.headerData.partNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="partNumber" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:4')">
             <datalist id="partNumberMRUList" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable">
                 <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
             </datalist>
@@ -48,15 +48,15 @@
         </div>
         <div class="col-md-3 col-sm-3">
             <label >{{ vm.vari[0].PART_REVISION}}</label>
-            <input type="text" maxlength = "20" ng-model="vm.domain.headerData.partRevision" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.ipSetup.ignorePartRev =='T' || vm.domain.headerDisable" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:5')">
+            <input type="text" maxlength = "20" ng-model="vm.domain.headerData.partRevision" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.ipSetup.ignorePartRev =='T' || vm.domain.headerDisable" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:5')">
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label >{{ vm.vari[0].PROCESS_CODE}}</label>
-            <input id="processCode" type="text" ng-model="vm.domain.headerData.processCode" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="processCode" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Process_Code', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:6')"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) &&  vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input id="processCode" type="text" ng-model="vm.domain.headerData.processCode" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" name="processCode" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Process_Code', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:6')"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) &&  vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-3 col-sm-3">
             <label >{{ vm.vari[0].CRITERIA_STATUS}}</label>
-            <input type="text" ng-model="vm.domain.headerData.critStatus" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CRITERIA_STATUS, 'Criteria_Status', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:7')">
+            <input type="text" ng-model="vm.domain.headerData.critStatus" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CRITERIA_STATUS, 'Criteria_Status', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:7')">
         </div>
     </div>
 </div>
@@ -174,7 +174,7 @@
                             <label >{{vm.vari[0].OPERATION_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.operationCode" capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:8')"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.operationCode" capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:8')"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -182,13 +182,13 @@
                             <label >{{vm.vari[0].STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validate-number class="form-control input-sm " ng-model="vm.copyWizQuery.stepOrder" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:9')"/>
+                            <input type="text" validate-number class="form-control input-sm " ng-model="vm.copyWizQuery.stepOrder" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:9')"/>
                         </div>
                         <div class="col-sm-2">
                             <label  >{{vm.vari[0].SUB_STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validate-number class="form-control input-sm " ng-model="vm.copyWizQuery.stepOrderSub" ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:10')"/>
+                            <input type="text" validate-number class="form-control input-sm " ng-model="vm.copyWizQuery.stepOrderSub" ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:10')"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -196,7 +196,7 @@
                             <label >{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" list="partNumberMRUListCW" ng-model="vm.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:11')"/>
+                            <input type="text" class="form-control input-sm uppercase" list="partNumberMRUListCW" ng-model="vm.copyWizQuery.partNumber" capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:11')"/>
                             <datalist id="partNumberMRUListCW">
                                 <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                             </datalist>
@@ -207,7 +207,7 @@
                             <label >{{vm.vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" maxlength = "20" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partRevision" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:12')"/>
+                            <input type="text" maxlength = "20" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.partRevision" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:12')"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -215,7 +215,7 @@
                             <label >{{vm.vari[0].PROCESS_CODE}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.processCode" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Process_Code', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:13')"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.copyWizQuery.processCode" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Process_Code', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:13')"/>
                         </div>
                     </div>
                 </div>
@@ -262,7 +262,7 @@
                             <label >{{vm.vari[0].OPERATION_CODE }}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.operationCode"  capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:14')"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.operationCode"  capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:14')"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -270,13 +270,13 @@
                             <label >{{vm.vari[0].STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validate-number class="form-control input-sm " ng-model="vm.newHeaderObj.stepOrder" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:15')"/>
+                            <input type="text" validate-number class="form-control input-sm " ng-model="vm.newHeaderObj.stepOrder" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:15')"/>
                         </div>
                         <div class="col-sm-2">
                             <label >{{vm.vari[0].SUB_STEP_ORDER}}</label>
                         </div>
                         <div class="col-sm-3">
-                            <input type="text" validate-number class="form-control input-sm " ng-model="vm.newHeaderObj.stepOrderSub" ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:16')"/>
+                            <input type="text" validate-number class="form-control input-sm " ng-model="vm.newHeaderObj.stepOrderSub" ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:16')"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -284,7 +284,7 @@
                             <label >{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" list="partNumberMRUListNH" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber"  capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:17')"/>
+                            <input type="text" list="partNumberMRUListNH" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.partNumber"  capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:17')"/>
                             <datalist id="partNumberMRUListNH">
                                 <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                             </datalist>
@@ -295,7 +295,7 @@
                             <label >{{vm.vari[0].PART_REVISION}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-disabled="vm.domain.ipSetup.ignorePartRev =='T'" ng-model="vm.newHeaderObj.partRevision"  capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:18')"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-disabled="vm.domain.ipSetup.ignorePartRev =='T'" ng-model="vm.newHeaderObj.partRevision"  capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:18')"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -303,7 +303,7 @@
                             <label >{{vm.vari[0].PROCESS_CODE}}</label>
                         </div>
                         <div class="col-sm-6">
-                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.processCode" capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Process_Code', 'ae31fcfba026c52b84174eeb5b3268a04bacb5a224719e1a62b48bb4710a7cf4:19')"/>
+                            <input type="text" class="form-control input-sm uppercase" ng-model="vm.newHeaderObj.processCode" capitalize="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Process_Code', 'e5ac38f7aac9b5d45e89674578432692af51e8321aa54a0a2e1ba29fdeb412f4:19')"/>
                         </div>
                     </div>
                 </div>

@@ -52,7 +52,7 @@
                     <input type="text" class="form-control" maxlength="50" 
                         ng-model="vm.domain.currentSelectedRecord.ulPartNumber" 
                         ng-disabled="!vm.domain.newRecord" capitalize="true"
-                     name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:0')">
+                     name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:0')">
                     <span ng-click="vm.domain.newRecord && vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.newRecord">
                         <i class="fa fa-ellipsis-v"></i>
                         <datalist id="partNumberMRUList">
@@ -91,7 +91,7 @@
                     <label >{{vm.vari[0].DESCRIPTION}}</label>
                 </div>
                 <div class="col-sm-5">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.partDesc" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:1')">
+                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.partDesc" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:1')">
                 </div>
                 <div class="col-sm-2">
                     <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" title="{{vm.vari[0].AUDIT_TRAIL}}" 
@@ -117,7 +117,7 @@
                     <label >{{vm.vari[0].BOM_REVISION}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.bomRevision" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BOM_REVISION, 'BOM_Revision', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:2')">
+                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.bomRevision" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BOM_REVISION, 'BOM_Revision', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:2')">
                 </div>
             </div>
         </div>
@@ -132,7 +132,7 @@
                     <input type="text" class="form-control" maxlength="50" 
                         ng-model="vm.domain.currentSelectedRecord.workOrder"
                         ng-disabled="!vm.domain.newRecord || !vm.domain.currentSelectedRecord.ulPartNumber"
-                     name="none" autocomplete="off" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:3')">
+                     name="none" autocomplete="off" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:3')">
                     <span ng-click="vm.domain.newRecord && vm.openWorkOrderFind()" list="workOrderMRUList" style="pointer-events: auto;cursor:pointer; left: calc(100% - 66px)" class="form-control-feedback"
                         ng-disabled="!vm.domain.newRecord"
                     >
@@ -154,7 +154,7 @@
                     <label >{{vm.vari[0].BOM_CONFIGURATION_ID}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.bomConfigId" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BOM_CONFIGURATION_ID, 'BOM_Configuration_ID', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:4')">
+                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.bomConfigId" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BOM_CONFIGURATION_ID, 'BOM_Configuration_ID', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:4')">
                 </div>
             </div>
         </div>
@@ -164,13 +164,13 @@
                     <label >{{vm.vari[0].ALTERNATE}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.alternate" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE, 'Alternate_Routing', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:5')">
+                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.alternate" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE, 'Alternate_Routing', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:5')">
                 </div>
                 <div class="col-sm-3">
                     <label >{{vm.vari[0].HOST_ORGANIZATION}}</label>
                 </div>
                 <div class="col-sm-4">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.hostOrganization" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HOST_ORGANIZATION, 'Host_Organization', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:6')">
+                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.hostOrganization" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HOST_ORGANIZATION, 'Host_Organization', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:6')">
                 </div>
             </div>
         </div>
@@ -189,7 +189,7 @@
                     <attachmentbar class="dropdown" 
                         settings="vm.commentsAttachSettings" 
                         save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)" 
-                        ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:7')">
+                        ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:7')">
                     </attachmentbar>
                 </div>
             </div>
@@ -231,7 +231,7 @@
                 <div class="row" style="margin-bottom: 10px !important;">
                     <div class="col-sm-12">
                         <label >{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.currentSelectedRecord.ulPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:8')">
+                        <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.currentSelectedRecord.ulPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:8')">
                         <!-- <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.ulPartNumber"> -->
                         <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);padding-top: 26px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -251,7 +251,7 @@
                 <div class="row" style="margin-bottom: 10px !important;">
                     <div class="col-sm-12">
                         <label >{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.currentSelectedRecord.workOrder" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:9')">
+                        <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.currentSelectedRecord.workOrder" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:9')">
                         <!-- <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.workOrder"> -->
                         <span ng-click="vm.openWorkOrderFind()" list="workOrderMRUList" style="pointer-events: auto;cursor:pointer; left: calc(100% - 46px);padding-top: 26px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -265,7 +265,7 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <label ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:10')" >{{ vm.vari[0].COMMENTS }}</label>
+                                <label ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:10')" >{{ vm.vari[0].COMMENTS }}</label>
                                 <div id="copyBomCommentsMemoContainer" dx-html-editor="vm.getEditorConfiCopyBomCommentsMemo()"></div>
                             </div>
                         </div>
@@ -288,7 +288,7 @@
                 <div class="row" style="margin-bottom: 10px !important;">
                     <div class="col-sm-12">
                         <label >{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.currentSelectedRecord.ulPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:11')">
+                        <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.currentSelectedRecord.ulPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:11')">
                         <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);padding-top: 26px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                             <datalist id="partNumberMRUList">
@@ -306,7 +306,7 @@
                 <div class="row" style="margin-bottom: 10px !important;">
                     <div class="col-sm-12">
                         <label >{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.currentSelectedRecord.workOrder" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:12')">
+                        <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.currentSelectedRecord.workOrder" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:12')">
                         <span ng-click="vm.openWorkOrderFind()" list="workOrderMRUList" style="pointer-events: auto;cursor:pointer; left: calc(100% - 46px);padding-top: 26px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                             <datalist id="workOrderMRUList">
@@ -319,7 +319,7 @@
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
-                                <label ng-focus="vm.helpModalListener(vm.vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE, 'Comments_Global', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:13')" >{{ vm.vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE }}</label>
+                                <label ng-focus="vm.helpModalListener(vm.vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE, 'Comments_Global', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:13')" >{{ vm.vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE }}</label>
                                 <div id="modifyKeyCommentsMemoMemoContainer" dx-html-editor="vm.getEditorConfiModifyKeyCommentsMemo()"></div>
                             </div>
                         </div>
@@ -367,7 +367,7 @@
                             <div class="col-sm-12" style="height:24px;">
                                 <attachmentbar class="dropdown" 
                                     settings="vm.commentsAttachSettings"
-                                    ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:14')"
+                                    ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:14')"
                                 >
                                 </attachmentbar>
                             </div>
@@ -400,7 +400,7 @@
                             <div class="col-sm-12" style="height:24px;">
                                 <attachmentbar class="dropdown" 
                                     settings="vm.commentsAttachSettings"
-                                    ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '44c303bd4176f08588eb21b1708c8edb15d07f9d782aaa5a044c46081440b34d:15')">
+                                    ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', 'ce94f9ff4cb29e80b8e6220cc04bf2eccb95068a70f5179c19e5e98555bf9c4e:15')">
                                 </attachmentbar>
                             </div>
                         </div>

@@ -35,14 +35,14 @@
                         </div>
                         <div class="col-md-3">
                             <input type="text" class="form-control" ng-model="vm.userData.gtData.gtype" readonly
-                            ng-focus="vm.helpModalListener(vm.vari[0].ASSET_TYPE, 'ASSET_TYPE', '56611ac353c3a36f858ba54f65edaa0a8e9a6cdada6496d61ae92bb13b611b8a:0')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].ASSET_TYPE, 'ASSET_TYPE', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:0')" >
                         </div>
                         <div class="col-md-3">
                             <label>{{vm.vari[0].STOCK_ROOM}}</label>
                         </div>
                         <div class="col-md-2">
                             <input type="text" ng-model="vm.userData.gtData.stockRoom" class="form-control" readonly
-                            ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', '56611ac353c3a36f858ba54f65edaa0a8e9a6cdada6496d61ae92bb13b611b8a:1')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:1')" >
                         </div>
                     </div>
                 </fieldset>
@@ -73,7 +73,7 @@
                     <div class="col-md-4">
                         <select ng-model="vm.selectedAssetTypeAndStockRoom" ng-change="vm.updateSockRoomList()" class="form-control"
                             ng-options="temp as (temp.gtype + ', ' + temp.stockRoom + ' - ' + (temp.gtTypeDesc ? temp.gtTypeDesc : '') + ', ' + (temp.stockRoomDesc ? temp.stockRoomDesc : '')) for temp in vm.gtTypeStockRoomList"
-                            ng-focus="vm.helpModalListener(vm.vari[0].NEW_ASSET_TYPE_AND_STOCK_ROOM, 'NEW_ASSET_TYPE_AND_STOCK_ROOM', '56611ac353c3a36f858ba54f65edaa0a8e9a6cdada6496d61ae92bb13b611b8a:2')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].NEW_ASSET_TYPE_AND_STOCK_ROOM, 'NEW_ASSET_TYPE_AND_STOCK_ROOM', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:2')" >
                         </select>
                         
                     </div>
@@ -83,7 +83,7 @@
                     </div>
                     <div class="col-md-4">
                         <input type="datetime-loca" ng-model="vm.domain.outToTransferInfo.tranferOutDateForUI" class="form-control" readonly
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_TRANSFERRED_OUT, 'Date_Transferred', '56611ac353c3a36f858ba54f65edaa0a8e9a6cdada6496d61ae92bb13b611b8a:3')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_TRANSFERRED_OUT, 'Date_Transferred', 'c190e63fc8a333c6e82330112f4485e2ee21fe7a9d049060fda51fae059e2637:3')" >
                     </div>
                 </div>
 

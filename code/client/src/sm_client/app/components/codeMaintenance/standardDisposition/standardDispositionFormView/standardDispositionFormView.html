@@ -5,7 +5,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || !vm.domain.newRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
                 class="form-control" ng-model="vm.record.shortDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '34e67b8407f6aef5e04ef2ff2c41cd305a7a9272bbf36c6c01e6819c445f07fd:0')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:0')" >
             </div>
         </div>
     </div>
@@ -14,21 +14,21 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.loginid" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '34e67b8407f6aef5e04ef2ff2c41cd305a7a9272bbf36c6c01e6819c445f07fd:1')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:1')" >
             </div>
         </div>
         <div class="col-lg-2 col-md-4 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.ndate" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '34e67b8407f6aef5e04ef2ff2c41cd305a7a9272bbf36c6c01e6819c445f07fd:2')">
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:2')">
             </div>
         </div>
         <div class="col-lg-2 col-md-4 col-sm-6">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '34e67b8407f6aef5e04ef2ff2c41cd305a7a9272bbf36c6c01e6819c445f07fd:3')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:3')" >
             </div>
         </div>
     </div>
@@ -40,7 +40,7 @@
                     <div class="row">
                         <div class="col-md-12"> 
                             <attachmentbar class="dropup" settings="vm.dispositionDmAttachSettings" save-parent="vm.saveDispositionDmAttachments(attachmentGrp)"
-                            ng-focus="vm.helpModalListener(vm.vari[0].DM_TEMPLATE_TOOLBAR, 'DM_TEMPLATE_TOOLBAR', '34e67b8407f6aef5e04ef2ff2c41cd305a7a9272bbf36c6c01e6819c445f07fd:4')" ></attachmentbar>
+                            ng-focus="vm.helpModalListener(vm.vari[0].DM_TEMPLATE_TOOLBAR, 'DM_TEMPLATE_TOOLBAR', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:4')" ></attachmentbar>
                         </div>
                     </div>
                 </div>
@@ -51,7 +51,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
                 <div id="standardDispositionMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar class="dropup" settings="vm.standardDispositionAttachSettings" save-parent="vm.saveStandardDispositionAttachments(attachmentGrp)"
-                ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '34e67b8407f6aef5e04ef2ff2c41cd305a7a9272bbf36c6c01e6819c445f07fd:5')" ></attachmentbar>
+                ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '5150d07cdc9c45dc7389b0ffe3ac92f1420982eca662bf06a07cbe698eaf191c:5')" ></attachmentbar>
             </div>
         </div>
     </fieldset>
