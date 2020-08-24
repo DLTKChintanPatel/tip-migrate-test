@@ -9,7 +9,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATABASE_TYPE}}">{{vm.vari[0].DATABASE_TYPE}}</label>    
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.dbType" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATABASE_TYPE, 'Database_Type', '3285a500b06cd910d3dcdf1308d252c59cd4d22be6bc920db579ab34af9c1421:0')">
+                            <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.dbType" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATABASE_TYPE, 'Database_Type', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:0')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -17,7 +17,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATABASE_UPDATE_REVISION}}">{{vm.vari[0].DATABASE_UPDATE_REVISION}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-attr-title="{{vm.domain.currentSelectedRecord.dbUpdateRev}}" ng-model="vm.domain.currentSelectedRecord.dbUpdateRev" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATABASE_UPDATE_REVISION, 'Database_Update_Rev', '3285a500b06cd910d3dcdf1308d252c59cd4d22be6bc920db579ab34af9c1421:1')">
+                            <input type="text" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-attr-title="{{vm.domain.currentSelectedRecord.dbUpdateRev}}" ng-model="vm.domain.currentSelectedRecord.dbUpdateRev" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATABASE_UPDATE_REVISION, 'Database_Update_Rev', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:1')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -33,7 +33,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MAX_RECORD_COUNT}}">{{vm.vari[0].MAX_RECORD_COUNT}}</label>
                         </div>
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                            <input type="text" validate-number id="maxRecordCount" class="form-control"  onKeyPress="if(this.value.length==5) return false;" min="-1" max="9999" ng-disabled="vm.domain.viewOnly " ng-change="vm.domain.recordIsEdited()" ng-blur="vm.validateMaxRecordCount()" ng-model="vm.domain.currentSelectedRecord.maxRecordCount" ng-focus="vm.helpModalListener(vm.vari[0].MAX_RECORD_COUNT, 'Max_Record_Count', '3285a500b06cd910d3dcdf1308d252c59cd4d22be6bc920db579ab34af9c1421:2')">
+                            <input type="text" validate-number id="maxRecordCount" class="form-control"  onKeyPress="if(this.value.length==5) return false;" min="-1" max="9999" ng-disabled="vm.domain.viewOnly " ng-change="vm.domain.recordIsEdited()" ng-blur="vm.validateMaxRecordCount()" ng-model="vm.domain.currentSelectedRecord.maxRecordCount" ng-focus="vm.helpModalListener(vm.vari[0].MAX_RECORD_COUNT, 'Max_Record_Count', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:2')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -41,7 +41,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].MAX_RECORD_COUNT}}">{{vm.vari[0].MAX_ATTACHMENT_SIZE}}</label>
                         </div>
                         <div class="col-sm-2 col-md-2" style="padding-left: 0;">
-                            <input type="text" validate-number class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.maxAttachmentSize" ng-focus="vm.helpModalListener(vm.vari[0].MAX_ATTACHMENT_SIZE, 'Max_Attachment_Size', '3285a500b06cd910d3dcdf1308d252c59cd4d22be6bc920db579ab34af9c1421:3')" >
+                            <input type="text" validate-number class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.maxAttachmentSize" ng-focus="vm.helpModalListener(vm.vari[0].MAX_ATTACHMENT_SIZE, 'Max_Attachment_Size', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:3')" >
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
                             <label class="wrap-lablel" style="width:170px;">MB (2000 {{vm.vari[0].W_MAX}})</label>
@@ -57,7 +57,7 @@
                                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccess">
                                 </div>
                                 <div class="col-md-10 col-sm-10" ng-if="vm.domain.currentSelectedRecord.restrictAccess == 'T'">
-                                    <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccessId" name="none" autocomplete="off" g-focus="vm.helpModalListener(vm.vari[0].RESTRICT_ACCESS_TO_LOGIN_ID, 'Restrict_Access_to_Entire_System', '3285a500b06cd910d3dcdf1308d252c59cd4d22be6bc920db579ab34af9c1421:4')">
+                                    <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccessId" name="none" autocomplete="off" g-focus="vm.helpModalListener(vm.vari[0].RESTRICT_ACCESS_TO_LOGIN_ID, 'Restrict_Access_to_Entire_System', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:4')">
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                         ng-click="!vm.domain.viewOnly && vm.openLoginIdForm('restrictUser')"><i class="fa fa-ellipsis-v" /></span>
                                 </div>
@@ -69,7 +69,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ORGANIZATION_NAME}}">{{vm.vari[0].ORGANIZATION_NAME}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" maxlength="50" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.organizationName" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ORGANIZATION_NAME, 'Organization_Name', '3285a500b06cd910d3dcdf1308d252c59cd4d22be6bc920db579ab34af9c1421:5')" >
+                            <input type="text" maxlength="50" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.organizationName" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ORGANIZATION_NAME, 'Organization_Name', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:5')" >
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -77,7 +77,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ENABLE_EXTERNAL_TRANSACTION_LOGGING}}">{{vm.vari[0].ENABLE_EXTERNAL_TRANSACTION_LOGGING}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="null || '' || 'F'" ng-disabled="vm.domain.viewOnly" ng-click="vm.transactionLogWarning()" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.enableExternalTransLogging" ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_EXTERNAL_TRANSACTION_LOGGING, 'ENABLE_EXTERNAL_TRANSACTION_LOGGING', '3285a500b06cd910d3dcdf1308d252c59cd4d22be6bc920db579ab34af9c1421:6')">
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="null || '' || 'F'" ng-disabled="vm.domain.viewOnly" ng-click="vm.transactionLogWarning()" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.enableExternalTransLogging" ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_EXTERNAL_TRANSACTION_LOGGING, 'ENABLE_EXTERNAL_TRANSACTION_LOGGING', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:6')">
                         </div>
                     </div>
                 </fieldset>
@@ -88,7 +88,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGOUT_AFTER_SOME_TIME}}">{{vm.vari[0].LOGOUT_AFTER_SOME_TIME}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" maxlength="3" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.inactiveUserTime" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGOUT_AFTER_SOME_TIME, 'Inactive_Users_GB', '3285a500b06cd910d3dcdf1308d252c59cd4d22be6bc920db579ab34af9c1421:7')">
+                            <input type="text" maxlength="3" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.inactiveUserTime" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGOUT_AFTER_SOME_TIME, 'Inactive_Users_GB', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:7')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -96,7 +96,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NOTIFY_ADMIN_ON_LOGOUT}}">{{vm.vari[0].NOTIFY_ADMIN_ON_LOGOUT}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;" >
-                            <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.inactiveUserNotify" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFY_ADMIN_ON_LOGOUT, 'Inactive_Users_GB', '3285a500b06cd910d3dcdf1308d252c59cd4d22be6bc920db579ab34af9c1421:8')">
+                            <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.inactiveUserNotify" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NOTIFY_ADMIN_ON_LOGOUT, 'Inactive_Users_GB', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:8')">
                             <span ng-click="!vm.domain.viewOnly && vm.openLoginIdForm('notifyUser')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
@@ -108,7 +108,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ACTIVATE_EXPORT_LICENSE}}">{{vm.vari[0].ACTIVATE_EXPORT_LICENSE}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.activateExportControl" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_EXPORT_LICENSE, 'Activate_Export_License', '3285a500b06cd910d3dcdf1308d252c59cd4d22be6bc920db579ab34af9c1421:9')" >
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.activateExportControl" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVATE_EXPORT_LICENSE, 'Activate_Export_License', 'cc6c3c28e1c7f48997511e7434c06493be1b311d53a90947c46a054c06fb1ee6:9')" >
                         </div>
                     </div>
                 </fieldset>

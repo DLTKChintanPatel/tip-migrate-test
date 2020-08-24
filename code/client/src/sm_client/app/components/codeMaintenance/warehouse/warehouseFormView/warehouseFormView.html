@@ -4,7 +4,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].WAREHOUSE}}</label>
                 <input type="text" class="form-control" capitalize="true" ng-model="vm.record.warehouse" ng-disabled='!vm.domain.newRecord' ng-change="vm.valueChanged()"
-                    maxlength='8'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WAREHOUSE, 'Warehouse', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:0')" />
+                    maxlength='8'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WAREHOUSE, 'Warehouse', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:0')" />
             </div>
         </div>
     </div>
@@ -13,7 +13,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].DEFAULT_LOCATION_CODE}}</label>
                 <input type="text" class="form-control uppercase" ng-model="vm.record.location" ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()"
-                    maxlength='60'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_LOCATION_CODE, 'Location_Code', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:1')" />
+                    maxlength='60'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_LOCATION_CODE, 'Location_Code', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:1')" />
                     <span ng-click="vm.openLocationFindForm('location')"  ng-hide="vm.isReadOnly()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
@@ -23,7 +23,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].COUNTRY}}</label>
                 <input type="text" class="form-control uppercase" ng-model="vm.record.country" ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()"
-                    maxlength='3'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY, 'Country', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:2')" />
+                    maxlength='3'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY, 'Country', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:2')" />
             </div>
         </div>
     </div>
@@ -47,7 +47,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control uppercase" ng-model="vm.record.businessUnit" ng-disabled='true' ng-change="vm.valueChanged()"
-                    maxlength='3'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:3')" />
+                    maxlength='3'  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:3')" />
             </div>
         </div>
     </div>
@@ -58,14 +58,14 @@
             <div class="row equal-margin">
                 <div class="col-md-6">
                     <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                        <label class="wrap-label equal-margin" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:4')" >{{vm.vari[0].LOCATION_CODE}}</label>
+                        <label class="wrap-label equal-margin" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:4')" >{{vm.vari[0].LOCATION_CODE}}</label>
                         <div class="row">
                             <div class="col-md-6 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].ACCEPT_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.locationAccept"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].ACCEPT_LOCATION_CODE, 'Location_Code_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:5')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].ACCEPT_LOCATION_CODE, 'Location_Code_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:5')" />
                                     <span ng-click="vm.openLocationFindForm('locationAccept')" ng-hide="vm.isReadOnly()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
@@ -78,7 +78,7 @@
                                     <label>{{vm.vari[0].REJECT_RTV_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.locationReject"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].REJECT_RTV_LOCATION_CODE, 'Location_Code_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:6')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].REJECT_RTV_LOCATION_CODE, 'Location_Code_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:6')" />
                                         <span ng-click="vm.openLocationFindForm('locationReject')" ng-hide="vm.isReadOnly()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
@@ -89,7 +89,7 @@
                                     <label>{{vm.vari[0].MRB_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.locationMrb"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].MRB_LOCATION_CODE, 'Location_Code_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:7')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].MRB_LOCATION_CODE, 'Location_Code_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:7')" />
                                         <span ng-click="vm.openLocationFindForm('locationMrb')" ng-hide="vm.isReadOnly()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
@@ -100,7 +100,7 @@
                                     <label>{{vm.vari[0].SCRAP_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.locationScrap"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].SCRAP_LOCATION_CODE, 'Location_Code_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:8')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].SCRAP_LOCATION_CODE, 'Location_Code_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:8')" />
                                         <span ng-click="vm.openLocationFindForm('locationScrap')" ng-hide="vm.isReadOnly()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
@@ -111,7 +111,7 @@
                                     <label>{{vm.vari[0].DIT_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.locationDit"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].DIT_LOCATION_CODE, 'Location_Code_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:9')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].DIT_LOCATION_CODE, 'Location_Code_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:9')" />
                                         <span ng-click="vm.openLocationFindForm('locationDit')" ng-hide="vm.isReadOnly()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
@@ -120,14 +120,14 @@
                 </div>
                 <div class="col-md-6" ng-hide="vm.shouldHideItem('binLocation')">
                     <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                        <label class="wrap-label equal-margin" ng-focus="vm.helpModalListener(vm.vari[0].BIN_LOCATION, 'Bin_Location_Code', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:10')" >{{vm.vari[0].BIN_LOCATION}}</label>
+                        <label class="wrap-label equal-margin" ng-focus="vm.helpModalListener(vm.vari[0].BIN_LOCATION, 'Bin_Location_Code', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:10')" >{{vm.vari[0].BIN_LOCATION}}</label>
                         <div class="row">
                             <div class="col-md-6 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].ACCEPT_BIN_LOCATION}}</label>
                                     <input type="text" class="form-control" ng-model="vm.record.locationAcceptBin"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='81'  name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].ACCEPT_BIN_LOCATION, 'Bin_Location_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:11')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].ACCEPT_BIN_LOCATION, 'Bin_Location_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:11')" />
                                 </div>
                             </div>
                         </div>
@@ -137,7 +137,7 @@
                                     <label>{{vm.vari[0].REJECT_RTV_BIN_LOCATION}}</label>
                                     <input type="text" class="form-control" ng-model="vm.record.locationRejectBin"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='81'  name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].REJECT_RTV_BIN_LOCATION, 'Bin_Location_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:12')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].REJECT_RTV_BIN_LOCATION, 'Bin_Location_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:12')" />
                                 </div>
                             </div>
                         </div>
@@ -147,7 +147,7 @@
                                     <label>{{vm.vari[0].MRB_BIN_LOCATION}}</label>
                                     <input type="text" class="form-control" ng-model="vm.record.locationMrbBin"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='81'  name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].MRB_BIN_LOCATION, 'Bin_Location_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:13')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].MRB_BIN_LOCATION, 'Bin_Location_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:13')" />
                                 </div>
                             </div>
                         </div>
@@ -157,7 +157,7 @@
                                     <label>{{vm.vari[0].SCRAP_BIN_LOCATION}}</label>
                                     <input type="text" class="form-control" ng-model="vm.record.locationScrapBin"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='81'  name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].SCRAP_BIN_LOCATION, 'Bin_Location_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:14')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].SCRAP_BIN_LOCATION, 'Bin_Location_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:14')" />
                                 </div>
                             </div>
                         </div>
@@ -167,7 +167,7 @@
                                     <label>{{vm.vari[0].DIT_BIN_LOCATION}}</label>
                                     <input type="text" class="form-control" ng-model="vm.record.locationDitBin"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='81'  name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].DIT_BIN_LOCATION, 'Bin_Location_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:15')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].DIT_BIN_LOCATION, 'Bin_Location_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:15')" />
                                 </div>
                             </div>
                         </div>
@@ -180,14 +180,14 @@
             <div class="row">
                 <div class="col-md-6">
                     <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                        <label class="wrap-label equal-margin" ng-focus="vm.helpModalListener(vm.vari[0].REASON_CODE, 'Reason_Code_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:16')" >{{vm.vari[0].REASON_CODE}}</label>
+                        <label class="wrap-label equal-margin" ng-focus="vm.helpModalListener(vm.vari[0].REASON_CODE, 'Reason_Code_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:16')" >{{vm.vari[0].REASON_CODE}}</label>
                         <div class="row">
                             <div class="col-md-6 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].SCRAP_REASON_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.reasonCdScrap"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='6'  name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].SCRAP_REASON_CODE, 'Reason_Code_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:17')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].SCRAP_REASON_CODE, 'Reason_Code_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:17')" />
                                 </div>
                             </div>
                         </div>
@@ -197,7 +197,7 @@
                                     <label>{{vm.vari[0].REJECT_RTV_REASON_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.reasonCdReject"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='6'  name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].REJECT_RTV_REASON_CODE, 'Reason_Code_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:18')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].REJECT_RTV_REASON_CODE, 'Reason_Code_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:18')" />
                                 </div>
                             </div>
                         </div>
@@ -207,7 +207,7 @@
                                     <label>{{vm.vari[0].DIT_REASON_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.reasonCdDestroy"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='6'  name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].DIT_REASON_CODE, 'Reason_Code_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:19')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].DIT_REASON_CODE, 'Reason_Code_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:19')" />
                                 </div>
                             </div>
                         </div>
@@ -215,14 +215,14 @@
                 </div>
                 <div class="col-md-6" ng-hide="vm.shouldHideItem('costpointQCInspection')">
                     <div style="border: 1px solid #e2e0e1; padding: 10px;">
-                        <label class="wrap-label equal-margin" ng-focus="vm.helpModalListener(vm.vari[0].COSTPOINT_QC_INSPECTION, 'Costpoint_QC_Inspection_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:20')" >{{vm.vari[0].COSTPOINT_QC_INSPECTION}}</label>
+                        <label class="wrap-label equal-margin" ng-focus="vm.helpModalListener(vm.vari[0].COSTPOINT_QC_INSPECTION, 'Costpoint_QC_Inspection_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:20')" >{{vm.vari[0].COSTPOINT_QC_INSPECTION}}</label>
                         <div class="row">
                             <div class="col-md-6 col-sm-12">
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].PREPEND_VALUE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.costpointPrepend"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='4'  name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].PREPEND_VALUE, 'Costpoint_QC_Inspection_GB', 'a1acc29f1486a2c3833ccacd545ef0fa7f9b94dbcf34504dc5651bef491e610c:21')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].PREPEND_VALUE, 'Costpoint_QC_Inspection_GB', '15eee9a1786d33865814a75c4370d259e4a6b3211e4038e79478af1e78d5a50d:21')" />
                                 </div>
                             </div>
                         </div>

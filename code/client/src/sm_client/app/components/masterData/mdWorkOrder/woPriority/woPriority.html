@@ -16,13 +16,13 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SFE_WORK_ORDER_PRIORITY}}"> {{vm.vari[0].SFE_WORK_ORDER_PRIORITY}} </label>
                 <select class="form-control input-sm" ng-disabled="vm.isEditable() || !vm.getCurrentSelectedWorkOrder() || (!vm.isSfePriorityExist() && !vm.recordEdited )"
                 ng-model="vm.sfePriority.priority" ng-change="vm.dataChanged()" ng-disabled="" ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"
-                ng-focus="vm.helpModalListener(vm.vari[0].SFE_WORK_ORDER_PRIORITY, 'Work_Order_Priority', 'd28a6c425fded119daed20bfc536daf77719bc21d875e8ed01423bf140251ddc:0')" ></select>
+                ng-focus="vm.helpModalListener(vm.vari[0].SFE_WORK_ORDER_PRIORITY, 'Work_Order_Priority', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:0')" ></select>
             </div>
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label class="wrap-lablel">{{vm.vari[0].HOST_WORK_ORDER_PRIORITY}}</label>
             <input type="text" validate-number readonly class="form-control input-sm"  ng-model="vm.workOrderData.hostWorkOrderPriority"
-            ng-focus="vm.helpModalListener(vm.vari[0].HOST_WORK_ORDER_PRIORITY, 'Work_Order_Priority', 'd28a6c425fded119daed20bfc536daf77719bc21d875e8ed01423bf140251ddc:1')" >
+            ng-focus="vm.helpModalListener(vm.vari[0].HOST_WORK_ORDER_PRIORITY, 'Work_Order_Priority', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:1')" >
         </div>
     </div>
     <div class="row">
@@ -30,13 +30,13 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIORITY_SEQ}}" >{{vm.vari[0].PRIORITY_SEQ}}</label>
                 <input type="text" validate-number readonly class="form-control" ng-model="vm.sfePriority.prioritySequence"
-                ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_SEQ, 'PRIORITY_SEQUENCE', 'd28a6c425fded119daed20bfc536daf77719bc21d875e8ed01423bf140251ddc:2')">
+                ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_SEQ, 'PRIORITY_SEQUENCE', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:2')">
             </div>
         </div>
         <div class="col-sm-12 col-md-4 col-lg-4">
             <label class="wrap-lablel" >{{vm.vari[0].PROJECT_PRIORITY_RATING}}</label>
             <input type="text" readonly class="form-control input-sm"  ng-model="vm.workOrderData.projectPriorityRating"
-            ng-focus="vm.helpModalListener(vm.vari[0].PROJECT_PRIORITY_RATING, 'PROJECT_PRIORITY_RATING', 'd28a6c425fded119daed20bfc536daf77719bc21d875e8ed01423bf140251ddc:3')">
+            ng-focus="vm.helpModalListener(vm.vari[0].PROJECT_PRIORITY_RATING, 'PROJECT_PRIORITY_RATING', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:3')">
         </div>
     </div>
     <div class="row">
@@ -44,7 +44,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}">{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
                 <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.sfePriority.dateAdded)" readonly
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', 'd28a6c425fded119daed20bfc536daf77719bc21d875e8ed01423bf140251ddc:4')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_ADDED_TO_SYSTEM, 'Date_Added_to_System', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:4')" >
             </div>
         </div>
     </div>
@@ -53,7 +53,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ADDED_BY}}">{{vm.vari[0].ADDED_BY}}</label>
                 <input type="text" readonly class="form-control" ng-model="vm.sfePriority.addedBy" capitalize="true"
-                ng-focus="vm.helpModalListener(vm.vari[0].ADDED_BY, 'Added_By', 'd28a6c425fded119daed20bfc536daf77719bc21d875e8ed01423bf140251ddc:5')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].ADDED_BY, 'Added_By', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:5')" >
             </div>
         </div>
     </div>
@@ -62,7 +62,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.sfePriority.dateModified)" readonly name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'd28a6c425fded119daed20bfc536daf77719bc21d875e8ed01423bf140251ddc:6')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:6')" >
             </div>
         </div>
     </div>
@@ -71,7 +71,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" readonly maxlength="20" class="form-control" ng-model="vm.sfePriority.whoModified" capitalize="true"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'd28a6c425fded119daed20bfc536daf77719bc21d875e8ed01423bf140251ddc:7')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '61755f2dfa98e927ad1c5aea0ff45be777043c8974eb28455e75be0e2bf82d05:7')" >
             </div>
         </div>
     </div>

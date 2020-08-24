@@ -9,7 +9,7 @@
                     ng-disabled="vm.readOnly || !vm.domain.isCreatingNewTitleOccupation || vm.titleOccupationRecord.businessUnit != vm.userData.businessUnit "
                     capitalize="true"
                  name="none" autocomplete="off"
-                 ng-focus="vm.helpModalListener(vm.vari[0].TITLE_OCCUPATION, 'Title_Occupation', '164b2981bc6d2daf1b2f2de2c267df6ee43ee95da82f9d4720b9c4f0f0cf0e57:0')" >
+                 ng-focus="vm.helpModalListener(vm.vari[0].TITLE_OCCUPATION, 'Title_Occupation', 'b1d51d38713e40d5a311e847f1f9548c6f79cd50502f171568964b9040ad0373:0')" >
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
@@ -20,7 +20,7 @@
                     ng-change="vm.onRecordChange()"
                     ng-disabled="vm.readOnly || vm.titleOccupationRecord.rstatus == 'I' ||  vm.titleOccupationRecord.businessUnit != vm.userData.businessUnit"
                  name="none" autocomplete="off"
-                 ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '164b2981bc6d2daf1b2f2de2c267df6ee43ee95da82f9d4720b9c4f0f0cf0e57:1')" >
+                 ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'b1d51d38713e40d5a311e847f1f9548c6f79cd50502f171568964b9040ad0373:1')" >
             </div>
         </div>
     </div>
@@ -39,7 +39,7 @@
                     ng-change="vm.onRecordChange()"
                     ng-disabled="true"
                  name="none" autocomplete="off"
-                 ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '164b2981bc6d2daf1b2f2de2c267df6ee43ee95da82f9d4720b9c4f0f0cf0e57:2')" >
+                 ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'b1d51d38713e40d5a311e847f1f9548c6f79cd50502f171568964b9040ad0373:2')" >
             </div>
         </div>
     </div>
@@ -48,14 +48,14 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" class="form-control" ng-model="vm.titleOccupationRecord.revisedBy" readonly name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '164b2981bc6d2daf1b2f2de2c267df6ee43ee95da82f9d4720b9c4f0f0cf0e57:3')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'b1d51d38713e40d5a311e847f1f9548c6f79cd50502f171568964b9040ad0373:3')" >
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.titleOccupationRecord.dateRevised)" readonly name="none"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '164b2981bc6d2daf1b2f2de2c267df6ee43ee95da82f9d4720b9c4f0f0cf0e57:4')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'b1d51d38713e40d5a311e847f1f9548c6f79cd50502f171568964b9040ad0373:4')" >
             </div>
         </div>
     </div>

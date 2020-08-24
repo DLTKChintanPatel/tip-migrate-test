@@ -8,7 +8,7 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPORT_SETUP_TYPE}}">{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
                             <input type="text" maxlength="20" class="form-control uppercase" ng-model="vm.domain.currentSelectedRecord.ncRptType" ng-disabled="vm.domain.newRecord != true"
                             ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:0')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:0')" >
                         </div>
                     </div>
                 </div>
@@ -19,7 +19,7 @@
                             <input type="text" validate-number maxlength="10" min="1"
                             onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57"
                             class="form-control" ng-model="vm.domain.currentSelectedRecord.ncRptTypeOrder" ng-change="vm.domain.recordIsEdited()"
-                            ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:1')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:1')" >
                         </div>
                     </div>
                 </div>
@@ -30,14 +30,14 @@
                     <div class="row">
                         <div class="col-md-12"> 
                             <input type="radio" ng-model="vm.domain.currentSelectedRecord.ncRptIntExt" ng-change="vm.domain.recordIsEdited()" value="I"
-                            ng-focus="vm.helpModalListener(vm.vari[0].INTERNAL, 'Report_for_Internal_or_External_Use', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:2')"/>
+                            ng-focus="vm.helpModalListener(vm.vari[0].INTERNAL, 'Report_for_Internal_or_External_Use', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:2')"/>
                             <label>{{vm.vari[0].INTERNAL}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12"> 
                             <input type="radio" ng-model="vm.domain.currentSelectedRecord.ncRptIntExt" ng-change="vm.domain.recordIsEdited()" value="N"
-                            ng-focus="vm.helpModalListener(vm.vari[0].EXTERNAL, 'Report_for_Internal_or_External_Use', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:3')" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].EXTERNAL, 'Report_for_Internal_or_External_Use', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:3')" />
                             <label>{{vm.vari[0].EXTERNAL}}</label>
                         </div>
                     </div>
@@ -49,7 +49,7 @@
                 <div class="equal-margin has-feedback">
                     <label>{{vm.vari[0].DEFAULT_THE_INCLUDE_POP_UP_INFORMATION}}</label>
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.defaultPopupCheckbox"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_THE_INCLUDE_POP_UP_INFORMATION, 'Default_the_report_CB_Checked_True', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:4')" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_THE_INCLUDE_POP_UP_INFORMATION, 'Default_the_report_CB_Checked_True', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:4')" />
                 </div>
             </div>
         </div>
@@ -92,7 +92,7 @@
                                     <label>{{vm.vari[0].ENABLE_SUPPLIER_EMAIL_DESTINATION}}</label>
                                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                     ng-model="vm.domain.currentSelectedRecord.ncEnableSupEmailDest"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_SUPPLIER_EMAIL_DESTINATION, 'Email_Mass_NCs_CAs_to_Sup', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:5')" />
+                                    ng-focus="vm.helpModalListener(vm.vari[0].ENABLE_SUPPLIER_EMAIL_DESTINATION, 'Email_Mass_NCs_CAs_to_Sup', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:5')" />
                                 </div>
                             </div>
                             <div class="row">
@@ -100,7 +100,7 @@
                                     <label>{{vm.vari[0].HEADER}}</label>
                                     <input type="text" maxlength="255" class="form-control" ng-model="vm.domain.currentSelectedRecord.ncHeaderMessage"
                                     ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].HEADER, 'Email_Mass_NCs_CAs_to_Sup', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:6')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].HEADER, 'Email_Mass_NCs_CAs_to_Sup', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:6')" >
                                 </div>
                             </div>
                             <div class="row">
@@ -108,14 +108,14 @@
                                     <label>{{vm.vari[0].SUBJECT}}</label>
                                     <input type="text" maxlength="255" class="form-control" ng-model="vm.domain.currentSelectedRecord.ncHeaderSubject"
                                     ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].SUBJECT, 'Email_Mass_NCs_CAs_to_Sup', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:7')">
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SUBJECT, 'Email_Mass_NCs_CAs_to_Sup', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:7')">
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
                                     <label>{{vm.vari[0].FROM}}</label>
                                     <input type="text" maxlength="255" class="form-control" ng-model="vm.domain.currentSelectedRecord.ncHeaderFrom" ng-change="vm.domain.recordIsEdited()"
-                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Email_Mass_NCs_CAs_to_Sup', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:8')" >
+                                    name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Email_Mass_NCs_CAs_to_Sup', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:8')" >
                                 </div>
                             </div>
                         </div>
@@ -128,7 +128,7 @@
                                             <div class="col-md-12"> <!-- Default Value is R -->
                                                 <input type="radio" ng-model="vm.domain.currentSelectedRecord.massEmailSelection"
                                                 ng-disabled="vm.domain.currentSelectedRecord.ncEnableSupEmailDest != 'T'" ng-change="vm.domain.recordIsEdited()" value="Q"
-                                                ng-focus="vm.helpModalListener(vm.vari[0].QUALITY_CONTACT, 'Email_Mass_NCs_CAs_to_Sup', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:9')" />
+                                                ng-focus="vm.helpModalListener(vm.vari[0].QUALITY_CONTACT, 'Email_Mass_NCs_CAs_to_Sup', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:9')" />
                                                 <label>{{vm.vari[0].QUALITY_CONTACT}}</label>
                                             </div>
                                         </div>
@@ -136,7 +136,7 @@
                                             <div class="col-md-12"> <!-- Default Value is R -->
                                                 <input type="radio" ng-model="vm.domain.currentSelectedRecord.massEmailSelection"
                                                 ng-disabled="vm.domain.currentSelectedRecord.ncEnableSupEmailDest != 'T'" ng-change="vm.domain.recordIsEdited()" value="R"
-                                                ng-focus="vm.helpModalListener(vm.vari[0].RATING_LETTER_CONTACT, 'Email_Mass_NCs_CAs_to_Sup', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:10')" />
+                                                ng-focus="vm.helpModalListener(vm.vari[0].RATING_LETTER_CONTACT, 'Email_Mass_NCs_CAs_to_Sup', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:10')" />
                                                 <label>{{vm.vari[0].RATING_LETTER_CONTACT}}</label>
                                             </div>
                                         </div>
@@ -158,7 +158,7 @@
                                 <label>{{vm.vari[0].NEW_ONLY}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                 ng-model="vm.domain.currentSelectedRecord.allowReportNew"
-                                ng-focus="vm.helpModalListener(vm.vari[0].NEW_ONLY, 'Report_Stypel_Available', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:11')" />
+                                ng-focus="vm.helpModalListener(vm.vari[0].NEW_ONLY, 'Report_Stypel_Available', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:11')" />
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
@@ -166,7 +166,7 @@
                                 <label>{{vm.vari[0].WCA_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                 ng-model="vm.domain.currentSelectedRecord.allowReportWca"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WCA_APP, 'Report_Stypel_Available', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:12')" />
+                                ng-focus="vm.helpModalListener(vm.vari[0].WCA_APP, 'Report_Stypel_Available', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:12')" />
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
@@ -174,7 +174,7 @@
                                 <label>{{vm.vari[0].WCL_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                 ng-model="vm.domain.currentSelectedRecord.allowReportWcl"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WCL_APP, 'Report_Stypel_Available', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:13')" />
+                                ng-focus="vm.helpModalListener(vm.vari[0].WCL_APP, 'Report_Stypel_Available', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:13')" />
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
@@ -182,7 +182,7 @@
                                 <label>{{vm.vari[0].SPR_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                 ng-model="vm.domain.currentSelectedRecord.allowReportSpr"
-                                ng-focus="vm.helpModalListener(vm.vari[0].SPR_APP, 'Report_Stypel_Available', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:14')" />
+                                ng-focus="vm.helpModalListener(vm.vari[0].SPR_APP, 'Report_Stypel_Available', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:14')" />
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
@@ -190,7 +190,7 @@
                                 <label>{{vm.vari[0].WD_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                 ng-model="vm.domain.currentSelectedRecord.allowReportWd"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WD_APP, 'Report_Stypel_Available', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:15')"/>
+                                ng-focus="vm.helpModalListener(vm.vari[0].WD_APP, 'Report_Stypel_Available', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:15')"/>
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
@@ -198,7 +198,7 @@
                                 <label>{{vm.vari[0].CLS_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                 ng-model="vm.domain.currentSelectedRecord.allowReportCls"
-                                ng-focus="vm.helpModalListener(vm.vari[0].CLS_APP, 'Report_Stypel_Available', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:16')" />
+                                ng-focus="vm.helpModalListener(vm.vari[0].CLS_APP, 'Report_Stypel_Available', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:16')" />
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
@@ -206,7 +206,7 @@
                                 <label>{{vm.vari[0].WPD_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                 ng-model="vm.domain.currentSelectedRecord.allowReportWpd"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WPD_APP, 'Report_Stypel_Available', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:17')" />
+                                ng-focus="vm.helpModalListener(vm.vari[0].WPD_APP, 'Report_Stypel_Available', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:17')" />
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
@@ -214,7 +214,7 @@
                                 <label>{{vm.vari[0].WA_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                 ng-model="vm.domain.currentSelectedRecord.allowReportWa"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WA_APP, 'Report_Stypel_Available', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:18')" />
+                                ng-focus="vm.helpModalListener(vm.vari[0].WA_APP, 'Report_Stypel_Available', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:18')" />
                             </div>
                         </div>
                         <div class="col-sm-6 col-md-4 col-lg-4"> 
@@ -222,7 +222,7 @@
                                 <label>{{vm.vari[0].VD_APP}}</label>
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"
                                 ng-model="vm.domain.currentSelectedRecord.allowReportVd"
-                                ng-focus="vm.helpModalListener(vm.vari[0].VD_APP, 'Report_Stypel_Available', '72b81e17c825f4be815700c0002c3765e4c41f70aa0ee1bb6f8769653a444fdf:19')" />
+                                ng-focus="vm.helpModalListener(vm.vari[0].VD_APP, 'Report_Stypel_Available', 'fbc2019ebf99922ea4d49e058400d45e9992808923efa641fd29de9253c4a3dd:19')" />
                             </div>
                         </div>
                     </div>

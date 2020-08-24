@@ -10,7 +10,7 @@
                             <label>
                                 <span>
                                     <input type="radio" value="O" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.autoGenSerialNumber"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].OFF, 'Auto_Generate_Serial_Numbers', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:0')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].OFF, 'Auto_Generate_Serial_Numbers', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:0')" >
                                     {{vm.vari[0].OFF}}
                                 </span>
                             </label>
@@ -19,7 +19,7 @@
                             <label>
                                 <span>
                                     <input type="radio" value="S" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.autoGenSerialNumber"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].FROM_SCREEN, 'Auto_Generate_Serial_Numbers', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:1')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].FROM_SCREEN, 'Auto_Generate_Serial_Numbers', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:1')" >
                                     {{vm.vari[0].FROM_SCREEN}}
                                 </span>
                             </label>
@@ -28,7 +28,7 @@
                             <label>
                                 <span>
                                     <input type="radio" value="I" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.autoGenSerialNumber"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].FROM_INTERFACE, 'Auto_Generate_Serial_Numbers', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:2')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].FROM_INTERFACE, 'Auto_Generate_Serial_Numbers', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:2')" >
                                     {{vm.vari[0].FROM_INTERFACE}}
                                 </span>
                             </label>
@@ -44,7 +44,7 @@
                             <label>
                                 <span>
                                     <input type="radio" value="P" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.itemmasterdomain.snSetupObj.snUniqueOrSnPn == 'S' || vm.disableForPartFamily()"
-                                    ng-model="vm.itemMasterRecord.serialNumberUniqueness" ng-focus="vm.helpModalListener(vm.vari[0].PART_SERIAL_NUMBER, 'Serial_Number_Unqns', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:3')" >
+                                    ng-model="vm.itemMasterRecord.serialNumberUniqueness" ng-focus="vm.helpModalListener(vm.vari[0].PART_SERIAL_NUMBER, 'Serial_Number_Unqns', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:3')" >
                                     {{vm.vari[0].PART_SERIAL_NUMBER}}
                                 </span>
                             </label>
@@ -53,7 +53,7 @@
                             <label>
                                 <span>
                                     <input type="radio" value="S" ng-change="vm.dataChanged(); " ng-disabled="vm.isScreenReadOnly || vm.itemmasterdomain.snSetupObj.snUniqueOrSnPn == 'P' || vm.disableForPartFamily()"
-                                    ng-model="vm.itemMasterRecord.serialNumberUniqueness" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER_UNIQUE, 'Serial_Number_Unqns', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:4')" >
+                                    ng-model="vm.itemMasterRecord.serialNumberUniqueness" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER_UNIQUE, 'Serial_Number_Unqns', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:4')" >
                                     {{vm.vari[0].SERIAL_NUMBER_UNIQUE}}
                                 </span>
                             </label>
@@ -63,7 +63,7 @@
                                 <span>
                                     <input type="radio" value="F" ng-change="vm.dataChanged(); vm.itemMasterRecord.serialNumberUniqueness !='F'? (itemMasterRecord.partFamily = ''):'' "
                                     ng-disabled="vm.isScreenReadOnly || vm.itemmasterdomain.snSetupObj.snUniqueOrSnPn == 'S' || vm.disableForPartFamily()"
-                                    ng-model="vm.itemMasterRecord.serialNumberUniqueness" ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Serial_Number_Unqns', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:5')" >
+                                    ng-model="vm.itemMasterRecord.serialNumberUniqueness" ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Serial_Number_Unqns', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:5')" >
                                     {{vm.vari[0].PART_FAMILY}}
                                 </span>
                             </label>
@@ -80,7 +80,7 @@
                         <span>
                             <input type="text" maxlength="40" id="startSn" class="form-control" ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly || vm.disableForPartFamily()" ng-model="vm.itemMasterRecord.startingSerialNumber" capitalize="true" name="startSn"
-                            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:6')" >
+                            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:6')" >
                         </span>
                     </div>
                 </div>
@@ -90,7 +90,7 @@
                         <span>
                             <input type="text" maxlength="40" id="lastSn" class="form-control" ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly || vm.disableForPartFamily()"  ng-model="vm.itemMasterRecord.lastSerialNumberUsed" capitalize="true" name="lastSn"
-                            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LAST_SERIAL_NUMBER_USED, 'Last_Serial_Number', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:7')">
+                            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LAST_SERIAL_NUMBER_USED, 'Last_Serial_Number', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:7')">
                         </span>
                     </div>
                 </div>
@@ -100,7 +100,7 @@
                         <span>
                             <input type="text" maxlength="40" id="endSn" class="form-control" ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly || vm.disableForPartFamily()"  ng-model="vm.itemMasterRecord.endingSerialNumber" capitalize="true" name="endSn"
-                            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:8')" >
+                            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:8')" >
                         </span>
                     </div>
                 </div>
@@ -110,7 +110,7 @@
                         <span>
                             <input type="text" maxlength="50" ng-blur="vm.validatePnFamily()" id="partFamily" class="form-control" ng-change="vm.dataChanged()"
                             ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.serialNumberUniqueness != 'F'"  ng-model="vm.itemMasterRecord.partFamily" capitalize="true"
-                            name="partFamily" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Part_Family', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:9')" >
+                            name="partFamily" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Part_Family', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:9')" >
                             <span ng-click="vm.openPartFind()" ng-hide="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </span>
                     </div>
@@ -121,7 +121,7 @@
                         <span>
                             <input type="text" maxlength="40" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.disableForPartFamily()"
                             ng-model="vm.itemMasterRecord.patternNumber" name="none" capitalize="true" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:10')">
+                            ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:10')">
                         </span>
                     </div>
                 </div>
@@ -135,7 +135,7 @@
                         <span>
                             <input type="checkbox" ng-change="vm.dataChanged(); vm.promptCustSnInforChanged()" ng-disabled="vm.isScreenReadOnly"
                             ng-model="vm.itemMasterRecord.promptCustSnInfo" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-focus="vm.helpModalListener(vm.vari[0].PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT, 'Prompt_for_Customer_SN_during', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:11')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT, 'Prompt_for_Customer_SN_during', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:11')" >
                             {{vm.vari[0].PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT}}
                         </span>
                     </label>
@@ -145,7 +145,7 @@
                         <span>
                             <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.promptCustSnInfo == 'F'"
                             ng-model="vm.itemMasterRecord.allowQtyGreaterThanOne" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_QUANTITIES_GREATER_THAN_ONE, 'Allow_Qty_GreaterThan_1', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:12')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_QUANTITIES_GREATER_THAN_ONE, 'Allow_Qty_GreaterThan_1', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:12')" >
                             {{vm.vari[0].ALLOW_QUANTITIES_GREATER_THAN_ONE}}
                         </span>
                     </label>
@@ -154,7 +154,7 @@
                     <label>
                         <span>
                             <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.manageByAssetNumber"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].MANAGE_BY_ASSET_NUMBER, 'Manage_By_Asset_Num', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:13')">
+                            ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].MANAGE_BY_ASSET_NUMBER, 'Manage_By_Asset_Num', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:13')">
                             {{vm.vari[0].MANAGE_BY_ASSET_NUMBER}}
                         </span>
                     </label>
@@ -163,7 +163,7 @@
                     <label>
                         <span>
                             <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.externallyManaged"
-                            ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].EXTERNALLY_MANAGED, 'Externally_Managed', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:14')">
+                            ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].EXTERNALLY_MANAGED, 'Externally_Managed', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:14')">
                             {{vm.vari[0].EXTERNALLY_MANAGED}}
                         </span>
                     </label>
@@ -172,7 +172,7 @@
                     <label>
                         <span>
                             <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.allowSnSpecialChars" ng-true-value="'T'"
-                            ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_SPECIAL_CHARACTER_SC_TO_BE_EMBEDDED_IN_A_SERIAL_NUMBER, 'Allow_Special_Character_in_a_Serial_Number', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:15')">
+                            ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_SPECIAL_CHARACTER_SC_TO_BE_EMBEDDED_IN_A_SERIAL_NUMBER, 'Allow_Special_Character_in_a_Serial_Number', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:15')">
                             {{vm.vari[0].ALLOW_SPECIAL_CHARACTER_SC_TO_BE_EMBEDDED_IN_A_SERIAL_NUMBER}}
                         </span>
                     </label>
@@ -184,7 +184,7 @@
                         <span>
                             <input type="checkbox" ng-change="vm.dataChanged(); vm.lowerLevelConfigChanged()" ng-disabled="vm.isScreenReadOnly"
                             ng-model="vm.itemMasterRecord.allowDupLlForAQty" ng-true-value="'T'" ng-false-value="'F'"
-                            ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_A_SET_NUMBER_OF_LOWER_LEVEL_CONFIGURATIONS, 'Allow_Unique_Serial_LL_Configs', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:16')">
+                            ng-focus="vm.helpModalListener(vm.vari[0].ALLOW_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_A_SET_NUMBER_OF_LOWER_LEVEL_CONFIGURATIONS, 'Allow_Unique_Serial_LL_Configs', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:16')">
                             {{vm.vari[0].ALLOW_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_A_SET_NUMBER_OF_LOWER_LEVEL_CONFIGURATIONS }}
                         </span>
                     </label>
@@ -195,7 +195,7 @@
                             <input type="text" validate-number class="form-control" min="-9999999999" max="9999999999"
                             ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.allowDupLlForAQty == 'F'" ng-change="vm.dataChanged()"
                             ng-model="vm.itemMasterRecord.allowDupLlForQty" class="form-control margin-btn-rows"
-                            ng-focus="vm.helpModalListener(vm.vari[0].MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER, 'Max_Num_Allowed_Per_SN', 'af1969ffedc432277b7a0b01ebfe3168df2fe39b9a87198a5df87d76eee12057:17')">
+                            ng-focus="vm.helpModalListener(vm.vari[0].MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER, 'Max_Num_Allowed_Per_SN', 'ca48afba6d33a7e4fabade58233469aa4f2c04ca2b7ba283cd2c55c9c6c38bf4:17')">
                         </span>
                     </label>
                 </div>

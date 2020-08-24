@@ -5,7 +5,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION}}">{{vm.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION}}</label>
                 <input type="text" maxlength="20" id="industrialSecClass" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
                 class="form-control" ng-model="vm.record.industrialSecClass" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="industrialSecClass" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION, 'Industrial_Security_Classification', '5e1d8720be07ef4e0cf2b6a8424a9ae5c1641bbf92e8d54968df22602d591628:0')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].INDUSTRIAL_SECURITY_CLASSIFICATION, 'Industrial_Security_Classification', '8eb9d385b1844b04d91ce426b7a0ca88eec9d5d5bf92e944ab54d523c6d0dc74:0')" >
             </div>
         </div>
     </div>
@@ -15,7 +15,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="40" class="form-control" ng-disabled="vm.domain.viewOnly" ng-model="vm.record.industrialSecClassDesc" ng-change="vm.domain.recordIsEdited()"
-                    id="industrialSecClassDesc" name="industrialSecClassDesc" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '5e1d8720be07ef4e0cf2b6a8424a9ae5c1641bbf92e8d54968df22602d591628:1')" >
+                    id="industrialSecClassDesc" name="industrialSecClassDesc" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '8eb9d385b1844b04d91ce426b7a0ca88eec9d5d5bf92e944ab54d523c6d0dc74:1')" >
                 </div>
             </div>
         </div>
@@ -24,7 +24,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '5e1d8720be07ef4e0cf2b6a8424a9ae5c1641bbf92e8d54968df22602d591628:2')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '8eb9d385b1844b04d91ce426b7a0ca88eec9d5d5bf92e944ab54d523c6d0dc74:2')" >
                 </div>
             </div>
         </div> 
@@ -33,14 +33,14 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5e1d8720be07ef4e0cf2b6a8424a9ae5c1641bbf92e8d54968df22602d591628:3')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '8eb9d385b1844b04d91ce426b7a0ca88eec9d5d5bf92e944ab54d523c6d0dc74:3')" >
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                     <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5e1d8720be07ef4e0cf2b6a8424a9ae5c1641bbf92e8d54968df22602d591628:4')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '8eb9d385b1844b04d91ce426b7a0ca88eec9d5d5bf92e944ab54d523c6d0dc74:4')" >
                 </div>
             </div>
         </div>      

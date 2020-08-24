@@ -21,55 +21,62 @@
                 <div class="col-sm-12">
                     <label>
                         <input type="checkbox" id="bqrDate" disabled ng-checked="vm.domain.settings.qualUsesDateRec == 'T'"
-                        ng-focus="vm.helpModalListener(vm.vari[0].BASE_QUALITY_RATINGS_ON_RECEIVED_DATE2, 'Base_Quality_ratings', '9a1af192d4b19125d599844b6647bb1e4cdf1a854bdd894a955a76e61939e0e8:0')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].BASE_QUALITY_RATINGS_ON_RECEIVED_DATE2, 'Base_Quality_ratings', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:0')" >
                         {{vm.vari[0].BASE_QUALITY_RATINGS_ON_RECEIVED_DATE2}}
                     </label>
                 </div>
                 <div class="col-sm-12">
                     <label for="">{{vm.vari[0].RECEIVING_ACTIVITY}}</label>
                     <input type="text" size="8" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.riQuality.activeAbbr" name="activityItem"
-                    name="activityItem" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVING_ACTIVITY, 'Activity', '9a1af192d4b19125d599844b6647bb1e4cdf1a854bdd894a955a76e61939e0e8:1')" >
+                    name="activityItem" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVING_ACTIVITY, 'Activity', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:1')" >
                 </div>
             </div>
             <div class="col-md-5 col-sm-12">
                 <div class="col-sm-12">
                     <div class="col-sm-4"></div>
                     <div class="col-sm-4">
-                        <label for="" ng-focus="vm.helpModalListener(vm.vari[0].PIECES, 'Pieces_Lots', '9a1af192d4b19125d599844b6647bb1e4cdf1a854bdd894a955a76e61939e0e8:2')" >{{vm.vari[0].PIECES}}</label>
+                        <label for="" ng-focus="vm.helpModalListener(vm.vari[0].PIECES, 'Pieces_Lots', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:2')" >{{vm.vari[0].PIECES}}</label>
                     </div>
                     <div class="col-sm-4">
-                        <label for="" ng-focus="vm.helpModalListener(vm.vari[0].LOTS, 'Pieces_Lots', '9a1af192d4b19125d599844b6647bb1e4cdf1a854bdd894a955a76e61939e0e8:3')" >{{vm.vari[0].LOTS}}</label>
-                    </div>
-                </div>
-                <div class="col-sm-12">
-                    <div class="col-sm-4"><label style="float:right" ng-focus="vm.helpModalListener(vm.vari[0].ACCEPTED, 'Pieces_Accepted', '9a1af192d4b19125d599844b6647bb1e4cdf1a854bdd894a955a76e61939e0e8:4')" >{{vm.vari[0].ACCEPTED}}</label></div>
-                    <div class="col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="accetedPieces" readonly ng-model="vm.domain.riQuality.qualityPieces.qtyAccepted" name="accetedPieces" name="accetedPieces" autocomplete="off">
-                    </div>
-                    <div class="col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="acceptedLots" readonly ng-model="vm.domain.riQuality.qualityLots.qtyAccepted" name="acceptedLots" name="acceptedLots" autocomplete="off">
+                        <label for="" ng-focus="vm.helpModalListener(vm.vari[0].LOTS, 'Pieces_Lots', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:3')" >{{vm.vari[0].LOTS}}</label>
                     </div>
                 </div>
                 <div class="col-sm-12">
-                    <div class="col-sm-4"><label style="float:right" ng-focus="vm.helpModalListener(vm.vari[0].REJECTED, 'Pieces_Rejected', '9a1af192d4b19125d599844b6647bb1e4cdf1a854bdd894a955a76e61939e0e8:5')" >{{vm.vari[0].REJECTED}}</label></div>
+                    <div class="col-sm-4"><label style="float:right">{{vm.vari[0].ACCEPTED}}</label></div>
                     <div class="col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="rejectedPieces" readonly ng-model="vm.domain.riQuality.qualityPieces.qtyRejected" name="rejectedPieces" name="rejectedPieces" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="accetedPieces" readonly ng-model="vm.domain.riQuality.qualityPieces.qtyAccepted" name="accetedPieces" name="accetedPieces" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PIECES_ACCEPTED, 'Pieces_Accepted', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:4')" >
                     </div>
                     <div class="col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="rejectedLots" readonly ng-model="vm.domain.riQuality.qualityLots.qtyRejected" name="rejectedLots" name="rejectedLots" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="acceptedLots" readonly ng-model="vm.domain.riQuality.qualityLots.qtyAccepted" name="acceptedLots" name="acceptedLots" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOTS_ACCEPTED, 'LOTS_ACCEPTED', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:5')" >
                     </div>
                 </div>
                 <div class="col-sm-12">
-                    <div class="col-sm-4"><label  style="float:right" ng-focus="vm.helpModalListener(vm.vari[0].ACCEPTED, 'Pieces_Percentage_Acceptable', '9a1af192d4b19125d599844b6647bb1e4cdf1a854bdd894a955a76e61939e0e8:6')" >% {{vm.vari[0].ACCEPTED}}</label></div>
+                    <div class="col-sm-4"><label style="float:right">{{vm.vari[0].REJECTED}}</label></div>
                     <div class="col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="percentAcceptedPieces" readonly ng-model="vm.domain.riQuality.qualityPieces.result" name="percentAcceptedPieces" name="percentAcceptedPieces" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="rejectedPieces" readonly ng-model="vm.domain.riQuality.qualityPieces.qtyRejected" name="rejectedPieces" name="rejectedPieces" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PIECES_REJECTED, 'Pieces_Rejected', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:6')">
                     </div>
                     <div class="col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="percentAcceptedLots" readonly ng-model="vm.domain.riQuality.qualityLots.result" name="percentAcceptedLots" name="percentAcceptedLots" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="rejectedLots" readonly ng-model="vm.domain.riQuality.qualityLots.qtyRejected" name="rejectedLots" name="rejectedLots" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOTS_REJECTED, 'LOTS_REJECTED', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:7')">
                     </div>
-                    <div class="col-sm-8"><label style="float:right" ng-focus="vm.helpModalListener(vm.vari[0].RI_QUALITY_RATING, 'RI_Quality_Rating', '9a1af192d4b19125d599844b6647bb1e4cdf1a854bdd894a955a76e61939e0e8:7')" >{{vm.vari[0].RI_QUALITY_RATING}}</label></div>
+                </div>
+                <div class="col-sm-12">
+                    <div class="col-sm-4"><label  style="float:right">% {{vm.vari[0].ACCEPTED}}</label></div>
                     <div class="col-sm-4">
-                        <input type="text" size="8" class="form-control input-sm" id="riQualityRating" readonly ng-model="vm.domain.riQuality.result" name="riQualityRating" name="riQualityRating" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="percentAcceptedPieces" readonly ng-model="vm.domain.riQuality.qualityPieces.result" name="percentAcceptedPieces" name="percentAcceptedPieces" autocomplete="off"
+                        ng-focus="vm.helpModalListener('%' + vm.vari[0].PIECES_ACCEPTED, 'Pieces_Percentage_Acceptable', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:8')" >
+                    </div>
+                    <div class="col-sm-4">
+                        <input type="text" size="8" class="form-control input-sm" id="percentAcceptedLots" readonly ng-model="vm.domain.riQuality.qualityLots.result" name="percentAcceptedLots" name="percentAcceptedLots" autocomplete="off"
+                        ng-focus="vm.helpModalListener('%' + vm.vari[0].LOTS_ACCEPTED, 'LOTS_PERCENTAGE_ACCEPTABLE', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:9')" >
+                    </div>
+                    <div class="col-sm-8"><label style="float:right">{{vm.vari[0].RI_QUALITY_RATING}}</label></div>
+                    <div class="col-sm-4">
+                        <input type="text" size="8" class="form-control input-sm" id="riQualityRating" readonly ng-model="vm.domain.riQuality.result" name="riQualityRating" name="riQualityRating" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].RI_QUALITY_RATING, 'RI_Quality_Rating', '096f8b02ad7d2a923830e6233b02d59f70f8a240f49dcf913932e51c61a45e1b:10')" >
                     </div>
                 </div>
                 <div class="col-sm-12">&nbsp;</div>
