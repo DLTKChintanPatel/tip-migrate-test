@@ -1,4 +1,4 @@
-// LINT_TAG 42DDF975357F63835FFFEAE57C74909215392AB70B20C2A5898B0342A60CCDEC
+// LINT_TAG A4EEEA757C9A8F195CC47866CE1A1DD3417F7C3D5B00DD81A3BBF60A83C70FA5
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1983,7 +1983,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
     checkEditPastWe() {
         this.keywordEditable = false;
-        if (this.domain.dmData.dmType && this.userData.menuAccessMap.DMtsEvaluation659.accessType === "E") {
+        if (this.domain.dmData.dmType && this.userData.menuAccessMap.DMtsEvaluation659.accessType === "E" && this.domain.pwAdmin && this.domain.pwAdmin.alwEditWoRev == "T") {
             if (this.domain.dmData.dmType.editCommentsWoReverse === "T") {
                 this.lookUpUIElementById["27"].isReadOnly = false;
                 this.commentAttachmentSetting.isViewOnly = false;
