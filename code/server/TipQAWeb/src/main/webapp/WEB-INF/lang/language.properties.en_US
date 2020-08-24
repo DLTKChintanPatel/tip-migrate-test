@@ -10301,3 +10301,5 @@ GT_CRIT_RESULT_VALID_PREVENT = Please enter a Result Description for Code %1% be
 PLEASE_ENTER_A_VALID_STANDARD_ASSET_NUMBER_FROM_THE_CURRENTLY_SELECTED_STOCK_ROOM_ASSET_TYPE_COMBINATION = Please Enter a Valid Standard Asset Number from the Currently Selected Stock Room / Asset Type Combination.
 DISPOSITION_REQUIRED=Disposition Code required and found empty for letter
 WHEN_CHANGING_OPERATION_CODE_USING_THE_MODIFY_KEY_DATA_SCREEN_UPDATE_THE_OPERATION_CODE_FOR_THE_ENTIRE_TC_CHAIN = When changing Operation Code using the Modify Key Data screen, update the Operation Code for the entire Traceable Configuration Chain
+GT_MASTER_COPY_WIZARD = GT Master Copy Wizard
+EXCLUDE_THE_FOLLOWING_FIELDS_WHEN_GENERATING_NEW_TOOL_NUMBERS = Exclude the following fields when generating new Tool Number(s)
