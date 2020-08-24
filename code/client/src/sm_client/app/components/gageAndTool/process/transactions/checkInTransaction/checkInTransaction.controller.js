@@ -1,4 +1,4 @@
-// LINT_TAG 8A5247A9E04779955350F07C955B0E020D0C94D10440B9F40DFD821A5D7EBB61
+// LINT_TAG C433D2A425D60D0E189DAE4A924B6C246842A047C4FC3CE1899AA98ECD5997E5
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -846,7 +846,8 @@ class CheckInTransactionController extends ComponentController {
     }
 
     assetNumberFindFormGridClickOK(dataList, multiple) {
-        if (multiple) {
+        //if (multiple) {
+        if (dataList && dataList.length > 0) {
             let params = {
                 "toolNumList":  dataList.map(row => row.toolNum),
                 "gtype":        this.userData.gtData.gtype,
@@ -865,10 +866,11 @@ class CheckInTransactionController extends ComponentController {
                     }
                 });
             }
-        } else {
-            this.domain.transactionTreeData = dataList ? dataList : [];
-            this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
         }
+        // } else {
+        //     this.domain.transactionTreeData = dataList ? dataList : [];
+        //     this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+        // }
         angular.element('#assetNumberQuery').modal('hide');
     }
 
