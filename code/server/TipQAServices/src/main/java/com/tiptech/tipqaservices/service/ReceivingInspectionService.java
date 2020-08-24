@@ -1,4 +1,4 @@
-// LINT_TAG 4E7C4353A237CE4D34D24AAF6FF223F252A4C924E4AB748450760DB9814E9E67
+// LINT_TAG B673035E1F311B32D996B5E83736E8C6137C2EEAE778A27B32C5B9861EA2A5AA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4494,8 +4494,8 @@ public class ReceivingInspectionService {
                     }
                     for(RiTransact rt : req.getTransactList()) {
                         if(isNullorEmpty(rt.getTraceCode()) && rt.getRiTransactSn() == 0) {
-                            rt.setTraceCode(generateShortTraceCode(latestShortTraceCode));
                             latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
+                            rt.setTraceCode(generateShortTraceCode(latestShortTraceCode));
                         }
                     }
                     riSetup.setLastShortValueUsed(generateShortTraceCode(latestShortTraceCode));
@@ -5472,8 +5472,8 @@ public class ReceivingInspectionService {
                     if(isNull(latestShortTraceCode)) {
                         latestShortTraceCode = 0L;
                     }
-                    newTransact.setTraceCode(generateShortTraceCode(latestShortTraceCode));
                     latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
+                    newTransact.setTraceCode(generateShortTraceCode(latestShortTraceCode));
                     riSetup.setLastShortValueUsed(generateShortTraceCode(latestShortTraceCode));
                     session.saveOrUpdate(riSetup);
                 }

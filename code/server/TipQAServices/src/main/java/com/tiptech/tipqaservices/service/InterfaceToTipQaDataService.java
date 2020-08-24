@@ -1,4 +1,4 @@
-// LINT_TAG F1DB22C47BD9A714F5E4D42C1A8E0EA7E6C7124285520A2EE50C705F73E9D9EB
+// LINT_TAG E4B8C896336D585CF916C9639451163EA2570468C6A55A91CD32ED86A37CC9DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6621,8 +6621,8 @@ public class InterfaceToTipQaDataService {
                                 latestShortTraceCode = 0L;
                             }
                             if(isNullorEmpty(riTransact.getTraceCode()) && riTransact.getRiTransactSn() == 0) {
-                                riTransact.setTraceCode(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
                                 latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
+                                riTransact.setTraceCode(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
                             }
                             riSetup.setLastShortValueUsed(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
                             riSetupDAO.saveOrUpdate(riSetup);
