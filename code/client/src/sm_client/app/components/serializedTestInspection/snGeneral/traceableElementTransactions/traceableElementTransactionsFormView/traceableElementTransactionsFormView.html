@@ -7,18 +7,18 @@
             </div>
             <div class="col-md-2 col-sm-6">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISION}}" >{{vm.vari[0].REVISION}}</label>
-                <input type="text"  class="form-control" ng-model="vm.record.revision" ng-disabled ="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:0')">
+                <input type="text"  class="form-control" ng-model="vm.record.revision" ng-disabled ="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:0')">
             </div>
             <div class="col-md-4 col-sm-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" >{{vm.vari[0].REVISED_BY}}</label>
                 <span>
-                    <input type="text" class="form-control" ng-model="vm.record.whoModified" ng-disabled ="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:1')">
+                    <input type="text" class="form-control" ng-model="vm.record.whoModified" ng-disabled ="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:1')">
                     <span ng-click="vm.showInfoDrilldownFrom(vm.record.whoModified, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)" ng-disabled="!vm.record.whoModified" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);margin-top:20px" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
                 </span>
             </div>
             <div class="col-md-4 col-sm-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" >{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text"  class="form-control" ng-model="vm.dateModifiedString" ng-disabled ="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:2')">
+                <input type="text"  class="form-control" ng-model="vm.dateModifiedString" ng-disabled ="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:2')">
             </div>
         </fieldset>
     </div>
@@ -28,57 +28,57 @@
             <div class="row">
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SERIAL_NUMBER}}" >{{vm.vari[0].SERIAL_NUMBER}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.serialnum" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:3')">
+                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.serialnum" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:3')">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <div class="col-md-6 col-sm-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}" >{{vm.vari[0].SEQUENCE_NUMBER}}</label>
-                        <input type="text" validate-number  class="form-control" ng-disabled ="true" ng-model="vm.record.snsn" ng-focus="vm.helpModalListener(vm.vari[0].SEQUENCE_NUMBER, 'Sequence_Number', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:4')">
+                        <input type="text" validate-number  class="form-control" ng-disabled ="true" ng-model="vm.record.snsn" ng-focus="vm.helpModalListener(vm.vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:4')">
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY}}" >{{vm.vari[0].QUANTITY}}</label>
                         <input type="text" validate-number  class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.dateCodeQuantity"
-                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY, 'Quantity', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:5')">
+                            ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY, 'Quantity', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:5')">
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATOR}}" >{{vm.vari[0].OPERATOR}}</label>
-                    <input type="text" maxlength="8" class="form-control" ng-model="vm.record.operator" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATOR, 'Operator_Local', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:6')">
+                    <input type="text" maxlength="8" class="form-control" ng-model="vm.record.operator" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATOR, 'Operator_Local', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:6')">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_CODE}}" >{{vm.vari[0].DATE_CODE}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.dateCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Date_Code', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:7')">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.dateCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Date_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:7')">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HEAT_CODE}}" >{{vm.vari[0].HEAT_CODE}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.heatCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Heat_Code', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:8')">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.heatCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Heat_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:8')">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUEUE_HOURS }}" >{{vm.vari[0].QUEUE_HOURS }}</label>
-                    <input type="text" validate-number  class="form-control" ng-model="vm.record.queTimeHrs" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].QUEUE_HOURS, 'Queue_Hours', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:9')">
+                    <input type="text" validate-number  class="form-control" ng-model="vm.record.queTimeHrs" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].QUEUE_HOURS, 'Queue_Hours', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:9')">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOT_CODE}}" >{{vm.vari[0].LOT_CODE}}</label>
-                    <input type="text" maxlength="50" class="form-control" ng-model="vm.record.lotCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:10')">
+                    <input type="text" maxlength="50" class="form-control" ng-model="vm.record.lotCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:10')">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRACE_CODE}}" >{{vm.vari[0].TRACE_CODE}}</label>
-                    <input type="text" maxlength="60" class="form-control" ng-model="vm.record.traceCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRACE_CODE, 'Trace_Code', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:11')">
+                    <input type="text" maxlength="60" class="form-control" ng-model="vm.record.traceCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRACE_CODE, 'Trace_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:11')">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION }}" >{{vm.vari[0].PART_REVISION
                         }}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.partRev" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:12')">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.partRev" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:12')">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" >{{vm.vari[0].PART_NUMBER}}</label>
-                    <input type="text"  list="partNumberMRUList" maxlength="50" class="form-control" ng-model="vm.record.partNumber" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:13')">
+                    <input type="text"  list="partNumberMRUList" maxlength="50" class="form-control" ng-model="vm.record.partNumber" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:13')">
                     <datalist id="partNumberMRUList" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()">
                         <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
@@ -86,13 +86,13 @@
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSPECTION_PART_REV}}" >{{vm.vari[0].INSPECTION_PART_REV}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.inspectPartRevision" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_PART_REV, 'Part_Revision', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:14')">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.inspectPartRevision" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_PART_REV, 'Part_Revision', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:14')">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}" >{{vm.vari[0].WORK_ORDER}}</label>
-                    <input type="text" list="workOrderMRUList" maxlength="50" class="form-control" ng-model="vm.record.workOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:15')">
+                    <input type="text" list="workOrderMRUList" maxlength="50" class="form-control" ng-model="vm.record.workOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:15')">
                     <datalist id="workOrderMRUList" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()">
                         <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                     </datalist>
@@ -100,22 +100,22 @@
                 </div>
                 <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" >{{vm.vari[0].OPERATION_CODE}}</label>
-                    <input type="text" maxlength="15" class="form-control" ng-model="vm.record.operation" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:16')"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openOperationFindFormModal('OC')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="15" class="form-control" ng-model="vm.record.operation" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:16')"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openOperationFindFormModal('OC')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-2 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATION_CODE_REVISION }}" >{{vm.vari[0].OPERATION_CODE_REVISION
                         }}</label>
-                    <input type="text" validate-number  class="form-control" ng-model="vm.record.opcodeRevision" ng-disabled ="true" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE_REVISION, 'Revision', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:17')">
+                    <input type="text" validate-number  class="form-control" ng-model="vm.record.opcodeRevision" ng-disabled ="true" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE_REVISION, 'Revision', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:17')">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREV_WO}}" >{{vm.vari[0].PREV_WO}}</label>
-                    <input type="text" maxlength="50" class="form-control" ng-model="vm.record.prevWorkOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PREV_WO, 'Work_Order', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:18')"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkOrderFindFormModal('PWO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="50" class="form-control" ng-model="vm.record.prevWorkOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PREV_WO, 'Work_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:18')"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkOrderFindFormModal('PWO')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_OF_OPERATION}}" >{{vm.vari[0].DATE_OF_OPERATION}}</label>
-                    <input type="date" class="form-control" ng-model="vm.record.opdatetime" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_OPERATION, 'Date_of_Operation', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:19')">
+                    <input type="date" class="form-control" ng-model="vm.record.opdatetime" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_OPERATION, 'Date_of_Operation', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:19')">
                 </div>
             </div>
             <div class="row" >
@@ -123,37 +123,37 @@
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].ITEM_TYPE}}">{{vm.vari[0].ITEM_TYPE}}</legend>
                         <div class="col-md-4 col-md-12">
-                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="E" ng-focus="vm.helpModalListener(vm.vari[0].ENGINEERING, 'Item_Type_GB', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:20')"/>
+                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="E" ng-focus="vm.helpModalListener(vm.vari[0].ENGINEERING, 'Item_Type_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:20')"/>
                             <label >{{vm.vari[0].ENGINEERING}}</label>
                         </div>
                         <div class="col-md-4 col-md-12">
-                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="M" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING, 'Item_Type_GB', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:21')"/>
+                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="M" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING, 'Item_Type_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:21')"/>
                             <label >{{vm.vari[0].MANUFACTURING}}</label>
                         </div>
                         <div class="col-md-4 col-md-12">
-                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="P" ng-focus="vm.helpModalListener(vm.vari[0].PHANTOM, 'Item_Type_GB', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:22')"/>
+                            <input type="radio" ng-model="vm.record.itemType" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" value="P" ng-focus="vm.helpModalListener(vm.vari[0].PHANTOM, 'Item_Type_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:22')"/>
                             <label >{{vm.vari[0].PHANTOM}}</label>
                         </div>
                     </fieldset>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STEP_ORDER}}" >{{vm.vari[0].STEP_ORDER}}</label>
-                    <input type="text" validate-number  class="form-control" ng-model="vm.record.stepOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:23')">
+                    <input type="text" validate-number  class="form-control" ng-model="vm.record.stepOrder" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:23')">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUB_STEP_ORDER }}" >{{vm.vari[0].SUB_STEP_ORDER
                         }}</label>
-                    <input type="text" validate-number  class="form-control" ng-model="vm.record.stepOrderSub" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:24')">
+                    <input type="text" validate-number  class="form-control" ng-model="vm.record.stepOrderSub" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:24')">
                 </div>
                 <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_SHIFT }}" >{{vm.vari[0].WORK_SHIFT}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.workShift" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].WORK_SHIFT, 'Work_Shift', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:25')"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openWorkShiftForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.record.workShift" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].WORK_SHIFT, 'Work_Shift', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:25')"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openWorkShiftForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}" >{{vm.vari[0].WORK_CENTER}}</label>
-                    <input type="text" maxlength="30" class="form-control" ng-model="vm.record.workCenter" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:26')"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="30" class="form-control" ng-model="vm.record.workCenter" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:26')"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <fieldset class="scheduler-border">
@@ -161,17 +161,17 @@
                         <div class="col-md-4 col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSPECTION}}" >{{vm.vari[0].INSPECTION}}</label>
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"
-                                ng-model="vm.record.opControlInspection" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION, 'Operation_Control_GB', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:27')">
+                                ng-model="vm.record.opControlInspection" ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION, 'Operation_Control_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:27')">
                         </div>
                         <div class="col-md-5 col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MANUFACTURING}}" >{{vm.vari[0].MANUFACTURING}}</label>
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"
-                                ng-model="vm.record.opControlManufacturing" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING, 'Operation_Control_GB', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:28')">
+                                ng-model="vm.record.opControlManufacturing" ng-focus="vm.helpModalListener(vm.vari[0].MANUFACTURING, 'Operation_Control_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:28')">
                         </div>
                         <div class="col-md-3 col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OSP}}" >{{vm.vari[0].OSP}}</label>
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"
-                                ng-model="vm.record.opControlOsp" ng-focus="vm.helpModalListener(vm.vari[0].OSP, 'Operation_Control_GB', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:29')">
+                                ng-model="vm.record.opControlOsp" ng-focus="vm.helpModalListener(vm.vari[0].OSP, 'Operation_Control_GB', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:29')">
                         </div>
                     </fieldset>
                 </div>
@@ -179,25 +179,25 @@
             <div class="row">
                 <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}" >{{vm.vari[0].FACTORY_CODE}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.factoryCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:30')"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="10" class="form-control" ng-model="vm.record.factoryCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:30')"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_OPERATION}}" >{{vm.vari[0].NEXT_OPERATION}}</label>
-                    <input type="text" maxlength="15" class="form-control" ng-model="vm.record.nextOperation" ng-disabled ="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NEXT_OPERATION, 'Next_Operation_Local', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:31')">
+                    <input type="text" maxlength="15" class="form-control" ng-model="vm.record.nextOperation" ng-disabled ="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NEXT_OPERATION, 'Next_Operation_Local', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:31')">
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4 col-sm-12 has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}" >{{vm.vari[0].LOCATION_CODE}}</label>
-                    <input type="text" maxlength="60" class="form-control" ng-model="vm.record.locateCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:32')"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="60" class="form-control" ng-model="vm.record.locateCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:32')"><span ng-click=" (!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) &&  vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}" >{{vm.vari[0].NEXT_OPERATION_STEP_ORDER}}</label>
-                    <input type="text" validate-number  class="form-control" ng-model="vm.record.nextOperationStepOrder" ng-disabled ="true" ng-focus="vm.helpModalListener(vm.vari[0].NEXT_OPERATION_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:33')">
+                    <input type="text" validate-number  class="form-control" ng-model="vm.record.nextOperationStepOrder" ng-disabled ="true" ng-focus="vm.helpModalListener(vm.vari[0].NEXT_OPERATION_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:33')">
                 </div>
                 <div class="col-md-4 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}" >{{vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER}}</label>
-                    <input type="text" validate-number  class="form-control" ng-model="vm.record.nextOperationStepOrderSub" ng-disabled ="true" ng-focus="vm.helpModalListener(vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:34')">
+                    <input type="text" validate-number  class="form-control" ng-model="vm.record.nextOperationStepOrderSub" ng-disabled ="true" ng-focus="vm.helpModalListener(vm.vari[0].NEXT_OPERATION_SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:34')">
                 </div>
             </div>
             <div class="row">
@@ -223,13 +223,19 @@
                     <div class="row">
                         <div class="col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUYOFF_NC_QTY}}" >{{vm.vari[0].BUYOFF_NC_QTY}}</label>
-                            <input type="text" validate-number  class="form-control" ng-model="vm.record.lineQty" ng-disabled ="true" ng-focus="vm.helpModalListener(vm.vari[0].BUYOFF_NC_QTY, 'Quantity', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:35')">
+                            <input type="text" validate-number  class="form-control" ng-model="vm.record.lineQty" ng-disabled ="true" ng-focus="vm.helpModalListener(vm.vari[0].BUYOFF_NC_QTY, 'Quantity', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:35')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUYOFF_NC_LETTER}}" >{{vm.vari[0].BUYOFF_NC_LETTER}}</label>
-                            <input type="text"  class="form-control" ng-model="vm.record.ncLetter" ng-disabled ="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUYOFF_NC_LETTER, 'Letter', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:36')">
+                            <input type="text"  class="form-control" ng-model="vm.record.ncLetter" ng-disabled ="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUYOFF_NC_LETTER, 'Letter', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:36')">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].GROUP_NUMBER}}" >{{vm.vari[0].GROUP_NUMBER}}</label>
+                            <input type="text"  class="form-control" ng-model="vm.record.groupNumber" readonly name="none" autocomplete="off" >
                         </div>
                     </div>
                 </div>
@@ -238,13 +244,13 @@
                         <div class="col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ACCEPTED}}" >{{vm.vari[0].ACCEPTED}}</label>
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"
-                                ng-model="vm.record.accepted" ng-focus="vm.helpModalListener(vm.vari[0].ACCEPTED, 'Accepted', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:37')">
+                                ng-model="vm.record.accepted" ng-focus="vm.helpModalListener(vm.vari[0].ACCEPTED, 'Accepted', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:37')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUYOFF_NC_NUMBER}}" >{{vm.vari[0].BUYOFF_NC_NUMBER}}</label>
-                            <input type="text"  class="form-control" ng-model="vm.record.ncnumber" ng-disabled ="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUYOFF_NC_NUMBER, 'Buyoff_NC_Number', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:38')">
+                            <input type="text"  class="form-control" ng-model="vm.record.ncnumber" ng-disabled ="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUYOFF_NC_NUMBER, 'Buyoff_NC_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:38')">
                         </div>
                         <div class="col-sm-12" ng-if="vm.isFromSfe">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari [0].BATCH_NUMBER}}">{{vm.vari[0].BATCH_NUMBER}}</label>
@@ -274,21 +280,21 @@
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RETEST_INSPECTION}}" >{{vm.vari[0].RETEST_INSPECTION}}</label>
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-change="vm.dataModified()"
-                                ng-model="vm.record.retestInsp" ng-focus="vm.helpModalListener(vm.vari[0].RETEST_INSPECTION, 'Retest_Inspection', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:39')">
+                                ng-model="vm.record.retestInsp" ng-focus="vm.helpModalListener(vm.vari[0].RETEST_INSPECTION, 'Retest_Inspection', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:39')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12 col-sm-12 has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_CODE}}" >{{vm.vari[0].DEFECT_CODE}}</label>
                             <input type="text" maxlength="8" class="form-control" ng-model="vm.record.defectnum" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
-                                ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_CODE, 'Defect_Code', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:40')"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openDefectCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_CODE, 'Defect_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:40')"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openDefectCodeFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_QTY}}" >{{vm.vari[0].DEFECT_QTY}}</label>
                             <input type="text" validate-number  class="form-control" ng-model="vm.record.defectQty" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
-                                ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_QTY, 'Defect_Qty', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:41')">
+                                ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_QTY, 'Defect_Qty', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:41')">
                         </div>
                     </div>
 
@@ -299,7 +305,7 @@
                                 <div class="col-md-12 col-sm-12 has-feedback">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}" >{{vm.vari[0].PART_NUMBER}}</label>
                                     <input type="text" list="partNumberMRUListComp" maxlength="50" class="form-control" ng-model="vm.record.component" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
-                                        ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:42')">
+                                        ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:42')">
                                         ng-change="vm.dataModified()" name="none" autocomplete="off">
                                         <datalist id="partNumberMRUListComp" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()">
                                             <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
@@ -311,7 +317,7 @@
                                 <div class="col-md-12 col-sm-12 has-feedback">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}" >{{vm.vari[0].SUPPLIER}}</label>
                                     <input type="text" maxlength="30" class="form-control" ng-model="vm.record.compvend" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
-                                        ng-change="vm.updateSiteCode();vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:43')"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        ng-change="vm.updateSiteCode();vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:43')"><span ng-click="(!vm.isSfeReadOnly && !vm.isTraceElemTransactionsViewOnly()) && vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <div class="row">
@@ -319,7 +325,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}" >{{vm.vari[0].SITE_CODE}}</label>
                                     <!-- <input type="text" maxlength="15" class="form-control" ng-model="vm.record.siteCode" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
                                         ng-change="vm.dataModified()" name="none" autocomplete="off"> -->
-                                    <select class="form-control" class="form-control input-sm " ng-model="vm.record.siteCode" ng-options="siteCode for siteCode in vm.siteCodeList" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:44')"></select>
+                                    <select class="form-control" class="form-control input-sm " ng-model="vm.record.siteCode" ng-options="siteCode for siteCode in vm.siteCodeList" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:44')"></select>
                                 </div>
                             </div>
 
@@ -329,20 +335,20 @@
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REFERENCE_DESIGNATOR}}" >{{vm.vari[0].REFERENCE_DESIGNATOR}}</label>
                             <input type="text" maxlength="255" class="form-control" ng-model="vm.record.designate" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
-                                ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REFERENCE_DESIGNATOR, 'Reference_Designator', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:45')">
+                                ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REFERENCE_DESIGNATOR, 'Reference_Designator', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:45')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-12 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OPERATOR_RESPONSIBLE}}" >{{vm.vari[0].OPERATOR_RESPONSIBLE}}</label>
                             <input type="text" maxlength="8" class="form-control" ng-model="vm.record.operresp" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
-                                ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATOR_RESPONSIBLE, 'Operator_Responsible', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:46')">
+                                ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATOR_RESPONSIBLE, 'Operator_Responsible', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:46')">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-6 col-sm-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}" >{{vm.vari[0].NC_NUMBER}}</label>
-                            <input type="text"  class="form-control" ng-model="vm.record.genNcNumber" ng-disabled ="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NC_NUMBER, 'NC_Number', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:47')">
+                            <input type="text"  class="form-control" ng-model="vm.record.genNcNumber" ng-disabled ="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NC_NUMBER, 'NC_Number', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:47')">
                         </div>
                     </div>
                 </div>
@@ -385,7 +391,7 @@
                 <div class="col-md-4 col-md-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UID_CONFIRMED}}" >{{vm.vari[0].UID_CONFIRMED}}</label>
                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled ="true"
-                        ng-model="vm.record.uidConfirmed" ng-focus="vm.helpModalListener(vm.vari[0].UID_CONFIRMED, 'UID_Confirmed', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:48')">
+                        ng-model="vm.record.uidConfirmed" ng-focus="vm.helpModalListener(vm.vari[0].UID_CONFIRMED, 'UID_Confirmed', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:48')">
                 </div>
                 <div class="col-md-4 col-md-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].UID_CONFIRMED_BY}}">{{vm.vari[0].UID_CONFIRMED_BY}}</label>
@@ -399,17 +405,17 @@
             <div class="row">
                 <div class="col-sm-12 col-md-12 col-lg-12">
                     <label >{{ vm.vari[0].SPEC_INS_VISIBALE_ATTACHMENT }}</label>
-                    <attachmentbar settings="vm.visibleAttachmentSettings" ng-focus="vm.helpModalListener(vm.vari[0].SPEC_INS_VISIBALE_ATTACHMENT, 'Visible_Attachment', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:49')"></attachmentbar>
+                    <attachmentbar settings="vm.visibleAttachmentSettings" ng-focus="vm.helpModalListener(vm.vari[0].SPEC_INS_VISIBALE_ATTACHMENT, 'Visible_Attachment', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:49')"></attachmentbar>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-4">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STORED_UID}}" >{{vm.vari[0].STORED_UID}}</label>
-                    <input type="text" maxlength="90" class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.storedUid" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STORED_UID, 'Stored_UID', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:50')">
+                    <input type="text" maxlength="90" class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.storedUid" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STORED_UID, 'Stored_UID', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:50')">
                 </div>
                 <div class="col-md-4">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONCATENATED_UID}}" >{{vm.vari[0].CONCATENATED_UID}}</label>
-                    <input type="text" maxlength="90" class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.concatenatedUid" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONCATENATED_UID, 'Concatenated_UID', 'b66ba4143d1348f1beee3c4c4510395070bd80458e50b3564bb1f07fc93d95fb:51')">
+                    <input type="text" maxlength="90" class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.concatenatedUid" ng-change="vm.dataModified()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONCATENATED_UID, 'Concatenated_UID', '1c5fe66ed56fbe1221ca055dec2d0f3b56d74cbec6dfefb8fcb4aea68dedb7d6:51')">
                 </div>
             </div>
             <div class="row">

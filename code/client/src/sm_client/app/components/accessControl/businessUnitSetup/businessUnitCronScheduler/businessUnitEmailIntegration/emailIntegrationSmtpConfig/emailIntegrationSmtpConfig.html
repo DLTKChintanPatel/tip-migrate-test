@@ -7,7 +7,7 @@
             <div class="col-md-2 col-sm-2">
                 <span>
                     <select class="form-control" ng-model="vm.agentInfoListEmail.agentServer" ng-change = "vm.valueChanged()" ng-disabled="vm.screenIsViewOnly"
-                    ng-focus="vm.helpModalListener(vm.vari[0].AGENT_SERVER, 'AGENT_SERVER', '0d687fab4b0e2aa02389f38fef7af254e0047efa83402aa05c2d44ac045806dc:0')">
+                    ng-focus="vm.helpModalListener(vm.vari[0].AGENT_SERVER, 'AGENT_SERVER', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:0')">
                         <option ng-repeat="select in vm.agentServerList" value="{{select}}">{{select}}</option>
                     </select>
                 </span>
@@ -34,7 +34,7 @@
                     ng-model="vm.TEmailOptions.AdminLoginId" name="none" autocomplete="off" ng-change="vm.valueChanged()"><span
                     ng-hide="vm.screenIsViewOnly" ng-click="vm.lookupAssignedTo()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback"
-                    ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR, 'Administrator', '0d687fab4b0e2aa02389f38fef7af254e0047efa83402aa05c2d44ac045806dc:1')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR, 'Administrator', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:1')" >
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
@@ -47,7 +47,7 @@
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0;">
                 <input type="text" validate-number class="form-control" min="1" max="999" ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()" ng-model="vm.TEmailOptions.SMTPEmailPurgeDays"
-                ng-focus="vm.helpModalListener(vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN, 'PURGE_SENT_RECORDS_OLDER_THAN', '0d687fab4b0e2aa02389f38fef7af254e0047efa83402aa05c2d44ac045806dc:2')" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN, 'PURGE_SENT_RECORDS_OLDER_THAN', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:2')" ></div>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0; padding-top:8px">
                 <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>
@@ -61,7 +61,7 @@
             <div class="col-md-5">
                 <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly"
                     ng-model="vm.TEmailOptions.SMTPHttpEmailOverrideServer" ng-change="vm.valueChanged()" name="none"
-                    autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].SERVER_URL_FOR_HTTP_LINK_IN_EMAIL, 'SERVER_URL_FOR_HTTP_LINK_IN_EMAIL', '0d687fab4b0e2aa02389f38fef7af254e0047efa83402aa05c2d44ac045806dc:3')">
+                    autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].SERVER_URL_FOR_HTTP_LINK_IN_EMAIL, 'SERVER_URL_FOR_HTTP_LINK_IN_EMAIL', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:3')">
             </div>
         </div>
         <br>
@@ -78,7 +78,7 @@
                         <div class="col-md-5 col-sm-6">
                             <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
                                 ng-model="vm.TEmailOptions.SMTPServer" ng-change="vm.valueChanged()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].SMTP_SERVER, 'SMTP_SERVER', '0d687fab4b0e2aa02389f38fef7af254e0047efa83402aa05c2d44ac045806dc:4')"/>
+                                ng-focus="vm.helpModalListener(vm.vari[0].SMTP_SERVER, 'SMTP_SERVER', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:4')"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -88,7 +88,7 @@
                         <div class="col-md-5 col-sm-6">
                             <input type="text" validate-number class="form-control" ng-disabled="vm.screenIsViewOnly"
                                 ng-model="vm.TEmailOptions.SMTPPort" ng-change="vm.valueChanged()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].SMTP_PRT, 'SMTP_PRT', '0d687fab4b0e2aa02389f38fef7af254e0047efa83402aa05c2d44ac045806dc:5')"/>
+                                ng-focus="vm.helpModalListener(vm.vari[0].SMTP_PRT, 'SMTP_PRT', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:5')"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -97,13 +97,13 @@
                             <label>{{vm.vari[0].USE_TLS}}</label>
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly"
                                 ng-model="vm.TEmailOptions.SMTPUseTLS" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].USE_TLS, 'USE_TLS', '0d687fab4b0e2aa02389f38fef7af254e0047efa83402aa05c2d44ac045806dc:6')">
+                                ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].USE_TLS, 'USE_TLS', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:6')">
                         </div>
                         <div class="col-md-4 col-sm-4">
                             <label>{{vm.vari[0].USE_SMTP_AUTHENTICATION}}</label>
                             <input type="checkbox" ng-disabled="vm.screenIsViewOnly"
                                 ng-model="vm.TEmailOptions.SMTPUserAuth" ng-true-value="'T'" ng-false-value="'F'"
-                                ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].USE_SMTP_AUTHENTICATION, 'USE_SMTP_AUTHENTICATION', '0d687fab4b0e2aa02389f38fef7af254e0047efa83402aa05c2d44ac045806dc:7')">
+                                ng-change="vm.valueChanged()" ng-focus="vm.helpModalListener(vm.vari[0].USE_SMTP_AUTHENTICATION, 'USE_SMTP_AUTHENTICATION', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:7')">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -113,7 +113,7 @@
                         <div class="col-md-5 col-sm-6">
                             <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly"
                                 ng-model="vm.TEmailOptions.SMTPUserName" ng-change="vm.valueChanged()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].USERNAME, 'USERNAME', '0d687fab4b0e2aa02389f38fef7af254e0047efa83402aa05c2d44ac045806dc:8')"/>
+                                ng-focus="vm.helpModalListener(vm.vari[0].USERNAME, 'USERNAME', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:8')"/>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -123,7 +123,7 @@
                         <div class="col-md-5 col-sm-6">
                             <input type="password" class="form-control" ng-model="vm.TEmailOptions.SMTPPwd"
                                 ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '0d687fab4b0e2aa02389f38fef7af254e0047efa83402aa05c2d44ac045806dc:9')"/>
+                                ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', 'ce318d47398a453d498d999b6662be112b01f5ce31299dab431e96cae59a8f02:9')"/>
                         </div>
                     </div>
                 </fieldset>

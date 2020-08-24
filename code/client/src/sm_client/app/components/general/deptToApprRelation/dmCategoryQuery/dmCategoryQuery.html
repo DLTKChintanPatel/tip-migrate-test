@@ -3,7 +3,7 @@
         <div class="col-md-12 col-sm-12">
             <div class="pull-right">
                 <div dx-check-box='{value: true}' ng-model="vm.domain.active"
-                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '363f0fd24fe4bbbdb4e91e446224384d9d777ed38f11fe314cf541c31472ca95:0')" ></div>
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'a76311c838b75370ab3959425e2d898ad1845c187567cb04f9cc45c097fd4e53:0')" ></div>
                 <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
@@ -15,12 +15,12 @@
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_CATEGORY}}">{{vm.vari[0].DM_CATEGORY}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.queryData.dmCategory" maxlength="8" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DM_CATEGORY, 'DM_Category_Code', '363f0fd24fe4bbbdb4e91e446224384d9d777ed38f11fe314cf541c31472ca95:1')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].DM_CATEGORY, 'DM_Category_Code', 'a76311c838b75370ab3959425e2d898ad1845c187567cb04f9cc45c097fd4e53:1')" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.queryData.groupName" maxlength="40" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '363f0fd24fe4bbbdb4e91e446224384d9d777ed38f11fe314cf541c31472ca95:2')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'a76311c838b75370ab3959425e2d898ad1845c187567cb04f9cc45c097fd4e53:2')" >
             </div>
             
             <div class="col-sm-1">
@@ -31,7 +31,7 @@
             
             <div class="equal-margin">
                 <div id="sendReminderEmail" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.sendReminderEmail"
-                ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', '363f0fd24fe4bbbdb4e91e446224384d9d777ed38f11fe314cf541c31472ca95:3')"></div>&nbsp;
+                ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', 'a76311c838b75370ab3959425e2d898ad1845c187567cb04f9cc45c097fd4e53:3')"></div>&nbsp;
                 <label>{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}</label>
             </div>
         </div>

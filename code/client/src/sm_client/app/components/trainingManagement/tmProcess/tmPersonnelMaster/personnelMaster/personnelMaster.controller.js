@@ -1,4 +1,4 @@
-// LINT_TAG A0C56762AB9C9BE0513F58688949B3CA46390DF00F0008ABAEEBFE59A6208BE3
+// LINT_TAG BF3A2C7BC363D884465CB32907641BDEB44140B27A29A999DAC17C4C2CAED687
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -190,7 +190,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         };
         editorConfig.readOnly = 'vm.isScreenReadOnly()';
         editorConfig.bindingOptions = {
-            "value":    'vm.record.commentsText',
+            "value":    'vm.domain.currentRecord.commentsText',
             "readOnly": 'vm.isScreenReadOnly()',
             "disabled": 'false'
         };

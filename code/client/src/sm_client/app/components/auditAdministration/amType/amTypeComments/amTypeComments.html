@@ -3,7 +3,8 @@
         <div class="row">
             <div class="col-sm-12">
                 <label>{{ vm.vari[0].COMMENTS }}</label>
-                <div id="commentsMemo" dx-html-editor="vm.getEditorConfig()"></div>
+                <div id="commentsMemo" dx-html-editor="vm.getEditorConfig()"
+                ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '46e99288f91eccaf3e03611abe382a17fec7101dfc4d2c5ca81d2fd873c7fc8a:0')"></div>
             </div>
         </div>
         <div class="row">
@@ -12,7 +13,7 @@
                     settings="vm.commentsAttachSettings" 
                     save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)" 
                     ng-disabled="vm.isScreenReadOnly"
-                    ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '68bf560021fcefc67de339f2225138924b5dbc11d17c62ad0297d3d12bc859b2:0')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '46e99288f91eccaf3e03611abe382a17fec7101dfc4d2c5ca81d2fd873c7fc8a:1')" >
                 </attachmentbar>
             </div>
         </div>

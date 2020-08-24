@@ -211,12 +211,12 @@ class HelpFormController {
 }
 
 //The function that the component.controller calls to open the modal.
-export function showHelpForm(pageScope, name, helpPage, currentScope, element) {
+export function showHelpForm(pageScope, name, helpPage, currentScope, id) {
     $log.info("showHelpForm");
     parentScope = pageScope;
     modalName = name;
     fileHelpPage = helpPage.toUpperCase();
-    nameForFocus = element;
+    nameForFocus = id;
     scope = currentScope;
 
     childScope.update();

@@ -1,4 +1,4 @@
-// LINT_TAG 6B0D9DB323CE4467AABD7E23395300C935E006FA801203E9557D0CCBB7476D4E
+// LINT_TAG D9452853C90D1C53990BF4324E16C5329BCA3B68A7F0385086BCF06187C88BAF
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -927,12 +927,12 @@ class GtProcessCaliResultsController extends GtResultController {
             "recordType":               "CALIBRATION"
         };
         this.gtProcessCaliResultsService.updateGtCalibResultRecord(params).then(data =>{
-            if (data.message && !data.message.includes("TOOL_VALID_FAILED=") && !data.message.includes("CRIT_STATUS_VALID_FAILED=")) {
+            if (data.message && !data.message.includes("TOOL_VALID_FAILED=") && !this.hasCriteriaFailMessage(data)) {
                 this.handleValidationErrors(data.message);
             } else if (data.message && data.message.includes("TOOL_VALID_FAILED=")) {
-                this.handleFailedToolValidation(data.message);
-            } else if (data.message && data.message.includes("CRIT_STATUS_VALID_FAILED=")) {
-                this.handleFailedToolValidation(data.message);
+                this.handleFailedToolValidation(data);
+            } else if (data.message && this.hasCriteriaFailMessage(data)) {
+                this.handleFailedToolValidation(data);
             } else {
                 this.userAcceptedAllWarnings = false;
                 this.skipPassFailValidation = false;
@@ -950,29 +950,76 @@ class GtProcessCaliResultsController extends GtResultController {
         });
     }
 
-    handleFailedToolValidation(message) {
+    hasCriteriaFailMessage(data) {
+        return this.isResultDescFailedForCriteria(data) || data.message.includes("CRIT_STATUS_VALID_FAILED=");
+    }
+
+    isResultDescFailedForCriteria(data) {
+        return data.critResultDescValidFailed && data.critResultDescFailedCriteriaList && data.critResultDescFailedCriteriaList.length > 0;
+    }
+
+    handleFailedToolValidation(data) {
+        let message = data.message;
         this.critCodeString = message.split("=")[1];
         let errorMessage = "";
+        let containPreventMessage = false;
+        let confirmMessageList = [];
         if (message.includes("TOOL_VALID_FAILED=")) {
             if (this.domain.gtType.toolNumbersEntered == 'P') {
                 errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED;
                 errorMessage = errorMessage.replace("%1%", this.critCodeString);
                 this.warningMessage = errorMessage;
+                containPreventMessage = true;
                 angular.element("#gtCalibResultsWarningModal").modal("show");
             } else if (this.domain.gtType.toolNumbersEntered == 'M') {
                 errorMessage = this.vari[0].GT_COMPLETE_TOOL_VALIDATION_FAILED_YES_NO;
                 errorMessage = errorMessage.replace("%1%", this.critCodeString);
                 this.warningYesNoMessage = errorMessage;
-                angular.element("#gtCalibResultsYesNoWarningModal").modal("show");
+                confirmMessageList.push(errorMessage);
             }
         } else if (message.includes("CRIT_STATUS_VALID_FAILED=")) {
             errorMessage = this.vari[0].GT_CRIT_STATUS_VALIDATION_FAILED;
             errorMessage = errorMessage.replace("%1%", this.critCodeString);
             this.warningMessage = errorMessage;
+            containPreventMessage = true;
             angular.element("#gtCalibResultsWarningModal").modal("show");
-        } else {
+        }  else if (!message.includes("CRIT_RESULT_VALID_FAILED")) {
             this.warningMessage = message;
+            containPreventMessage = true;
             angular.element("#gtCalibResultsWarningModal").modal("show");
+        }
+        if (containPreventMessage == false && this.isResultDescFailedForCriteria(data)) {
+            if (this.domain.gtType.reqResultText == 'P') {
+                errorMessage = this.vari[0].GT_CRIT_RESULT_VALID_PREVENT;
+                errorMessage = errorMessage.replace("%1%", data.critResultDescFailedCriteriaList.join(", "));
+                this.warningMessage = errorMessage;
+                this.messageDialogBoxService.show(errorMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                containPreventMessage = true;
+            } else if (this.domain.gtType.reqResultText == 'M') {
+                errorMessage = this.vari[0].GT_CRIT_RESULT_VALID_YES_NO;
+                errorMessage = errorMessage.replace("%1%", data.critResultDescFailedCriteriaList.join(", "));
+                this.warningYesNoMessage = errorMessage;
+                confirmMessageList.push(errorMessage);
+            }
+        }
+        if (containPreventMessage == false && confirmMessageList.length) {
+            this.showConfirmationWarningsForToolCriteria(confirmMessageList, 0);
+        }
+    }
+
+    showConfirmationWarningsForToolCriteria(messageList, index) {
+        if (index == messageList.length) {
+            this.toolValidWarningAccepted = true;
+            this.validateBeforeCompletion();
+        } else {
+            this.messageDialogBoxService.show(messageList[index], this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(action => {
+                    if (action == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.showConfirmationWarningsForToolCriteria(messageList, index + 1);
+                    } else {
+                        this.toolValidWarningAccepted = false;
+                    }
+                });
         }
     }
 

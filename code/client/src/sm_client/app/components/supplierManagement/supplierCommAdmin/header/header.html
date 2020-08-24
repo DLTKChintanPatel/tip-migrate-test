@@ -7,12 +7,12 @@
                     <label for="headerLines" >{{vm.vari[0].BLANK_LINES_IN_HEADER}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" validate-number class="form-control input-sm" id="headerLines" ng-disabled="vm.headerService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.headerService.commAdminData.dfltLinesHeader" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].BLANK_LINES_IN_HEADER, 'In_Header', 'c51df0c2fb150d9d0efbd4bef3b5d89c0d25f38d187efabdda4e66d48bd4095b:0')">
+                    <input type="text" validate-number class="form-control input-sm" id="headerLines" ng-disabled="vm.headerService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.headerService.commAdminData.dfltLinesHeader" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].BLANK_LINES_IN_HEADER, 'In_Header', '0c757db87b8b180283343a4c8654f9f90ea80aa04a9c5ce4a6955dc1b7262bed:0')">
                 </div>
             </div>
             <div class="col-sm-12">
                 <label >
-                    <input type="checkbox" id="showAddressLines" ng-disabled="vm.headerService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.headerService.commAdminData.showAddressMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ADDRESS_LINES, 'Show_Address_Lines', 'c51df0c2fb150d9d0efbd4bef3b5d89c0d25f38d187efabdda4e66d48bd4095b:1')">
+                    <input type="checkbox" id="showAddressLines" ng-disabled="vm.headerService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.headerService.commAdminData.showAddressMtsn" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ADDRESS_LINES, 'Show_Address_Lines', '0c757db87b8b180283343a4c8654f9f90ea80aa04a9c5ce4a6955dc1b7262bed:1')">
                     {{vm.vari[0].SHOW_ADDRESS_LINES}}
                 </label>
             </div>

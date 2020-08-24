@@ -3,6 +3,9 @@
         <div class="col-md-4 col-sm-4">
             <h4>{{ vm.vari[0].RECORD_TOOL_USAGE}}</h4>
         </div>
+        <div class="col-md-8 text-right">
+            <button class="btn btn-primary" ng-disabled="vm.domain.recordToolEdited == true" ng-click="vm.clear()">{{vm.vari[0].CLEAR}}</button>
+        </div>
     </div>  
     <div class="row margin-btn-rows">
         <div class="col-md-12 col-lg-12">
@@ -13,8 +16,8 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
                             <span class="required" ng-show="true">*</span>
                             <input id="workOrder" type="text" min="0" class="form-control" list="workOrderMRUList"
-                                   ng-model="vm.domain.workOrder" name="workOrder" autocomplete="off"
-                                   ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '7e1bc08555c026f85cb00aa39ee8f60435b683a57d957358447fa78ebd152f32:0')"><span
+                                   ng-model="vm.domain.workOrder" capitalize="true" name="workOrder" ng-class="{'required-field': true}" autocomplete="off" ng-blur="vm.validateWorkOrder()"
+                                   ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '3738267cadf8e737fe386ebaf7bd5e3a52ae2fa8e431870fd4cf816fce645987:0')"><span
                                    ng-model="vm.domain.workOrder" capitalize="true" name="workOrder" ng-class="{'required-field': true}" autocomplete="off">
                             <span ng-click="vm.openWorkOrderFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(90% - 46px); line-height: 73px"
@@ -31,7 +34,7 @@
                             <span class="required" ng-show="true">*</span>
                             <input id="operationCode" type="text" min="0" class="form-control"
                                    ng-model="vm.domain.operationCode" capitalize="true" name="operationCode" ng-class="{'required-field': true}" autocomplete="off"
-                                   ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '7e1bc08555c026f85cb00aa39ee8f60435b683a57d957358447fa78ebd152f32:1')" >
+                                   ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '3738267cadf8e737fe386ebaf7bd5e3a52ae2fa8e431870fd4cf816fce645987:1')" >
                             <span ng-click="vm.openWorkOrderOperationStepsFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 73px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -41,7 +44,7 @@
                             <span class="required" ng-show="true">*</span>
                             <input id="stepOrder" type="text" min="0" class="form-control"
                                    ng-model="vm.domain.stepOrder" name="stepOrder" ng-class="{'required-field': true}" autocomplete="off"
-                                   ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '7e1bc08555c026f85cb00aa39ee8f60435b683a57d957358447fa78ebd152f32:2')" ><span
+                                   ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', '3738267cadf8e737fe386ebaf7bd5e3a52ae2fa8e431870fd4cf816fce645987:2')" ><span
                                    ng-click="vm.openStepSubStepFindForm()"
                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 73px"
                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -51,7 +54,7 @@
                             <span class="required" ng-show="true">*</span>
                             <input id="subStepOrder" type="text" min="0" class="form-control"
                                    ng-model="vm.domain.subStepOrder" name="subStepOrder" ng-class="{'required-field': true}" autocomplete="off"
-                                   ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '7e1bc08555c026f85cb00aa39ee8f60435b683a57d957358447fa78ebd152f32:3')" ><span
+                                   ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', '3738267cadf8e737fe386ebaf7bd5e3a52ae2fa8e431870fd4cf816fce645987:3')" ><span
                                    ng-click="vm.openStepSubStepFindForm()"
                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 73px"
                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -62,7 +65,7 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                             <input id="toolNumber" type="text" min="0" class="form-control"
                                    ng-model="vm.selectedRecordTool.toolNumber" ng-disabled="true" name="toolNumber" autocomplete="off"
-                                   ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '7e1bc08555c026f85cb00aa39ee8f60435b683a57d957358447fa78ebd152f32:4')" >
+                                   ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '3738267cadf8e737fe386ebaf7bd5e3a52ae2fa8e431870fd4cf816fce645987:4')" >
                         </div>
                     </div>
                 </div>

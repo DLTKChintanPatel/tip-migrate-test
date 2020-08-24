@@ -14,7 +14,7 @@
                 </div>
                 <div style="clear: both;"></div>
             </div>
-            <fieldset class="scheduler-border tipitem" ng-show="(vm.gtType.maintScreen == 5 && vm.poDetailView && vm.poDetailView.length > 0)" ui-sortable="vm.sortableOptionsPoDetailView" ng-model="vm.poDetailView">
+            <fieldset class="scheduler-border tipitem" ng-show="(vm.poDetailView && vm.poDetailView.length > 0)" ui-sortable="vm.sortableOptionsPoDetailView" ng-model="vm.poDetailView">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PURCHASE_ORDER_DETAILS}}">{{vm.vari[0].PURCHASE_ORDER_DETAILS}}</legend>
                 <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"  ng-if="element.isVisible" ng-repeat="element in vm.poDetailView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>

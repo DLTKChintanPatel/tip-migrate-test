@@ -38,7 +38,7 @@
                                     <div class="equal-margin has-feedback form-group">
                                         <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.gtType.gtypeDesc" ng-disabled="vm.domain.screenIsViewOnly"
                                             ng-change="vm.domain.setRecordEdited()" id="gtypeDesc" name="gtypeDesc" autocomplete="off"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '32f5862e8007943dde954135fc5a4875d493ef64f8c1cf2744de9da2d2f9e258:0')" >
+                                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:0')" >
                                     </div>
                                 </div>
                                 <!-- <div class="col-md-6 col-sm-12">
@@ -58,7 +58,7 @@
                                 <div class="col-md-8 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
                                             <input type="text" validate-number class="form-control" ng-model="vm.domain.gtType.typeOrder" ng-disabled="vm.domain.screenIsViewOnly"
-                                            ng-change="vm.domain.setRecordEdited()" id="typeOrder" ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_local_GT', '32f5862e8007943dde954135fc5a4875d493ef64f8c1cf2744de9da2d2f9e258:1')" >
+                                            ng-change="vm.domain.setRecordEdited()" id="typeOrder" ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_local_GT', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:1')" >
                                     </div>
                                 </div>
                                 <!-- <div class="col-md-6 col-sm-12">
@@ -78,7 +78,7 @@
                                 <div class="col-md-8 col-sm-12">
                                     <div class="equal-margin has-feedback form-group">
                                         <input type="text" class="form-control" ng-model="vm.domain.gtType.businessUnit" readonly name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '32f5862e8007943dde954135fc5a4875d493ef64f8c1cf2744de9da2d2f9e258:2')" >
+                                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:2')" >
                                     </div>
                                 </div>
                                 <!-- <div class="col-md-6 col-sm-6">
@@ -104,7 +104,7 @@
                                 <div class="col-xs-8 col-sm-8 col-md-8 col-lg-8">
                                     <input type="text" maxlength="5" id="typeRev" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I' || vm.domain.newdomain.gtType != true"
                                         class="form-control" ng-model="vm.domain.gtType.typeRev" ng-change="vm.domain.setRecordEdited()"
-                                        capitalize="true" name="typeRev" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '32f5862e8007943dde954135fc5a4875d493ef64f8c1cf2744de9da2d2f9e258:3')" >
+                                        capitalize="true" name="typeRev" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:3')" >
                                 </div>
                             </div>
                             <div class="row equal-margin">
@@ -120,7 +120,7 @@
                                     <input type="text" id="revDate"
                                         ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I' || vm.domain.newdomain.gtType != true"
                                         class="form-control" ng-model="vm.domain.gtType.revDate" ng-change="vm.domain.setRecordEdited()"s name="revDate" name="revDate" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '32f5862e8007943dde954135fc5a4875d493ef64f8c1cf2744de9da2d2f9e258:4')" >
+                                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:4')" >
                                 </div>
     
                             </div>
@@ -133,7 +133,7 @@
                                         col-xs-8 col-sm-8 col-md-8 col-lg-8">
                                         <input type="text" maxlength="5" id="whoModified" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I' || vm.domain.newdomain.gtType != true"
                                             class="form-control" ng-model="vm.domain.gtType.whoModified" ng-change="vm.domain.setRecordEdited()"
-                                            capitalize="true" name="whoModified" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '32f5862e8007943dde954135fc5a4875d493ef64f8c1cf2744de9da2d2f9e258:5')" >
+                                            capitalize="true" name="whoModified" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:5')" >
                                 </div>
     
                             </div>
@@ -172,7 +172,7 @@
                             </div>
                             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
                                     <input type="text" validate-number maxlength="5" id="alwChkoutLtZero" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I'"
-                                    class="form-control" ng-model="vm.domain.gtType.dfltNumDysCkO" ng-change="vm.domain.setRecordEdited()" ng-focus="vm.helpModalListener(vm.vari[0].DEF_NO_DAY_ASSET_CHK_OUT, 'Default_days_for_tools', '32f5862e8007943dde954135fc5a4875d493ef64f8c1cf2744de9da2d2f9e258:6')">
+                                    class="form-control" ng-model="vm.domain.gtType.dfltNumDysCkO" ng-change="vm.domain.setRecordEdited()" ng-focus="vm.helpModalListener(vm.vari[0].DEF_NO_DAY_ASSET_CHK_OUT, 'Default_days_for_tools', 'c88afce461b21ee72026d7fcd4919619618d04bf335689954065f786fceb6bfc:6')">
                             </div>
                             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
                             <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
@@ -297,6 +297,27 @@
                                     <input type="radio" name="optradio">{{vm.vari[0].GOVT_PROPERTY_CTRL}}
                                 </label>
                             </div> -->
+                    </fieldset>
+                </div>
+            </div>
+            <div class="row">
+                <div class="row form-group form-group-sm">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GT_MASTER_COPY_WIZARD}}">{{vm.vari[0].GT_MASTER_COPY_WIZARD}}</legend>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <label ng-attr-title="{{vm.vari[0].EXCLUDE_THE_FOLLOWING_FIELDS_WHEN_GENERATING_NEW_TOOL_NUMBERS}}">{{vm.vari[0].EXCLUDE_THE_FOLLOWING_FIELDS_WHEN_GENERATING_NEW_TOOL_NUMBERS}}</label>
+                            <br>
+                        </div>
+                        <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 text-right">
+                            <label ng-attr-title="{{vm.vari[0].MANUFACTURER_SERIAL_NUMBER}}">{{vm.vari[0].MANUFACTURER_SERIAL_NUMBER}}</label>
+                            <br>
+                        </div>
+                        <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
+                            <input type="checkbox" id="excludeManufacturerSn" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.excludeManufacturerSn"
+                                ng-change="vm.domain.setRecordEdited()" 
+                                ng-disabled="vm.domain.screenIsViewOnly" />
+                        </div>
                     </fieldset>
                 </div>
             </div>

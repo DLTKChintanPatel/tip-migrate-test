@@ -1,6 +1,7 @@
-// LINT_TAG 610B16DAED48DA04A3187C5AF55805BFF3B08CA057A501CC096CD8BC3C366ABC
+// LINT_TAG 625298B00F3A6053ACE25C3DCB5B3E55122F8342341F84FE643021121700D98B
 'use strict';
 import $log from 'hlog';
+import lodash from 'lodash';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -168,6 +169,12 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.gridData[self.selectedRelationIndex].modified = true;
+                                },
+                                "onKeyDown": (e) => {
+                                    if (e.event.keyCode == 9 || e.event.keyCode == 13) {
+                                        let partNumber = lodash.get(e, 'event.target.value');
+                                        options.setValue(partNumber ? partNumber.toUpperCase() : null);
+                                    }
                                 }
                             });
                         if (!self.isScreenReadOnlyGrid && options.data.businessUnit == self.userData.businessUnit) {
@@ -180,6 +187,24 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
                     };
                 }
             });
+        };
+
+        gridConfig.onRowUpdating = (e) => {
+            $log.info('onRowUpdating', e);
+            let d = $.Deferred();
+            e.cancel = d.promise();
+            if ( ( e.oldData.partNumber != e.newData.partNumber ) && e.newData.partNumber ) {
+                self.getPartNumber(e.newData.partNumber).then(data => {
+                    if (data) {
+                        e.key.partDesc = data.partDesc;
+                    } else {
+                        e.key.partDesc = null;
+                    }
+                    d.resolve();
+                });
+            } else {
+                d.resolve();
+            }
         };
 
         gridConfig.onEditorPreparing = (e) => {
@@ -303,37 +328,40 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
     }
 
     saveRelationChanges() {
-        let records = [];
-        for (var i = 0; i < this.gridData.length;i++) {
-            if (this.gridData[i].modified == true) {
-                let rec = {
-                    "GDmItemMasterRelPk": this.gridData[i].GDmItemMasterRelPk ? this.gridData[i].GDmItemMasterRelPk : 0,
-                    "dmsn":               this.gridData[i].dmsn,
-                    "partNumber":         this.gridData[i].partNumber,
-                    "businessUnit":       this.gridData[i].businessUnit,
-                    //whoModified: this.gridData[i].whoModified,
-                    //dateModified: this.gridData[i].dateModified,
-                };
-                records.push(rec);
-            }
-        }
-        let params = {
-            "dmsn":                this.domain.dmData.dmRecord.dmsn,
-            "businessUnit":        this.userData.businessUnit,
-            "dmItemMasterRelList": records,
-        };
-        this.dataService.updateSavedmAssocPartNumberRecord(params).then(data => {
-            if (data.data.message) {
-                let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.domain.relationDataEdited = false;
-                for (var i = 0; i < this.gridData.length;i++) {
-                    this.gridData[i].modified = false;
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.saveEditData().then(() => {
+            let records = [];
+            for (var i = 0; i < this.gridData.length;i++) {
+                if (this.gridData[i].modified == true) {
+                    let rec = {
+                        "GDmItemMasterRelPk": this.gridData[i].GDmItemMasterRelPk ? this.gridData[i].GDmItemMasterRelPk : 0,
+                        "dmsn":               this.gridData[i].dmsn,
+                        "partNumber":         this.gridData[i].partNumber,
+                        "businessUnit":       this.gridData[i].businessUnit,
+                        //whoModified: this.gridData[i].whoModified,
+                        //dateModified: this.gridData[i].dateModified,
+                    };
+                    records.push(rec);
                 }
-                this.domain.dmData.items = angular.copy(this.gridData);
-                this.domain.makeDmCopy();
             }
+            let params = {
+                "dmsn":                this.domain.dmData.dmRecord.dmsn,
+                "businessUnit":        this.userData.businessUnit,
+                "dmItemMasterRelList": records,
+            };
+            this.dataService.updateSavedmAssocPartNumberRecord(params).then(data => {
+                if (data.data.message) {
+                    let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.relationDataEdited = false;
+                    for (var i = 0; i < this.gridData.length;i++) {
+                        this.gridData[i].modified = false;
+                    }
+                    this.domain.dmData.items = angular.copy(this.gridData);
+                    this.domain.makeDmCopy();
+                }
+            });
         });
     }
 
@@ -471,6 +499,18 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             },
         ];
         return columns;
+    }
+
+    getPartNumber(partNumber) {
+        let params = {
+            "partNumber":   partNumber,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getItemMaster(params)
+            .then(result => result.data)
+            .then(data => {
+                return data.itemMaster;
+            });
     }
 
     cleanup(eventType, event) {

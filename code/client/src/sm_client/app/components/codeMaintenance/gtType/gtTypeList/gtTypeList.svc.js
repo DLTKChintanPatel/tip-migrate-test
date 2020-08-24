@@ -1,4 +1,4 @@
-// LINT_TAG 32B9F6F4355A2699F8936C7093ACDCC9EA4674462E96B07E9D79D19A69069F35
+// LINT_TAG C28935603C3146B8153BDB0BA8BF42B04009F4C6F205CA886DE6BE799D780CD3
 'use strict';
 import $log from 'hlog';
 
@@ -82,7 +82,7 @@ class gtTypeListService {
             {
                 "alignment": 'center',
                 "dataField": 'dfltNumInvTrans ',
-                "caption":   lang.DATE_NUM_INT_TRANS
+                "caption":   lang.DFLT_NUM_INV_TRANS
             },
             {
                 "alignment": 'center',
@@ -107,7 +107,7 @@ class gtTypeListService {
             {
                 "alignment": 'center',
                 "dataField": 'dfltNumDysCkO',
-                "caption":   lang.DFLT_NUM_INV_TRANS
+                "caption":   lang.NO_OF_DAYS_CHECK_OUT
             },
             {
                 "alignment": 'center',

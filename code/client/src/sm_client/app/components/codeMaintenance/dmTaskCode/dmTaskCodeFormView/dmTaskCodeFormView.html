@@ -6,20 +6,20 @@
                 <input type="text" maxlength="10" class="form-control input-sm" ng-model="vm.record.taskCode" 
                 ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || !vm.domain.newRecord" 
                 ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].TASK_CODE, 'Task_Code', '8a46c1a41533de75d4d9c6ee84f021e2cbb770528ffc01f26c70e5111e64c164:0')">
+                ng-focus="vm.helpModalListener(vm.vari[0].TASK_CODE, 'Task_Code', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:0')">
             </div>
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.record.taskDesc" ng-disabled="vm.domain.isScreenReadOnly"
                 ng-change="vm.dataModified()" name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '8a46c1a41533de75d4d9c6ee84f021e2cbb770528ffc01f26c70e5111e64c164:1')">
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:1')">
             </div>
             <div class="equal-margin form-group">
                 <div class="row">
                     <div class="col-md-6 col-sm-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                         <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.userData.businessUnit" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '8a46c1a41533de75d4d9c6ee84f021e2cbb770528ffc01f26c70e5111e64c164:2')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:2')" >
                     </div>
                 </div>
             </div>
@@ -29,7 +29,7 @@
                     <div class="col-md-6 col-sm-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}"></label>{{vm.vari[0].REVISED_BY}}</label>
                         <input type="text" maxlength="50" class="form-control input-sm" ng-model="vm.record.whoModified" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '8a46c1a41533de75d4d9c6ee84f021e2cbb770528ffc01f26c70e5111e64c164:3')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:3')" >
                     </div>
                 </div>
             </div>
@@ -38,7 +38,7 @@
                     <div class="col-md-6 col-sm-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                         <input type="text" maxlength="50" class="form-control input-sm" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateModified)" readonly name="none"
-                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '8a46c1a41533de75d4d9c6ee84f021e2cbb770528ffc01f26c70e5111e64c164:4')" >
+                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:4')" >
                     </div>
                 </div>
             </div> 
@@ -47,7 +47,7 @@
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin form-group-checkbox pl128 active-box">
                 <div id="" dx-check-box="{value: undifined, onValueChanged: checkBoxToggled, bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-model="vm.record.appliesToDM"
-                ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_DM, 'Applies_to', '8a46c1a41533de75d4d9c6ee84f021e2cbb770528ffc01f26c70e5111e64c164:5')" ></div>&nbsp;
+                ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_DM, 'Applies_to', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:5')" ></div>&nbsp;
                 <label ng-attr-title="{{vm.vari[0].APPLIES_TO_DM}}">{{vm.vari[0].APPLIES_TO_DM}}</label>
             </div>
         </div>
@@ -59,12 +59,12 @@
                         <div class="row" id="radioset">
                             <div class="col-md-6 col-sm-6">
                                 <input type="radio" id="radio1" name="radio" ng-model="vm.record.taskPlanCompletion" ng-disabled="vm.domain.isScreenReadOnly"
-                                    value="P" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].PRE_APPROVAL, 'Task_Completion', '8a46c1a41533de75d4d9c6ee84f021e2cbb770528ffc01f26c70e5111e64c164:6')">
+                                    value="P" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].PRE_APPROVAL, 'Task_Completion', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:6')">
                                 <label for="radio1">{{vm.vari[0].PRE_APPROVAL}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <input type="radio" id="radio2" name="radio" ng-model="vm.record.taskPlanCompletion" ng-disabled="vm.domain.isScreenReadOnly"
-                                    value="T" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].POST_APPROVAL, 'Task_Completion', '8a46c1a41533de75d4d9c6ee84f021e2cbb770528ffc01f26c70e5111e64c164:7')">
+                                    value="T" ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].POST_APPROVAL, 'Task_Completion', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:7')">
                                 <label for="radio1">{{vm.vari[0].POST_APPROVAL}}</label>
                             </div>
                         </div>
@@ -75,13 +75,13 @@
     </div>
 
     <fieldset ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" >
-            <label ng-focus="vm.helpModalListener(vm.vari[0].TASK_INSTRUCTIONS, 'Instructions', '8a46c1a41533de75d4d9c6ee84f021e2cbb770528ffc01f26c70e5111e64c164:8')" >{{TASK_INSTRUCTIONS}}</label>
+            <label ng-focus="vm.helpModalListener(vm.vari[0].TASK_INSTRUCTIONS, 'Instructions', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:8')" >{{TASK_INSTRUCTIONS}}</label>
         <div class="row mt50">
             <div class="col-md-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_INSTRUCTIONS}}">{{vm.vari[0].TASK_INSTRUCTIONS}}</label>
                 <div id="dmTaskCodeMemo" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar class="dropup" settings="vm.dmTaskCodeAttachSettings" save-parent="vm.saveTaskCodeAttachments(attachmentGrp)"
-                ng-focus="vm.helpModalListener(vm.vari[0].TASK_INSTRUCTIONS, 'Instructions', '8a46c1a41533de75d4d9c6ee84f021e2cbb770528ffc01f26c70e5111e64c164:9')" ></attachmentbar>
+                ng-focus="vm.helpModalListener(vm.vari[0].TASK_INSTRUCTIONS, 'Instructions', '24214f9a9bdaf9089fa2627f384fd0ba0300161f8b113d268677e8f62a20f3ee:9')" ></attachmentbar>
             </div>
         </div>
     </fieldset>

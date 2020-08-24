@@ -1,4 +1,4 @@
-// LINT_TAG 75CB2601927D512D134269B5D6F260E97D189ED653B42CC259196C17050CA811
+// LINT_TAG 8456DEE9B757C8E01E752343AE2F12565836213C2710788A8BE1210F74EA42A4
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1832,7 +1832,7 @@ class CaIdentificationController extends CorrectiveActionController {
     applyMenuItemAccess() {
         this.domain.userHasEditAccess = false;
         if (this.isFromCaUIConfig == false) {
-            if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
+            if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsDiscrepancy336) || this.caRecord.caStatus != "NEW") {
                 if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
                     this.setIsStatusViewOnly(false);
                     this.domain.userHasEditAccess = true;
@@ -1841,8 +1841,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
             } else {
                 this.setScreenViewOnly();
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
-                this.$state.go('error', { "data": this.warningMessage });
+                // this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
+                // this.$state.go('error', { "data": this.warningMessage });
             }
         } else {
             this.domain.userHasEditAccess = !this.caTypeDomain.isScreenReadOnly;

@@ -135,13 +135,13 @@
                     <div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.documentManagement.allowSubscribeOwnLogin"></div>
+                                <div dx-check-box="{value: true, onValueChanged: vm.allowSubscribeOwnLoginUpdated, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.documentManagement.allowSubscribeOwnLogin"></div>
                                 {{vm.vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_CURRENTLY_LOGGED_IN_USER_ONLY}}
                             </label>
                         </div>
                         <div class="row">
                             <label>
-                                <div dx-check-box="{value: true, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.documentManagement.allowSubscribeAllLogin"></div>
+                                <div dx-check-box="{value: true, onValueChanged: vm.allowSubscribeAllLoginUpdated, bindingOptions: {disabled: 'vm.viewOnlyUser'}}" ng-model="vm.documentManagement.allowSubscribeAllLogin"></div>
                                 {{vm.vari[0].ALLOW_SUBSCRIPTION_OF_DOCUMENTS_TO_ANY_LOGIN_ID}}
                             </label>
                         </div>

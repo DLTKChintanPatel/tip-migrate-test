@@ -67,11 +67,11 @@
             <div>
                 <label>
                     <input type="radio" ng-change="vm.uidChange()" ng-model="vm.choice" value="B"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'ecb5a15a6ab5e951685157d94c650b51404a4fa037a374cce97c4ace43718045:0')" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:0')" />
                     {{vm.vari[0].BUSINESS_UNIT}} </label>
                 <label>
                     <input type="radio" ng-change="vm.uidChange()" ng-model="vm.choice" value="C"
-                    ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', 'ecb5a15a6ab5e951685157d94c650b51404a4fa037a374cce97c4ace43718045:1')" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:1')" />
                     {{vm.vari[0].CUSTOMER}} </label>
             </div>
         </div>
@@ -131,7 +131,7 @@
                 <span>
                     <label for="reassignCnt">{{vm.vari[0].REASSIGNED_CNT}}</label>
                     <input id="reassignCnt" type="text" ng-disabled="true" ng-model="vm.reassignCount" style="text-align: right;" name="reassignCnt" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].REASSIGNED_CNT, 'Reassigned_Count', 'ecb5a15a6ab5e951685157d94c650b51404a4fa037a374cce97c4ace43718045:2')">
+                    ng-focus="vm.helpModalListener(vm.vari[0].REASSIGNED_CNT, 'Reassigned_Count', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:2')">
                 </span>
                 <span class="pull-right">
                         <button type="button" class="btn btn-sm btn-primary" ng-disabled="!vm.reassignModified || vm.viewOnly || !vm.userCanEdit" ng-click="vm.reassignCancelClick()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
@@ -195,35 +195,35 @@
                         <div class="row">
                             <label>{{vm.vari[0].PART_NUMBER}}
                                 <input type="text" class="form-control" ng-model="vm.itemMaster.partNumber" readonly name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'ecb5a15a6ab5e951685157d94c650b51404a4fa037a374cce97c4ace43718045:3')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:3')" >
                             </label>
                         </div>
                         <div class="row">
                             <label>{{vm.vari[0].LOT_QTY}}
                                 <input type="text" class="form-control" ng-model="vm.assignableSerialLotQty" readonly name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].LOT_QTY, 'Lot_Quantity', 'ecb5a15a6ab5e951685157d94c650b51404a4fa037a374cce97c4ace43718045:4')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].LOT_QTY, 'Lot_Quantity', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:4')" >
                             </label>
                             <label>{{vm.vari[0].TOTAL_SNS}}
                                 <input type="text" class="form-control" ng-model="vm.totalSerialAssign" readonly name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_SNS, 'replace', 'ecb5a15a6ab5e951685157d94c650b51404a4fa037a374cce97c4ace43718045:5')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_SNS, 'replace', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:5')" >
                             </label>
                         </div>
                         <div class="row">
                             <label>{{vm.vari[0].SN_PATTERN_FORMAT}}
                                 <input id="ARM_SnPattern" type="text" class="form-control" ng-disabled="vm.currentSerialPattern" ng-model="vm.rangePattern"
-                                    name="ARM_SnPattern" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', 'ecb5a15a6ab5e951685157d94c650b51404a4fa037a374cce97c4ace43718045:6')" >
+                                    name="ARM_SnPattern" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:6')" >
                             </label>
                         </div>
                         <div class="row">
                             <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}
                                 <input id="ARM_StartSn" type="text" class="form-control" ng-model="vm.rangeStart" name="ARM_StartSn" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', 'ecb5a15a6ab5e951685157d94c650b51404a4fa037a374cce97c4ace43718045:7')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:7')" >
                             </label>
                         </div>
                         <div class="row">
                             <label>{{vm.vari[0].ENDING_SN}}
                                 <input id="ARM_EndSn" type="text" class="form-control" ng-model="vm.rangeEnd" name="ARM_EndSn" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SN, 'Ending_Serial_Number', 'ecb5a15a6ab5e951685157d94c650b51404a4fa037a374cce97c4ace43718045:8')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SN, 'Ending_Serial_Number', '6fe9bf40a2c26a6505bfdc846cf26954d6879b6e82fed6fcb45ba0c6a202a8c0:8')" >
                             </label>
                         </div>
                         <div class="row">

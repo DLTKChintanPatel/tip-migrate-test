@@ -2243,25 +2243,30 @@ class CorrectiveActionController extends ComponentController {
 
     /**Save custom element data in DB*/
     saveCustomElementsData ( caLetter ) {
-        let dataToSave = this.createCustomElementDataDto();
-        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
-            let params = {
-                "customElementsData": dataToSave,
-                "loginId":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
-                "casn":               this.domain.getCaRecord().casn,
-                "screenName":         this.name,
-                "caLetter":           caLetter
-            };
-            this.dataService.saveCustomElementDataForCa( params ).then( data => {
-                data = data.data;
-                let message = data.message;
-                if ( message ) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage(this.warningMessage);
-                }
-            } );
-        }
+        return this.$q((resolve, reject) => {
+            let dataToSave = this.createCustomElementDataDto();
+            if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                let params = {
+                    "customElementsData": dataToSave,
+                    "loginId":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "casn":               this.domain.getCaRecord().casn,
+                    "screenName":         this.name,
+                    "caLetter":           caLetter
+                };
+                this.dataService.saveCustomElementDataForCa( params ).then( data => {
+                    data = data.data;
+                    let message = data.message;
+                    if ( message ) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.displayErrorMessage(this.warningMessage);
+                    }
+                    resolve([]);
+                } );
+            } else {
+                resolve([]);
+            }
+        });
     }
 
     /**Creat custom element data dto for save request*/

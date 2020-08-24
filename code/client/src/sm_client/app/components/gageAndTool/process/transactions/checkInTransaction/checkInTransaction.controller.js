@@ -1,4 +1,4 @@
-// LINT_TAG 43D1A9BABB233E0763AA6C962EBE7A30FE97118B700659771F178BF5AEBE3E79
+// LINT_TAG C433D2A425D60D0E189DAE4A924B6C246842A047C4FC3CE1899AA98ECD5997E5
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -46,10 +46,7 @@ class CheckInTransactionController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-        if (this.objectIsEmpty(this.domain.gtSetup) || this.domain.gtSetup.gtType) {
-            this.getGtType();
-        }
-
+        this.getGtType();
         let self = this;
 
         if (this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233 && this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233.accessType == 'E') {
@@ -97,6 +94,9 @@ class CheckInTransactionController extends ComponentController {
                     item.maintenanceDetailsNeeded = item.usesCount && item.usesCount > 0 && self.domain.gtSetup.calculateToolUsage != 'I';
                     item.maintenanceDetailsUpdated = false;
                     return item;
+                });
+                this.domain.transactionTreeData.forEach(row => {
+                    row.customerNumber = row.owningOrganization;
                 });
                 this.domain.originalTreeListData = this.domain.originalTreeListData.concat(this.domain.transactionTreeData);
                 let size = this.domain.originalTreeListData.length;
@@ -187,10 +187,7 @@ class CheckInTransactionController extends ComponentController {
             if (this.domain.invalidPassword) {
                 this.promptForPassword();
             }
-        } else {
-            if (this.domain.gtSetup.employeeValidateTrans != 'T') {
-                return;
-            }
+        } else if (this.domain.gtSetup.employeeValidateTrans === 'T') {
             let params = {
                 "loginId":      this.domain.header.loginId,
                 "businessUnit": this.userData.businessUnit
@@ -849,7 +846,8 @@ class CheckInTransactionController extends ComponentController {
     }
 
     assetNumberFindFormGridClickOK(dataList, multiple) {
-        if (multiple) {
+        //if (multiple) {
+        if (dataList && dataList.length > 0) {
             let params = {
                 "toolNumList":  dataList.map(row => row.toolNum),
                 "gtype":        this.userData.gtData.gtype,
@@ -868,10 +866,11 @@ class CheckInTransactionController extends ComponentController {
                     }
                 });
             }
-        } else {
-            this.domain.transactionTreeData = dataList ? dataList : [];
-            this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
         }
+        // } else {
+        //     this.domain.transactionTreeData = dataList ? dataList : [];
+        //     this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+        // }
         angular.element('#assetNumberQuery').modal('hide');
     }
 

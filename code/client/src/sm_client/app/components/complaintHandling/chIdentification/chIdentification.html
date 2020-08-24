@@ -112,21 +112,24 @@
                             <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.operationCode"
-                                    ng-disabled="true"  name="none" autocomplete="off"/>
+                                    ng-disabled="true"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'OPERATION_CODE', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:0')"/>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.stepOrder"
-                                    ng-disabled="true"  name="none" autocomplete="off"/>
+                                    ng-disabled="true"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_CHECKED_OUT, 'STEP_ORDER_NOTES', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:1')"/>
                             </div>
                         </div>
                         <div class=" col-sm-4">
                             <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.stepOrderSub"
-                                    ng-disabled="true"  name="none" autocomplete="off"/>
+                                    ng-disabled="true"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'STEP_ORDER_SUB_STEP_ORDER', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:2')"/>
                             </div>
                         </div>
                     </div>
@@ -140,21 +143,24 @@
                             <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input id="holdOperationCode" class="no-padding form-control input-sm uppercase" type="text"
-                                    ng-model="vm.currentWorkflow.holdOperationCode" ng-disabled="vm.isWorkflowReadOnly"  name="holdOperationCode" autocomplete="off"/>
+                                    ng-model="vm.currentWorkflow.holdOperationCode" ng-disabled="vm.isWorkflowReadOnly"  name="holdOperationCode" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'OPERATION_CODE', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:3')"/>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class=" col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdStepOrder"
-                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'STEP_ORDER_NOTES', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:4')"/>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.holdStepOrderSub"
-                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'STEP_ORDER_SUB_STEP_ORDER', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:5')"/>
                             </div>
                         </div>
                     </div>
@@ -166,21 +172,24 @@
                             <div class="col-sm-6 no-padding">{{vm.vari[0].OPERATION_CODE}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input id="reworkOperationCode" class="no-padding form-control input-sm uppercase" type="text"
-                                    ng-model="vm.currentWorkflow.reworkOperationCode" ng-disabled="vm.isWorkflowReadOnly"  name="reworkOperationCode" autocomplete="off"/>
+                                    ng-model="vm.currentWorkflow.reworkOperationCode" ng-disabled="vm.isWorkflowReadOnly"  name="reworkOperationCode" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'OPERATION_CODE', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:6')"/>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class="col-sm-6 no-padding">{{vm.vari[0].STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.reworkStepOrder"
-                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'STEP_ORDER_NOTES', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:7')"/>
                             </div>
                         </div>
                         <div class="col-sm-4">
                             <div class="col-sm-6 no-padding no-padding">{{vm.vari[0].SUB_STEP_ORDER}}</div>
                             <div class="col-sm-6 no-padding">
                                 <input class="no-padding form-control input-sm uppercase" type="text" ng-model="vm.currentWorkflow.reworkStepOrderSub"
-                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"/>
+                                    ng-disabled="vm.isWorkflowReadOnly"  name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'STEP_ORDER_SUB_STEP_ORDER', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:8')"/>
                             </div>
                         </div>
                     </div>
@@ -232,12 +241,12 @@
                         <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_CHECKED_OUT}}</label>
                         <div class="col-sm-4 col-md-3 col-xs-6">
                             <input class="form-control" id="checkoutDate" type="text" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateCheckedOut" name="checkoutDate"
-                            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CHECKED_OUT, 'Date_Checked_In_Checked_Out', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:0')" >
+                            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CHECKED_OUT, 'Date_Checked_In_Checked_Out', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:9')" >
                         </div>
                         <label class="col-sm-2 col-xs-12">{{vm.vari[0].CHECKED_OUT_BY}}</label>
                         <div class="col-sm-4 col-xs-6">
                             <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedOutBy" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].CHECKED_OUT_BY, 'Checked_Out_By', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:1')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].CHECKED_OUT_BY, 'Checked_Out_By', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:10')" >
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 ng-click="!(vm.currentPhysAccountability.checkedStatus=='O') || vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedOutBy, vm.vari[0].CHECKED_OUT_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i
                                     class="fa fa-ellipsis-v" /></span>
@@ -248,12 +257,12 @@
                         <div class="col-sm-4 col-md-3 col-xs-6">
                             <input class="col-sm-3 col-xs-6 form-control" id="checkinDate" type="text" ng-disabled="true"
                                 ng-model="vm.currentPhysAccountability.dateCheckedIn" name="checkinDate" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_CHECKED_IN, 'Date_Checked_In', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:2')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_CHECKED_IN, 'Date_Checked_In', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:11')" >
                         </div>
                         <label class="col-sm-2 col-xs-12">{{vm.vari[0].CHECKED_IN_BY}}</label>
                         <div class="col-sm-4 col-xs-6">
                             <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedInBy" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].CHECKED_IN_BY, 'CHECKED_IN_BY', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:3')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].CHECKED_IN_BY, 'CHECKED_IN_BY', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:12')" >
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 ng-click="!(vm.currentPhysAccountability.checkedStatus=='I') || vm.viewInfoDrilldown(vm.currentPhysAccountability.checkedInBy, vm.vari[0].CHECKED_IN_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i
                                     class="fa fa-ellipsis-v" /></span>
@@ -263,12 +272,12 @@
                         <label class="col-sm-2 col-md-3 col-xs-12">{{vm.vari[0].DATE_RELEASED}}</label>
                         <div class="col-sm-4 col-md-3 col-xs-6">
                             <input class="form-control" id="releasedDate" type="text" ng-disabled="true" ng-model="vm.currentPhysAccountability.dateReleased" name="releasedDate"
-                            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_RELEASED, 'Date_Released', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:4')" >
+                            autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_RELEASED, 'Date_Released', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:13')" >
                         </div>
                         <label class="col-sm-2 col-xs-12">{{vm.vari[0].RELEASED_BY}}</label>
                         <div class="col-sm-4 col-xs-6">
                             <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentPhysAccountability.releasedBy" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].RELEASED_BY, 'RELEASED_BY', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:5')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].RELEASED_BY, 'RELEASED_BY', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:14')" >
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                 ng-click="!(vm.currentPhysAccountability.checkedStatus=='R') || vm.viewInfoDrilldown(vm.currentPhysAccountability.releasedBy, vm.vari[0].RELEASED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i
                                     class="fa fa-ellipsis-v" /></span>
@@ -278,21 +287,27 @@
                         <label class="col-sm-3 col-xs-12">{{vm.vari[0].LOCATION_CODE}}</label>
                         <div class=" col-xs-6">
                             <input type="text" class="form-control" ng-model="vm.currentPhysAccountability.chLocation" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'LOCATION_CODE', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:6')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'LOCATION_CODE', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:15')" >
                             <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                 ng-click="vm.openLocationForm()"><i class="fa fa-ellipsis-v" /></span>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-xs-6 col-xs-offset-3 panel panel-default" style="text-align:center; margin-top:10px;">
-                            <label class="row" ng-focus="vm.helpModalListener(vm.vari[0].PHYSICAL_ACCOUNTABILITY_STATUS, 'Physical_Accountability_GB', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:7')" >{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_STATUS}}</label>
+                            <label class="row">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_STATUS}}</label>
                             <div class="form-inline">
                                 <input type="radio" name="status" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedStatus"
-                                    value="O">Out</input>
+                                    value="O" ng-focus="vm.helpModalListener('Out', 'Physical_Accountability_GB', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:16')">
+                                    Out
+                                </input>
                                 <input type="radio" name="status" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedStatus"
-                                    value="I">In</input>
+                                    value="I" ng-focus="vm.helpModalListener('In', 'Physical_Accountability_GB', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:17')">
+                                    In
+                                </input>
                                 <input type="radio" name="status" ng-disabled="true" ng-model="vm.currentPhysAccountability.checkedStatus"
-                                    value="R">Rel</input>
+                                    value="R" ng-focus="vm.helpModalListener('Rel', 'Physical_Accountability_GB', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:18')">
+                                    Rel
+                                </input>
                             </div>
                         </div>
                     </div>
@@ -302,7 +317,7 @@
                                 <label>{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_COMMENTS}}</label>
                                 <textarea id="paComments" name="paComments" maxlength="255" class="form-control form-control-static ng-pristine ng-valid ng-touched ng-valid-maxlength"
                                     ng-model="vm.currentPhysAccountability.paComments"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].PHYSICAL_ACCOUNTABILITY_COMMENTS, 'Physical_Accountability_GB', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:8')" ></textarea>
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PHYSICAL_ACCOUNTABILITY_COMMENTS, 'Physical_Accountability_GB', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:19')" ></textarea>
                             </div>
                         </div>
                     </div>
@@ -427,7 +442,7 @@
                             <div class="col-sm-12"> -->
                         <label ng-attr-title="{{vm.vari[0].LOT_CODE}}" style="float:left">{{vm.vari[0].LOT_CODE}}</label>
                         <input type="text" class="form-control" ng-model="vm.defaultLotCode" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:9')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:20')" >
                         <!-- </div>
                         </div> -->
                     </div>
@@ -436,7 +451,7 @@
                             <div class="col-sm-12"> -->
                         <label ng-attr-title="{{vm.vari[0].HEAT_CODE}}" style="float:left">{{vm.vari[0].HEAT_CODE}}</label>
                         <input type="text" class="form-control input-width" ng-model="vm.defaultHeatCode" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Heat_Code', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:10')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Heat_Code', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:21')" >
                         <!-- </div>
                         </div> -->
                     </div>
@@ -445,7 +460,7 @@
                             <div class="col-sm-12"> -->
                         <label ng-attr-title="{{vm.vari[0].DATE_CODE}}" style="float:left">{{vm.vari[0].DATE_CODE}}</label>
                         <input type="text" class="form-control input-width" ng-model="vm.defaultDateCode" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Date_Code', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:11')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Date_Code', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:22')" >
                         <!-- </div>
                         </div> -->
                     </div>
@@ -506,7 +521,7 @@
                             </div>
                             <div class="col-sm-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.chPn" readonly name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:12')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:23')" >
                             </div>
                         </div>
                         <div class="row">
@@ -515,14 +530,14 @@
                             </div>
                             <div class="col-sm-3">
                                 <input type="text" class="form-control input-width" readonly ng-model="vm.chRecord.chQtyCh" name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].COMPLAINT_QTY, 'COMPLAINT_QTY', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:13')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].COMPLAINT_QTY, 'COMPLAINT_QTY', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:24')" >
                             </div>
                             <div class="col-sm-3">
                                 <label ng-attr-title="{{vm.vari[0].TOTAL_SNS}}">{{vm.vari[0].TOTAL_SNS}}</label>
                             </div>
                             <div class="col-sm-3">
                                 <input type="text" class="form-control input-width" readonly ng-model="vm.numberOfSn" name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_SNS, 'TOTAL_SNS', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:14')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].TOTAL_SNS, 'TOTAL_SNS', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:25')" >
                             </div>
                         </div>
                         <div class="row">
@@ -532,7 +547,7 @@
                             <div class="col-sm-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.serialPattern"
                                     capitalize="true" name="none" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:15')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SN_PATTERN_FORMAT, 'SN_Pattern_Format', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:26')" >
                             </div>
                         </div>
                         <div class="row">
@@ -542,7 +557,7 @@
                             <div class="col-sm-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.startSerialNum"
                                     capitalize="true" name="none" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:16')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].STARTING_SERIAL_NUMBER, 'Starting_Serial_Number', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:27')" >
                             </div>
                         </div>
                         <div class="row">
@@ -552,7 +567,7 @@
                             <div class="col-sm-8">
                                 <input type="text" class="form-control input-width" ng-model="vm.endSerialNum"
                                     capitalize="true" name="none" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:17')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].ENDING_SERIAL_NUMBER, 'Ending_Serial_Number', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:28')" >
                             </div>
                         </div>
                         <div ng-show="vm.invalidSerialRange" class="alert alert-danger">
@@ -617,17 +632,17 @@
                     <div class="col-xs-12 col-md-4">
                         <label for="chNumber">{{vm.vari[0].NC_NUMBER}}</label>
                         <input type="text" class="form-control" id="chNumber" ng-disabled="true" ng-value="vm.chRecord.chnumber" name="chNumber" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].NC_NUMBER, 'NC_Number', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:18')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].NC_NUMBER, 'NC_Number', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:29')" >
                     </div>
                     <div class="col-xs-12 col-md-4">
                         <label for="chPartNumber">{{vm.vari[0].PART_NUMBER}}</label>
                         <input type="text" class="form-control" id="chPartNumber" ng-disabled="true" ng-value="vm.chRecord.chPn" name="chPartNumber" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:19')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:30')" >
                     </div>
                     <div class="col-xs-12 col-md-4">
                         <label for="assocRecNum">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                         <input type="text" class="form-control" id="assocRecNum" ng-disabled="true" ng-value="vm.currentAssocReceiver.receiverNum" name="assocRecNum" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:20')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:31')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -775,7 +790,8 @@
                 <div class="row" style="padding-top:10px">
                     <div class="col-sm-5">
                         <label>{{vm.vari[0].UNASSIGNED}}</label>
-                        <select style="width:100%" id="unassignedSerial" size="15" multiple>
+                        <select style="width:100%" id="unassignedSerial" size="15" multiple
+                        ng-focus="vm.helpModalListener(vm.vari[0].UNASSIGNED, 'UNASSIGNED', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:32')">
                             <option ng-repeat="options in vm.traceGridData" value="{{options.serialnum}}">{{options.serialnum}}</option>
                         </select>
                     </div>
@@ -799,7 +815,8 @@
                     </div>
                     <div class="col-sm-5">
                         <label>{{vm.vari[0].ASSIGNED}}</label>
-                        <select style="width:100%" id="assignedSerial" size="15" multiple>
+                        <select style="width:100%" id="assignedSerial" size="15" multiple
+                        ng-focus="vm.helpModalListener(vm.vari[0].ASSIGNED, 'ASSIGNED', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:33')">
                             <option ng-repeat="options in vm.assignGridData" value="{{options.serialnum}}">{{options.serialnum}}</option>
                         </select>
 
@@ -880,17 +897,17 @@
                     <div class="col-xs-12 col-md-4">
                         <label for="chNumber">{{vm.vari[0].CH_NUMBER}}</label>
                         <input type="text" class="form-control" id="chNumber" ng-disabled="true" ng-value="vm.chRecord.chnumber" name="chNumber" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].CH_NUMBER, 'CH_Number', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:21')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].CH_NUMBER, 'CH_Number', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:34')" >
                     </div>
                     <div class="col-xs-12 col-md-4">
                         <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
                         <input type="text" class="form-control" id="partNumber" ng-disabled="true" ng-value="vm.chRecord.chPn" name="partNumber" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:22')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:35')" >
                     </div>
                     <div class="col-xs-12 col-md-4">
                         <label for="workOrder">{{vm.vari[0].WORK_ORDER}}</label>
                         <input type="text" class="form-control" id="workOrder" ng-disabled="true" ng-value="vm.currentAssocWo.workOrder" name="workOrder" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '77346ff6fb0b36ee5fd8db832dd6212cbf9d31d8c141529089f2eb98b52a8754:23')">
+                        ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:36')">
                     </div>
                 </div>
 
@@ -926,7 +943,8 @@
                         <label>{{vm.vari[0].WO_QTY_TO_ADD}}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" validate-number class="form-control" ng-model="vm.woQtyToAdd" min="1" max="{{vm.woQtyMax}}" />
+                        <input type="text" validate-number class="form-control" ng-model="vm.woQtyToAdd" min="1" max="{{vm.woQtyMax}}"
+                        ng-focus="vm.helpModalListener(vm.vari[0].WO_QTY_TO_ADD, 'WO_QTY_TO_ADD', '60f4d854881d79c32e801f00938b0a5462e6c6057d51f9bb757db42d1a0985a3:37')"/>
                     </div>
                 </div>
             </div>

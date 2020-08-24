@@ -11,13 +11,13 @@
         <div class="col-sm-5 col-md-3 col-lg-3">
             <select class="form-control" ng-disabled="vm.popupCodeSetupDataEdited == true" ng-model="vm.currentSelectedPopupName" ng-change="vm.updatePopupName()"
                 ng-options="item.formDesc for item in vm.listOfPopupForms"
-                ng-focus="vm.helpModalListener(vm.vari[0].POPUP_NAME, 'Pop_Up_Name', '8fb755f7cc459490e57f5ab789e57ed5d8f02b78e0a360be0d13f47fcd5bba45:0')"></select>
+                ng-focus="vm.helpModalListener(vm.vari[0].POPUP_NAME, 'Pop_Up_Name', '19283edd04ba325790ec29aacc066ba7f7826b197746b8f2b7b2bb19f012ddda:0')"></select>
         </div>
         <div class="col-md-6">
             <label>
                 {{vm.vari[0].ACTIVE}}
                 <input type="checkbox" ng-disabled="vm.popupCodeSetupDataEdited == true" ng-change="vm.populatePopupCodeSetupGridData()" ng-model="vm.displayActiveRecords"
-                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '8fb755f7cc459490e57f5ab789e57ed5d8f02b78e0a360be0d13f47fcd5bba45:1')" > 
+                ng-true-value="'T'" ng-false-value="'F'" ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '19283edd04ba325790ec29aacc066ba7f7826b197746b8f2b7b2bb19f012ddda:1')" > 
             </label>                                  
         </div>
     </div>
@@ -27,7 +27,7 @@
         </div>
         <div class="col-sm-5 col-md-3 col-lg-3">
             <select class="form-control" ng-disabled="vm.popupCodeSetupDataEdited == true" ng-model="vm.currentSelectedPopupCode" ng-change="vm.updatePopupCode()"
-                ng-options="item.codeName for item in vm.listOfPopupCodes" ng-focus="vm.helpModalListener(vm.vari[0].POPUP_CODE, 'Pop_Up_Code', '8fb755f7cc459490e57f5ab789e57ed5d8f02b78e0a360be0d13f47fcd5bba45:2')"></select>
+                ng-options="item.codeName for item in vm.listOfPopupCodes" ng-focus="vm.helpModalListener(vm.vari[0].POPUP_CODE, 'Pop_Up_Code', '19283edd04ba325790ec29aacc066ba7f7826b197746b8f2b7b2bb19f012ddda:2')"></select>
         </div>
     </div>
     <div class="row margin-btn-rows">

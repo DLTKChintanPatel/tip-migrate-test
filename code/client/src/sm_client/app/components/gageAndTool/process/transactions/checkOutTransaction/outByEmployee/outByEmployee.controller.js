@@ -1,4 +1,4 @@
-// LINT_TAG 7455D60BA6DE8F8307F80E56FA17831E15FB139A2905F24FA17024C5E57E22AD
+// LINT_TAG 9F0E01AE9970312454F213044780834C7F85722CA5A37F821309BC1B0612D339
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -9,7 +9,7 @@ import { openContractFindForm } from '../../../../../common/contractFindForm/con
 import { openWorkOrderFindForm } from '../../../../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openProgramFindForm } from '../../../../../common/programFindForm/programFindForm.controller';
 import { openWorkCenterFindForm } from '../../../../../common/workCenterFind/workCenterFind.controller';
-import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../../../grid/grid.controller';
+import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick, gridSelectAll } from './../../../../../grid/grid.controller';
 import GridController from './../../../../../grid/grid.controller';
 
 class OutByEmployeeController extends CheckOutTransactionController {
@@ -220,7 +220,12 @@ class OutByEmployeeController extends CheckOutTransactionController {
                         this.domain.employeeCheckedOutTempList[i].calDueDate = this.dateToFrmtDate(this.domain.employeeCheckedOutTempList[i].calDueDate);
                     }
                 }
-                angular.element('#employeeCheckedOutModal').modal('show');
+                if (this.domain.employeeCheckedOutTempList.length == 1) {
+                    this.fetchLabels();
+                } else {
+                    angular.element('#employeeCheckedOutModal').modal('show');
+                    this.printOptionChangedToAll();
+                }
             });
         } else {
             this.domain.employeeCheckedOutTempList = [];
@@ -245,8 +250,15 @@ class OutByEmployeeController extends CheckOutTransactionController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
+            if (this.printSelection == 'A') {
+                e.component.selectAll();
+            }
         };
         return gridConfig;
+    }
+
+    printOptionChangedToAll() {
+        gridSelectAll(this.employeeCheckedOutGridContainer);
     }
 
     getEmployeeCheckedOutColumns(lang) {

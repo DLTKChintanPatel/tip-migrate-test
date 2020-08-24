@@ -1,4 +1,4 @@
-// LINT_TAG B7FF9DE31C41CB75D9B173FBC45F534AF03BF68CC2CF70A071465A52BA6DEDF2
+// LINT_TAG A4EEEA757C9A8F195CC47866CE1A1DD3417F7C3D5B00DD81A3BBF60A83C70FA5
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -525,13 +525,16 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     saveKeywordRelation() {
-        if (this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword !== null && this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword !== '') {
-            this.keywordGridEdited = false;
-            this.keywordGridNew = false;
-        } else {
-            this.warningMessage = this.vari[0].ENTER_KEYWORD;
-            angular.element("#warningMess").modal("show");
-        }
+        let dataGrid = getGridInstance(this.keywordDmGridContainer);
+        dataGrid.saveEditData().then(() => {
+            if (this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword !== null && this.dmDocumentToKeywordList[this.selectedRelationIndex].keyword !== '') {
+                this.keywordGridEdited = false;
+                this.keywordGridNew = false;
+            } else {
+                this.warningMessage = this.vari[0].ENTER_KEYWORD;
+                angular.element("#warningMess").modal("show");
+            }
+        });
     }
 
     cancelKeywordChanges() {
@@ -632,7 +635,13 @@ class DmParentDocumentController extends dmEvaluationController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : null);
+                                },
+                                "onKeyDown": (e) => {
+                                    if (e.event.keyCode == 9) {
+                                        let keyword = lodash.get(e, 'event.target.value');
+                                        options.setValue(keyword ? keyword.toUpperCase() : null);
+                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -1974,7 +1983,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
     checkEditPastWe() {
         this.keywordEditable = false;
-        if (this.domain.dmData.dmType && this.userData.menuAccessMap.DMtsEvaluation659.accessType === "E") {
+        if (this.domain.dmData.dmType && this.userData.menuAccessMap.DMtsEvaluation659.accessType === "E" && this.domain.pwAdmin && this.domain.pwAdmin.alwEditWoRev == "T") {
             if (this.domain.dmData.dmType.editCommentsWoReverse === "T") {
                 this.lookUpUIElementById["27"].isReadOnly = false;
                 this.commentAttachmentSetting.isViewOnly = false;

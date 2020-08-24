@@ -16,7 +16,7 @@
                                    ng-model="vm.domain.header.loginId"
                                    ng-blur="vm.getRequestEmployee()"
                                    ng-change="vm.requestEmployeeChanged()" ng-disabled="vm.viewOnly" name="loginId" autocomplete="off"
-                                   ng-focus="vm.helpModalListener(vm.vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee_Login_ID', 'd84cb3d96ec5d37beae45028a2d23dcaeef7429ad97adbccaec8445f53691ee5:0')" >
+                                   ng-focus="vm.helpModalListener(vm.vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee_Login_ID', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:0')" >
                             <span ng-click="vm.openLoginIdFindForm()" ng-if="!vm.viewOnly"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 73px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -48,7 +48,7 @@
                             <div class="input-group">
                                 <div class="has-feedback">
                                     <input type="text" class="form-control" capitalize="true" ng-disabled="vm.viewOnly" ng-model="vm.domain.queryData.toolNum" name="none" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', 'd84cb3d96ec5d37beae45028a2d23dcaeef7429ad97adbccaec8445f53691ee5:1')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:1')" >
                                     <span 
                                     ng-click="vm.openAssetNumberFindForm()" ng-if="!vm.viewOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
@@ -75,7 +75,7 @@
                                     <input id="locationCodeIssuedToUpdateId" type="text" class="form-control" capitalize="true"
                                            ng-model="vm.domain.queryData.locationCode" ng-disabled="vm.viewOnly"
                                             name="locationCodeIssuedToUpdateId" autocomplete="off"
-                                            ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', 'd84cb3d96ec5d37beae45028a2d23dcaeef7429ad97adbccaec8445f53691ee5:2')" >
+                                            ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:2')" >
                                     <span ng-click="vm.openLocationFindForm()" ng-if="!vm.viewOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -84,7 +84,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
                                     <input type="text" class="form-control" capitalize="true"
                                            ng-model="vm.domain.queryData.factoryCode" ng-disabled="vm.viewOnly" name="none" autocomplete="off"
-                                           ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', 'd84cb3d96ec5d37beae45028a2d23dcaeef7429ad97adbccaec8445f53691ee5:3')" >
+                                           ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:3')" >
                                     <span ng-click="vm.openFactoryFindForm()" ng-if="!vm.viewOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -94,7 +94,7 @@
                                     <span class="required">*</span>
                                     <input id="workCenterIssuedToUpdateId" type="text" class="form-control" capitalize="true"
                                            ng-model="vm.domain.queryData.workCenter" ng-disabled="vm.viewOnly" name="workCenterIssuedToUpdateId" autocomplete="off"
-                                           ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', 'd84cb3d96ec5d37beae45028a2d23dcaeef7429ad97adbccaec8445f53691ee5:4')" >
+                                           ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:4')" >
                                     <span ng-click="vm.openWorkCenterFindForm()" ng-if="!vm.viewOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -104,7 +104,7 @@
                                     <span ng-show="vm.domain.gtSetup.woValidate == 'V'" class="required">*</span>
                                     <input id="workOrderIssuedToUpdateId" list="workOrderMRUList" type="text" class="form-control" capitalize="true"
                                            ng-model="vm.domain.queryData.workOrder" ng-disabled="vm.viewOnly" name="workOrderIssuedToUpdateId" autocomplete="off"
-                                           ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'd84cb3d96ec5d37beae45028a2d23dcaeef7429ad97adbccaec8445f53691ee5:5')" >
+                                           ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:5')" >
                                            <datalist id="workOrderMRUList">
                                             <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                                         </datalist>
@@ -117,7 +117,7 @@
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
                                     <input type="text" class="form-control" capitalize="true"
                                            ng-model="vm.domain.queryData.programCode" ng-disabled="vm.viewOnly" name="none" autocomplete="off"
-                                           ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', 'd84cb3d96ec5d37beae45028a2d23dcaeef7429ad97adbccaec8445f53691ee5:6')" >
+                                           ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:6')" >
                                     <span ng-click="vm.openProgramCodeFindForm()" ng-if="!vm.viewOnly"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -131,7 +131,7 @@
                                    ng-attr-title="{{vm.vari[0].CUSTODIAN}}">{{vm.vari[0].CUSTODIAN}}</label>
                             <input type="text" class="form-control" capitalize="true"
                                    ng-model="vm.domain.queryData.custodian" readonly name="none" autocomplete="off"
-                                   ng-focus="vm.helpModalListener(vm.vari[0].CUSTODIAN, 'Custodian', 'd84cb3d96ec5d37beae45028a2d23dcaeef7429ad97adbccaec8445f53691ee5:7')" >
+                                   ng-focus="vm.helpModalListener(vm.vari[0].CUSTODIAN, 'Custodian', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:7')" >
                         </div>
                     </div>
                     <div class="row">
@@ -139,7 +139,7 @@
                             <label class="wrap-lablel"
                                 ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
                                 <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfig()"
-                                ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', 'd84cb3d96ec5d37beae45028a2d23dcaeef7429ad97adbccaec8445f53691ee5:8')" ></div>
+                                ng-focus="vm.helpModalListener(vm.vari[0].COMMENTS, 'Comments_Global', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:8')" ></div>
                             </div>
                         </div>
                     </div>
@@ -181,7 +181,7 @@
                             </div>
                             <div class="col-sm-7">
                                 <input type="text" id="userId" ng-model="vm.domain.requestingEmployee.loginId" readonly  name="userId" name="userId" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].USER_ID, 'USER_ID', 'd84cb3d96ec5d37beae45028a2d23dcaeef7429ad97adbccaec8445f53691ee5:9')" />
+                                ng-focus="vm.helpModalListener(vm.vari[0].USER_ID, 'USER_ID', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:9')" />
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -190,7 +190,7 @@
                             </div>
                             <div class="col-sm-7">
                                 <input type="password" id="password" ng-model="vm.domain.requestingEmployee.password"
-                                ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', 'd84cb3d96ec5d37beae45028a2d23dcaeef7429ad97adbccaec8445f53691ee5:10')" />
+                                ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '2e48dc2ff33b09567f4e05bb17b5288542336bebd5c89ad19f4b0058177805e9:10')" />
                             </div>
                         </div>
                     </div>

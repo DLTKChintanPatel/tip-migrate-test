@@ -4,7 +4,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAMPLING_TYPE}}">{{vm.vari[0].SAMPLING_TYPE}}</label>
                 <input type="text" ng-model="vm.currentRecord.sampleType" ng-disabled="true"
-                ng-focus="vm.helpModalListener(vm.vari[0].SAMPLING_TYPE, 'Sampling_Type', '5467b463af28d84c52d4c982d2d08c13ad44e277a6cdda0e82e6decec5022165:0')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].SAMPLING_TYPE, 'Sampling_Type', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:0')" >
             </div>
         </div>
     </div>
@@ -13,7 +13,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTOMATIC_LEVEL}}">{{vm.vari[0].AUTOMATIC_LEVEL}}</label><span ng-show="vm.domain.newRecord" class="required">*</span>
                 <input id="autoLevel" type="text" maxlength="20" ng-disabled="vm.recordViewOnly() || !vm.domain.newRecord" ng-change="vm.markChanged()" class="form-control uppercase"
-                ng-model="vm.currentRecord.autoLevel" ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATIC_LEVEL, 'Automatic_Level', '5467b463af28d84c52d4c982d2d08c13ad44e277a6cdda0e82e6decec5022165:1')" >
+                ng-model="vm.currentRecord.autoLevel" ng-focus="vm.helpModalListener(vm.vari[0].AUTOMATIC_LEVEL, 'Automatic_Level', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:1')" >
             </div>
         </div>
     </div>
@@ -22,7 +22,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" maxlength="60" ng-disabled="vm.recordViewOnly()" class="form-control" ng-change="vm.markChanged()" ng-model="vm.currentRecord.autoLevelDesc"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '5467b463af28d84c52d4c982d2d08c13ad44e277a6cdda0e82e6decec5022165:2')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:2')" >
             </div>
         </div>
     </div>
@@ -32,7 +32,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAMPLE_METHOD}}">{{vm.vari[0].SAMPLE_METHOD}}</label>
                 <select id="planCode" class="form-control" ng-disabled="vm.recordViewOnly()" ng-model="vm.currentRecord.planCode" ng-change="vm.methodChanged()"
                 ng-options="x.id as x.name for x in vm.domain.sampleMethod"
-                ng-focus="vm.helpModalListener(vm.vari[0].SAMPLE_METHOD, 'Sample_Method', '5467b463af28d84c52d4c982d2d08c13ad44e277a6cdda0e82e6decec5022165:3')" ></select>
+                ng-focus="vm.helpModalListener(vm.vari[0].SAMPLE_METHOD, 'Sample_Method', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:3')" ></select>
             </div>
         </div>
     </div>
@@ -41,7 +41,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAMPLE_METHOD}}">{{vm.vari[0].SAMPLE_METHOD}}</label>
                 <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentRecord.planCode"
-                ng-focus="vm.helpModalListener(vm.vari[0].SAMPLE_METHOD, 'Sample_Method', '5467b463af28d84c52d4c982d2d08c13ad44e277a6cdda0e82e6decec5022165:4')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].SAMPLE_METHOD, 'Sample_Method', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:4')" />
             </div>
         </div>
     </div>
@@ -50,7 +50,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSPECTION_LEVEL}}">{{vm.vari[0].INSPECTION_LEVEL}}</label>
                 <select class="form-control" ng-model="vm.currentRecord.inspectionLevel" ng-change="vm.markChanged()" ng-options="x.id as x.name for x in vm.domain.levelChoices"
-                ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_LEVEL, 'Inspection_Level', '5467b463af28d84c52d4c982d2d08c13ad44e277a6cdda0e82e6decec5022165:5')" ></select>
+                ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_LEVEL, 'Inspection_Level', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:5')" ></select>
             </div>
         </div>
     </div>
@@ -59,7 +59,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSPECTION_LEVEL}}">{{vm.vari[0].INSPECTION_LEVEL}}</label>
                 <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentRecord.inspectionLevel"
-                ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_LEVEL, 'Inspection_Level', '5467b463af28d84c52d4c982d2d08c13ad44e277a6cdda0e82e6decec5022165:6')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_LEVEL, 'Inspection_Level', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:6')" >
             </div>
         </div>
     </div>
@@ -68,7 +68,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL}}</label>
                 <select class="form-control" ng-model="vm.currentRecord.aql" ng-change="vm.markChanged()" ng-options="x for x in vm.domain.aqlChoices"
-                ng-focus="vm.helpModalListener(vm.vari[0].AQL, 'AQL', '5467b463af28d84c52d4c982d2d08c13ad44e277a6cdda0e82e6decec5022165:7')" ></select>
+                ng-focus="vm.helpModalListener(vm.vari[0].AQL, 'AQL', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:7')" ></select>
             </div>
         </div>
     </div>
@@ -77,7 +77,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL}}</label>
                 <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentRecord.aql"
-                ng-focus="vm.helpModalListener(vm.vari[0].AQL, 'AQL', '5467b463af28d84c52d4c982d2d08c13ad44e277a6cdda0e82e6decec5022165:8')">
+                ng-focus="vm.helpModalListener(vm.vari[0].AQL, 'AQL', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:8')">
             </div>
         </div>
     </div>
@@ -87,7 +87,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENT}}">{{vm.vari[0].QUANTITY_OR_PERCENT}}</label>
                 <span ng-show="vm.hasQtyPerc()" class="required">*</span>
                 <input id="percentQty" type="text" validate-number ng-disabled="vm.qtyViewOnly()" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57"
-                class="form-control" ng-model="vm.currentRecord.percentQty" ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_OR_PERCENT, 'Quantity_Percent', '5467b463af28d84c52d4c982d2d08c13ad44e277a6cdda0e82e6decec5022165:9')" >
+                class="form-control" ng-model="vm.currentRecord.percentQty" ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_OR_PERCENT, 'Quantity_Percent', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:9')" >
             </div>
         </div>
     </div>
@@ -97,7 +97,7 @@
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
                 <span ng-show="!vm.recordViewOnly()" class="required">*</span>
                 <input id="autoLevelOrder" type="text" validate-number ng-disabled="vm.recordViewOnly()" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57"
-                class="form-control" ng-model="vm.currentRecord.autoLevelOrder" ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', '5467b463af28d84c52d4c982d2d08c13ad44e277a6cdda0e82e6decec5022165:10')" >
+                class="form-control" ng-model="vm.currentRecord.autoLevelOrder" ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:10')" >
             </div>
         </div>
     </div>
@@ -106,7 +106,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                 <input type="text" ng-model="vm.currentRecord.revisedBy" ng-disabled="true"
-                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5467b463af28d84c52d4c982d2d08c13ad44e277a6cdda0e82e6decec5022165:11')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:11')" >
             </div>
         </div>
     </div>
@@ -115,7 +115,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                 <input type="datetime" ng-model="vm.currentRecord.dateRevised" ng-disabled="true"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5467b463af28d84c52d4c982d2d08c13ad44e277a6cdda0e82e6decec5022165:12')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:12')" >
             </div>
         </div>
     </div>
@@ -124,7 +124,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" ng-model="vm.currentRecord.businessUnit" ng-disabled="true"
-                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '5467b463af28d84c52d4c982d2d08c13ad44e277a6cdda0e82e6decec5022165:13')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '2e3748447ec6370fc8c34686a530f43367f43c62196699918290b2e6f5aeb197:13')" >
             </div>
         </div>
     </div>

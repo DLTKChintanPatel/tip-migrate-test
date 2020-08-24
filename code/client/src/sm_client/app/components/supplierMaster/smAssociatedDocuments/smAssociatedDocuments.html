@@ -5,10 +5,10 @@
                 <button type="button" class="btn btn-primary" ng-click="vm.initSubmitDocument()" ng-hide="vm.internalUser || vm.restrictCustomer" ng-disabled="vm.dmPwadmin.allowDocumentCreation == 'F'" ng-attr-title="{{ vm.vari[0].SUBMIT_DOC }}">
                     <div class="fixed-length" style="width: 150px;">{{vm.vari[0].SUBMIT_DOC}}</div>
                 </button>
-                <button class="btn btn-default" ng-hide="!vm.internalUser || vm.restrictCustomer" ng-disabled="vm.isSmCommodityViewOnly" ng-click="vm.openDmDocumentFindForm()">
+                <button class="btn btn-default" ng-hide="!vm.internalUser || vm.restrictCustomer" ng-disabled="vm.isSmAssocViewOnly" ng-click="vm.openDmDocumentFindForm()">
                     <span class="glyphicon glyphicon-plus"></span>
                 </button>
-                <button class="btn btn-default" ng-hide="!vm.internalUser || vm.restrictCustomer" ng-disabled="vm.isSmCommodityViewOnly || vm.disableDeleteButton()" ng-click="vm.clickDelete()">
+                <button class="btn btn-default" ng-hide="!vm.internalUser || vm.restrictCustomer" ng-disabled="vm.isSmAssocViewOnly || vm.disableDeleteButton()" ng-click="vm.clickDelete()">
                     <span class="glyphicon glyphicon-minus"></span>
                 </button>
             </div>
@@ -57,15 +57,15 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdRoutingNum">{{vm.vari[0].DOCUMENT_TYPE}}</label>
-                        <select ng-model="vm.smDocumentsSubmittal.selectedDmType" ng-click="vm.getDmType()" class="form-control input-sm" ng-options="dmType.dmTypeCode for dmType in vm.smDocumentsSubmittal.dmTypeList" ng-focus="vm.helpModalListener(vm.vari[0].DOCUMENT_TYPE, 'Document_Type', 'b117051c3776177f9eeadab0a04e54b2087e9b9403190999a91fe2699ebd70b3:0')"></select>
+                        <select ng-model="vm.smDocumentsSubmittal.selectedDmType" ng-click="vm.getDmType()" class="form-control input-sm" ng-options="dmType.dmTypeCode for dmType in vm.smDocumentsSubmittal.dmTypeList" ng-focus="vm.helpModalListener(vm.vari[0].DOCUMENT_TYPE, 'Document_Type', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:0')"></select>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdRoutingNum">{{vm.vari[0].DESCRIPTION}}</label>
-                        <input class="form-control  input-sm" ng-model="vm.smDocumentsSubmittal.dmTypeDesc" readonly capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'b117051c3776177f9eeadab0a04e54b2087e9b9403190999a91fe2699ebd70b3:1')">
+                        <input class="form-control  input-sm" ng-model="vm.smDocumentsSubmittal.dmTypeDesc" readonly capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:1')">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdRoutingNum">{{vm.vari[0].RECEIVER_NUMBER}}</label>
-                        <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.receiverNum" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotR" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'b117051c3776177f9eeadab0a04e54b2087e9b9403190999a91fe2699ebd70b3:2')">
+                        <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.receiverNum" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotR" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:2')">
                         <span ng-click="vm.openReceiverFindForm()" ng-hide="!vm.enableReceiverNumFindForm" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -74,18 +74,18 @@
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdRoutingNum">{{vm.vari[0].PO_NUMBER}}</label>
-                        <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.poNumber" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotP" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'b117051c3776177f9eeadab0a04e54b2087e9b9403190999a91fe2699ebd70b3:3')" >
+                        <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.poNumber" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotP" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:3')" >
                         <span ng-click="vm.insertPoNumber()" ng-hide="!vm.enablePoNumberFindForm" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdRoutingNum">{{vm.vari[0].PO_REL_NUM}}</label>
-                        <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.poReleaseNum" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotP" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PO_REL_NUM, 'Release_Number', 'b117051c3776177f9eeadab0a04e54b2087e9b9403190999a91fe2699ebd70b3:4')">
+                        <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.poReleaseNum" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotP" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PO_REL_NUM, 'Release_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:4')">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="mdRoutingNum">{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                        <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.poLineNum" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotP" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'b117051c3776177f9eeadab0a04e54b2087e9b9403190999a91fe2699ebd70b3:5')">
+                        <input class="form-control   input-sm" ng-model="vm.smDocumentsSubmittal.poLineNum" ng-disabled="vm.initViewOnlyDocSubmittal || vm.typeCodeNotP" capitalize="true" ng-focus="vm.helpModalListener(vm.vari[0].PO_LINE_NUMBER, 'PO_Line_Number', 'c82a7dfc458dc478d25a41fd61196a206082bbe67bb9821531edd9b036c7f455:5')">
                     </div>
                 </div>
                 <tipgrid 

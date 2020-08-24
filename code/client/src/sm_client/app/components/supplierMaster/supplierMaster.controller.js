@@ -74,7 +74,7 @@ class SupplierMasterController extends ComponentController {
             this.domain.accessMap.tsPnCertifications7 = this.checkUserPermission("tsPnCertifications7");
             this.domain.accessMap.tsAssocDox7 = this.checkUserPermission("tsAssocDox7");
             this.domain.accessMap.tsSubtierlist7 = this.checkUserPermission("tsSubtierlist7");
-            if ( this.userData.restrictSupplier ) {
+            if ( this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" ) {
                 this.domain.accessMap.qic = "V";
             } else {
                 this.domain.accessMap.qic = "E";

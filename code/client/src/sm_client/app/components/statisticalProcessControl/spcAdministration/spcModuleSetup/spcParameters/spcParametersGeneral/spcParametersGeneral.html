@@ -11,7 +11,7 @@
                         </div>
                         <div class="col-sm-4">
                             <div dx-check-box="{bindingOptions: {disabled: '!vm.domain.creatingNewRecord'}}" ng-model="vm.domain.currentSelectedRecord.skipObviousOutValue"
-                            ng-focus="vm.helpModalListener(vm.vari[0].SKIP_OBVIOUS_OUT_OF_RANGE, 'Skip_obvious_out_of_range', '8dad163f019aa71d7cbbd52ed336235076dd721bd48ecf5260080f149caa697a:0')" ></div>
+                            ng-focus="vm.helpModalListener(vm.vari[0].SKIP_OBVIOUS_OUT_OF_RANGE, 'Skip_obvious_out_of_range', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:0')" ></div>
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -19,7 +19,7 @@
                             <label >{{vm.vari[0].OUT_OF_RANGE_MAX_MIN_FACTOR}}</label>
                         </div>
                         <div class="col-sm-4">
-                            <input type="text" validate-number class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.maxMinFactor" max="9999999999" onkeypress="if(this.value.length == 10) return false;" ng-focus="vm.helpModalListener(vm.vari[0].OUT_OF_RANGE_MAX_MIN_FACTOR, 'MaxMin_Factor', '8dad163f019aa71d7cbbd52ed336235076dd721bd48ecf5260080f149caa697a:1')">
+                            <input type="text" validate-number class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.maxMinFactor" max="9999999999" onkeypress="if(this.value.length == 10) return false;" ng-focus="vm.helpModalListener(vm.vari[0].OUT_OF_RANGE_MAX_MIN_FACTOR, 'MaxMin_Factor', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:1')">
                         </div>
                     </div>
                     <div class="row equal-margin">
@@ -27,7 +27,7 @@
                             <label >{{vm.vari[0].NUMBER_OF_SUBGROUPS_TO_CHART}}</label>
                         </div>
                         <div class="col-sm-4">
-                            <input type="text" validate-number class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.defaultSubgroups" max="9999999999" onkeypress="if(this.value.length == 10) return false;" ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_OF_SUBGROUPS_TO_CHART, 'Default_Num_of_Subgroups', '8dad163f019aa71d7cbbd52ed336235076dd721bd48ecf5260080f149caa697a:2')">
+                            <input type="text" validate-number class="form-control input-sm" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.defaultSubgroups" max="9999999999" onkeypress="if(this.value.length == 10) return false;" ng-focus="vm.helpModalListener(vm.vari[0].NUMBER_OF_SUBGROUPS_TO_CHART, 'Default_Num_of_Subgroups', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:2')">
                         </div>
                     </div>
                    </div>
@@ -39,7 +39,7 @@
                                 <label >{{vm.vari[0].REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromri" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline" ng-focus="vm.helpModalListener(vm.vari[0].REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED, 'Flow_Results_from_Modules', '8dad163f019aa71d7cbbd52ed336235076dd721bd48ecf5260080f149caa697a:3')"></select>
+                                <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromri" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline" ng-focus="vm.helpModalListener(vm.vari[0].REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED, 'Flow_Results_from_Modules', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:3')"></select>
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -47,7 +47,7 @@
                                 <label >{{vm.vari[0].REMOVE_FROM_IP_RESULTS_IF_FLOWED_IS_DELETED}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromip" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline" ng-focus="vm.helpModalListener(vm.vari[0].REMOVE_FROM_IP_RESULTS_IF_FLOWED_IS_DELETED, 'Flow_Results_from_Modules', '8dad163f019aa71d7cbbd52ed336235076dd721bd48ecf5260080f149caa697a:4')"></select>
+                                <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromip" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline" ng-focus="vm.helpModalListener(vm.vari[0].REMOVE_FROM_IP_RESULTS_IF_FLOWED_IS_DELETED, 'Flow_Results_from_Modules', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:4')"></select>
                             </div>
                         </div>
                     </fieldset>
@@ -61,19 +61,19 @@
                             <div class="col-sm-5">
                                 <div class="row equal-margin">
                                     <div class="col-sm-12">
-                                        <label ng-focus="vm.helpModalListener(vm.vari[0].O_TO_TURN_VALIDATIONS, 'Validation', '8dad163f019aa71d7cbbd52ed336235076dd721bd48ecf5260080f149caa697a:5')" >{{vm.vari[0].O_TO_TURN_VALIDATIONS}}</label>
+                                        <label ng-focus="vm.helpModalListener(vm.vari[0].O_TO_TURN_VALIDATIONS, 'Validation', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:5')" >{{vm.vari[0].O_TO_TURN_VALIDATIONS}}</label>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label ng-focus="vm.helpModalListener(vm.vari[0].L_TO_TURN_LOOKUPS_ON, 'Validation', '8dad163f019aa71d7cbbd52ed336235076dd721bd48ecf5260080f149caa697a:6')" >{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
+                                        <label ng-focus="vm.helpModalListener(vm.vari[0].L_TO_TURN_LOOKUPS_ON, 'Validation', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:6')" >{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label ng-focus="vm.helpModalListener(vm.vari[0].V_TO_TURN_VALIDATIONS_ON, 'Validation', '8dad163f019aa71d7cbbd52ed336235076dd721bd48ecf5260080f149caa697a:7')" >{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
+                                        <label ng-focus="vm.helpModalListener(vm.vari[0].V_TO_TURN_VALIDATIONS_ON, 'Validation', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:7')" >{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label ng-focus="vm.helpModalListener(vm.vari[0].N_TO_TURN_VALIDATIONS_ON, 'Validation', '8dad163f019aa71d7cbbd52ed336235076dd721bd48ecf5260080f149caa697a:8')" >{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON}}</label>
+                                        <label ng-focus="vm.helpModalListener(vm.vari[0].N_TO_TURN_VALIDATIONS_ON, 'Validation', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:8')" >{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON}}</label>
                                     </div>
                                     <div class="col-sm-12">
-                                        <label ng-focus="vm.helpModalListener(vm.vari[0].THAT_ALLOW_NULL_VALUES, 'Validation', '8dad163f019aa71d7cbbd52ed336235076dd721bd48ecf5260080f149caa697a:9')" >{{vm.vari[0].THAT_ALLOW_NULL_VALUES}}</label>
+                                        <label ng-focus="vm.helpModalListener(vm.vari[0].THAT_ALLOW_NULL_VALUES, 'Validation', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:9')" >{{vm.vari[0].THAT_ALLOW_NULL_VALUES}}</label>
                                     </div>
                                 </div>
                             </div>
@@ -85,7 +85,7 @@
                                     <div class="col-sm-4">
                                         <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.machValidate"
                                         ng-options="x for x in ['O', 'L', 'V', 'N']" style="width:auto; display:inline"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].MACHINE_CODE, 'Machine_Code', '8dad163f019aa71d7cbbd52ed336235076dd721bd48ecf5260080f149caa697a:10')" ></select>
+                                        ng-focus="vm.helpModalListener(vm.vari[0].MACHINE_CODE, 'Machine_Code', 'b7fa9e35b2cf48a70dced81fc44ec96bbc898b0ef313e9ca60cecf64b48e5989:10')" ></select>
                                     </div>
                                 </div>
                             </div>

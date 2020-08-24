@@ -8,7 +8,7 @@
                     </div>
                     <div class="col-md-5">
                         <input type="date" class="form-control" ng-model="vm.domain.currentRecord.firstDate" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_FAI, 'Date_first_article', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:0')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_FAI, 'Date_first_article', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:0')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -17,7 +17,7 @@
                     </div>
                     <div class="col-md-5">
                         <input type="checkbox" id="chargeVChkBox" ng-model="vm.domain.currentRecord.forceFiOnNextR" ng-change="vm.valChanged()" ng-true-value="'T'" ng-false-value="'F'"
-                        ng-disabled="vm.userViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].REACTIVATE_FAI, 'Reactivate_First_Receipt_Art_Insp', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:1')" />
+                        ng-disabled="vm.userViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].REACTIVATE_FAI, 'Reactivate_First_Receipt_Art_Insp', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:1')" />
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -26,7 +26,7 @@
                     </div>
                     <div class="col-md-5">
                         <input type="text" class="form-control" ng-model="vm.domain.currentRecord.reasonForReactivation" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly" name="none"
-                        autocomplete="off" maxlength="60" ng-focus="vm.helpModalListener(vm.vari[0].REACTIVATE_REASON, 'Reason_for_Reactivation', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:2')" >
+                        autocomplete="off" maxlength="60" ng-focus="vm.helpModalListener(vm.vari[0].REACTIVATE_REASON, 'Reason_for_Reactivation', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:2')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -36,7 +36,7 @@
                     <div class="col-md-5">
                         <select class="form-control" ng-model="vm.domain.currentRecord.partType" ng-change="vm.valChanged()"
                             ng-options=' x for x in ["","D","A"]' style="width:auto; display:inline" ng-disabled="vm.userViewOnly"
-                            ng-focus="vm.helpModalListener(vm.vari[0].PART_TYPE, 'Part_Type', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:3')" ></select>
+                            ng-focus="vm.helpModalListener(vm.vari[0].PART_TYPE, 'Part_Type', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:3')" ></select>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -50,7 +50,7 @@
                                 <div class="col-md-5">
                                     <select class="form-control" ng-model="vm.domain.currentRecord.faiType" ng-change="vm.valChanged()" ng-options=' x for x in ["","P","F"]'
                                         style="width:auto; display:inline" ng-disabled="vm.userViewOnly"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].FAI_TYPE, 'FAI_Type', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:4')" ></select>
+                                        ng-focus="vm.helpModalListener(vm.vari[0].FAI_TYPE, 'FAI_Type', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:4')" ></select>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -59,7 +59,7 @@
                                 </div>
                                 <div class="col-md-4 col-sm-6">
                                     <input type="text" class="form-control" ng-model="vm.domain.currentRecord.reason" ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly"
-                                        name="none" autocomplete="off" maxlength="30" ng-focus="vm.helpModalListener(vm.vari[0].FAI_PARTIAL_REASON, 'Reason_for_Partial_FAI', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:5')" >
+                                        name="none" autocomplete="off" maxlength="30" ng-focus="vm.helpModalListener(vm.vari[0].FAI_PARTIAL_REASON, 'Reason_for_Partial_FAI', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:5')" >
                                 </div>
                             </div>
                         </div>
@@ -72,7 +72,7 @@
                     <div class="col-md-5">
                         <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.currentRecord.faiOrgCode"
                             ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].FAI_SUPPLIER, 'Supplier', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:6')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].FAI_SUPPLIER, 'Supplier', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:6')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -82,7 +82,7 @@
                     <div class="col-md-5">
                         <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.currentRecord.poNumber"
                             ng-change="vm.valChanged()" ng-disabled="vm.userViewOnly" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:7')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].PO_NUMBER, 'PO_Number', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:7')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -92,7 +92,7 @@
                     <div class="col-md-5">
                         <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.risn"
                             readonly name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:8')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].SEQUENCE_NUMBER, 'Sequence_Number', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:8')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -102,7 +102,7 @@
                     <div class="col-md-5">
                         <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.businessUnit"
                                 readonly name="none" autocomplete="off"
-                                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:9')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:9')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -111,7 +111,7 @@
                     </div>
                     <div class="col-md-5">
                         <input type="checkbox" id="faiCompleteChkBox" ng-model="vm.domain.currentRecord.faiComplete" ng-change="vm.valChanged()" ng-true-value="'T'" ng-false-value="'F'"
-                        ng-disabled="vm.userViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE, 'First_Article_Insp_Complete', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:10')" />
+                        ng-disabled="vm.userViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE, 'First_Article_Insp_Complete', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:10')" />
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -121,7 +121,7 @@
                     <div class="col-md-5">
                         <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.currentRecord.completedBy"
                                 readonly name="none" autocomplete="off"
-                                \ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED_BY, 'Completed_By', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:11')" >
+                                \ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED_BY, 'Completed_By', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:11')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -130,7 +130,7 @@
                     </div>
                     <div class="col-md-5">
                         <input type="date" class="form-control" ng-model="vm.domain.currentRecord.dateCompleted"
-                                readonly ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:12')" >
+                                readonly ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:12')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -139,7 +139,7 @@
                     </div>
                     <div class="col-md-5">
                         <input type="checkbox" id="hardCopyChkBox" ng-model="vm.domain.currentRecord.hardCopy" ng-change="vm.valChanged()" ng-true-value="'T'" ng-false-value="'F'"
-                        ng-disabled="vm.userViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE, 'Hard_Copy_on_file', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:13')" />
+                        ng-disabled="vm.userViewOnly" ng-focus="vm.helpModalListener(vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE, 'Hard_Copy_on_file', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:13')" />
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -172,7 +172,7 @@
                                 </div>
                                 <div class="col-md-5">
                                     <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.revision" readonly name="none" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:14')">
+                                    ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:14')">
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -181,7 +181,7 @@
                                 </div>
                                 <div class="col-md-5">
                                     <input type="date" class="form-control" ng-model="vm.domain.currentRecord.dateModified" readonly
-                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:15')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:15')" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -190,7 +190,7 @@
                                 </div>
                                 <div class="col-md-5">
                                     <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.whoModified" readonly name="none" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:16')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:16')" >
                                 </div>
                             </div>
                         </fieldset>
@@ -213,7 +213,7 @@
                                 </div>
                                 <div class="col-md-5">
                                     <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentRecord.reviewedBy" readonly name="none" autocomplete="off"
-                                    ng-focus="vm.helpModalListener(vm.vari[0].REVIEWED_BY, 'Revised_By_or_Reviewed_By', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:17')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].REVIEWED_BY, 'Revised_By_or_Reviewed_By', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:17')" >
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -222,7 +222,7 @@
                                 </div>
                                 <div class="col-md-5">
                                     <input type="date" class="form-control" ng-model="vm.domain.currentRecord.reviewDate" readonly
-                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVIEWED, 'Date_Revised_or_Date_Reviewed', '9fa718d8a1ef8fdbd5bc0357f4b8783fd6d6d8e931aa0bad5e4e265738716a66:18')" >
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVIEWED, 'Date_Revised_or_Date_Reviewed', 'c292310e4d63618cf3ce40e4137033d1849ec790bd117e08b60f277a83f75eed:18')" >
                                 </div>
                             </div>
                         </fieldset>

@@ -820,47 +820,53 @@ class CaFollowUpController extends CorrectiveActionController {
 
     saveData ( cleanup ) {
         if ( this.validateRequiredFields() ) {
-            this.saveCustomElementsData();
-            let coRecordParams = angular.copy( this.caRecord );
-            coRecordParams.correct = angular.copy(this.caRecord);
-            this.formatDatesDB ( coRecordParams );
-            this.formatDatesDB ( coRecordParams.correct );
-            coRecordParams.loginId = this.userData.loginId;
-            coRecordParams.isCaCreating = false;
-            coRecordParams.isCaUpdating = true;
-            coRecordParams.userAcceptedAllWarnings = true; // don't want server to validate Identification values again, which has both client & server warning validations
-            coRecordParams.businessUnit = this.userData.businessUnit;
-            coRecordParams.followupText = this.caRecord.followupText;
-            coRecordParams.effectivenessText = this.caRecord.effectivenessText;
+            return new Promise((resolve, reject) => {
+                let dataSegmentSaved = this.saveCustomElementsData();
+                dataSegmentSaved.then(() => {
+                    let coRecordParams = angular.copy( this.caRecord );
+                    coRecordParams.correct = angular.copy(this.caRecord);
+                    this.formatDatesDB ( coRecordParams );
+                    this.formatDatesDB ( coRecordParams.correct );
+                    coRecordParams.loginId = this.userData.loginId;
+                    coRecordParams.isCaCreating = false;
+                    coRecordParams.isCaUpdating = true;
+                    coRecordParams.userAcceptedAllWarnings = true; // don't want server to validate Identification values again, which has both client & server warning validations
+                    coRecordParams.businessUnit = this.userData.businessUnit;
+                    coRecordParams.followupText = this.caRecord.followupText;
+                    coRecordParams.effectivenessText = this.caRecord.effectivenessText;
 
-            this.domain.clearMemoText();
+                    this.domain.clearMemoText();
 
-            if ( cleanup ) {
-                super.saveAndCleanup( coRecordParams, cleanup );
-            } else {
-                return this.caFollowUpService.saveCaRecord( coRecordParams )
-                    .then( data => {
-                        let message = data.message;
-                        if ( message ) {
-                            if (this.vari[0][message]) {
-                                this.warningMessage = this.vari[0][message];
-                            } else {
-                                this.warningMessage = message;
-                            }
-                            angular.element( '#warningMessCaFlw' ).modal( 'show' );
-                        } else {
-                            this.domain.setIsCaCreating( false );
-                            this.domain.setIsCaUpdating( false );
-                            this.caRecord = this.caData.caResults = angular.copy( data.caRecord );
-                            this.domain.setCaRecord( this.caRecord );
-                            if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
-                                this.unlockCa(this.domain.getCaRecord().casn);
-                            }
-                            super.setHeaderInfo( this.caRecord, this.parentScope );
-                            this.updateViews();
-                        }
-                    } );
-            }
+                    if ( cleanup ) {
+                        super.saveAndCleanup( coRecordParams, cleanup );
+                    } else {
+                        return this.caFollowUpService.saveCaRecord( coRecordParams )
+                            .then( data => {
+                                let message = data.message;
+                                if ( message ) {
+                                    if (this.vari[0][message]) {
+                                        this.warningMessage = this.vari[0][message];
+                                    } else {
+                                        this.warningMessage = message;
+                                    }
+                                    angular.element( '#warningMessCaFlw' ).modal( 'show' );
+                                    reject('unable to save CA Followup');
+                                } else {
+                                    this.domain.setIsCaCreating( false );
+                                    this.domain.setIsCaUpdating( false );
+                                    this.caRecord = this.caData.caResults = angular.copy( data.caRecord );
+                                    this.domain.setCaRecord( this.caRecord );
+                                    if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
+                                        this.unlockCa(this.domain.getCaRecord().casn);
+                                    }
+                                    super.setHeaderInfo( this.caRecord, this.parentScope );
+                                    this.updateViews();
+                                    resolve([]);
+                                }
+                            } );
+                    }
+                });
+            });
         }
     }
 

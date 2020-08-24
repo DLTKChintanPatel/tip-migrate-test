@@ -19,17 +19,17 @@
             <div class="col-md-4 col-sm-12">
                 <label for="">{{vm.vari[0].ALLOWABLE_DAYS_EARLY}}</label>
                 <input type="text" size="8" class="form-control input-sm" id="allowableDaysEarly" readonly ng-model="vm.domain.settings.poEarlyShipDays" name="allowableDaysEarly"
-                name="allowableDaysEarly" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_DAYS_EARLY, 'Allowable_Days_Early', 'b260e4d41186bb5720feeb862f99f656f2ba56ea35b3e3d0e6e1568ce9957eb6:0')">
+                name="allowableDaysEarly" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_DAYS_EARLY, 'Allowable_Days_Early', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:0')">
             </div>
             <div class="col-md-4 col-sm-12">
                 <label for="">{{vm.vari[0].ALLOWABLE_LATE}}</label>
                 <input type="text" size="8" class="form-control input-sm" id="allowableDaysLate" readonly ng-model="vm.domain.settings.poLateShipDays" name="allowableDaysLate"
-                name="allowableDaysLate" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_LATE, 'Allowable_Days_Late', 'b260e4d41186bb5720feeb862f99f656f2ba56ea35b3e3d0e6e1568ce9957eb6:1')" >
+                name="allowableDaysLate" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ALLOWABLE_LATE, 'Allowable_Days_Late', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:1')" >
             </div>
             <div class="col-md-4 col-sm-12">
                 <label for="">{{vm.vari[0].PURCHASING_ACTIVITY}}</label>
                 <input type="text" size="8" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.poDelivery.activeAbbr" name="activityItem"
-                name="activityItem" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PURCHASING_ACTIVITY, 'Activity', 'b260e4d41186bb5720feeb862f99f656f2ba56ea35b3e3d0e6e1568ce9957eb6:2')" >
+                name="activityItem" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PURCHASING_ACTIVITY, 'Activity', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:2')" >
             </div>
             <div class="col-sm-12">&nbsp;</div>
             <div class="col-md-6 col-sm-6">
@@ -102,21 +102,21 @@
                         <div class="radio">
                             <label>
                                 <input type="radio" name="dateTypeRadio" id="usePoDateScheduled" disabled ng-checked="vm.domain.settings.usePoDateScheduled == 'T'"
-                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_SCHEDULED, 'Date_Scheduled', 'b260e4d41186bb5720feeb862f99f656f2ba56ea35b3e3d0e6e1568ce9957eb6:3')">
+                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_SCHEDULED, 'Date_Scheduled', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:3')">
                                 {{vm.vari[0].DATE_SCHEDULED}}</label>
                         </div>
                         <br/>
                         <div class="radio">
                             <label>
                                 <input type="radio" name="dateTypeRadio" id="usePoDatePromised" disabled ng-checked="vm.domain.settings.usePoDatePromised == 'T'"
-                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_PROMISED, 'Date_Originally_Promised', 'b260e4d41186bb5720feeb862f99f656f2ba56ea35b3e3d0e6e1568ce9957eb6:4')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_PROMISED, 'Date_Originally_Promised', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:4')" >
                                 {{vm.vari[0].DATE_PROMISED}}</label>
                         </div>
                         <br/>
                         <div class="radio">
                             <label>
                                 <input type="radio" name="dateTypeRadio" id="usePoDateMRP" disabled ng-checked="vm.domain.settings.usePoDateMRP == 'T'"
-                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', 'b260e4d41186bb5720feeb862f99f656f2ba56ea35b3e3d0e6e1568ce9957eb6:5')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_MRP_NEEDED, 'Date_MRP_Needs', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:5')" >
                                 {{vm.vari[0].DATE_MRP_NEEDED}}</label>
                         </div>
                     </div>
@@ -126,13 +126,13 @@
                         <div class="radio">
                             <label>
                                 <input type="radio" ng-checked="vm.domain.settings.poRateMethod != 'Scale'" disabled name="dateRangeRadio"
-                                ng-focus="vm.helpModalListener(vm.vari[0].WINDOW, 'Date_Range_Window_or_Scale', 'b260e4d41186bb5720feeb862f99f656f2ba56ea35b3e3d0e6e1568ce9957eb6:6')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].WINDOW, 'Date_Range_Window_or_Scale', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:6')" >
                                 {{vm.vari[0].WINDOW}}</label>
                         </div>
                         <div class="radio">
                             <label>
                                 <input type="radio" ng-checked="vm.domain.settings.poRateMethod == 'Scale'" disabled name="dateRangeRadio"
-                                ng-focus="vm.helpModalListener(vm.vari[0].SCALE, 'Date_Range_Window_or_Scale', 'b260e4d41186bb5720feeb862f99f656f2ba56ea35b3e3d0e6e1568ce9957eb6:7')" >
+                                ng-focus="vm.helpModalListener(vm.vari[0].SCALE, 'Date_Range_Window_or_Scale', 'f46087871b04c68cf932dd4690c491889333eb4ec84f1a33ec12476c8b948648:7')" >
                                 {{vm.vari[0].SCALE}}</label>
                         </div>
                     </div>

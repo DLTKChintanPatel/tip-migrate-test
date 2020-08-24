@@ -1,4 +1,4 @@
-// LINT_TAG B86B2DCFE6986D509E0E9502C46900F063A6CCEED3DE91FFCF6E24C9FCED4C70
+// LINT_TAG 5AEA9C689F9AA399396C8FD9780B52F4EEDA4B76328CA9E5D4FB82749F5FD256
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -85,6 +85,10 @@ class GtProcessController extends ComponentController {
                     angular.element('#gtWarn').modal('show');
                 } else {
                     this.domain.gtType = data.gtType;
+                    this.domain.criteriaTabName = this.domain.gtType && this.domain.gtType.calScreenDesc
+                        ?  (this.domain.gtType.calScreenDesc + " " + this.vari[0].CRITERIA) : this.vari[0].TOOL_CRITERIA;
+                    this.domain.resultTabName = this.domain.gtType && this.domain.gtType.calScreenDesc
+                        ?  (this.domain.gtType.calScreenDesc + " " + this.vari[0].RESULTS) : this.vari[0].CALIBRATION_RESULTS;
                 }
             });
         }
@@ -195,7 +199,10 @@ class GtProcessController extends ComponentController {
                 //     this.reloadData(data.toolCriteria[0]);
                 // }
                 self.scope.$broadcast('GT_PROCESS_CHANGED');
-                //this.navigateToState('app.gtprocess.gtprocesstoolcriteria');
+                if (this.isInit) {
+                    this.isInit = false;
+                    this.navigateToState('app.gtprocess.gtprocesstoolcriteria', {}, true);
+                }
             }
         });
     }

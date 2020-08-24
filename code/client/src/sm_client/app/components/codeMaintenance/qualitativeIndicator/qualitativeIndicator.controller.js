@@ -1,4 +1,4 @@
-// LINT_TAG 9B0AFBDF6511324FBE6284C4EC46C575E253E807E37FA419C490DDE2C8A204D5
+// LINT_TAG 60DAC5B3EB5E3352786B5BCB828C938D029A97512DBFEB9B461385FB4CA1F77
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -25,7 +25,7 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
         // } else {
         //     this.domain.viewOnly = true;
         // }
-        this.domain.viewOnly = false;
+        this.domain.viewOnly = this.userData.menuAccessMap.SRfrmQualitativeIndicator467 != "E";
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
