@@ -20,31 +20,31 @@
             <div class="col-sm-5"><label for="" style="float:right">{{vm.vari[0].NONCONFORMANCE_ACTIVITY}}</label></div>
             <div class="col-sm-7">
                 <input type="text" size="8" class="form-control input-sm" id="activityItem" readonly ng-model="vm.domain.ncRate.activeAbbr" name="activityItem"
-                name="activityItem" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NONCONFORMANCE_ACTIVITY, 'Activity', 'c7760af0a56c762a515c47d698266fecd766dda73e92cbc2b41142161939e703:0')" >
+                name="activityItem" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NONCONFORMANCE_ACTIVITY, 'Activity', 'dd19808638b2e88e4c8b0db41f5fbd420f8af190e538bc70048cd7fb28806b32:0')" >
             </div>
             <div class="col-sm-12">
                     <div class="col-md-4 col-sm-12">
                     <div class="col-sm-2"></div>
-                    <div class="col-sm-10"><label ng-focus="vm.helpModalListener(vm.vari[0].NONCONFORMANCE, 'Nonconformance', 'c7760af0a56c762a515c47d698266fecd766dda73e92cbc2b41142161939e703:1')" >{{vm.vari[0].NONCONFORMANCE}}</label></div>
+                    <div class="col-sm-10"><label ng-focus="vm.helpModalListener(vm.vari[0].NONCONFORMANCE, 'Nonconformance', 'dd19808638b2e88e4c8b0db41f5fbd420f8af190e538bc70048cd7fb28806b32:1')" >{{vm.vari[0].NONCONFORMANCE}}</label></div>
                         <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].PIECES_RATED}}</label></div>
                     <div class="col-sm-5">
                         <input type="text" size="8" class="form-control input-sm" id="piecesRated" readonly ng-model="vm.domain.ncRate.ncPcsEval" name="piecesRated"
-                        name="piecesRated" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PIECES_RATED, 'PIECES_RATED', 'c7760af0a56c762a515c47d698266fecd766dda73e92cbc2b41142161939e703:2')" >
+                        name="piecesRated" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PIECES_RATED, 'PIECES_RATED', 'dd19808638b2e88e4c8b0db41f5fbd420f8af190e538bc70048cd7fb28806b32:2')" >
                     </div>
                     <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].LOTS_RATED}}</label></div>
                     <div class="col-sm-5">
                         <input type="text" size="8" class="form-control input-sm" id="lotsRated" readonly ng-model="vm.domain.ncRate.ncLotsEval" name="lotsRated"
-                        name="lotsRated" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOTS_RATED, 'LOTS_RATED', 'c7760af0a56c762a515c47d698266fecd766dda73e92cbc2b41142161939e703:3')" >
+                        name="lotsRated" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOTS_RATED, 'LOTS_RATED', 'dd19808638b2e88e4c8b0db41f5fbd420f8af190e538bc70048cd7fb28806b32:3')" >
                     </div>
                     <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].TRUE_NC_RATING}}</label></div>
                     <div class="col-sm-5">
                         <input type="text" size="8" class="form-control input-sm" id="trueNCRating" readonly ng-model="vm.domain.ncRate.trueRating" name="trueNCRating"
-                        name="trueNCRating" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRUE_NC_RATING, 'True_NC_Rating', 'c7760af0a56c762a515c47d698266fecd766dda73e92cbc2b41142161939e703:4')" >
+                        name="trueNCRating" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRUE_NC_RATING, 'True_NC_Rating', 'dd19808638b2e88e4c8b0db41f5fbd420f8af190e538bc70048cd7fb28806b32:4')" >
                     </div>
                     <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].FINAL_NC_RATING}}</label></div>
                     <div class="col-sm-5">
                         <input type="text" size="8" class="form-control input-sm" id="finalNCRating" readonly ng-model="vm.domain.ncRate.finalRating" name="finalNCRating"
-                        name="finalNCRating" autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].FINAL_NC_RATING, 'Final_NC_Rating', 'c7760af0a56c762a515c47d698266fecd766dda73e92cbc2b41142161939e703:5')" >
+                        name="finalNCRating" autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].FINAL_NC_RATING, 'Final_NC_Rating', 'dd19808638b2e88e4c8b0db41f5fbd420f8af190e538bc70048cd7fb28806b32:5')" >
                     </div>
                 </div>
                 <div class="col-md-4 col-sm-12">
@@ -52,11 +52,13 @@
                     <div class="col-sm-7"><label>{{vm.vari[0].WEIGHT}}</label></div>
                     <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].PIECES}}</label></div>
                     <div class="col-sm-5">
-                        <input type="text" size="8" class="form-control input-sm" id="weightPieces" readonly ng-model="vm.domain.settings.ncWeightPieces" name="weightPieces" name="weightPieces" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="weightPieces" readonly ng-model="vm.domain.settings.ncWeightPieces" name="weightPieces" name="weightPieces" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PIECES, 'PIECES', 'dd19808638b2e88e4c8b0db41f5fbd420f8af190e538bc70048cd7fb28806b32:6')">
                     </div>
                     <div class="col-sm-7"><label for="" style="float:right">{{vm.vari[0].LOTS}}</label></div>
                     <div class="col-sm-5">
-                        <input type="text" size="8" class="form-control input-sm" id="weightLots" readonly ng-model="vm.domain.settings.ncWeightLots" name="weightLots" name="weightLots" autocomplete="off">
+                        <input type="text" size="8" class="form-control input-sm" id="weightLots" readonly ng-model="vm.domain.settings.ncWeightLots" name="weightLots" name="weightLots" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOTS, 'LOTS', 'dd19808638b2e88e4c8b0db41f5fbd420f8af190e538bc70048cd7fb28806b32:7')">
                     </div>
 <!--
 rjw: Hide this for now, DPMO needs to be redesigned per Jim
@@ -73,7 +75,7 @@ rjw: Hide this for now, DPMO needs to be redesigned per Jim
                 <div class="col-md-4 col-sm-12">
                     <label>
                         <input type="checkbox" id="scaleFacors" disabled ng-checked="vm.domain.settings.useNcScales == 'T'"
-                        ng-focus="vm.helpModalListener(vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS, 'Use_NC_Scales_for_Calculations', 'c7760af0a56c762a515c47d698266fecd766dda73e92cbc2b41142161939e703:6')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS, 'Use_NC_Scales_for_Calculations', 'dd19808638b2e88e4c8b0db41f5fbd420f8af190e538bc70048cd7fb28806b32:8')" >
                         {{vm.vari[0].USE_NC_DISPOSITION_SCALE_FACTORS}}
                     </label>
                     <tipgrid gridcontainer="vm.gridDaysEarlyLate" gridconfig="vm.gridConfigEarlyLate"

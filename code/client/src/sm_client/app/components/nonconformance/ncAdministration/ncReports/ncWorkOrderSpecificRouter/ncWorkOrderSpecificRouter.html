@@ -16,7 +16,7 @@
         <div class="col-md-8 has-feedback">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
             <input type="text" list="workOrderMRUList" maxlength="50" class="form-control" ng-model="vm.record.workOrder" name="none" autocomplete="off"
-            ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '290f5eb19c72012778c7b27654a09df5bc61f4772408e4b34250c8206b2c30e9:0')" >
+            ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '73274d570d585a887f0525c5be1c1f3d9948607538f58c709d81a18736bc1d5e:0')" >
             <datalist id="workOrderMRUList">
                 <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
             </datalist>
@@ -29,7 +29,7 @@
     <div class="row">
         <div class="col-md-12">
             <input type="checkbox" ng-model="vm.record.showSqlQuery"
-            ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '290f5eb19c72012778c7b27654a09df5bc61f4772408e4b34250c8206b2c30e9:1')"/>
+            ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SQL_QUERY_ON_REPORT, 'Show_SQL_Query', '73274d570d585a887f0525c5be1c1f3d9948607538f58c709d81a18736bc1d5e:1')"/>
             <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
         </div>
     </div>

@@ -6,7 +6,7 @@
                 <input type="text" maxlength="20" class="form-control uppercase"
                        ng-model="vm.domain.currentSelectedRecord.rptHeader" ng-disabled="!vm.domain.newRecord"
                        ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"
-                       ng-focus="vm.helpModalListener(vm.vari[0].DOCUMENT_HEADER_PAGE, 'Document_Header_Page', '425d1761cc0e709334513c19cc48eb961caf8bf09cea0b44cc4522be68bda0e8:0')" >
+                       ng-focus="vm.helpModalListener(vm.vari[0].DOCUMENT_HEADER_PAGE, 'Document_Header_Page', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:0')" >
             </div>
         </div>
         <div class="col-md-1 col-lg-4">
@@ -15,14 +15,14 @@
                 <input type="text" validate-number class="form-control" ng-model="vm.domain.currentSelectedRecord.rptOrder" ng-disabled="vm.domain.isScreenReadOnly"
                        ng-change="vm.dataModified()" max="9999999999"
                        onkeypress="if(this.value.length == 10){return false;}"
-                       ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', '425d1761cc0e709334513c19cc48eb961caf8bf09cea0b44cc4522be68bda0e8:1')" >
+                       ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_ORDER, 'Report_Setup_Order', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:1')" >
             </div>
         </div>
         <div class="col-md-2 col-lg-3">
             <div class="form-group">
                 <label class="control-label">{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.businessUnit"
-                       readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '425d1761cc0e709334513c19cc48eb961caf8bf09cea0b44cc4522be68bda0e8:2')">
+                       readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:2')">
             </div>
         </div>
     </div>
@@ -39,7 +39,7 @@
                         <input type="text" validate-number class="form-control"
                                ng-model="vm.domain.currentSelectedRecord.dfltLinesHeader" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;}"
-                               ng-focus="vm.helpModalListener(vm.vari[0].IN_HEADER, 'In_Header', '425d1761cc0e709334513c19cc48eb961caf8bf09cea0b44cc4522be68bda0e8:3')" >
+                               ng-focus="vm.helpModalListener(vm.vari[0].IN_HEADER, 'In_Header', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:3')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].IN_BODY}}</label>
@@ -48,7 +48,7 @@
                         <input type="text" validate-number class="form-control"
                                ng-model="vm.domain.currentSelectedRecord.dfltLinesBody" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;}"
-                               ng-focus="vm.helpModalListener(vm.vari[0].IN_BODY, 'In_Body', '425d1761cc0e709334513c19cc48eb961caf8bf09cea0b44cc4522be68bda0e8:4')" >
+                               ng-focus="vm.helpModalListener(vm.vari[0].IN_BODY, 'In_Body', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:4')" >
                     </div>
                     <div class="col-sm-2 text-right">
                         <label>{{vm.vari[0].IN_FOOTER}}</label>
@@ -57,7 +57,7 @@
                         <input type="text" validate-number class="form-control"
                                ng-model="vm.domain.currentSelectedRecord.dfltLinesFooter" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"
                                max="9" onkeypress="if(this.value.length == 1){return false;}"
-                               ng-focus="vm.helpModalListener(vm.vari[0].IN_FOOTER, 'In_Footer', '425d1761cc0e709334513c19cc48eb961caf8bf09cea0b44cc4522be68bda0e8:5')">
+                               ng-focus="vm.helpModalListener(vm.vari[0].IN_FOOTER, 'In_Footer', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:5')">
                     </div>
                 </div>
             </fieldset>
@@ -74,7 +74,7 @@
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                  ng-change="vm.dataModified()"
                                  ng-model="vm.domain.currentSelectedRecord.addPageHeader"
-                                 ng-focus="vm.helpModalListener(vm.vari[0].SHOW_HEADER, 'Show_Header', '425d1761cc0e709334513c19cc48eb961caf8bf09cea0b44cc4522be68bda0e8:6')" ></div>
+                                 ng-focus="vm.helpModalListener(vm.vari[0].SHOW_HEADER, 'Show_Header', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:6')" ></div>
                         </div>
                     </div>
                     <div class="col-sm-9">
@@ -99,13 +99,13 @@
                             <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}"
                                  ng-change="vm.dataModified()"
                                  ng-model="vm.domain.currentSelectedRecord.showReportTitle"
-                                 ng-focus="vm.helpModalListener(vm.vari[0].SHOW_REPORT_TITLE, 'Show_Report_Title', '425d1761cc0e709334513c19cc48eb961caf8bf09cea0b44cc4522be68bda0e8:7')" ></div>
+                                 ng-focus="vm.helpModalListener(vm.vari[0].SHOW_REPORT_TITLE, 'Show_Report_Title', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:7')" ></div>
                         </div>
                     </div>
                     <div class="col-md-8 col-lg-8">
                         <label>{{vm.vari[0].TITLE}}</label>
                         <textarea rows="6" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.reportTitle"
-                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Title', '425d1761cc0e709334513c19cc48eb961caf8bf09cea0b44cc4522be68bda0e8:8')" ></textarea>
+                        ng-change="vm.dataModified()" ng-focus="vm.helpModalListener(vm.vari[0].TITLE, 'Title', '1ef04cb49756ea216f47672ef5eb8d9e1659ec9ee9034ce241452c533bcd32d3:8')" ></textarea>
                     </div>
                 </div>
             </fieldset>

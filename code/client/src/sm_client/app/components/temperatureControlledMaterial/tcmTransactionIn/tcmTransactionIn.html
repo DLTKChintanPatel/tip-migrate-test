@@ -106,7 +106,7 @@
             <select class="form-control" id="partNumberFld"
                 ng-options="type for type in vm.pnList"
                 ng-model="vm.currentRecord.partNumber"
-                ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '39ee51912b4f487a0aea824cb780f7094dce96d5fa820059f15a96a7fad546eb:0')">
+                ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:0')">
             </select>
         </div>
         <div class="col-md-4">
@@ -117,7 +117,7 @@
                         class="form-control"
                         capitalize="true"
                         ng-keydown="vm.keydown($event, 'workOrder')"
-                        ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly" name="tcm-workorder" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '39ee51912b4f487a0aea824cb780f7094dce96d5fa820059f15a96a7fad546eb:1')">
+                        ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly" name="tcm-workorder" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:1')">
                         <datalist id="workOrderMRUList" ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly">
                             <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
                         </datalist>
@@ -382,14 +382,14 @@
                         <label >{{ vm.vari[0].LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" ng-model="vm.supervisorLoginId" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '39ee51912b4f487a0aea824cb780f7094dce96d5fa820059f15a96a7fad546eb:2')">
+                        <input type="text" ng-model="vm.supervisorLoginId" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:2')">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
                         <label >{{ vm.vari[0].PASSWORD }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="password" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '39ee51912b4f487a0aea824cb780f7094dce96d5fa820059f15a96a7fad546eb:3')">
+                        <input type="password" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:3')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

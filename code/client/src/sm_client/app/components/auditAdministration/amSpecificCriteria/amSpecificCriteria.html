@@ -60,7 +60,7 @@
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].AUDIT_TYPE}}</label>
                         <input id="auditType" type="text" class="form-control input" ng-model="vm.domain.headerData.auditType" ng-readonly="!vm.domain.recordCreationInProcess"
-                        capitalize="true" name="auditType" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TYPE, 'Audit_Type', 'bbd78772742c1cc1645430eedef1d34aec0f1b79b082d5a90986fb5fb7dd00f9:0')" />
+                        capitalize="true" name="auditType" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TYPE, 'Audit_Type', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:0')" />
                         <span ng-click="vm.openAuditTypeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -68,7 +68,7 @@
                     <div class="col-sm-8 form-group has-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                         <label>{{vm.vari[0].LOCATION_CODE}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.headerData.location" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"
-                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', 'bbd78772742c1cc1645430eedef1d34aec0f1b79b082d5a90986fb5fb7dd00f9:1')" />
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:1')" />
                         <span ng-click="vm.openLocationFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -78,7 +78,7 @@
                     <div class="col-sm-6 form-group has-feedback">
                         <label>{{vm.vari[0].SUPPLIER}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.headerData.supplier" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"
-                        ng-onblur="vm.validateSupplier();" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'bbd78772742c1cc1645430eedef1d34aec0f1b79b082d5a90986fb5fb7dd00f9:2')" />
+                        ng-onblur="vm.validateSupplier();" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:2')" />
                         <span ng-click="vm.openSupplierFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -86,21 +86,21 @@
                     <div class="col-sm-4 form-group has-feedback">
                         <label>{{vm.vari[0].SITE_CODE}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.headerData.siteCode" readonly capitalize="true" ng-if="!vm.domain.recordCreationInProcess"
-                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', 'bbd78772742c1cc1645430eedef1d34aec0f1b79b082d5a90986fb5fb7dd00f9:3')" />
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:3')" />
                         <select ng-model="vm.domain.headerData.siteCode" class="form-control" ng-options="x for x in vm.domain.siteCodeList" style="width:auto;"
-                        ng-if="vm.domain.recordCreationInProcess" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', 'bbd78772742c1cc1645430eedef1d34aec0f1b79b082d5a90986fb5fb7dd00f9:4')"></select>
+                        ng-if="vm.domain.recordCreationInProcess" ng-focus="vm.helpModalListener(vm.vari[0].SITE_CODE, 'Site_Code', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:4')"></select>
                     </div>
                     <div class="col-sm-2 form-group has-feedback">
                         <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.headerData.businessUnit" ng-readonly="true" capitalize="true" name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'bbd78772742c1cc1645430eedef1d34aec0f1b79b082d5a90986fb5fb7dd00f9:5')" />
+                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:5')" />
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12 form-group has-feedback">
                         <label>{{vm.vari[0].PART_NUMBER}}</label>
                         <input type="text" class="form-control input" ng-model="vm.domain.headerData.partNumber" ng-readonly="!vm.domain.recordCreationInProcess" capitalize="true"
-                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'bbd78772742c1cc1645430eedef1d34aec0f1b79b082d5a90986fb5fb7dd00f9:6')" />
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '15b692e4418962e4e1bef3497dc0479d10d3adf50c3e089f84386e0e006e8909:6')" />
                         <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer;left: calc(100% - 66px)" class="form-control-feedback" ng-disabled="!vm.domain.recordCreationInProcess">
                             <i class="fa fa-ellipsis-v"></i>
                             <datalist id="partNumberMRUList">

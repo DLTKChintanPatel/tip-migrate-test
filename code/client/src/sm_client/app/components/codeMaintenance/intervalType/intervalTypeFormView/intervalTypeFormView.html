@@ -6,7 +6,7 @@
                 <input type="text" maxlength="10" id="intervalType" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
                     class="form-control" ng-model="vm.record.intervalType" ng-change="vm.domain.recordIsEdited()"
                     capitalize="true" name="intervalType" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].INTERVAL_TYPE, 'Interval_Type', '0250f8890ff8a089db122b17ed32116ee1c3203ccb7328a8ca935a14c53eba3f:0')">
+                    ng-focus="vm.helpModalListener(vm.vari[0].INTERVAL_TYPE, 'Interval_Type', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:0')">
             </div>
         </div>
     </div>
@@ -17,7 +17,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                     <input type="text" maxlength="60" class="form-control" ng-model="vm.record.intervalDesc" ng-change="vm.domain.recordIsEdited()"
                         id="intervalDesc" name="intervalDesc" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '0250f8890ff8a089db122b17ed32116ee1c3203ccb7328a8ca935a14c53eba3f:1')">
+                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:1')">
                 </div>
             </div>
         </div>
@@ -26,7 +26,7 @@
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                     <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '0250f8890ff8a089db122b17ed32116ee1c3203ccb7328a8ca935a14c53eba3f:2')">
+                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:2')">
                 </div>
             </div>
         </div>
@@ -40,7 +40,7 @@
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}">{{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}</label> -->
                                         <label>
                                             <input type="checkbox" id="alwInterQtyCheckInUpdate" ng-model="vm.record.alwInterQtyCheckInUpdate" ng-true-value="'T'" ng-false-value="'F'"
-                                            ng-change="vm.domain.recordIsEdited()" ng-focus="vm.helpModalListener(vm.vari[0].ALW_CUR_INTR_CHK_SCR, 'Allow_Current_Interval_Check_In_Screen', '0250f8890ff8a089db122b17ed32116ee1c3203ccb7328a8ca935a14c53eba3f:3')">
+                                            ng-change="vm.domain.recordIsEdited()" ng-focus="vm.helpModalListener(vm.vari[0].ALW_CUR_INTR_CHK_SCR, 'Allow_Current_Interval_Check_In_Screen', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:3')">
                                             {{vm.vari[0].ALW_CUR_INTR_CHK_SCR}}
                                         </label>
                                     </div>
@@ -50,7 +50,7 @@
                                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}">{{vm.vari[0].ALW_CUR_INTR_PM_SCR}}</label> -->
                                             <label>
                                                 <input type="checkbox" id="alwInterQtyPmUpdate" ng-model="vm.record.alwInterQtyPmUpdate" ng-true-value="'T'" ng-false-value="'F'"
-                                                ng-change="vm.domain.recordIsEdited()" ng-focus="vm.helpModalListener(vm.vari[0].ALW_CUR_INTR_PM_SCR, 'Allow_Current_Interval_PM_Results_Screen', '0250f8890ff8a089db122b17ed32116ee1c3203ccb7328a8ca935a14c53eba3f:4')">
+                                                ng-change="vm.domain.recordIsEdited()" ng-focus="vm.helpModalListener(vm.vari[0].ALW_CUR_INTR_PM_SCR, 'Allow_Current_Interval_PM_Results_Screen', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:4')">
                                                 {{vm.vari[0].ALW_CUR_INTR_PM_SCR}}
                                             </label>
                                         </div>
@@ -64,14 +64,14 @@
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                         <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '0250f8890ff8a089db122b17ed32116ee1c3203ccb7328a8ca935a14c53eba3f:5')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:5')" >
                     </div>
                 </div>
                 <div class="col-md-3 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                         <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off"
-                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '0250f8890ff8a089db122b17ed32116ee1c3203ccb7328a8ca935a14c53eba3f:6')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '7b47471ca0dad476aad7d2372e20db36135c8b416f85233c8110fc28b067f423:6')" >
                     </div>
                 </div>
             </div>

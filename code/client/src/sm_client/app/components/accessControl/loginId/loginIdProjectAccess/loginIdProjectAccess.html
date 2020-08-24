@@ -6,11 +6,11 @@
                 ng-disabled="vm.domain.isScreenReadOnly || !vm.loginIdProjectAccessGridData.length"
                 ng-change="vm.projectAccessChanged()"
                 ng-model="vm.domain.currentBusinessUnitDetail.projectAccess"
-                ng-focus="vm.helpModalListener(vm.vari[0].PROJECT_ACCESS, 'Project_Access_Privilege', 'a2678ea0e1e016506715a553721c3a09a48c4d43d4f8cce7a6f3819c97ba1e45:0')">
+                ng-focus="vm.helpModalListener(vm.vari[0].PROJECT_ACCESS, 'Project_Access_Privilege', '70d9d475d005f1a0fd664bede3a8fed7566d659baa92df69b3327d811f6488b2:0')">
                 <option value = "A">A</option>
                 <option value = "D">D</option>
             </select>
-            <label class="col-md-10" for="allow-deny" ng-focus="vm.helpModalListener(vm.vari[0].PROJECT_ACCESS, 'Project_Access_Privilege', 'a2678ea0e1e016506715a553721c3a09a48c4d43d4f8cce7a6f3819c97ba1e45:1')" >
+            <label class="col-md-10" for="allow-deny">
                 <p>
                     A = {{vm.vari[0].ALLOW_ACCESS_TO_ONLY_THESE_PROJECTS}}<br>
                     D = {{vm.vari[0].DENY_ACCESS_TO_THESE_PROJECTS}}

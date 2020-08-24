@@ -20,11 +20,11 @@
                                 <div class="row">
                                     <div class="col-md-6">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Created', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:0')" >
+                                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom" ng-focus="vm.helpModalListener(vm.vari[0].FROM, 'Date_Created', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:0')" >
                                     </div>
                                     <div class="col-md-6">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Created', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:1')" >
+                                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo" ng-focus="vm.helpModalListener(vm.vari[0].TO, 'Date_Created', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:1')" >
                                     </div>
                                 </div>
                             </fieldset>
@@ -37,7 +37,7 @@
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                                         <input type="text" class="form-control" name="none" autocomplete="off" ng-model="vm.record.toolNum"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:2')" >
+                                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:2')" >
                                         <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
@@ -45,14 +45,14 @@
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                                         <input type="text" class="form-control" ng-model="vm.record.toolNumDesc" name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:3')" >
+                                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:3')" >
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CATEGORY_CODE}}">{{vm.vari[0].PROCESS_CATEGORY_CODE}}</label>
                                         <input type="text" class="form-control" ng-model="vm.record.category" name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CATEGORY_CODE, 'Category_Code', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:4')" >
+                                        ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CATEGORY_CODE, 'Category_Code', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:4')" >
                                         <span ng-click="vm.openCategoryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
@@ -60,7 +60,7 @@
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                                         <input type="text" class="form-control" ng-model="vm.record.location" name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:5')">
+                                        ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:5')">
                                         <span ng-click="vm.openStockRoomLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
@@ -68,7 +68,7 @@
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_STATUS}}">{{vm.vari[0].TOOL_STATUS}}</label>
                                         <input type="text" class="form-control" ng-model="vm.record.gtStatusCode" name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].TOOL_STATUS, 'Tool_Status', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:6')" >
+                                        ng-focus="vm.helpModalListener(vm.vari[0].TOOL_STATUS, 'Tool_Status', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:6')" >
                                         <span ng-click="vm.openAssetStatusFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
@@ -76,7 +76,7 @@
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCEDURE_CODE}}">{{vm.vari[0].PROCEDURE_CODE}}</label>
                                         <input type="text" class="form-control" ng-model="vm.record.commRefNum" name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].PROCEDURE_CODE, 'Procedure_Code', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:7')">
+                                        ng-focus="vm.helpModalListener(vm.vari[0].PROCEDURE_CODE, 'Procedure_Code', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:7')">
                                         <span ng-click="vm.openProcedureCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
@@ -84,7 +84,7 @@
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
                                         <input type="text" class="form-control" ng-model="vm.record.workCenter" name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:8')">
+                                        ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Center', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:8')">
                                         <span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
@@ -92,14 +92,14 @@
                                     <div class="col-md-12">
                                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
                                         <input type="text" class="form-control" ng-model="vm.record.locationCode" name="none" autocomplete="off"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:9')">
+                                        ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:9')">
                                         <span ng-click="vm.openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label>{{vm.vari[0].USE_TOOL_STATUS_FILTER}}</label>
-                                        <input type="checkbox" ng-model="vm.record.useToolFilter" ng-focus="vm.helpModalListener(vm.vari[0].USE_TOOL_STATUS_FILTER, 'Use_Tool_Status_Filters', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:10')" />
+                                        <input type="checkbox" ng-model="vm.record.useToolFilter" ng-focus="vm.helpModalListener(vm.vari[0].USE_TOOL_STATUS_FILTER, 'Use_Tool_Status_Filters', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:10')" />
                                     </div>
                                 </div>
                             </div>
@@ -111,7 +111,7 @@
                         <div class="col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
                             <input type="text" class="form-control" ng-model="vm.record.gtype" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].ASSET_TYPE, 'ASSET_TYPE', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:11')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].ASSET_TYPE, 'ASSET_TYPE', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:11')" >
                             <span ng-click="vm.openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
@@ -119,7 +119,7 @@
                         <div class="col-md-12">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
                             <input type="text" class="form-control" ng-model="vm.record.stockRoom" name="none" autocomplete="off"
-                            ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:12')" >
+                            ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:12')" >
                             <span ng-click="vm.openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
@@ -131,56 +131,56 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterArticle"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].NEW_ARTICLE, 'PM_Type', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:13')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].NEW_ARTICLE, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:13')" />
                                         <label>{{vm.vari[0].NEW_ARTICLE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterWeekly"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].WEEKLY, 'PM_Type', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:14')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].WEEKLY, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:14')" />
                                         <label>{{vm.vari[0].WEEKLY}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterMonthly"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].MONTHLY, 'PM_Type', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:15')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].MONTHLY, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:15')" />
                                         <label>{{vm.vari[0].MONTHLY}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterQuarterly"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].QUARTERLY, 'PM_Type', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:16')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].QUARTERLY, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:16')" />
                                         <label>{{vm.vari[0].QUARTERLY}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterSemiAnnual"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].SEMI_ANNUAL, 'PM_Type', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:17')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].SEMI_ANNUAL, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:17')" />
                                         <label>{{vm.vari[0].SEMI_ANNUAL}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterAnnual"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].ANNUAL, 'PM_Type', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:18')"/>
+                                        ng-focus="vm.helpModalListener(vm.vari[0].ANNUAL, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:18')"/>
                                         <label>{{vm.vari[0].ANNUAL}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterUses"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].USES, 'PM_Type', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:19')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].USES, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:19')" />
                                         <label>{{vm.vari[0].USES}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="checkbox" ng-model="vm.record.filterInterval"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].INTERVAL, 'PM_Type', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:20')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].INTERVAL, 'PM_Type', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:20')" />
                                         <label>{{vm.vari[0].INTERVAL}}</label>
                                     </div>
                                 </div>
@@ -194,14 +194,14 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.reportSelection" value="D"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_SCHEDULED, 'Report_Selection', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:21')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_SCHEDULED, 'Report_Selection', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:21')" />
                                         <label>{{vm.vari[0].DATE_SCHEDULED}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.reportSelection" value="P"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].PM_SCHEDULE_OVERDUE, 'Report_Selection', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:22')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].PM_SCHEDULE_OVERDUE, 'Report_Selection', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:22')" />
                                         <label>{{vm.vari[0].PM_SCHEDULE_OVERDUE}}</label>
                                     </div>
                                 </div>
@@ -215,21 +215,21 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.reportOption" value="P"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].ALL_GAGES_ASSETS, 'Report_Option', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:23')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].ALL_GAGES_ASSETS, 'Report_Option', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:23')" />
                                         <label>{{vm.vari[0].ALL_GAGES_ASSETS}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.reportOption" value="E"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].GT_CALIBRATED_EXT, 'Report_Option', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:24')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].GT_CALIBRATED_EXT, 'Report_Option', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:24')" />
                                         <label>{{vm.vari[0].GT_CALIBRATED_EXT}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.reportOption" value="I"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].GT_CALIBRATED_INT, 'Report_Option', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:25')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].GT_CALIBRATED_INT, 'Report_Option', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:25')" />
                                         <label>{{vm.vari[0].GT_CALIBRATED_INT}}</label>
                                     </div>
                                 </div>
@@ -243,21 +243,21 @@
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.orderBy" value="D"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_CALIBRATION_DUE, 'Order_By_GB', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:26')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_CALIBRATION_DUE, 'Order_By_GB', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:26')" />
                                         <label>{{vm.vari[0].DATE_CALIBRATION_DUE}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.orderBy" value="A"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Order_By_GB', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:27')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Order_By_GB', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:27')" />
                                         <label>{{vm.vari[0].ASSET_NUMBER}}</label>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-12">
                                         <input type="radio" ng-model="vm.record.orderBy" value="G"
-                                        ng-focus="vm.helpModalListener(vm.vari[0].GT_LOGIN_ID, 'Order_By_GB', '70bdedeb894db2453b8e35f7e684d11a6df563f89b4305be98839f46d29820cc:28')" />
+                                        ng-focus="vm.helpModalListener(vm.vari[0].GT_LOGIN_ID, 'Order_By_GB', '77c01305fdcf8a8c66de8668db3c6a7a23e46f824d21972318bbcd60476176ac:28')" />
                                         <label>{{vm.vari[0].GT_LOGIN_ID}}</label>
                                     </div>
                                 </div>

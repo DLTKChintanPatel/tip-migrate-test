@@ -9,7 +9,7 @@
                 <div class="col-md-2">
                     <input type="text" id="ncTypeFld" class="form-control" maxlength="2" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.ncTypePk  > 0" ng-model="vm.domain.ncType.typeCode" capitalize="true"
                     ng-change="vm.domain.setEditedNcType('typeCode', vm.domain.ncType.typeCode);" ng-blur="vm.ncTypeBlur();" name="ncTypeFld" autocomplete="off"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NC_TYPE, 'NC_Type', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:0')" >
+                    ng-focus="vm.helpModalListener(vm.vari[0].NC_TYPE, 'NC_Type', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:0')" >
                 </div>
                 <div class="col-md-2">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
@@ -17,32 +17,32 @@
                 <div class="col-md-6">
                     <input type="text" class="form-control" ng-model="vm.domain.ncType.typeDesc" ng-disabled="vm.screenIsViewOnly" 
                 ng-change="vm.domain.setEditedNcType('typeDesc', vm.domain.ncType.typeDesc);"  name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:1')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:1')" >
                 </div>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;"  ng-attr-title="{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}">{{vm.vari[0].NCTYPE_TYPE_SR_CLASS}}</label>
                 <select class="form-control" ng-model="vm.domain.ncType.typeSrClass" ng-disabled="vm.screenIsViewOnly" style="max-width:140px" ng-options="x.id as x.name for x in vm.prcOptions"
                 ng-change="vm.typeSrClassEdit(vm.domain.ncType.typeSrClass);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_TYPE_SR_CLASS, 'Production_or_Receiving', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:2')" ></select>
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_TYPE_SR_CLASS, 'Production_or_Receiving', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:2')" ></select>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;"  ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label>
                 <input type="text" validate-number step="1" class="form-control" ng-model="vm.domain.ncType.typeOrder" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode > 48 && event.charCode <= 57" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('typeOrder', vm.domain.ncType.typeOrder);"
-                ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:3')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].DISPLAY_ORDER, 'Display_Order_global', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:3')" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
                 <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.ncType.typeAdmin" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('typeAdmin', vm.domain.ncType.typeAdmin);"  name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR, 'Administrator', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:4')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].ADMINISTRATOR, 'Administrator', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:4')" >
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REPORT_TITLE}}">{{vm.vari[0].REPORT_TITLE}}</label>
                 <input type="text" maxlength="70" class="form-control" ng-model="vm.domain.ncType.typeSpecTitle" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('typeSpecTitle', vm.domain.ncType.typeSpecTitle);"  name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].REPORT_TITLE, 'Report_Title', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:5')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].REPORT_TITLE, 'Report_Title', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:5')" >
             </div>
         </fieldset>
     </div>    
@@ -51,32 +51,32 @@
             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].STATUS_ACTIVATION}}">{{vm.vari[0].STATUS_ACTIVATION}}</legend>
             <div>
                 <input type="checkbox" id="activateSpr" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.ncType.activateSpr" ng-change="vm.activateSprEdit(vm.domain.ncType.activateSpr);" ng-focus="vm.helpModalListener(vm.vari[0].SPR, 'STATUS_ACTIVATION', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:6')"/>
+                ng-model="vm.domain.ncType.activateSpr" ng-change="vm.activateSprEdit(vm.domain.ncType.activateSpr);" ng-focus="vm.helpModalListener(vm.vari[0].SPR, 'STATUS_ACTIVATION', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:6')"/>
                 <label class="ng-binding">SPR - {{vm.vari[0].SPR}}</label>
             </div>
             <div>
                 <input type="checkbox" id="activateNca" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.ncType.activateNca" ng-change="vm.activateNcaEdit(vm.domain.ncType.activateNca);" ng-focus="vm.helpModalListener(vm.vari[0].WCA, 'STATUS_ACTIVATION', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:7')"/>
+                ng-model="vm.domain.ncType.activateNca" ng-change="vm.activateNcaEdit(vm.domain.ncType.activateNca);" ng-focus="vm.helpModalListener(vm.vari[0].WCA, 'STATUS_ACTIVATION', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:7')"/>
                 <label class="ng-binding">WCA - {{vm.vari[0].WCA}}</label>
             </div>
             <div>
                 <input type="checkbox" id="activatePre" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.ncType.activatePre" ng-change="vm.activatePreEdit(vm.domain.ncType.activatePre);" ng-focus="vm.helpModalListener(vm.vari[0].WPD, 'STATUS_ACTIVATION', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:8')"/>
+                ng-model="vm.domain.ncType.activatePre" ng-change="vm.activatePreEdit(vm.domain.ncType.activatePre);" ng-focus="vm.helpModalListener(vm.vari[0].WPD, 'STATUS_ACTIVATION', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:8')"/>
                 <label class="ng-binding">WPD - {{vm.vari[0].WPD}}</label>
             </div>
             <div>
                 <input type="checkbox" id="activateDis" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.ncType.activateDis" ng-change="vm.activateDisEdit(vm.domain.ncType.activateDis);" ng-focus="vm.helpModalListener(vm.vari[0].WD, 'STATUS_ACTIVATION', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:9')"/>
+                ng-model="vm.domain.ncType.activateDis" ng-change="vm.activateDisEdit(vm.domain.ncType.activateDis);" ng-focus="vm.helpModalListener(vm.vari[0].WD, 'STATUS_ACTIVATION', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:9')"/>
                 <label class="ng-binding">WD - {{vm.vari[0].WD}}</label>
             </div>
             <div>
                 <input type="checkbox" id="activateApp" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.ncType.activateApp" ng-change="vm.activateAppEdit(vm.domain.ncType.activateApp)" ng-focus="vm.helpModalListener(vm.vari[0].WA, 'STATUS_ACTIVATION', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:10')"/>
+                ng-model="vm.domain.ncType.activateApp" ng-change="vm.activateAppEdit(vm.domain.ncType.activateApp)" ng-focus="vm.helpModalListener(vm.vari[0].WA, 'STATUS_ACTIVATION', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:10')"/>
                 <label class="ng-binding">WA - {{vm.vari[0].WA}}</label>
             </div>
             <div>
                 <input type="checkbox" id="activateCls" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
-                ng-model="vm.domain.ncType.activateCls" ng-change="vm.activateClsEdit(vm.domain.ncType.activateCls);" ng-focus="vm.helpModalListener(vm.vari[0].WCL, 'STATUS_ACTIVATION', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:11')"/>
+                ng-model="vm.domain.ncType.activateCls" ng-change="vm.activateClsEdit(vm.domain.ncType.activateCls);" ng-focus="vm.helpModalListener(vm.vari[0].WCL, 'STATUS_ACTIVATION', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:11')"/>
                 <label class="ng-binding">WCL - {{vm.vari[0].WCL}}</label>
             </div>
         </fieldset>
@@ -86,15 +86,15 @@
             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</legend>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION}}</label>
-                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.ncType.typeRev" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:12')">
+                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.ncType.typeRev" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:12')">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.ncType.whoModified" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:13')">
+                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.domain.ncType.whoModified" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:13')">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.revDate" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:14')">
+                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.revDate" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:14')">
             </div>
         </fieldset>
     </div>
@@ -103,67 +103,67 @@
             <div>
                 <input type="checkbox" id="moveCcaToCls" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
                 ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T'" ng-model="vm.domain.ncType.moveCcaToCls"
-                ng-change="vm.domain.setEditedNcType('moveCcaToCls', vm.domain.ncType.moveCcaToCls);" ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_MOVE_CCA_TO_CLS, 'Move_Cause_Corr_Act', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:15')"/>
+                ng-change="vm.domain.setEditedNcType('moveCcaToCls', vm.domain.ncType.moveCcaToCls);" ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_MOVE_CCA_TO_CLS, 'Move_Cause_Corr_Act', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:15')"/>
                 <label>{{vm.vari[0].NCTYPE_MOVE_CCA_TO_CLS}}</label>
             </div>
             <div>
                 <input type="checkbox" id="printLabels" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.printLabels" ng-change="vm.domain.setEditedNcType('printLabels', vm.domain.ncType.printLabels);"
-                ng-focus="vm.helpModalListener(vm.vari[0].PRINT_LABELS, 'Print_Label_Local', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:16')"/>
+                ng-focus="vm.helpModalListener(vm.vari[0].PRINT_LABELS, 'Print_Label_Local', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:16')"/>
                 <label>{{vm.vari[0].PRINT_LABELS}}</label>
             </div>
             <div>
                 <input type="checkbox" id="appliesToMultipleNc" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.appliesToMultipleNc" ng-change="vm.domain.setEditedNcType('appliesToMultipleNc', vm.domain.ncType.appliesToMultipleNc);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_APPLIES_TO_MULTIPLE_NC, 'NC_Type_available_when', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:17')"/>
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_APPLIES_TO_MULTIPLE_NC, 'NC_Type_available_when', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:17')"/>
                 <label>{{vm.vari[0].NCTYPE_APPLIES_TO_MULTIPLE_NC}}</label>
             </div>
             <div>
                 <input type="checkbox" id="appliesToMassProcess" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.appliesToMassProcess" ng-change="vm.domain.setEditedNcType('appliesToMassProcess', vm.domain.ncType.appliesToMassProcess);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_APPLIES_TO_MASS_PROCESS, 'Allow_Mass_Process_from_NEW_or_WCL', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:18')"/>
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_APPLIES_TO_MASS_PROCESS, 'Allow_Mass_Process_from_NEW_or_WCL', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:18')"/>
                 <label>{{vm.vari[0].NCTYPE_APPLIES_TO_MASS_PROCESS}}</label>
             </div>
             <div>
                 <input type="checkbox" id="appliesToMassReverse" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.appliesToMassReverse" ng-change="vm.domain.setEditedNcType('appliesToMassReverse', vm.domain.ncType.appliesToMassReverse);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_APPLIES_TO_MASS_PROCESS, 'Allow_Mass_Process_from_NEW_or_WCL', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:19')"/>
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_APPLIES_TO_MASS_PROCESS, 'Allow_Mass_Process_from_NEW_or_WCL', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:19')"/>
                 <label>{{vm.vari[0].NCTYPE_APPLIES_TO_MASS_REVERSE}}</label>
             </div>
             <div>
                 <input type="checkbox" id="notifyPriorSnPnUsage" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.notifyPriorSnPnUsage" ng-change="vm.domain.setEditedNcType('notifyPriorSnPnUsage', vm.domain.ncType.notifyPriorSnPnUsage);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_NOTIFY_PRIOR_SN_PN_USAGE, 'Notify_User_Prior_NC', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:20')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_NOTIFY_PRIOR_SN_PN_USAGE, 'Notify_User_Prior_NC', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:20')" />
                 <label>{{vm.vari[0].NCTYPE_NOTIFY_PRIOR_SN_PN_USAGE}}</label>
             </div>
             <div>
                 <input type="checkbox" id="autoAllocateSnAtWcl" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.autoAllocateSnAtWcl" ng-change="vm.domain.setEditedNcType('autoAllocateSnAtWcl', vm.domain.ncType.autoAllocateSnAtWcl);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_AUTO_ALLOCATE_SN_AT_WCL, 'Auto_Allocate_SN_When', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:21')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_AUTO_ALLOCATE_SN_AT_WCL, 'Auto_Allocate_SN_When', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:21')" />
                 <label>{{vm.vari[0].NCTYPE_AUTO_ALLOCATE_SN_AT_WCL}}</label>
             </div>
             <div>
                 <input type="checkbox" id="bypassStatusWa" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.bypassStatusWa" ng-change="vm.domain.setEditedNcType('bypassStatusWa', vm.domain.ncType.bypassStatusWa);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_BYPASS_STATUS_WA, 'Bypass_WA_if_DispCode', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:22')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_BYPASS_STATUS_WA, 'Bypass_WA_if_DispCode', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:22')" />
                 <label>{{vm.vari[0].NCTYPE_BYPASS_STATUS_WA}}</label>
             </div>
             <div>
                 <input type="checkbox" id="enableNcHold" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.enableNcHold" ng-change="vm.domain.setEditedNcType('enableNcHold', vm.domain.ncType.enableNcHold);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ENABLE_NC_HOLD, 'Activate_NC_Hold_Workflow', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:23')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ENABLE_NC_HOLD, 'Activate_NC_Hold_Workflow', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:23')" />
                 <label>{{vm.vari[0].NCTYPE_ENABLE_NC_HOLD}}</label>
             </div>
             <div>
                 <input type="checkbox" id="activateOutboundWorkflow" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activateOutboundWorkflow" ng-change="vm.domain.setEditedNcType('activateOutboundWorkflow', vm.domain.ncType.activateOutboundWorkflow);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_OUTBOUND_WORKFLOW, 'Activate_NC_Hold_Workflow', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:24')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_OUTBOUND_WORKFLOW, 'Activate_NC_Hold_Workflow', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:24')" />
                 <label>{{vm.vari[0].NCTYPE_ACTIVATE_OUTBOUND_WORKFLOW}}</label>
             </div>
             <div>
                 <input type="checkbox" id="activateDispositionManager" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activateDispositionManager" ng-change="vm.domain.setEditedNcType('activateDispositionManager', vm.domain.ncType.activateDispositionManager);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_DISPOSITION_MANAGER, 'Activate_Disposition_Manager', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:25')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_DISPOSITION_MANAGER, 'Activate_Disposition_Manager', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:25')" />
                 <label>{{vm.vari[0].NCTYPE_ACTIVATE_DISPOSITION_MANAGER}}</label>
             </div>
             <!-- <div> new checkbox that needs to be set
@@ -179,27 +179,27 @@
             <div>
                 <input type="checkbox" id="physicalAccountability" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.physicalAccountability" ng-change="vm.domain.setEditedNcType('physicalAccountability', vm.domain.ncType.physicalAccountability);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_PHYSICAL_ACCOUNTABILITY, 'Enhanced_NC_Section', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:26')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_PHYSICAL_ACCOUNTABILITY, 'Enhanced_NC_Section', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:26')" />
                 <label>{{vm.vari[0].NCTYPE_PHYSICAL_ACCOUNTABILITY}}</label>
             </div>
             <div class="equal-margin">
                 <label ng-attr-title="{{vm.vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}">{{vm.vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}</label>
                 <select class="form-control" ng-model="vm.domain.ncType.prevCloseNotCheckedIn" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('prevCloseNotCheckedIn', vm.domain.ncType.prevCloseNotCheckedIn)" style="max-width:140px" ng-options="x.id as x.name for x in vm.nmpOptions"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN, 'Enhanced_NC_Section', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:27')"></select>
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN, 'Enhanced_NC_Section', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:27')"></select>
             </div>
         </fieldset>
         <fieldset class="scheduler-border">
             <div>
                 <input type="checkbox" id="notifyAuthorWhenCls" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.notifyAuthorWhenCls" ng-change="vm.domain.setEditedNcType('notifyAuthorWhenCls', vm.domain.ncType.notifyAuthorWhenCls);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_NOTIFY_AUTHOR_WHEN_CLS, 'NOTIFY_AUTHOR_WHEN_CLS', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:28')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_NOTIFY_AUTHOR_WHEN_CLS, 'NOTIFY_AUTHOR_WHEN_CLS', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:28')" />
                 <label>{{vm.vari[0].NCTYPE_NOTIFY_AUTHOR_WHEN_CLS}}</label>
             </div>
             <div>
                 <input type="checkbox" id="activateGtFieldSection" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activateGtFieldSection" ng-change="vm.domain.setEditedNcType('activateGtFieldSection', vm.domain.ncType.activateGtFieldSection);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_GT_FIELD_SECTION, 'Activate_GT_Field_Section', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:29')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_GT_FIELD_SECTION, 'Activate_GT_Field_Section', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:29')" />
                 <label>{{vm.vari[0].NCTYPE_ACTIVATE_GT_FIELD_SECTION}}</label>
             </div>
         </fieldset>
@@ -208,7 +208,7 @@
             <div>
                 <input type="checkbox" id="activateParallelEmails" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activateParallelEmails" ng-change="vm.domain.setEditedNcType('activateParallelEmails', vm.domain.ncType.activateParallelEmails);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_PARALLEL_EMAILS, 'Activate_Parallel_Email_Approval_Not', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:30')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_PARALLEL_EMAILS, 'Activate_Parallel_Email_Approval_Not', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:30')" />
                 <label>{{vm.vari[0].NCTYPE_ACTIVATE_PARALLEL_EMAILS}}</label>
             </div>
         </fieldset>
@@ -222,25 +222,25 @@
                         <div>
                             <input type="checkbox" id="allowMultipleWorkOrders" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.allowMultipleWorkOrders" ng-change="vm.allowMultipleWorkOrdersEdit(vm.domain.ncType.allowMultipleWorkOrders)"
-                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ALLOW_MULTIPLE_WORK_ORDERS, 'Multiple_Work_Orders', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:31')" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ALLOW_MULTIPLE_WORK_ORDERS, 'Multiple_Work_Orders', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:31')" />
                             <label>{{vm.vari[0].NCTYPE_ALLOW_MULTIPLE_WORK_ORDERS}}</label>
                         </div>
                         <div>
                             <input type="checkbox" id="adjustNcQtyToWoQty" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowMultipleWorkOrders == 'F'" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.adjustNcQtyToWoQty" ng-change="vm.domain.setEditedNcType('adjustNcQtyToWoQty', vm.domain.ncType.adjustNcQtyToWoQty);"
-                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ADJUST_NC_QTY_TO_WO_QTY, 'Multiple_Work_Orders', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:32')" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ADJUST_NC_QTY_TO_WO_QTY, 'Multiple_Work_Orders', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:32')" />
                             <label>{{vm.vari[0].NCTYPE_ADJUST_NC_QTY_TO_WO_QTY}}</label>
                         </div>
                         <div>
                             <input type="checkbox" id="autoAllocateWoSn" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowMultipleWorkOrders == 'F'" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.autoAllocateWoSn" ng-change="vm.domain.setEditedNcType('autoAllocateWoSn', vm.domain.ncType.autoAllocateWoSn);"
-                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_AUTO_ALLOCATE_WO_SN, 'Multiple_Work_Orders', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:33')" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_AUTO_ALLOCATE_WO_SN, 'Multiple_Work_Orders', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:33')" />
                             <label>{{vm.vari[0].NCTYPE_AUTO_ALLOCATE_WO_SN}}</label>
                         </div>
                         <div>
                             <input type="checkbox" id="activateMultiWoSnInt" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowMultipleWorkOrders == 'F'" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.activateMultiWoSnInt" ng-change="vm.domain.setEditedNcType('activateMultiWoSnInt', vm.domain.ncType.activateMultiWoSnInt);"
-                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_MULTI_WO_SN_INT, 'Multiple_Work_Orders', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:34')" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_MULTI_WO_SN_INT, 'Multiple_Work_Orders', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:34')" />
                             <label>{{vm.vari[0].NCTYPE_ACTIVATE_MULTI_WO_SN_INT}}</label>
                         </div>
                     </div>
@@ -249,25 +249,25 @@
                         <div>
                             <input type="checkbox" id="allowMultipleReceivers" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.allowMultipleReceivers" ng-change="vm.allowMultipleReceiversEdit(vm.domain.ncType.allowMultipleReceivers);"
-                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ALLOW_MULTIPLE_RECEIVERS, 'Multiple_Work_Orders', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:35')" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ALLOW_MULTIPLE_RECEIVERS, 'Multiple_Work_Orders', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:35')" />
                             <label>{{vm.vari[0].NCTYPE_ALLOW_MULTIPLE_RECEIVERS}}</label>
                         </div>
                         <div>
                             <input type="checkbox" id="adjustNcQtyToRiQty" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowMultipleReceivers == 'F'" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.adjustNcQtyToRiQty" ng-change="vm.domain.setEditedNcType('adjustNcQtyToRiQty', vm.domain.ncType.adjustNcQtyToRiQty);"
-                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ADJUST_NC_QTY_TO_RI_QTY, 'Multiple_Work_Orders', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:36')" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ADJUST_NC_QTY_TO_RI_QTY, 'Multiple_Work_Orders', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:36')" />
                             <label>{{vm.vari[0].NCTYPE_ADJUST_NC_QTY_TO_RI_QTY}}</label>
                         </div>
                         <div>
                             <input type="checkbox" id="autoAllocateRiSnTrace" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowMultipleReceivers == 'F'" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.autoAllocateRiSnTrace" ng-change="vm.domain.setEditedNcType('autoAllocateRiSnTrace', vm.domain.ncType.autoAllocateRiSnTrace);"
-                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_AUTO_ALLOCATE_RI_SN_TRACE, 'Multiple_Work_Orders', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:37')" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_AUTO_ALLOCATE_RI_SN_TRACE, 'Multiple_Work_Orders', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:37')" />
                             <label>{{vm.vari[0].NCTYPE_AUTO_ALLOCATE_RI_SN_TRACE}}</label>
                         </div>
                         <div>
                             <input type="checkbox" id="activateMultiRecTraceInt" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.ncType.allowMultipleReceivers == 'F'" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.ncType.activateMultiRecTraceInt" ng-change="vm.domain.setEditedNcType('activateMultiRecTraceInt', vm.domain.ncType.activateMultiRecTraceInt);"
-                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_MULTI_REC_TRACE_INT, 'Multiple_Work_Orders', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:38')" />
+                            ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_MULTI_REC_TRACE_INT, 'Multiple_Work_Orders', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:38')" />
                             <label>{{vm.vari[0].NCTYPE_ACTIVATE_MULTI_REC_TRACE_INT}}</label>
                         </div>
                     </div>
@@ -281,52 +281,52 @@
             <div>
                 <input type="checkbox" id="activateTaskPlanningDis" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.activateTaskPlanningDis" ng-change="vm.domain.setEditedNcType('activateTaskPlanningDis', vm.domain.ncType.activateTaskPlanningDis);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_TASK_PLANNING_DIS, 'Detail_Task_Planning_Required', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:39')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ACTIVATE_TASK_PLANNING_DIS, 'Detail_Task_Planning_Required', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:39')" />
                 <label>{{vm.vari[0].NCTYPE_ACTIVATE_TASK_PLANNING_DIS}}</label>
             </div>
             <div>
                 <input type="checkbox" id="assignAuthorAfterTaskplan" class="ng-pristine ng-untouched ng-valid ng-empty" ng-true-value="'T'" ng-false-value="'F'"
                 ng-disabled="vm.screenIsViewOnly"
                 ng-model="vm.domain.ncType.assignAuthorAfterTaskplan" ng-change="vm.domain.setEditedNcType('assignAuthorAfterTaskplan', vm.domain.ncType.assignAuthorAfterTaskplan);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ASSIGN_AUTHOR_AFTER_TASKPLAN, 'Auto_Assign_NC_Tasks_To_Author', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:40')"/>
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_ASSIGN_AUTHOR_AFTER_TASKPLAN, 'Auto_Assign_NC_Tasks_To_Author', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:40')"/>
                 <label>{{vm.vari[0].NCTYPE_ASSIGN_AUTHOR_AFTER_TASKPLAN}}</label>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS}}">{{vm.vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS}}</label>
                 <select class="form-control" ng-model="vm.domain.ncType.mustEnterTaskResults" style="max-width:140px" ng-options="x.id as x.name for x in vm.nmpOptions" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('mustEnterTaskResults', vm.domain.ncType.mustEnterTaskResults)"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS, 'Require_Text_in_Task_Planning', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:41')" ></select>
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS, 'Require_Text_in_Task_Planning', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:41')" ></select>
             </div>
             <div>
                 <input type="checkbox" id="autoCloseAfterTaskPlan" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.autoCloseAfterTaskPlan" ng-change="vm.domain.setEditedNcType('autoCloseAfterTaskPlan', vm.domain.ncType.autoCloseAfterTaskPlan);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_AUTO_CLOSE_AFTER_TASK_PLAN, 'Auto_Process_NC_to_CLS_when', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:42')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_AUTO_CLOSE_AFTER_TASK_PLAN, 'Auto_Process_NC_to_CLS_when', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:42')" />
                 <label>{{vm.vari[0].NCTYPE_AUTO_CLOSE_AFTER_TASK_PLAN}}</label>
             </div>
             <div>
                 <input type="checkbox" id="restrictTaskComplete" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                 ng-model="vm.domain.ncType.restrictTaskComplete" ng-change="vm.domain.setEditedNcType('restrictTaskComplete', vm.domain.ncType.restrictTaskComplete);"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_RESTRICT_TASK_COMPLETE, 'Restrict_TaskIsnpComp_Editing_to', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:43')" />
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_RESTRICT_TASK_COMPLETE, 'Restrict_TaskIsnpComp_Editing_to', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:43')" />
                 <label>{{vm.vari[0].NCTYPE_RESTRICT_TASK_COMPLETE}}</label>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REQ_ASSIGN_BEFORE_COMPLETE}}">{{vm.vari[0].NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE}}</label>
                 <select class="form-control" ng-model="vm.domain.ncType.reqAssignBeforeComplete" style="max-width:140px" ng-options="x.id as x.name for x in vm.nmpOptions" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('reqAssignBeforeComplete', vm.domain.ncType.reqAssignBeforeComplete)"
-                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE, 'Require_Task_Codes_to', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:44')" ></select>
+                ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE, 'Require_Task_Codes_to', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:44')" ></select>
             </div>
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SELECT_ONLY_ONE}}">{{vm.vari[0].SELECT_ONLY_ONE}}</legend>        
                 <div>
                     <input type="checkbox" id="applyTaskPlanToEntireNc" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.applyTaskPlanToEntireNc" ng-change="vm.applyTaskPlanToEntireNcEdit(vm.domain.ncType.applyTaskPlanToEntireNc);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_APPLY_TASK_PLAN_TO_ENTIRE_NC, 'Apply_Line_A_Task_Plan_to_entire_NC', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:45')" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_APPLY_TASK_PLAN_TO_ENTIRE_NC, 'Apply_Line_A_Task_Plan_to_entire_NC', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:45')" />
                     <label>{{vm.vari[0].NCTYPE_APPLY_TASK_PLAN_TO_ENTIRE_NC}}</label>
                 </div>
                 <div>
                     <input type="checkbox" id="consolidateTaskPlan" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'" ng-false-value="'F'"
                     ng-model="vm.domain.ncType.consolidateTaskPlan" ng-change="vm.consolidateTaskPlanEdit(vm.domain.ncType.consolidateTaskPlan);"
-                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_CONSOLIDATE_TASK_PLAN, 'Consolidate_TaskPlan_work', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:46')" />
+                    ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_CONSOLIDATE_TASK_PLAN, 'Consolidate_TaskPlan_work', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:46')" />
                     <label>{{vm.vari[0].NCTYPE_CONSOLIDATE_TASK_PLAN}}</label>
                 </div>                
             </fieldset>
@@ -336,19 +336,19 @@
                     <div class="col-xs-12">
                         <input type="radio" value="K" ng-model="vm.domain.ncType.splitNcWithTaskPlan" ng-disabled="vm.screenIsViewOnly" id="splitNcWithTaskPlanK"
                         ng-change="vm.domain.setEditedNcType('splitNcWithTaskPlan', vm.domain.ncType.splitNcWithTaskPlan)"
-                        ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K, 'When_Splitting_an_NC', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:47')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K, 'When_Splitting_an_NC', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:47')" >
                         <label class="ng-binding">{{vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_K}} - {{vm.domain.ncType.splitNcWithTaskPlan}}</label>
                     </div>
                     <div class="col-xs-12">
                         <input type="radio" value="P" ng-model="vm.domain.ncType.splitNcWithTaskPlan" ng-disabled="vm.screenIsViewOnly" id="splitNcWithTaskPlanP"
                         ng-change="vm.domain.setEditedNcType('splitNcWithTaskPlan', vm.domain.ncType.splitNcWithTaskPlan)"
-                        ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_P, 'When_Splitting_an_NC', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:48')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_P, 'When_Splitting_an_NC', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:48')" >
                         <label class="ng-binding">{{vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_P}}</label>
                     </div>
                     <div class="col-xs-12">
                         <input type="radio" value="A" ng-model="vm.domain.ncType.splitNcWithTaskPlan" ng-disabled="vm.screenIsViewOnly" id="splitNcWithTaskPlanA"
                         ng-change="vm.domain.setEditedNcType('splitNcWithTaskPlan', vm.domain.ncType.splitNcWithTaskPlan)"
-                        ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_A, 'When_Splitting_an_NC', 'af2ef07a5643f84d954bf915bb89c0065bf319484440eab830606b0dd6f7051f:49')" >
+                        ng-focus="vm.helpModalListener(vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_A, 'When_Splitting_an_NC', '5ea74cf9dd665ebab9056f89405d298eb90b068797711e7d7e126ab5b621b6f7:49')" >
                         <label class="ng-binding">{{vm.vari[0].NCTYPE_SPLIT_NC_WITH_TASK_PLAN_A}}</label>
                     </div>
                 </div>

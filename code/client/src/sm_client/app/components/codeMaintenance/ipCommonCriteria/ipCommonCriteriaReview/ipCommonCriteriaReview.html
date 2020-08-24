@@ -8,17 +8,17 @@
             <div class="col-sm-3">
                 <label>{{ vm.vari[0].DATE_COMPLETED }}</label>
                 <input type="text" class="form-control" ng-model="vm.dateCompleted" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', '27e8f1452a331f0e2a2fd52ca993a9092bb8416d2a96d524c77e4bf41ab1ecc3:0')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_COMPLETED, 'Date_Completed', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:0')" >
             </div>
             <div class="col-sm-3">
                 <label>{{ vm.vari[0].COMPLETED_BY }}</label>
                 <input type="text" class="form-control" ng-model="vm.critRecord.completedBy" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED_BY, 'Completed_By', '27e8f1452a331f0e2a2fd52ca993a9092bb8416d2a96d524c77e4bf41ab1ecc3:1')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].COMPLETED_BY, 'Completed_By', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:1')" >
             </div>
         </div>
     </div>
     <div class="tipitem margin-betn-divs">
-        <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL, 'Approval_Group', '27e8f1452a331f0e2a2fd52ca993a9092bb8416d2a96d524c77e4bf41ab1ecc3:2')" >{{ vm.vari[0].APPROVAL }}</label>
+        <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL, 'Approval_Group', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:2')" >{{ vm.vari[0].APPROVAL }}</label>
         <div class="row margin-btn-rows">   
             <div class="col-sm-3">
                 <button class="btn btn-md btn-primary" ng-click="vm.markAsApproved()" ng-disabled="vm.isScreenReadOnly || !vm.critRecord || vm.critRecord.critStatus !='W' ">{{vm.vari[0].MARK_AS_APPROVED}}</button>
@@ -26,12 +26,12 @@
             <div class="col-sm-3">
                 <label>{{ vm.vari[0].DATE_APPROVED }}</label>
                 <input type="text" class="form-control" ng-model="vm.dateApproved" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].DATE_APPROVED, 'Date_Approved', '27e8f1452a331f0e2a2fd52ca993a9092bb8416d2a96d524c77e4bf41ab1ecc3:3')">
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_APPROVED, 'Date_Approved', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:3')">
             </div>
             <div class="col-sm-3">
                 <label>{{ vm.vari[0].APPROVED_BY }}</label>
                 <input type="text" class="form-control" ng-model="vm.critRecord.approvedBy" readonly name="none" autocomplete="off"
-                ng-focus="vm.helpModalListener(vm.vari[0].APPROVED_BY, 'Approved_By', '27e8f1452a331f0e2a2fd52ca993a9092bb8416d2a96d524c77e4bf41ab1ecc3:4')" >
+                ng-focus="vm.helpModalListener(vm.vari[0].APPROVED_BY, 'Approved_By', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:4')" >
             </div>
         </div>
     </div>
@@ -39,7 +39,7 @@
         <div class="col-sm-12">
             <label>{{ vm.vari[0].REVIEW_APPROVAL_COMMENTS }}</label>
             <div id="reviewApprovalComments" dx-html-editor="vm.getEditorConfig()"
-            ng-focus="vm.helpModalListener(vm.vari[0].REVIEW_APPROVAL_COMMENTS, 'Comments_Global', '27e8f1452a331f0e2a2fd52ca993a9092bb8416d2a96d524c77e4bf41ab1ecc3:5')" ></div>
+            ng-focus="vm.helpModalListener(vm.vari[0].REVIEW_APPROVAL_COMMENTS, 'Comments_Global', 'b9ce50dc66af07982b338dc31d2bee9474007c95ce79e54f2f44b289feca96fb:5')" ></div>
         </div>
     </div>
 </div>
