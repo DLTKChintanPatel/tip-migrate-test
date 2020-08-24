@@ -300,5 +300,26 @@
                     </fieldset>
                 </div>
             </div>
+            <div class="row">
+                <div class="row form-group form-group-sm">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GT_MASTER_COPY_WIZARD}}">{{vm.vari[0].GT_MASTER_COPY_WIZARD}}</legend>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                            <label ng-attr-title="{{vm.vari[0].EXCLUDE_THE_FOLLOWING_FIELDS_WHEN_GENERATING_NEW_TOOL_NUMBERS}}">{{vm.vari[0].EXCLUDE_THE_FOLLOWING_FIELDS_WHEN_GENERATING_NEW_TOOL_NUMBERS}}</label>
+                            <br>
+                        </div>
+                        <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3 text-right">
+                            <label ng-attr-title="{{vm.vari[0].MANUFACTURER_SERIAL_NUMBER}}">{{vm.vari[0].MANUFACTURER_SERIAL_NUMBER}}</label>
+                            <br>
+                        </div>
+                        <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
+                            <input type="checkbox" id="excludeManufacturerSn" class="ng-pristine ng-untouched ng-valid ng-empty"
+                                ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.gtType.excludeManufacturerSn"
+                                ng-change="vm.domain.setRecordEdited()" 
+                                ng-disabled="vm.domain.screenIsViewOnly" />
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
             
     <tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm" ></tipnotificationtemplatefindform>
