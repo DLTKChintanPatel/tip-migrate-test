@@ -1,4 +1,4 @@
-// LINT_TAG 8B25F8E95117B69E6ECFCC77A151DC9360976D19D0B605643752F287C2AA0EDA
+// LINT_TAG E592A048E864E1CF95C0919699E0C65DE737AF5B018A63AB733E711895AED417
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2517,7 +2517,8 @@ public class DMDocumentService {
         
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         
-        List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(buList, dmTypesToView, qOptions);
+        List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(buList, dmTypesToView, qOptions,
+                isNullorEmpty(userInfo.getRestrictSupplier()) ? null: userInfo.getSuppliers());
         
         // Get set of those which are ONLY view
         Set<String> dmTypesAvailableToViewOnly = new HashSet<>();

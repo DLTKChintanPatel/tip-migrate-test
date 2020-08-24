@@ -1,4 +1,4 @@
-// LINT_TAG EEA095E0ADEC79DBFBEA00AE99C596CE8C968D1EB10DAA4C37D4F0CDD46C143A
+// LINT_TAG 82DE4775F2CB1EEAAA4154850651458C12F6DBD25CEAA6F6E8B2679B6BC93E5F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -704,7 +704,10 @@ public class DMDocumentDAO extends BaseDAO {
     }
     
     public List<DmDocumentResultDTO> getDmDocumentList(List<String> buList, List<String> dmTypes, QueryOptionsDTO qOptions) {
-        
+        return getDmDocumentList(buList, dmTypes, qOptions, null);
+    }
+    public List<DmDocumentResultDTO> getDmDocumentList(List<String> buList, List<String> dmTypes, QueryOptionsDTO qOptions, List<String> supplierList) {
+
         List<SelectDTO> selects = qOptions.getSelects();
         
         StringBuilder sql = new StringBuilder(2048);
@@ -809,6 +812,9 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("LEFT JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN  \n");
         sql.append("             AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
         sql.append("             AND DM_RELEASED.DOC_REV = DM_DOCUMENT.DOC_REV \n");
+        if(supplierList != null && !supplierList.isEmpty()) {
+            sql.append("LEFT JOIN G_DM_VENDOR_REL RESTRICT_VEND_REL ON RESTRICT_VEND_REL.DMSN = DM_DOCUMENT.DMSN AND RESTRICT_VEND_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
+        }
         
         for ( String join : qOptions.getJoins() ) {
             sql.append(join);
@@ -822,6 +828,10 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(crit);
             sql.append("\n");
         }
+
+        if(supplierList != null && !supplierList.isEmpty()) {
+            sql.append("AND RESTRICT_VEND_REL.SUPPLIER IN (:restrictSuppliers) \n");
+        }
         
         sql.append("ORDER BY DM_DOCUMENT.DMSN \n");
         
@@ -830,7 +840,12 @@ public class DMDocumentDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameterList("dmTypes", dmTypes);
         query.setParameterList("buList", buList);
-        
+
+
+        if(supplierList != null && !supplierList.isEmpty()) {
+            query.setParameterList("restrictSuppliers", supplierList);
+        }
+
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
             query.setParameterList(key, vars.get(key));
