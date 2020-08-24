@@ -1,4 +1,4 @@
-// LINT_TAG B5C1E46438ED46E363D8EDFE047F14FA4A05C3A99D1BE71B962ED3FAFBDD7BD9
+// LINT_TAG F750A59E939FDA2B4C37114BBD5918249B3D9A5F9041DDCDEEF9C025243E2CCA
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -100,6 +100,7 @@ class TmPersonnelMasterController extends ComponentController {
                         }
                         let oldIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
                         this.domain.currentSelectedRecord = data.tmPersonnelDTO;
+                        this.domain.currentRecord = angular.copy(this.domain.currentSelectedRecord);
                         if ( this.domain.newRecord == true ) {
                             this.domain.originalGridData.push( data.tmPersonnelDTO );
                             this.domain.currentGridResults.push( data.tmPersonnelDTO );

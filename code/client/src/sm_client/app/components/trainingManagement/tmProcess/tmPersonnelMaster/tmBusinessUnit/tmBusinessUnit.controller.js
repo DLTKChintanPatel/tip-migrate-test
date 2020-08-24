@@ -1,4 +1,4 @@
-// LINT_TAG 7C4E41FD071DDEA2C2DE1B4244389EB6BDD67275703EFD04389AF4621F593D66
+// LINT_TAG F7ABAB1282BF6E485EF9F6D42DF2F0136DB979296023D2536F0AD6BE9B87F9F9
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -184,6 +184,8 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.jobRecordEdited = true;
+                                    self.saveJobDataDisable = false;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
