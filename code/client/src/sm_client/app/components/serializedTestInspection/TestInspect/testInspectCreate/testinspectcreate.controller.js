@@ -183,7 +183,7 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.workOrder = data.workOrder;
         this.dataObject.workOrderpartRevision = data.partRevision;
         this.lastWorkOrder = this.dataObject.workOrder;
-        this.openWorkOrderOperationStepFindForm();
+        // this.openWorkOrderOperationStepFindForm();
     }
 
     toggleSerialWorkOrder(value) {
@@ -2049,7 +2049,7 @@ class TetsInspectionCreateController extends TestInspectController {
             angular.element('#validationWarningMess').modal('show');
         } else {
             this.dataObject.workOrderpartRevision = workOrderRecord.partRevision;
-            this.openWorkOrderOperationStepFindForm();
+            // this.openWorkOrderOperationStepFindForm();
         }
     }
 
