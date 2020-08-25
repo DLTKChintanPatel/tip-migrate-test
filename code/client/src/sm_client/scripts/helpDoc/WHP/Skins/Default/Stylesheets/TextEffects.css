@@ -356,18 +356,15 @@ a.MCToggler_Open.MCTogglerHotSpot
 
 .button-separator
 {
-	background-color: #E1E1E1;
 	float: left;
 	margin: 0 4px;
-	height: 24px;
 	width: 1px;
+	background-color: #e1e1e1;
+	height: 24px;
 }
 
 .button
 {
-	width: 22px;
-	height: 22px;
-	line-height: 22px;
 	position: relative;
 	/* need this to workaround CSS3PIE known issue: http://css3pie.com/documentation/known-issues/#z-index */
 	margin: 0px 4px;
@@ -377,13 +374,38 @@ a.MCToggler_Open.MCTogglerHotSpot
 	-webkit-border-radius: 3px;
 	-moz-border-radius: 3px;
 	border-radius: 3px;
-	-webkit-box-shadow: 0px 1px 0px 0px #FFF;
-	-moz-box-shadow: 0px 1px 0px 0px #FFF;
-	box-shadow: 0px 1px 0px 0px #FFF;
 	-moz-box-sizing: content-box;
 	-webkit-box-sizing: content-box;
 	box-sizing: content-box;
 	padding: 0;
+	background: #ececec;
+	background: -moz-linear-gradient(top, #ffffff 0%, #ececec 100%);
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#ececec));
+	background: -webkit-linear-gradient(top, #ffffff 0%, #ececec 100%);
+	background: -o-linear-gradient(top, #ffffff 0%,#ececec 100%);
+	background: -ms-linear-gradient(top, #ffffff 0%,#ececec 100%);
+	background: linear-gradient(top, #ffffff 0%,#ececec 100%);
+	-pie-background: linear-gradient(#ffffff, #ececec);
+	box-shadow: 0px 1px 0px #ffffff;
+	-webkit-box-shadow: 0px 1px 0px #ffffff;
+	-moz-box-shadow: 0px 1px 0px #ffffff;
+	padding-left: 0px;
+	padding-right: 0px;
+	padding-top: 0px;
+	padding-bottom: 0px;
+	border-top: solid 1px #e1e1e1;
+	border-right: solid 1px #e1e1e1;
+	border-bottom: solid 1px #e1e1e1;
+	border-left: solid 1px #e1e1e1;
+	border-top-left-radius: 3px;
+	border-top-right-radius: 3px;
+	border-bottom-right-radius: 3px;
+	border-bottom-left-radius: 3px;
+	background-repeat: no-repeat;
+	background-position: center center;
+	width: 22px;
+	height: 22px;
+	line-height: 22px;
 }
 
 .button[disabled],
@@ -394,52 +416,79 @@ a.MCToggler_Open.MCTogglerHotSpot
 
 .button.previous-topic-button
 {
-	background: #ECECEC url("Images/navigate-previous.png") no-repeat center center;
 	/* Old browsers */
-	background: url("Images/navigate-previous.png") no-repeat center center, -moz-linear-gradient(top, #FFF 0%, #ECECEC 100%);
 	/* FF3.6+ */
-	background: url("Images/navigate-previous.png") no-repeat center center, -webkit-gradient(linear, left top, left bottom, color-stop(0%,#FFF), color-stop(100%,#ECECEC));
 	/* Chrome,Safari4+ */
-	background: url("Images/navigate-previous.png") no-repeat center center, -webkit-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Chrome10+,Safari5.1+ */
-	background: url("Images/navigate-previous.png") no-repeat center center, -o-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Opera11.10+ */
-	background: url("Images/navigate-previous.png") no-repeat center center, -ms-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* IE10+ */
-	background: url("Images/navigate-previous.png") no-repeat center center, linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* W3C */
-	-pie-background: url("Skins/Default/Stylesheets/Images/navigate-previous.png") no-repeat center center, linear-gradient(#FFF, #ECECEC);
 	/*PIE*/
+	background: #f7f7f8 url('Images/left-arrow.png') no-repeat center center;
+	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/left-arrow.png') no-repeat center center;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	border-top: solid 0px #e1e1e1;
+	border-right: solid 0px #e1e1e1;
+	border-bottom: solid 0px #e1e1e1;
+	border-left: solid 0px #e1e1e1;
+	tooltip: Navigate previous;
 }
 
 .button.next-topic-button
 {
-	background: #ECECEC url("Images/navigate-next.png") no-repeat center center;
 	/* Old browsers */
-	background: url("Images/navigate-next.png") no-repeat center center, -moz-linear-gradient(top, #FFF 0%, #ECECEC 100%);
 	/* FF3.6+ */
-	background: url("Images/navigate-next.png") no-repeat center center, -webkit-gradient(linear, left top, left bottom, color-stop(0%,#FFF), color-stop(100%,#ECECEC));
 	/* Chrome,Safari4+ */
-	background: url("Images/navigate-next.png") no-repeat center center, -webkit-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Chrome10+,Safari5.1+ */
-	background: url("Images/navigate-next.png") no-repeat center center, -o-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Opera11.10+ */
-	background: url("Images/navigate-next.png") no-repeat center center, -ms-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* IE10+ */
-	background: url("Images/navigate-next.png") no-repeat center center, linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* W3C */
-	-pie-background: url("Skins/Default/Stylesheets/Images/navigate-next.png") no-repeat center center, linear-gradient(#FFF, #ECECEC);
 	/*PIE*/
+	background: #f7f7f8 url('Images/right-arrow.png') no-repeat center center;
+	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/right-arrow.png') no-repeat center center;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	border-top: solid 0px #e1e1e1;
+	border-right: solid 0px #e1e1e1;
+	border-bottom: solid 0px #e1e1e1;
+	border-left: solid 0px #e1e1e1;
+	tooltip: Navigate next;
 }
 
 .button.current-topic-index-button
 {
-	color: #6C6C6C;
-	text-shadow: 0 1px 0 #FFF;
-	width: auto;
 	padding: 0 12px;
+	background: #ececec;
+	background: -moz-linear-gradient(top, #ffffff 0%, #ececec 100%);
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,#ffffff), color-stop(100%,#ececec));
+	background: -webkit-linear-gradient(top, #ffffff 0%, #ececec 100%);
+	background: -o-linear-gradient(top, #ffffff 0%,#ececec 100%);
+	background: -ms-linear-gradient(top, #ffffff 0%,#ececec 100%);
+	background: linear-gradient(top, #ffffff 0%,#ececec 100%);
+	-pie-background: linear-gradient(#ffffff, #ececec);
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	text-shadow: 0px 1px 0px #ffffff;
+	-webkit-text-shadow: 0px 1px 0px #ffffff;
+	-moz-text-shadow: 0px 1px 0px #ffffff;
+	color: #6c6c6c;
 	font-size: 11px;
 	font-weight: bold;
+	padding-left: 12px;
+	padding-right: 12px;
+	padding-top: 0px;
+	padding-bottom: 0px;
+	border-top: solid 0px #cccccc;
+	border-right: solid 0px #e1e1e1;
+	border-bottom: solid 0px #e1e1e1;
+	border-left: solid 0px #e1e1e1;
+	text-shadow-visibility: visible;
+	width: auto;
+	format: '{n} of {total}';
 }
 
 .button.current-topic-index-button.disabled
@@ -449,82 +498,90 @@ a.MCToggler_Open.MCTogglerHotSpot
 
 .button.expand-all-button
 {
-	background: #ECECEC url("Images/expand.png") no-repeat center center;
 	/* Old browsers */
-	background: url("Images/expand.png") no-repeat center center, -moz-linear-gradient(top, #FFF 0%, #ECECEC 100%);
 	/* FF3.6+ */
-	background: url("Images/expand.png") no-repeat center center, -webkit-gradient(linear, left top, left bottom, color-stop(0%,#FFF), color-stop(100%,#ECECEC));
 	/* Chrome,Safari4+ */
-	background: url("Images/expand.png") no-repeat center center, -webkit-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Chrome10+,Safari5.1+ */
-	background: url("Images/expand.png") no-repeat center center, -o-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Opera11.10+ */
-	background: url("Images/expand.png") no-repeat center center, -ms-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* IE10+ */
-	background: url("Images/expand.png") no-repeat center center, linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* W3C */
-	-pie-background: url("Skins/Default/Stylesheets/Images/expand.png") no-repeat center center, linear-gradient(#FFF, #ECECEC);
 	/*PIE*/
+	background: #f7f7f8 url('Images/paragraph.png') no-repeat center center;
+	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/paragraph.png') no-repeat center center;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	border-top: solid 0px #e1e1e1;
+	border-right: solid 0px #e1e1e1;
+	border-bottom: solid 0px #e1e1e1;
+	border-left: solid 0px #e1e1e1;
+	tooltip: Expand all;
 }
 
 .button.collapse-all-button
 {
-	background: #ECECEC url("Images/collapse.png") no-repeat center center;
 	/* Old browsers */
-	background: url("Images/collapse.png") no-repeat center center, -moz-linear-gradient(top, #FFF 0%, #ECECEC 100%);
 	/* FF3.6+ */
-	background: url("Images/collapse.png") no-repeat center center, -webkit-gradient(linear, left top, left bottom, color-stop(0%,#FFF), color-stop(100%,#ECECEC));
 	/* Chrome,Safari4+ */
-	background: url("Images/collapse.png") no-repeat center center, -webkit-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Chrome10+,Safari5.1+ */
-	background: url("Images/collapse.png") no-repeat center center, -o-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Opera11.10+ */
-	background: url("Images/collapse.png") no-repeat center center, -ms-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* IE10+ */
-	background: url("Images/collapse.png") no-repeat center center, linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* W3C */
-	-pie-background: url("Skins/Default/Stylesheets/Images/collapse.png") no-repeat center center, linear-gradient(#FFF, #ECECEC);
 	/*PIE*/
+	background: #f7f7f7 url('Images/collapse.png') no-repeat center center;
+	-pie-background: #f7f7f7 url('Skins/Default/Stylesheets/Images/collapse.png') no-repeat center center;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	border-top: solid 0px #e1e1e1;
+	border-right: solid 0px #e1e1e1;
+	border-bottom: solid 0px #e1e1e1;
+	border-left: solid 0px #e1e1e1;
+	tooltip: Collapse all;
 }
 
 .button.print-button
 {
-	background: #ECECEC url("Images/printer.png") no-repeat center center;
 	/* Old browsers */
-	background: url("Images/printer.png") no-repeat center center, -moz-linear-gradient(top, #FFF 0%, #ECECEC 100%);
 	/* FF3.6+ */
-	background: url("Images/printer.png") no-repeat center center, -webkit-gradient(linear, left top, left bottom, color-stop(0%,#FFF), color-stop(100%,#ECECEC));
 	/* Chrome,Safari4+ */
-	background: url("Images/printer.png") no-repeat center center, -webkit-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Chrome10+,Safari5.1+ */
-	background: url("Images/printer.png") no-repeat center center, -o-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Opera11.10+ */
-	background: url("Images/printer.png") no-repeat center center, -ms-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* IE10+ */
-	background: url("Images/printer.png") no-repeat center center, linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* W3C */
-	-pie-background: url("Skins/Default/Stylesheets/Images/printer.png") no-repeat center center, linear-gradient(#FFF, #ECECEC);
 	/*PIE*/
+	background: #f7f7f8 url('Images/Printer.png') no-repeat center center;
+	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/Printer.png') no-repeat center center;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	border-top: solid 0px #e1e1e1;
+	border-right: solid 0px #e1e1e1;
+	border-bottom: solid 0px #e1e1e1;
+	border-left: solid 0px #e1e1e1;
+	tooltip: Print;
 }
 
 .button.remove-highlight-button
 {
-	background: #ECECEC url("Images/highlight.png") no-repeat center center;
 	/* Old browsers */
-	background: url("Images/highlight.png") no-repeat center center, -moz-linear-gradient(top, #FFF 0%, #ECECEC 100%);
 	/* FF3.6+ */
-	background: url("Images/highlight.png") no-repeat center center, -webkit-gradient(linear, left top, left bottom, color-stop(0%,#FFF), color-stop(100%,#ECECEC));
 	/* Chrome,Safari4+ */
-	background: url("Images/highlight.png") no-repeat center center, -webkit-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Chrome10+,Safari5.1+ */
-	background: url("Images/highlight.png") no-repeat center center, -o-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Opera11.10+ */
-	background: url("Images/highlight.png") no-repeat center center, -ms-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* IE10+ */
-	background: url("Images/highlight.png") no-repeat center center, linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* W3C */
-	-pie-background: url("Skins/Default/Stylesheets/Images/highlight.png") no-repeat center center, linear-gradient(#FFF, #ECECEC);
 	/*PIE*/
+	background: #f7f7f8 url('Images/highlightClearlight.png') no-repeat center center;
+	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/highlightClearlight.png') no-repeat center center;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	border-top: solid 0px #e1e1e1;
+	border-right: solid 0px #e1e1e1;
+	border-bottom: solid 0px #e1e1e1;
+	border-left: solid 0px;
+	tooltip: Remove Highlights;
 }
 
 .loading
@@ -551,58 +608,78 @@ a.MCToggler_Open.MCTogglerHotSpot
 
 .button.topic-ratings-button
 {
-	background: url("Images/star-full.png") no-repeat center center;
-	-webkit-box-shadow: none;
-	-moz-box-shadow: none;
-	box-shadow: none;
+	background: transparent url('Images/blue-star.png') no-repeat center center;
+	-pie-background: transparent url('Skins/Default/Stylesheets/Images/blue-star.png') no-repeat center center;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	border-top: none;
+	border-right: none;
+	border-bottom: none;
+	border-left: none;
+	background-size: 16px 16px;
+	width: 16px;
+	tooltip: Click a star to rate this topic;
 }
 
 .button.topic-ratings-empty-button
 {
-	background: url("Images/star-empty.png") no-repeat center center;
-	-webkit-box-shadow: none;
-	-moz-box-shadow: none;
-	box-shadow: none;
+	background: transparent url('Images/grey-star.png') no-repeat center center;
+	-pie-background: transparent url('Skins/Default/Stylesheets/Images/grey-star.png') no-repeat center center;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	border-top: none;
+	border-right: none;
+	border-bottom: none;
+	border-left: none;
+	background-size: 16px 16px;
+	width: 16px;
+	tooltip: Click a star to rate this topic;
 }
 
 .button.login-button
 {
-	background: #ECECEC url("Images/login.png") no-repeat center center;
 	/* Old browsers */
-	background: url("Images/login.png") no-repeat center center, -moz-linear-gradient(top, #FFF 0%, #ECECEC 100%);
 	/* FF3.6+ */
-	background: url("Images/login.png") no-repeat center center, -webkit-gradient(linear, left top, left bottom, color-stop(0%,#FFF), color-stop(100%,#ECECEC));
 	/* Chrome,Safari4+ */
-	background: url("Images/login.png") no-repeat center center, -webkit-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Chrome10+,Safari5.1+ */
-	background: url("Images/login.png") no-repeat center center, -o-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Opera11.10+ */
-	background: url("Images/login.png") no-repeat center center, -ms-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* IE10+ */
-	background: url("Images/login.png") no-repeat center center, linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* W3C */
-	-pie-background: url("Skins/Default/Stylesheets/Images/login.png") no-repeat center center, linear-gradient(#FFF, #ECECEC);
 	/*PIE*/
+	background: #f7f7f8 url('Images/key.png') no-repeat center center;
+	-pie-background: #f7f7f8 url('Skins/Default/Stylesheets/Images/key.png') no-repeat center center;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	border-top: solid 0px #e1e1e1;
+	border-right: solid 0px #e1e1e1;
+	border-bottom: solid 0px #e1e1e1;
+	border-left: solid 0px #e1e1e1;
+	tooltip: Login;
 }
 
 .button.edit-user-profile-button
 {
-	background: #ECECEC url("Images/edit-profile.png") no-repeat center center;
 	/* Old browsers */
-	background: url("Images/edit-profile.png") no-repeat center center, -moz-linear-gradient(top, #FFF 0%, #ECECEC 100%);
 	/* FF3.6+ */
-	background: url("Images/edit-profile.png") no-repeat center center, -webkit-gradient(linear, left top, left bottom, color-stop(0%,#FFF), color-stop(100%,#ECECEC));
 	/* Chrome,Safari4+ */
-	background: url("Images/edit-profile.png") no-repeat center center, -webkit-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Chrome10+,Safari5.1+ */
-	background: url("Images/edit-profile.png") no-repeat center center, -o-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* Opera11.10+ */
-	background: url("Images/edit-profile.png") no-repeat center center, -ms-linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* IE10+ */
-	background: url("Images/edit-profile.png") no-repeat center center, linear-gradient(top, #FFF 0%,#ECECEC 100%);
 	/* W3C */
-	-pie-background: url("Skins/Default/Stylesheets/Images/edit-profile.png") no-repeat center center, linear-gradient(#FFF, #ECECEC);
 	/*PIE*/
+	background: #f7f7f7 url('Images/editProfile2.png') no-repeat center center;
+	-pie-background: #f7f7f7 url('Skins/Default/Stylesheets/Images/editProfile2.png') no-repeat center center;
+	box-shadow: 0px 0px 0px #ffffff;
+	-webkit-box-shadow: 0px 0px 0px #ffffff;
+	-moz-box-shadow: 0px 0px 0px #ffffff;
+	border-top: solid 0px #e1e1e1;
+	border-right: solid 0px #e1e1e1;
+	border-bottom: solid 0px #e1e1e1;
+	border-left: solid 0px #e1e1e1;
+	tooltip: Edit user profile;
 }
 
 /**/
@@ -637,10 +714,11 @@ a.MCToggler_Open.MCTogglerHotSpot
 
 .feedback-comments-wrapper .comments-header
 {
-	color: #749AB6;
+	margin: 17px 0;
+	color: #749ab6;
 	font-size: 2em;
 	font-weight: bold;
-	margin: 17px 0;
+	label: Comments;
 }
 
 .comments
@@ -650,9 +728,13 @@ a.MCToggler_Open.MCTogglerHotSpot
 
 .comments .comment
 {
-	border-bottom: 2px solid #ddd;
 	padding: 10px;
 	max-width: 400px;
+	padding-left: 10px;
+	padding-right: 10px;
+	padding-top: 10px;
+	padding-bottom: 10px;
+	border-bottom: solid 2px #dddddd;
 }
 
 .comments .comment:last-child
@@ -667,12 +749,12 @@ a.MCToggler_Open.MCTogglerHotSpot
 
 .comments .username
 {
-	color: #749AB6;
+	margin-right: 10px;
+	display: none;
+	color: #749ab6;
 	font-family: Georgia;
 	font-weight: bold;
 	font-style: italic;
-	margin-right: 10px;
-	display: none;
 }
 
 html.feedback-anonymous-enabled .comments .username
@@ -682,16 +764,16 @@ html.feedback-anonymous-enabled .comments .username
 
 .comments .timestamp
 {
-	color: #888;
+	font-weight: normal;
+	color: #888888;
 	font-family: Georgia;
 	font-size: 11px;
-	font-weight: normal;
 	font-style: italic;
 }
 
 .comments .subject
 {
-	color: #888;
+	color: #888888;
 	font-weight: bold;
 }
 
@@ -803,62 +885,84 @@ html.feedback-anonymous-enabled .comment-form-wrapper .username-field
 
 span.SearchHighlight
 {
-	
+	background-repeat: no-repeat;
 }
 
 span.SearchHighlight1
 {
-	
+	background-color: #ffff66;
+	color: #000000;
 }
 
 span.SearchHighlight2
 {
-	
+	background-color: #a0ffff;
+	color: #000000;
 }
 
 span.SearchHighlight3
 {
-	
+	background-color: #99ff99;
+	color: #000000;
 }
 
 span.SearchHighlight4
 {
-	
+	background-color: #ff9999;
+	color: #000000;
 }
 
 span.SearchHighlight5
 {
-	
+	background-color: #ff66ff;
+	color: #000000;
 }
 
 span.SearchHighlight6
 {
-	
+	background-color: #880000;
+	color: #ffffff;
 }
 
 span.SearchHighlight7
 {
-	
+	background-color: #00aa00;
+	color: #ffffff;
 }
 
 span.SearchHighlight8
 {
-	
+	background-color: #886800;
+	color: #ffffff;
 }
 
 span.SearchHighlight9
 {
-	
+	background-color: #004699;
+	color: #ffffff;
 }
 
 span.SearchHighlight10
 {
-	
+	background-color: #990099;
+	color: #ffffff;
 }
 
 .highlightGlossary,
 .highlightIndex
 {
+	font-weight: bold;
+}
+
+.highlightGlossary
+{
+	background-repeat: no-repeat;
+	font-weight: bold;
+}
+
+.highlightIndex
+{
+	background-repeat: no-repeat;
 	font-weight: bold;
 }
 
