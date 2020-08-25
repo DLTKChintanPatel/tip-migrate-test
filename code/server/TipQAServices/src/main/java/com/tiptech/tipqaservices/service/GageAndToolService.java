@@ -1,4 +1,4 @@
-// LINT_TAG 988B5A70131326A682A6886F8DBF54441FE5C1F6B7A80C0295939CC18D68F99B
+// LINT_TAG 908919B0AF1C437757AF148E3833E4F899A173012F8110B32EB0C67B1BD5878D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1384,7 +1384,8 @@ public class GageAndToolService {
             }
         }
         
-        if (warningAccepted.contains("supplierAndSiteCode") == false && fails.isEmpty() && !isNullorEmpty(commonData.getSupplier())) {
+        if (warningAccepted.contains("supplierAndSiteCode") == false && fails.isEmpty() && !isNullorEmpty(commonData.getSupplier())
+                && userInfo.isActivateSupplierBySiteCode()) {
             validation = ValidationType.fromString("V");
             resultPair = validationService.validateSupplierSite(commonData.getSiteCode(), businessUnit, validation, commonData.getSupplier());
             if (addThisFailure(resultPair, validation, false)) {
@@ -1392,7 +1393,8 @@ public class GageAndToolService {
             }
         }
         
-        if (warningAccepted.contains("supplierAndPoNum") == false && fails.isEmpty() && !isNullorEmpty(commonData.getSupplier())) {
+        if (warningAccepted.contains("supplierAndPoNum") == false && fails.isEmpty() && !isNullorEmpty(commonData.getSupplier())
+                && ("V".equals(gtType.getPoValidate()) || "L".equals(gtType.getPoValidate()))) {
             // TODO validate without Sup
             validation = ValidationType.fromString(gtType.getPoValidate());
             resultPair = validationService.validatePoNumberSupplierCombination(commonData.getPoNumber(), commonData.getPoLineNumber(), commonData.getSupplier(), businessUnit, validation);
