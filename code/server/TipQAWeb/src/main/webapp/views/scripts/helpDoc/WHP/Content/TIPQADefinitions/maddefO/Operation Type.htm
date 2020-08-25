@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:MadCap="http://www.madcapsoftware.com/Schemas/MadCap.xsd" lang="en-us" xml:lang="en-us" data-mc-search-type="Stem" data-mc-help-system-file-name="Default.xml" data-mc-path-to-help-system="../../../" data-mc-target-type="WebHelp2" data-mc-runtime-file-type="Topic" data-mc-preload-images="false" data-mc-in-preview-mode="false" data-mc-toc-path="">
+    <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta charset="utf-8" />
+        <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+        <link href="../../../Skins/Default/Stylesheets/Slideshow.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/TextEffects.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Topic.css" rel="stylesheet" type="text/css" data-mc-generated="True" />
+        <link href="../../../Skins/Default/Stylesheets/Components/Styles.css" rel="stylesheet" type="text/css" data-mc-generated="True" /><title>Operation Type</title>
+        <link href="../../Resources/Stylesheets/styles.css" rel="stylesheet" type="text/css" />
+        <script src="../../../Resources/Scripts/custom.modernizr.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/jquery.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/require.config.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/foundation.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/plugins.min.js" type="text/javascript">
+        </script>
+        <script src="../../../Resources/Scripts/MadCapAll.js" type="text/javascript">
+        </script>
+    </head>
+    <body>
+        <h1><a name="kanchor3784"></a>Operation Type</h1>
+        <p style="font-family: 'Times New Roman';color: #000000;font-weight: bold;">From Host</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">A (T)rue/(F)alse parameter (Default = (F)alse).</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">This parameter denotes if the Operation is “From Host” or created locally within TIPQA.</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">a. If <b>unchecked</b> (F)alse: Locally created in TIPQA.</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">b. If <b>checked</b> (T)rue: Operation sent from host and Operation control flags to denote Insp, Mfg, and OSP are read-only (set from host).</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">&#160;</p>
+        <p style="font-family: 'Times New Roman';color: #000000;font-weight: bold;">Manufacturing</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">(T)rue/(F)alse parameter [Default = If Launch External Type = ‘N’ then (T)rue else (F)alse]. If “From Host” = (T)rue then field is read-only else editable.</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">a. If <b>unchecked</b> (F)alse: The operation is not considered to be a manufacturing (SFC in Costpoint) operation.</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">b. If <b>checked</b> (T)rue: Operation will be considered a Manufacturing operation. This value will be used in SFE transactions to assist with manufacturing outbound records.</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">&#160;</p>
+        <p style="font-family: 'Times New Roman';color: #000000;font-weight: bold;">Inspection</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">Add a (T)rue/(F)alse parameter [Default = If Launch External Type = ‘I’ or ‘S’ then (T)rue else (F)alse]. If “From Host” = (T)rue then field is read-only else editable.</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">a. If <b>unchecked</b> (F)alse: The operation is not considered to be an Inspection (QC in Costpoint) operation.</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">b. If <b>checked</b> (T)rue: Operation will be considered an Inspection operation. This value will be used in SFE transactions to assist with Inspection outbound records.</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">&#160;</p>
+        <p style="font-family: 'Times New Roman';color: #000000;font-weight: bold;">OSP - Outside Processing</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">(T)rue/(F)alse parameter (Default = (F)alse). If “<b>From Host</b>” = (T)rue then field is read-only else editable.</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">a. If <b>unchecked</b> (F)alse: This operation is not considered to be an OSP operation</p>
+        <p style="font-family: 'Times New Roman';color: #000000;">b. If <b>checked</b> (T)rue: This operation will be tagged as an OSP (Sub-Contract in Costpoint) operation. This parameter will not drive any outbound records/transactions at this time.</p>
+    </body>
+</html>
