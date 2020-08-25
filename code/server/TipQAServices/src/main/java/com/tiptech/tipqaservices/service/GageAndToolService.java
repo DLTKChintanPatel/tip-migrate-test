@@ -1,4 +1,4 @@
-// LINT_TAG F3EEE5D44D1DA46D8C669D911BAC5B8A407F373E3041E5444D762F32BA0A713C
+// LINT_TAG 2E5F5BBF399DE340EF573D943DC52F52F59D4BF0E06707A8C1844FB292965893
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1488,6 +1488,17 @@ public class GageAndToolService {
         return fails;
     }
 
+    private Map<String, GtMaster> validateAdvisoryCheckIn(GtType gtType, GtMaster gtMaster) {
+        Map<String, GtMaster> advisory = new HashMap();
+        if (("T").equals(gtType.getCalDueOnCkIn()) && gtMaster.getCalDueDate().before(dateUtils.getCurrentDBDate())) {
+            advisory.put("calDueDate", gtMaster);
+        }
+        if (("T").equals(gtType.getPmDueBfCkOut()) && gtMaster.getDueDate().before(dateUtils.getCurrentDBDate())) {
+            advisory.put("pmDueDate", gtMaster);
+        }
+        return advisory;
+    }
+
     private GtMaster updateTransactionInCommonData(GtMaster gtMaster, Date currentDbDate) throws SQLException {
         if (currentDbDate == null) {
             currentDbDate = dateUtils.getCurrentDBDate();
@@ -1507,6 +1518,7 @@ public class GageAndToolService {
         SaveGtTransactionInFromSupplierResponseDTO response = new SaveGtTransactionInFromSupplierResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Map<String, Map<String, String>> failsList = new HashMap();
+        Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<GtTransactionInFromSupplierDTO> transactionList = request.getTransactionList();
         GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
@@ -1552,9 +1564,14 @@ public class GageAndToolService {
                 }
 
                 gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtVendUse, gtMaster);
+                Map<String, GtMaster> advisory = validateAdvisoryCheckIn(gtType, gtMaster);
+                if(!advisory.isEmpty()){
+                    advisoryList.put(transaction.getToolNum(), advisory);
+                }
             }
         }
         response.setFailsList(failsList);
+        response.setAdvisoryList(advisoryList);
         return response;
     }
     
@@ -1562,6 +1579,7 @@ public class GageAndToolService {
         SaveGtTransactionInFromCustomerResponseDTO response = new SaveGtTransactionInFromCustomerResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Map<String, Map<String, String>> failsList = new HashMap();
+        Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<GtTransactionInFromCustomerDTO> transactionList = request.getTransactionList();
         GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
@@ -1614,9 +1632,14 @@ public class GageAndToolService {
                 gtCustTrans.setContractDate(transaction.getContractPostDate());
                 gtCustTrans.setProgramCode(transaction.getProgramCode());
                 gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtCustTrans, gtMaster);
+                Map<String, GtMaster> advisory = validateAdvisoryCheckIn(gtType, gtMaster);
+                if(!advisory.isEmpty()){
+                    advisoryList.put(transaction.getToolNum(), advisory);
+                }
             }
         }
         response.setFailsList(failsList);
+        response.setAdvisoryList(advisoryList);
         return response;
     }
     
@@ -1624,6 +1647,7 @@ public class GageAndToolService {
         GtTransactionInByEmployeeResponseDTO response = new GtTransactionInByEmployeeResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Map<String, Map<String, String> > failsList = new HashMap();
+        Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<GtTransactionInByEmployeeRequestDTO> transactionList = request.getTransactionList();
         GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
@@ -1679,10 +1703,15 @@ public class GageAndToolService {
                 gtMaster.setPriority(transaction.getPriority());
                 this.clearEscalationInfoOnCheckIn(gtMaster);
                 gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtToolUse, gtMaster);
+                Map<String, GtMaster> advisory = validateAdvisoryCheckIn(gtType, gtMaster);
+                if(!advisory.isEmpty()){
+                    advisoryList.put(transaction.getToolNum(), advisory);
+                }
             }
             
         }
         response.setFailsList(failsList);
+        response.setAdvisoryList(advisoryList);
         return response;
         
     }
@@ -2203,7 +2232,9 @@ public class GageAndToolService {
         SaveGtTransactionInTransferInResponseDTO response = new SaveGtTransactionInTransferInResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Map<String, Map<String, String> > failsList = new HashMap();
+        Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentDBDate();
+        GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         List<GtTransactionInTransferInDTO> transactionList = request.getTransactionList();
 //        GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         for(GtTransactionInTransferInDTO transaction : transactionList){
@@ -2250,9 +2281,14 @@ public class GageAndToolService {
                 gtTransUse.setGtStatusCode("TI");
                 
                 gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtTransUse, gtMaster);
+                Map<String, GtMaster> advisory = validateAdvisoryCheckIn(gtType, gtMaster);
+                if(!advisory.isEmpty()){
+                    advisoryList.put(transaction.getToolNum(), advisory);
+                }
             }
         }
         response.setFailsList(failsList);
+        response.setAdvisoryList(advisoryList);
         return response;
     }
     
