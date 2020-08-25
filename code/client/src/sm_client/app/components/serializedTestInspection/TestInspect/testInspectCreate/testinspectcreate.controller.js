@@ -1,4 +1,4 @@
-// LINT_TAG FB826130ABE4E0E15E518903BDE7079447EBBE8A3D9DC9A5765B8141438480C
+// LINT_TAG 1F2DB11187D902FC35FA158342A17535F5484E23B42DFF57364C2A5AD38A0705
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -81,6 +81,9 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.defectQty = 0;
         this.toggleSerialWorkOrder(true);
         this.validations = this.testInspectService.getValidationOjbect();
+        this.dataObject.defectCodeList = [ { "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' } ];
+        this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' });
+        this.dataObject.defectCodeDesc = 'No Defect';
     }
 
     initMiscObjects() {
@@ -183,7 +186,7 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.workOrder = data.workOrder;
         this.dataObject.workOrderpartRevision = data.partRevision;
         this.lastWorkOrder = this.dataObject.workOrder;
-        this.openWorkOrderOperationStepFindForm();
+        // this.openWorkOrderOperationStepFindForm();
     }
 
     toggleSerialWorkOrder(value) {
@@ -2049,7 +2052,7 @@ class TetsInspectionCreateController extends TestInspectController {
             angular.element('#validationWarningMess').modal('show');
         } else {
             this.dataObject.workOrderpartRevision = workOrderRecord.partRevision;
-            this.openWorkOrderOperationStepFindForm();
+            // this.openWorkOrderOperationStepFindForm();
         }
     }
 

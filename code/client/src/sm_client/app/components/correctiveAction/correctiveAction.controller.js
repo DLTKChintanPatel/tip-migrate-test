@@ -1,4 +1,4 @@
-// LINT_TAG 849F038B4E20A1DECBD552D889D5139D507B00EAA012D5E1E36B3AB411717AC9
+// LINT_TAG BD7C731D82D2DBEB83ECB652971ACE106F7B7E9C119C4AE14A5E1943AEF9D744
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -822,6 +822,9 @@ class CorrectiveActionController extends ComponentController {
             if ( this.domain.isCAFromAM ) {
                 canSave = true;
             }
+        }
+        if (this.domain.getCaRecord() && this.domain.getCaRecord().caStatus.match(/^(NEW|NA)$/) && this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowFullAccessDiscrep == "F" && this.userData.menuAccessMap.CAtsDiscrepancy336.accessType == "V" && this.isEditingRecord()) {
+            canSave = true;
         }
         return canSave;
     }

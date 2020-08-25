@@ -1,4 +1,4 @@
-// LINT_TAG F7ABAB1282BF6E485EF9F6D42DF2F0136DB979296023D2536F0AD6BE9B87F9F9
+// LINT_TAG D06B02FAF6BCC1D6A6376EB659A17CE4C47A1C12E57C4A429110920EF3EEB287
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -247,8 +247,6 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
             }
         };
         gridConfig.onRowRemoved = (e) => {
-            self.jobRecordEdited = true;
-            self.saveJobDataDisable = true;
             self.selectedRelationKey = null;
             self.deleteRelation(e.data);
         };
@@ -446,7 +444,6 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                     this.saveData(this.domain.currentRecord);
                     this.selectedRelationKey = null;
                     this.newRelation = false;
-                    this.saveCancelJob();
                 }
             });
         }

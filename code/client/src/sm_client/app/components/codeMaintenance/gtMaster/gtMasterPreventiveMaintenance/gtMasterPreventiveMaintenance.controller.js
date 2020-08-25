@@ -1,4 +1,4 @@
-// LINT_TAG E9A2E34F9ACD01DC2B50A4184897757B5290EA70E2859C57123553F3200F06CA
+// LINT_TAG 75A2777AB8211E1ED0631CC2138D04127EABF792C81E02171DF9B314F14DEBA3
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -876,7 +876,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
     }
 
     showMaintenanceDetails(controller) {
-        openMaintenanceDetails(controller, controller.currentSelectedRecord);
+        openMaintenanceDetails(controller, controller.currentSelectedRecord, true);
     }
 
     openProcedureCodeFindForm() {
