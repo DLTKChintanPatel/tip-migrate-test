@@ -112,15 +112,15 @@ body
 	position: absolute;
 	top: 50%;
 	margin-left: 20px;
-	background:  url('Images/logo.png') no-repeat center center;
-	-pie-background:  url('Skins/Default/Stylesheets/Images/logo.png') no-repeat center center;
+	background:  url('Images/TipTechLogo.png') no-repeat center center;
+	-pie-background:  url('Skins/Default/Stylesheets/Images/TipTechLogo.png') no-repeat center center;
 	background-repeat: no-repeat;
 	background-position: center center;
 	display: block;
 	alt-text: Logo;
-	width: 126px;
-	height: 59px;
-	margin-top: -29px;
+	width: 149px;
+	height: 43px;
+	margin-top: -21px;
 }
 
 #header .logo > img
@@ -1668,8 +1668,8 @@ a.activityText
 
 #header .logo > img
 {
-	width: 126px;
-	height: 59px;
+	width: 149px;
+	height: 43px;
 }
 
 .tab-icon #TocTab.tabs-nav-active .tabs-nav-icon
