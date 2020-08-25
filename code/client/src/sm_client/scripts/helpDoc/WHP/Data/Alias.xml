@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<CatapultAliasFile DefaultSkinName="NewSkinManual1">
+<CatapultAliasFile>
     <Map Name="TIPQA_HOME_SCREEN" Link="A_Introduction Topics/TIPQA Home Screen.htm"  ResolvedId="-2147483648" />
     <Map Name="TIPQAHELPNOTICES" Link="A_Introduction Topics/TIPQAHelpNotices.htm"  ResolvedId="-2147483648" />
     <Map Name="TIPQAOVERVIEW" Link="A_Introduction Topics/TIPQAOverview.htm"  ResolvedId="-2147483648" />
