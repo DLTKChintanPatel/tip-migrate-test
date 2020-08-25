@@ -1,4 +1,4 @@
-// LINT_TAG A3E726ED9A05C92FB7A5414F4B707D65E387943E3EB915853717AB8C90B8C8A0
+// LINT_TAG 82BA247F854AE91D8CE636CA7AB19F23D588BF9E6D8BF521CC5E4236B353790E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -7078,13 +7078,13 @@ public class NonconformanceService {
                                     List<String> businessUnits = new ArrayList<>();
                                     businessUnits.add(riRecord.getBusinessUnit());
                                     trans.setTraceCode(receivingInspectionService.generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
-                                    latestLongTraceCode = (latestLongTraceCode + 1) % 1000;
+                                    latestLongTraceCode = (latestLongTraceCode + 1) % (10 * 10 * 10); // wrap around three decimal digits
                                 } else {
                                     Long latestShortTraceCode = receivingInspectionService.parseShortTraceCode(riSetup.getLastShortValueUsed());
                                     if(isNull(latestShortTraceCode)) {
                                         latestShortTraceCode = 0L;
                                     }
-                                    latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
+                                    latestShortTraceCode = (latestShortTraceCode + 1) % (26 * 26 * 26 * 26 * 26); // wrap around five base-26 (A-Z) digits
                                     trans.setTraceCode(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
                                     riSetup.setLastShortValueUsed(receivingInspectionService.generateShortTraceCode(latestShortTraceCode));
                                     riSetupDAO.saveOrUpdate(riSetup);

@@ -1,4 +1,4 @@
-// LINT_TAG 6970BF52AD38923762030C9F4BC8C56DE7C15493690B1B5BB72B4EC46A80E239
+// LINT_TAG 7E4D20F02843FE3D9C7CBD3629C18E6B5E5778F0BEE5BB136A597A57C5D9F4F7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4484,7 +4484,7 @@ public class ReceivingInspectionService {
                     for(RiTransact rt : req.getTransactList()) {
                         if(isNullorEmpty(rt.getTraceCode()) && rt.getRiTransactSn() == 0) {
                             rt.setTraceCode(generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
-                            latestLongTraceCode = (latestLongTraceCode + 1) % 1000;
+                            latestLongTraceCode = (latestLongTraceCode + 1) % (10 * 10 * 10); // wrap around three decimal digits
                         }
                     }
                 } else {
@@ -4494,7 +4494,7 @@ public class ReceivingInspectionService {
                     }
                     for(RiTransact rt : req.getTransactList()) {
                         if(isNullorEmpty(rt.getTraceCode()) && rt.getRiTransactSn() == 0) {
-                            latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
+                            latestShortTraceCode = (latestShortTraceCode + 1) % (26 * 26 * 26 * 26 * 26); // wrap around five base-26 (A-Z) digits
                             rt.setTraceCode(generateShortTraceCode(latestShortTraceCode));
                         }
                     }
@@ -5465,14 +5465,14 @@ public class ReceivingInspectionService {
                     long latestLongTraceCode = getLatestLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), oldList);
                     if(isNullorEmpty(newTransact.getTraceCode()) && newTransact.getRiTransactSn() == 0) {
                         newTransact.setTraceCode(generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
-                        latestLongTraceCode = (latestLongTraceCode + 1) % 1000;
+                        latestLongTraceCode = (latestLongTraceCode + 1) % (10 * 10 * 10); // wrap around three decimal digits
                     }
                 } else {
                     Long latestShortTraceCode = parseShortTraceCode(riSetup.getLastShortValueUsed());
                     if(isNull(latestShortTraceCode)) {
                         latestShortTraceCode = 0L;
                     }
-                    latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
+                    latestShortTraceCode = (latestShortTraceCode + 1) % (26 * 26 * 26 * 26 * 26); // wrap around five base-26 (A-Z) digits
                     newTransact.setTraceCode(generateShortTraceCode(latestShortTraceCode));
                     riSetup.setLastShortValueUsed(generateShortTraceCode(latestShortTraceCode));
                     session.saveOrUpdate(riSetup);
