@@ -1,4 +1,4 @@
-// LINT_TAG 35D8A6F04645DC9EF927747165699E34649F7E86484B0FD211290891C29DA24F
+// LINT_TAG F3EEE5D44D1DA46D8C669D911BAC5B8A407F373E3041E5444D762F32BA0A713C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2891,7 +2891,8 @@ public class GageAndToolService {
             
             gtCalRecordDAO.updateGtCalRecord(gtCalRecordFromReq);
             
-            if(request.isIsCompleting()){
+            if (request.isIsCompleting()) {
+                this.updatePreventiveMaintenanceRecords(request.getGtsn(), request.getBusinessUnit(), gtType);
                 this.updateToolsAndInsertIntoGtMasterUsage(request.getGtsn(), request.getBusinessUnit(), request.getRecordType(), gtType.getCalculateToolUsage(), today);
             }
             
@@ -2914,6 +2915,24 @@ public class GageAndToolService {
         }
         
         return response;  
+    }
+
+    private void updatePreventiveMaintenanceRecords(long gtsn, String businessUnit, GtType gtType) {
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<GtResultToolUsage> toolUsageList = gtResultToolUsageDAO.getGtResultToolUsageList(gtsn, buList);
+        List<String> toolList = new ArrayList<>();
+        toolUsageList.forEach(toolUsage -> {
+            toolList.add(toolUsage.getToolNum());
+        });
+
+        List<GtPreventMaintenance> pmList = gtPreventMaintenanceDAO.getGtPreventMaintenanceByToolList(businessUnit, toolList);
+        for (GtPreventMaintenance record : pmList) {
+            if ("Uses".equals(record.getPmType()) && ("I".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage()))) {
+                record.setPmCalUses(record.getPmCalUses() != null ? record.getPmCalUses() + 1 : 1);
+                record.setPmTotalNumUses(record.getPmTotalNumUses() != null ? record.getPmTotalNumUses() + 1 : 1);
+            }
+            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(record, false);
+        }
     }
     
     private void fillDataGtCalRecFromReq(GtCalRecord gtCalRecordFromReq, GtUpdateCaliResultsRequestObj request){
@@ -3119,6 +3138,9 @@ public class GageAndToolService {
             gtMasterUsage.setGtUsageSn(0);
             gtMasterUsage.setModule("GT");
             gtMasterUsage.setModuleSn(gtsn);
+            if ("I".equals(calculateToolUsage) || "B".equals(calculateToolUsage)) {
+                gtMasterUsage.setDateUsed(today);
+            }
             gtMasterDAO.saveOrUpdateGtMasterUsage(gtMasterUsage);
         }
         
