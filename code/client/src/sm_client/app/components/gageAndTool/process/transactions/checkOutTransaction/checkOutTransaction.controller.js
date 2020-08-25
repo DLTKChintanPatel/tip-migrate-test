@@ -1,4 +1,4 @@
-// LINT_TAG A92993EBA8E24B96CD1DA5B4FFD321C520F7144A4377F28CB5252C04933D3608
+// LINT_TAG 7818508FF95404D785269C698066641F56F5B1C641FB1389B84E67220D11DBB0
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -700,7 +700,7 @@ class CheckOutTransactionController extends ComponentController {
     //     }
     // }
 
-    checkOutTransactionData(warningAccepted = [], contDespiteFails = false) {
+    checkOutTransactionData(warningAccepted = [], contDespiteFails = false, assetValidationAccepted = false) {
         // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
         // let commentsText = $('#checkInTransactionMemo2').html();
         // this.domain.selectedRows = this.domain.selectedRows.map(item => {
@@ -711,17 +711,18 @@ class CheckOutTransactionController extends ComponentController {
         if (this.isScreenDataValid()) {
             // this.updateCommentsWithHtml();
             let params = {
-                "transactionToolList": this.domain.selectedRows.map(row => row.toolNum),
-                "gtType":              this.userData.gtData.gtype,
-                "stockRoom":           this.userData.gtData.stockRoom,
-                "employee":            this.domain.header.loginId,
-                "warningAccepted":     warningAccepted,
-                "businessUnit":        this.userData.businessUnit,
-                "employeeScreenInfo":  this.domain.screenName == "OutByEmployee" ? this.domain.outByEmployeeInfo : null,
-                "supplierScreenInfo":  this.domain.screenName == "OutToSupplier" ? this.domain.outToSupplierInfo : null,
-                "customerScreenInfo":  this.domain.screenName == "OutToCustomer" ? this.domain.outToCustomerInfo : null,
-                "transferScreenInfo":  this.domain.screenName == "OutToTransfer" ? this.domain.outToTransferInfo : null,
-                "continueCheckOut":    contDespiteFails
+                "transactionToolList":     this.domain.selectedRows.map(row => row.toolNum),
+                "gtType":                  this.userData.gtData.gtype,
+                "stockRoom":               this.userData.gtData.stockRoom,
+                "employee":                this.domain.header.loginId,
+                "warningAccepted":         warningAccepted,
+                "businessUnit":            this.userData.businessUnit,
+                "employeeScreenInfo":      this.domain.screenName == "OutByEmployee" ? this.domain.outByEmployeeInfo : null,
+                "supplierScreenInfo":      this.domain.screenName == "OutToSupplier" ? this.domain.outToSupplierInfo : null,
+                "customerScreenInfo":      this.domain.screenName == "OutToCustomer" ? this.domain.outToCustomerInfo : null,
+                "transferScreenInfo":      this.domain.screenName == "OutToTransfer" ? this.domain.outToTransferInfo : null,
+                "continueCheckOut":        contDespiteFails,
+                "assetValidationAccepted": assetValidationAccepted
             };
 
             let response = this.checkOutTransactionDataResponse(params);

@@ -1,4 +1,4 @@
-// LINT_TAG 625298B00F3A6053ACE25C3DCB5B3E55122F8342341F84FE643021121700D98B
+// LINT_TAG D296FE79994CA7F837DE29B9629357E4BB1A458CE452ABFCFB3562D8236CC19E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -197,8 +197,24 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
                 self.getPartNumber(e.newData.partNumber).then(data => {
                     if (data) {
                         e.key.partDesc = data.partDesc;
+                        e.key.designAuthority = data.designAuthority;
+                        e.key.partGroup = data.partGroup;
+                        e.key.commRefNum = data.commRefNum;
+                        e.key.partCriticalityCode = data.partCriticalityCode;
+                        e.key.partBuyer = data.partBuyer;
+                        e.key.partPlanner = data.partPlanner;
+                        e.key.whoModified = this.userData.loginId;
+                        e.key.dateModified = this.dateToFrmtDate(this.todayDate);
                     } else {
                         e.key.partDesc = null;
+                        e.key.designAuthority = null;
+                        e.key.partGroup = null;
+                        e.key.commRefNum = null;
+                        e.key.partCriticalityCode = null;
+                        e.key.partBuyer = null;
+                        e.key.partPlanner = null;
+                        e.key.whoModified = this.userData.loginId;
+                        e.key.dateModified = this.dateToFrmtDate(this.todayDate);
                     }
                     d.resolve();
                 });

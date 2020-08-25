@@ -1,4 +1,4 @@
-// LINT_TAG DAF46B791872E5CF13B8BFE123CDC3F45C873C9A2E774D6B2D692E74B7FD68A6
+// LINT_TAG 56F895D0C10F39D85413AA223048B8B531A32E1237520D525B3108D7E4AC02E6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -64,9 +64,10 @@ class MaintenanceDetailsController {
                 angular.element("#warningMess").modal('show');
             }
             let params = {
-                "gtIntervalResult":       childScope.selectedRecord,
-                "currentInterval":        this.curInterval,
-                "gtPreventMaintenancePk": childScope.selectedRecord.gtPreventMaintenancePk
+                "gtIntervalResult":          childScope.selectedRecord,
+                "currentInterval":           this.curInterval,
+                "gtPreventMaintenancePk":    childScope.selectedRecord.gtPreventMaintenancePk,
+                "fromPreventiveMaintenance": childScope.fromPreventiveMaintenance ? true : false
             };
             this.dataService.saveOrUpdateGtIntervalResult(params).then(data =>{
                 $log.info("saveOrUpdateGtIntervalResult results: ", data);
@@ -283,12 +284,13 @@ class MaintenanceDetailsController {
     }
 }
 
-export function openMaintenanceDetails(pScope, selectedRecord) {
+export function openMaintenanceDetails(pScope, selectedRecord, fromPreventiveMaintenance) {
     angular.element('#maintenanceDetails').modal('show');
     parentScope = pScope;
     childScope.selectedRecordList = [];
     childScope.selectedRecord = selectedRecord ? selectedRecord : {};
     childScope.selectedRecordList.push(selectedRecord ? selectedRecord : {});
+    childScope.fromPreventiveMaintenance = fromPreventiveMaintenance;
     childScope.initialize();
 }
 

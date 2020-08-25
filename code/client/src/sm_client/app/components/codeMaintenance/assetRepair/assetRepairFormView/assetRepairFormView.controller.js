@@ -1,4 +1,4 @@
-// LINT_TAG 9CC3D0340B315DDC5326D56D310033CD7FF89098482AC4E63B5165CC4BA849AA
+// LINT_TAG 53D4353409FA8CB1B7741659B05928BA0CCAD8EE8FB8018EF6AE458746AD2F65
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -126,6 +126,30 @@ class assetRepairFormViewController extends AssetRepairController {
 
         this.getCommentsText();
         this.getRepairCodeList();
+    }
+
+    validateGtype() {
+        if (this.record.gtype) {
+            if (this.userData.gtData.stockRoomList.findIndex(item => item.gtype == this.record.gtype) == -1) {
+                this.warningMessage = this.vari[0].CANNOT_ACCESS_ASSET_TYPE;
+                this.warningMessOkClickAction = () => {
+                    this.record.gtype = this.userData.gtData.gtype;
+                    setTimeout(() => {
+                        $('#repairGtype').focus();
+                    }, 500);
+                };
+                angular.element('#warningMessassetRepairFormView').modal('show');
+            }
+        } else {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_TYPE;
+            this.warningMessOkClickAction = () => {
+                this.record.gtype = this.userData.gtData.gtype;
+                setTimeout(() => {
+                    $('#repairGtype').focus();
+                }, 500);
+            };
+            angular.element('#warningMessassetRepairFormView').modal('show');
+        }
     }
 
     openLoginIdFindForm() {

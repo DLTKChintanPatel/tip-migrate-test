@@ -1,4 +1,4 @@
-// LINT_TAG 5287C65F3C4837DE8EFC254A5695DAEFD0D09152D7372E05A50085DB2DDE14FA
+// LINT_TAG 17629E35E7B0F09C77FE7543F392D54B7CAE69455104FE6B2857EA68FE9AC810
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -517,12 +517,12 @@ class ChIdentificationController extends ComplaintHandlingController {
             let chRecordParams = {};
             chRecordParams.chRecord = angular.copy(this.chRecord);
             if (chRecordParams.chRecord.chDateCreat) {
-                chRecordParams.chRecord.chDateCreat = this.dateToFrmtDate(chRecordParams.chRecord.chDateCreat);
+                chRecordParams.chRecord.chDateCreat = this.dateToFrmtDateDetailed(chRecordParams.chRecord.chDateCreat);
             } else {
                 chRecordParams.chRecord.chDateCreat = $('#chDateCreat').val() ? $('#chDateCreat').val() : null;
             }
             if (chRecordParams.chRecord.chDateAware) {
-                chRecordParams.chRecord.chDateAware = this.dateToFrmtDate(chRecordParams.chRecord.chDateAware);
+                chRecordParams.chRecord.chDateAware = this.dateToFrmtDateDetailed(chRecordParams.chRecord.chDateAware);
             } else {
                 chRecordParams.chRecord.chDateAware = $('#chDateAware').val() ? $('#chDateAware').val() : null;
             }
