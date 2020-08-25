@@ -3,7 +3,7 @@
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
-                <input type="text" ng-change="vm.recordEdited()" maxlength="32" class="form-control" ng-model="vm.record.toolNum"
+                <input type="text" id="repairAssetNumber" ng-change="vm.recordEdited()" maxlength="32" class="required-field form-control" ng-model="vm.record.toolNum" ng-blur="vm.validateAssetNumber()"
                 ng-disabled="vm.domain.newRecord != true || vm.domain.viewOnly" capitalize="true" name="none" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:0')" >
                 <span ng-click="vm.openToolNumberFindForm()" ng-if="vm.domain.newRecord == true && !vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -12,7 +12,7 @@
         <div class="col-md-4 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}}</label>
-                <input type="text" id="repairGtype" ng-change="vm.recordEdited()" maxlength="5" ng-disabled="vm.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T'" class="form-control" ng-model="vm.record.gtype" capitalize="true"
+                <input type="text" id="repairGtype" ng-change="vm.recordEdited()" maxlength="5" ng-disabled="true" class="form-control" ng-model="vm.record.gtype" capitalize="true"
                 name="none" autocomplete="off" ng-blur="vm.validateGtype()" ng-focus="vm.helpModalListener(vm.vari[0].TOOL_TYPE, 'Tool_Type', '49d93dc37a0dfd051734ea0394aad7eba3eedd6ac31715c1ce32de7f49e4ad4d:1')" >
             </div>
         </div>
