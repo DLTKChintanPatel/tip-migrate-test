@@ -1,4 +1,4 @@
-// LINT_TAG 749D24DA39606872F6363177D8FDA6183EC7A3E1156C20B3E485A368F4E828A8
+// LINT_TAG 68139C3B73D2505F52FAC7B0CE15424B0486EDD2AF3FA12A72E4F53A4BEF2E30
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -209,11 +209,17 @@ public class RoutingCodeService {
             }
             
        }else{
-           businessUnitList = new ArrayList<>();
-           GRouteCode routeNew = req.getRouteCode();
-           businessUnitList.add(routeNew.getBusinessUnit());
-            GRouteCode routeOld = routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A", 
-                    routeNew.getRouteNumber(), routeNew.getMrpRouteRev(), routeNew.getAlternate());
+            businessUnitList = new ArrayList<>();
+            GRouteCode routeNew = req.getRouteCode();
+            businessUnitList.add(routeNew.getBusinessUnit());
+            GRouteCode routeOld;
+            if (routeNew.getPlanNumber() == 0) {
+                routeOld = routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
+                        routeNew.getRouteNumber(), routeNew.getMrpRouteRev(), routeNew.getAlternate());
+            } else {
+                routeOld = routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
+                        routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate());
+            }
            
             if (routeOld.getPlanNumber() != 0) {
                GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(routeOld.getPlanNumber(), routeOld.getPlanRevision(), businessUnitList, null);
