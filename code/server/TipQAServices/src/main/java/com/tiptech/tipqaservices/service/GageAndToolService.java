@@ -1,4 +1,4 @@
-// LINT_TAG 908919B0AF1C437757AF148E3833E4F899A173012F8110B32EB0C67B1BD5878D
+// LINT_TAG C6B2809D4822CCD9E27ABC2DF6BE73C6E7D8340B483D38F251C1764064EB17D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1718,7 +1718,7 @@ public class GageAndToolService {
             List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList = new ArrayList<>();
             for(String transactionTool : transactionToolList){
                 // TODO: Validate Tools
-                boolean isToolValid = request.isContinueCheckOut() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE, currentDbDate);
+                boolean isToolValid = request.isAssetValidationAccepted() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE, currentDbDate);
                 if(isToolValid){
                     //Insert Tool Usage and Update Gt master
                     GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, request.getBusinessUnit(), null, null);
@@ -2065,7 +2065,7 @@ public class GageAndToolService {
             List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList = new ArrayList<>();
             for(String transactionTool : transactionToolList){       
                 // TODO: Validate Tools
-                boolean isToolValid = request.isContinueCheckOut() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER, currentDbDate);
+                boolean isToolValid = request.isAssetValidationAccepted() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER, currentDbDate);
                 if(isToolValid){
                     //Insert Tool Usage and Update Gt master
                     GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, request.getBusinessUnit(), null, null);
@@ -2103,7 +2103,7 @@ public class GageAndToolService {
             List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList = new ArrayList<>();
             for(String transactionTool : transactionToolList){       
                 // TODO: Validate Tools
-                boolean isToolValid = request.isContinueCheckOut() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER, currentDbDate);
+                boolean isToolValid = request.isAssetValidationAccepted() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER, currentDbDate);
                 if(isToolValid){
                     //Insert Tool Usage and Update Gt master
                     GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, request.getBusinessUnit(), null, null);
@@ -2148,7 +2148,7 @@ public class GageAndToolService {
             List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
             for (String transactionTool : transactionToolList) {
                 // Validate Tools
-                boolean isToolValid = request.isContinueCheckOut() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER, currentDbDate);
+                boolean isToolValid = request.isAssetValidationAccepted() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER, currentDbDate);
                 if (isToolValid) {
                     //Insert Tool Usage and Update Gt master
                     GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, request.getBusinessUnit(), null, null);

@@ -1,4 +1,4 @@
-// LINT_TAG A0B7BE0ADF9D9E19B611C61892688FE8D8B9D519E5BECC83DF2F3C2A3D98549D
+// LINT_TAG C68D1B5F10AD224B118FF06918ABB8AF73E5E11C260DD8026491DDDD1ADE9AA3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2968,7 +2968,7 @@ public class ValidationService {
         return resultPair;
     }
     
-    public boolean validateAssetNumberForCheckOut(String toolNum, String requestingEmp, String businessUnit, List<String> buList, GtType gtType, List<GtCheckoutPreventValidInfo> listOfFailedTools, Enum trasnactionType, Date currentDate){
+    public boolean validateAssetNumberForCheckOut(String toolNum, String requestingEmp, String businessUnit, List<String> buList, GtType gtType, List<GtCheckoutPreventValidInfo> listOfFailedTools, ASSET_TRANSACTION_TYPE trasnactionType, Date currentDate){
         boolean isToolValid = true;
         GtCheckoutPreventValidInfo failedToolInfo = null;
         
@@ -3002,29 +3002,29 @@ public class ValidationService {
            
     }
     
-    private boolean isDisplayMessageOnDateNextDueRecal(GtMaster gtMaster, GtType gtType, Enum transactionType, List<GtCheckoutPreventValidInfo> listOfFailedTools, List<String> businessUnits, Date currentDate){
+    private boolean isDisplayMessageOnDateNextDueRecal(GtMaster gtMaster, GtType gtType, ASSET_TRANSACTION_TYPE transactionType, List<GtCheckoutPreventValidInfo> listOfFailedTools, List<String> businessUnits, Date currentDate){
         boolean isDisplayMessage = false;
         boolean reCalcCalibDueDateFromGtMaster = "T".equals(gtMaster.getRecalcCalDue());
         GtStatus gtStatusCode= null;
         String statusCode = "";
         if(reCalcCalibDueDateFromGtMaster && "T".equals(gtType.getCalDueOnRecalcStatus())){
-            switch(transactionType.toString()){
-                case "CHECK_OUT_EMPLOYEE":
+            switch(transactionType){
+                case CHECK_OUT_EMPLOYEE:
                     gtStatusCode = gtStatusDAO.getAssetStatus("OE", "A", businessUnits);
                     isDisplayMessage = "T".equals(gtStatusCode.getRecalcCalDueChkOutEmp());
                     statusCode = "OE";
                     break;
-                case "CHECK_OUT_SUPPLIER":
+                case CHECK_OUT_SUUPLIER:
                     gtStatusCode = gtStatusDAO.getAssetStatus("OS", "A", businessUnits);
                     isDisplayMessage = "T".equals(gtStatusCode.getRecalcCalDueChkOutSup());
                     statusCode = "OS";
                     break;
-                case "CHECK_OUT_TRANSFER":
+                case CHECK_OUT_TRANSFER:
                     gtStatusCode = gtStatusDAO.getAssetStatus("TO", "A", businessUnits);
                     isDisplayMessage = "T".equals(gtStatusCode.getRecalcCalDueTransOut());
                     statusCode = "TO";
                     break;
-                case "CHECK_OUT_CUSTOMER":
+                case CHECK_OUT_CUSTOMER:
                     isDisplayMessage = false;
                     break;
                 default:
@@ -3048,33 +3048,33 @@ public class ValidationService {
         
     }
     
-    private boolean validCalibratonDueDate(GtMaster gtMaster, GtType gtType, Enum trasnactionType, Date currentDate, List<String> buList , List<GtCheckoutPreventValidInfo> listOfFailedTools){
+    private boolean validCalibratonDueDate(GtMaster gtMaster, GtType gtType, ASSET_TRANSACTION_TYPE trasnactionType, Date currentDate, List<String> buList , List<GtCheckoutPreventValidInfo> listOfFailedTools){
         boolean isValid = true;
         boolean performCalibvalidation = false;
         boolean performPmvalidation = false;
         String validClibType= "";
         String validPmType = ""; 
         
-        switch(trasnactionType.toString()){
-            case "CHECK_OUT_EMPLOYEE":
+        switch(trasnactionType){
+            case CHECK_OUT_EMPLOYEE:
                 performCalibvalidation = "M".equals(gtType.getCalDueBfCkOut()) || "P".equals(gtType.getCalDueBfCkOut());
                 performPmvalidation = "M".equals(gtType.getPmDueBfCkOut()) || "P".equals(gtType.getPmDueBfCkOut());
                 validClibType = gtType.getCalDueBfCkOut();
                 validPmType = gtType.getPmDueBfCkOut();
                 break;
-            case "CHECK_OUT_SUPPLIER":
+            case CHECK_OUT_SUUPLIER:
                 performCalibvalidation = "M".equals(gtType.getChkOutVCaldue()) || "P".equals(gtType.getChkOutVCaldue());
                 performPmvalidation = "M".equals(gtType.getChkOutVPmdue()) || "P".equals(gtType.getChkOutVPmdue());
                 validClibType = gtType.getChkOutVCaldue();
                 validPmType = gtType.getChkOutVPmdue();
                 break;
-            case "CHECK_OUT_TRANSFER":
+            case CHECK_OUT_TRANSFER:
                 performCalibvalidation = "M".equals(gtType.getTransOutCaldue()) || "P".equals(gtType.getTransOutCaldue());
                 performPmvalidation = "M".equals(gtType.getTransOutPmdue()) || "P".equals(gtType.getTransOutPmdue());
                 validClibType = gtType.getTransOutCaldue();
                 validPmType = gtType.getTransOutPmdue();
                 break;
-            case "CHECK_OUT_CUSTOMER":
+            case CHECK_OUT_CUSTOMER:
                 performCalibvalidation = "M".equals(gtType.getChkOutCustomerCalDue()) || "P".equals(gtType.getChkOutCustomerCalDue());
                 performPmvalidation = "M".equals(gtType.getChkOutCustomerPmDue()) || "P".equals(gtType.getChkOutCustomerPmDue());
                 validClibType = gtType.getChkOutCustomerCalDue();
@@ -3119,21 +3119,21 @@ public class ValidationService {
         return isValid;
     }
     
-    private boolean validCalibratonInspStatus(GtMaster gtMaster, GtType gtType, Enum trasnactionType, List<GtCheckoutPreventValidInfo> listOfFailedTools){
+    private boolean validCalibratonInspStatus(GtMaster gtMaster, GtType gtType, ASSET_TRANSACTION_TYPE trasnactionType, List<GtCheckoutPreventValidInfo> listOfFailedTools){
         boolean isValid = true;
         String clibStatusValidType= "T";
         
-        switch(trasnactionType.toString()){
-            case "CHECK_OUT_EMPLOYEE":
-                clibStatusValidType = gtType.getChkOutCustIfCalFail();
+        switch(trasnactionType){
+            case CHECK_OUT_EMPLOYEE:
+                clibStatusValidType = gtType.getChkOutIfCalFail();
                 break;
-            case "CHECK_OUT_SUPPLIER":
+            case CHECK_OUT_SUUPLIER:
                 clibStatusValidType = gtType.getChkOutVIfCalFail();
                 break;
-            case "CHECK_OUT_TRANSFER":
+            case CHECK_OUT_TRANSFER:
                 clibStatusValidType = gtType.getTransOutIfCalFail();
                 break;
-            case "CHECK_OUT_CUSTOMER":
+            case CHECK_OUT_CUSTOMER:
                 clibStatusValidType = gtType.getChkOutCustIfCalFail();
                 break;
             default:
@@ -3190,24 +3190,24 @@ public class ValidationService {
         return true;
     }
     
-    private boolean validAssetTestStation(GtMaster gtMaster, GtType gtType, Enum trasnactionType, List<GtCheckoutPreventValidInfo> listOfFailedTools){
+    private boolean validAssetTestStation(GtMaster gtMaster, GtType gtType, ASSET_TRANSACTION_TYPE trasnactionType, List<GtCheckoutPreventValidInfo> listOfFailedTools){
         GtTstStation gtTstStation = toolDAO.getGtTstStationRec(gtMaster.getToolNum(), gtMaster.getBusinessUnit());
         if(!isNull(gtTstStation)){
             GtMaster gtMasterParent = toolDAO.getToolNumber(gtTstStation.getToolNum(), gtTstStation.getBusinessUnit());
             if("T".equals(gtMasterParent.getUseAsTstStation())){
                 String testStationCheckOutValidType = "";
 
-                switch(trasnactionType.toString()){
-                   case "CHECK_OUT_EMPLOYEE":
+                switch(trasnactionType){
+                    case CHECK_OUT_EMPLOYEE:
                        testStationCheckOutValidType = gtType.getWarnIfToolKitEmployee();
                        break;
-                   case "CHECK_OUT_SUPPLIER":
+                    case CHECK_OUT_SUUPLIER:
                        testStationCheckOutValidType = gtType.getWarnIfToolKitSupplier();
                        break;
-                   case "CHECK_OUT_TRANSFER":
+                    case CHECK_OUT_TRANSFER:
                        testStationCheckOutValidType = gtType.getWarnIfToolKitTransfer();
                        break;
-                   case "CHECK_OUT_CUSTOMER":
+                    case CHECK_OUT_CUSTOMER:
                        testStationCheckOutValidType = gtType.getWarnIfToolKitCustomer();
                        break;
                    default:
