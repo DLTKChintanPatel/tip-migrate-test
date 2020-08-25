@@ -1,4 +1,4 @@
-// LINT_TAG C433D2A425D60D0E189DAE4A924B6C246842A047C4FC3CE1899AA98ECD5997E5
+// LINT_TAG 997183DE6ABA3C390DACA1DB83FA67F51D6393F0AE78E7417F19337A9E1E050B
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -716,6 +716,9 @@ class CheckInTransactionController extends ComponentController {
                     } else if (!this.objectIsEmpty(data.failsList)) {
                         this.validateCheckInServerSide(data.failsList);
                     } else {
+                        if (!this.objectIsEmpty(data.advisoryList)) {
+                            this.advisoryMessageDisplay(data.advisoryList);
+                        }
                         this.removeTransactionFromCheckIn();
                         this.resetScreenData();
                     }
@@ -790,6 +793,39 @@ class CheckInTransactionController extends ComponentController {
     deSelectRowsByKeys(keys = []) {
         let treeList = getTreeListInstance(this.domain.treeListContainer);
         treeList.deselectRows(keys);
+    }
+
+    advisoryMessageDisplay(advisoryList) {
+        let calDueDate = [];
+        let pmDueDate = [];
+        for (let tool in advisoryList) {
+            let fails = advisoryList[tool];
+            for (let field in fails) {
+                if (field == "calDueDate") {
+                    if (!calDueDate[tool]) {
+                        calDueDate[tool] = fails;
+                    }
+                    continue;
+                } else if (field == "pmDueDate") {
+                    if (!pmDueDate[tool]) {
+                        pmDueDate[tool] = fails;
+                    }
+                    continue;
+                }
+            }
+        }
+        if (Object.keys(calDueDate).length || Object.keys(pmDueDate).length) {
+            let message = this.getVariMessage('ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM_BASE');
+            for (const [ key, value ] of Object.entries(calDueDate)) {
+                message = message + this.vari[0].ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM_END;
+                message = message.replace('%1%', key).replace("%2%", value.calDueDate.toolNumDesc || "").replace("%3%", value.calDueDate.calDueDate ? this.dateToFrmtDate(value.calDueDate.calDueDate) : '' ).replace("%4%", value.calDueDate.dueDate ? this.dateToFrmtDate(toolInfoObj.calDueDate.dueDate) : '');
+            }
+            for (const [ key, value ] of Object.entries(pmDueDate)) {
+                message = message + this.vari[0].ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM_END;
+                message = message.replace('%1%', key).replace("%2%", value.pmDueDate.toolNumDesc || "").replace("%3%", value.pmDueDate.calDueDate ? this.dateToFrmtDate(value.pmDueDate.calDueDate) : '' ).replace("%4%", value.pmDueDate.dueDate ? this.dateToFrmtDate(toolInfoObj.pmDueDate.dueDate) : '');
+            }
+            this.showWarningMessage(message);
+        }
     }
 
     checkInTransactionDataResponse(params) {
