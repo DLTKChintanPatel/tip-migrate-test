@@ -1,5 +1,4 @@
 # Mon, Aug 24, 2020  2:49:55 PM
-############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
 ABBREVIATED_1=Abbreviated-1
 ABBREVIATED_2=Abbreviated-2
 ABBREVIATED_SUMMARY = Abbreviated Summary
@@ -1025,7 +1024,7 @@ BACK_ARROW=< Back
 BASE_QUALITY_RATINGS_ON_RECEIVED_DATE2=Base Quality Ratings on Received Date (Default is Date Complete)
 BASE_QUALITY_RATINGS_ON_RECEIVED_DATE=Base Quality Ratings on Received Date
 BASE_THE_CALCULATION_OF_RESPONSE_DUE_DATE_USING_WORKING_CALENDAR_DAYS=Base the Calculation of Response Due Date Using Working Calendar Days
-BATCH_NO=Batch #
+BATCH_NO=Batch \#
 BATCH_NUMBER = Batch Number
 BATCH_STATUS = Batch Status
 BEFORE=Before
@@ -9677,3 +9676,7 @@ ZONE_C=Zone C
 e=Export License
 
 ############################### ALL NEW OR UPDATED PROPERTIES TO BE ADDED BELOW #########################
+
+
+PLEASE_ENTER_A_VALID_ASSET_TYPE=Please enter a valid Asset Type
+CANNOT_ACCESS_ASSET_TYPE=Cannot access Asset Type
