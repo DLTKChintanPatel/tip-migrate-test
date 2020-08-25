@@ -2961,13 +2961,15 @@ public class GageAndToolService {
             toolList.add(toolUsage.getToolNum());
         });
 
-        List<GtPreventMaintenance> pmList = gtPreventMaintenanceDAO.getGtPreventMaintenanceByToolList(businessUnit, toolList);
-        for (GtPreventMaintenance record : pmList) {
-            if ("Uses".equals(record.getPmType()) && ("I".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage()))) {
-                record.setPmCalUses(record.getPmCalUses() != null ? record.getPmCalUses() + 1 : 1);
-                record.setPmTotalNumUses(record.getPmTotalNumUses() != null ? record.getPmTotalNumUses() + 1 : 1);
+        if(!toolList.isEmpty()) {
+            List<GtPreventMaintenance> pmList = gtPreventMaintenanceDAO.getGtPreventMaintenanceByToolList(businessUnit, toolList);
+            for (GtPreventMaintenance record : pmList) {
+                if ("Uses".equals(record.getPmType()) && ("I".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage()))) {
+                    record.setPmCalUses(record.getPmCalUses() != null ? record.getPmCalUses() + 1 : 1);
+                    record.setPmTotalNumUses(record.getPmTotalNumUses() != null ? record.getPmTotalNumUses() + 1 : 1);
+                }
+                gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(record, false);
             }
-            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(record, false);
         }
     }
     
