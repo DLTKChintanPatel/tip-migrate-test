@@ -150,28 +150,29 @@ class HelpFormController {
                 }
             } else {
                 dataOfFile = childScope.currentVari[0].NO_INFO_IN_HELP;
+                disableMoreInfoButton = false;
             }
 
-            if (!disableMoreInfoButton) {
-                var tempDataOfFile = dataOfFile.trim();     //Temp string to delete all the html tags. This will allow us to see what is left (if there are any text between the tags or not).
+            var tempDataOfFile = dataOfFile.trim();     //Temp string to delete all the html tags. This will allow us to see what is left (if there are any text between the tags or not).
 
-                if (tempDataOfFile == "") {       //If dataOfFile is empty.
+            if (tempDataOfFile == "") {       //If dataOfFile is empty.
+                dataOfFile = childScope.currentVari[0].NO_INFO_IN_HELP;
+                disableMoreInfoButton = false;
+            } else {
+                var counter2 = (tempDataOfFile.match(/</g) || []).length;     //The number of '<' there are in the dataOfFile, so we cna check it nothing will be printed out by deleting all the html tags.
+
+                while (counter2 > 0) {
+                    if (tempDataOfFile.substring(0, 2) == "&#") {           //If the text starts with "&#"", then it is whitespace.
+                        tempDataOfFile = tempDataOfFile.substring(tempDataOfFile.indexOf('<'));
+                    }
+
+                    tempDataOfFile = tempDataOfFile.replace(tempDataOfFile.substring(tempDataOfFile.indexOf("<"), tempDataOfFile.indexOf(">") + 1), "").trim();
+                    --counter2;     //Deletes all the html tags from '<' to '>' with no text between closed brackets.
+                }
+
+                if (tempDataOfFile.trim() == "") {        //After the tag removal, is it empty?
                     dataOfFile = childScope.currentVari[0].NO_INFO_IN_HELP;
-                } else {
-                    var counter2 = (tempDataOfFile.match(/</g) || []).length;     //The number of '<' there are in the dataOfFile, so we cna check it nothing will be printed out by deleting all the html tags.
-
-                    while (counter2 > 0) {
-                        if (tempDataOfFile.substring(0, 2) == "&#") {           //If the text starts with "&#"", then it is whitespace.
-                            tempDataOfFile = tempDataOfFile.substring(tempDataOfFile.indexOf('<'));
-                        }
-
-                        tempDataOfFile = tempDataOfFile.replace(tempDataOfFile.substring(tempDataOfFile.indexOf("<"), tempDataOfFile.indexOf(">") + 1), "").trim();
-                        --counter2;     //Deletes all the html tags from '<' to '>' with no text between closed brackets.
-                    }
-
-                    if (tempDataOfFile.trim() == "") {        //After the tag removal, is it empty?
-                        dataOfFile = childScope.currentVari[0].NO_INFO_IN_HELP;
-                    }
+                    disableMoreInfoButton = false;
                 }
             }
 
