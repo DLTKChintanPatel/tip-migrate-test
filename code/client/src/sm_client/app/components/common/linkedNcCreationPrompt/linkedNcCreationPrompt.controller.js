@@ -1,4 +1,4 @@
-// LINT_TAG 5202686E26DD8CD7CA16069E0EA69C099D0CAA5AF9A7424B3257D612B6C394B1
+// LINT_TAG 5507067B6F22EB1736499D41B4D22D65123E6033690DD03755FFB3BA5F1D2C5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -25,7 +25,7 @@ class LinkedNcCreationPromptController {
             '#letterSelectForNc'
         ];
         for (let id of ids) {
-            $(id).find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+            $(id).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
             $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
             $(id).on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({
@@ -235,7 +235,7 @@ class LinkedNcCreationPromptController {
                 "ncLocation":           this.parentRecord[this.propertyMap.ncLocation] ? this.parentRecord[this.propertyMap.ncLocation] : '',
                 "ncFactoryCode":        this.parentRecord[this.propertyMap.ncFactoryCode] ? this.parentRecord[this.propertyMap.ncFactoryCode] : '',
                 "fracasIdentifier":     this.parentRecord[this.propertyMap.fracasIdentifier] ? this.parentRecord[this.propertyMap.fracasIdentifier] : '',
-                "ncProgramCode":        this.parentRecord[this.propertyMap.ncProgramCode] ? this.parentRecord[this.propertyMap.ncProgramCode] : '',
+                "ncProgramcode":        this.parentRecord[this.propertyMap.ncProgramCode] ? this.parentRecord[this.propertyMap.ncProgramCode] : '',
                 "ncSummary":            this.parentRecord[this.propertyMap.ncSummary] ? this.parentRecord[this.propertyMap.ncSummary] : '',
                 "ncBuyer":              this.parentRecord[this.propertyMap.ncBuyer] ? this.parentRecord[this.propertyMap.ncBuyer] : '',
                 "ncSupPn":              this.parentRecord[this.propertyMap.ncSupPn] ? this.parentRecord[this.propertyMap.ncSupPn] : '',
