@@ -1,4 +1,4 @@
-// LINT_TAG 57FB421B14BDAC1FEE8621E4A1B88740D42899F0428AB0C008794D59228FD36A
+// LINT_TAG 8AFD72D8E244A4D95B58EC49EC2753EB8B779AFF6801106B16B8DC5F31AAE04A
 package com.tiptech.tipqaservices.service;
 
 
@@ -1219,7 +1219,9 @@ public class ComplaintHandlingReportService {
             ProcessRepSectDTO sect = new ProcessRepSectDTO();
             approvalData.setSectContent1(sect);
 
-            sect.setDescriptionText(StringHelper.filterHtmlAddBodyHtml(chRecord.getApprovalText()));
+            sect.setDescriptionText(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
+                    new MemoRequestDTO("CH", "A", isNull(chRecord.getApprovalMtsn()) ? 0 : chRecord.getApprovalMtsn(),
+                            chRecord.getBusinessUnit()), chRecord.getBusinessUnit(), false).getMemoHtml()));
 
             if (!isNull(chRecord.getAttachGrpAppr()) && (chRecord.getAttachGrpAppr() > 0)) {
                 List<String> list = reportService.getAttachmentList(attachMgr, new AttachmentRequestDTO("CA", "A",
