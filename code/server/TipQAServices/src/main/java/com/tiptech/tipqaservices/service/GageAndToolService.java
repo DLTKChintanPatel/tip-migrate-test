@@ -1,4 +1,4 @@
-// LINT_TAG C6B2809D4822CCD9E27ABC2DF6BE73C6E7D8340B483D38F251C1764064EB17D
+// LINT_TAG 35D8A6F04645DC9EF927747165699E34649F7E86484B0FD211290891C29DA24F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -944,7 +944,7 @@ public class GageAndToolService {
             if(!isNull(pm.getPmIntervalsDue()) && !isNull(request.getCurrentInterval()) &&
                     (pm.getPmIntervalsDue().compareTo(request.getCurrentInterval()) <= 0)) {
                 pm.setPmDueDate(currentDbDate);
-                if (!isNull(gtIntervalResultCpy.getIntervalFrequency())) {
+                if (!isNull(gtIntervalResultCpy.getIntervalFrequency()) && !request.isFromPreventiveMaintenance()) {
                     BigDecimal current = pm.getPmIntervalsDue();
                     while (current.add(gtIntervalResultCpy.getIntervalFrequency()).compareTo(request.getCurrentInterval()) < 0) {
                         current = current.add(gtIntervalResultCpy.getIntervalFrequency());
@@ -952,7 +952,7 @@ public class GageAndToolService {
                     pm.setPmLastIntervalCompleted(current);
                     pm.setPmIntervalsDue(current.add(gtIntervalResultCpy.getIntervalFrequency()));
                 }
-            } else if (isNull(pm.getPmIntervalsDue())) {
+            } else if (isNull(pm.getPmIntervalsDue()) && !request.isFromPreventiveMaintenance()) {
                 pm.setPmIntervalsDue(BigDecimal.ZERO);
                 pm.setPmLastIntervalCompleted(BigDecimal.ZERO);
             }
