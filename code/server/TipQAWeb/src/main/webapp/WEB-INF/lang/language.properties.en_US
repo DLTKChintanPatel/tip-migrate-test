@@ -9680,3 +9680,5 @@ e=Export License
 
 PLEASE_ENTER_A_VALID_ASSET_TYPE=Please enter a valid Asset Type
 CANNOT_ACCESS_ASSET_TYPE=Cannot access Asset Type
+TOOL_ASSET_IS_ALREADY_ASSOCIATED = This Tool/Asset is already associated with another Test Station. Please remove it form the previous Test Station or select a different Tool/Asset.
+ATTEMPTED_TO_ADD_TOOL_NUMBERS_ALREADY_BEEN_INSERTED = Warning: You have attempted to add Tool Number(s), which have been already been inserted to another Test Station, and/or you have listed this Test Station record in your selection. As a result the following Tool Number(s) were not inserted to the grid :
