@@ -81,8 +81,8 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.defectQty = 0;
         this.toggleSerialWorkOrder(true);
         this.validations = this.testInspectService.getValidationOjbect();
-        this.dataObject.defectCodeList = [ { "defectCode": '0', "defLongDesc": 'No Defect' } ];
-        this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect' });
+        this.dataObject.defectCodeList = [ { "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' } ];
+        this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' });
         this.dataObject.defectCodeDesc = 'No Defect';
     }
 
