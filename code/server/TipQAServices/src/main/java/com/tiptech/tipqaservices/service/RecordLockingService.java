@@ -1,4 +1,4 @@
-// LINT_TAG CF66554E8C70E03BB237E25D144545487AF3422F73C6E58E6BECBC3E6DCCAF24
+// LINT_TAG 33B0C989A7ADD02EEFF115D0FA2985860B1722024FA2B24347BB62D685D636C0
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.IpTime;
 import com.tiptech.tipqadatamodel.domain.RiTime;
 import com.tiptech.tipqadatamodel.dto.TimeTrackingDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.MassRecordLockRequestDTO;
@@ -67,7 +68,12 @@ public class RecordLockingService {
             throw new IllegalArgumentException(objToString(loginId, String.class));
         }
 
-        String currentSessionID = session.getId();
+        String currentSessionID = "";
+        if(loginId != EnumTypes.LOG_MESSAGE.SYSTEM.getValue()){
+            currentSessionID = session.getId();
+        } else {
+            currentSessionID = loginId;
+        }
 
         if (lockedResponse == null || loginId.equals(lockedResponse[0])){
             if (lockedResponse != null && !StringHelper.areEqual(currentSessionID, (String) lockedResponse[3])) {
