@@ -1,4 +1,4 @@
-// LINT_TAG CB1AA00422D752B6AF0A6AA6B4AE55BCC47ABF2B45DB9F0DCA7D1BBD44736C43
+// LINT_TAG 22D8B863808985F078F49B7DB683936D9990EAF712A1E2DB78038175D5AAC2ED
 
 package com.tiptech.tipqaservices.dto;
 
@@ -9,7 +9,8 @@ public class SaveGtIntervalResultRequestDTO {
     private GtIntervalResult gtIntervalResult;
     private BigDecimal currentInterval;
     private long gtPreventMaintenancePk;
-    
+    private boolean fromPreventiveMaintenance;
+
     public GtIntervalResult getGtIntervalResult(){
         return gtIntervalResult;
     }
@@ -32,5 +33,13 @@ public class SaveGtIntervalResultRequestDTO {
 
     public void setGtPreventMaintenancePk(long gtPreventMaintenancePk) {
         this.gtPreventMaintenancePk = gtPreventMaintenancePk;
+    }
+
+    public boolean isFromPreventiveMaintenance() {
+        return fromPreventiveMaintenance;
+    }
+
+    public void setFromPreventiveMaintenance(boolean fromPreventiveMaintenance) {
+        this.fromPreventiveMaintenance = fromPreventiveMaintenance;
     }
 }

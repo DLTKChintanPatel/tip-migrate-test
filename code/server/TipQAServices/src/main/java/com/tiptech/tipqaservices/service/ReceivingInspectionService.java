@@ -1,4 +1,4 @@
-// LINT_TAG 96094A5CB775688D714EC4A2E901A6E8D4D0722263B2E1BA124B4EFB08B4A5B8
+// LINT_TAG 6970BF52AD38923762030C9F4BC8C56DE7C15493690B1B5BB72B4EC46A80E239
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8383,8 +8383,19 @@ public class ReceivingInspectionService {
                 return false;
             }
             boolean shouldBypassValidationCheck = "T".equals(gWarehouse.getAutoCompleteReceiver());
+            if(!shouldBypassValidationCheck) {
+                boolean supplierCertified = isSupplierCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()));
+                boolean partCertified = !isReceiverPartNonCertified(riRecord, "T".equals(gBusinessUnit.getActivateSupplierBySiteCode()),
+                        "T".equals(gBusinessUnit.getHostOrganizationAslEnabled()));
+                List<RiRecord> matchedSourceInspections = receivingDAO.getMatchingSourceInspection(riRecord.getBusinessUnit(),
+                        riRecord.getPoNumber(), riRecord.getPartNumber(), riRecord.getSupplier(), riRecord.getSiteCode(), riRecord.getLotQty());
+                boolean sourceInspected = !matchedSourceInspections.isEmpty();
+                boolean lotSkippable = isLotSkippable(riRecord, gBusinessUnit);
+                if(!(supplierCertified && partCertified && sourceInspected && lotSkippable)) {
+                    return false;
+                }
+            }
             return completeAndCloseReceiver(riRecord, gBusinessUnit, automationLogs, isFromInterface, shouldBypassValidationCheck);
-
         }
         return false;
     }
@@ -8730,5 +8741,22 @@ public class ReceivingInspectionService {
         return partNonCertified;
     }
 
+    public boolean isLotSkippable(RiRecord riRecord, GBusinessUnit gBusinessUnit) {
+        RiSetup riSetup = riSetupDAO.getSiConfig(gBusinessUnit.getBusinessUnit());
+        boolean skippable = false;
+        if("T".equals(riSetup.getSkipactive())) {
+            RiMaster riMaster = getRiMaster(riRecord, riSetup, riRecord.getBusinessUnit(), gBusinessUnit.getActivateSupplierBySiteCode(), "S");
+            if (riRecord != null && "R".equals(riRecord.getInspOrigin()) && riMaster != null && "T".equals(riMaster.getUseAsSkipLot())
+                    && riMaster.getQualLotsReq() != null && riMaster.getQualLotsReq() > -1) {
+                Long qlotComplete = riMaster.getQualLotsCompl() != null ? riMaster.getQualLotsCompl() : 0;
+                Long lotsSkipped = riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0;
+                Long skipLots = riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0;
+                if (qlotComplete >= riMaster.getQualLotsReq() && lotsSkipped < skipLots) {
+                    skippable = true;
+                }
+            }
+        }
+        return skippable;
+    }
 
 }

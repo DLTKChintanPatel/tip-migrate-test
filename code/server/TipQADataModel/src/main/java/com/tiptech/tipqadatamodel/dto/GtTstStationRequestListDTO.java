@@ -1,3 +1,4 @@
+// LINT_TAG 224D44588DA703820CBBCD5A357CA0B0978B334227F1F69C078AA9D6784AB512
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +17,7 @@ public class GtTstStationRequestListDTO extends BaseDAO {
 
     private String toolNum;
     private List<GtTstStationRequestDTO> gtTstStationRequestList;
+    private Boolean singleSelection;
 
     /**
      * @return the toolNum
@@ -45,4 +47,11 @@ public class GtTstStationRequestListDTO extends BaseDAO {
         this.gtTstStationRequestList = gtTstStationRequestList;
     }
 
+public Boolean getSingleSelection() {
+        return singleSelection;
+    }
+
+    public void setSingleSelection(Boolean singleSelection) {
+        this.singleSelection = singleSelection;
+    }
 }

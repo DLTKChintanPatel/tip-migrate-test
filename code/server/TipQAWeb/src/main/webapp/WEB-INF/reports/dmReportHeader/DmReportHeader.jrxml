@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.12.2.final using JasperReports Library version 6.12.2-75c5e90a222ab406e416cbf590a5397028a52de3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="555" pageHeight="792" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.6105100000000037"/>
@@ -42,7 +43,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{titleText}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="8" y="4" width="531" height="13" uuid="5d158f71-45ee-405d-8690-98685e1d2f60"/>
 				<textElement markup="html">
 					<font size="8" isBold="false"/>
@@ -50,27 +51,27 @@
 				<textFieldExpression><![CDATA[$F{headerText}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="13" y="47" width="69" height="14" uuid="9cf40ce0-d4b6-401d-81cc-503b1f9fed16"/>
+				<reportElement positionType="Float" x="13" y="47" width="69" height="14" uuid="9cf40ce0-d4b6-401d-81cc-503b1f9fed16"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[DMSN:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="349" y="47" width="86" height="14" uuid="91ff749a-ea7f-4295-9ae0-2f1b3c180d53"/>
+				<reportElement positionType="Float" x="349" y="47" width="86" height="14" uuid="91ff749a-ea7f-4295-9ae0-2f1b3c180d53"/>
 				<textElement verticalAlignment="Middle">
 					<font size="9" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{businessUnit}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="265" y="48" width="69" height="14" uuid="17b75499-1d68-466d-b05f-ee6c4d93dd73"/>
+				<reportElement positionType="Float" x="265" y="48" width="69" height="14" uuid="17b75499-1d68-466d-b05f-ee6c4d93dd73"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="9" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Business Unit]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="6" y="45" width="532" height="15" uuid="7d2d13c3-0714-4b95-b445-c1512dd5f78f"/>
 				<textElement verticalAlignment="Middle">
 					<font size="9" isBold="false"/>
@@ -78,7 +79,7 @@
 				<textFieldExpression><![CDATA[$F{blankLinesHeader}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="96" y="47" width="86" height="15" uuid="40aae386-2161-402b-85da-766b3dae1cdf"/>
+				<reportElement positionType="Float" x="96" y="47" width="86" height="15" uuid="40aae386-2161-402b-85da-766b3dae1cdf"/>
 				<textElement verticalAlignment="Middle">
 					<font size="9" isBold="false"/>
 				</textElement>
@@ -276,7 +277,7 @@
 				<text><![CDATA[Title:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="101" y="17" width="86" height="14" uuid="3bc0b0fb-48ef-4ac3-953a-8eaed8f038a5"/>
+				<reportElement x="101" y="17" width="363" height="14" uuid="3bc0b0fb-48ef-4ac3-953a-8eaed8f038a5"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
@@ -338,7 +339,7 @@
 				</textElement>
 				<text><![CDATA[Approval Status]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="7" y="238" width="532" height="15" uuid="397b9b3a-8ed7-4ab5-931d-99d19059dde7"/>
 				<textElement verticalAlignment="Middle">
 					<font size="9" isBold="false"/>
@@ -359,7 +360,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="6" y="34" width="533" height="13" uuid="02c91eef-d135-4892-a3cc-8bf97c695891"/>
 				<textElement markup="html">
 					<font size="8" isBold="false"/>
@@ -380,7 +381,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+			<textField textAdjust="StretchHeight" isBlankWhenNull="true">
 				<reportElement x="6" y="37" width="532" height="15" uuid="8e802028-c1a3-4a35-95db-d34ae31ba1e9"/>
 				<textElement verticalAlignment="Middle">
 					<font size="9" isBold="false"/>

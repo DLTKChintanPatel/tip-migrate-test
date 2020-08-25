@@ -1,4 +1,4 @@
-// LINT_TAG E2788B34ADEE5970CBF43EBC9E2BD0B7EBFF6FE9D92988BDC7E0704037FB42CD
+// LINT_TAG D15C579FD46AEE33DFAF80F9BA642AB1E43DCCD8E7038C5D8DAF3647A6A6E4F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -466,6 +466,7 @@ import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ActionCodeUpdateResponseDTO;
@@ -4659,12 +4660,26 @@ public class CommonCodeMaintService {
         return responseList;
     }
 
+    boolean isValidSubToolNumber(GtTstStationRequestDTO req) {
+        return !(gtTstStationDAO.alreadyExistInTstStation(req.getBusinessUnit(), req.getToolNum(), req.getSubToolNum()));
+    }
+
+    String getTstStationValidationMsg(List<String> notSavedSubToolList, Boolean singleSelecetion){
+        if(singleSelecetion) {
+            return "TOOL_ASSET_IS_ALREADY_ASSOCIATED";
+        } else {
+            return PropertyUtil.getString("ATTEMPTED_TO_ADD_TOOL_NUMBERS_ALREADY_BEEN_INSERTED") +
+                    " " + String.join(",", notSavedSubToolList);
+        }
+    }
+
     public GtTstStationResponseListDTO saveandupdateGtTstStation(GtTstStationRequestListDTO request) throws SQLException {
         GtTstStationResponseListDTO responseList = new GtTstStationResponseListDTO();
         String toolNum = request.getToolNum();
-
+        List<String> notSavedSubToolList = new ArrayList<>();
         for (GtTstStationRequestDTO req : request.getGtTstStationRequestList()) {
             if (!toolNum.equals(req.getSubToolNum())) {
+                req.setToolNum(toolNum);
                 GtMaster gtMaster = new GtMaster();
                 String whoModified = userInfo.getLoginId();
                 Date dateModified = dateUtils.getCurrentDBDate();
@@ -4691,23 +4706,27 @@ public class CommonCodeMaintService {
                 gtMaster.setOwningContract(req.getOwningContract());
                 gtMaster.setRangeNum(req.getRangeNum());
                 gtMaster.setWhoModified(whoModified);
-                if (req.isIsNew()) {
-                    gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, dateModified, null);
-                    gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
-
-                    //     gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
-                } else if (req.isIsDeleted()) {
+                if (req.isIsDeleted()) {
                     gtTstStationDAO.deleteGtTstStation(req.getBusinessUnit(), req.getToolNum(), req.getSubToolNum());
+                } else if(isValidSubToolNumber(req)) {
+                    if (req.isIsNew()) {
+                        gtTstStation = new GtTstStation(0, toolNum, req.getSubToolNum(), req.getBusinessUnit(), whoModified, dateModified, null);
+                        gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
+
+                        //     gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
+                    } else {
+
+                        gtTstStation.setToolNum(toolNum);
+                        gtTstStation.setSubToolNum(req.getSubToolNum());
+                        gtTstStation.setBusinessUnit(req.getBusinessUnit());
+                        gtTstStation.setWhoModified(whoModified);
+                        gtTstStation.setDateModified(dateModified);
+                        gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
+                        //         gtMasterDAO.saveOrUpdate(gtMaster, false);
+
+                    }
                 } else {
-
-                    gtTstStation.setToolNum(toolNum);
-                    gtTstStation.setSubToolNum(req.getSubToolNum());
-                    gtTstStation.setBusinessUnit(req.getBusinessUnit());
-                    gtTstStation.setWhoModified(whoModified);
-                    gtTstStation.setDateModified(dateModified);
-                    gtTstStationDAO.saveOrUpdateGtTstStation(gtTstStation, req.isIsNew());
-                    //         gtMasterDAO.saveOrUpdate(gtMaster, false);
-
+                    notSavedSubToolList.add(req.getSubToolNum());
                 }
                 GtTstStationRequestDTO gtTstStationRequest = new GtTstStationRequestDTO();
                 gtTstStationRequest.setToolNum(toolNum);
@@ -4717,6 +4736,9 @@ public class CommonCodeMaintService {
             } else {
                 responseList.setMessage("SUB_TOOL_NUM_SAME_AS_TOOLNUM_ERROR");
             }
+        }
+        if(request.getSingleSelection() != null && notSavedSubToolList.size() > 0) {
+            responseList.setMessage(getTstStationValidationMsg(notSavedSubToolList, request.getSingleSelection()));
         }
         return responseList;
     }

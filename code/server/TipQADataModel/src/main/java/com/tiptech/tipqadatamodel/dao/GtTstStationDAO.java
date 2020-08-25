@@ -1,4 +1,4 @@
-// LINT_TAG 78E4C7BB9C7410E1C6C20D58DD8D19B8CBAD31D59AF3DAE2081A0709495525E7
+// LINT_TAG B06D66E4C4FD5196BAD533BDEE63D9CBCDC73BCF1FE39D5AF87DF1BFB9C1FC89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -139,6 +139,17 @@ public class GtTstStationDAO extends BaseDAO {
         }
         auditTrail.setTestStationAuditTrailList(result);
         return auditTrail;
+    }
+
+    public boolean alreadyExistInTstStation(String businessUnit, String toolNum, String subToolNum) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "subToolNum", subToolNum));
+        conditions.add(new QueryCondition(ConditionType.NOT_IN, "toolNum", toolNum));
+
+        List<GtTstStation> gtTstStationList = queryList(GtTstStation.class, conditions);
+
+        return gtTstStationList.size() > 0;
     }
     
 }
