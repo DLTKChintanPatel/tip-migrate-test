@@ -161,7 +161,11 @@ class HelpFormController {
                     var counter2 = (tempDataOfFile.match(/</g) || []).length;     //The number of '<' there are in the dataOfFile, so we cna check it nothing will be printed out by deleting all the html tags.
 
                     while (counter2 > 0) {
-                        tempDataOfFile = tempDataOfFile.replace(tempDataOfFile.substring(tempDataOfFile.indexOf("<"), tempDataOfFile.indexOf(">") + 1), "");
+                        if (tempDataOfFile.substring(0, 2) == "&#") {           //If the text starts with "&#"", then it is whitespace.
+                            tempDataOfFile = tempDataOfFile.substring(tempDataOfFile.indexOf('<'));
+                        }
+
+                        tempDataOfFile = tempDataOfFile.replace(tempDataOfFile.substring(tempDataOfFile.indexOf("<"), tempDataOfFile.indexOf(">") + 1), "").trim();
                         --counter2;     //Deletes all the html tags from '<' to '>' with no text between closed brackets.
                     }
 
