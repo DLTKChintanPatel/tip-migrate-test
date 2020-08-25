@@ -79,59 +79,8 @@ class HelpFormController {
         $.get(filePath, function (data) {
             var dataOfFile = data;      //If I used the global fileData, it had problems getting updated, and would display the whole files data, so there is a temp var that will eventually equal it.
             childScope.update();
-            //dataOfFile = dataOfFile.substring(dataOfFile.indexOf("<body>") + 6).trim();   //Gets the content form the file in the body.
-
-            /*
-    var dataOfFile =  "</aside>" +
-                    "<section class=\"main-section\">" +
-                        "<div class=\"row outer-row\" data-mc-content-body=\"True\">" +
-                            "<h1><a name=\"kanchor1865\"></a>Status Activation</h1>" +
-                            "</div" +
-                            "</div>" +
-                    "</section><a class=\"exit-off-canvas\"></a>" +
-                "</section>" +
-           "</div>" +
-
-     dataOfFile = dataOfFile.substring(dataOfFile.indexOf("<section class=\"main-section\">") + ("<section class=\"main-section\">").length).trim();
-            dataOfFile = dataOfFile.substring(0, dataOfFile.lastIndexOf("</section>"));
-
-            var counterStart = (dataOfFile.match(/<section/g) || []).length;
-            var counterEnd = (dataOfFile.match(/<\/section/g) || []).length;
-
-            while(counterEnd > counterStart) {
-            	dataOfFile = dataOfFile.substring(0, dataOfFile.lastIndexOf("</section>"));
-                --counterEnd;
-            }
-
-            console.log(dataOfFile);
-
-            if (dataOfFile.substring(0, 4) == "<div") {
-                dataOfFile = dataOfFile.substring(dataOfFile.indexOf('>') + 1).trim();
-                dataOfFile = dataOfFile.substring(0, dataOfFile.lastIndexOf("</div")).trim();
-            }
-
-            console.log(dataOfFile);
-*/
-            dataOfFile = dataOfFile.substring(dataOfFile.indexOf("<section class=\"main-section\">") + ("<section class=\"main-section\">").length).trim();
-
-            var counterStart = (dataOfFile.match(/<section/g) || []).length;
-            var counterEnd = (dataOfFile.match(/<\/section/g) || []).length;
-
-            while (counterEnd > counterStart) {
-                dataOfFile = dataOfFile.substring(0, dataOfFile.lastIndexOf("</section>"));
-                --counterEnd;
-            }
-
-            console.log(dataOfFile);
-
-            if (dataOfFile.substring(0, 4) == "<div") {
-                dataOfFile = dataOfFile.substring(dataOfFile.indexOf('>') + 1).trim();
-                dataOfFile = dataOfFile.substring(0, dataOfFile.lastIndexOf("</div")).trim();
-            }
-
-            console.log(dataOfFile);
-
-
+            dataOfFile = dataOfFile.substring(dataOfFile.indexOf("<body>") + 6).trim();   //Gets the content form the file in the body.
+            dataOfFile = dataOfFile.substring(0, dataOfFile.indexOf("</body"));
 
             var displayInfo = false;        //Is something goes wrong in deleting of the title, then this stops the content from being displayed.
 
@@ -141,9 +90,6 @@ class HelpFormController {
             }
 
             if (displayInfo) {
-                //dataOfFile = dataOfFile.substring(0, dataOfFile.lastIndexOf("</script"));
-                //dataOfFile = dataOfFile.replace(dataOfFile.substring(dataOfFile.indexOf("<script")), "");
-
                 var counter = (dataOfFile.match(/<p/g) || []).length;         //These HTML tags are used to count the lines to be displayed in the modal.
                 counter += (dataOfFile.match(/<h/g) || []).length;                //Sub-tags (ex <li>, <tr>, or <th>) are not counted as separate lines.
                 counter += (dataOfFile.match(/<ul/g) || []).length;
