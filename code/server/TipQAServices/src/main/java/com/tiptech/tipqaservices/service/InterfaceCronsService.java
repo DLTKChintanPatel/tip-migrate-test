@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.GtTypeExt;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -882,7 +883,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             if (amRecordList != null && amRecordList.size() > 0) {
                 for (AmRecord record : amRecordList) {
 
-                    AmType amType = auditDAO.getAmType(record.getAuditType(), record.getAuditTypeRev(), record.getBusinessUnit());
+                    AmType amType = auditDAO.getAmType(record.getAuditType(), record.getAuditTypeRev() != null ? record.getAuditTypeRev() : 0, record.getBusinessUnit());
                     AmTypeExt amTypeExt = auditDAO.getAmTypeExt(amType.getAmTypePk());
                     if (amTypeExt == null) {
                         amTypeExt = new AmTypeExt();
@@ -977,6 +978,9 @@ public class InterfaceCronsService extends InterfaceERPService {
         if (gtType == null) {
             gtType = new GtType();
         }
+        if (gtType.getGtTypeExt() == null) {
+            gtType.setGtTypeExt(new GtTypeExt());
+        }
         EmailResponseDTO emailResponse = null;
         Date dateEscalationDue = null;
         Integer escOverdue = getEscOverdueByGtStatus(gtType, notificationType);
@@ -1036,7 +1040,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             record.setToolNumRev(record.getToolNumRev()+1);
                             gtMasterDAO.saveOrUpdateGtMaster(record, false);
                         } else {
-                            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(pmRecord, true);
+                            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(pmRecord, false);
                         }
                         
                         agentLog.addAgentLogDetails(agentInfo, logId,
@@ -1064,7 +1068,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 try {
                     agentLog.addAgentLogDetails(agentInfo, logId,
                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Started to send email for NonconformRecord  : " + record.getToolNum()+ ".",
+                            "Started to send email for GT  : " + record.getToolNum()+ ".",
                             logs);
                     if( "T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact()) || "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact()) || "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
                         GtLocation aRecord = gtLocationDao.getStockRoomLocation(record.getLocation(), record.getGtype(), record.getStockRoom(), "A", buList);
@@ -1146,7 +1150,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         if (ncTaskPlanList != null && ncTaskPlanList.size() > 0) {
             for (NcTaskPlan record : ncTaskPlanList) {
                 Nonconform nonconformRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
-                if ("VD".equals(nonconformRecord.getNcStatus())) {
+                if ("VD".equals(nonconformRecord.getNcStatus()) || "CLS".equals(nonconformRecord.getNcStatus())) {
                     continue;
                 }
                 NcTaskCode ncTaskCode = nonconformanceGeneralDAO.getNcTaskCodeData(record.getTaskCode(), record.getBusinessUnit());
@@ -1160,7 +1164,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 if ( taskEscOverdue != null && taskEscOverdue != 0 ) {
                     dateEscalationDue = dateUtils.addDay(currentDate, taskEscOverdue.intValue());
                 }
-                if (record.getNextEscDate() != null && record.getNextEscDate().compareTo(currentDate) < 1 &&
+                if (ncTaskCode != null && record.getNextEscDate() != null && record.getNextEscDate().compareTo(currentDate) < 1 &&
                     ((ncTaskCode.getTaskPlanType().equals("B") && record.getTaskComplete().equals("F") && record.getInspectComplete().equals("F"))
                     || (ncTaskCode.getTaskPlanType().equals("T") && record.getTaskComplete().equals("F")) 
                     || (ncTaskCode.getTaskPlanType().equals("I") && record.getInspectComplete().equals("F")))) {
@@ -1424,7 +1428,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         if (caTaskPlanList != null && caTaskPlanList.size() > 0) {
             for (CaTaskPlan record : caTaskPlanList) {
                 Correct caRecord = correctiveActionDAO.getCaRecords(record.getBusinessUnit(), record.getCasn());
-                if ("VD".equals(caRecord.getCaStatus())) {
+                if ("VD".equals(caRecord.getCaStatus()) || "CLS".equals(caRecord.getCaStatus())) {
                     continue;
                 }
                 CaTypeHistDTO caTypeHist = caTypeDAO.getCaTypeHistDTO(caRecord.getCaType(),

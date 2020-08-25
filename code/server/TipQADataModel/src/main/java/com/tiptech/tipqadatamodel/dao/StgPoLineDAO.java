@@ -1,4 +1,4 @@
-// LINT_TAG 3A3B83D14446902769E808AC3A545DD4701C6EA8FA6F5FD1BD458D4030A23227
+// LINT_TAG BC0445BC43BF6DDBFAE941B572F0867DD89CFB3D0699154794BC27926918A511
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -46,13 +46,24 @@ public class StgPoLineDAO {
     DateUtils dateUtils;
 
     public List<StgPoLineItem> getPoLines(String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgPoLineItem.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
-        String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgPoLineItem> response = (List<StgPoLineItem>) cr.list();
+        List<StgPoLineItem> response = new ArrayList<>();
+        Session session = null;
+        try {
+            session = sessionFactory.openSession();
+            Criteria cr = session.createCriteria(StgPoLineItem.class);
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            cr.add(Restrictions.eq("rStatus", "A"));
+            String transType[] = {"A", "U", "D"};
+            cr.add(Restrictions.in("transType", transType));
+            response = (List<StgPoLineItem>) cr.list();
+        } catch (Exception e) {
+            logger.error("StgPoLineDAO.getPoLines Exception : ", e);
+            throw e;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
         return response;
     }
 
@@ -204,13 +215,24 @@ public class StgPoLineDAO {
     }
 
     public List<StgClauseCode> getClauseCodes(String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(StgClauseCode.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("rStatus", "A"));
-        String transType[] = {"A", "U", "D"};
-        cr.add(Restrictions.in("transType", transType));
-        List<StgClauseCode> response = (List<StgClauseCode>) cr.list();
+        Session session = null;
+        List<StgClauseCode> response = new ArrayList<>();
+        try {
+            session = sessionFactory.openSession();
+            Criteria cr = session.createCriteria(StgClauseCode.class);
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            cr.add(Restrictions.eq("rStatus", "A"));
+            String transType[] = {"A", "U", "D"};
+            cr.add(Restrictions.in("transType", transType));
+            response = (List<StgClauseCode>) cr.list();
+        } catch (Exception e) {
+            logger.error("StgPoLineDAO.getClauseCodes Exception", e);
+            throw e;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
         return response;
     }
 

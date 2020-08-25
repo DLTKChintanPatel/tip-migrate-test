@@ -1,4 +1,4 @@
-// LINT_TAG 9D3E4E4F0061FCABFA85EFFDC4582D43612946E9BB672297DC75B1DCAEA5F7ED
+// LINT_TAG 6852EC40ECB71DC3466DA0D6C620B2394622B47652262ACF56E6873E7D8E3ACA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1048,7 +1048,7 @@ public class InspectionService {
 //            }
 //            inspectQty = inspectQty.negate();
 
-            inspectionUtilService.updateWOAndWOOperationStepRecords( ipRec.getWorkOrder(), ipRec.getBusinessUnit(), null, ipRec.getOperationCode(), Math.toIntExact( ipRec.getStepOrder() ), Math.toIntExact( ipRec.getStepOrderSub() ), true, inspectQty, scrapQty, userInfo.getLoginId(), now );
+            inspectionUtilService.updateWOAndWOOperationStepRecords( ipRec.getWorkOrder(), ipRec.getBusinessUnit(), null, ipRec.getOperationCode(), ( ( ipRec.getStepOrder() != null ) ? Math.toIntExact( ipRec.getStepOrder() ) : 0 ), ( ( ipRec.getStepOrderSub() != null ) ? Math.toIntExact( ipRec.getStepOrderSub() ) : 0 ), true, inspectQty, scrapQty, userInfo.getLoginId(), now );
             
         }
         
@@ -4938,7 +4938,7 @@ public class InspectionService {
     
     //Sample Size calculation
     public  BigDecimal getSampleSizeByCalulation(Session session, String planCode, String currentLevel, String inspectLevel, BigDecimal aql, String businessUnit, Long percentQty, String measurementType, BigDecimal lotQty) {
-        BigDecimal sampleSize = null;
+        BigDecimal sampleSize = BigDecimal.ZERO;
         String letter = null;
         //BigDecimal pq;
         GAqlSample gas;
@@ -4959,18 +4959,20 @@ public class InspectionService {
                 } else {
                     autoLevel = gAutoLevelDAO.getAutoLevel(currentLevel, businessUnit);
                 }
-                switch(autoLevel.getPlanCode()) {
-                    case "%":
-                        //pq = new BigDecimal(autoLevel.getPercentQty());
+                if (autoLevel != null) {
+                    switch(autoLevel.getPlanCode()) {
+                        case "%":
+                            //pq = new BigDecimal(autoLevel.getPercentQty());
 //                        sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
-                        sampleSize = new BigDecimal(((double) autoLevel.getPercentQty()/100) * (lotQty).longValue()); //DDD: changed to mach iframe calculation
-                        break;
-                    case "F":
-                        sampleSize = new BigDecimal(autoLevel.getPercentQty());
-                        break;
-                    default:
-                        sampleSize = BigDecimal.ZERO;
-                        break;
+                            sampleSize = new BigDecimal(((double) autoLevel.getPercentQty()/100) * (lotQty).longValue()); //DDD: changed to mach iframe calculation
+                            break;
+                        case "F":
+                            sampleSize = new BigDecimal(autoLevel.getPercentQty());
+                            break;
+                        default:
+                            sampleSize = BigDecimal.ZERO;
+                            break;
+                    }
                 }
                 break;
             case "Z14":
@@ -5485,7 +5487,7 @@ public class InspectionService {
             }
             critRequest.setBusinessUnit(request.getBusinessUnit());
             
-            critList = inspectionDAO.getSpecificCriteriaForImport(critRequest, businessUnits);
+            critList = inspectionDAO.getSpecificCriteriaForImport(critRequest, businessUnits, ipSetup.getDfltKeyValue());
             
             if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
                 if (critList.getIpCriteriaHistList().size() == 1) {
@@ -5496,7 +5498,7 @@ public class InspectionService {
                 if (missingCriteria.length() == 0) {
                     missingCriteria.append("Unable to Import all Criteria Results. The following Specific Criteria could not be found: ");                    
                 }
-                missingCriteria.append("/n");
+                missingCriteria.append("\n");
                 missingCriteria.append(measurementData.getCritCode());
             }
         }

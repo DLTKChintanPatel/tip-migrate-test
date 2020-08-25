@@ -1,4 +1,4 @@
-// LINT_TAG 56FDF9D3A06B8E9F0D59AD20DD2489EB903755EECCD0B63CE7ECD41F3862B2D0
+// LINT_TAG 86540FC8C039661CEA7FC0B9697599DFC5F72CDB1326A796CAE5EE208673F872
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1677,6 +1677,15 @@ public class GtMasterDAO extends BaseDAO {
         List<GtMaster> response = query.list();
         return response;
 
+    }
+
+    public GtMaster getGtMaster(String toolNum, String businessUnit, String gtype, String stockRoom) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "toolNum", toolNum));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "gtype", gtype));
+        conditions.add(new QueryCondition(ConditionType.EQ, "stockRoom", stockRoom));
+        return querySingle(GtMaster.class, conditions);
     }
 
 }

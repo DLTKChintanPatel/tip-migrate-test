@@ -586,8 +586,16 @@ public class AssetManagementService {
             escNotifyCalib = (int)((escNotifyCalibObj != null) ? escNotifyCalibObj : 0);
             
             if(escNotifyCalib == 0 && "T".equals(gtType.getSendWarnDirectToEscid())) {
-                Integer escOverdueCalibObj = gtType.getEscOverdueCalib();
-                escNotifyCalib = (int)((escOverdueCalibObj != null) ? escOverdueCalibObj : 0);
+                if(gtType.getEscOverdueCalib() != null) {
+                    Integer escOverdueCalibObj = gtType.getEscOverdueCalib();
+                    escNotifyCalib = (int)((escOverdueCalibObj != null) ? escOverdueCalibObj : 0);
+                } else {
+                    return null;
+                }
+            } else {
+                if(gtType.getEscNotifyCalib() == null) {
+                    return null;
+                }
             }
         }
         if (!isNull(gtMaster.getCalDueDate())) {
@@ -606,8 +614,16 @@ public class AssetManagementService {
             escNotifyTran = (int)((escNotifyTranObj != null)? escNotifyTranObj : 0);
             
             if(escNotifyTran == 0 && "T".equals(gtType.getSendWarnDirectToEscid())) {
-                Integer escOverdueTranObj = gtType.getEscOverdueTran();
-                escNotifyTran = (int)((escOverdueTranObj != null) ? escOverdueTranObj : 0);
+                if(gtType.getEscOverdueTran() != null) {
+                    Integer escOverdueTranObj = gtType.getEscOverdueTran();
+                    escNotifyTran = (int)((escOverdueTranObj != null) ? escOverdueTranObj : 0);
+                } else {
+                    return null;
+                }
+            } else {
+                if(gtType.getEscNotifyTran() == null) {
+                    return null;
+                }
             }
         }
         if (!isNull(gtMaster.getDueDate())) {
@@ -625,8 +641,16 @@ public class AssetManagementService {
             escNotifyPm = (int)((escNotifyPmObj != null) ? escNotifyPmObj : 0);
             
             if(escNotifyPm == 0 && "T".equals(gtType.getSendWarnDirectToEscid())) {
-                Integer escOverduePmObj = gtType.getEscOverduePm();
-                escNotifyPm = (int)((escOverduePmObj != null) ? escOverduePmObj : 0);
+                if(gtType.getEscOverduePm() != null) {
+                    Integer escOverduePmObj = gtType.getEscOverduePm();
+                    escNotifyPm = (int)((escOverduePmObj != null) ? escOverduePmObj : 0);
+                } else {
+                    return null;
+                }
+            }  else {
+                if(gtType.getEscNotifyPm() == null) {
+                    return null;
+                }
             }
         }
         if (!isNull(gtPm.getPmDueDate())) {

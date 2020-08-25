@@ -1,4 +1,4 @@
-// LINT_TAG 2D3BE69E61032EE44ACA56E17095461940DEF66BBD9F338214E700EA4FBBA301
+// LINT_TAG 4B2490B3EADC5524CB4B9924AC60DAC3C893ACF74309116723759967EC17BDDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3920,9 +3920,9 @@ public class CorrectiveActionDAO extends BaseDAO {
         if (!req.isReportOptionResponse()) {
             sql.append(" AND (CA_DATE_REQ < :today) ");
         }
-        sql.append(" AND ( (CA_DATE_REQ >= :dateStart and CA_DATE_REQ <= :dateEnd AND (CA_EXTENSION is null or " +
-                "CA_DATE_REQ >= CA_EXTENSION)) OR (CA_EXTENSION >= :dateStart and CA_EXTENSION <= " +
-                " :dateEnd and CA_EXTENSION >= CA_DATE_REQ) ) ");
+        sql.append(" AND (((CA_EXTENSION IS NULL AND CA_DATE_REQ >= :dateStart and CA_DATE_REQ <= :dateEnd) " +
+                "   OR (CA_EXTENSION IS NOT NULL AND CA_EXTENSION >= :dateStart and CA_EXTENSION <= :dateEnd))" +
+                "   AND DATE_RESPONSE_RECEIVED IS NULL) ");
 
         if (!isNullorEmpty(correct.getCanumber())) {
             try {

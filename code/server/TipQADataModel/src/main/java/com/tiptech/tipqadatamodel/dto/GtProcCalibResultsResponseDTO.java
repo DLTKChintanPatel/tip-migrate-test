@@ -1,4 +1,4 @@
-// LINT_TAG 570B1BFEDF84BF88171382695D881873B26C4688FDE944C174A007FF7B11B004
+// LINT_TAG C8289CEAE3464951AFBD4347E1564CC16A05AA563B391119FAE9F067FEB780DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,6 +64,9 @@ public class GtProcCalibResultsResponseDTO extends BaseDTO{
     
     private GtMaster gtMasterRec;
     private List<GtStatus> statusList;
+
+    private boolean critResultDescValidFailed;
+    private List<String> critResultDescFailedCriteriaList;
 
     public GtProcCalibResultsResponseDTO() {
     }
@@ -338,6 +341,22 @@ public class GtProcCalibResultsResponseDTO extends BaseDTO{
 
     public void setToolNum(String toolNum) {
         this.toolNum = toolNum;
+    }
+
+    public boolean isCritResultDescValidFailed() {
+        return critResultDescValidFailed;
+    }
+
+    public void setCritResultDescValidFailed(boolean critResultDescValidFailed) {
+        this.critResultDescValidFailed = critResultDescValidFailed;
+    }
+
+    public List<String> getCritResultDescFailedCriteriaList() {
+        return critResultDescFailedCriteriaList;
+    }
+
+    public void setCritResultDescFailedCriteriaList(List<String> critResultDescFailedCriteriaList) {
+        this.critResultDescFailedCriteriaList = critResultDescFailedCriteriaList;
     }
 
     @Override

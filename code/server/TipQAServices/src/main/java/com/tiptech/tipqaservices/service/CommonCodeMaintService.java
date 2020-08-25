@@ -1,4 +1,4 @@
-// LINT_TAG EDDF82D196043C597CEA4732D8BA1B549EEAAB52B7C4E455A6A77DAB628E9DA8
+// LINT_TAG E2788B34ADEE5970CBF43EBC9E2BD0B7EBFF6FE9D92988BDC7E0704037FB42CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -297,6 +297,7 @@ import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationUpdateReques
 import com.tiptech.tipqadatamodel.dto.EndUsePartModelLoginIdRelationUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormAssetNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
@@ -401,6 +402,8 @@ import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateRequestDTO;
@@ -606,6 +609,8 @@ import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
+import com.tiptech.tipqaservices.util.ResultAndMessage;
 import org.apache.commons.collections.map.MultiKeyMap;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -908,6 +913,9 @@ public class CommonCodeMaintService {
 
     @Autowired
     private UserInfo userInfo;
+
+    @Autowired
+    private ValidationService validationService;
 
     @Autowired
     private WarehouseDAO warehouseDAO;
@@ -1661,6 +1669,14 @@ public class CommonCodeMaintService {
             programDAO.updateSaveProgramCode(request.getProgramRecord(), request.isIsNew());
             response.setProgramRecord(programDAO.getProgram(request.getProgramRecord().getProgramCode(), businessUnits));
         }
+        return response;
+    }
+
+    public ProgramCodeResponseDTO getProgramCode(ProgramCodeRequestDTO request) throws Exception {
+        ProgramCodeResponseDTO response = new ProgramCodeResponseDTO();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        GProgramCode programCode = programDAO.getProgram(request.getProgramRecord().getProgramCode(), businessUnits);
+        response.setProgramRecord(programCode);
         return response;
     }
 
@@ -3773,7 +3789,6 @@ public class CommonCodeMaintService {
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
                 crit.setMinimumDecimalPrecision(calHist.getMinimumDecimalPrecision());
-                crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
             } else if(("S").equals(crit.getCritType()) || ("D").equals(crit.getCritType())){
                 GtCalCriteriahst calHist = gtCalCriteriaSpecificDAO.getCommonCalibration(crit.getBusinessUnit(), crit.getCritRev(), crit.getCritSn());
                 //If history doesn't have criteria then return the latest crit record from regular table
@@ -3803,7 +3818,6 @@ public class CommonCodeMaintService {
                 crit.setPassFailRequired(calHist.getPassFailRequired());
                 crit.setAttachmentGrpTemplate(calHist.getAttachmentGrpTemplate());
                 crit.setMinimumDecimalPrecision(calHist.getMinimumDecimalPrecision());
-                crit.setInstAttachmentGrp(calHist.getAttachmentGrp());
             } else {
                 //blank criteria
                 //crit.setCritDesc("INFO");
@@ -4136,10 +4150,41 @@ public class CommonCodeMaintService {
         return response;
     }
 
+    public boolean addThisFailure(ResultAndMessage resultPair, ValidationType validation, boolean userAcceptedWarnings) {
+        boolean fail = (!resultPair.isSuccessful && (validation != ValidationType.Lookup || (validation == ValidationType.Lookup && !userAcceptedWarnings)));
+        return fail;
+    }
+
+    private Map<String, String> validateToolRepair(String gType, String businessUnit, List<String> businessUnitList, String workOrder, List<String> warningAccepted){
+        Map<String, String> fails = new HashMap();
+        ResultAndMessage resultPair;
+        ValidationType validation;
+        GtType gtTypeMain = gtTypeDAO.getGtType(gType, businessUnit, businessUnitList);
+        if (warningAccepted.contains("workOrder") == false){
+            validation = ValidationType.fromString(gtTypeMain.getWoValidate());
+            resultPair = validationService.validateWorkOrder(workOrder, businessUnit, validation);
+            if (addThisFailure(resultPair, validation, false)) {
+                fails.put("workOrder", validation.getText());
+            }
+        }
+        return fails;
+    }
+
     public GtRepairResponseDTO saveOrUpdateToolRepair(GtRepairRequestDTO req) throws Exception {
         GtRepairResponseDTO response = new GtRepairResponseDTO();
         GtRepair gtRepair = null;
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(req.getToolNum(), req.getBusinessUnit(), req.getGtype(), req.getStockRoom());
+        if(gtMaster == null) {
+            response.setMessage("PLEASE_ENTER_A_VALID_ASSET_NUMBER");
+            return response;
+        }
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        Map<String, String> fails = validateToolRepair(req.getGtype(), req.getBusinessUnit(), businessUnits, req.getWorkOrder(), req.getWarningAccepted());
+        if(!fails.isEmpty() && req.isContinueWithoutValidation() == false){
+            response.setFailsList(fails);
+            return response;
+        }
+
         gtRepair = gtRepairDAO.getToolRepair(req.getRepairSn(), businessUnits);
         GtRepair newgtRepair = new GtRepair();
         if(gtRepair == null && !req.isIsNew()) {
@@ -4727,6 +4772,25 @@ public class CommonCodeMaintService {
 
     }
 
+    boolean isValidStdAssetNumber(GtStdUsedRequestDTO req, GtStdUsedResponeListDTO responseList) {
+        if(req.isIsDeleted()){
+            return true;
+        }
+        FindFormAssetNumberRequestDTO request = new FindFormAssetNumberRequestDTO();
+        request.setBusinessUnit(req.getBusinessUnit());
+        request.setToolNum(req.getStdToolNum());
+        List<GtMaster> response = gtMasterDAO.findAssetNumberList(request, "A", new ArrayList<>());
+        if(response.size() == 0){
+            responseList.setMessage("INVALID_ASSET_NUMBER");
+            return false;
+        }
+        if(!response.get(0).getGtype().equals(req.getGtype()) || !response.get(0).getStockRoom().equals(req.getStockRoom())){
+            responseList.setMessage("PLEASE_ENTER_A_VALID_STANDARD_ASSET_NUMBER_FROM_THE_CURRENTLY_SELECTED_STOCK_ROOM_ASSET_TYPE_COMBINATION");
+            return false;
+        }
+        return true;
+    }
+
     public GtStdUsedResponeListDTO saveAndUpdareGtStdUsed(GtStdUsedRequestListDTO request) throws SQLException {
         GtStdUsedResponeListDTO responseList = new GtStdUsedResponeListDTO();
         String toolNum = request.getToolNum();
@@ -4735,6 +4799,8 @@ public class CommonCodeMaintService {
         String whoModified = userInfo.getLoginId();
         for (GtStdUsedRequestDTO req : request.getGtStdUsedRequestList()) {
             GtStdUsed gtStdUsed = null;
+            req.setStockRoom(gtMaster.getStockRoom());
+            req.setGtype(gtMaster.getGtype());
             gtMaster.setToolNumDesc(req.getToolNumDesc());
             gtMaster.setGtype(req.getGtype());
             gtMaster.setStockRoom(req.getStockRoom());
@@ -4764,23 +4830,26 @@ public class CommonCodeMaintService {
             gtMaster.setStatusCodeDate(req.getStatusCodeDate());
             gtMaster.setLastCalBy(req.getLastCalBy());
             gtMaster.setPartRevision(req.getPartRevision());
-            if (req.isIsNew()) {
-                gtStdUsed = new GtStdUsed(0, toolNum, req.getStdToolNum(), req.getAppliesToCalibration(), req.getAppliesToPm(), null, whoModified, null, req.getBusinessUnit());
-                gtStdUsedDAO.saveOrUpdate(gtStdUsed, req.isIsNew());
-                //    gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
-            } else if (req.isIsDeleted()) {
-                gtStdUsedDAO.deleteGtStdUsed(req.getBusinessUnit(), req.getToolNum(), req.getStdToolNum());
-            } else {
-                gtStdUsed = gtStdUsedDAO.getGtStdUsed(req.getBusinessUnit(), toolNum, req.getStdToolNum());
+
+            if(isValidStdAssetNumber(req, responseList)) {
+                if (req.isIsNew()) {
+                    gtStdUsed = new GtStdUsed(0, toolNum, req.getStdToolNum(), req.getAppliesToCalibration(), req.getAppliesToPm(), null, whoModified, null, req.getBusinessUnit());
+                    gtStdUsedDAO.saveOrUpdate(gtStdUsed, req.isIsNew());
+                    //    gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
+                } else if (req.isIsDeleted()) {
+                    gtStdUsedDAO.deleteGtStdUsed(req.getBusinessUnit(), req.getToolNum(), req.getStdToolNum());
+                } else {
+                    gtStdUsed = gtStdUsedDAO.getGtStdUsed(req.getBusinessUnit(), toolNum, req.getStdToolNum());
 //                gtStdUsed.setToolNum(toolNum);
-                gtStdUsed.setStdToolNum(req.getStdToolNum());
-                gtStdUsed.setAppliesToCalibration(req.getAppliesToCalibration());
-                gtStdUsed.setAppliesToPm(req.getAppliesToPm());
-                gtStdUsed.setBusinessUnit(req.getBusinessUnit());
-                gtStdUsed.setDateModified(dateUtils.getCurrentDBDate());
-                gtStdUsed.setWhoModified(whoModified);
-                gtStdUsedDAO.saveOrUpdate(gtStdUsed, req.isIsNew());
-                //  gtMasterDAO.saveOrUpdate(gtMaster, false);
+                    gtStdUsed.setStdToolNum(req.getStdToolNum());
+                    gtStdUsed.setAppliesToCalibration(req.getAppliesToCalibration());
+                    gtStdUsed.setAppliesToPm(req.getAppliesToPm());
+                    gtStdUsed.setBusinessUnit(req.getBusinessUnit());
+                    gtStdUsed.setDateModified(dateUtils.getCurrentDBDate());
+                    gtStdUsed.setWhoModified(whoModified);
+                    gtStdUsedDAO.saveOrUpdate(gtStdUsed, req.isIsNew());
+                    //  gtMasterDAO.saveOrUpdate(gtMaster, false);
+                }
             }
             GtStdUsedRequestDTO gtStdUsedRequestDTO = new GtStdUsedRequestDTO();
             gtStdUsedRequestDTO.setToolNum(toolNum);

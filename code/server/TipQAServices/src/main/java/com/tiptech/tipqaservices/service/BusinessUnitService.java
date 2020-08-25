@@ -1,4 +1,4 @@
-// LINT_TAG 934F45D88AEA11E46315AB447FAD641B612EC50B38A5673F9A80CD780B8D0A9F
+// LINT_TAG 448395A2239483A5F622E515E7DE5BD107D497A8B2423AF26DCDE6D44D51C081
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 
 package com.tiptech.tipqaservices.service;
+
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitHelperDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
@@ -47,6 +48,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.BusinessUnitListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateBusinessUnitRequestDTO;
+import org.apache.commons.codec.binary.Base64;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -405,7 +407,8 @@ public class BusinessUnitService {
             GBusinessUnit buFromDbOld = businessUnitDao.getGBusinessUnit(reqBuObj.getBusinessUnit(), session);
             
             buFromDb = new GBusinessUnit();
-            BeanUtils.copyProperties(buFromDbOld, buFromDb);
+            String[] ignoreProperties = {"reportHeaderImage"};
+            BeanUtils.copyProperties(buFromDbOld, buFromDb, ignoreProperties);
             
             BeanUtils.copyProperties(reqBuObj, buFromDb, PropertyHelper.getNullPropertyNames(reqBuObj));
             if (reqBuObj.getReportImageFilename() == null ) {
@@ -428,6 +431,7 @@ public class BusinessUnitService {
             }
             buFromDbOld.setRStatus("I");
             businessUnitDao.updateBusinessUnit(session, buFromDb, request.getStrReportHeaderImage(), buFromDbOld);
+            buFromDbOld.setReportHeaderImage(null);
             
             /**
              * This is a one-time execution at the business unit. Once the parameter is
@@ -469,8 +473,10 @@ public class BusinessUnitService {
             }
             BusinessUnitDTO buDTO = new BusinessUnitDTO();
             PropertyHelper.copyProperties(buFromDb, buDTO);
-            buDTO.setReportHeaderImageFromBlob(buFromDb.getReportHeaderImage());
+            buDTO.setReportHeaderImage(Base64.decodeBase64(request.getStrReportHeaderImage()));
             buFromDb.setReportHeaderImage(null);
+//            buDTO.setReportHeaderImageFromBlob(buFromDb.getReportHeaderImage());
+//            buFromDb.setReportHeaderImage(null);
             if(buDTO.getBuIsMasterBu().equals("T") || isNullorEmpty(buDTO.getParentBu()) || buDTO.getParentBu().equals(buDTO.getBusinessUnit())){
                 buDTO.setParentId("0");
             } else{

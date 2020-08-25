@@ -1,4 +1,4 @@
-// LINT_TAG 63AABD1D5FE6BA481B66F916B6C992666B494446DAB6D3B5A609BD058AB92CAE
+// LINT_TAG 96094A5CB775688D714EC4A2E901A6E8D4D0722263B2E1BA124B4EFB08B4A5B8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1867,11 +1867,11 @@ public class ReceivingInspectionService {
                     break;
                 case "M":
                     validationType = ValidationType.Lookup;
-                    resultPair = validationService.validatePartRev(session, riRecord.getPartNumber(), riRecord.getPartRevision(), buList, validationType);
+                    resultPair = validationService.validatePartRev(session, riRecord.getPartNumber(), req.getPartRevision(), buList, validationType);
                     break;
                 case "P":
                     validationType = ValidationType.Validation;
-                    resultPair = validationService.validatePartRev(session, riRecord.getPartNumber(), riRecord.getPartRevision(), buList, validationType);
+                    resultPair = validationService.validatePartRev(session, riRecord.getPartNumber(), req.getPartRevision(), buList, validationType);
                     break;
                 default:
                     validationType = ValidationType.Off;
@@ -4469,6 +4469,41 @@ public class ReceivingInspectionService {
             }
         }
 
+        if("T".equals(riSetup.getAllowAutoGenTraceCode())) {
+            GProgramCode program = programDAO.getProgram(riRecord.getProgramCode(), buList);
+            boolean proceed = true;
+            if(!isNull(program) && !"T".equals(program.getUseAutogenTraceInRi())) {
+                proceed = false;
+            }
+            if(proceed) {
+                if ("L".equals(riSetup.getTraceCodeMethod())) {
+                    List<String> businessUnits = new ArrayList<>();
+                    businessUnits.add(riRecord.getBusinessUnit());
+                    List<RiTransactDTO> oldList = receivingDAO.getOldRiTransactList(session, riRecord.getReceiverNum(), businessUnits);
+                    long latestLongTraceCode = getLatestLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), oldList);
+                    for(RiTransact rt : req.getTransactList()) {
+                        if(isNullorEmpty(rt.getTraceCode()) && rt.getRiTransactSn() == 0) {
+                            rt.setTraceCode(generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
+                            latestLongTraceCode = (latestLongTraceCode + 1) % 1000;
+                        }
+                    }
+                } else {
+                    Long latestShortTraceCode = parseShortTraceCode(riSetup.getLastShortValueUsed());
+                    if(isNull(latestShortTraceCode)) {
+                        latestShortTraceCode = 0L;
+                    }
+                    for(RiTransact rt : req.getTransactList()) {
+                        if(isNullorEmpty(rt.getTraceCode()) && rt.getRiTransactSn() == 0) {
+                            latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
+                            rt.setTraceCode(generateShortTraceCode(latestShortTraceCode));
+                        }
+                    }
+                    riSetup.setLastShortValueUsed(generateShortTraceCode(latestShortTraceCode));
+                    session.saveOrUpdate(riSetup);
+                }
+            }
+        }
+
         for(RiTransact rt : req.getTransactList()) {
             transactMinInfo(rt, riRecord);
             rt.setWhoResp(isFromInterface ? EnumTypes.LOG_MESSAGE.SYSTEM.getValue() : userInfo.getLoginId());
@@ -4481,6 +4516,107 @@ public class ReceivingInspectionService {
         response.setTransactList(tlist);
 
         return response;
+    }
+
+    public long getLatestLongTraceCode(String receiverNum, String businessUnit, List<RiTransactDTO> tlist) {
+        long current = 1;
+        long riTransactSn = 0;
+        for(RiTransactDTO dto : tlist) {
+            Long dtoTraceCode = parseLongTraceCode(receiverNum, businessUnit, dto.getTraceCode());
+            if ((dto.getRiTransactSn() > riTransactSn) && !isNull(dtoTraceCode)) {
+                riTransactSn = dto.getRiTransactSn();
+                current = (dtoTraceCode + 1) % 1000;
+            }
+        }
+        return current;
+    }
+
+    public Long parseLongTraceCode(String receiverNum, String businessUnit, String code) {
+        if(isNull(code)) {
+            return null;
+        }
+        if(code.length() >= businessUnit.length()) {
+            if(!code.substring(0, businessUnit.length()).equals(businessUnit)) {
+                return null;
+            } else {
+                code = code.substring(businessUnit.length());
+            }
+        }
+        if(code.length() >= receiverNum.length()) {
+            if(!code.substring(0, receiverNum.length()).equals(receiverNum)) {
+                return null;
+            } else {
+                code = code.substring(receiverNum.length());
+            }
+        }
+        if(code.length() == 3) {
+            try {
+                Long value = Long.valueOf(code);
+                if(value >= 0) {
+                    return value;
+                } else {
+                    return null;
+                }
+            } catch (NumberFormatException e) {
+                return null;
+            }
+        } else {
+            return null;
+        }
+    }
+
+    public String generateLongTraceCode(String receiverNum, String businessUnit, long code) {
+        StringBuilder sb = new StringBuilder();
+        code = code % 1000;
+        while(code > 0) {
+            long digit = code % 10;
+            char letter = (char)((int)digit + (int)'0');
+            sb.insert(0, letter);
+            code = code / 10;
+        }
+        while(sb.length() < 3) {
+            sb.insert(0, '0');
+        }
+        sb.insert(0, receiverNum);
+        sb.insert(0, businessUnit);
+        return sb.toString();
+    }
+
+    public Long parseShortTraceCode(String code) {
+        if(isNull(code)) {
+            return null;
+        }
+        if(code.length() != 5) {
+            return null;
+        }
+        long current = 0;
+        for(int i = 0; i < code.length(); i++) {
+            int codePoint = (int)code.charAt(i);
+            if(codePoint < (int)'A' || codePoint > (int)'Z') {
+                return null;
+            }
+            current = (current * 26) + (codePoint - (int)'A');
+        }
+        return current;
+    }
+
+    public String generateShortTraceCode(long code) {
+        StringBuilder sb = new StringBuilder();
+        while(code > 0) {
+            long digit = code % 26;
+            char letter = (char)((int)digit + (int)'A');
+            sb.insert(0, letter);
+            code = code / 26;
+        }
+        while(sb.length() < 5) {
+            sb.insert(0, 'A');
+        }
+        if(sb.length() == 5) {
+            return sb.toString();
+        } else {
+            String string = sb.toString();
+            return string.substring(string.length() - 5);
+        }
     }
 
     @Transactional
@@ -5310,12 +5446,45 @@ public class ReceivingInspectionService {
         newTransact.setQtySn(splitQty);
         newTransact.setDateTransact(dateUtils.getCurrentDBDate());
         newTransact.setWhoResp(userInfo.getLoginId());
+
+        String businessUnit = req.getBusinessUnit();
+        List<String> buList = businessUnitService.getBusinessUnitList(session, businessUnit);
+        RiSetup riSetup = riSetupDAO.getSiConfig(session, businessUnit);
+
+        if("T".equals(riSetup.getAllowAutoGenTraceCode())) {
+            GProgramCode program = programDAO.getProgram(riRecord.getProgramCode(), buList);
+            boolean proceed = true;
+            if(!isNull(program) && !"T".equals(program.getUseAutogenTraceInRi())) {
+                proceed = false;
+            }
+            if(proceed) {
+                if ("L".equals(riSetup.getTraceCodeMethod())) {
+                    List<String> businessUnits = new ArrayList<>();
+                    businessUnits.add(riRecord.getBusinessUnit());
+                    List<RiTransactDTO> oldList = receivingDAO.getOldRiTransactList(session, riRecord.getReceiverNum(), businessUnits);
+                    long latestLongTraceCode = getLatestLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), oldList);
+                    if(isNullorEmpty(newTransact.getTraceCode()) && newTransact.getRiTransactSn() == 0) {
+                        newTransact.setTraceCode(generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
+                        latestLongTraceCode = (latestLongTraceCode + 1) % 1000;
+                    }
+                } else {
+                    Long latestShortTraceCode = parseShortTraceCode(riSetup.getLastShortValueUsed());
+                    if(isNull(latestShortTraceCode)) {
+                        latestShortTraceCode = 0L;
+                    }
+                    latestShortTraceCode = (latestShortTraceCode + 1) % 11881376;
+                    newTransact.setTraceCode(generateShortTraceCode(latestShortTraceCode));
+                    riSetup.setLastShortValueUsed(generateShortTraceCode(latestShortTraceCode));
+                    session.saveOrUpdate(riSetup);
+                }
+            }
+        }
+
         riTransactDAO.saveRiTransact(session, newTransact);
 
         sourceTransact.setQtySn(newSourceValue);
         riTransactDAO.saveRiTransact(session, sourceTransact);
         session.flush();
-        List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
 
         List<RiTransactDTO> list = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), buList);
 
@@ -7247,7 +7416,7 @@ public class ReceivingInspectionService {
                 if (missingCriteria.length() == 0) {
                     missingCriteria.append("Unable to Import all Criteria Results. The following Specific Criteria could not be found: ");
                 }
-                missingCriteria.append("/n");
+                missingCriteria.append("\n");
                 missingCriteria.append(measurementData.getCritCode());
             }
         }
