@@ -1,4 +1,4 @@
-// LINT_TAG 6852EC40ECB71DC3466DA0D6C620B2394622B47652262ACF56E6873E7D8E3ACA
+// LINT_TAG 5278E881A40255042423B962C08239E4CEE9A03ED09EAA3C9B4BDB2B67F44E17
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2965,13 +2965,15 @@ public class InspectionService {
                         ipTransact = new IpTransact();
                         BeanUtils.copyProperties( ipTransact, ipRecord );
                     }
-                    
+
                     ipTransact.setDateTransact( currentDBDate );
                     ipTransact.setMrpStatus( "A" );
                     ipTransact.setWhoResp(req.getInspBy() );
                     ipTransact.setUidConfirmed( "F" );
                     ipTransact.setQuantity( ipRecord.getLotQty() );
-                    transactionDAO.saveIpTransact( ipTransact );
+                    //should be writing sn record not ip transact record -- piggy backing off serialized write sn record.
+                    writeSnTestInspectRecord( ipRecord, ipTransact );
+                    //transactionDAO.saveIpTransact( ipTransact );
                     writeWoUpdates = true;
                 }
             }
