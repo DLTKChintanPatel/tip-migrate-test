@@ -1,4 +1,4 @@
-// LINT_TAG E8576AAE1A0E7C15AB5ED94F1CAD909E8C5234359356997C50521CD396F1EBA5
+// LINT_TAG E936FC517B19DADF0CDBB8C63D09E318043A637377B8ACB043A6A562A72E7F21
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3410,9 +3410,9 @@ class TcDetailController extends TraceableConfigurationController {
         if (this.newTcRecord.ulSerialNumber) {
             this.serialAssignListGridData = [];
             let params = {
-                "internalSn": this.newTcRecord.ulSerialNumber ? this.newTcRecord.ulSerialNumber : "",
-                "partNumber": this.newTcRecord.ulPartNumber ? this.newTcRecord.ulPartNumber : "",
-                "workOrder": this.newTcRecord.workOrder ? this.newTcRecord.workOrder : "",
+                "internalSn":   this.newTcRecord.ulSerialNumber ? this.newTcRecord.ulSerialNumber : "",
+                "partNumber":   this.newTcRecord.ulPartNumber ? this.newTcRecord.ulPartNumber : "",
+                "workOrder":    this.newTcRecord.workOrder ? this.newTcRecord.workOrder : "",
                 "businessUnit": this.userData.businessUnit
 
             };
