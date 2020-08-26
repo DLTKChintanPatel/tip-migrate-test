@@ -355,6 +355,29 @@ public class GtToolUseDAO extends BaseDAO{
         
         return isSuccess;
     }
+
+    public boolean saveOrUpdateAssetUsageRecord(GtMasterUsage gtMasterUsage) {
+        Transaction tx = null;
+        Boolean isSuccess = false;
+
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(gtMasterUsage);
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+
+        return isSuccess;
+    }
     
     
     
