@@ -92,8 +92,9 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-                            <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.screenIsViewOnly == true" id="instructionsMemo" class="form-control textarea-smaller"
-                                rows="7" ng-model="vm.DmTaskCodeNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
+                            <div id="instructionsMemo" dx-html-editor="vm.getEditorConfig()"></div>
+                            <!-- <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.screenIsViewOnly == true" id="instructionsMemo" class="form-control textarea-smaller"
+                                rows="7" ng-model="vm.DmTaskCodeNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea> -->
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

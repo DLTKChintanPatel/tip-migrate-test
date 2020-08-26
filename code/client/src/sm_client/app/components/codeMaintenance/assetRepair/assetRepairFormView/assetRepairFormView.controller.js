@@ -128,27 +128,67 @@ class assetRepairFormViewController extends AssetRepairController {
         this.getRepairCodeList();
     }
 
-    validateGtype() {
-        if (this.record.gtype) {
-            if (this.userData.gtData.stockRoomList.findIndex(item => item.gtype == this.record.gtype) == -1) {
-                this.warningMessage = this.vari[0].CANNOT_ACCESS_ASSET_TYPE;
-                this.warningMessOkClickAction = () => {
-                    this.record.gtype = this.userData.gtData.gtype;
-                    setTimeout(() => {
-                        $('#repairGtype').focus();
-                    }, 500);
-                };
-                angular.element('#warningMessassetRepairFormView').modal('show');
-            }
-        } else {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_TYPE;
-            this.warningMessOkClickAction = () => {
-                this.record.gtype = this.userData.gtData.gtype;
-                setTimeout(() => {
-                    $('#repairGtype').focus();
-                }, 500);
+    // validateGtype() {
+    //     if (this.record.gtype) {
+    //         if (this.userData.gtData.stockRoomList.findIndex(item => item.gtype == this.record.gtype) == -1) {
+    //             this.warningMessage = this.vari[0].CANNOT_ACCESS_ASSET_TYPE;
+    //             this.warningMessOkClickAction = () => {
+    //                 this.record.gtype = this.userData.gtData.gtype;
+    //                 setTimeout(() => {
+    //                     $('#repairGtype').focus();
+    //                 }, 500);
+    //             };
+    //             angular.element('#warningMessassetRepairFormView').modal('show');
+    //         }
+    //     } else {
+    //         this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_TYPE;
+    //         this.warningMessOkClickAction = () => {
+    //             this.record.gtype = this.userData.gtData.gtype;
+    //             setTimeout(() => {
+    //                 $('#repairGtype').focus();
+    //             }, 500);
+    //         };
+    //         angular.element('#warningMessassetRepairFormView').modal('show');
+    //     }
+    // }
+
+    validateAssetNumber() {
+        if (this.record.toolNum) {
+            let params = {
+                "toolNum":      this.record.toolNum,
+                "businessUnit": this.userData.businessUnit
             };
-            angular.element('#warningMessassetRepairFormView').modal('show');
+            this.dataService.getGTMasterRecord(params).then(result => result.data).then(data => {
+                if (data) {
+                    if (this.userData.gtData.stockRoomList.findIndex(item => item.gtype == data.gtype && item.stockRoom == data.stockRoom) == -1) {
+                        this.warningMessage = this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION;
+                        this.warningMessOkClickAction = () => {
+                            setTimeout(() => {
+                                $('#repairAssetNumber').focus();
+                            }, 100);
+                        };
+                        angular.element('#warningMessassetRepairFormView').modal('show');
+                    } else if (this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T' && (data.gtype != this.userData.gtData.gtype || data.stockRoom != this.userData.gtData.stockRoom)) {
+                        this.warningMessage = this.vari[0].CANNOT_ACCESS_ASSET_TYPE_AND_STOCK_ROOM_COMBINATION;
+                        this.warningMessOkClickAction = () => {
+                            setTimeout(() => {
+                                $('#repairAssetNumber').focus();
+                            }, 100);
+                        };
+                        angular.element('#warningMessassetRepairFormView').modal('show');
+                    } else {
+                        this.record.gtype = data.gtype;
+                    }
+                } else {
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_ASSET_NUMBER;
+                    this.warningMessOkClickAction = () => {
+                        setTimeout(() => {
+                            $('#repairAssetNumber').focus();
+                        }, 100);
+                    };
+                    angular.element('#warningMessassetRepairFormView').modal('show');
+                }
+            });
         }
     }
 
@@ -193,18 +233,22 @@ class assetRepairFormViewController extends AssetRepairController {
     openToolNumberFindForm() {
         angular.element('#assetNumberQuery').modal('show');
         let gtData = {
-            "gtype":       this.userData.gtData.gtype,
-            "stockRoom":   this.userData.gtData.stockRoom,
-            "calStandard": false,
-            "readOnly":    false
+            "gtype":         this.userData.gtData.gtype,
+            "stockRoom":     this.userData.gtData.stockRoom,
+            "calStandard":   false,
+            "stockRoomList": this.userData.gtData.stockRoomList,
+            "readOnly":      this.userData.gtData.gtPwadmin.limitRepairToCurrGtype === 'T'
         };
         openAssetNumberFindForm(this, false, gtData, null);
     }
 
     assetNumberFindFormGridClickOK(rows) {
         angular.element('#assetNumberQuery').modal('hide');
-        this.record.toolNum = rows[0].toolNum;
-        this.recordEdited();
+        if (rows && rows.length > 0 && rows[0]) {
+            this.record.toolNum = rows[0].toolNum;
+            this.record.gtype = rows[0].gtype;
+            this.recordEdited();
+        }
     }
 
     commentAttachmentSaveEvent(attachment) {
