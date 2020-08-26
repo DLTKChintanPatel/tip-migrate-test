@@ -1,4 +1,4 @@
-// LINT_TAG 99D08FD08FA390B890B227229F57F0AC60DA1AA341B94A615298942E68FE259C
+// LINT_TAG 38A81316B897D2256F6BBE365C346C8B9C86C5B58E68639B586E54C7CA6CC57C
 'use strict';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
@@ -73,6 +73,9 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
             shipperDocDiff = this.monthDiff(this.record.shipperDocFrom, this.record.shipperDocTo);
         }
         if (dateTakenDiff >= 0 && dateDueDiff >= 0 && shipperDocDiff >= 0) {
+            if (this.record.supplier) {
+                this.dataService.addMRUEntry('supplierMRU', this.record.supplier);
+            }
             this.downloadReport();
         } else {
             this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DATE_RANGE, this.enums.MESSAGE_DIALOG_BOX.OK);

@@ -1,4 +1,4 @@
-// LINT_TAG 46A68CD6876A86A70C288741D1AEC584C905A99732C01D07284D15BFBB52649D
+// LINT_TAG 7B82C7FD6ED723B2632F43A6659CBA2B434E1DC0826EF520698BFCCDA56FB697
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -568,7 +568,8 @@ class GTMasterController extends CodeMaintenanceController {
                         if (item) {
                             item.drawRedBorder = true;
                             str = this.vari[0].ENTER_VALID_VARIABLE;
-                            errorMsg += str.replace("%1%", this.vari[0][item.displayLabelID]) + '\n';
+                            let fieldLabelKey = key == "poNumber" ? "PO_NUMBER_PO_LINE_NUMBER_COMBINATION" : item.displayLabelID;
+                            errorMsg += str.replace("%1%", this.vari[0][fieldLabelKey]) + '\n';
                             if (this.focusId == "") {
                                 this.focusId = key;
                             }
@@ -618,6 +619,7 @@ class GTMasterController extends CodeMaintenanceController {
             "commRefNum":     this.vari[0].PROCEDURE_CODE,
             "partNumber":     this.vari[0].PART_NUMBER,
             "toolClass":      this.vari[0].ASSET_CLASSIFICATION,
+            "poNumber":       this.vari[0].PO_NUMBER_PO_LINE_NUMBER_COMBINATION,
         };
         return elementDisplayId;
     }
@@ -649,7 +651,8 @@ class GTMasterController extends CodeMaintenanceController {
             let displayId = key;
             let lookUpElement = this.lookUpUIElementById[key];
             if (lookUpElement) {
-                displayId = this.vari[0][lookUpElement.displayLabelID];
+                let fieldLabelKey = key == "poNumber" ? "PO_NUMBER_PO_LINE_NUMBER_COMBINATION" : lookUpElement.displayLabelID;
+                displayId = this.vari[0][fieldLabelKey];
             } else if ( this.vari[0][this.domain.lookUpField[displayId]]) {
                 displayId = this.vari[0][this.domain.lookUpField[displayId]];
             }

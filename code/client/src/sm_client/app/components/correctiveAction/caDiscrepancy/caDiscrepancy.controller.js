@@ -1,4 +1,4 @@
-// LINT_TAG E77FC25C87183F4819BDDAE55B76C8FBA082DDE61596C5E307A8AB4EA879BDAB
+// LINT_TAG 1451A69AAA1398522762932CCA23826A16F776C4438A0D241F202EC7D5641905
 
 'use strict';
 import $log from 'hlog';
@@ -866,7 +866,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     }
 
     setContainmentElementState(element) {
-        if ( this.userData.menuAccessMap.CAtsDiscrepancy336.accessType == "V" &&  this.caRecord.caStatus.match(/^(NEW|NA)$/) && this.caPwadmin.allowFullAccessDiscrep == "F") {
+        if ( this.userData.menuAccessMap.CAtsDiscrepancy336.accessType == "V" &&  this.caRecord.caStatus.match(/^(NEW|NA)$/) && this.caPwadmin.allowFullAccessDiscrep == "T") {
             this.lookUpUIElementById[element].isReadOnly = false;
         } else {
             if (this.getIsStatusViewOnly() ) {

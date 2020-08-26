@@ -1,4 +1,4 @@
-// LINT_TAG D3936C0134DE95AE4ADC904700EB27377806D06C52962B746923E0CF0722DFCB
+// LINT_TAG 2914677917EA30756F7F2EAEF329EE2DE97343530B375D209899C95E653EB8DB
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -13,6 +13,7 @@ import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skill
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openPoNumberFindForm } from '../../../common/poNumberFindForm/poNumberFindForm.controller';
 
 class GTMasterIdentificationController extends GTMasterController {
     constructor(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
@@ -747,6 +748,7 @@ class GTMasterIdentificationController extends GTMasterController {
         this.setElementState("manufacturer", "F", gtType.manufacturerValidate, "F");
         this.setElementState("toolClass", "F", gtType.toolClassValidate, "F");
         this.setElementState("poNumber", "F", gtType.poValidate, "F");
+        this.setElementState("lineNumber", "F", gtType.poValidate, "F");
         this.setElementState("partNumber", "F", gtType.pnValidate, "F");
     }
 
@@ -1631,7 +1633,7 @@ class GTMasterIdentificationController extends GTMasterController {
         this.poDetailView = [
             {
                 "id":                      "poNumber",
-                "elementType":             "input",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "PO_NUMBER",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1639,6 +1641,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "dataSourceName":          "domain.gtMaster",
                 "bindValue":               "poNumber",
                 "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openPoNumberFindForm",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
@@ -1648,7 +1651,7 @@ class GTMasterIdentificationController extends GTMasterController {
             },
             {
                 "id":                      "lineNumber",
-                "elementType":             "input",
+                "elementType":             "number",
                 "displayLabelID":          "PO_LINE",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2211,6 +2214,20 @@ class GTMasterIdentificationController extends GTMasterController {
         angular.element('#manufacturerQuery').modal('hide');
         this.domain.gtMaster.manufacturer = selectedRow[0].manufacturer;
         this.dataModified();
+    }
+
+    openPoNumberFindForm() {
+        angular.element('#poNumberQuery').modal('show');
+        openPoNumberFindForm(this);
+    }
+
+    poNumberFindFormGridClickOK(selectedRows) {
+        angular.element('#poNumberQuery').modal('hide');
+        if (selectedRows && selectedRows.length) {
+            this.domain.gtMaster.poNumber = selectedRows[0].poNumber;
+            this.domain.gtMaster.lineNumber = selectedRows[0].poLine;
+            this.dataModified();
+        }
     }
 
     openContractFindForm() {

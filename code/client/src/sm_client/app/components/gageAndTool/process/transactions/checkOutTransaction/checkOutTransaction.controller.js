@@ -1,4 +1,4 @@
-// LINT_TAG 7818508FF95404D785269C698066641F56F5B1C641FB1389B84E67220D11DBB0
+// LINT_TAG 6F9F29E9C2BF9E73B7F7FDF92C0BAE5C89A607F298F521DDF6D1B546EE6D9264
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -27,19 +27,16 @@ class CheckOutTransactionController extends ComponentController {
         // this.preventDefaultGridContainer = this.enums.PREVENT_DEFAULT_GRID_CONTAINER;
         // this.preventDefaultGridConfig = this.getPreventDefaultGridConfig();
         this.domain.clearTab();
-        if (this.name != 'checkOutTransaction') {
-            this.focusId('checkOutTransactionRequestEmployee');
-        } else {
-            if (!this.domain.transactionDate) {
-                this.checkOutTransactionService.getCurrentDBTime().then(data => {
-                    if (data.message) {
-                        this.domain.transactionDate = new Date();
-                    } else {
-                        this.domain.transactionDate = new Date(data.currentDate);
-                    }
-                    this.resetScreenData();
-                });
-            }
+        this.focusId('gtTransactionOutAssetNumber');
+        if (this.name == 'checkOutTransaction' && !this.domain.transactionDate) {
+            this.checkOutTransactionService.getCurrentDBTime().then(data => {
+                if (data.message) {
+                    this.domain.transactionDate = new Date();
+                } else {
+                    this.domain.transactionDate = new Date(data.currentDate);
+                }
+                this.resetScreenData();
+            });
         }
         if (this.userData.gtData) {
             this.domain.gtPwAdmin = this.userData.gtData.gtPwadmin;
@@ -1039,6 +1036,7 @@ class CheckOutTransactionController extends ComponentController {
         }
         this.setCheckOutCommentsAccessByScreen(true);
         angular.element('#assetNumberQuery').modal('hide');
+        this.focusId('gtTransactionOutAssetNumber');
     }
 
     setCheckOutCommentsAccessByScreen(accessType) {
@@ -1191,6 +1189,14 @@ class CheckOutTransactionController extends ComponentController {
 
     printLabel() {
         this.$scope.$broadcast('GT_TRANSACTION_PRINT_LABELS');
+    }
+
+    keypressOnAssetNumber(keyEvent) {
+        if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
+            this.createRecord();
+            this.domain.header.toolNum = "";
+            this.focusId('gtTransactionOutAssetNumber');
+        }
     }
 }
 

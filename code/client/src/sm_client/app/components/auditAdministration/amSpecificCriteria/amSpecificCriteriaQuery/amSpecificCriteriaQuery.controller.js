@@ -1,4 +1,4 @@
-// LINT_TAG 530941BCCB8BE4CDBAD5EDA623B0E104C447D65281EAFC67BBDC31ED38087401
+// LINT_TAG 146B8C88C5CDA3CE16BD769BDD3E91F51AA5A0B6E69FEC52CD6E4B71257CA4FA
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -55,9 +55,16 @@ class AmSpecificCriteriaQueryController extends AmSpecificCriteriaController {
     }
 
     queryOk () {
+        if (this.domain.query.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.domain.query.partNumber);
+        }
+        if (this.domain.query.supplierNumber) {
+            this.dataService.addMRUEntry('supplierMRU', this.domain.query.supplierNumber);
+        }
         if ( this.domain.query.siteCode ) {
             this.dataService.addMRUEntry( "siteCodeMRU", this.domain.query.siteCode );
         }
+
         let params = {
             "businessUnit": this.userData.businessUnit,
             "critCode":     this.domain.query.critCode,

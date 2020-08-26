@@ -1,4 +1,4 @@
-// LINT_TAG 980FBE1C79CE4FD87946D3A7C84DA9475F3D55B7BFA936FE01C1D783838F0115
+// LINT_TAG EAB3DAF968110D21855CE731A08E057E03708C7C5CA7C12D97C9AE85BC080F58
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -134,7 +134,9 @@ class AssetRepairQueryController extends AssetRepairController {
 
     queryData() {
         $log.info( 'queryData' );
-
+        if (this.record.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+        }
         let repairStartDate = this.dateToFrmtDate(this.record.repairStartDate);
         let repairEndDate = this.dateToFrmtDate(this.record.repairEndDate);
         let params = {

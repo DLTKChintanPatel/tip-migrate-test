@@ -1,4 +1,4 @@
-// LINT_TAG 202A0FF923D2AC29AF9508C2B9F1B0FF5F15DCFCD567DC9B5C2A0013C2FC37F4
+// LINT_TAG 61C0290F74F9540A882B5E0F2DE8CE647191A4662994311F1CA2B59A55516BA7
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -111,8 +111,25 @@ class GtProcessToolCriteriaController extends GtProcessController {
         $( "#gtInspectionImageDiv" ).draggable( {
             "handle": 'img',
         } );
-        self.attachmentBarSetup();
-        self.setScreenAccess(self);
+        self.getSkillLevelsForLoggedInUser().then(() => {
+            self.attachmentBarSetup();
+            self.setScreenAccess(self);
+        });
+    }
+
+    getSkillLevelsForLoggedInUser() {
+        this.loggedInUserSkillLevels = [];
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.getSkillLevelListByLoginId(params).then(data => {
+            if (data.data.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.data.skillLevelsByLoginId && data.data.skillLevelsByLoginId.length > 0) {
+                this.loggedInUserSkillLevels = data.data.skillLevelsByLoginId.map(record => record.skillLevel);
+            }
+        });
     }
 
     setScreenAccess(self) {
@@ -309,6 +326,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
         };
         gridConfig.onEditingStart = ( e ) => {
             $log.info( 'onEditingStart', e );
+            if (!this.isNullOrEmpty(e.data.skillLevel)) {
+                //user with matching skill level can only update the criteria
+                e.cancel = !(self.loggedInUserSkillLevels && self.loggedInUserSkillLevels.length > 0
+                    && self.loggedInUserSkillLevels.includes(e.data.skillLevel));
+            }
             if ( e.column.dataField == "measure" ) {
                 if ( e.data.measurementType === 'A' ) {
                     e.cancel = true;

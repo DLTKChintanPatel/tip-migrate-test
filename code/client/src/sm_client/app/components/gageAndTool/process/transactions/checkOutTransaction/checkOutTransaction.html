@@ -10,7 +10,7 @@
             <span ng-show="vm.domain.gtSetup.employeeValidateTrans == 'T' || vm.domain.gtSetup.employeeValidate == 'V'" class="required">*</span>
         </div>
         <div class="col-md-2 has-feedback"> 
-            <input id="checkOutTransactionRequestEmployee" type="text" class="form-control" maxlength="8" ng-model="vm.domain.header.loginId"
+            <input id="checkOutTransactionRequestEmployee" tabindex=1 type="text" class="form-control" maxlength="8" ng-model="vm.domain.header.loginId"
                 ng-blur="vm.getRequestEmployee()" ng-change="vm.requestEmployeeChanged()" name="checkOutTransactionRequestEmployee" autocomplete="off"
                 ng-focus="vm.helpModalListener(vm.vari[0].REQUESTING_EMPLOYEE, 'Requesting_Employee_Login_ID', 'f40c76c4948607051eb3eb81667b954d8f80e577591543007480b792dcefd13a:0')">
             <span ng-click="vm.showLoginIdFindForm()"
@@ -46,7 +46,7 @@
             <div>
                 <div class="row">
                     <div class="col-xs-11 col-md-11 col-sm-11 has-feedback ">
-                        <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.header.toolNum" name="none" autocomplete="off"
+                        <input type="text" id="gtTransactionOutAssetNumber" tabindex=2 class="form-control" capitalize="true" ng-model="vm.domain.header.toolNum" name="none" autocomplete="off" ng-keydown="vm.keypressOnAssetNumber($event)"
                         ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', 'f40c76c4948607051eb3eb81667b954d8f80e577591543007480b792dcefd13a:1')" >
                         <span ng-click="vm.openAssetNumberFindFormModal()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">

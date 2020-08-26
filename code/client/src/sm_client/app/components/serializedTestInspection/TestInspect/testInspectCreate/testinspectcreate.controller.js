@@ -1,4 +1,4 @@
-// LINT_TAG 1F2DB11187D902FC35FA158342A17535F5484E23B42DFF57364C2A5AD38A0705
+// LINT_TAG 1E5C41CF0B47D7B6C656ADCF49E740687F91FD6348AD8BE7E73E3B9BC6623152
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -11,11 +11,11 @@ import { openOperationFindForm } from '../../../common/operationFindForm/operati
 // import { openUidForm } from '../../../common/uidForm/uidForm.controller';
 
 class TetsInspectionCreateController extends TestInspectController {
-    constructor(testInspectCreateService, dataService, $state, domain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
-        super('testinspectcreate', dataService, domain, testInspectCreateService, $state, $stateParams, $q, $scope);
+    constructor(testInspectCreateService, dataService, $state, testinpectdomain, $stateParams, $location, $q, $scope, $timeout, restService, messageDialogBoxService) {
+        super('testinspectcreate', dataService, testinpectdomain, testInspectCreateService, $state, $stateParams, $q, $scope);
         this.vari = this.dataService.returnLanguage();
         this.shopToolsGridData = [];
-        this.domain = domain;
+        this.domain = testinpectdomain;
         this.timeout = $timeout;
         this.dataObject = {};
         this.userData = this.dataService.getUser().getUserData();
@@ -81,8 +81,8 @@ class TetsInspectionCreateController extends TestInspectController {
         this.dataObject.defectQty = 0;
         this.toggleSerialWorkOrder(true);
         this.validations = this.testInspectService.getValidationOjbect();
-        this.dataObject.defectCodeList = [ { "defectCode": '0', "defLongDesc": 'No Defect' } ];
-        this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect' });
+        this.dataObject.defectCodeList = [ { "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' } ];
+        this.dataObject.selectedDefectCode = JSON.stringify({ "defectCode": '0', "defLongDesc": 'No Defect', "forceFailChain": 'F' });
         this.dataObject.defectCodeDesc = 'No Defect';
     }
 
@@ -260,6 +260,21 @@ class TetsInspectionCreateController extends TestInspectController {
                     self.dataObject.defectCodeList = data.data.defectCodesList;
                     self.operation = data.data.gOperation;
                     this.updateDataGripdDefectCodeDropDown();
+                    if (self.dataObject.defectCodeList.length > 0) {
+                        this.dataObject.selectedDefectCode = JSON.stringify(self.dataObject.defectCodeList[0]);
+                        this.selectDefectCode();
+                    } else {
+                        let params1 = {
+                            'businessUnit': this.userData.businessUnit,
+                        };
+                        this.dataService.getTestInspectionSetup(params1).then(results => {
+                            this.dataObject.defectCodeList = results.data.defectCodeList;
+                            if (results.data.defectCodeList.length > 0) {
+                                this.dataObject.selectedDefectCode = JSON.stringify(results.data.defectCodeList[0]);
+                                this.selectDefectCode();
+                            }
+                        });
+                    }
                     this.lastOperationCode = this.dataObject.operationCode;
                 }
             });
@@ -306,7 +321,7 @@ class TetsInspectionCreateController extends TestInspectController {
             return this.dataObject.component.some(item => item.failChainRequired);
         } else {
             let tempCode = angular.fromJson(this.dataObject.selectedDefectCode);
-            return tempCode.forceFailChain === 'T';
+            return tempCode && tempCode.forceFailChain === 'T';
         }
     }
 
@@ -347,7 +362,8 @@ class TetsInspectionCreateController extends TestInspectController {
     setBaseParams() {
         let componentArr = this.dataObject.component;
         if (!this.isMultiple) {
-            this.componentDetails.defectCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode;
+            let selectedDefectCode = JSON.parse(this.dataObject.selectedDefectCode);
+            this.componentDetails.defectCode = selectedDefectCode ? selectedDefectCode.defectCode : null;
             this.componentDetails.defectQty = this.dataObject.defectQty;
             componentArr = [ this.componentDetails ];
         }
@@ -536,7 +552,7 @@ class TetsInspectionCreateController extends TestInspectController {
             return this.dataObject.component.some(item => item.ncRequired);
         } else {
             let tempCode = angular.fromJson(this.dataObject.selectedDefectCode);
-            return tempCode.forceNcCreation === 'T';
+            return tempCode && tempCode.forceNcCreation === 'T';
         }
     }
 
@@ -1851,7 +1867,7 @@ class TetsInspectionCreateController extends TestInspectController {
 
     setRetestReinspect(serials) {
         if (this.dataObject.snSetup) {
-            this.testInspectService.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject, this.domain.currentOperationInfo.woOperationStepRecord).then(result => {
+            this.testInspectService.setRetestReinspect(serials, this.dataObject.snSetup.setRetstReinspct, this.dataObject).then(result => {
                 this.isRetest = result;
             });
         } else {

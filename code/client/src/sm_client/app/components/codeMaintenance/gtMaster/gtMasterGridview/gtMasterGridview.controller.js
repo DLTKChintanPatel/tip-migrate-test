@@ -1,4 +1,4 @@
-// LINT_TAG 7D3B8695E1BEDFB6328A5277A9510655819A21499E336F4D68B91B38AD26B19C
+// LINT_TAG 4B4C712FAB4489296A7C63AB2C3AE63519D3AD9E1323F2C5C12AD2A01590B58F
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -828,6 +828,9 @@ class GTMasterGridViewController extends GTMasterController {
     }
 
     massUpdateClickOk() {
+        if (this.massUpdatePartNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', massUpdatePartNumber);
+        }
         let params = {
             "selectedGtMasters": this.selectedGtMasters ? this.selectedGtMasters.map(gtMasters => {
                 return {
