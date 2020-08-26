@@ -8660,7 +8660,6 @@ THIS_DOCUMENT_MUST_BE_FLAGGED_AS_A_PARENT_DOCUMENT_TO_ADD_ASSOCIATED_CHILD_DOCUM
 THIS_IS_A_VERIFICATION_MESSAGE=This is a verification message
 THIS_LOGIN_ID_IS_NOT_ASSOCIATED_WITH_A_VALID_EMAIL_ADDRESS_DO_YOU_WISH_TO_CONTINUE = This Login ID is not associated with a valid email address. Do you wish to continue?
 THIS_LOGIN_ID_IS_NOT_CONFIGURED_TO_RECEIVE_EMAILS_FROM_RI_DO_YOU_WISH_TO_CONTINUE = This Login ID is not configured to receive emails from RI. Do you wish to continue?
-THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED = Due to the Extended Cost of this material, this Nonconformance will be Automatically Closed
 THIS_NOTIFICATION_TEMPLATE_IS_USED_IN_THE_FOLLOWING_MODULETYPE_TYPES_RECORDTYPE_CANNOT_DELETE = This Notification Template is used in the following %moduleType% Types: %recordType%. Cannot delete
 THIS_PARAMETER_APPLIES_TO_DM_STATUS_WA_WR_REL_ONLY=This parameter applies to DM Status WA, WR & REL only
 THIS_PARAMS_APPLIES_TO_NC_STATUS_WA_WCL_CLS_ONLY = This parameter Applies To NC Status WA, WCL & CLS only
@@ -9680,6 +9679,7 @@ e=Export License
 
 PLEASE_ENTER_A_VALID_ASSET_TYPE=Please enter a valid Asset Type
 CANNOT_ACCESS_ASSET_TYPE=Cannot access Asset Type
+THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED = Due to the Extended Cost of this material, this Nonconformance will be Automatically Closed. \n Would you like to continue?
 TOOL_ASSET_IS_ALREADY_ASSOCIATED = This Tool/Asset is already associated with another Test Station. Please remove it form the previous Test Station or select a different Tool/Asset.
 ATTEMPTED_TO_ADD_TOOL_NUMBERS_ALREADY_BEEN_INSERTED = Warning: You have attempted to add Tool Number(s), which have been already been inserted to another Test Station, and/or you have listed this Test Station record in your selection. As a result the following Tool Number(s) were not inserted to the grid :
 ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM_BASE = One or more Assets that you are attempting to transact are due for calibration and/or Preventive Maintenance:

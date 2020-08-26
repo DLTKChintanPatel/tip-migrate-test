@@ -1871,7 +1871,7 @@ public class GageAndToolService {
                     GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
                     Date newDueDate = request.getEmployeeScreenInfo().getDateOfExpectedReturn();
 //                    Date newDueDate =  isNull(request.getEmployeeScreenInfo().getDateOfExpectedReturn()) ? assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType) : request.getEmployeeScreenInfo().getDateOfExpectedReturn();
-                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
+                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE, gtType);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnits, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
                     if(!isNullorEmpty(gtMaster.getTransOutDisplayMessage())){
                         CheckOutToolDisplayMessageDTO checkedOutToolInfo = new CheckOutToolDisplayMessageDTO(transactionTool, gtMaster.getTransOutDisplayMessage());
@@ -1892,20 +1892,55 @@ public class GageAndToolService {
         
     }
         
-    private void insertGtToolUsageRecordForCheckOut( SaveGtTransactionOutRequestDTO request, Date currentDbDate, Date newDueDate, String stockRoom, GtMaster gtMaster, Enum trasnactionType) throws Exception{
+    private void insertGtToolUsageRecordForCheckOut( SaveGtTransactionOutRequestDTO request, Date currentDbDate, Date newDueDate, String stockRoom, GtMaster gtMaster, Enum trasnactionType, GtType gtType) throws Exception{
         if(ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE.equals(trasnactionType)){
             this.insertGtToolUsageForCheckOutByEmp(request, currentDbDate, newDueDate, stockRoom, gtMaster);
+            if (gtType.getCalculateToolUsage().equals("T") || gtType.getCalculateToolUsage().equals("B")) {
+                this.insertGtMasterAssetUsage(request, gtMaster, "EMPLOYEE");
+            }
         }
         else if(ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER.equals(trasnactionType)){
            this.insertGtVendUsageForCheckOutBySupp(request, currentDbDate, newDueDate, stockRoom, gtMaster);
+            if (gtType.getCalculateToolUsage().equals("T") || gtType.getCalculateToolUsage().equals("B")) {
+                this.insertGtMasterAssetUsage(request, gtMaster, "SUPPLIER");
+            }
         }  
         else if(ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER.equals(trasnactionType)){
            this.insertGtCustTransForCheckOutByCust(request, currentDbDate, newDueDate, stockRoom, gtMaster);
+            if (gtType.getCalculateToolUsage().equals("T") || gtType.getCalculateToolUsage().equals("B")) {
+                this.insertGtMasterAssetUsage(request, gtMaster, "CUSTOMER");
+            }
         }
         else if(ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER.equals(trasnactionType)){
            this.insertGtTransUseForCheckOutToTransfer(request, currentDbDate, stockRoom, gtMaster);
         }
     }
+
+    private void insertGtMasterAssetUsage(SaveGtTransactionOutRequestDTO request, GtMaster gtMaster, String transactionType) throws Exception, Exception {
+        //Creating new GT_MASTER_USAGE
+        long gtUsageSn = gtToolUseDAO.getNext("GT_MASTER_USAGE", request.getBusinessUnit(), "GT_USAGE_SN").getNextId();
+        GtMasterUsage gtMasterUsage = new GtMasterUsage();
+        gtMasterUsage.setGtUsageSn(gtUsageSn);
+        gtMasterUsage.setModule("GT");
+        gtMasterUsage.setToolNum(gtMaster.getToolNum());
+        gtMasterUsage.setDateUsed(dateUtils.getCurrentDBDate());
+        gtMasterUsage.setLoginid(userInfo.getLoginId());
+        gtMasterUsage.setBusinessUnit(request.getBusinessUnit());
+        if (transactionType.equals("EMPLOYEE")) {
+            if (request.getEmployeeScreenInfo().getWorkOrder() != null) {
+                gtMasterUsage.setWorkOrder(request.getEmployeeScreenInfo().getWorkOrder());
+            }
+
+        }
+        if (transactionType.equals("CUSTOMER")) {
+            if (request.getCustomerScreenInfo().getProgramCode() != null) {
+                gtMasterUsage.setProgramCode(request.getCustomerScreenInfo().getProgramCode());
+            }
+        }
+        //Saving GT_MASTER_USAGE
+        gtToolUseDAO.saveOrUpdateAssetUsageRecord(gtMasterUsage);
+    }
+
     
     private void insertGtToolUsageForCheckOutByEmp(SaveGtTransactionOutRequestDTO request, Date currentDbDate, Date newDueDate, String stockRoom, GtMaster gtMaster) throws Exception, Exception{
         GtToolUse gtToolUse = new GtToolUse(); //new GtToolUse();
@@ -2233,7 +2268,7 @@ public class GageAndToolService {
                     
                     GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
                     Date newDueDate =  isNull(request.getSupplierScreenInfo().getDateOfExpectedReturn()) ? assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType) : request.getSupplierScreenInfo().getDateOfExpectedReturn();
-                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER);
+                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER, gtType);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnits, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER);
                     if(!isNullorEmpty(gtMaster.getTransOutDisplayMessage())){
                         CheckOutToolDisplayMessageDTO checkedOutToolInfo = new CheckOutToolDisplayMessageDTO(transactionTool, gtMaster.getTransOutDisplayMessage());
@@ -2287,7 +2322,7 @@ public class GageAndToolService {
 
                     GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
                     Date newDueDate =  assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
-                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER);
+                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER, gtType);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnitList, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER);
                     if(!isNullorEmpty(gtMaster.getTransOutDisplayMessage())){
                         CheckOutToolDisplayMessageDTO checkedOutToolInfo = new CheckOutToolDisplayMessageDTO(transactionTool, gtMaster.getTransOutDisplayMessage());
@@ -2347,7 +2382,7 @@ public class GageAndToolService {
                     String stockRoom = gtMaster.getStockRoom();
                     GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
                     Date newDueDate = assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
-                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER);
+                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER, gtType);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnits, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER);
                     if (!isNullorEmpty(gtMaster.getTransOutDisplayMessage())) {
                         CheckOutToolDisplayMessageDTO checkedOutToolInfo = new CheckOutToolDisplayMessageDTO(transactionTool, gtMaster.getTransOutDisplayMessage());
@@ -2410,7 +2445,7 @@ public class GageAndToolService {
 //                failsList.put(transaction.getToolNum(), fails);
 //            }
         }
-        
+
         if(failsList.isEmpty()){
             for (int i = 0; i < transactionList.size(); i++) {
                 GtTransactionInTransferInDTO transaction = transactionList.get(i);
@@ -2442,7 +2477,7 @@ public class GageAndToolService {
                 GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
                         request.getStockRoom(), "A", businessUnitList);
 //              TODO:  String outGtType = gtMaster.getGtype(); // for other table's updating
-                
+
                 //Update GT Master
                 gtMaster = updateTransactionInCommonData(gtMaster, currentDbDate);
                 gtMaster.setGtStatusCode("TI");
@@ -2452,7 +2487,7 @@ public class GageAndToolService {
                 gtMaster.setToolFamily(request.getGtType());
                 gtMaster.setStockRoom(request.getStockRoom());
                 this.clearEscalationInfoOnCheckIn(gtMaster);
-                //Update Gt Trans Use  
+                //Update Gt Trans Use
                 gtTransUse.setToolNumStatus("I");
                 gtTransUse.setInEmployee(request.getEmployee());
                 gtTransUse.setInDate(currentDbDate);
@@ -2466,7 +2501,7 @@ public class GageAndToolService {
                     gtTransUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
                 }
                 gtTransUse.setGtStatusCode("TI");
-                
+
                 gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtTransUse, gtMaster);
                 Map<String, GtMaster> advisory = validateAdvisoryCheckIn(gtType, gtMaster);
                 if(!advisory.isEmpty()){
