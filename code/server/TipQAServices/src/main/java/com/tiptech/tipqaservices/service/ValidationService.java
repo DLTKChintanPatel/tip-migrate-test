@@ -1,4 +1,4 @@
-// LINT_TAG C68D1B5F10AD224B118FF06918ABB8AF73E5E11C260DD8026491DDDD1ADE9AA3
+// LINT_TAG 8439EE790ED6B8E8D15F3EA8698782317176A46916C32A6E3E4A8F3AD16A0A3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1408,12 +1408,12 @@ public class ValidationService {
         }
         return resultPair;
     }
-    
+
     public ResultAndMessage validatePoNumberSupplierCombination(String poNumber, Long poLineNumber, String supplier, String businessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
         if(commonValidate(poNumber, aValidationType)) {
             resultPair.isSuccessful = true;
-        } 
+        }
         else if(poLineNumber == null){
             resultPair.isSuccessful = false;
             resultPair.message = constructFailMessage(aValidationType, "Po Number", poNumber);
@@ -1422,6 +1422,25 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aRecord) && poNumber.equals(aRecord.getPoNumber()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Po Number", poNumber);
+            }
+        }
+        return resultPair;
+    }
+
+    public ResultAndMessage validatePoNumberLineCombination(String poNumber, Long poLineNumber, String businessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if(commonValidate(poNumber, aValidationType)) {
+            resultPair.isSuccessful = true;
+        }
+        else if(poLineNumber == null){
+            resultPair.isSuccessful = false;
+            resultPair.message = constructFailMessage(aValidationType, "Po Number / Po Line", poNumber);
+        }else {
+            List<RiPoLineItem> aRecordList = riPoLineItemDAO.getSiRecordsForPoLineAndPoLineNum(businessUnit, poNumber, poLineNumber);
+            RiPoLineItem aRecord = aRecordList.isEmpty() ? null: aRecordList.get(0);
+            resultPair.isSuccessful = (!isNull(aRecord) && poNumber.equals(aRecord.getPoNumber()) && poLineNumber.equals(aRecord.getPoLine()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Po Number / Po Line", poNumber);
             }
         }
         return resultPair;

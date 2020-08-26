@@ -1,4 +1,4 @@
-// LINT_TAG 2E5F5BBF399DE340EF573D943DC52F52F59D4BF0E06707A8C1844FB292965893
+// LINT_TAG 64F0B911E6E1B55E555C8692541E25BB65FD7D4FB07931ECCD059F4B7295888E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1189,6 +1189,12 @@ public class GageAndToolService {
             fails.put("manufacturer", validation.getText());
         }
         //PO, release num, po line
+        validation = ValidationType.fromString(gtType.getPoValidate());
+        resultPair = validationService.validatePoNumberLineCombination(gtMaster.getPoNumber(), gtMaster.getLineNumber(), gtMaster.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("poNumber", validation.getText());
+        }
+
         //Owning contract
         //Asset Classification
         validation = ValidationType.fromString(gtType.getToolClassValidate());
