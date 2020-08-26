@@ -118,7 +118,7 @@
             <label ng-attr-title="{{vm.vari[0].TRANSACTION_DATE}}">{{vm.vari[0].TRANSACTION_DATE}}</label>
         </div>
         <div class="col-md-2 text-center">
-            <input class="form-control" ng-model="vm.transactionDate" type="date"
+            <input ng-disabled="true" class="form-control" ng-model="vm.transactionDate" type="date"
             ng-focus="vm.helpModalListener(vm.vari[0].TRANSACTION_DATE, 'Date_Transacted', '1ec020216dcac3c26c97130008bf47f2502a94c0982e9b380ca427264adb9498:6')">
         </div>
     </div>
