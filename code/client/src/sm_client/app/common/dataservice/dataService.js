@@ -1,5 +1,5 @@
 
-// LINT_TAG AD9114187C6E02E86872FC78B970253A147D43A9D4A0EC2272EAD5642786224E
+// LINT_TAG E09134956E03DFE1D8799772CDB3A3C06B72187557746C86A885CFB58FBF20F6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8974,6 +8974,10 @@ class DataService {
 
     getSfeInstructionDataForGroupManagement(params) {
         return this.doPut('sf/getInstructionDataForGroupManagement', params);
+    }
+
+    getSkillLevelListByLoginId(params) {
+        return this.doPut('tm/getSkillLevelListByLoginId', params);
     }
 
     static factory($q, $http, restService) {
