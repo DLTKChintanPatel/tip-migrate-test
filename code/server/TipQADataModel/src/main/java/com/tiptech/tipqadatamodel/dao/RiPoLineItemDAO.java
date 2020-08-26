@@ -1,4 +1,4 @@
-// LINT_TAG FCA797A38BBBF59EAD970EF01CE74102486591D95A3AA119B20A850FB900C8E3
+// LINT_TAG D4103E26517036E843E3B5B6B2555C883A86DA95CAA340C16CAF655AAAEDE5DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,12 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -21,6 +15,13 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -52,7 +53,7 @@ public class RiPoLineItemDAO {
     }
     
     @Transactional
-    public List<RiPoLineItem> getSiRecordsForPoLineAndPoLineNum(String businessUnit, String poNumber, long poLine, String supplier) {
+    public List<RiPoLineItem> getSiRecordsForPoLineAndPoLineNum(String businessUnit, String poNumber, long poLine) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiPoLineItem.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));

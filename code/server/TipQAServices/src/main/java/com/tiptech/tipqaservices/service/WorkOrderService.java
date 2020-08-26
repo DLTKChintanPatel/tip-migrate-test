@@ -1,4 +1,4 @@
-// LINT_TAG 1E34F00588B4699B72143F91DDBD49AE0E5E4EE64FA804723A5B795793FD0856
+// LINT_TAG A811A7D0E977648A4F34CADD1957E089E819F29FE253ECBC1977FA5E70ABFFDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,7 +120,6 @@ import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderInstDetailReportDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderPreQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
-import com.tiptech.tipqaservices.util.ConversionUtility;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -135,7 +134,6 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
 import javax.servlet.ServletContext;
-import java.awt.Image;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -160,9 +158,6 @@ public class WorkOrderService {
 
     @Autowired
     private BusinessUnitService businessUnitService;
-
-    @Autowired
-    private ConversionUtility conversionUtility;
 
     @Autowired
     private GSerialAssignDAO gSerialAssignDAO;
@@ -1658,6 +1653,7 @@ public class WorkOrderService {
             req.getQryResult().setRouteRev(workOrder.getRouteRev());
             req.getQryResult().setDateModifiedRouting(workOrder.getDateModifiedRouting());
             req.getQryResult().setWhoModifiedRouting(workOrder.getWhoModifiedRouting());
+            req.getQryResult().setWorkOrderRevision(workOrder.getWorkOrderRevision());
             response.setWorkOrder(req.getQryResult());
         }
         return response;

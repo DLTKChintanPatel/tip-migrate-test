@@ -1,4 +1,4 @@
-// LINT_TAG 2E5F5BBF399DE340EF573D943DC52F52F59D4BF0E06707A8C1844FB292965893
+// LINT_TAG 4C932658C61560DF6FE2EF76E6C6C4856A484C7209F08A75FFA637D286776D05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1189,6 +1189,12 @@ public class GageAndToolService {
             fails.put("manufacturer", validation.getText());
         }
         //PO, release num, po line
+        validation = ValidationType.fromString(gtType.getPoValidate());
+        resultPair = validationService.validatePoNumberLineCombination(gtMaster.getPoNumber(), gtMaster.getLineNumber(), gtMaster.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("poNumber", validation.getText());
+        }
+
         //Owning contract
         //Asset Classification
         validation = ValidationType.fromString(gtType.getToolClassValidate());
@@ -1548,7 +1554,7 @@ public class GageAndToolService {
                 gtVendUse.setToolNumStatus("I");
                 gtVendUse.setGtStatusCode(gtMaster.getGtStatusCode());
                 gtVendUse.setInEmployee(request.getEmployee());
-                gtVendUse.setInDate(transaction.getInDate());
+                gtVendUse.setInDate(currentDbDate);
                 gtVendUse.setInStockRoom(gtMaster.getStockRoom());
                 gtVendUse.setInLocation(transaction.getLocation());
                 if(gtLocation != null) {
@@ -1611,7 +1617,7 @@ public class GageAndToolService {
                 gtCustTrans.setToolNumStatus("I");
                 gtCustTrans.setGtStatusCode(gtMaster.getGtStatusCode());
                 gtCustTrans.setInEmployee(request.getEmployee());
-                gtCustTrans.setInDate(transaction.getInDate());
+                gtCustTrans.setInDate(currentDbDate);
                 gtCustTrans.setInStockRoom(gtMaster.getStockRoom());
                 gtCustTrans.setInLocation(transaction.getLocation());
                 if(gtLocation != null) {
@@ -1671,7 +1677,7 @@ public class GageAndToolService {
                 }
                 gtToolUse.setToolNumStatus("I");
                 gtToolUse.setInEmployee(transaction.getInEmployee());
-                gtToolUse.setInDate(transaction.getInDate());
+                gtToolUse.setInDate(currentDbDate);
                 gtToolUse.setInLocation(transaction.getLocation());
                 gtToolUse.setInStockRoom(transaction.getInStockRoom());
 
@@ -2268,7 +2274,7 @@ public class GageAndToolService {
                 //Update Gt Trans Use  
                 gtTransUse.setToolNumStatus("I");
                 gtTransUse.setInEmployee(request.getEmployee());
-                gtTransUse.setInDate(transaction.getInDate());
+                gtTransUse.setInDate(currentDbDate);
                 if(!isNullorEmpty(transaction.getCommentInText())){
                     gtTransUse.setTransUseInMtsn(memoService.saveMemo("GT", gtTransUse.getBusinessUnit(), transaction.getCommentInText(), gtTransUse.getTransUseInMtsn()));
                 }
@@ -2961,13 +2967,15 @@ public class GageAndToolService {
             toolList.add(toolUsage.getToolNum());
         });
 
-        List<GtPreventMaintenance> pmList = gtPreventMaintenanceDAO.getGtPreventMaintenanceByToolList(businessUnit, toolList);
-        for (GtPreventMaintenance record : pmList) {
-            if ("Uses".equals(record.getPmType()) && ("I".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage()))) {
-                record.setPmCalUses(record.getPmCalUses() != null ? record.getPmCalUses() + 1 : 1);
-                record.setPmTotalNumUses(record.getPmTotalNumUses() != null ? record.getPmTotalNumUses() + 1 : 1);
+        if(!toolList.isEmpty()) {
+            List<GtPreventMaintenance> pmList = gtPreventMaintenanceDAO.getGtPreventMaintenanceByToolList(businessUnit, toolList);
+            for (GtPreventMaintenance record : pmList) {
+                if ("Uses".equals(record.getPmType()) && ("I".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage()))) {
+                    record.setPmCalUses(record.getPmCalUses() != null ? record.getPmCalUses() + 1 : 1);
+                    record.setPmTotalNumUses(record.getPmTotalNumUses() != null ? record.getPmTotalNumUses() + 1 : 1);
+                }
+                gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(record, false);
             }
-            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(record, false);
         }
     }
     
