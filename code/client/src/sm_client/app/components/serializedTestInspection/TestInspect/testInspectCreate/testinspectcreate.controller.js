@@ -1,4 +1,4 @@
-// LINT_TAG 3BF661C177EBE3F5DDA3252E546E07B20BC76FA49207D9B45FA713FCC17ED60F
+// LINT_TAG 5E1CD2CAD98EF3161FD95D0911B56AE9F72555696F829342477FCB1C84064EC
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -260,6 +260,21 @@ class TetsInspectionCreateController extends TestInspectController {
                     self.dataObject.defectCodeList = data.data.defectCodesList;
                     self.operation = data.data.gOperation;
                     this.updateDataGripdDefectCodeDropDown();
+                    if (self.dataObject.defectCodeList.length > 0) {
+                        this.dataObject.selectedDefectCode = JSON.stringify(self.dataObject.defectCodeList[0]);
+                        this.selectDefectCode();
+                    } else {
+                        let params1 = {
+                            'businessUnit': this.userData.businessUnit,
+                        };
+                        this.dataService.getTestInspectionSetup(params1).then(results => {
+                            this.dataObject.defectCodeList = results.data.defectCodeList;
+                            if (results.data.defectCodeList.length > 0) {
+                                this.dataObject.selectedDefectCode = JSON.stringify(results.data.defectCodeList[0]);
+                                this.selectDefectCode();
+                            }
+                        });
+                    }
                     this.lastOperationCode = this.dataObject.operationCode;
                 }
             });

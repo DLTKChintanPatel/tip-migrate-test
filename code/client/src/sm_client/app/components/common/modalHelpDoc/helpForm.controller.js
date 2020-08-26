@@ -1,4 +1,4 @@
-// LINT_TAG 2B1A220A2AF18F344A8098848EDF98884A154E785B998508E745085B6994A8A7
+// LINT_TAG BFDE72B95E2F0ED6B89A59262E6FFD07578D5A234750FF25F2B8E383FD178420
 
 'use strict';
 import $log from 'hlog';
@@ -85,7 +85,7 @@ class HelpFormController {
             var displayInfo = false;        //Is something goes wrong in deleting of the title, then this stops the content from being displayed.
 
             if (dataOfFile.substring(0, 3) == "<h1") {      //Takes out the title in the body of the htm if the h1 tag is used.
-                dataOfFile = dataOfFile.substring(dataOfFile.indexOf("</h1>") + 5).trim();
+                dataOfFile = dataOfFile.substring(dataOfFile.indexOf("</h1>") + 5).trim();      //Deletes the title within the body.
                 displayInfo = true;
             }
 
@@ -146,6 +146,8 @@ class HelpFormController {
                                 --counter;
                             }
                         }
+                    } else {
+                        break;
                     }
                 }
             } else {
@@ -164,6 +166,8 @@ class HelpFormController {
                 while (counter2 > 0) {
                     if (tempDataOfFile.substring(0, 2) == "&#") {           //If the text starts with "&#"", then it is whitespace.
                         tempDataOfFile = tempDataOfFile.substring(tempDataOfFile.indexOf('<'));
+                    } else if (tempDataOfFile.trim().charAt(0) != '' && tempDataOfFile.trim().charAt(0) != '<') {
+                        break;          //Leave while loop early if text is present.
                     }
 
                     tempDataOfFile = tempDataOfFile.replace(tempDataOfFile.substring(tempDataOfFile.indexOf("<"), tempDataOfFile.indexOf(">") + 1), "").trim();
@@ -201,7 +205,7 @@ class HelpFormController {
 
     //Open the Madcap web help page in a new tab. This method is called from a button press in the html.
     openHelp() {
-        FMCOpenHelp(fileHelpPage, null, null, null);
+        FMCOpenHelp(fileHelpPage, null, null, null, null);
     }
 
     //This method will reset the focus to the element that called it when the user presses either the close or x button.

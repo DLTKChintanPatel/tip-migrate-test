@@ -1,4 +1,4 @@
-// LINT_TAG 614E7D389359D959BCD4756FD9411046596173B0E22B65846D5BD8DCF33768C2
+// LINT_TAG B155ACD071CF4A4C730E62152334165C861913BC26201234ED836BC61ADCA14B
 /**
  * Base controller class
  */
@@ -141,7 +141,7 @@ class ComponentController {
     }
 
     initModal() {
-        $('div.modal').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('div.modal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('div.modal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('div.modal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -149,7 +149,7 @@ class ComponentController {
             });
         });
 
-        $('div.modal2').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('div.modal2').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('div.modal2').find('.modal-dialog').draggable({ "handle": '.modal-header, .modal-footer' });
         $('div.modal2').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -157,7 +157,7 @@ class ComponentController {
             });
         });
 
-        $('div.modal3').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('div.modal3').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('div.modal3').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('div.modal3').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -2181,7 +2181,9 @@ class ComponentController {
                                     id = e.target.id;
                                 }
                             }
-                        } catch (ex) {}
+                        } catch (ex) {
+                            //
+                        }
 
                         showHelpForm(this, name, helpPage, scope, id);
                         scope.$apply();
@@ -2209,7 +2211,8 @@ class ComponentController {
                 document.removeEventListener("keydown", helpEventListener);
                 document.removeEventListener("keyup", helpEventListenerKeyup);
                 map = null;
-            });
+                currentElement = "";      //If this is not here when the user gets focus of something, leaves the page, and comes back, they will not be able to
+            });                                                     //create a listiner right off the bat without gaining focus of something else before it.
         }
     }
 }
