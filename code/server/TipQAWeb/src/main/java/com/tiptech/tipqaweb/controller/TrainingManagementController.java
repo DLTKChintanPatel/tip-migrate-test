@@ -1,4 +1,4 @@
-// LINT_TAG 14ADE1A34BA4E80A109618C292F12D0A3FFDD4534F27CEA7B9A70404029FE1B5
+// LINT_TAG FC4D6B551F9ACCDF29345FE0AE8B52CF843D052988A71BE635151539440C5F66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,8 @@ import com.tiptech.tipqadatamodel.dto.ExpiredSkillPersonnelIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelToSkillRelationQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SkillLevelListByLogInIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SkillLevelListByLoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
@@ -573,4 +575,20 @@ public class TrainingManagementController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/tm/getSkillLevelListByLoginId", method = RequestMethod.PUT)
+    public SkillLevelListByLoginIdResponseDTO getSkillLevelListByLoginId(@RequestBody SkillLevelListByLogInIdRequestDTO request) {
+        SkillLevelListByLoginIdResponseDTO response = null;
+        try {
+            if(request != null && request.validate()) {
+                response = trainingManagementService.getSkillLevelListByLoginId(request);
+            }
+        } catch(Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SkillLevelListByLoginIdResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
 }

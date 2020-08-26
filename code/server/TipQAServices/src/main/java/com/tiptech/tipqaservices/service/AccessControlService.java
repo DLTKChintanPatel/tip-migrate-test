@@ -1,4 +1,4 @@
-// LINT_TAG 146F3ABA49D8357CE6F02A229D7D1582AD77ECCBBF8A760D1C474C95E0E9B948
+// LINT_TAG 6FEF11DC2A9C6BE1D95A83C7CCCCB67FF5A7019A85C4B3CD253D5C90FAD4E9AA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -584,14 +584,15 @@ public class AccessControlService {
 
                     acIdsToSave.setDateModified(dateUtils.getCurrentDBDate());
                     acIdsToSave.setWhoModified(userInfo.getLoginId());
+                    if(!isNull(request.getIsPersonnelIdRecordModified()) && request.getIsPersonnelIdRecordModified() && !isNull(personnelListWithLoginId) && !isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0){
+                        this.saveTmPersonnelRelatedData(personnelListWithLoginId);
+                        acIdsToSave.setPersonnelId(personnelListWithLoginId.getPersonnelIdList().get(0).getPersonnelId());
+                    }
 
                     if(createNew) {
                         accessControlDAO.saveLoginIdWithSecurityGroups(acIdsToSave, request.getSecurityGroups());
                     } else {
                         accessControlDAO.saveOrUpdateLoginId(acIdsToSave, createNew);
-                    }
-                    if(!isNull(request.getIsPersonnelIdRecordModified()) && request.getIsPersonnelIdRecordModified() && !isNull(personnelListWithLoginId) && !isNull(personnelListWithLoginId.getPersonnelIdList()) && personnelListWithLoginId.getPersonnelIdList().size() > 0){
-                        this.saveTmPersonnelRelatedData(personnelListWithLoginId);
                     }
                     
                     acIdsDTO = new AcIdsDTO();
