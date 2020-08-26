@@ -1,4 +1,4 @@
-// LINT_TAG D4EF0EC4CE5FAE92B91960301C8827B57B2BD6881B2EFCA54037E424F026DE12
+// LINT_TAG 234A82B337729373D878CA84BD944B2A4E7592BFAE150FD2C89E1870A1E12CB6
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -227,7 +227,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                 }
                 if (self.gridcanedit == true) {
                     self.disableDeleteButton = false;
-                    e.component.columnOption("personnelId", "allowEditing", true);
+                    e.component.columnOption("personnelId", "allowEditing", this.newRelation);
                     e.component.columnOption("scheduled", "allowEditing", true);
                     e.component.columnOption("confirmed", "allowEditing", true);
                     e.component.columnOption("attendance", "allowEditing", true);
@@ -647,7 +647,7 @@ class TmSchedulingController extends TmClassSchedulingController {
     }
 
     openPersonnelIdFindFormModal(index) {
-        if (this.domain.recordEdited == false || index === this.tmClassSchedulingListData.indexOf( this.selectedRelationKey )) {
+        if (this.newRelation && (this.domain.recordEdited == false || index === this.tmClassSchedulingListData.indexOf( this.selectedRelationKey ))) {
             this.findFormLoaded.tippersonnelidfindform = true;
             this.timeout(() => {
                 let datagrid = getGridInstance(this.tmClassSchedulingListGridContainer);
