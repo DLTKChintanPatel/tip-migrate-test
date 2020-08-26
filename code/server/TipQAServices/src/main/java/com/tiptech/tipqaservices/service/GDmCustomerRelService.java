@@ -1,4 +1,4 @@
-// LINT_TAG C1F4C0409FFCBA00557ADD573566E45DF45A5EE1208B10A804A6238176D61AB3
+// LINT_TAG C86048BDC9B41A387E3594B4B8F902D59DA481A0458CD3E6F36F28E4CC08AE6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -61,21 +61,20 @@ public class GDmCustomerRelService {
             }
 
             if(gDmCustomerRelObj.getSiteId()>0){
-              GCustomerSites customer  = gDmCustomerRelDAO.getValidCustomer(gDmCustomerRelObj.getSiteId(),gDmCustomerRelObj.getBusinessUnit());
-              if(customer == null){
-               response.setMessage("INVALID_CUSTOMER");
-               return response;
+              GCustomerSites customerSites  = gDmCustomerRelDAO.getValidCustomer(gDmCustomerRelObj.getSiteId(),gDmCustomerRelObj.getBusinessUnit());
+              if(customerSites == null){
+                   response.setMessage("INVALID_CUSTOMER");
+                   return response;
               }
-              gDmCustomerRelObj.setgCustomerPk(customer.getGCustomerSitesPk());
-            } else {
-                List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
-                GCustomer customer = StringHelper.isNullorEmpty(gDmCustomerRelObj.getCustomer()) ? null : customerDAO.getCustomerRecord(gDmCustomerRelObj.getCustomer(), businessUnitList);
-                if(customer == null){
-                    response.setMessage("INVALID_CUSTOMER");
-                    return response;
-                }
-                gDmCustomerRelObj.setgCustomerPk(customer.getGCustomerPk());
             }
+            List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+            GCustomer customer = StringHelper.isNullorEmpty(gDmCustomerRelObj.getCustomer()) ? null : customerDAO.getCustomerRecord(gDmCustomerRelObj.getCustomer(), businessUnitList);
+            if(customer == null){
+                response.setMessage("INVALID_CUSTOMER");
+                return response;
+            }
+            gDmCustomerRelObj.setgCustomerPk(customer.getGCustomerPk());
+
 
             gDmCustomerRel = gDmCustomerRelDAO.getGDmCustomerRel(req.getDmDocumentPk(), gDmCustomerRelObj.getSiteId(), gDmCustomerRelObj.getgCustomerPk(), gDmCustomerRelObj.getBusinessUnit());
             if (gDmCustomerRel != null && gDmCustomerRelObj.getDmDocumentPk()== 0) {
