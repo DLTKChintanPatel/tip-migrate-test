@@ -1,4 +1,4 @@
-// LINT_TAG B302ACB3F01A24DBCB3B60683EB183C7B027D0F6C774C64A250ED5E412DF73D
+// LINT_TAG 235BA6427AC54F913E6BB22FE28580F204892191C249E3EC0B1E62A9C26F790A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,8 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SaveClassSchedulingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SkillLevelListByLogInIdRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SkillLevelListByLoginIdResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillRelationRecordsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SkillsTestResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TmClassListRequestDTO;
@@ -1778,6 +1780,17 @@ public class TrainingManagementService {
                 tmClassScheduleDTO.getSkillLevel(), tmClassScheduleDTO.getBusinessUnit());
         tmClassScheduleDTO.setTmSchedulingDTO(scheduleResult);
         response.setTmClassScheduleDTO(tmClassScheduleDTO);
+        return response;
+    }
+
+    public SkillLevelListByLoginIdResponseDTO getSkillLevelListByLoginId(SkillLevelListByLogInIdRequestDTO req) {
+        SkillLevelListByLoginIdResponseDTO response = new SkillLevelListByLoginIdResponseDTO();
+        if(req.getLoginId() != null) {
+            List<GSkillsToEmp> skillLevelRelations = inspSkillLevelDAO.getSkillLevelRelationListByLoginId(req.getLoginId(), req.getBusinessUnit());
+            if(skillLevelRelations != null && skillLevelRelations.size() > 0) {
+                response.setSkillLevelsByLoginId(skillLevelRelations);
+            }
+        }
         return response;
     }
 }
