@@ -1,4 +1,4 @@
-// LINT_TAG 53D4353409FA8CB1B7741659B05928BA0CCAD8EE8FB8018EF6AE458746AD2F65
+// LINT_TAG 9BBA45AB774475086707FF549961469B4F3E48444A29CB3A10BA44C8FDA817BA
 'use strict';
 import $log from 'hlog';
 import AssetRepairController from '../assetRepair.controller';
@@ -229,6 +229,9 @@ class assetRepairFormViewController extends AssetRepairController {
     }
 
     saveDataAsset(record, warningAccepted = [], contDespiteFails = false) {
+        if (this.record.workOrder) {
+            this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+        }
         let params = {
             "isNew":                     this.domain.newRecord,
             //isNew: false,

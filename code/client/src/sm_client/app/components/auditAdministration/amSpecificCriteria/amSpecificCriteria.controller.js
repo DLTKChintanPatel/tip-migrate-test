@@ -1,4 +1,4 @@
-// LINT_TAG 7356B8895DC7C65BBE98A3E8BA08E7D22F3F261246C77176B17042E287D5C90C
+// LINT_TAG 18F079D1DD8075371D7FECFD70473FE7F0459F66F2DB09265986DC2A2D2A8410
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -261,6 +261,10 @@ class AmSpecificCriteriaController extends ComponentController {
                 // }
             }
             this.domain.userAcceptedWarnings = [];
+
+            if (this.domain && this.domain.headerData && this.domain.headerData.partNumber) {
+                this.dataService.addMRUEntry('partNumberMRU', this.domain.headerData.partNumber);
+            }
             this.saveDataToDb();
         }
     }
