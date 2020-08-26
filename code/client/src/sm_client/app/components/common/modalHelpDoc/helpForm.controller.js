@@ -205,7 +205,7 @@ class HelpFormController {
 
     //Open the Madcap web help page in a new tab. This method is called from a button press in the html.
     openHelp() {
-        FMCOpenHelp(fileHelpPage, null, null, null);
+        FMCOpenHelp(fileHelpPage, null, null, null, null);
     }
 
     //This method will reset the focus to the element that called it when the user presses either the close or x button.
