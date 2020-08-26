@@ -383,9 +383,9 @@ public class RoutingCodeService {
        GRouteCode routeCodeObj;
        if(fromPlanSpecific) {   
         routeCodeObj = routeCodeDAO.getLatestRouteCodeByManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
-       } else {   
+       } else {
         routeCodeObj = routeCodeDAO.getRouteCode(req.getRouteCode(), businessUnitList, req.getRoutingSequenceId(), req.getRouteNumber(),
-        req.getPlanNumber(), req.getPlanRevision(), req.getMrpRouteRev(), req.getAlternate());
+        req.getPlanNumber(), req.getPlanRevision(), req.getAlternate());
        }
        List<GRouteOperationSteps> gOperationSteps = new ArrayList<>();
        if(!isNull(routeCodeObj)){

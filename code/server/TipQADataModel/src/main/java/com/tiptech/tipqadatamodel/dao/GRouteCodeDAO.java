@@ -809,6 +809,32 @@ public class GRouteCodeDAO extends BaseDAO{
         GRouteCode routeCodeObj = (GRouteCode) cr.uniqueResult();   
         return routeCodeObj;
     }
+
+    //Not plan specific (ignoring mrpRouteRev here)
+    public GRouteCode getRouteCode(String routeCode, List<String> businessUnitList, long routingSequenceId, long routeNumber,
+                                   long planNumber, long planRevision, String alternate ){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GRouteCode.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("routeCode", routeCode));
+        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId));
+        cr.add(Restrictions.eq("routeNumber", routeNumber));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("planNumber", planNumber));
+        cr.add(Restrictions.eq("planRevision", planRevision));
+
+        if (!StringHelper.isNullorEmpty(alternate)) {
+            cr.add(Restrictions.eq("alternate", alternate));
+        } else {
+            cr.add(Restrictions.isNull("alternate"));
+        }
+ 
+        cr.addOrder(Order.desc("routeRev"));
+        cr.setMaxResults(1);
+
+        GRouteCode routeCodeObj = (GRouteCode) cr.uniqueResult();
+        return routeCodeObj;
+    }
     
     public GRouteCode getInactiveRouteCodeWithMaxRevision(String routeCode, List<String> businessUnitList, long routingSequenceId, 
             long routeNumber, String mrpRouteRev, String alternate  ){
