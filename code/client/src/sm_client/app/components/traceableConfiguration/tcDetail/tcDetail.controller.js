@@ -1,4 +1,4 @@
-// LINT_TAG E8576AAE1A0E7C15AB5ED94F1CAD909E8C5234359356997C50521CD396F1EBA5
+// LINT_TAG E936FC517B19DADF0CDBB8C63D09E318043A637377B8ACB043A6A562A72E7F21
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -3403,6 +3403,35 @@ class TcDetailController extends TraceableConfigurationController {
             this.newTcRecord.workOrder = selectedRow.workOrder;
             this.newTcRecord.ulPartNumber = selectedRow.partNumber;
             this.newTcRecord.quantity = 1;
+        }
+    }
+
+    getSerialNumbers() {
+        if (this.newTcRecord.ulSerialNumber) {
+            this.serialAssignListGridData = [];
+            let params = {
+                "internalSn":   this.newTcRecord.ulSerialNumber ? this.newTcRecord.ulSerialNumber : "",
+                "partNumber":   this.newTcRecord.ulPartNumber ? this.newTcRecord.ulPartNumber : "",
+                "workOrder":    this.newTcRecord.workOrder ? this.newTcRecord.workOrder : "",
+                "businessUnit": this.userData.businessUnit
+
+            };
+
+            this.dataService.findSerialAssignList(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessageTcDetail').modal('show');
+                } else {
+                    if (data.data.serialAssignList.length > 0) {
+                        this.newTcRecord.ulSerialNumber = data.data.serialAssignList[0].serialnum;
+                        this.newTcRecord.workOrder = data.data.serialAssignList[0].workOrder;
+                        this.newTcRecord.ulPartNumber = data.data.serialAssignList[0].partNumber;
+                        this.newTcRecord.quantity = 1;
+                    }
+                }
+            });
+        } else {
+            this.newTcRecord.workOrder = "";
         }
     }
 
