@@ -1,4 +1,4 @@
-// LINT_TAG C792C8EF1D81227F36F6C9188FE5E36526955C5947A52DD53C24ACC38F3F112B
+// LINT_TAG CE687FBBB279E95B19227AFE1139A5143A78DC321E1824ABAFBE99320F2C4FD9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -236,12 +236,10 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             let d = $.Deferred();
             e.cancel = d.promise();
             if ( ( e.oldData.customerNumber != e.newData.customerNumber ) && e.newData.customerNumber ) {
-                self.getcustomer(e.newData.customerNumber).then(customer => {
-                    if (customer) {
-                        e.key.customerName = customer.customerName;
-                    } else {
-                        e.key.customerName = null;
-                    }
+                let customerNumber = e.newData.customerNumber;
+                let siteId = e.oldData.siteId;
+                self.getCustomerAndSite(customerNumber, siteId).then(customer => {
+                    self.setAssociateFieldsFromCustomer(e.key, customer);
                     d.resolve();
                 });
             } else {
@@ -251,6 +249,38 @@ class DmAssociatedCustomersController extends dmEvaluationController {
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
+
+            e.editorOptions.onKeyDown = (args) => {
+                if(e.dataField == "siteId") {
+                    if (args.event.keyCode == 9) {
+                        e.row.data.siteId = args.event.target.value;
+                        let d = $.Deferred();
+                        e.cancel = d.promise();
+                        let customerNumber = e.row.data.customerNumber;
+                        let siteId = e.row.data.siteId;
+                        self.getCustomerAndSite(customerNumber, siteId).then(customer => {
+                            self.setAssociateFieldsFromCustomer(e.row.data, customer);
+                            d.resolve();
+                        });
+                    }
+                }
+            };
+            
+            e.editorOptions.onValueChanged = function (args) {
+                $log.info('onValueChanged', args);
+                if(e.dataField == "siteId") {
+                    e.row.data.siteId = args.value;
+                    self.domain.relationDataEdited = true;
+                    let d = $.Deferred();
+                    e.cancel = d.promise();
+                    let customerNumber = e.row.data.customerNumber;
+                    let siteId = e.row.data.siteId;
+                    self.getCustomerAndSite(customerNumber, siteId).then(customer => {
+                        self.setAssociateFieldsFromCustomer(e.row.data, customer);
+                        d.resolve();
+                    });
+                }
+            };
 
             // if (e.dataField == "templateName") {
             //     e.editorOptions.onValueChanged = function (args) {
@@ -263,6 +293,33 @@ class DmAssociatedCustomersController extends dmEvaluationController {
 
         return gridConfig;
     }
+
+    setAssociateFieldsFromCustomer(row, customer) {
+        if (customer) {
+            row.customerName = customer.customerName;
+            row.customerPk = customer.customerPk;
+            row.institution = customer.institution;
+            row.state = customer.state;
+            row.address1 = customer.address1;
+            row.address2 = customer.address2;
+            row.address3 = customer.address3;
+            row.address4 = customer.address4;
+            row.dateModified = this.dateToFrmtDate(this.todayDate);
+            row.whoModified = this.userData.loginID;
+        } else {
+            row.customerName = null;
+            row.customerPk = null;
+            row.institution = null;
+            row.state = null;
+            row.address1 = null;
+            row.address2 = null;
+            row.address3 = null;
+            row.address4 = null;
+            row.dateModified = this.dateToFrmtDate(this.todayDate);
+            row.whoModified = this.userData.loginID;
+        }
+    }
+
     openCustomerFindForm(index) {
         this.domain.findFormLoaded.tipcustomerfindform = true;
         this.timeout(() => {
@@ -276,13 +333,13 @@ class DmAssociatedCustomersController extends dmEvaluationController {
         this.gridData[this.selectedRelationIndex].customerNumber = res[0].customer;
         this.gridData[this.selectedRelationIndex].customerName = res[0].customerName;
         this.gridData[this.selectedRelationIndex].customerPk = res[0].customerPk;
-        // this.gridData[this.selectedRelationIndex].siteId=res.siteId;
-        // this.gridData[this.selectedRelationIndex].institution=res.institution;
-        // this.gridData[this.selectedRelationIndex].state=res.state;
-        // this.gridData[this.selectedRelationIndex].address1=res.address1;
-        // this.gridData[this.selectedRelationIndex].address2=res.address2;
-        // this.gridData[this.selectedRelationIndex].address3=res.address3;
-        // this.gridData[this.selectedRelationIndex].address4=res.address4;
+        this.gridData[this.selectedRelationIndex].siteId = res[0].siteId;
+        this.gridData[this.selectedRelationIndex].institution = res[0].institution;
+        this.gridData[this.selectedRelationIndex].state = res[0].state;
+        this.gridData[this.selectedRelationIndex].address1 = res[0].address1;
+        this.gridData[this.selectedRelationIndex].address2 = res[0].address2;
+        this.gridData[this.selectedRelationIndex].address3 = res[0].address3;
+        this.gridData[this.selectedRelationIndex].address4 = res[0].address4;
         this.gridData[this.selectedRelationIndex].dateModified = this.dateToFrmtDate(this.todayDate);
         this.gridData[this.selectedRelationIndex].whoModified = this.userData.loginID;
         this.domain.relationDataEdited = true;
@@ -472,8 +529,6 @@ class DmAssociatedCustomersController extends dmEvaluationController {
                 "dataField":    'siteId',
                 "dataType":     'string',
                 "caption":      lang.SITE_ID,
-                "allowEditing": false,
-                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
@@ -546,15 +601,20 @@ class DmAssociatedCustomersController extends dmEvaluationController {
         return columns;
     }
 
-    getcustomer(customerNumber, options) {
+    getCustomerAndSite(customerNumber, siteId) {
+        if(!customerNumber || !siteId) {
+            return Promise.resolve();
+        }
+
         let params = {
-            "customerNumber": customerNumber,
+            "customer": customerNumber,
+            "siteId": siteId,
             "businessUnit":   this.userData.businessUnit
         };
-        return this.dataService.getCustomerData(params)
+        return this.dataService.getCustomerList(params)
             .then(result => result.data)
             .then(data => {
-                return data.customer;
+                return (data.customerList && data.customerList.length > 0) ? data.customerList[0] : null; 
             });
     }
 

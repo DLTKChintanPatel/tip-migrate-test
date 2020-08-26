@@ -80,6 +80,7 @@ class HelpFormController {
             var dataOfFile = data;      //If I used the global fileData, it had problems getting updated, and would display the whole files data, so there is a temp var that will eventually equal it.
             childScope.update();
             dataOfFile = dataOfFile.substring(dataOfFile.indexOf("<body>") + 6).trim();   //Gets the content form the file in the body.
+            dataOfFile = dataOfFile.substring(0, dataOfFile.indexOf("</body"));
 
             var displayInfo = false;        //Is something goes wrong in deleting of the title, then this stops the content from being displayed.
 
@@ -89,9 +90,6 @@ class HelpFormController {
             }
 
             if (displayInfo) {
-                dataOfFile = dataOfFile.substring(0, dataOfFile.lastIndexOf("</script"));
-                dataOfFile = dataOfFile.replace(dataOfFile.substring(dataOfFile.indexOf("<script")), "");
-
                 var counter = (dataOfFile.match(/<p/g) || []).length;         //These HTML tags are used to count the lines to be displayed in the modal.
                 counter += (dataOfFile.match(/<h/g) || []).length;                //Sub-tags (ex <li>, <tr>, or <th>) are not counted as separate lines.
                 counter += (dataOfFile.match(/<ul/g) || []).length;
@@ -152,24 +150,29 @@ class HelpFormController {
                 }
             } else {
                 dataOfFile = childScope.currentVari[0].NO_INFO_IN_HELP;
+                disableMoreInfoButton = false;
             }
 
-            if (!disableMoreInfoButton) {
-                var tempDataOfFile = dataOfFile.trim();     //Temp string to delete all the html tags. This will allow us to see what is left (if there are any text between the tags or not).
+            var tempDataOfFile = dataOfFile.trim();     //Temp string to delete all the html tags. This will allow us to see what is left (if there are any text between the tags or not).
 
-                if (tempDataOfFile == "") {       //If dataOfFile is empty.
+            if (tempDataOfFile == "") {       //If dataOfFile is empty.
+                dataOfFile = childScope.currentVari[0].NO_INFO_IN_HELP;
+                disableMoreInfoButton = false;
+            } else {
+                var counter2 = (tempDataOfFile.match(/</g) || []).length;     //The number of '<' there are in the dataOfFile, so we cna check it nothing will be printed out by deleting all the html tags.
+
+                while (counter2 > 0) {
+                    if (tempDataOfFile.substring(0, 2) == "&#") {           //If the text starts with "&#"", then it is whitespace.
+                        tempDataOfFile = tempDataOfFile.substring(tempDataOfFile.indexOf('<'));
+                    }
+
+                    tempDataOfFile = tempDataOfFile.replace(tempDataOfFile.substring(tempDataOfFile.indexOf("<"), tempDataOfFile.indexOf(">") + 1), "").trim();
+                    --counter2;     //Deletes all the html tags from '<' to '>' with no text between closed brackets.
+                }
+
+                if (tempDataOfFile.trim() == "") {        //After the tag removal, is it empty?
                     dataOfFile = childScope.currentVari[0].NO_INFO_IN_HELP;
-                } else {
-                    var counter2 = (tempDataOfFile.match(/</g) || []).length;     //The number of '<' there are in the dataOfFile, so we cna check it nothing will be printed out by deleting all the html tags.
-
-                    while (counter2 > 0) {
-                        tempDataOfFile = tempDataOfFile.replace(tempDataOfFile.substring(tempDataOfFile.indexOf("<"), tempDataOfFile.indexOf(">") + 1), "");
-                        --counter2;     //Deletes all the html tags from '<' to '>' with no text between closed brackets.
-                    }
-
-                    if (tempDataOfFile.trim() == "") {        //After the tag removal, is it empty?
-                        dataOfFile = childScope.currentVari[0].NO_INFO_IN_HELP;
-                    }
+                    disableMoreInfoButton = false;
                 }
             }
 

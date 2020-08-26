@@ -4,4 +4,4 @@ xmlSynonymsData += '<MadCapSynonyms>';
 xmlSynonymsData += '    <Groups />';
 xmlSynonymsData += '    <Directional />';
 xmlSynonymsData += '</MadCapSynonyms>';
-CMCXmlParser._FilePathToXmlStringMap.Add('Synonyms', xmlSynonymsData);
+MadCap.Utilities.Xhr._FilePathToXmlStringMap.Add('Synonyms', xmlSynonymsData);

@@ -1,4 +1,4 @@
-// LINT_TAG 74153AC1AA318FD8D38F2CC9131B199DB72C899E67120576C3CA26A7ABFF9734
+// LINT_TAG 1DD0FDEF66F65B0F50225288288E5641B85CA39D777946C0F1834AB6924B061B
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -76,6 +76,9 @@ class auditCompletionReportController extends auditAdministrationController {
     }
 
     triggerReport() {
+        if (this.record.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+        }
         this.downloadReport();
     }
 
