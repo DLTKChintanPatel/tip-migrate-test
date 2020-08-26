@@ -1,4 +1,4 @@
-// LINT_TAG 3BF667934921D78B839A280F97B2AC2DE06F5ABD52E7FFC0D8BAA11F5A976B8B
+// LINT_TAG CEA820E51895FF9EB6A99147EF9A77C46CF605F87E528E809F29B7880E8718F5
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -27,18 +27,15 @@ class CheckInTransactionController extends ComponentController {
         this.preventDefaultGridContainer = this.enums.PREVENT_DEFAULT_GRID_CONTAINER;
         this.preventDefaultGridConfig = this.getPreventDefaultGridConfig();
         this.domain.clearTab();
-        if (this.name != 'checkInTransaction') {
-            this.focusId('CheckInTransactionRequestEmployee');
-        } else {
-            if (!this.transactionDate) {
-                this.checkInTransactionService.getCurrentDBTime().then(data => {
-                    if (data.message) {
-                        this.transactionDate = new Date();
-                    } else {
-                        this.transactionDate = new Date(data.currentDate);
-                    }
-                });
-            }
+        this.focusId('gtTransactionInAssetNumber');
+        if (this.name == 'checkInTransaction' && !this.transactionDate) {
+            this.checkInTransactionService.getCurrentDBTime().then(data => {
+                if (data.message) {
+                    this.transactionDate = new Date();
+                } else {
+                    this.transactionDate = new Date(data.currentDate);
+                }
+            });
         }
         if (this.userData.gtData) {
             this.domain.gtPwAdmin = this.userData.gtData.gtPwadmin;
@@ -905,6 +902,7 @@ class CheckInTransactionController extends ComponentController {
         //     this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
         // }
         angular.element('#assetNumberQuery').modal('hide');
+        this.focusId('gtTransactionInAssetNumber');
     }
 
     allowCreate() {
@@ -984,6 +982,14 @@ class CheckInTransactionController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    keypressOnAssetNumber(keyEvent) {
+        if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
+            this.createRecord();
+            this.domain.header.toolNum = "";
+            this.focusId('gtTransactionInAssetNumber');
+        }
     }
 }
 
