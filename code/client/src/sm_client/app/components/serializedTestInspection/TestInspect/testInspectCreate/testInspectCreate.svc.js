@@ -1,4 +1,4 @@
-// LINT_TAG AF8D1EFA1580D82BEC807525B509552AAD85AD3F3A53F01253E78D2E4F5C3373
+// LINT_TAG 90ED5CFBED69A4FD9A6BD90578F5D30CD63F33FFC5EDFCFBB95D7F90A41E7587
 'use strict';
 
 class TestInspectCreateService {
@@ -366,17 +366,17 @@ class TestInspectCreateService {
         return this.dataService.getSerialRework(qryParams).then(result => result.data);
     }
 
-    setRetestReinspect(serials, setRetstReinspct, dataObj, currentOperationInfo) {
+    setRetestReinspect(serials, setRetstReinspct, dataObj) {
         var deferred = this.$q.defer();
         let userData = this.dataService.getUser().getUserData();
         if (setRetstReinspct === 'T') {
             let parms = {
                 "serialNums":   serials,
                 "partNumber":   dataObj.partNumber,
-                "operation":    currentOperationInfo.operationCode,
+                "operation":    dataObj.operationCode,
                 "businessUnit": userData.businessUnit,
-                "stepOrder":    currentOperationInfo.stepOrder,
-                "stepOrderSub": currentOperationInfo.stepOrderSub
+                "stepOrder":    dataObj.stepOrder,
+                "stepOrderSub": dataObj.stepOrderSub
             };
             userData = '';
             this.getSerialRework(parms).then(result => {

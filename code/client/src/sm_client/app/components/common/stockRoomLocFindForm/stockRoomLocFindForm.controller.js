@@ -1,4 +1,4 @@
-// LINT_TAG 3FE2A06B8B5AD7B80B8C1CE96E8888E91D8107267475CE30DBF79BD3BC4C1DE2
+// LINT_TAG 7EF73585AA3EA5D142D5081F28204AA89BDB9D1852F4FFBBB0C051F9939D6D24
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -54,6 +54,7 @@ class StockRoomLocFindFormController {
             "gtype":        this.userData.gtData.gtype,
             "stockRoom":    this.userData.gtData.stockRoom,
             "businessUnit": this.userData.businessUnit,
+            "status":       "A"
         };
         this.dataService.listStockRoomLocation(params).then(data => {
             if (data.data.message) {
