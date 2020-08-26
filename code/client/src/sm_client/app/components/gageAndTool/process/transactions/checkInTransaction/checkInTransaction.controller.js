@@ -1,4 +1,4 @@
-// LINT_TAG 997183DE6ABA3C390DACA1DB83FA67F51D6393F0AE78E7417F19337A9E1E050B
+// LINT_TAG 3BF667934921D78B839A280F97B2AC2DE06F5ABD52E7FFC0D8BAA11F5A976B8B
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -94,9 +94,6 @@ class CheckInTransactionController extends ComponentController {
                     item.maintenanceDetailsNeeded = item.usesCount && item.usesCount > 0 && self.domain.gtSetup.calculateToolUsage != 'I';
                     item.maintenanceDetailsUpdated = false;
                     return item;
-                });
-                this.domain.transactionTreeData.forEach(row => {
-                    row.customerNumber = row.owningOrganization;
                 });
                 this.domain.originalTreeListData = this.domain.originalTreeListData.concat(this.domain.transactionTreeData);
                 let size = this.domain.originalTreeListData.length;
