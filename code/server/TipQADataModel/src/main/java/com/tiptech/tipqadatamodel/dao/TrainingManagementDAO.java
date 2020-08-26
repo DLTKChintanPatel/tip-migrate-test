@@ -1,4 +1,4 @@
-// LINT_TAG D809933B382ED963506DB78A3CB327DE692976CE2D27713F0AD6377C94164709
+// LINT_TAG 68E4A80B2EA9D49B7B89B5A947EA7A8FDD35EEC3CDC380C27C6FA47E6142736C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -7,14 +7,14 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
 import com.tiptech.tipqadatamodel.domain.TmClassScheduleHist;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
-import com.tiptech.tipqadatamodel.domain.TmPersonnel;
-import com.tiptech.tipqadatamodel.domain.TmSetup;
-import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
+import com.tiptech.tipqadatamodel.domain.TmSetup;
+import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
@@ -51,6 +51,8 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
+import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -1085,7 +1087,18 @@ public class TrainingManagementDAO extends BaseDAO {
             idx++;
             dto.setWorkCenter((String) item[idx]);
             idx++;
-            dto.setCommentsText((String) item[idx]);
+            if (ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE )) {
+                Clob clob = (Clob) item[idx];
+                if (clob != null) {
+                    try {
+                        dto.setCommentsText(clob.getSubString(1, (int) clob.length()));
+                    } catch (SQLException e) {
+                        e.printStackTrace();
+                    }
+                }
+            } else {
+                dto.setCommentsText((String) item[idx]);
+            }
             idx++;
             dto.setBusinessUnit((String) item[idx]);
             idx++;

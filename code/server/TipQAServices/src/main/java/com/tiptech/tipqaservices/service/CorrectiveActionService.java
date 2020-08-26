@@ -1,4 +1,4 @@
-// LINT_TAG EBACA77DA05915ECC6225DF7B51B9C4F34439D9742B434068625FF0ECA6A0C38
+// LINT_TAG FA1C494CBA3AB4D2DF85DCA5B038E64CB378C2521942830ED86D001C184757BA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1410,9 +1410,9 @@ public class CorrectiveActionService extends BaseDAO {
             caRecord.setIsEffectAttachmentRevised("F");
             caRecord.setPcaEffectivityVerified("F");
             caRecord.setCaRev("A");
-            caRecord.setFollowupMtsn(new Long(0));
-            caRecord.setApprovalMtsn(new Long(0));
-            caRecord.setEffectMtsn(new Long(0));
+            caRecord.setFollowupMtsn( Long.valueOf(0));
+            caRecord.setApprovalMtsn(Long.valueOf(0));
+            caRecord.setEffectMtsn(Long.valueOf(0));
             caRecord.setEscsn(Long.parseLong("1"));
             caRecord.setFirstPassYield("U");
             caRecord.setAttachGrpFlw(0);
@@ -1867,7 +1867,7 @@ public class CorrectiveActionService extends BaseDAO {
             calineClsUpdate.setIsTextRevised("F");
         }
         if (isNull(calineClsUpdate.getClosureMtsn())) {
-            calineClsUpdate.setClosureMtsn(new Long(0));
+            calineClsUpdate.setClosureMtsn(Long.valueOf(0));
         }
         if (isNullorEmpty(calineClsUpdate.getTeamRecognized())) {
             calineClsUpdate.setTeamRecognized("F");
@@ -2011,7 +2011,7 @@ public class CorrectiveActionService extends BaseDAO {
                             caAppr.setPresp(correctObj.getCaInspector());
                             caAppr.setRevision(correctObj.getCaRev());
                             caAppr.setBusinessUnit(correctObj.getBusinessUnit());
-                            caAppr.setAsmntOrder(new Long(0));
+                            caAppr.setAsmntOrder(Long.valueOf(0));
                             correctiveActionDAO.saveCaAppr(caAppr);
                         } else if ("T".equals(caTypeObj.getActivateParallelEmails()) && "T".equals(caTypeObj.getUseEmailForCa())) {
                             if(i == 0) { //prevent sending subscription emails
@@ -2025,7 +2025,7 @@ public class CorrectiveActionService extends BaseDAO {
                         caAppr.setPresp(approvalGroups.get(i).getGroupId());
                         caAppr.setRevision(correctObj.getCaRev());
                         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
-                        caAppr.setAsmntOrder(new Long(0));
+                        caAppr.setAsmntOrder(Long.valueOf(0));
                         correctiveActionDAO.saveCaAppr(caAppr);
                     }
                     if (approvalGroups.isEmpty()) {
@@ -2038,7 +2038,7 @@ public class CorrectiveActionService extends BaseDAO {
                         }
                         caAppr.setRevision(correctObj.getCaRev());
                         caAppr.setBusinessUnit(correctObj.getBusinessUnit());
-                        caAppr.setAsmntOrder(new Long(0));
+                        caAppr.setAsmntOrder(Long.valueOf(0));
                         correctiveActionDAO.saveCaAppr(caAppr);
                         String assignedTo = null;
                         if ("T".equals(caTypeObj.getAutoAssignAuthorWa())) {
@@ -3027,7 +3027,7 @@ public class CorrectiveActionService extends BaseDAO {
         response.setSuccess(isSuccess);
         if (isSuccess) {
             caCategory = caCategoryDAO.getcaCategory(request.getCaCategory(), businessUnitList);
-            response.setPkValue(new Long(caCategory.getCaCategoryPk()));
+            response.setPkValue(caCategory.getCaCategoryPk());
             response.setDateRevised(caCategory.getDateRevised());
             response.setRevisedBy(caCategory.getRevisedBy());
         }
@@ -3063,7 +3063,7 @@ public class CorrectiveActionService extends BaseDAO {
         response.setSuccess(isSuccess);
         if (isSuccess) {
             caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), businessUnitList);
-            response.setPkValue(new Long(caHumanFactorCategory.getCaHumanFactorCategoryPk()));
+            response.setPkValue(caHumanFactorCategory.getCaHumanFactorCategoryPk());
             response.setDateRevised(caHumanFactorCategory.getDateRevised());
             response.setRevisedBy(caHumanFactorCategory.getRevisedBy());
         }       
