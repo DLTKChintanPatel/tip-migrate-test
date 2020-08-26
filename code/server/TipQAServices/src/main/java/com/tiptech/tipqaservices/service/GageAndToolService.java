@@ -1,4 +1,4 @@
-// LINT_TAG 64F0B911E6E1B55E555C8692541E25BB65FD7D4FB07931ECCD059F4B7295888E
+// LINT_TAG 4C932658C61560DF6FE2EF76E6C6C4856A484C7209F08A75FFA637D286776D05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1554,7 +1554,7 @@ public class GageAndToolService {
                 gtVendUse.setToolNumStatus("I");
                 gtVendUse.setGtStatusCode(gtMaster.getGtStatusCode());
                 gtVendUse.setInEmployee(request.getEmployee());
-                gtVendUse.setInDate(transaction.getInDate());
+                gtVendUse.setInDate(currentDbDate);
                 gtVendUse.setInStockRoom(gtMaster.getStockRoom());
                 gtVendUse.setInLocation(transaction.getLocation());
                 if(gtLocation != null) {
@@ -1617,7 +1617,7 @@ public class GageAndToolService {
                 gtCustTrans.setToolNumStatus("I");
                 gtCustTrans.setGtStatusCode(gtMaster.getGtStatusCode());
                 gtCustTrans.setInEmployee(request.getEmployee());
-                gtCustTrans.setInDate(transaction.getInDate());
+                gtCustTrans.setInDate(currentDbDate);
                 gtCustTrans.setInStockRoom(gtMaster.getStockRoom());
                 gtCustTrans.setInLocation(transaction.getLocation());
                 if(gtLocation != null) {
@@ -1677,7 +1677,7 @@ public class GageAndToolService {
                 }
                 gtToolUse.setToolNumStatus("I");
                 gtToolUse.setInEmployee(transaction.getInEmployee());
-                gtToolUse.setInDate(transaction.getInDate());
+                gtToolUse.setInDate(currentDbDate);
                 gtToolUse.setInLocation(transaction.getLocation());
                 gtToolUse.setInStockRoom(transaction.getInStockRoom());
 
@@ -2274,7 +2274,7 @@ public class GageAndToolService {
                 //Update Gt Trans Use  
                 gtTransUse.setToolNumStatus("I");
                 gtTransUse.setInEmployee(request.getEmployee());
-                gtTransUse.setInDate(transaction.getInDate());
+                gtTransUse.setInDate(currentDbDate);
                 if(!isNullorEmpty(transaction.getCommentInText())){
                     gtTransUse.setTransUseInMtsn(memoService.saveMemo("GT", gtTransUse.getBusinessUnit(), transaction.getCommentInText(), gtTransUse.getTransUseInMtsn()));
                 }
