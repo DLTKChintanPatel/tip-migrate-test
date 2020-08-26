@@ -85,7 +85,7 @@ class HelpFormController {
             var displayInfo = false;        //Is something goes wrong in deleting of the title, then this stops the content from being displayed.
 
             if (dataOfFile.substring(0, 3) == "<h1") {      //Takes out the title in the body of the htm if the h1 tag is used.
-                dataOfFile = dataOfFile.substring(dataOfFile.indexOf("</h1>") + 5).trim();
+                dataOfFile = dataOfFile.substring(dataOfFile.indexOf("</h1>") + 5).trim();      //Deletes the title within the body.
                 displayInfo = true;
             }
 
@@ -146,6 +146,8 @@ class HelpFormController {
                                 --counter;
                             }
                         }
+                    } else {
+                        break;
                     }
                 }
             } else {
@@ -164,6 +166,8 @@ class HelpFormController {
                 while (counter2 > 0) {
                     if (tempDataOfFile.substring(0, 2) == "&#") {           //If the text starts with "&#"", then it is whitespace.
                         tempDataOfFile = tempDataOfFile.substring(tempDataOfFile.indexOf('<'));
+                    } else if (tempDataOfFile.trim().charAt(0) != '' && tempDataOfFile.trim().charAt(0) != '<') {
+                        break;          //Leave while loop early if text is present.
                     }
 
                     tempDataOfFile = tempDataOfFile.replace(tempDataOfFile.substring(tempDataOfFile.indexOf("<"), tempDataOfFile.indexOf(">") + 1), "").trim();
