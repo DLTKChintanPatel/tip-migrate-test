@@ -1,4 +1,4 @@
-// LINT_TAG C06FB4FDCFCCD6B7FA1D9CD461DBD4B09F2608D697CD6FBCA8552CAF74DB8B2C
+// LINT_TAG D0C687086F6889A9F46D38E1D9D21EA5A60E06DBFBE38B6F2863ACA39ABC0721
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -54,6 +54,8 @@ class LoginIdController extends ComponentController {
             self.userData = self.dataService.getUser().getUserData();
         });
 
+        this.domain.disablePersonnelId = true;
+        this.triggerDisablePersonnelId();
         this.activate();
         this.getAcPwAdmin();
     }
@@ -96,6 +98,7 @@ class LoginIdController extends ComponentController {
                     self.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
                     self.domain.digitalSignatureAttachmentSettings.attachmentGrp = self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
                     self.convertLoginIdDetailsData(self);
+                    self.triggerDisablePersonnelId();
                     self.domain.preserveCurrentSelectedLoginIdDetail = angular.copy(self.domain.currentSelectedLoginIdDetail);
                     self.domain.loginIdCountryCodeGridData = data.data.countryCodeList;
                     self.domain.preserveLoginIdCountryCodeGridData = angular.copy(self.domain.loginIdCountryCodeGridData);
@@ -638,6 +641,7 @@ class LoginIdController extends ComponentController {
         this.domain.addedAssociationList = [];
         this.domain.deletedAssociationList = [];
         this.domain.currentBusinessUnitDetail = angular.copy(this.domain.preserveCurrentBusinessUnitDetail);
+        this.triggerDisablePersonnelId();
         this.Scope.$broadcast('CANCEL_EDIT_MODE');
     }
 
@@ -645,6 +649,25 @@ class LoginIdController extends ComponentController {
         this.domain.currentSelectedLoginIdRecord = record;
         this.isPersonnelIdRecordModified = null;
         this.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
+    }
+
+    isNullOrEmpty ( field ) {
+        if ( field == '' || field == null ) {
+            return true;
+        }
+        return false;
+    }
+
+    triggerDisablePersonnelId() {
+        if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.loginid) {
+            this.domain.disablePersonnelId = this.isNullOrEmpty(this.domain.currentSelectedLoginIdDetail.personnelId) ? false : true;
+        } else {
+            this.domain.disablePersonnelId = true;
+        }
+    }
+
+    personnelIdInserted() {
+        this.personnelIdValidate();
     }
 
     dataModified() {
@@ -778,7 +801,7 @@ class LoginIdController extends ComponentController {
     personnelIdValidate() {
         if (this.domain.currentSelectedLoginIdDetail && this.domain.currentSelectedLoginIdDetail.personnelId) {
             let params = {
-                "businessUnit": this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit,
+                "businessUnit": this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit ? this.domain.currentSelectedLoginIdDetail.dfltBusinessUnit : this.userData.businessUnit,
                 "personnelId":  this.domain.currentSelectedLoginIdDetail.personnelId
             };
             this.dataService.validatePersonnelId(params).then(data =>{
@@ -804,6 +827,7 @@ class LoginIdController extends ComponentController {
         this.domain.currentBusinessUnitDetail.deptNum = this.personnelIdRecord.deptNum ? this.personnelIdRecord.deptNum : this.domain.currentBusinessUnitDetail.deptNum;
         this.domain.currentBusinessUnitDataModified = this.personnelIdRecord.deptNum ? true : false;
         this.isPersonnelIdRecordModified = false;
+        this.triggerDisablePersonnelId();
     }
 
     //TODO for Personnel ID FindForm
