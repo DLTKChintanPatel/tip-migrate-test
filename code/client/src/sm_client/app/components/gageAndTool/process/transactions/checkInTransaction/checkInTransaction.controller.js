@@ -1,4 +1,4 @@
-// LINT_TAG 997183DE6ABA3C390DACA1DB83FA67F51D6393F0AE78E7417F19337A9E1E050B
+// LINT_TAG CEA820E51895FF9EB6A99147EF9A77C46CF605F87E528E809F29B7880E8718F5
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -27,18 +27,15 @@ class CheckInTransactionController extends ComponentController {
         this.preventDefaultGridContainer = this.enums.PREVENT_DEFAULT_GRID_CONTAINER;
         this.preventDefaultGridConfig = this.getPreventDefaultGridConfig();
         this.domain.clearTab();
-        if (this.name != 'checkInTransaction') {
-            this.focusId('CheckInTransactionRequestEmployee');
-        } else {
-            if (!this.transactionDate) {
-                this.checkInTransactionService.getCurrentDBTime().then(data => {
-                    if (data.message) {
-                        this.transactionDate = new Date();
-                    } else {
-                        this.transactionDate = new Date(data.currentDate);
-                    }
-                });
-            }
+        this.focusId('gtTransactionInAssetNumber');
+        if (this.name == 'checkInTransaction' && !this.transactionDate) {
+            this.checkInTransactionService.getCurrentDBTime().then(data => {
+                if (data.message) {
+                    this.transactionDate = new Date();
+                } else {
+                    this.transactionDate = new Date(data.currentDate);
+                }
+            });
         }
         if (this.userData.gtData) {
             this.domain.gtPwAdmin = this.userData.gtData.gtPwadmin;
@@ -94,9 +91,6 @@ class CheckInTransactionController extends ComponentController {
                     item.maintenanceDetailsNeeded = item.usesCount && item.usesCount > 0 && self.domain.gtSetup.calculateToolUsage != 'I';
                     item.maintenanceDetailsUpdated = false;
                     return item;
-                });
-                this.domain.transactionTreeData.forEach(row => {
-                    row.customerNumber = row.owningOrganization;
                 });
                 this.domain.originalTreeListData = this.domain.originalTreeListData.concat(this.domain.transactionTreeData);
                 let size = this.domain.originalTreeListData.length;
@@ -908,6 +902,7 @@ class CheckInTransactionController extends ComponentController {
         //     this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
         // }
         angular.element('#assetNumberQuery').modal('hide');
+        this.focusId('gtTransactionInAssetNumber');
     }
 
     allowCreate() {
@@ -987,6 +982,14 @@ class CheckInTransactionController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    keypressOnAssetNumber(keyEvent) {
+        if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
+            this.createRecord();
+            this.domain.header.toolNum = "";
+            this.focusId('gtTransactionInAssetNumber');
+        }
     }
 }
 

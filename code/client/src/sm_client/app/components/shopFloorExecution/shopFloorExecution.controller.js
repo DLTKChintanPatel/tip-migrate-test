@@ -1,4 +1,4 @@
-// LINT_TAG 7E8BC5138399044B104AC416DFDADB806066E5DB9FE377E3E39102F62258BB2F
+// LINT_TAG 74B4DFB65361BA37DD546448C7759190AFCA6EDDE86AC22C34FA40A83757B669
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -10594,16 +10594,16 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         if (data.batchRecods && data.batchRecods.length > 0) {
                             let batchRecords = data.batchRecods;
-                            for (let index in batchRecords) {
-                                this.batchList.push(batchRecords[index].batchReocord);
-                                this.totalBatchQty += batchRecords[index].batchReocord.quantity;
-                                let batch = batchRecords[index].batchReocord.batchNumber;
+                            batchRecords.forEach(batchRecord => {
+                                this.batchList.push(batchRecord.batchReocord);
+                                this.totalBatchQty += batchRecord.batchReocord.quantity;
+                                let batch = batchRecord.batchReocord.batchNumber;
                                 this.batchNumbers.push(batch);
-                                if (batchRecords[index].serialNumbersAssociatedToBatch
-                                    && batchRecords[index].serialNumbersAssociatedToBatch.length > 0) {
-                                    this.batchToSerialNumsMap[batch] = batchRecords[index].serialNumbersAssociatedToBatch;
+                                if (batchRecord.serialNumbersAssociatedToBatch
+                                    && batchRecord.serialNumbersAssociatedToBatch.length > 0) {
+                                    this.batchToSerialNumsMap[batch] = batchRecord.serialNumbersAssociatedToBatch;
                                 }
-                            }
+                            });
                             if (data.updatedGroup) {
                                 groupManagementInfo.revision = data.updatedGroup.revision;
                                 groupManagementInfo.batchNumber = data.updatedGroup.batchNumber;

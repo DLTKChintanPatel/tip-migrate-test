@@ -2209,7 +2209,8 @@ class ComponentController {
                 document.removeEventListener("keydown", helpEventListener);
                 document.removeEventListener("keyup", helpEventListenerKeyup);
                 map = null;
-            });
+                currentElement = "";      //If this is not here when the user gets focus of something, leaves the page, and comes back, they will not be able to
+            });                                                     //create a listiner right off the bat without gaining focus of something else before it.
         }
     }
 }

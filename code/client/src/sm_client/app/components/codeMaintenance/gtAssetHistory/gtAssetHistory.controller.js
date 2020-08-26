@@ -1,4 +1,4 @@
-// LINT_TAG 32819D00D7C16637730332A7937EF1A5E33FC7880AE7769D8ED93101EA107B80
+// LINT_TAG EA9741D1CCD0F5DF3D159581551666657A21105E69F881671B6D807CFFAE1685
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -129,6 +129,9 @@ class gtAssetHistoryController extends CodeMaintenanceController {
                 }
             }
             if (days >= 0 && shipperDays >= 0) {
+                if (this.record.workOrder) {
+                    this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+                }
                 this.downloadReport();
             } else {
                 if (days < 0) {

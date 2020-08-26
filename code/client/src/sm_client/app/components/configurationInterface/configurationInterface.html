@@ -109,8 +109,8 @@
                                 {{vm.vari[0].MAINTENANCE}}
                             </a>
                         </li>
-                        <li ng-if = "vm.isInboundAgent()" id="overwritesettings" role="presentation" ui-sref-active="active" style="max-width:18em"
-                            ng-if="!vm.domain.hostOrganizationMapOpen">
+                        <li id="overwritesettings" role="presentation" ui-sref-active="active" style="max-width:18em"
+                            ng-if="!vm.domain.hostOrganizationMapOpen && vm.isInboundAgent()">
                             <a ng-attr-title="{{vm.vari[0].OVERWRITE_SETTINGS}}" class="inner_tab wrap-lablel"
                                 ui-sref="app.configurationinterface.overwritesettings" aria-controls="" role="tab">
                                 {{vm.vari[0].OVERWRITE_SETTINGS}}
