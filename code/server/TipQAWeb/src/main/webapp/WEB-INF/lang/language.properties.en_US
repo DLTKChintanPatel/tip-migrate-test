@@ -9686,3 +9686,5 @@ ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_
 ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM_END = ( Asset Number: %1%, Description: %2%, Date Calibration Due: %3%, Date PM Due: %4%)
 REASON_FOR_ABSENCE_ONLY_ALLOWED_IF_PERSONNEL_IS_ABSENT_FROM_THE_CLASS = The Reason for Absence is only allowed if personnel is absent from the class.
 PO_NUMBER_PO_LINE_NUMBER_COMBINATION= PO Number / PO Line Number combination
+DATE_TESTED_REQUIRED_PER_MEMBER = Date Tested is required for each class member.
+TEST_SCORE_REQUIRED_PER_MEMBER = Test Score is required for each class member.

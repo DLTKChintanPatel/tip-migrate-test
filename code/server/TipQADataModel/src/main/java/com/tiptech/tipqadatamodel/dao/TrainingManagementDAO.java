@@ -1,4 +1,4 @@
-// LINT_TAG 68E4A80B2EA9D49B7B89B5A947EA7A8FDD35EEC3CDC380C27C6FA47E6142736C
+// LINT_TAG 8DA240DD1CA0BF316F655A1D78CEF0A735A791BB76833A36B5E1BC824B62646F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -34,7 +34,6 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -782,7 +781,7 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append("       AND ( TM_JOB_CODE_TO_SKILLS.JOB_CODE = :jobCode ) ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnits);
         query.setParameter("jobCode", jobCode);
 
@@ -811,7 +810,7 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append("       AND ( TM_JOB_CODE_TO_SKILLS.SKILL_LEVEL = :skillLevel ) ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnits);
         query.setParameter("jobCode", jobCode);
         query.setParameter("skillLevel", skillLevel);
