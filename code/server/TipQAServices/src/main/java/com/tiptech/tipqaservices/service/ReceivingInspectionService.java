@@ -1,4 +1,4 @@
-// LINT_TAG 7E4D20F02843FE3D9C7CBD3629C18E6B5E5778F0BEE5BB136A597A57C5D9F4F7
+// LINT_TAG 7B547FE678E9A873E4DD180352C0C343ACF5F3E4C461CCC0AAE024ABA540A3F6
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4525,7 +4525,7 @@ public class ReceivingInspectionService {
             Long dtoTraceCode = parseLongTraceCode(receiverNum, businessUnit, dto.getTraceCode());
             if ((dto.getRiTransactSn() > riTransactSn) && !isNull(dtoTraceCode)) {
                 riTransactSn = dto.getRiTransactSn();
-                current = (dtoTraceCode + 1) % 1000;
+                current = (dtoTraceCode + 1) % (10 * 10 * 10); // wrap around three decimal digits
             }
         }
         return current;
@@ -5463,10 +5463,7 @@ public class ReceivingInspectionService {
                     businessUnits.add(riRecord.getBusinessUnit());
                     List<RiTransactDTO> oldList = receivingDAO.getOldRiTransactList(session, riRecord.getReceiverNum(), businessUnits);
                     long latestLongTraceCode = getLatestLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), oldList);
-                    if(isNullorEmpty(newTransact.getTraceCode()) && newTransact.getRiTransactSn() == 0) {
-                        newTransact.setTraceCode(generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
-                        latestLongTraceCode = (latestLongTraceCode + 1) % (10 * 10 * 10); // wrap around three decimal digits
-                    }
+                    newTransact.setTraceCode(generateLongTraceCode(riRecord.getReceiverNum(), riRecord.getBusinessUnit(), latestLongTraceCode));
                 } else {
                     Long latestShortTraceCode = parseShortTraceCode(riSetup.getLastShortValueUsed());
                     if(isNull(latestShortTraceCode)) {
