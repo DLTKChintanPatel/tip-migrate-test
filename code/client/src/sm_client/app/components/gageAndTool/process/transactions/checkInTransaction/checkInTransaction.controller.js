@@ -1,4 +1,4 @@
-// LINT_TAG 3BF667934921D78B839A280F97B2AC2DE06F5ABD52E7FFC0D8BAA11F5A976B8B
+// LINT_TAG F16B52ED37B064226CCF3CA0EB2A3551A97E26D2E47999F32A6D392352FBCF43
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -846,9 +846,7 @@ class CheckInTransactionController extends ComponentController {
         });
     }
 
-    findMultipleAsset() {
-        angular.element('#assetNumberQuery').modal('show');
-        let statusList = this.domain.statusList;
+    getGtData() {
         let gtData = {
             "gtype":     this.userData.gtData.gtype,
             "stockRoom": this.userData.gtData.stockRoom,
@@ -856,7 +854,15 @@ class CheckInTransactionController extends ComponentController {
         };
         if (this.domain.screenName == "TransferIn") {
             gtData.isForTransfer = true;
+            gtData.readOnly = false;
         }
+        return gtData;
+    }
+
+    findMultipleAsset() {
+        angular.element('#assetNumberQuery').modal('show');
+        let statusList = this.domain.statusList;
+        let gtData = this.getGtData();
         openAssetNumberFindForm(this, true, gtData, {
             "statusList": [ ...statusList ]
         });
@@ -865,14 +871,7 @@ class CheckInTransactionController extends ComponentController {
     openAssetNumberFindForm() {
         angular.element('#assetNumberQuery').modal('show');
         let statusList = this.domain.statusList;
-        let gtData = {
-            "gtype":     this.userData.gtData.gtype,
-            "stockRoom": this.userData.gtData.stockRoom,
-            "readOnly":  true,
-        };
-        if (this.domain.screenName == "TransferIn") {
-            gtData.isForTransfer = true;
-        }
+        let gtData = this.getGtData();
         openAssetNumberFindForm(this, false, gtData, {
             "statusList": [ ...statusList ]
         });
@@ -883,8 +882,8 @@ class CheckInTransactionController extends ComponentController {
         if (dataList && dataList.length > 0) {
             let params = {
                 "toolNumList":  dataList.map(row => row.toolNum),
-                "gtype":        this.userData.gtData.gtype,
-                "stockRoom":    this.userData.gtData.stockRoom,
+                "gtype":        dataList[0].gtype,
+                "stockRoom":    dataList[0].stockRoom,
                 "businessUnit": this.userData.businessUnit
             };
             let transactionPromise = this.fetchTransactionData(params);
