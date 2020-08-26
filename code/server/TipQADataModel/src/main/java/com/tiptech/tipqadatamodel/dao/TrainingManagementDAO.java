@@ -1,4 +1,4 @@
-// LINT_TAG 95FD638B7C39CA72FA2101AEDD8260BEB12DC3FB3D509D515EBF681D6F8F09F3
+// LINT_TAG D809933B382ED963506DB78A3CB327DE692976CE2D27713F0AD6377C94164709
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -473,14 +473,17 @@ public class TrainingManagementDAO extends BaseDAO {
         return response;
     }
 
-    public boolean checkDuplicateForClassSchedule(String personnelId, long trainingClassSn) {
+    public boolean checkDuplicateForClassSchedule(String personnelId, long trainingClassSn, long classScheduleSn, String businessUnit, Long tmClassSchedulePk) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<TmClassSchedule> criteria = builder.createQuery(TmClassSchedule.class);
         Root<TmClassSchedule> root = criteria.from(TmClassSchedule.class);
-        List<Predicate> predicates = new ArrayList<>(2);
+        List<Predicate> predicates = new ArrayList<>(5);
         predicates.add(builder.equal(root.get("personnelId"), personnelId));
         predicates.add(builder.equal(root.get("trainingClassSn"), trainingClassSn));
+        predicates.add(builder.equal(root.get("classScheduleSn"), classScheduleSn));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.notEqual(root.get("tmClassSchedulePk"), tmClassSchedulePk));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<TmClassSchedule> classSchedules = session.createQuery(criteria).getResultList();
 

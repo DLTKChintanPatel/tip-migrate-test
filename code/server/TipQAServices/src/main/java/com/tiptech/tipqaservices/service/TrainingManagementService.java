@@ -1,4 +1,4 @@
-// LINT_TAG 3EB71F304E8E058644FDE9E9A3BA7CAA0232E45ADD46B5757A1A6B65889C07D7
+// LINT_TAG B302ACB3F01A24DBCB3B60683EB183C7B027D0F6C774C64A250ED5E412DF73D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -720,7 +720,7 @@ public class TrainingManagementService {
     }
 
     public boolean isValidClassSchedule(TmClassSchedule classSchedule, TmClassListResponseDTO response) {
-        if(!trainingManagementDAO.checkDuplicateForClassSchedule(classSchedule.getPersonnelId(), classSchedule.getTrainingClassSn())){
+        if(!trainingManagementDAO.checkDuplicateForClassSchedule(classSchedule.getPersonnelId(), classSchedule.getTrainingClassSn(), classSchedule.getClassScheduleSn(), classSchedule.getBusinessUnit(), classSchedule.getTmClassSchedulePk())){
             response.setMessage("DUPLICATE_PERSONNEL_ID_EXIST");
             return false;
         }
@@ -735,7 +735,7 @@ public class TrainingManagementService {
 
     private boolean isValidDateComplete(TmClassScheduleDTO tmClassScheduleDTO, TmTrainingClass tmTrainingClassOld) {
         boolean response = true;
-        if(tmTrainingClassOld != null && tmTrainingClassOld.getDateCompleted() == null && "T".equals(tmClassScheduleDTO.getTestingReq())) {
+        if(tmTrainingClassOld != null && tmTrainingClassOld.getDateCompleted() == null && tmClassScheduleDTO.getDateCompleted() != null && "T".equals(tmClassScheduleDTO.getTestingReq())) {
             List<TmSchedulingDTO> tmSchedulingDTOList = tmClassScheduleDTO.getTmSchedulingDTO();
             for(TmSchedulingDTO tmSchedulingDTO : tmSchedulingDTOList) {
                 if("P".equals(tmSchedulingDTO.getAttendance())
