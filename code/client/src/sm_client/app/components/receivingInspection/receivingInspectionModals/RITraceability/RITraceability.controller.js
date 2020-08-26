@@ -1,4 +1,4 @@
-// LINT_TAG C4BC1D881E80EB361F041C1E4C7C58D3360D12E6F443200558A5D2EE94334304
+// LINT_TAG 854E8E4E8780610B673543216FF6F6DB61D5D302B8047D0B9573BB1ED16B9E36
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -170,7 +170,7 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     validateQty() {
         let qtySum = 0;
-        for (let rowIndex in this.riTraceGridData) {
+        for (let rowIndex = 0; rowIndex < this.riTraceGridData; rowIndex++) {
             if (!this.riTraceGridData[rowIndex].qtySn || this.riTraceGridData[rowIndex].qtySn == 0) {
                 this.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
