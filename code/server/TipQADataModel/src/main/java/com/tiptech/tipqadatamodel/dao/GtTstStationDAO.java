@@ -1,4 +1,4 @@
-// LINT_TAG B06D66E4C4FD5196BAD533BDEE63D9CBCDC73BCF1FE39D5AF87DF1BFB9C1FC89
+// LINT_TAG 7E81077D0584A1E5E2858DE1E8669097E588DB67A8F948D7AA9A612A047C957C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,7 +37,7 @@ public class GtTstStationDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
 
-    public List<GtTstStation> getGtTstStation(List<String> businessUnits, GtTstStationRequestDTO req) {
+    public List<GtTstStation> getGtTstStation(List<String> buList, GtTstStationRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtTstStation.class);
 
@@ -48,7 +48,7 @@ public class GtTstStationDAO extends BaseDAO {
                 cr.add(Restrictions.eq("toolNum", req.getToolNum()));
             }
 
-            cr.add(Restrictions.in("businessUnit", businessUnits));
+            cr.add(Restrictions.in("businessUnit", buList));
 
         }
         List<GtTstStation> list = cr.list();
@@ -56,18 +56,6 @@ public class GtTstStationDAO extends BaseDAO {
 
     }
     
-    public GtTstStation getGtTstStation(List<String> businessUnits, String toolNum) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtTstStation.class);
-       
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        cr.add(Restrictions.like("toolNum", toolNum));
-
-    
-        GtTstStation gtTstStation = (GtTstStation) cr.uniqueResult();
-        return gtTstStation;
-    }
-
     public GtTstStation getGtTstStation(String businessUnit, String toolNum, String subToolNum) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtTstStation.class);

@@ -228,7 +228,7 @@
 				<textFieldExpression><![CDATA[$F{documentRevision}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="101" y="102" width="86" height="14" uuid="7ebf25e9-2ad5-4861-bfe0-2e6f132325d1"/>
+				<reportElement x="101" y="102" width="364" height="14" uuid="7ebf25e9-2ad5-4861-bfe0-2e6f132325d1"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8" isBold="false"/>
 				</textElement>
