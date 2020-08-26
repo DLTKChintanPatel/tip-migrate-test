@@ -155,7 +155,8 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("HOST_ORGANIZATION, \n" );
         sql.append("SPLIT_FROM_NC, \n" );
         sql.append("HOST_MRP_TYPE, \n");
-        sql.append("HOST_LAST_IMPORT_DATE \n");       
+        sql.append("HOST_LAST_IMPORT_DATE, \n");
+        sql.append("OWNER \n");
         sql.append("FROM NONCONFORM \n" );
         sql.append("WHERE WORK_ORDER = :wo \n" );
         sql.append("AND BUSINESS_UNIT = :bu \n" );

@@ -1,4 +1,4 @@
-// LINT_TAG 82BA247F854AE91D8CE636CA7AB19F23D588BF9E6D8BF521CC5E4236B353790E
+// LINT_TAG 8AC5B5E309506C9C8D675B476589BA10B2E723493C98F913344D04035A067E15
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2482,6 +2482,11 @@ public class NonconformanceService {
                     req.setNonconformance(nonconformanceDAO.getNonconformance(newNcsn, req.getBusinessUnit()));
                     doMrbUploadCreate(ncRecord); // rjw 4/30/18: WR-II-35481-0169.04
 
+                    //Update child ncsn for parent
+                    if(!isNullorEmpty(ncRecord.getModLinkFrom()) && ncRecord.getModLinkFrom().equals(EnumTypes.MODULE_NAME.NC.toString()) && req.isIsNcCreating()){
+                        saveNcFailChainNcsn(ncRecord, newNcsn, req.getParentLineNumber(), req.getParentNcLetter());
+                    }
+
                     saveNcSerialMaster(req.getSerialMaster(), ncRecord.getNcsn(), req.getBusinessUnit());
                     createNcFromAnyModule(req,ncRecord);
 
@@ -2663,6 +2668,18 @@ public class NonconformanceService {
             }
         }
         return scrapQty;
+    }
+
+    private void saveNcFailChainNcsn(Nonconform ncRecord, long newNcsn, long ncline, String ncletter) {
+        //get parent document
+        Nonconform parentNc = nonconformanceDAO.getNonconformance(ncRecord.getNcReferenceDoc(), ncRecord.getBusinessUnit());
+        if (parentNc != null) {
+            NclineD nclineD =nonconformanceDAO.getNclineD(parentNc.getNcsn(), parentNc.getBusinessUnit(), ncletter, ncline);
+            if(nclineD != null) {
+                nclineD.setChildDocNcsn(newNcsn);
+                nonconformanceDAO.saveOrUpdate(nclineD);
+            }
+        }
     }
 
     private void saveNcFailChain(Nonconform ncRecord, boolean fromInterface) {
