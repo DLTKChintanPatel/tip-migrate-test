@@ -1,4 +1,4 @@
-// LINT_TAG 8439EE790ED6B8E8D15F3EA8698782317176A46916C32A6E3E4A8F3AD16A0A3C
+// LINT_TAG 702B02A1DA4EABE3A216BA684BCF01408110AD2B3B8A60CF2AAD241EE1548116
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2987,7 +2987,7 @@ public class ValidationService {
         return resultPair;
     }
     
-    public boolean validateAssetNumberForCheckOut(String toolNum, String requestingEmp, String businessUnit, List<String> buList, GtType gtType, List<GtCheckoutPreventValidInfo> listOfFailedTools, ASSET_TRANSACTION_TYPE trasnactionType, Date currentDate){
+    public boolean validateAssetNumberForCheckOut(String toolNum, String requestingEmp, String businessUnit, List<String> buList, GtType gtType, Set<String> addedByTstStation, List<GtCheckoutPreventValidInfo> listOfFailedTools, ASSET_TRANSACTION_TYPE trasnactionType, Date currentDate){
         boolean isToolValid = true;
         GtCheckoutPreventValidInfo failedToolInfo = null;
         
@@ -3010,8 +3010,10 @@ public class ValidationService {
         isToolValid = this.validSkillLevel(gtMaster, requestingEmp, listOfFailedTools) && isToolValid;
         
         isToolValid = this.validPreventTransactionCheckOut(gtMaster, listOfFailedTools) && isToolValid;
-        
-        isToolValid = this.validAssetTestStation(gtMaster, gtType, trasnactionType, listOfFailedTools) && isToolValid;
+
+        if (!addedByTstStation.contains(toolNum)) {
+            isToolValid = this.validAssetTestStation(gtMaster, gtType, trasnactionType, listOfFailedTools) && isToolValid;
+        }
         
         isToolValid = this.validPartialTestStationCheck(gtMaster, gtType, listOfFailedTools) && isToolValid;
         
