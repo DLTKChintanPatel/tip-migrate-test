@@ -1,4 +1,4 @@
-// LINT_TAG 1AE7DA4F7C853FAAAE215930BD9CA770A94159A64D4423FB88F27BA29E57CF04
+// LINT_TAG D4EF0EC4CE5FAE92B91960301C8827B57B2BD6881B2EFCA54037E424F026DE12
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -120,7 +120,29 @@ class TmSchedulingController extends TmClassSchedulingController {
                             .dxTextBox({
                                 "value":          cellInfo.data.personnelId,
                                 "onValueChanged": function(e) {
-                                    cellInfo.setValue(e.value);
+                                    let params = {
+                                        "personnelId":  e.value,
+                                        "businessUnit": self.userData.businessUnit,
+                                        "ignoreFld":    ""
+                                    };
+                                    self.dataService.findPersonnelIdList(params).then(data =>{
+                                        if (data.data.message) {
+                                            self.warningMessage = data.data.message;
+                                            self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                                        } else {
+                                            let personnelIdListGridData = data.data.personnelIdList ? data.data.personnelIdList.filter(element => element.personnelId) : [];
+                                            if (personnelIdListGridData.length > 0) {
+                                                let personnelIdData = personnelIdListGridData[0];
+                                                cellInfo.data.personnelId = personnelIdData.personnelId;
+                                                cellInfo.data.firstname = personnelIdData.firstname;
+                                                cellInfo.data.lastname = personnelIdData.lastname;
+                                                cellInfo.data.supervisor = personnelIdData.supervisor;
+                                                cellInfo.data.loginId = personnelIdData.loginId;
+                                            }
+                                            self.domain.recordEdited = true;
+                                            self.domain.saveDataDisable = false;
+                                        }
+                                    });
                                 },
                             })
                             .appendTo(cellElement);
@@ -378,36 +400,41 @@ class TmSchedulingController extends TmClassSchedulingController {
                 let params = {
                     "tmClassScheduleDTO": this.domain.currentSelectedRecord,
                     "businessUnit":       this.userData.businessUnit,
-                    "isClassUpdated":     !this.newRelation
+                    "isClassUpdated":     false
                 };
                 let repeatCount = 0;
+                let personnelPresentWithReasonForAbsence = false;
                 for (var i = 0; i < this.tmClassSchedulingListData.length; i++) {
                     if (this.tmClassSchedulingListData[i].personnelId == keyData.personnelId) {
                         repeatCount++;
                     }
+                    if (this.tmClassSchedulingListData[i].attendance == 'P' && !this.isNullOrEmpty(this.tmClassSchedulingListData[i].reasonForAbsence)) {
+                        personnelPresentWithReasonForAbsence = true;
+                    }
                 }
                 if (repeatCount <= 1 && keyData.personnelId && keyData.personnelId != "") {
+                    if (personnelPresentWithReasonForAbsence) {
+                        this.warningMessage = this.vari[0].REASON_FOR_ABSENCE_ONLY_ALLOWED_IF_PERSONNEL_IS_ABSENT_FROM_THE_CLASS;
+                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return;
+                    }
                     this.convertDateBackToDbCompatible(params.tmClassScheduleDTO);
                     this.saveUpdateClassScheduling(params).then(data => {
                         if (data.message) {
                             this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                             angular.element("#tmClassSchedulingWarningModal").modal("show");
-                            this.tmClassSchedulingListData = this.originalClassSchedulingData;
+                            this.tmClassSchedulingListData = angular.copy(this.originalClassSchedulingData);
                             this.domain.recordEdited = false;
                             this.domain.saveDataDisable = true;
                         } else {
-                            if (this.newRelation) {
-                                this.tmClassSchedulingListData = data.tmClassScheduleDTO[0].tmSchedulingDTO;
-                            }
+                            this.tmClassSchedulingListData = angular.copy(data.tmClassScheduleDTO[0].tmSchedulingDTO);
                             this.originalClassSchedulingData = angular.copy(this.tmClassSchedulingListData);
                             this.domain.recordEdited = false;
                             this.domain.saveDataDisable = true;
                             this.selectedRelationKey = null;
                             this.newRelation = false;
                             this.updateHeaderData();
-                            this.domain.currentGridResults[this.domain.currentRecordIndex] = data.tmClassScheduleDTO[0];
-                            this.domain.currentSelectedRecord = data.tmClassScheduleDTO[0];
-                            this.domain.currentGridResults[this.domain.currentRecordIndex].tmSchedulingDTO = angular.copy(this.originalClassSchedulingData);
+                            this.domain.currentGridResults[this.domain.currentRecordIndex] = angular.copy(data.tmClassScheduleDTO[0]);
                         }
                         this.domain.currentSelectedRecord.tmSchedulingDTO = angular.copy(this.originalClassSchedulingData);
                     });
@@ -638,6 +665,7 @@ class TmSchedulingController extends TmClassSchedulingController {
             this.gridDataKey.firstname = selectedRow.firstname;
             this.gridDataKey.lastname = selectedRow.lastname;
             this.gridDataKey.loginId = selectedRow.loginId;
+            this.gridDataKey.supervisor = selectedRow.supervisor;
             this.domain.recordEdited = true;
             this.domain.saveDataDisable = false;
         }
