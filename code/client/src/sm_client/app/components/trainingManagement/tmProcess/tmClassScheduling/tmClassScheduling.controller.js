@@ -1,4 +1,4 @@
-// LINT_TAG F3C936702CC4EB85ED3A590F113DD95835AFF0BF1C94A5B7CC68D5349CAF090F
+// LINT_TAG 9FA19367B2D784429083457E81E1028BA33EFABDE31C9198E4B576B9CF24F8E5
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -118,7 +118,7 @@ class TmClassSchedulingController extends ComponentController {
             this.warningMessage = this.vari[0].PLEASE_ENTER_SURVEY_FREQUENCY;
             msgList.push(warningMessage);
         }
-        if (record.testingReq == 'T') {
+        if (record.testingReq == 'T' && record.dateCompleted) {
             if (record && record.tmSchedulingDTO && record.tmSchedulingDTO.length) {
                 for (let i = 0; i < record.tmSchedulingDTO.length; i++) {
                     let row = record.tmSchedulingDTO[i];
@@ -130,7 +130,7 @@ class TmClassSchedulingController extends ComponentController {
                 }
             }
         }
-        if (record.gradeReq == 'T') {
+        if (record.gradeReq == 'T' && record.dateCompleted) {
             if (record && record.tmSchedulingDTO && record.tmSchedulingDTO.length) {
                 for (let i = 0; i < record.tmSchedulingDTO.length; i++) {
                     let row = record.tmSchedulingDTO[i];
