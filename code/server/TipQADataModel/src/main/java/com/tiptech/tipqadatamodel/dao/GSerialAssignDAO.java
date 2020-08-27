@@ -979,11 +979,9 @@ public class GSerialAssignDAO {
                     "            FROM SFE_PRIORITY\n" +
                     "           WHERE     SN_TRANS_HIST.WORK_ORDER = SFE_PRIORITY.WORK_ORDER\n" +
                     "                 AND (SFE_PRIORITY.BUSINESS_UNIT IN (:businessUnitList)))\n" +
-                "             AS PRIORITY \n" );
-        if(!isNullorEmpty(groupNumber)) {
-            sql.append("      , SFE_WORK_ORDER_GROUPS.GROUP_NUMBER\n");
-        }
-        sql.append("       FROM SN_TRANS_HIST SN_TRANS_HIST\n");
+                    "             AS PRIORITY, \n" +
+                    "       SFE_WORK_ORDER_GROUPS.GROUP_NUMBER\n" +
+                    "       FROM SN_TRANS_HIST SN_TRANS_HIST\n");
 
         if(!isNullorEmpty(ncNumber)){
             sql.append("  LEFT JOIN SN_TRANS_HIST_TOOLS SN_TRANS_HIST_TOOLS\n" +
@@ -1461,7 +1459,7 @@ public class GSerialAssignDAO {
         TraceElemTransactionsQueryResponseDTO response = new TraceElemTransactionsQueryResponseDTO();
         List<TraceElemTransactionsQueryResponseObj> traceElementTransactionsList = new ArrayList();
         for(Object[] element: qlist){
-            TraceElemTransactionsQueryResponseObj record =  new TraceElemTransactionsQueryResponseObj(element, groupNumber);
+            TraceElemTransactionsQueryResponseObj record =  new TraceElemTransactionsQueryResponseObj(element);
             traceElementTransactionsList.add(record);
         }
         response.setTraceElementTransactionsList(traceElementTransactionsList);

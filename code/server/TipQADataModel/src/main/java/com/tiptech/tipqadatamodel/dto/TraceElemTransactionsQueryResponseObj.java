@@ -13,8 +13,6 @@ import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-
 /**
  *
  * @author Dhaivat
@@ -36,7 +34,7 @@ public class TraceElemTransactionsQueryResponseObj extends SnTransHist{
     private String workOrderStatus;
     private String groupNumber;
 
-    public TraceElemTransactionsQueryResponseObj(Object[] element, String groupNumber) {
+    public TraceElemTransactionsQueryResponseObj(Object[] element) {
         this.serialnum = (String) element[0];
         this.partNumber = (String) element[1];
         this.operation = (String) element[2];
@@ -125,9 +123,7 @@ public class TraceElemTransactionsQueryResponseObj extends SnTransHist{
         this.itemType = (String) element[85];
         this.ncnumber = (String) element[86];
         this.priority = (String) element[87];
-        if(!isNullorEmpty(groupNumber)) {
-            this.groupNumber = (String) element[88];
-        }
+        this.groupNumber = (String) element[88];
         this.isCommentRevised = "F";
     }
 
