@@ -494,6 +494,11 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     e.row.data.pmDueDate = args.value;
                     self.dataModified();
                 };
+            } else if (e.dataField == "pmFrequency") {
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.pmFrequency = args.value;
+                    self.dataModified();
+                };
             } else if (e.dataField == "intervalType") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.intervalType = args.value;
