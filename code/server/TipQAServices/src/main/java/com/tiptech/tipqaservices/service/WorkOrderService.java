@@ -1,4 +1,4 @@
-// LINT_TAG A811A7D0E977648A4F34CADD1957E089E819F29FE253ECBC1977FA5E70ABFFDD
+// LINT_TAG E16FA046FD960B8AEBD976FFA0A56B24141BF57F47C97A5840B9CEC159369AAC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,7 +95,6 @@ import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.validatePartNumAndPopulateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
@@ -113,6 +112,7 @@ import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderDataRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveWorkOrderResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialListResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SfePriorityResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateOrSaveSfePriorityRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderHasRepairRequestDTO;
@@ -149,6 +149,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import static java.util.Objects.isNull;
 
@@ -241,6 +242,9 @@ public class WorkOrderService {
     @Autowired
     private SfeWorkOrderPriorityDAO sfeWorkOrderPriorityDAO;
 
+    @Autowired
+    private SerialNumberRangeService serialNumberRangeService;
+
 //    @Autowired
 //    private ShopFloorDAO shopFloorDAO;
 
@@ -265,7 +269,7 @@ public class WorkOrderService {
             response.setHasRepairOrder(Boolean.FALSE);
             response.setMessage("Work Order was not found in TIPQA.");
         } else {
-            response.setHasRepairOrder(!StringHelper.isNullorEmpty(gWorkOrder.getRepairNumber()));
+            response.setHasRepairOrder(!isNullorEmpty(gWorkOrder.getRepairNumber()));
         }
         return response;
     }
@@ -466,6 +470,17 @@ public class WorkOrderService {
 
         boolean serializedWorkOrder = (!gSerialAssignList.isEmpty() || !gSerialUnassigned.isEmpty());
 
+        if(!isNullorEmpty(request.getStartingSerial())){
+            SerialNumberRangeRequestDTO serialNumberRangeRequestDTO = new SerialNumberRangeRequestDTO();
+            serialNumberRangeRequestDTO.setStartingSerial(request.getStartingSerial());
+            serialNumberRangeRequestDTO.setEndingSerial(request.getEndingSerial());
+            serialNumberRangeRequestDTO.setBusinessUnit(request.getBusinessUnit());
+            serialNumberRangeRequestDTO.setPartNumber(request.getPartNumber());
+            serialNumberRangeRequestDTO.setQuantity(0);
+            List<String> selectedSerials = serialNumberRangeService.getSerialNumberRange(serialNumberRangeRequestDTO).getSerialNumbers();
+            response.setgSerialSelectedList(selectedSerials);
+        }
+
         response.setSerializedWorkOrder(serializedWorkOrder);
         response.setgSerialAssignList(gSerialAssignList);
         response.setgSerialUnassigned(gSerialUnassigned);
@@ -524,12 +539,12 @@ public class WorkOrderService {
         if(request.isSpecificRoutingInit()) {
             GItemMaster gItemMaster = itemDAO.getItemMaster(workOrderNew.getPartNumber(), businessUnits);
             GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(workOrderNew.getPartNumber(), businessUnits);
-            if ( gItemMasterExt != null && !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T") ) {
+            if ( gItemMasterExt != null && !isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T") ) {
                 // goto saveUpdateData
                 saveUpdateData(workOrderNew, response, request , businessUnits);
             }
             //check Part number's Route code and  Routing Template Used or Work Order Template
-            else if (!isNull(gItemMaster) && !StringHelper.isNullorEmpty(gItemMaster.getRouteCodeSn())) {
+            else if (!isNull(gItemMaster) && !isNullorEmpty(gItemMaster.getRouteCodeSn())) {
                 if (isNull(workOrderNew.getTemplateRouteCodeUsed()) && isNull(workOrderNew.getWoRoutingTemplate())) {
                     response.setMessage("WANT_TO_CREATE_WO_SPECIFIC_ROUTING_USING_ROUTE_CODE");
                     response.setRouteCodeSn(gItemMaster.getRouteCodeSn());
@@ -668,7 +683,7 @@ public class WorkOrderService {
                 workOrderNew.setRouteType("S");
                 workOrderNew.setRouteRev(Long.valueOf(1));
                 
-                if (gItemMasterExt != null && !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
+                if (gItemMasterExt != null && !isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
                     List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
                             request.getWorkOrderRecord().getPartNumber(), 
                             request.getWorkOrderRecord().getPartRevision(), 
@@ -754,7 +769,7 @@ public class WorkOrderService {
             GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(workOrderNew.getPartNumber(), businessUnits);
             //Add new Specific instructions routing
             if(request.isSkipSpecificRouting() == false) {
-                if (gItemMasterExt != null && !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
+                if (gItemMasterExt != null && !isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
                     AddWoOpStepRelation(workOrderNew, true);
                 } else {
                     AddWoOpStepRelation(workOrderNew, false);
@@ -773,7 +788,7 @@ public class WorkOrderService {
                         op.setDateModifiedStep(now);
                         if(null != op.getAltOperation() && "Y".equals(op.getAltOperation())){
                             op.setOperationStatus("A");
-                        }else if(StringHelper.isNullorEmpty(op.getOperationStatus())) {
+                        }else if(isNullorEmpty(op.getOperationStatus())) {
                             op.setOperationStatus("W");
                         }
                         if(op.getQtyAccepted() == null) {
@@ -830,7 +845,7 @@ public class WorkOrderService {
         workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnits);
 
         Date now = dateUtils.getCurrentDBDate();
-        if(!StringHelper.isNullorEmpty(workOrder.getTemplateRouteCodeUsed())) {
+        if(!isNullorEmpty(workOrder.getTemplateRouteCodeUsed())) {
             RoutingDataRequestDTO opStepReqDTO = new RoutingDataRequestDTO();
             opStepReqDTO.setRouteCode(workOrder.getTemplateRouteCodeUsed());
             opStepReqDTO.setRouteRev(workOrder.getTemplateRouteRevUsed());
@@ -867,7 +882,7 @@ public class WorkOrderService {
                 gWorkOrderOperationSteps.setWhoModifiedStep(loginId);
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps, false);
             }
-        } else if(!StringHelper.isNullorEmpty(workOrder.getWoRoutingTemplate())) {
+        } else if(!isNullorEmpty(workOrder.getWoRoutingTemplate())) {
             List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
             for(WoOpStepResultDTO opSp : woOpStepRelList) {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
@@ -1537,7 +1552,7 @@ public class WorkOrderService {
         }
         //get Nonconform
         Nonconform nonconform = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
-        if(!StringHelper.isNullorEmpty(nonconform.getWorkOrder())) {
+        if(!isNullorEmpty(nonconform.getWorkOrder())) {
             woList.add(nonconform.getWorkOrder());
         }
         response.setSerialList(gSerialAssignDAO.getGSerialAssignRecordsForWos(woList, req.getBusinessUnit()));
