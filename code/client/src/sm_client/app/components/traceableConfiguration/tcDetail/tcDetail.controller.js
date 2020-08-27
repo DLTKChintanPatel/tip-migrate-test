@@ -3416,7 +3416,7 @@ class TcDetailController extends TraceableConfigurationController {
         if (this.newTcRecord.ulSerialNumber) {
             this.serialAssignListGridData = [];
             let params = {
-                "internalSn":   this.newTcRecord.ulSerialNumber ? this.newTcRecord.ulSerialNumber : "",
+                "internalSn":   this.newTcRecord.ulSerialNumber ? this.newTcRecord.ulSerialNumber.toUpperCase() : "",
                 "partNumber":   this.newTcRecord.ulPartNumber ? this.newTcRecord.ulPartNumber : "",
                 "workOrder":    this.newTcRecord.workOrder ? this.newTcRecord.workOrder : "",
                 "businessUnit": this.userData.businessUnit
