@@ -1,4 +1,4 @@
-// LINT_TAG D86232610FBC16F45CE6BEC8CF6D10075D5C02A67301DD6CE4DFB40C09D5C50C
+// LINT_TAG B27A14AD5879137C6B71E18D11B794D24BC8C1BF959FEF49311D8D13C6AEBE0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1010,7 +1010,8 @@ public class GSerialAssignDAO {
                     + "                  AND WOS.STEP_ORDER = WOS_B.STEP_ORDER\n"
                     + "                  AND WOS.STEP_ORDER_SUB = WOS_B.STEP_ORDER_SUB\n"
                     + "                  ))\n"
-                    + "          AND(SN_TRANS_HIST.BATCH_NUMBER = SFE_WORK_ORDER_GROUPS.BATCH_NUMBER)\n");
+                    + "          AND(SN_TRANS_HIST.BATCH_NUMBER = SFE_WORK_ORDER_GROUPS.BATCH_NUMBER)\n"
+                    + "          AND(SN_TRANS_HIST.BUSINESS_UNIT = SFE_WORK_ORDER_GROUPS.BUSINESS_UNIT)\n");
         }
         sql.append(" WHERE  1 = 1 \n");
         if(!isNullorEmpty(serialnum)){

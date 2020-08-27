@@ -1,4 +1,4 @@
-// LINT_TAG 18F57ADB4571C923CCF213F8A83FAC17AEC153690727F9B994D4B0BBF24B660A
+// LINT_TAG 8B316A5385726B65A1CD6B2993B5F736132CFB217D71097B7F1E2D55687D49AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1505,6 +1505,7 @@ public class ShopFloorDAO extends BaseDAO {
                 + "                  AND WOS.STEP_ORDER_SUB = WOS_B.STEP_ORDER_SUB\n"
                 + "                  ))\n"
                 + "          AND(SN_TRANS_HIST.BATCH_NUMBER = SFE_WORK_ORDER_GROUPS.BATCH_NUMBER)\n"
+                + "          AND(SN_TRANS_HIST.BUSINESS_UNIT = SFE_WORK_ORDER_GROUPS.BUSINESS_UNIT)\n"
                 + "   WHERE     1 = 1\n"
                 + "         AND (SN_TRANS_HIST.PART_NUMBER = :partNumber)\n"
                 + "         AND (SN_TRANS_HIST.STEP_ORDER = :stepOrder)\n"
