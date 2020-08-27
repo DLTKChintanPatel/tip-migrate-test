@@ -33,9 +33,7 @@ BEGIN
 				WHEN ((NEW.STG_GT_CAL_RECORD_ID IS NULL) OR (NEW.STG_GT_CAL_RECORD_ID < 1))
 				BEGIN
 						:NEW.STG_GT_CAL_RECORD_ID := STG_GT_CAL_RECORD_SEQ.NEXTVAL;
-				END;'
-			;
-
+				END;';
 		END;
 	  
 	  -- ----------------------------------------------------------------------
