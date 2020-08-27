@@ -2141,6 +2141,7 @@ public class GageAndToolService {
             }
             // For PM
 //            List<String> businessUnits = businessUnitService.getBusinessUnitList(gtMaster.getBusinessUnit());
+            Date today = dateUtils.getCurrentDBDate();
             if(gtPreventMaintenance != null && !gtPreventMaintenance.isEmpty()){
                 List<GtPreventMaintenance> usesPmList = gtPreventMaintenance.stream().filter(pmRec -> "Uses".equals(pmRec.getPmType())).collect(Collectors.toList());
                 if(usesPmList !=null && !usesPmList.isEmpty()){
@@ -2154,8 +2155,8 @@ public class GageAndToolService {
 
                     gtPreventMaintenanceUse.setPmTotalNumUses(gtPreventMaintenanceUse.getPmTotalNumUses()  != null ? gtPreventMaintenanceUse.getPmTotalNumUses() + 1L : 1L);
                     gtPreventMaintenanceUse.setPmCalUses(gtPreventMaintenanceUse.getPmCalUses()  != null ? gtPreventMaintenanceUse.getPmCalUses() + 1L : 1L);
-                    if( gtPreventMaintenanceUse.getPmCalUses() == gtPreventMaintenanceUse.getIntervalsQtyToDate().longValue()){
-                        gtPreventMaintenanceUse.setPmDueDate(currentDbDate);
+                    if (!isNull(gtPreventMaintenanceUse.getPmFrequency()) && !isNull(gtPreventMaintenanceUse.getPmCalUses()) && gtPreventMaintenanceUse.getPmFrequency().equals(gtPreventMaintenanceUse.getPmCalUses())) {
+                        gtPreventMaintenanceUse.setPmDueDate(today);
                     }
                     gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(gtPreventMaintenanceUse, false);
                 }
@@ -3190,8 +3191,7 @@ public class GageAndToolService {
                 if ("Uses".equals(record.getPmType()) && ("I".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage()))) {
                     record.setPmCalUses(record.getPmCalUses() != null ? record.getPmCalUses() + 1 : 1);
                     record.setPmTotalNumUses(record.getPmTotalNumUses() != null ? record.getPmTotalNumUses() + 1 : 1);
-
-                    if (!isNull(record.getPmFrequency()) && record.getPmFrequency().equals(3L) && !isNull(record.getPmCalUses()) && record.getPmCalUses().equals(3L)) {
+                    if (!isNull(record.getPmFrequency()) && !isNull(record.getPmCalUses()) && (record.getPmFrequency().equals(record.getPmCalUses()))) {
                         record.setPmDueDate(today);
                     }
                 }
@@ -3385,8 +3385,8 @@ public class GageAndToolService {
                             gtPreventMaintenance.setIntervalsQtyToDate(gtPreventMaintenance.getIntervalsQtyToDate() != null? gtPreventMaintenance.getIntervalsQtyToDate().add(BigDecimal.ONE) : BigDecimal.ONE);
                             gtPreventMaintenance.setPmTotalNumUses(gtPreventMaintenance.getPmTotalNumUses() != null? gtPreventMaintenance.getPmTotalNumUses() + 1 : 1);
                             gtPreventMaintenance.setPmCalUses(gtPreventMaintenance.getPmCalUses() != null? gtPreventMaintenance.getPmCalUses() + 1 : 1);
-                            Long currentIntvl = ((Number)gtPreventMaintenance.getIntervalsQtyToDate()).longValue();
-                            if(Objects.equals(currentIntvl, gtPreventMaintenance.getPmCalUses())){
+//                            Long currentIntvl = ((Number)gtPreventMaintenance.getIntervalsQtyToDate()).longValue();
+                            if(Objects.equals(gtPreventMaintenance.getPmFrequency(), gtPreventMaintenance.getPmCalUses())){
                                 gtPreventMaintenance.setPmDueDate(today);
                             }
                         }
