@@ -1,4 +1,4 @@
-// LINT_TAG 6F5AC4474BC340F869E69BBAD28A8933D8F0E68EF00FC8D5C80FE45CB8A74165
+// LINT_TAG F3C936702CC4EB85ED3A590F113DD95835AFF0BF1C94A5B7CC68D5349CAF090F
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -119,22 +119,26 @@ class TmClassSchedulingController extends ComponentController {
             msgList.push(warningMessage);
         }
         if (record.testingReq == 'T') {
-            for (let i = 0; i < record.tmSchedulingDTO.length; i++) {
-                let row = record.tmSchedulingDTO[i];
-                if (!row.dateTested) {
-                    let warningMessage = this.vari[0].DATE_TESTED_REQUIRED_PER_MEMBER;
-                    msgList.push(warningMessage);
-                    break;
+            if (record && record.tmSchedulingDTO && record.tmSchedulingDTO.length) {
+                for (let i = 0; i < record.tmSchedulingDTO.length; i++) {
+                    let row = record.tmSchedulingDTO[i];
+                    if (!row.dateTested) {
+                        let warningMessage = this.vari[0].DATE_TESTED_REQUIRED_PER_MEMBER;
+                        msgList.push(warningMessage);
+                        break;
+                    }
                 }
             }
         }
         if (record.gradeReq == 'T') {
-            for (let i = 0; i < record.tmSchedulingDTO.length; i++) {
-                let row = record.tmSchedulingDTO[i];
-                if (!row.testScore) {
-                    let warningMessage = this.vari[0].TEST_SCORE_REQUIRED_PER_MEMBER;
-                    msgList.push(warningMessage);
-                    break;
+            if (record && record.tmSchedulingDTO && record.tmSchedulingDTO.length) {
+                for (let i = 0; i < record.tmSchedulingDTO.length; i++) {
+                    let row = record.tmSchedulingDTO[i];
+                    if (!row.testScore) {
+                        let warningMessage = this.vari[0].TEST_SCORE_REQUIRED_PER_MEMBER;
+                        msgList.push(warningMessage);
+                        break;
+                    }
                 }
             }
         }
