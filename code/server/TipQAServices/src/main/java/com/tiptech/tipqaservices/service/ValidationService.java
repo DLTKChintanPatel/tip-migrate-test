@@ -1,4 +1,4 @@
-// LINT_TAG 702B02A1DA4EABE3A216BA684BCF01408110AD2B3B8A60CF2AAD241EE1548116
+// LINT_TAG 66840E623CAF881C4323DAF18350372EB4A6C48E3ABBE60DDC3E4B9B0A28C950
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2343,11 +2343,15 @@ public class ValidationService {
             }
 
 
-            if (isValidateSerialNumber &&  !isNull(snSetup) && !(ValidationType.Off.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
+            if (!isNull(snSetup) && !(ValidationType.Off.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
                 if (snSetup.getAllowSuppressExtParts().equals("T") && !isNull(gItemMaster) && gItemMaster.getExternallyManaged().equals("T")) {
                     isSerialNumberValid = true;
                 } else {
-                    if (!isNull(serialNumber) && !serialNumber.isEmpty() && !isNull(partNumber) && !partNumber.isEmpty()) {
+                    if(isNullorEmpty(serialNumber) && ValidationType.NullAllow.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
+                        isSerialNumberValid = true;
+                    } else if(!isValidateSerialNumber && ValidationType.Lookup.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
+                        isSerialNumberValid = true;
+                    } else if (!isNull(serialNumber) && !serialNumber.isEmpty() && !isNull(partNumber) && !partNumber.isEmpty()) {
                         isSerialNumberValid = snProcDAO.gSerialAssignExists(serialNumber, partNumber, businessUnit, snSetup.getSnUniqueOrSnPn());
                         if (!isSerialNumberValid && snSetup.getUseSnFromRi().equals("T")) {
                             Collection<RiRecord> riRecords = receivingDAO.getPartRevAndRISNFromRiRecord(partNumber, serialNumber, businessUnit);
@@ -2363,10 +2367,13 @@ public class ValidationService {
                     if (!isSerialNumberValid) {
                         if (ValidationType.Validation.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
                             setValueinInvalidAndNotFoundFieldHashMaps("SN", invalidFieldResultMap, requestDTO.getId());
+                        } else if (ValidationType.Lookup.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
+                            setValueinInvalidAndNotFoundFieldHashMaps("SN_PN_COMBO", notFoundFieldResultMap, requestDTO.getId());
                         } else {
                             setValueinInvalidAndNotFoundFieldHashMaps("SN", notFoundFieldResultMap, requestDTO.getId());
                         }
-                        if (!isNull(serialNumber) && !serialNumber.isEmpty()) {
+                        if (!isNull(serialNumber) && !serialNumber.isEmpty()
+                            && !ValidationType.Lookup.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
                             notValidSnPnCombination.put(requestDTO.getId(), serialNumber + "/" + partNumber);
                         }
                     }
