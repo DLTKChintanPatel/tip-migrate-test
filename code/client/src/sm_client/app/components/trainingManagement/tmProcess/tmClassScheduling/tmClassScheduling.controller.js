@@ -1,4 +1,4 @@
-// LINT_TAG 8932DE7F6D33F7E66A7D4A906946228F42E05EF9B9F8236C9D48ECCF5786558B
+// LINT_TAG 6F5AC4474BC340F869E69BBAD28A8933D8F0E68EF00FC8D5C80FE45CB8A74165
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -105,18 +105,43 @@ class TmClassSchedulingController extends ComponentController {
 
     validateData(record) {
         let isValid = true;
-        this.warningMessage = "";
+        let msgList = [];
         if ((this.domain.tmSetup && this.domain.tmSetup.trainingMethodValidate == 'V' ) && !record.trainingMethod) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_TRAINING_METHOD;
-        } else if ((this.domain.tmSetup && this.domain.tmSetup.roomSetupValidate == 'V' ) && !record.roomSetup) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_ROOM_SETUP;
-        } else if ((this.domain.tmSetup && this.domain.tmSetup.surveyFreqValidate == 'V' ) && !record.surveyFreq) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_TRAINING_METHOD;
+            msgList.push(warningMessage);
+        }
+        if ((this.domain.tmSetup && this.domain.tmSetup.roomSetupValidate == 'V' ) && !record.roomSetup) {
+            let warningMessage = this.vari[0].PLEASE_ENTER_ROOM_SETUP;
+            msgList.push(warningMessage);
+        }
+        if ((this.domain.tmSetup && this.domain.tmSetup.surveyFreqValidate == 'V' ) && !record.surveyFreq) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_SURVEY_FREQUENCY;
+            msgList.push(warningMessage);
+        }
+        if (record.testingReq == 'T') {
+            for (let i = 0; i < record.tmSchedulingDTO.length; i++) {
+                let row = record.tmSchedulingDTO[i];
+                if (!row.dateTested) {
+                    let warningMessage = this.vari[0].DATE_TESTED_REQUIRED_PER_MEMBER;
+                    msgList.push(warningMessage);
+                    break;
+                }
+            }
+        }
+        if (record.gradeReq == 'T') {
+            for (let i = 0; i < record.tmSchedulingDTO.length; i++) {
+                let row = record.tmSchedulingDTO[i];
+                if (!row.testScore) {
+                    let warningMessage = this.vari[0].TEST_SCORE_REQUIRED_PER_MEMBER;
+                    msgList.push(warningMessage);
+                    break;
+                }
+            }
         }
 
-        if (this.warningMessage) {
+        if (msgList.length > 0) {
             isValid = false;
-            this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(msgList.join("\n"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
         return isValid;
     }

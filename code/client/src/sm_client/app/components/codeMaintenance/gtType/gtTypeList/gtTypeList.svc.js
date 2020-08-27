@@ -1,4 +1,4 @@
-// LINT_TAG C28935603C3146B8153BDB0BA8BF42B04009F4C6F205CA886DE6BE799D780CD3
+// LINT_TAG FC257571470CBD1312AE9ACD6081D1FED902D910E00290405DDC70A638E2E2D9
 'use strict';
 import $log from 'hlog';
 
@@ -79,11 +79,11 @@ class gtTypeListService {
             //     "dataField": 'lockCalDueRslt',
             //     "caption":   lang.DATE_CALIBRATION_EDITED
             // },
-            {
-                "alignment": 'center',
-                "dataField": 'dfltNumInvTrans ',
-                "caption":   lang.DFLT_NUM_INV_TRANS
-            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'dfltNumInvTrans ',
+            //     "caption":   lang.DFLT_NUM_INV_TRANS
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'calLabelPrint',

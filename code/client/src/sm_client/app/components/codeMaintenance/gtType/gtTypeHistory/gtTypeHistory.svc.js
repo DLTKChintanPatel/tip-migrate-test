@@ -1,4 +1,4 @@
-// LINT_TAG 96A1470B80C924743C3BB8704904FF0C9C9202DF5036D43ECB8E9426F5FD99CA
+// LINT_TAG 1FD93E212EC79AB6071C50CF69EB8C88439AED510AC68FE2E654285A8735BC99
 'use strict';
 import $log from 'hlog';
 
@@ -78,11 +78,11 @@ class gtTypeHistoryService {
                 "dataField": 'lockNextCalDate',
                 "caption":   lang.DATE_CALIBRATION_EDITED
             },
-            {
-                "alignment": 'center',
-                "dataField": 'dfltNumInvTrans',
-                "caption":   lang.DFLT_NUM_INV_TRANS
-            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'dfltNumInvTrans',
+            //     "caption":   lang.DFLT_NUM_INV_TRANS
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'calLabelPrint',

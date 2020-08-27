@@ -147,7 +147,7 @@ class HelpFormController {
                             }
                         }
                     } else {
-                        break;
+                        break;      //When the amount of 'lines' (ps or tables for example) in the modal has been meet, leave the loop.
                     }
                 }
             } else {

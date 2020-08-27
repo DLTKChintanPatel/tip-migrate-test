@@ -1,4 +1,4 @@
-// LINT_TAG 7B7AAEFD4F214A51A974653403DDE60B77EB4676BDF300C16998CFB0B0F65D59
+// LINT_TAG C83F473EDFDD3363AC77ED51C536A9FF49A24BD22DE90B7689C892FFE318685A
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -1940,7 +1940,7 @@ class tcDetailService {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
             }
-            e.newData.validateSerialNumber = e.oldData.traceBySerialNumber == 'T';
+            e.newData.validateSerialNumber = true;
             thisScope.skipLowerLevelValidation = false;
         }
 
@@ -2267,6 +2267,7 @@ class tcDetailService {
         let lang = thisScope.vari[0];
         let warningStringShelf = "";
         let warningStringShelfWip = "";
+        let warningStringSnPnCombo = "";
         if ( inValidSnPnCombination ) {
             let message = lang.THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID + " \n";
             let dataGrid = getGridInstance( thisScope.tcLowerLevelGridContainer );
@@ -2397,12 +2398,28 @@ class tcDetailService {
                         notFoundFields += lang.INVENTORY_ITEM_NUMBER;
                         notFoundFieldsArray.push( "INVENTORY_ITEM_NUMBER" );
                         break;
+                    case "SN_PN_COMBO":
+                        warningStringSnPnCombo = lang.THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID + " \n";
+                        warningStringSnPnCombo += rowData.llSerialNumber + "/" + rowData.llPartNumber + "\n";
+                        break;
                 }
             }, this );
-            if ( notFoundFields.length > 0 ) {
-                thisScope.warningMessageYesNo = lang.FOLLOWING_FIELDS_ARE_NOT_FOUND.replace( "%1%", notFoundFields );
-                angular.element( '#warningMessageYesNoModal' ).modal( 'show' );
+            thisScope.warningMessageYesNo = "";
+            if (warningStringSnPnCombo) {
+                thisScope.warningMessageYesNo = warningStringSnPnCombo;
+            }
+            if ( notFoundFields.length > 0) {
+                if (thisScope.warningMessageYesNo.length) {
+                    thisScope.warningMessageYesNo += "\n";
+                }
+                thisScope.warningMessageYesNo += lang.FOLLOWING_FIELDS_ARE_NOT_FOUND.replace( "%1%", notFoundFields );
                 this.showFailedCellYellow( notFoundFieldsArray, rowData, thisScope.tcLowerLevelGridContainer );
+            }
+            if (thisScope.warningMessageYesNo.length) {
+                if (notFoundFields.length == 0) {
+                    thisScope.warningMessageYesNo += lang.DO_YOU_WISH_TO_CONTINUE;
+                }
+                angular.element( '#warningMessageYesNoModal' ).modal( 'show' );
             }
         }
     }

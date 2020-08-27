@@ -1,4 +1,4 @@
-// LINT_TAG E936FC517B19DADF0CDBB8C63D09E318043A637377B8ACB043A6A562A72E7F21
+// LINT_TAG DF822E587409A0AEFBE59154A441042DB26E900B4D006CF32A91A0F58FE9A79F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -2966,6 +2966,9 @@ class TcDetailController extends TraceableConfigurationController {
         if ( this.warningMessageYesNo.includes( this.vari[0].RECEIVER_NUMBER ) ) {
             selectedRowData.validateReceiverNumber = false;
         }
+        if ( this.warningMessageYesNo.includes( this.vari[0].THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID ) ) {
+            selectedRowData.validateSerialNumber = false;
+        }
 
         this.validateRowChanges();
     }
@@ -2997,6 +3000,9 @@ class TcDetailController extends TraceableConfigurationController {
         }
         if ( this.warningMessageYesNo.includes( this.vari[0].RECEIVER_NUMBER ) ) {
             selectedRowData.receiverNumber = "";
+        }
+        if ( this.warningMessageYesNo.includes( this.vari[0].THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID ) ) {
+            selectedRowData.llSerialNumber = "";
         }
 
         selectedRowData.isModified = true;
