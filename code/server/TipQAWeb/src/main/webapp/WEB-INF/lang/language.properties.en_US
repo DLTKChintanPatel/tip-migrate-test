@@ -9688,3 +9688,4 @@ REASON_FOR_ABSENCE_ONLY_ALLOWED_IF_PERSONNEL_IS_ABSENT_FROM_THE_CLASS = The Reas
 PO_NUMBER_PO_LINE_NUMBER_COMBINATION= PO Number / PO Line Number combination
 DATE_TESTED_REQUIRED_PER_MEMBER = Date Tested is required for each class member.
 TEST_SCORE_REQUIRED_PER_MEMBER = Test Score is required for each class member.
+PERSONAL_ALREADY_ASSIGNED = This personnel id is already assigned to login id %1%
