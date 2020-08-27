@@ -2142,6 +2142,10 @@ public class InspectionService {
             if ( "T".equals( ipType.getUseDefIfnoCrit() ) ) {
                 // this will use the MBU if there is one, otherwise the BU
                 int idx = buList.size() - 1;
+                // for standalone business unit
+                if (buList.get(idx).isEmpty() || buList.get(idx) == null) {
+                    idx = 0;
+                }
                 List<IpCriteriaIntfc> defaultCriteriaList = inspectionDAO.getDefaultCriteria( buList.get( idx ), ipRec.getIptype() );
                 criteriaDTOList.addAll( loadDefaultCriteria( defaultCriteriaList, lotQty, ipType, buList.get( 0 ), ipRec.getPartNumber(), ipRec.getOperationCode() ) );
             } else {
