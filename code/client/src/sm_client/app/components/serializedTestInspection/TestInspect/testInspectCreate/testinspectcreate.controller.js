@@ -291,6 +291,9 @@ class TetsInspectionCreateController extends TestInspectController {
         } else if (this.warnAboutMultipleSerialsForFailChain()) {
             this.warningMessage = 'The defect code selected requires that a fail chain be generated, however, a fail chain transaction cannot be generated on more than one serial number. If a failure chain is needed, then perform this operation on a single serial number.';
             angular.element('#warningMess').modal('show');
+        } else if (!this.dataObject.inspQty) {
+            this.warningMessage = this.vari[0].INSP_QTY_CAN_NOT_BE_BLANK_OR_ZERO;
+            angular.element('#warningMess').modal('show');
         } else {
             this.preDoTestInspectComplete();
         }
@@ -2068,7 +2071,16 @@ class TetsInspectionCreateController extends TestInspectController {
             angular.element('#validationWarningMess').modal('show');
         } else {
             this.dataObject.workOrderpartRevision = workOrderRecord.partRevision;
+            this.workOrder = workOrderRecord;
             // this.openWorkOrderOperationStepFindForm();
+        }
+    }
+
+    validateInspQty() {
+        if (this.workOrder && this.dataObject.inspQty > this.workOrder.orderQty) {
+            this.warningMessage = this.vari[0].INSP_QTY_GREATER_THAN_WO_QTY;
+            angular.element('#warningMess').modal('show');
+            this.dataObject.inspQty = this.workOrder.orderQty;
         }
     }
 
