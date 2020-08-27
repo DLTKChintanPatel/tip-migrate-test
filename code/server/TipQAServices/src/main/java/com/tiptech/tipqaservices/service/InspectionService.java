@@ -2143,7 +2143,7 @@ public class InspectionService {
                 // this will use the MBU if there is one, otherwise the BU
                 int idx = buList.size() - 1;
                 // for standalone business unit
-                if (buList.get(idx).isEmpty() || buList.get(idx) == null) {
+                if (buList.get(idx) == null || buList.get(idx).isEmpty()) {
                     idx = 0;
                 }
                 List<IpCriteriaIntfc> defaultCriteriaList = inspectionDAO.getDefaultCriteria( buList.get( idx ), ipRec.getIptype() );
