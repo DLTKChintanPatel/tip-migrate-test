@@ -786,7 +786,8 @@ class ncDispositionController extends NonconformanceController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
                 "numMaxValue":             "99999999",
-                "numMinValue":             "0"
+                "numMinValue":             "0",
+                "maxlength":               8
             },
             {
                 "id":                      "subtierSupplier",

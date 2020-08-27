@@ -919,7 +919,7 @@
                                 <label >{{ vm.vari[0].SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control uppercase" ng-model="vm.newTcRecord.ulSerialNumber" ng-change="vm.newTcRecord.workOrder = ''" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceBySerialNumber == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:48')"><span ng-click="vm.openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control uppercase" ng-model="vm.newTcRecord.ulSerialNumber" ng-blur="vm.getSerialNumbers()" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceBySerialNumber == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:48')"><span ng-click="vm.openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div> 
                         <hr style="margin-bottom: 2px">
