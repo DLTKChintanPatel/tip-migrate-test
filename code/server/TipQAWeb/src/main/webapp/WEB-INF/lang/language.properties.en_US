@@ -9678,6 +9678,8 @@ e=Export License
 
 
 PLEASE_ENTER_A_VALID_ASSET_TYPE=Please enter a valid Asset Type
+INSP_QTY_GREATER_THAN_WO_QTY = The Inspection Quantity cannot exceed the Work Order Quantity.
+INSP_QTY_CAN_NOT_BE_BLANK_OR_ZERO = The Inspection Quantity cannot be 0 or blank.
 CANNOT_ACCESS_ASSET_TYPE=Cannot access Asset Type
 THIS_NONCONFORMANCE_WILL_BE_AUTOMATICALLY_CLOSED = Due to the Extended Cost of this material, this Nonconformance will be Automatically Closed. \n Would you like to continue?
 TOOL_ASSET_IS_ALREADY_ASSOCIATED = This Tool/Asset is already associated with another Test Station. Please remove it form the previous Test Station or select a different Tool/Asset.
