@@ -1,4 +1,4 @@
-// LINT_TAG 5E1CD2CAD98EF3161FD95D0911B56AE9F72555696F829342477FCB1C84064EC
+// LINT_TAG 874C9B293B9595BAE9E4CAFD9B417A3BEFF3D51FDBF703B5506AC104CD8A38B0
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -41,6 +41,18 @@ class TetsInspectionCreateController extends TestInspectController {
         } else {
             this.inspectionViewOnly = false;
         }
+        if (!this.domain.snSetup) {
+            this.loadSnSetup();
+        }
+    }
+
+    loadSnSetup() {
+        this.dataService.getSnSetup().then(results => {
+            let data = results.data;
+            if (data.snSetup) {
+                this.domain.snSetup = data.snSetup;
+            }
+        });
     }
 
     initProperties() {
@@ -561,6 +573,52 @@ class TetsInspectionCreateController extends TestInspectController {
         //angular.element("#serialCompletionModal").modal("show");
     }
 
+    getSelectedSerials() {
+        if (this.dataObject.startingSerial && this.dataObject.startingSerial != null && this.dataObject.startingSerial != "" && this.dataObject.workOrder && this.dataObject.workOrder != null && this.dataObject.workOrder != "") {
+            let params = {
+                "workOrder":      this.dataObject.workOrder,
+                "businessUnit":   this.userData.businessUnit,
+                "operation":      this.dataObject.operationCode,
+                "stepOrder":      this.dataObject.stepOrder,
+                "subStepOrder":   this.dataObject.stepOrderSub,
+                "startingSerial": this.dataObject.startingSerial,
+                "endingSerial":   this.dataObject.endingSerial,
+                "partNumber":     this.dataObject.partNumber
+            };
+
+            this.dataService.getGSerialAssignRecords(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element("#warningMess").modal("show");
+                } else {
+                    if (data.data.gSerialSelectedList) {
+                        this.dataObject.selectedSerials = data.data.gSerialSelectedList;
+                        this.dataObject.inspQty = this.dataObject.selectedSerials.length;
+                        let reinspect = false;
+                        if (data.data.gSerialUnassigned && data.data.gSerialUnassigned.length > 0) {
+                            for (var i = 0; i < data.data.gSerialSelectedList.length; i++) {
+                                if (!data.data.gSerialUnassigned.includes(data.data.gSerialSelectedList[i])) {
+                                    reinspect = true;
+                                }
+                            }
+                        }
+                        if (reinspect && this.domain.snSetup && this.domain.snSetup.setRetstReinspct == "T") {
+                            this.isRetest = true;
+                            this.disableRetestCheckbox = this.domain.snSetup.alwRetstReinspct == "T" ? true : false;
+                        } else {
+                            this.disableRetestCheckbox = false;
+                            this.isRetest = false;
+                        }
+                    }
+                }
+            });
+        } else {
+            this.getWorkOrder();
+            this.disableRetestCheckbox = false;
+            this.isRetest = false;
+        }
+    }
+
     loadSerials() {
         let params = {
             "workOrder":    this.dataObject.workOrder,
@@ -792,7 +850,7 @@ class TetsInspectionCreateController extends TestInspectController {
         let params = {};
         params.operator = this.dataObject.loginId ? this.dataObject.loginId : "";
         params.operationCode = this.dataObject.operationCode ? this.dataObject.operationCode : "";
-        params.serialNumber = (this.dataObject.serialNumberList && this.dataObject.serialNumberList[0] ) ? this.dataObject.serialNumberList[0] : "";
+        params.serialNumber = (this.dataObject.serialNumberList && this.dataObject.startingSerial ) ? this.dataObject.startingSerial : "";
         params.partNumber = this.dataObject.partNumber ? this.dataObject.partNumber : "";
         params.defectCode = JSON.parse(this.dataObject.selectedDefectCode).defectCode ? JSON.parse(this.dataObject.selectedDefectCode).defectCode : "";
         params.defectDesc = JSON.parse(this.dataObject.selectedDefectCode).defLongDesc ? JSON.parse(this.dataObject.selectedDefectCode).defLongDesc : "";
@@ -1876,9 +1934,9 @@ class TetsInspectionCreateController extends TestInspectController {
     }
 
     getWorkOrder() {
-        if (this.dataObject.serialNumberList && this.dataObject.serialNumberList[0] && this.dataObject.partNumber) {
+        if (this.dataObject.startingSerial && this.dataObject.partNumber) {
             let params = {
-                'serialNumber': this.dataObject.serialNumberList[0],
+                'serialNumber': this.dataObject.startingSerial,
                 'partNumber':   this.dataObject.partNumber,
                 'businessUnit': this.userData.businessUnit
             };
@@ -1894,6 +1952,7 @@ class TetsInspectionCreateController extends TestInspectController {
                     } else {
                         this.workOrder = data.gWorkOrders;
                         this.dataObject.workOrder = data.gWorkOrders.workOrder;
+                        this.getSelectedSerials();
                         if (!this.dataObject.isSerialOnly) {
                             this.openWorkOrderOperationStepFindForm();
                         }

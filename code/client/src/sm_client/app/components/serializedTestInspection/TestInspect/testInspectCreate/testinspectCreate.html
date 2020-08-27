@@ -3,7 +3,7 @@
         <!-- top row -->
         <div class="row margin-btn-rows" style="min-height: 35px;">
             <div class="col-sm-3 zeroLeftPadding">
-                <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.hideSerialBtn() || vm.inspectionViewOnly" data-toggle="modal" ng-click="vm.showSerials()" id="serialButton">{{vm.vari[0].SERIAL_NUMBERS}}</button>
+                <!-- <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.hideSerialBtn() || vm.inspectionViewOnly" data-toggle="modal" ng-click="vm.showSerials()" id="serialButton">{{vm.vari[0].SERIAL_NUMBERS}}</button> -->
                 <button class="btn btn-md btn-sm btn-primary" type="submit" ng-disabled="vm.inspectionViewOnly" ng-click="vm.navToTCDetail()">{{vm.vari[0].TRACEABLE_CONFIGURATION}}</button>
             </div>
             <div class="col-sm-2">
@@ -101,7 +101,7 @@
                             </div>
                             <div ng-if="vm.dataObject.isSerialOnly">
                                 <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}</label><span class="required"> *</span>
-                                <input type="text" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" ng-model="vm.dataObject.serialNumberList[0]" ng-disabled="vm.inspectionViewOnly" name="none" ng-blur="vm.getWorkOrder()"  autocomplete="off">
+                                <input type="text" class="form-control uppercase" onchange="this.value = this.value.toUpperCase()" ng-blur="vm.getSelectedSerials()" ng-model="vm.dataObject.startingSerial" ng-disabled="vm.inspectionViewOnly" name="none" ng-blur="vm.getWorkOrder()"  autocomplete="off">
                             </div>
                             <div ng-if="!vm.dataObject.isSerialOnly" class="has-feedback">
                                 <label>{{vm.vari[0].WORK_ORDER }}</label> <span class="required"> *</span>
@@ -123,7 +123,7 @@
                             </div>
                             <div ng-if="vm.dataObject.isSerialOnly">
                                 <label>{{vm.vari[0].ENDING_SN}}</label>
-                                <input type="text" class="form-control uppercase"onchange="this.value = this.value.toUpperCase()"  ng-model="vm.dataObject.serialNumberList[vm.dataObject.serialNumberList.length-1]" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
+                                <input type="text" class="form-control uppercase"onchange="this.value = this.value.toUpperCase()"  ng-model="vm.dataObject.endingSerial" ng-blur="vm.getSelectedSerials()" ng-disabled="vm.inspectionViewOnly"  name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-lg-4 col-md-4 col-sm-12">
