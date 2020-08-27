@@ -1,4 +1,4 @@
-// LINT_TAG D0C687086F6889A9F46D38E1D9D21EA5A60E06DBFBE38B6F2863ACA39ABC0721
+// LINT_TAG 1F863089C69F2FE8BEECF3D7A3AA910AC27A34B5A18695730A915C57413B87F3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -826,7 +826,7 @@ class LoginIdController extends ComponentController {
         this.domain.currentSelectedLoginIdDetail.inspStampId = this.personnelIdRecord.inspStampId ? this.personnelIdRecord.inspStampId : this.domain.currentSelectedLoginIdDetail.inspStampId;
         this.domain.currentBusinessUnitDetail.deptNum = this.personnelIdRecord.deptNum ? this.personnelIdRecord.deptNum : this.domain.currentBusinessUnitDetail.deptNum;
         this.domain.currentBusinessUnitDataModified = this.personnelIdRecord.deptNum ? true : false;
-        this.isPersonnelIdRecordModified = false;
+        this.isPersonnelIdRecordModified = true;
         this.triggerDisablePersonnelId();
     }
 
