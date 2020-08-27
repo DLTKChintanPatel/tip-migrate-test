@@ -1,4 +1,4 @@
-// LINT_TAG 199BAC3B846C090F7B2A7305454956F2273FCF18E44A7F254B37B66C86B47323
+// LINT_TAG A5E8D252D656ABE4962BBE2D46CA8DFF4DE99B291186BC73DF505898C3E340C9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3183,12 +3183,17 @@ public class GageAndToolService {
             toolList.add(toolUsage.getToolNum());
         });
 
+        Date today = dateUtils.getCurrentDBDate();
         if(!toolList.isEmpty()) {
             List<GtPreventMaintenance> pmList = gtPreventMaintenanceDAO.getGtPreventMaintenanceByToolList(businessUnit, toolList);
             for (GtPreventMaintenance record : pmList) {
                 if ("Uses".equals(record.getPmType()) && ("I".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage()))) {
                     record.setPmCalUses(record.getPmCalUses() != null ? record.getPmCalUses() + 1 : 1);
                     record.setPmTotalNumUses(record.getPmTotalNumUses() != null ? record.getPmTotalNumUses() + 1 : 1);
+
+                    if (!isNull(record.getPmFrequency()) && record.getPmFrequency().equals(3L) && !isNull(record.getPmCalUses()) && record.getPmCalUses().equals(3L)) {
+                        record.setPmDueDate(today);
+                    }
                 }
                 gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(record, false);
             }
