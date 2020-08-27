@@ -1,4 +1,4 @@
-// LINT_TAG DA26BCF8F34A04051A7F7AD01FDD0CC98EFAFDA760655DE365A45C83BF6589BA
+// LINT_TAG D34F35AA9A4B4D13FB159C80834A546C091A289D2590FD65F7D892708D77C05C
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -310,6 +310,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                         this.selectedRelation.gdmVendorRelPk = data.dmVendorRel.gdmVendorRelPk;
                         this.selectedRelation.whoModified = data.dmVendorRel.whoModified;
                         this.selectedRelation.dateModified = data.dmVendorRel.dateModified;
+                        this.selectedRelation.siteCode = data.dmVendorRel.siteCode;
                         this.domain.dmData.suppliers = angular.copy(this.gridData);
                     }
                 });
