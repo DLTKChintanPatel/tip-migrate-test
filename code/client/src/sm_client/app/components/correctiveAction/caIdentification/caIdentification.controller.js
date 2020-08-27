@@ -1,4 +1,4 @@
-// LINT_TAG 8456DEE9B757C8E01E752343AE2F12565836213C2710788A8BE1210F74EA42A4
+// LINT_TAG CA2DEC3C75D00878A0723840847DC11144851D62CBED2C7D0048A5E89D5D98B1
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -4019,7 +4019,11 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.chData.chProductComplaint = data2.chProductComplaint;
-                        this.getCaRecordInfoAfterDescrpCreation();
+                        this.getCaRecordInfoAfterDescrpCreation().then(() => {
+                            if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                                this.$state.go('app.correctiveaction.cadiscrepancy');
+                            }
+                        });
                         // this.$state.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.$state.current.name });
                     }
                 });
@@ -4033,7 +4037,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "loginId":      this.userData.loginId,
             "isCaViewOnly": true,
         };
-        this.caIdentificationService.getCaData(params)
+        return this.caIdentificationService.getCaData(params)
             .then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
