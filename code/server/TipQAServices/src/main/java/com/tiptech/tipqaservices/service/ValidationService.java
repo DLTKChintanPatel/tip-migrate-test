@@ -1,4 +1,4 @@
-// LINT_TAG 66840E623CAF881C4323DAF18350372EB4A6C48E3ABBE60DDC3E4B9B0A28C950
+// LINT_TAG C79A181E6E73A302FBA8CDFDCFCF916BE2F2DF9166E62376C90B32F213848C83
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,6 +117,7 @@ import com.tiptech.tipqadatamodel.dto.FindFormProgramListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormResponseListDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
@@ -129,7 +130,6 @@ import com.tiptech.tipqaservices.dto.GtCheckoutPreventValidInfo;
 import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
 import com.tiptech.tipqaservices.dto.LowerLevelRowValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.PartNumberValidationResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PersonnelIdFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.PersonnelIdRecordResponseDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateRequestDTO;
 import com.tiptech.tipqaservices.dto.ToolNumberEnteredValidateResponseDTO;
@@ -159,8 +159,6 @@ import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Collection;
 import java.util.Date;
-import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -3022,7 +3020,7 @@ public class ValidationService {
             isToolValid = this.validAssetTestStation(gtMaster, gtType, trasnactionType, listOfFailedTools) && isToolValid;
         }
         
-        isToolValid = this.validPartialTestStationCheck(gtMaster, gtType, listOfFailedTools) && isToolValid;
+        //IisToolValid = this.validPartialTestStationCheck(gtMaster, gtType, listOfFailedTools) && isToolValid;
         
         isToolValid = !this.isDisplayMessageOnDateNextDueRecal(gtMaster, gtType, trasnactionType, listOfFailedTools, buList, currentDate) && isToolValid;
         
@@ -3266,38 +3264,38 @@ public class ValidationService {
         return true;
     }
     
-    private boolean validPartialTestStationCheck(GtMaster gtMaster, GtType gtType, List<GtCheckoutPreventValidInfo> listOfFailedTools){
-        boolean validPartialTrans = true;
-        if("T".equals(gtMaster.getUseAsTstStation()) && ("M".equals(gtType.getAlwPartialTstStationTrans()) || "P".equals(gtType.getAlwPartialTstStationTrans()))){
-           List<GtTstStation> getGtTstStations = toolDAO.getGtTstStations(gtMaster.getToolNum(), gtMaster.getBusinessUnit());
-           if(!isNull(getGtTstStations) && !getGtTstStations.isEmpty()){
-               HashSet<String> statusSet = new HashSet<>();
-               HashMap<String, GtMaster> subToolmap = new HashMap<>();
-               for(GtTstStation tstStation: getGtTstStations){
-                   GtMaster subToolGtMaster = toolDAO.getToolNumber(tstStation.getSubToolNum(), tstStation.getBusinessUnit());
-                   statusSet.add(subToolGtMaster.getGtStatusCode());
-                   subToolmap.put(tstStation.getSubToolNum(), subToolGtMaster);
-               }
-               if(statusSet.size() > 1){
-                   validPartialTrans = false;
-                   for(GtTstStation tstStation: getGtTstStations){
-                        GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
-                        failedToolInfo.setToolNum(gtMaster.getToolNum());
-                        failedToolInfo.setAssetStatus(gtMaster.getGtStatusCode());
-                        failedToolInfo.setFailureType(gtType.getAlwPartialTstStationTrans());
-                        failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
-                        failedToolInfo.setSubToolNum(tstStation.getSubToolNum());
-                        failedToolInfo.setSubToolNumDesc(subToolmap.get(tstStation.getSubToolNum()).getToolNumDesc());
-                        failedToolInfo.setSubToolStatus(subToolmap.get(tstStation.getSubToolNum()).getGtStatusCode());
-                        failedToolInfo.setFailureInfo("SUB_TOOLS_NOT_AT_SAME_STATUS");
-                        listOfFailedTools.add(failedToolInfo);
-                   }
-                   return validPartialTrans;
-               }
-           }
-        }
-        return validPartialTrans;
-    }
+//    private boolean validPartialTestStationCheck(GtMaster gtMaster, GtType gtType, List<GtCheckoutPreventValidInfo> listOfFailedTools){
+//        boolean validPartialTrans = true;
+//        if("T".equals(gtMaster.getUseAsTstStation()) && ("M".equals(gtType.getAlwPartialTstStationTrans()) || "P".equals(gtType.getAlwPartialTstStationTrans()))){
+//           List<GtTstStation> getGtTstStations = toolDAO.getGtTstStations(gtMaster.getToolNum(), gtMaster.getBusinessUnit());
+//           if(!isNull(getGtTstStations) && !getGtTstStations.isEmpty()){
+//               HashSet<String> statusSet = new HashSet<>();
+//               HashMap<String, GtMaster> subToolmap = new HashMap<>();
+//               for(GtTstStation tstStation: getGtTstStations){
+//                   GtMaster subToolGtMaster = toolDAO.getToolNumber(tstStation.getSubToolNum(), tstStation.getBusinessUnit());
+//                   statusSet.add(subToolGtMaster.getGtStatusCode());
+//                   subToolmap.put(tstStation.getSubToolNum(), subToolGtMaster);
+//               }
+//               if(statusSet.size() > 1){
+//                   validPartialTrans = false;
+//                   for(GtTstStation tstStation: getGtTstStations){
+//                        GtCheckoutPreventValidInfo failedToolInfo = new GtCheckoutPreventValidInfo();
+//                        failedToolInfo.setToolNum(gtMaster.getToolNum());
+//                        failedToolInfo.setAssetStatus(gtMaster.getGtStatusCode());
+//                        failedToolInfo.setFailureType(gtType.getAlwPartialTstStationTrans());
+//                        failedToolInfo.setToolDesc(gtMaster.getToolNumDesc());
+//                        failedToolInfo.setSubToolNum(tstStation.getSubToolNum());
+//                        failedToolInfo.setSubToolNumDesc(subToolmap.get(tstStation.getSubToolNum()).getToolNumDesc());
+//                        failedToolInfo.setSubToolStatus(subToolmap.get(tstStation.getSubToolNum()).getGtStatusCode());
+//                        failedToolInfo.setFailureInfo("SUB_TOOLS_NOT_AT_SAME_STATUS");
+//                        listOfFailedTools.add(failedToolInfo);
+//                   }
+//                   return validPartialTrans;
+//               }
+//           }
+//        }
+//        return validPartialTrans;
+//    }
 
     public ResultAndMessage validateDeptNumber(String aDeptNumber, String aBusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
