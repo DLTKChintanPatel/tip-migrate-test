@@ -9680,3 +9680,7 @@ e=Export License
 
 PLEASE_ENTER_A_VALID_ASSET_TYPE=Please enter a valid Asset Type
 CANNOT_ACCESS_ASSET_TYPE=Cannot access Asset Type
+SAP_WEBSERVICE_URL = SAP WebService URL
+SAP_INTERFACE = SAP Interface
+PLANT_CODE = Plant (Factory Code)
+SEPARATE_WITH_SEMICOLON = Separate With Semicolon

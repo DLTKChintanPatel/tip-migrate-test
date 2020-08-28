@@ -1,4 +1,4 @@
-// LINT_TAG EC21ECB64C5A8D085C9743448CEDBA41699CE45FB795BF8011EBBB1070827284
+// LINT_TAG 609A33FA218794B4A9FC4070A8C7FAB1CBEF30EE6F15094FB20D05A1132A5BB4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -519,6 +519,7 @@ public class AgentLog {
         mrpTypes.add(EnumTypes.MRP_TYPE.ORACLE);
         mrpTypes.add(EnumTypes.MRP_TYPE.DELTEK);
         mrpTypes.add(EnumTypes.MRP_TYPE.TIPQA);
+        mrpTypes.add(EnumTypes.MRP_TYPE.SAP);
         return mrpTypes;
     }
     

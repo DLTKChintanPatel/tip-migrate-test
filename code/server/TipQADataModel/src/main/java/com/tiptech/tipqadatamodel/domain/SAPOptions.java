@@ -1,4 +1,4 @@
-// LINT_TAG F4FF5729B05384AF7B2F97445459DB1E4107ABF2843DED7AD614BCFB3AC3E76A
+// LINT_TAG B50F2788E8C2B213A8E412A4E25FFA34645DD509255FAAFA20A18161609DCF99
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,5 +40,8 @@ public class SAPOptions {
     
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
-    
+
+    @JsonProperty("plantCodes")
+    public String plantCodes;
+
 }

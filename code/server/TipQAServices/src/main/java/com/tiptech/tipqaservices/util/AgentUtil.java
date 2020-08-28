@@ -1,4 +1,4 @@
-// LINT_TAG 9864E80A6C96C3957E298A0BD65A546DD9936B931BCD2BC92152A9F85DDC88F
+// LINT_TAG 78DBB187F6D654321D2618D8F0B564E3C21E840EE670D5B6AC317EFE9CA5993C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -311,6 +311,8 @@ public class AgentUtil {
             message =  "Started " + agentType + " Interface to Staging " ;
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
             message =  "Started " + agentType + " Interface to Staging " ;
+        } else if((agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue()))) {
+            message =  "Started " + agentType + " Interface to Staging " ;
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
             message =  "Started " + agentType + " TipQa to Interface " ;
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATODELTEK.getValue())) {
@@ -331,6 +333,8 @@ public class AgentUtil {
             message =  "Completed " + agentType + " Interface to Staging " ;
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.DELTEKTOQA.getValue())) {
             message =  "Completed " + agentType + " Interface to Staging " ;       
+        } else if(agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
+            message =  "Completed " + agentType + " Interface to Staging " ;
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATOORACLE.getValue())) {
             message =  "Completed " + agentType + " TipQa to Interface " ;
         } else if (agent.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.QATODELTEK.getValue())) {

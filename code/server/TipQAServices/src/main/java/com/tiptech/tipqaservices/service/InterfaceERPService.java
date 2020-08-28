@@ -13,7 +13,9 @@ import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -70,7 +72,8 @@ public class InterfaceERPService extends BaseBackgroundService {
     @Autowired
     private InterfacePurgeRecordService interfacePurgeRecordService;
 
-
+    @Autowired
+    private InterfaceService interfaceService;
 
     final static Logger logger = LogManager.getLogger(InterfaceERPService.class);
 
@@ -143,25 +146,58 @@ public class InterfaceERPService extends BaseBackgroundService {
         int reConnectTry = 0;
         boolean canOpen = false;
         while (reConnectTry < 3) {
-            SessionFactory sessionFactory = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            if(sessionFactory == null) {
+            if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
+                canOpen = checkRestConnection(agentInfo);
+            } else {
+                canOpen = checkDbConnection(agentInfo);
+            }
+            if(canOpen){
                 break;
             }
-            canOpen = canConnectionOpen(sessionFactory, agentInfo);
-            if (canOpen) {
-                break;
-            }
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Can not Connect to host database. Trying To Reconnect");
             Thread.sleep(5000);
             reConnectTry++;
         }
 
         if (!canOpen) {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Can not Connect to host database. Tried 3 times");
+                    "Can not Connect to host. Tried 3 times");
         }
 
+        return canOpen;
+    }
+
+    private boolean checkRestConnection(AgentInfoDTO agentInfo) throws Exception {
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        if(interfaceProfile == null) {
+            return false;
+        }
+        RestConnectionRequestDTO restConnectionRequestDTO = new RestConnectionRequestDTO();
+        restConnectionRequestDTO.setUsername(interfaceProfile.getSchemaName());
+        restConnectionRequestDTO.setPassword(interfaceProfile.getSchemaPassword());
+        restConnectionRequestDTO.setWebServiceUrl(interfaceProfile.getDbConnUrl());
+        if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
+            restConnectionRequestDTO.setTestUrl("TIP/TIPQADATA_SRV_01/etmaraSet?$filter=materialNo eq '78'"); //todo ASk question about test URL
+        }
+        BaseDTO response = interfaceService.testRestConnection(restConnectionRequestDTO);
+        if("Connection Success!".equals(response.getMessage())) {
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    "Can not connect to host :" + response.getMessage()+"\n Trying To Reconnect ");
+            return false;
+        }
+        return true;
+    }
+
+    private boolean checkDbConnection(AgentInfoDTO agentInfo) throws Exception {
+        SessionFactory sessionFactory = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+        if(sessionFactory == null) {
+            return false;
+        }
+        boolean canOpen = canConnectionOpen(sessionFactory, agentInfo);
+        if (canOpen) {
+            return true;
+        }
+        agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                "Can not Connect to host database. Trying To Reconnect");
         return canOpen;
     }
 
