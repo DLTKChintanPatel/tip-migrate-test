@@ -1,4 +1,4 @@
-// LINT_TAG 996AF608BC8DF64A7BE75FAA47C4A9E9051AD0D7CC7F98E553C6707BEF2734AC
+// LINT_TAG ECA7CBC130F2C2472CBD863B91EA08152E2B85F078160D666BC13D6823AB1177
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -317,7 +317,7 @@ class AuditIdentificationController extends AuditProcessController {
             }
         };
         //Disable drag and drop when user not webAdmin
-        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration ) {
+        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration || (this.amTypeDomain && this.amTypeDomain.isScreenReadOnly)) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };

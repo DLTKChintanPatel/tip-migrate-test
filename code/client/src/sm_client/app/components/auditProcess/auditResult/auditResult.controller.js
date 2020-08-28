@@ -1,4 +1,4 @@
-// LINT_TAG 1264AD2961EB77A717E2A3DB45B93A5B0A428BA43FF03F30024BA0545A8B656E
+// LINT_TAG 3EFF0A4BB68D1CB6B7E19407D9E3EAC67BF937865EB4D0268F8F696B0AC84D44
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -151,7 +151,7 @@ class AuditResultController extends AuditProcessController {
             }
         };
 
-        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration ) {
+        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration || (this.amTypeDomain && this.amTypeDomain.isScreenReadOnly)) {
             this.sortableObptions = {
                 "disabled": true
             };
