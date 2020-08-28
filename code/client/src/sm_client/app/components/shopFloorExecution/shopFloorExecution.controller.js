@@ -4840,6 +4840,11 @@ class ShopFloorExecutionController extends ComponentController {
                         this.customDataCaptureView[i].machineEventName = 'machine';
                         this.customDataCaptureView[i].acceptPolingValueEventName = 'acceptPolingValueForMachineFunction';
                     }
+
+                    if (this.customDataCaptureView[i].elementType === 'number') {
+                        this.customDataCaptureView[i].maxlength = 10;
+                    }
+
                     if (this.customDataCaptureView[i].elementType === 'recordAsset') {
                         let getAssetSpecParam = {
                             "GUiCustomRecordsPk": data.customRecordDetail.guiCustomRecordsPk,
@@ -5809,7 +5814,7 @@ class ShopFloorExecutionController extends ComponentController {
     validateCustomElementsData(dataToSave, groupManagementInfo, specificElemSet) {
         let failed = false;
         let customElementSource = this.objectIsEmpty(groupManagementInfo) ? this.customDataCaptureView : this.customDataCaptureInstView;
-        for (var i = 0; i < dataToSave.length - 1; i++) {
+        for (var i = 0; i <= dataToSave.length - 1; i++) {
             if ( dataToSave[i].numberValue && (dataToSave[i].numberValue > dataToSave[i].numMaxValue) || (dataToSave[i].numberValue < dataToSave[i].numMinValue)) {
                 let range = dataToSave[i].numMinValue + " to " + dataToSave[i].numMaxValue;
                 this.customeDatawarningMessage = this.vari[0].RECORD_VALUE_OUTSIDE_MIN_MAX_RANGE_YES_NO.replace('%1%', dataToSave[i].numberValue);
