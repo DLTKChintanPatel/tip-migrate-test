@@ -1,4 +1,4 @@
-// LINT_TAG 352A3F39F938AAF78561086549E4D59ADA528D1AE87E63335330BF8FD333BAAC
+// LINT_TAG 291045261E03E72F3119F88993F76FCCCE8808607578A4690CB3ACCDB252D2A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1951,7 +1951,7 @@ public class GageAndToolService {
     }
 
     
-    private void insertGtToolUsageForCheckOutByEmp(SaveGtTransactionOutRequestDTO request, Date currentDbDate, Date newDueDate, String stockRoom, GtMaster gtMaster) throws Exception, Exception{
+    private void insertGtToolUsageForCheckOutByEmp(SaveGtTransactionOutRequestDTO request, Date currentDbDate, Date newDueDate, String stockRoom, GtMaster gtMaster) throws Exception {
         GtToolUse gtToolUse = new GtToolUse(); //new GtToolUse();
         //assumes validation has been done otherwise we wouldn't be this far to insert another "O" record
         gtToolUse.setToolNumStatus("O");
