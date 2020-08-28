@@ -1,4 +1,4 @@
-// LINT_TAG 874C9B293B9595BAE9E4CAFD9B417A3BEFF3D51FDBF703B5506AC104CD8A38B0
+// LINT_TAG A8F03D0B9E9C29CC493161F862097EBD13CF40B305F9245BBD85D97A274621F6
 'use strict';
 import $log from 'hlog';
 import TestInspectController from "../testInspect.Controller";
@@ -41,9 +41,7 @@ class TetsInspectionCreateController extends TestInspectController {
         } else {
             this.inspectionViewOnly = false;
         }
-        if (!this.domain.snSetup) {
-            this.loadSnSetup();
-        }
+        this.loadSnSetup();
     }
 
     loadSnSetup() {
