@@ -1,4 +1,4 @@
-// LINT_TAG 724AABE1403349F163C9C21AB23672A05BFD3AE0917AD25E5E9C246163ACCAF0
+// LINT_TAG C4908DE5D56C68D1764137A24ECD89DDD3F6529035F68CBBF20367DA1095A080
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1508,10 +1508,10 @@ public class GageAndToolService {
 
     private Map<String, GtMaster> validateAdvisoryCheckIn(GtType gtType, GtMaster gtMaster) {
         Map<String, GtMaster> advisory = new HashMap();
-        if (("T").equals(gtType.getCalDueOnCkIn()) && gtMaster.getCalDueDate().before(dateUtils.getCurrentDBDate())) {
+        if (("T").equals(gtType.getCalDueOnCkIn()) && gtMaster.getCalDueDate() != null && gtMaster.getCalDueDate().before(dateUtils.getCurrentDBDate())) {
             advisory.put("calDueDate", gtMaster);
         }
-        if (("T").equals(gtType.getPmDueBfCkOut()) && gtMaster.getDueDate().before(dateUtils.getCurrentDBDate())) {
+        if (("T").equals(gtType.getPmDueBfCkOut()) && gtMaster.getDueDate() != null && gtMaster.getDueDate().before(dateUtils.getCurrentDBDate())) {
             advisory.put("pmDueDate", gtMaster);
         }
         return advisory;
@@ -1576,6 +1576,10 @@ public class GageAndToolService {
                             dto.setSupplierAuthDate(transaction.getSupplierAuthDate());
                             dto.setLocation(transaction.getLocation());
                             j++;
+                            //Hi Paul, We are not sure why we are using i+j to insert record in a list.
+                            //Here if any child has a child then record will be replaced not added
+                            //Actually not sure why we are adding element by this way. That's why not changing anything.
+                            //Please have a look.
                             transactionList.add(i+j, dto);
                         }
                     }
