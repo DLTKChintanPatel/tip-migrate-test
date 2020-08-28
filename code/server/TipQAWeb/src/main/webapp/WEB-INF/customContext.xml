@@ -31,7 +31,17 @@
         </property>
     </bean>
     <context:property-placeholder properties-ref="configProperties" />-->
-    <context:property-placeholder location="WEB-INF/system.properties" />
+
+    <bean id="propertyConfigurer" class="org.springframework.beans.factory.config.PropertyPlaceholderConfigurer">
+        <property name="locations">
+            <list>
+                <value>WEB-INF/system.properties</value>
+                <value type="com.tiptech.tipqaweb.config.RelativeResource">./webapps/system.properties</value>
+            </list>
+        </property>
+        <property name="ignoreResourceNotFound" value="true"/>
+    </bean>
+
     <!-- Entry point for REST service. -->
     <bean id="restServicesEntryPoint"
         class="com.tiptech.tipqaweb.security.RestAuthenticationEntryPoint" />
@@ -125,6 +135,7 @@
     <bean id="metadataGeneratorFilter" class="org.springframework.security.saml.metadata.MetadataGeneratorFilter">
         <constructor-arg>
             <bean class="org.springframework.security.saml.metadata.MetadataGenerator">
+                <property name="entityBaseURL" value="${application.base.url}/TipQAWeb" />
                 <property name="wantAssertionSigned" value="false" />
                 <property name="extendedMetadata">
                     <bean class="org.springframework.security.saml.metadata.ExtendedMetadata">
@@ -139,47 +150,44 @@
     <bean id="metadataDisplayFilter" class="org.springframework.security.saml.metadata.MetadataDisplayFilter"/>
     
     <!-- IDP Metadata configuration - paths to metadata of IDPs in circle of trust is here -->
-    <bean id="metadata" class="org.springframework.security.saml.metadata.CachingMetadataManager">
+    <bean id="useMetadataUrl" class="org.springframework.security.saml.metadata.ExtendedMetadataDelegate">
         <constructor-arg>
-            <list>
-                <!--Use this block to use IDP metadata accessible over http-->
-                <bean class="org.springframework.security.saml.metadata.ExtendedMetadataDelegate">
-                    <constructor-arg>
-                        <bean class="org.opensaml.saml2.metadata.provider.HTTPMetadataProvider">
-                            <constructor-arg>
-                                <value type="java.lang.String">${saml.metadata.url}</value>
-                            </constructor-arg>
-                            <constructor-arg>
-                                <value type="int">15000</value>
-                            </constructor-arg>
-                            <property name="parserPool" ref="parserPool"/>
-                        </bean>
-                    </constructor-arg>
-                    <constructor-arg>
-                        <bean class="org.springframework.security.saml.metadata.ExtendedMetadata">
-                        </bean>
-                    </constructor-arg>
-                    <property name="metadataTrustCheck" value="false"/>
-                </bean>
-                
-                <!--Use this block to use IDP metadata stored locally-->
-                <!--<bean class="org.springframework.security.saml.metadata.ExtendedMetadataDelegate">
-                    <constructor-arg>
-                        <bean class="org.opensaml.saml2.metadata.provider.FilesystemMetadataProvider">
-                            <constructor-arg>
-                                <value type="java.io.File">classpath:metadata/FederationMetadata.xml</value>
-                            </constructor-arg>
-                            <property name="parserPool" ref="parserPool"/>
-                        </bean>
-                    </constructor-arg>
-                    <constructor-arg>
-                        <bean class="org.springframework.security.saml.metadata.ExtendedMetadata">
-                        </bean>
-                    </constructor-arg>
-                    <property name="metadataTrustCheck" value="false"/>
-                </bean>-->
-            </list>
+            <bean class="org.opensaml.saml2.metadata.provider.HTTPMetadataProvider">
+                <constructor-arg>
+                    <value type="java.lang.String">${saml.metadata.url}</value>
+                </constructor-arg>
+                <constructor-arg>
+                    <value type="int">15000</value>
+                </constructor-arg>
+                <property name="parserPool" ref="parserPool"/>
+            </bean>
         </constructor-arg>
+        <constructor-arg>
+            <bean class="org.springframework.security.saml.metadata.ExtendedMetadata">
+            </bean>
+        </constructor-arg>
+        <property name="metadataTrustCheck" value="false"/>
+    </bean>
+
+    <bean id="useMetadataFile" class="org.springframework.security.saml.metadata.ExtendedMetadataDelegate">
+        <constructor-arg>
+            <bean class="org.opensaml.saml2.metadata.provider.FilesystemMetadataProvider">
+                <constructor-arg>
+                    <value type="java.io.File">file:${saml.metadata.filepath}</value>
+                </constructor-arg>
+                <property name="parserPool" ref="parserPool"/>
+            </bean>
+        </constructor-arg>
+        <constructor-arg>
+            <bean class="org.springframework.security.saml.metadata.ExtendedMetadata">
+            </bean>
+        </constructor-arg>
+        <property name="metadataTrustCheck" value="false"/>
+    </bean>
+
+    <!-- IDP Metadata configuration - paths to metadata of IDPs in circle of trust is here -->
+    <bean id="metadata" class="org.springframework.security.saml.metadata.CachingMetadataManager">
+        <constructor-arg ref="${saml.metadata.preference}" />
     </bean>
 
     <!-- SAML Authentication Provider responsible for validating of received SAML messages -->
