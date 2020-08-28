@@ -2345,7 +2345,7 @@ public class ValidationService {
                 if (snSetup.getAllowSuppressExtParts().equals("T") && !isNull(gItemMaster) && gItemMaster.getExternallyManaged().equals("T")) {
                     isSerialNumberValid = true;
                 } else {
-                    if(isNullorEmpty(serialNumber) && ValidationType.NullAllow.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
+                    if (isNullorEmpty(serialNumber) && (traceBySerialNumber.equals("F") || ValidationType.NullAllow.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
                         isSerialNumberValid = true;
                     } else if(!isValidateSerialNumber && ValidationType.Lookup.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
                         isSerialNumberValid = true;
