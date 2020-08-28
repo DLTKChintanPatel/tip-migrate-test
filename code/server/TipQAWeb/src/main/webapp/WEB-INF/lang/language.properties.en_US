@@ -9691,3 +9691,4 @@ TEST_SCORE_REQUIRED_PER_MEMBER = Test Score is required for each class member.
 PERSONAL_ALREADY_ASSIGNED = This personnel id is already assigned to login id %1%
 SET_RETEST_REINSP_FLD_TO_READ_ONLY_IF_FLD_WAS_MARKED_FOR_AUTOMATIC_RETEST_REINSP=Set Retest/Reinspect Field to Read only if Field was Marked for Automatic Retest/Reinspect
 PRESENT_WARNING_MESSAGE_IF_RETEST_IS_CHECKED_FOR_A_SERIAL_NUM_PAN_COMB=Present Warning Message if Re-test is Checked for a Serial Number/Part Number Combination
+THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE = The Serial Number / Part Number Combination is not on file.
