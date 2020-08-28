@@ -1,4 +1,4 @@
-// LINT_TAG C83F473EDFDD3363AC77ED51C536A9FF49A24BD22DE90B7689C892FFE318685A
+// LINT_TAG 9BFFAF45BB588869386F93822EA1576B6C46DC95F580FB2728503E0961F6AB00
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2269,10 +2269,9 @@ class tcDetailService {
         let warningStringShelfWip = "";
         let warningStringSnPnCombo = "";
         if ( inValidSnPnCombination ) {
-            let message = lang.THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID + " \n";
+            let message = lang.THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE + " \n";
             let dataGrid = getGridInstance( thisScope.tcLowerLevelGridContainer );
             Object.keys( inValidSnPnCombination ).some( function ( key, index, _arr ) {
-                message += inValidSnPnCombination[key] + " \n";
                 let keyNum = dataGrid.getRowIndexByKey( Number( key ) );
                 if ( dataGrid.getCellElement( keyNum, "llSerialNumber" ) ) {
                     dataGrid.getCellElement( keyNum, "llSerialNumber" ).addClass( "tip-red-background" );
@@ -2399,8 +2398,7 @@ class tcDetailService {
                         notFoundFieldsArray.push( "INVENTORY_ITEM_NUMBER" );
                         break;
                     case "SN_PN_COMBO":
-                        warningStringSnPnCombo = lang.THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID + " \n";
-                        warningStringSnPnCombo += rowData.llSerialNumber + "/" + rowData.llPartNumber + "\n";
+                        warningStringSnPnCombo = lang.THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE;
                         break;
                 }
             }, this );
