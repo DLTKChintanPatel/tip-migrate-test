@@ -228,7 +228,7 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_TYPE}}">{{vm.vari[0].INTERFACE_TYPE}}</label>
                     </div>
                     <div class="col-md-5">
-                        <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.geMrpVersions()" ng-model="vm.queryData.mrpType">
+                        <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.onMrpChange()" ng-model="vm.queryData.mrpType">
                             <option ng-repeat="select in vm.mrpTypes" value="{{select}}">{{vm.getVariMessage(select) ? vm.getVariMessage(select) : select}}</option>
                         </select>
                     </div>
@@ -249,7 +249,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA' || vm.queryData.mrpType == 'SAP'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.vari[0].DATABASE_TYPE}}" ng-mouseenter="vm.openHelpInfo('Database_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATABASE_TYPE}}</label>
                     </div>
@@ -261,7 +261,7 @@
                 </div>
                 <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label style="float:right" ng-attr-title="{{vm.vari[0].CONNECTION_URL}}">{{vm.vari[0].CONNECTION_URL}}</label>
+                        <label style="float:right" ng-attr-title="{{vm.connectionLabel}}">{{vm.connectionLabel}}</label>
                     </div>
                     <div class="col-md-8 col-sm-6">
                         <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.dbConnUrl"/>
@@ -269,7 +269,7 @@
                 </div>
                 <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_TYPE}}">{{vm.vari[0].SCHEMA_NAME}}</label>
+                        <label style="float:right" ng-attr-title="{{vm.usernameLabel}}">{{vm.usernameLabel}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
                         <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.schemaName" name="none" autocomplete="off">
@@ -277,7 +277,7 @@
                 </div>
                 <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.vari[0].Password}}" ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PASSWORD}}</label>
+                        <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.vari[0].Password}}" ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.passwordLable}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
                         <input type="password" ng-disabled="vm.screenIsViewOnly" class="form-control" id="schPassword" ng-model="vm.queryData.schemaPassword">
