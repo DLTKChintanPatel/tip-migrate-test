@@ -36,7 +36,7 @@ Begin
 			UPDATE q_join SET join_text = 'JOIN SFE_WORK_ORDER_GROUPS ON SFE_WORK_ORDER_GROUPS.SNSN=(SELECT MIN(STEP_SN) FROM G_WORK_ORDER_OPERATION_STEPS Z WHERE Z.OPERATION_CODE=WOS.OPERATION_CODE AND Z.STEP_ORDER=WOS.STEP_ORDER AND Z.STEP_ORDER_SUB=WOS.STEP_ORDER_SUB AND Z.BUSINESS_UNIT=WOS.BUSINESS_UNIT AND Z.WORK_ORDER=WOS.WORK_ORDER)' 
 			WHERE join_table = 'SFE_WORK_ORDER_GROUPS' and q_type = 'SFE_WO' and join_level = 2;
 		END;	
-
+	
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
