@@ -1,3 +1,4 @@
+// LINT_TAG D05501566FEDAAD95E313F5EC841124375A654DED8D37C313EAEA3E20AFAD150
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +17,9 @@ public class GetGSerialAssignRecordsRequestDTO {
     private Long stepOrder;
     private Long subStepOrder;
     private String controlMfg;
+    private String startingSerial;
+    private String endingSerial;
+    private String partNumber;
 
     public String getOperation() {
         return operation;
@@ -64,6 +68,28 @@ public class GetGSerialAssignRecordsRequestDTO {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-    
-    
+
+    public String getStartingSerial() {
+        return startingSerial;
+    }
+
+    public void setStartingSerial(String startingSerial) {
+        this.startingSerial = startingSerial;
+    }
+
+    public String getEndingSerial() {
+        return endingSerial;
+    }
+
+    public void setEndingSerial(String endingSerial) {
+        this.endingSerial = endingSerial;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
 }
