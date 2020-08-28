@@ -1,4 +1,4 @@
-// LINT_TAG 352A3F39F938AAF78561086549E4D59ADA528D1AE87E63335330BF8FD333BAAC
+// LINT_TAG 6B519FB7DF39B67A550B974D252AB2A9BF1CEDDBEA2AF8ECFBCD55823F44AB88
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3807,8 +3807,8 @@ public class GageAndToolService {
         if(initObject.isSemiAnnual()){
             intervalType.add("Semi-Annual");
         }
-        if(initObject.isUses()){
-            //add selected Prev Maintenance not all intervals 
+        if(initObject.isUses() && !isNull(initObject.getPrevMaintenanceList())){
+            //add selected Prev Maintenance not all intervals
             prevMaintenanceList.addAll(initObject.getPrevMaintenanceList());
             //intervalType.add("Uses");
         }
