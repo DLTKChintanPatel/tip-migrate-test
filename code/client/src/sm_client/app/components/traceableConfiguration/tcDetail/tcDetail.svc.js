@@ -2417,7 +2417,7 @@ class tcDetailService {
             }
             if (thisScope.warningMessageYesNo.length) {
                 if (notFoundFields.length == 0) {
-                    thisScope.warningMessageYesNo += lang.DO_YOU_WISH_TO_CONTINUE;
+                    thisScope.warningMessageYesNo = thisScope.warningMessageYesNo + "\n" + lang.DO_YOU_WISH_TO_CONTINUE;
                 }
                 angular.element( '#warningMessageYesNoModal' ).modal( 'show' );
             }
