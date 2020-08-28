@@ -1,4 +1,4 @@
-// LINT_TAG 5AEA9C689F9AA399396C8FD9780B52F4EEDA4B76328CA9E5D4FB82749F5FD256
+// LINT_TAG F753213B4FC234D79DB1F82B0CCACCE1C6DBC2A757F1F06A1BBA268671BD9B8D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -177,7 +177,7 @@ class GtProcessController extends ComponentController {
             }
         } else {
             angular.element('#initPmModal').modal('hide');
-            params.prevMaintenanceList = gridGetSelectedRowsDataAll(this.procedureCodeGridContainer);
+            params.processInit.prevMaintenanceList = gridGetSelectedRowsDataAll(this.procedureCodeGridContainer);
             for (let i = 0; i < this.pmTypeList.length; i++) {
                 params.processInit[this.pmTypeList[i].id] = this.pmTypeList[i].selected;
             }
