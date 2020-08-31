@@ -1,4 +1,4 @@
-// LINT_TAG 2FDE29599AED720B3364429C4C5DFAA4399C2FA6FCCF3B83A3FE38B11E3DF88F
+// LINT_TAG 58BA91BAB047F448B7AE7DD618962286C1AF541E05739A5004FECC8E0917E530
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -374,7 +374,7 @@ public class SerialNumberRangeService {
         } else if (startingSn.length() != endingSn.length()) {
             errMessage = "START_END_SERIAL_LENGTH_NOT_MATCH";
             isSuccessful = false;
-            messageCode = 5;
+            messageCode = 0;
         } else {          
             // We need to figure out ending commonality and create a psuedo pattern to increment numeric
             for ( int i = startingSn.length() - 1; i > 0; i-- ) {
