@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="UTF-8">
-  <title>TIPQA</title>
+  <title>TIPQA Help</title>
   <link href="./images/icons/TIPQA.ico" rel="icon" type="image/x-icon" />
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv='expires' content='0'>
@@ -15,9 +15,13 @@
     <link rel="stylesheet" href="assets/global/css/jquery.orgchart.min.css">
     <link rel="stylesheet" href="assets/global/css/summernote-bs4.css">
     <link rel="stylesheet" href="assets/global/css/jquery-ui.css"> -->
+    <style>
+        body{height:100%;font-family:'Roboto', sans-serif}
+        container-like{margin:0 auto}
+    </style>
 
 </head>
-<body class="page-header-fixed page-sidebar-closed-hide-logo page-content-white" style="overflow-y:hidden">
+<body class="body" >
         <!--<div id="app-container">
             <app></app>
         </div>
@@ -26,31 +30,26 @@
         <script src="scripts/quill.min.js"></script>
         <script src="scripts/moment.min.js"></script>
         <script src="scripts/html2pdf.bundle.js"></script> -->
-       <script src="scripts/helpDoc/WHP/Default.js"></script>
-       <!-- <script>
-            $.ajax({
-                url: '/TipQAWeb/getBuildVersionDetails',
-                type: 'PUT',
-                success: function (response) {
+       <script src="helpDoc/WHP/Default.js"></script>
+        <script>
+            function setHelpFile() {
+                var TheInnerHTML ="";
+                TheInnerHTML = "helpDoc/WHP/default.htm"  //This can be fetched from controller file according to the file which is being called
+                document.getElementById("help-container").innerHTML = TheInnerHTML;
+            };
+        </script>
 
-                    var url = "app.min.js?v=" + response.clientGitHash;
-                    $.ajax({
-                        url: url,
-                        type: 'GET',
-                        dataType: 'script',
-                        cache: true,
-                        success: function (data, textStatus, jqxhr) {
-                            console.log("Load was performed.");
-                            $.getScript("scripts/jquery.orgchart.min.js", function(data2, textStatus2, jqxhr2) {
-                                console.log("Orgchart loaded");
-                            });
-                            $.getScript("scripts/summernote-bs4.min.js", function(data2, textStatus2, jqxhr2) {
-                                console.log("SummerNote loaded");
-                            });
-                        }
-                    });
-                }
-            });
-        </script> -->
+        <div class="container-like" id="helproot">
+            <div class="row">
+                <div class="col-md-12">
+                    <!--  source this here so that we at least get loading going prior to them clicking a button..=. this allows the message to make it -->
+                      <div id="help-container"> </div>
+                </div>
+            </div>
+        </div>
+        <!--Reference Code for prototype -->
+<!--        <a href="javascript:FMCOpenHelp (1, null, null, null);">Help</a>-->
+<!--        <a onClick="FMCOpenHelp (1, null, null, null); return false;" href="default.htm">Support Home</a>-->
+
 </body>
 </html>
