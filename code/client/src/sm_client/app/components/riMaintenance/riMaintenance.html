@@ -278,7 +278,7 @@
                     <label for="receivingInspectionType">{{vm.vari[0].RECEIVING_INSPECTION}}</label>
                 </div>
                 <div class="col-md-12">
-                    <input type="radio" value="S" ng-model="vm.createInspOrigin" id="sourceInspectionType"
+                    <input type="radio" value="S" ng-model="vm.createInspOrigin" id="sourceInspectionType" ng-disabled="!vm.canCreateSiModule"
                     ng-focus="vm.helpModalListener(vm.vari[0].SOURCE_INSPECTION, 'Source_Inspection', '8e6763cb7f9005dedd17b403e27bcaf085727aa6973f26262a53a502b7e09b97:1')" >
                     <label for="sourceInspectionType">{{vm.vari[0].SOURCE_INSPECTION}}</label>
                 </div>
