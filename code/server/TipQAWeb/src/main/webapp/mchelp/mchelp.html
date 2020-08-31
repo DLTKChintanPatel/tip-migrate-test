@@ -1,42 +1,27 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <meta charset="UTF-8">
-  <title>TIPQA Help</title>
-  <link href="./images/icons/TIPQA.ico" rel="icon" type="image/x-icon" />
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv='expires' content='0'>
-  <meta http-equiv='pragma' content='no-cache'>
-  <!-- <script src="./assets/global/plugins/jquery.min.js" type="text/javascript"></script>
-    <link rel="stylesheet" href="styles/app.css">
-    <link rel="stylesheet" href="styles/bootstrap.css">
-    <link rel="stylesheet" href="styles/dx.common.css">
-    <link rel="stylesheet" href="styles/devExTheme.css">
-    <link rel="stylesheet" href="assets/global/css/jquery.orgchart.min.css">
-    <link rel="stylesheet" href="assets/global/css/summernote-bs4.css">
-    <link rel="stylesheet" href="assets/global/css/jquery-ui.css"> -->
-    <style>
-        body{height:100%;font-family:'Roboto', sans-serif}
-        container-like{margin:0 auto}
-    </style>
-
+	<meta charset="UTF-8">
+	<title>TIPQA Help</title>
+	<link href="./images/icons/TIPQA.ico" rel="icon" type="image/x-icon" />
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv='expires' content='0'>
+	<meta http-equiv='pragma' content='no-cache'>
+	<style>
+		body{height:100%;font-family:'Roboto', sans-serif}
+		container-like{margin:0 auto}
+	</style>
 </head>
 <body class="body" >
-        <!--<div id="app-container">
-            <app></app>
-        </div>
-        <script src="scripts/jszip.min.js"></script>
-	    <script src="scripts/globalize.js"></script>
-        <script src="scripts/quill.min.js"></script>
-        <script src="scripts/moment.min.js"></script>
-        <script src="scripts/html2pdf.bundle.js"></script> -->
        <script src="helpDoc/WHP/Default.js"></script>
         <script>
-            function setHelpFile() {
-                var TheInnerHTML ="";
-                TheInnerHTML = "helpDoc/WHP/default.htm"  //This can be fetched from controller file according to the file which is being called
-                document.getElementById("help-container").innerHTML = TheInnerHTML;
-            };
+			$(document).ready(function() {
+				var urlParams = new URLSearchParams(window.location.search);
+				var docId = urlParams.get('docId')
+				if(docId) {
+					FMCOpenHelp(docId, null, null, null, null);
+				}
+			});
         </script>
 
         <div class="container-like" id="helproot">
@@ -47,9 +32,5 @@
                 </div>
             </div>
         </div>
-        <!--Reference Code for prototype -->
-<!--        <a href="javascript:FMCOpenHelp (1, null, null, null);">Help</a>-->
-<!--        <a onClick="FMCOpenHelp (1, null, null, null); return false;" href="default.htm">Support Home</a>-->
-
 </body>
 </html>
