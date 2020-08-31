@@ -1,4 +1,4 @@
-// LINT_TAG 20EF8358DFC8277876B385AB99D748F3F1A35684CAAF8482632D89F50CBE4CE1
+// LINT_TAG 10510C00E92086BAF55456B55B87FEEA6FC5963B1B6BEE4F476942A641DEF809
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -259,9 +259,10 @@ public class SupplierPerformanceService {
         List<SrSetup> srSetupList = srSetupDAO.getActiveCategories(businessUnitMBUList);
 
         Date startDateOfMonth = DateUtils.getFirstDateOfMonth(Integer.parseInt(request.getRatingYear()), Integer.parseInt(request.getRatingMonth()));
+        Date startDateOfMonthSupplierSearch = DateUtils.getFirstDateOfMonth(Integer.parseInt(request.getRatingYear()) - 1, Integer.parseInt(request.getRatingMonth())); //12 month before
         Date endDateOfMonth   = DateUtils.getLastDateOfMonth(Integer.parseInt(request.getRatingYear()), Integer.parseInt(request.getRatingMonth()));
         logger.debug("Before creating supplier list");
-        List<SpSupplierSearch> suppliers = getSupplierCollection(request, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
+        List<SpSupplierSearch> suppliers = getSupplierCollection(request, businessUnitMBUList, startDateOfMonthSupplierSearch, endDateOfMonth);
         logger.debug("After creating supplier list");
         boolean doNotCalculateRating = request.isDoNotCalculateRating();
         List<AgentLogDTO> logs = new ArrayList<>();

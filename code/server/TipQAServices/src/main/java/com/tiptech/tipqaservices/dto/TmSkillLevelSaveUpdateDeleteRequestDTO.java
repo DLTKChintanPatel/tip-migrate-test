@@ -1,4 +1,4 @@
-// LINT_TAG 23B2884DB12352AB032EFEFB334CF4983AA25DD2E5A7DAE246B05ABE22A81186
+// LINT_TAG AE746BC4FBBC47B03A1B900CF36A984C74710CF162235638F73A4C8608B5B38A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,7 +30,15 @@ public class TmSkillLevelSaveUpdateDeleteRequestDTO extends BaseDTO{
     private List<TmSkillToProc> tmSkillToProcList;
     private List<TmSkillToPrereqSkill> tmSkillToPrereqSkillList;
     private List<TmSkillToCourseTemplate> tmSkillToCourseTemplateList;
-    
+    private boolean userAcceptedWarnings;
+
+    public boolean isUserAcceptedWarnings() {
+        return userAcceptedWarnings;
+    }
+
+    public void setUserAcceptedWarnings(boolean userAcceptedWarnings) {
+        this.userAcceptedWarnings = userAcceptedWarnings;
+    }
 
     public GInspSkillLevel getgInspSkillLevel() {
         return gInspSkillLevel;

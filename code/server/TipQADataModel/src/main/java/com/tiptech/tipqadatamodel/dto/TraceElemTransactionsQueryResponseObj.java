@@ -1,4 +1,4 @@
-// LINT_TAG D6E7F3C263931A8BA3D0720A9E13A7D937A61B64872487B366ACA7DC75FA6B26
+// LINT_TAG 7E9FFCB99D501E1B76DFDE2A9B6ACB951BF3026D37CBFF0B3B1463F2790F52BB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ public class TraceElemTransactionsQueryResponseObj extends SnTransHist{
     private String genNcnumber;
     private String priority;
     private String workOrderStatus;
+    private String groupNumber;
 
     public TraceElemTransactionsQueryResponseObj(Object[] element) {
         this.serialnum = (String) element[0];
@@ -122,6 +123,7 @@ public class TraceElemTransactionsQueryResponseObj extends SnTransHist{
         this.itemType = (String) element[85];
         this.ncnumber = (String) element[86];
         this.priority = (String) element[87];
+        this.groupNumber = (String) element[88];
         this.isCommentRevised = "F";
     }
 
@@ -206,7 +208,16 @@ public class TraceElemTransactionsQueryResponseObj extends SnTransHist{
     public void setWorkOrderStatus(String workOrderStatus) {
         this.workOrderStatus = workOrderStatus;
     }
-    
-    
-    
+
+    public String getGroupNumber() {
+        return groupNumber;
+    }
+
+    public void setGroupNumber(String groupNumber) {
+        this.groupNumber = groupNumber;
+    }
+
+
+
+
 }

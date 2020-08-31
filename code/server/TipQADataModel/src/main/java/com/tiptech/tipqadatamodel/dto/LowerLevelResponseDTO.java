@@ -1,9 +1,11 @@
-// LINT_TAG 29C06F6A9691446308CB5D80F1E2BC3D6E49339221992A6151989D2D59055D3F
+// LINT_TAG 80466588D3A9DDA3AA44D5EE30E23899907D0D30A319BE7BDF3666D906C9265D
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -123,7 +125,11 @@ public class LowerLevelResponseDTO extends BaseDTO {
     private String container;
     private String inventoryItemNumber;
     private String traceByInventoryItemNumber;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date shelfLifeExpiration;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date shelfLifeWipExpiration;
     private Long cureStepOrder;
     private Long cureSubStepOrder;

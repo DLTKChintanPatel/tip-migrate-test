@@ -1,4 +1,4 @@
-// LINT_TAG 258C7B441740452E03007ECDB965AD34A4D014A4B640A4BB5B9AF2BAF631EA29
+// LINT_TAG C44EABA14CB2734D0B24FB201D81113A3AC62069EA4425648E43E297D03B6D60
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,20 @@ public class TIPQAInternationalization {
                 3) &gt; with greater-than(>) symbol
                 4) &lt; with less-than(<) symbol
         Note: These are only special character used in language file while writing this document.
+
+         You will also need to fix up the %1% constructs in the translated files. Regex replacement:
+
+         es/fr:
+         \(% (.)%\)
+         \(%\1%\)
+
+         % (.)%
+         %\1%
+
+
+         ko:
+         % (.) %
+         %\1%
      */
     public static void main(String[] args) {
         String rootFolderPath = "C:/TipGit/webserver/TipQABase/TipQAWeb/src/main/webapp/WEB-INF/lang/";

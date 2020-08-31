@@ -1,4 +1,4 @@
-// LINT_TAG F6AA5F34A436A51E9621C5689A78C051B0F5C36713E3604E3A4F6DFCDBB09216
+// LINT_TAG 2551147E0B6ADEE55B880A30DE74451D3913EB73711739EB133DFE9130E6AEDE
 /*
  */
 package com.tiptech.tipqadatamodel.dto;
@@ -240,6 +240,7 @@ public class CaTypeHistDTO {
     private String notiTempltWarnUser;
     private String notiTempltReassigned;
     private String notiTempltEscalation;
+    private String notiTempltAssigned;
 
     private String reqTaskActionDueDate;
     private String statusForTaskEmail;
@@ -2100,5 +2101,11 @@ public class CaTypeHistDTO {
         this.sendTaskEmailPrior = sendTaskEmailPrior;
     }
 
+    public String getNotiTempltAssigned() {
+        return notiTempltAssigned;
+    }
 
+    public void setNotiTempltAssigned(String notiTempltAssigned) {
+        this.notiTempltAssigned = notiTempltAssigned;
+    }
 }

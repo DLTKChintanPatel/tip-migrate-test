@@ -1,4 +1,4 @@
-// LINT_TAG 301034CA5A6C799D347C73B41BAF92611D83800DE31EDEE6B6975367491AFEB8
+// LINT_TAG 8B5AAC35853CFB3C05C2EBC7E72F755772C6549883DF3A176262C3A77474AB78
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -317,7 +317,7 @@ public class TmCodeMaintService {
                 potentiallyUpdatedTmSetup.setCommentsMtsn(memoService.saveMemoHtml("TM", potentiallyUpdatedTmSetup.getBusinessUnit(), potentiallyUpdatedTmSetup.getCommentsText(), potentiallyUpdatedTmSetup.getCommentsMtsn()));
             }
             potentiallyUpdatedTmSetup.setRevisedBy(userInfo.getLoginId());
-            potentiallyUpdatedTmSetup.setTmsetupSn(potentiallyUpdatedTmSetup.getTmsetupSn() + 1);
+            potentiallyUpdatedTmSetup.setTmsetupSn(tmSetupFromDb.getTmsetupSn() + 1);
             tmCodeMaintDAO.saveTmSetup(potentiallyUpdatedTmSetup);
             response.setTmSetupRecord(potentiallyUpdatedTmSetup);
         }

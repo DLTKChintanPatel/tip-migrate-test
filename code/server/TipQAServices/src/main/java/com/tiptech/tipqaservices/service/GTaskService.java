@@ -1,4 +1,4 @@
-// LINT_TAG 31BD1C940E2FB255945755C4EB420AFC4F4B160D6ECBEE6A82A760C49D5468A5
+// LINT_TAG 6E7374907E81330FC1A6F5A0CB3834843F9F1B82C14DAB8CBFF9B31348EA18BB
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -89,10 +89,10 @@ public class GTaskService {
                 gTaskPlanDTO.setRevision(gTaskPlanDTO.getRevision() + 1);
                 gTaskPlanDTO.setWhoModified(request.getLoginId());
                 gTaskPlanDTO.setDateModified(currentDBDate);
+                updateGTaskPlanMemoText(gTaskPlanDTO);
                 GTaskPlan gTaskPlan = new GTaskPlan();
                 BeanUtils.copyProperties(gTaskPlanDTO, gTaskPlan);
                 gTaskDAO.saveGTaskPlan(gTaskPlan);
-
             }
         }
         List<String> businessUnitList = new ArrayList<>();

@@ -1,4 +1,4 @@
-// LINT_TAG A533A308B59C5FA08DFF6A181A06B4F7F0E871842D335AA90165E36B061F95D5
+// LINT_TAG AE0C8E9501A4789F2F6F23DD176D40B67EC8873095FCB25B1B5253B810E0A9DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ public class NcTypeExtHist {
     private String appliesToShopFloor;
     private BigDecimal autoCloseBelowExtendedCost;
     private String editCustomerWoReverse;
+    private String ownerValidate;
 
     // one-to-one
     @JsonIgnore
@@ -340,5 +341,13 @@ public class NcTypeExtHist {
 
     public void setEditCustomerWoReverse(String editCustomerWoReverse) {
         this.editCustomerWoReverse = editCustomerWoReverse;
+    }
+
+    public String getOwnerValidate() {
+        return ownerValidate;
+    }
+
+    public void setOwnerValidate(String ownerValidate) {
+        this.ownerValidate = ownerValidate;
     }
 }

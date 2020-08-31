@@ -1,6 +1,7 @@
-// LINT_TAG B57DA01D4082B3D66A97BC8511DB072700D26DAD242B77961B602573EC31C21F
+// LINT_TAG E894AFE68ED811285DBC2513DE848A9CDEC133ACB7114662880339B90A272284
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GHostTransDAO;
 import com.tiptech.tipqadatamodel.dao.GHostTransDispDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -10,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
+import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostReceiverStatus;
 import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -96,6 +98,9 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
 
     @Autowired
     private InterfaceDeltekToTipQaDAO interfaceDeltekToTipQaDAO;
+
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
 
     @Autowired
     private DateUtils dateUtils;
@@ -587,9 +592,12 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                 gHostTransDAO.saveOrUpdateGHostTrans(hostTrans, false);
             }
 
+            GBusinessUnit businessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+            boolean isTipInternalLotSerialAllowed = "Accept".equals(businessUnit.getSerialLotAssignmentAt());
+
             for(GHostTrans hostTrans: hostTransList) {
                try {
-                   processSingleReceiverOutHostTrans(agentInfo, logId, logs, hostTrans);
+                   processSingleReceiverOutHostTrans(agentInfo, logId, logs, hostTrans, isTipInternalLotSerialAllowed);
                } catch (Exception processSingleException) {
                    // it might not be possible to come here, still for safety as we are setting transtat to P earlier
                    hostTrans.setTranstat("E");
@@ -610,7 +618,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
         return deltekDateFormatter.format(date);
     }
 
-    private void processSingleReceiverOutHostTrans(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, GHostTrans hostTrans) {
+    private void processSingleReceiverOutHostTrans(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, GHostTrans hostTrans, boolean isTipInternalLotSerialAllowed) {
         String scopeNameOfTheSourceExceptionOccured = "processSingleReceiverOutHostTrans";
         List<GHostTransDisp> hostTransDispList = new ArrayList<>();
         try {
@@ -667,6 +675,12 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                     hostTrans.getQaOrderNumber(),
                     hostTrans.getHostInspId(),
                     hostTrans.getBusinessUnit());
+            if(!isTipInternalLotSerialAllowed) {
+                hostTransDispList = hostTransDispList
+                        .stream()
+                        .filter(transDisp -> !isTipInternalLotSerial(transDisp))
+                        .collect(Collectors.toList());
+            }
             // since there is no way to find RiTransact from GHostTransDisp, we are using sorting technique
             // While creating HostTransDisp we first sort the RiTransact based on the pk
             // then for each RiTransact we create a GHostTransDisp synchronously
@@ -709,7 +723,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                             hasWarning ? EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING : EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Successfully saved in DELTEK Interface" + (hasWarning ? " with Warning": ""),
                             logs);
-                    processReceiverOutRecordAfterSuccessfulResponse(hostTrans, hostTransDispList, receiverOutSoapRequestDTO, ghrStatus, agentInfo, logId, logs, currentDate);
+                    processReceiverOutRecordAfterSuccessfulResponse(hostTrans, hostTransDispList, receiverOutSoapRequestDTO, ghrStatus, agentInfo, logId, logs, currentDate, isTipInternalLotSerialAllowed);
                     break;
                 case ERROR:
                     hostTrans.setTranstat("E");
@@ -745,6 +759,16 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             }
             gHostTransDAO.saveOrUpdateGHostTrans(hostTrans, false);
         }
+    }
+
+    private boolean isTipInternalLotSerial(Object lotSerial) {
+        Long hostSerialLotSubKey = null;
+        if(lotSerial instanceof GHostTransDisp) {
+            hostSerialLotSubKey = ((GHostTransDisp) lotSerial).getHostSerialLotSubKey();
+        } else if (lotSerial instanceof RiTransact) {
+            hostSerialLotSubKey = ((RiTransact) lotSerial).getHostSerialLotSubKey();
+        }
+        return hostSerialLotSubKey == null || hostSerialLotSubKey.equals(0L);
     }
 
     private void setGHostTransErrorMsgFromDeltekResponseForReceiver(TipcpintfxsServiceClientBaseResponseDTO soapResponse,
@@ -1185,7 +1209,8 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
             AgentInfoDTO agentInfo,
             long logId,
             List<AgentLogDTO> logs,
-            Date currentDate) {
+            Date currentDate,
+            boolean isTipInternalLotSerialAllowed) {
 
         hostTrans.setHostQtyAccepted(hostTrans.getQtyAccepted());
         hostTrans.setHostQtyMrb(hostTrans.getQtyMrb());
@@ -1199,7 +1224,7 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Updating RiTransact records' host lot serial sub key",
                     logs);
-            processRiTransactListForReceiverOut(hostTrans, hostTransDispList, agentInfo, logId, logs);
+            processRiTransactListForReceiverOut(hostTrans, hostTransDispList, agentInfo, logId, logs, isTipInternalLotSerialAllowed);
         }
         agentLog.addAgentLogDetails(
                 agentInfo,
@@ -1221,9 +1246,16 @@ public class InterfaceTipQaToDeltekService extends InterfaceDeltekService {
                                                         List<GHostTransDisp> hostTransDispList,
                                                         AgentInfoDTO agentInfo,
                                                         long logId,
-                                                        List<AgentLogDTO> logs) {
+                                                        List<AgentLogDTO> logs,
+                                                        boolean isTipInternalLotSerialAllowed) {
         List<RiTransact> transactList = riTransactDAO.getRiTransactByReceiver(hostTrans.getBusinessUnit(), hostTrans.getQaOrderNumber());
         if(transactList != null) {
+            if(!isTipInternalLotSerialAllowed) {
+                transactList = transactList
+                        .stream()
+                        .filter(transact -> !isTipInternalLotSerial(transact))
+                        .collect(Collectors.toList());
+            }
             RiTransactDAO.sortRiTransactForDeltek(transactList);
         }
         if(hostTransDispList.size() != transactList.size()) {

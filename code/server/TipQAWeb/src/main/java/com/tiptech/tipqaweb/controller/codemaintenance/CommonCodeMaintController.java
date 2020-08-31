@@ -1,4 +1,4 @@
-// LINT_TAG 60CA057DC753F69B775823A19952687D1B650DE40600494B986C75033E5A8E01
+// LINT_TAG 710862ECFDCE9631326F575BF2758B5D01E52EBF110DB17A7CAB54BDCD584B30
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -173,6 +173,8 @@ import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProgramCodeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateRequestDTO;
@@ -1197,6 +1199,23 @@ public class CommonCodeMaintController {
         }
         return response;
     }
+
+    @RequestMapping(value = "/cm/getProgramCode", method = RequestMethod.PUT)
+    public ProgramCodeResponseDTO getProgramCode(@RequestBody ProgramCodeRequestDTO request) {
+        ProgramCodeResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getProgramCode(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ProgramCodeResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/cm/getProcessCodeList", method = RequestMethod.PUT)
     public ProcessCodeListResponseDTO getProcessCodeList(@RequestBody ProcessCodeListRequestDTO request) {
         ProcessCodeListResponseDTO response = null;

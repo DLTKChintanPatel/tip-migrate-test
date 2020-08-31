@@ -1,4 +1,4 @@
-// LINT_TAG F279D8CB6ABD1AB9B6E8E64C2D127F00C9EEA744BE1C1076694F8B87CB64128A
+// LINT_TAG B90ADAA140C2968FD85394FA019245D6530FA2680ED6EEA4EEAA53D2BBBC8FA0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -948,40 +948,50 @@ public class InterfaceDAO {
     }
 
     public <T> List<T> getStgGridDataByBuAndHostMrpType(AgentMaintenanceGridDataQueryDTO<T> agentMaintenanceGridDataQueryDTO)  {
-        renameClobFieldNames(agentMaintenanceGridDataQueryDTO.getDomain(), agentMaintenanceGridDataQueryDTO.getFilterOptions(),
-                agentMaintenanceGridDataQueryDTO.getSortOptions());
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<T> criteria = builder.createQuery(agentMaintenanceGridDataQueryDTO.getDomain());
-        Root<T> root = criteria.from(agentMaintenanceGridDataQueryDTO.getDomain());
-        List<Predicate> predicates = getPredicatesFroStgGridData(agentMaintenanceGridDataQueryDTO, builder, root);
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<Order> orderList = new ArrayList<>();
-        if(!Objects.isNull(agentMaintenanceGridDataQueryDTO.getSortOptions()) && !agentMaintenanceGridDataQueryDTO.getSortOptions().isEmpty()) {
-            for(DxDataGridCustomSourceSortDTO sortOption: agentMaintenanceGridDataQueryDTO.getSortOptions()) {
-                if (!checkClassHasField(agentMaintenanceGridDataQueryDTO.getDomain(), sortOption.getSelector())) {
-                    continue;
-                }
-                if(sortOption.isDesc()) {
-                    orderList.add(builder.desc(root.get(sortOption.getSelector())));
-                } else {
-                    orderList.add(builder.asc(root.get(sortOption.getSelector())));
+        Session session = null;
+        List<T> response = null;
+        try {
+            renameClobFieldNames(agentMaintenanceGridDataQueryDTO.getDomain(), agentMaintenanceGridDataQueryDTO.getFilterOptions(),
+                    agentMaintenanceGridDataQueryDTO.getSortOptions());
+            session = sessionFactory.openSession();
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<T> criteria = builder.createQuery(agentMaintenanceGridDataQueryDTO.getDomain());
+            Root<T> root = criteria.from(agentMaintenanceGridDataQueryDTO.getDomain());
+            List<Predicate> predicates = getPredicatesFroStgGridData(agentMaintenanceGridDataQueryDTO, builder, root);
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            List<Order> orderList = new ArrayList<>();
+            if (!Objects.isNull(agentMaintenanceGridDataQueryDTO.getSortOptions()) && !agentMaintenanceGridDataQueryDTO.getSortOptions().isEmpty()) {
+                for (DxDataGridCustomSourceSortDTO sortOption : agentMaintenanceGridDataQueryDTO.getSortOptions()) {
+                    if (!checkClassHasField(agentMaintenanceGridDataQueryDTO.getDomain(), sortOption.getSelector())) {
+                        continue;
+                    }
+                    if (sortOption.isDesc()) {
+                        orderList.add(builder.desc(root.get(sortOption.getSelector())));
+                    } else {
+                        orderList.add(builder.asc(root.get(sortOption.getSelector())));
+                    }
                 }
             }
-        }
-        if ((Objects.isNull(agentMaintenanceGridDataQueryDTO.getSortOptions())
-                || agentMaintenanceGridDataQueryDTO.getSortOptions().stream().noneMatch(record -> "hostLastImportDate".equals(record.getSelector())))
-                && checkClassHasField(agentMaintenanceGridDataQueryDTO.getDomain(), "hostLastImportDate")) {
-            orderList.add(builder.desc(root.get("hostLastImportDate")));
-        }
-        if (!orderList.isEmpty()) {
-            criteria.orderBy(orderList);
-        }
-        List<T> response = null;
-        if (!Objects.isNull(agentMaintenanceGridDataQueryDTO.getSkipRow()) && !Objects.isNull(agentMaintenanceGridDataQueryDTO.getTakeRow()) ) {
-            response = session.createQuery(criteria).setFirstResult(agentMaintenanceGridDataQueryDTO.getSkipRow().intValue()).setMaxResults(agentMaintenanceGridDataQueryDTO.getTakeRow().intValue()).list();
-        } else {
-            response = session.createQuery(criteria).list();
+            if ((Objects.isNull(agentMaintenanceGridDataQueryDTO.getSortOptions())
+                    || agentMaintenanceGridDataQueryDTO.getSortOptions().stream().noneMatch(record -> "hostLastImportDate".equals(record.getSelector())))
+                    && checkClassHasField(agentMaintenanceGridDataQueryDTO.getDomain(), "hostLastImportDate")) {
+                orderList.add(builder.desc(root.get("hostLastImportDate")));
+            }
+            if (!orderList.isEmpty()) {
+                criteria.orderBy(orderList);
+            }
+            if (!Objects.isNull(agentMaintenanceGridDataQueryDTO.getSkipRow()) && !Objects.isNull(agentMaintenanceGridDataQueryDTO.getTakeRow())) {
+                response = session.createQuery(criteria).setFirstResult(agentMaintenanceGridDataQueryDTO.getSkipRow().intValue()).setMaxResults(agentMaintenanceGridDataQueryDTO.getTakeRow().intValue()).list();
+            } else {
+                response = session.createQuery(criteria).list();
+            }
+        } catch (Exception e) {
+            logger.error("InterfaceDAO.getStgGridDataByBuAndHostMrpType Exception", e);
+            throw e;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
         }
         return response;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 51655FEFDC02EB9E2925085170E5E6925205148EC77461BEC067018123037021
+// LINT_TAG 8500F465DD92609FE06432486AD30E7AFB428311AADE6748AFB88C1537E2064C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
@@ -15,8 +15,6 @@ import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.SnTransHistTools;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -29,8 +27,14 @@ import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static java.util.Objects.isNull;
 
 @Repository(value = "ToolDAO")
 @Transactional
@@ -95,6 +99,31 @@ public class ToolDAO extends BaseDAO {
         }
 	GtMaster gtMaster = (GtMaster) cr.uniqueResult();
 	return gtMaster;         
+    }
+
+    public List<GtMaster> getTestStationTools(String testStation, String businessUnit, String toolType, String stockRoom) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT * \n");
+        sql.append("FROM GT_MASTER \n");
+        sql.append("WHERE TOOL_NUM IN (SELECT SUB_TOOL_NUM FROM GT_TST_STATION WHERE BUSINESS_UNIT = :bu AND TOOL_NUM = :testStation) \n");
+        sql.append("AND BUSINESS_UNIT = :bu \n");
+        sql.append("AND STOCK_ROOM = :stockRoom \n");
+        sql.append("AND GTYPE = :toolType \n");
+        sql.append("AND R_STATUS = 'A' \n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(GtMaster.class);
+        query.setParameter("testStation", testStation);
+        query.setParameter("toolType", toolType);
+        query.setParameter("stockRoom", stockRoom);
+        query.setParameter("bu", businessUnit);
+
+        List<GtMaster> resList = query.list();
+        if (resList == null) {
+            resList = new ArrayList<>();
+        }
+        return resList;
     }
                 
     public GtPreventMaintenance getGtPM(String toolNum, String businessUnit) {

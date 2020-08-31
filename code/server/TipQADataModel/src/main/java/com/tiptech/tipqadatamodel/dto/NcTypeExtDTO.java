@@ -1,4 +1,4 @@
-// LINT_TAG 97ACADD83C689DDDF1B8E3E7DC3124B6F5B0CD2FFFF7F08BE2C232F40719991E
+// LINT_TAG 3025E306FECC862B3E21EE59EEBAD6D75B9D2E34A6F81DC5F91594AEA2E52BE3
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -414,8 +414,18 @@ public class NcTypeExtDTO {
     private String isCommentRevised;
     private String isAttachmentModified;
     private String commentText;
+    private String ownerValidate;
+
     
     public NcTypeExtDTO() {
+    }
+
+    public String getOwnerValidate() {
+        return ownerValidate;
+    }
+
+    public void setOwnerValidate(String ownerValidate) {
+        this.ownerValidate = ownerValidate;
     }
 
     public Long getNcTypePk() {

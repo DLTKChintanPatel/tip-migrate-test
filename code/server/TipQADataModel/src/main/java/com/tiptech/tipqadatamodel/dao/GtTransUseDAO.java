@@ -1,12 +1,19 @@
-// LINT_TAG 22524096D8439382ED9D7625276123274F549C03673E2E7FB726F031CDBF09A1
+// LINT_TAG D7A96E654855A9FAEA95E180CA1A71278EF4E41788EFDCEAC5A404A6FB69FBF0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtTransUse;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-import com.tiptech.tipqadatamodel.domain.ZNextId;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
 
 @Repository("GtTransUseDAO")
 @Transactional
@@ -15,6 +22,29 @@ public class GtTransUseDAO extends BaseDAO {
     public GtTransUse getGtTransUseByPk(long gtTransUsePk) {
         Session session = sessionFactory.getCurrentSession();
         return session.get(GtTransUse.class, gtTransUsePk);
+    }
+
+    public GtTransUse getTransUse(String toolNum, List<String> buList, String toolNumStatus) {
+
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtTransUse> criteria = builder.createQuery(GtTransUse.class);
+        Root<GtTransUse> root = criteria.from(GtTransUse.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("toolNum"), toolNum));
+        predicates.add(builder.equal(root.get("toolNumStatus"), toolNumStatus));
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GtTransUse> rlist = session.createQuery(criteria).getResultList();
+        GtTransUse retval = null;
+        if (!rlist.isEmpty()) {
+            retval = rlist.get(0);
+        }
+        return retval;
     }
     
     public void saveOrUpdateGtTransUse(GtTransUse gtTransUse, boolean isNewRecord) throws Exception {

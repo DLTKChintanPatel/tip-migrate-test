@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 
 import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GProjectTask;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
@@ -21,7 +20,6 @@ import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
@@ -37,78 +35,17 @@ import org.springframework.transaction.annotation.Transactional;
  */
 
 @Repository(value = "ProjectDAO")
+@Transactional
 public class ProjectDAO extends BaseDAO {
 
     @Autowired
     private ProjectAccess projectAccess;
 
-    public Boolean updateSaveProject(GProject project, Boolean isNewRecord) throws Exception{
-        Boolean response = false;
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-
-            if(isNewRecord){
-                project.setrStatus("A");
-                session.save(project);
-            }
-            else{
-                session.update(project);
-            }
-            tx.commit();
-            response = true;
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            throw e;
-        }
-        finally{
-            session.close();
-        }
-        return response;
-    }
-
-
-    public Boolean updateSaveProjectTask(GProjectTask project, Boolean isNewRecord) throws Exception{
-        Boolean response = false;
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-
-            if(isNewRecord){
-                project.setrStatus("A");
-                session.save(project);
-            }
-            else{
-                session.update(project);
-            }
-
-            tx.commit();
-            response = true;
-        } catch (Exception e) {
-            if (tx != null) {
-                tx.rollback();
-            }
-            throw e;
-        }
-        finally{
-            session.close();
-        }
-        return response;
-    }
-    
-
-    @Transactional
     public GProject getContract(String aContract, String businessUnit, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         return getContract(session, aContract, businessUnit, businessUnits);
     }
-    
+
     public GProject getContract(Session session, String aContract, String businessUnit, List<String> businessUnits) {
         Criteria cr = session.createCriteria(GProject.class);
         cr.add(Restrictions.eq("contract", aContract));
@@ -129,7 +66,6 @@ public class ProjectDAO extends BaseDAO {
        return GProject;
     }
     
-    @Transactional
     public GProject getProject(String aProject, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         return getProject(session, aProject, businessUnits);
@@ -143,7 +79,7 @@ public class ProjectDAO extends BaseDAO {
         return GProject;
     }
     
-    @Transactional
+    
     public GProject getContractByProject(String aProject, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GProject.class);
@@ -154,7 +90,7 @@ public class ProjectDAO extends BaseDAO {
         return GProject;
     }
     
-    @Transactional
+    
     public List<GProgramProjectRel> getProgramProjectRel(String aProject, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GProgramProjectRel.class);
@@ -166,7 +102,7 @@ public class ProjectDAO extends BaseDAO {
         return gProgramProjectRels;
     }
     
-    @Transactional
+    
     public List<GProject> getContractList(GetContractRequestDTO request, List<String> businessUnits) {
         List<GProject> response = new ArrayList<>();
         if(request != null){
@@ -251,7 +187,7 @@ public class ProjectDAO extends BaseDAO {
         return response;
     }
     
-    @Transactional
+    
     public List<GProject> getProjectCodesPerModule(List<String> businessUnitList, FindFormProjectListRequestDTO req, String loginId, String projectAccess){
         Session session = sessionFactory.getCurrentSession();
         
@@ -347,7 +283,7 @@ public class ProjectDAO extends BaseDAO {
     public List<GProject> getContractList(String project, String contract, String priorityRating, String rStatus, List<String> businessUnitList){
         return getContractList(null, project, contract, priorityRating, rStatus, businessUnitList);
     }
-    @Transactional
+    
     public List<GProject> getContractList(Session session, String project, String contract, String priorityRating, String rStatus, List<String> businessUnitList){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));

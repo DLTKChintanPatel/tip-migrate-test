@@ -1,4 +1,4 @@
-// LINT_TAG 9319528D049DC22208674EF9B856C740AEFEEB0352304B45B89BA85B9836746A
+// LINT_TAG BA31577C1899445DE6A49DEE6819FE0CAC082E38CF2F0284396D05EC6EA2ECF5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
@@ -253,7 +254,9 @@ public class GageAndToolService {
 
     final static Logger logger = LogManager.getLogger(GageAndToolService.class);
     long displayNum = 1;
-    
+    Set<String> inStati = new HashSet<>();
+//    Collections.addAll(inStati, "IE", "IC", "IS", "TI", "NEW");
+
     final static BigDecimal[] D4 = new BigDecimal[]{ null, null, new BigDecimal("3.268"), new BigDecimal("2.574"), new BigDecimal("2.282"), new BigDecimal("2.114") };
     final static BigDecimal[] A2 = new BigDecimal[]{ null, null, new BigDecimal("1.88"), new BigDecimal("1.023"), new BigDecimal("0.729"), new BigDecimal("0.577") };
     final static BigDecimal[] D2 = new BigDecimal[]{ null, null, new BigDecimal("1.410"), new BigDecimal("1.910"), new BigDecimal("2.240"), new BigDecimal("2.480"), new BigDecimal("2.670"), new BigDecimal("2.830"), new BigDecimal("2.960"), new BigDecimal("3.080"), new BigDecimal("3.180") };
@@ -411,6 +414,16 @@ public class GageAndToolService {
 
     @Autowired
     private CustomerDAO customerDAO;
+
+    private void fillInStati() {
+        if (inStati.size() == 0) {
+            inStati.add("IE");
+            inStati.add("IC");
+            inStati.add("IS");
+            inStati.add("TI");
+            inStati.add("NEW");
+        }
+    }
 
     public GtStockRoomListResponse getToolTypeToStockRoomLocation(BaseRequestDTO req) {
         GtStockRoomListResponse response = new GtStockRoomListResponse();
@@ -943,7 +956,7 @@ public class GageAndToolService {
             if(!isNull(pm.getPmIntervalsDue()) && !isNull(request.getCurrentInterval()) &&
                     (pm.getPmIntervalsDue().compareTo(request.getCurrentInterval()) <= 0)) {
                 pm.setPmDueDate(currentDbDate);
-                if (!isNull(gtIntervalResultCpy.getIntervalFrequency())) {
+                if (!isNull(gtIntervalResultCpy.getIntervalFrequency()) && !request.isFromPreventiveMaintenance()) {
                     BigDecimal current = pm.getPmIntervalsDue();
                     while (current.add(gtIntervalResultCpy.getIntervalFrequency()).compareTo(request.getCurrentInterval()) < 0) {
                         current = current.add(gtIntervalResultCpy.getIntervalFrequency());
@@ -951,7 +964,7 @@ public class GageAndToolService {
                     pm.setPmLastIntervalCompleted(current);
                     pm.setPmIntervalsDue(current.add(gtIntervalResultCpy.getIntervalFrequency()));
                 }
-            } else if (isNull(pm.getPmIntervalsDue())) {
+            } else if (isNull(pm.getPmIntervalsDue()) && !request.isFromPreventiveMaintenance()) {
                 pm.setPmIntervalsDue(BigDecimal.ZERO);
                 pm.setPmLastIntervalCompleted(BigDecimal.ZERO);
             }
@@ -993,7 +1006,7 @@ public class GageAndToolService {
                 newGtMaster.setLastCalDate(null);
                 newGtMaster.setWhoModified(loginid);
                 newGtMaster.setDateModified(now);
-                newGtMaster.setToolNumRev(new Long(1));
+                newGtMaster.setToolNumRev(Long.valueOf(1));
                 newGtMaster.setGtStatusCode(isNullorEmpty(newGtMaster.getGtStatusCode())? "NEW" : newGtMaster.getGtStatusCode());
                 newGtMaster.setStatusCodeLogin(loginid);
                 newGtMaster.setStatusCodeDate(now);
@@ -1059,18 +1072,18 @@ public class GageAndToolService {
     
     private void updateMemoText(GtMasterRequestDTO req, GtMaster gtMaster) {
         if(req.isIsCommentUpdated()) {
-            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCommentText(), new Long(0));
+            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCommentText(), Long.valueOf(0));
             gtMaster.setGtMasterMtsn(memo);
             gtMaster.setIsTextRevised("T");
         } else {
             gtMaster.setIsTextRevised("F");
         }
         if(req.isIsToolLimitationCommentUpdated()) {
-            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getToolLimitationComments(), new Long(0));
+            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getToolLimitationComments(), Long.valueOf(0));
             gtMaster.setToolLimitationMtsn(memo);
         }
         if(req.isIsCatalogUpdated()) {
-            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCatalogText(), new Long(0));
+            long memo = memoService.saveMemo("GT", req.getBusinessUnit(), req.getCatalogText(), Long.valueOf(0));
             gtMaster.setCatalogMtsn(memo);
         }
     }
@@ -1188,6 +1201,12 @@ public class GageAndToolService {
             fails.put("manufacturer", validation.getText());
         }
         //PO, release num, po line
+        validation = ValidationType.fromString(gtType.getPoValidate());
+        resultPair = validationService.validatePoNumberLineCombination(gtMaster.getPoNumber(), gtMaster.getLineNumber(), gtMaster.getBusinessUnit(), validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("poNumber", validation.getText());
+        }
+
         //Owning contract
         //Asset Classification
         validation = ValidationType.fromString(gtType.getToolClassValidate());
@@ -1338,13 +1357,15 @@ public class GageAndToolService {
             }
         }
             
-//        if (warningAccepted.contains("programCode") == false) {
-//            validation = ValidationType.fromString(gtType.getPro);
-//            resultPair = validationService.validateContract(commonData.getContract(), businessUnitList, validation);
-//            if (addThisFailure(resultPair, validation, false)) {
-//                fails.put("programCode", validation.getText());
-//            }
-//        }
+        if (warningAccepted.contains("programCode") == false
+            && (!isNullorEmpty(commonData.getProject()) || !isNullorEmpty(commonData.getProgramCode()))
+            && "T".equals(gtType.getUseProjectToProgram())) {
+            validation = ValidationType.Validation;
+            resultPair = validationService.validateProgram(commonData.getProgramCode(), businessUnit, validation, "F", "", "T", commonData.getProject());
+            if (addThisFailure(resultPair, validation, false)) {
+                fails.put("programCode", validation.getText());
+            }
+        }
         if(warningAccepted.contains("recalculate") == false) {
             List<String> recalcTransactionsList = new ArrayList<>();
             for(String transactionTool : transactionToolList){
@@ -1381,7 +1402,8 @@ public class GageAndToolService {
             }
         }
         
-        if (warningAccepted.contains("supplierAndSiteCode") == false && fails.isEmpty() && !isNullorEmpty(commonData.getSupplier())) {
+        if (warningAccepted.contains("supplierAndSiteCode") == false && fails.isEmpty() && !isNullorEmpty(commonData.getSupplier())
+                && userInfo.isActivateSupplierBySiteCode()) {
             validation = ValidationType.fromString("V");
             resultPair = validationService.validateSupplierSite(commonData.getSiteCode(), businessUnit, validation, commonData.getSupplier());
             if (addThisFailure(resultPair, validation, false)) {
@@ -1389,7 +1411,8 @@ public class GageAndToolService {
             }
         }
         
-        if (warningAccepted.contains("supplierAndPoNum") == false && fails.isEmpty() && !isNullorEmpty(commonData.getSupplier())) {
+        if (warningAccepted.contains("supplierAndPoNum") == false && fails.isEmpty() && !isNullorEmpty(commonData.getSupplier())
+                && ("V".equals(gtType.getPoValidate()) || "L".equals(gtType.getPoValidate()))) {
             // TODO validate without Sup
             validation = ValidationType.fromString(gtType.getPoValidate());
             resultPair = validationService.validatePoNumberSupplierCombination(commonData.getPoNumber(), commonData.getPoLineNumber(), commonData.getSupplier(), businessUnit, validation);
@@ -1483,6 +1506,17 @@ public class GageAndToolService {
         return fails;
     }
 
+    private Map<String, GtMaster> validateAdvisoryCheckIn(GtType gtType, GtMaster gtMaster) {
+        Map<String, GtMaster> advisory = new HashMap();
+        if (("T").equals(gtType.getCalDueOnCkIn()) && gtMaster.getCalDueDate() != null && gtMaster.getCalDueDate().before(dateUtils.getCurrentDBDate())) {
+            advisory.put("calDueDate", gtMaster);
+        }
+        if (("T").equals(gtType.getPmDueBfCkOut()) && gtMaster.getDueDate() != null && gtMaster.getDueDate().before(dateUtils.getCurrentDBDate())) {
+            advisory.put("pmDueDate", gtMaster);
+        }
+        return advisory;
+    }
+
     private GtMaster updateTransactionInCommonData(GtMaster gtMaster, Date currentDbDate) throws SQLException {
         if (currentDbDate == null) {
             currentDbDate = dateUtils.getCurrentDBDate();
@@ -1502,6 +1536,7 @@ public class GageAndToolService {
         SaveGtTransactionInFromSupplierResponseDTO response = new SaveGtTransactionInFromSupplierResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Map<String, Map<String, String>> failsList = new HashMap();
+        Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<GtTransactionInFromSupplierDTO> transactionList = request.getTransactionList();
         GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
@@ -1513,9 +1548,43 @@ public class GageAndToolService {
             }
         }
         if (failsList.isEmpty()) {
-            for (GtTransactionInFromSupplierDTO transaction : transactionList) {
-                GtVendUse gtVendUse = gtVendUseDAO.getVendUseByPk(transaction.getGtVendUsePk());
+            for (int i = 0; i < transactionList.size(); i++) {
+                GtTransactionInFromSupplierDTO transaction = transactionList.get(i);
                 GtMaster gtMaster = gtMasterDAO.getGtMasterByPk(transaction.getGtMasterPk());
+                if ("T".equals(gtMaster.getUseAsTstStation())) {
+                    List<GtMaster> stationList = toolDAO.getTestStationTools(gtMaster.getToolNum(), gtMaster.getBusinessUnit(), gtMaster.getGtype(), gtMaster.getStockRoom());
+                    GtMaster finalGtMaster = gtMaster;
+                    List<GtMaster> stationTools = stationList.stream()
+                            .filter( t -> StringUtils.equals(t.getGtStatusCode(), finalGtMaster.getGtStatusCode()))
+                            .collect(Collectors.toList());
+                    if (stationTools != null && !stationTools.isEmpty()) {
+                        int j = 0;
+                        for (GtMaster tool : stationTools ) {
+                            GtTransactionInFromSupplierDTO dto = new GtTransactionInFromSupplierDTO();
+                            GtVendUse tu = gtVendUseDAO.getVendUse(tool.getToolNum(), businessUnitList, "O");
+                            dto.setBusinessUnit(tool.getBusinessUnit());
+                            dto.setToolNum(tool.getToolNum());
+                            dto.setGtMasterPk(tool.getGtMasterPk());
+                            dto.setGtVendUsePk(tu.getGtVendUsePk());
+                            dto.setCommentInText(transaction.getCommentInText());
+                            dto.setCalDueDate(transaction.getCalDueDate());
+                            dto.setCalibrationCost(transaction.getCalibrationCost());
+                            dto.setCertificateNum(transaction.getCertificateNum());
+                            dto.setInDateCompleted(transaction.getInDateCompleted());
+                            dto.setSupplierAuthDoc(transaction.getSupplierAuthDoc());
+                            dto.setInDate(transaction.getInDate());
+                            dto.setSupplierAuthDate(transaction.getSupplierAuthDate());
+                            dto.setLocation(transaction.getLocation());
+                            j++;
+                            //Hi Paul, We are not sure why we are using i+j to insert record in a list.
+                            //Here if any child has a child then record will be replaced not added
+                            //Actually not sure why we are adding element by this way. That's why not changing anything.
+                            //Please have a look.
+                            transactionList.add(i+j, dto);
+                        }
+                    }
+                }
+                GtVendUse gtVendUse = gtVendUseDAO.getVendUseByPk(transaction.getGtVendUsePk());
                 GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
                         request.getStockRoom(), "A", businessUnitList);
                 // Update GT Master
@@ -1531,7 +1600,7 @@ public class GageAndToolService {
                 gtVendUse.setToolNumStatus("I");
                 gtVendUse.setGtStatusCode(gtMaster.getGtStatusCode());
                 gtVendUse.setInEmployee(request.getEmployee());
-                gtVendUse.setInDate(transaction.getInDate());
+                gtVendUse.setInDate(currentDbDate);
                 gtVendUse.setInStockRoom(gtMaster.getStockRoom());
                 gtVendUse.setInLocation(transaction.getLocation());
                 if(gtLocation != null) {
@@ -1547,9 +1616,14 @@ public class GageAndToolService {
                 }
 
                 gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtVendUse, gtMaster);
+                Map<String, GtMaster> advisory = validateAdvisoryCheckIn(gtType, gtMaster);
+                if(!advisory.isEmpty()){
+                    advisoryList.put(transaction.getToolNum(), advisory);
+                }
             }
         }
         response.setFailsList(failsList);
+        response.setAdvisoryList(advisoryList);
         return response;
     }
     
@@ -1557,6 +1631,7 @@ public class GageAndToolService {
         SaveGtTransactionInFromCustomerResponseDTO response = new SaveGtTransactionInFromCustomerResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Map<String, Map<String, String>> failsList = new HashMap();
+        Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<GtTransactionInFromCustomerDTO> transactionList = request.getTransactionList();
         GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
@@ -1568,9 +1643,43 @@ public class GageAndToolService {
             }
         }
         if (failsList.isEmpty()) {
-            for (GtTransactionInFromCustomerDTO transaction : transactionList) {
-                GtCustTrans gtCustTrans = gtCustTransDAO.getCustTransByPk(transaction.getGtCustTransPk());
+            for (int i = 0; i < transactionList.size(); i++) {
+                GtTransactionInFromCustomerDTO transaction = transactionList.get(i);
+
                 GtMaster gtMaster = gtMasterDAO.getGtMasterByPk(transaction.getGtMasterPk());
+                if ("T".equals(gtMaster.getUseAsTstStation())) {
+                    List<GtMaster> stationList = toolDAO.getTestStationTools(gtMaster.getToolNum(), gtMaster.getBusinessUnit(), gtMaster.getGtype(), gtMaster.getStockRoom());
+                    GtMaster finalGtMaster = gtMaster;
+                    List<GtMaster> stationTools = stationList.stream()
+                            .filter( t -> StringUtils.equals(t.getGtStatusCode(), finalGtMaster.getGtStatusCode()))
+                            .collect(Collectors.toList());
+                    if (stationTools != null && !stationTools.isEmpty()) {
+                        int j = 0;
+                        for (GtMaster tool : stationTools ) {
+                            GtTransactionInFromCustomerDTO dto = new GtTransactionInFromCustomerDTO();
+                            GtCustTrans tu = gtCustTransDAO.getCustTrans(tool.getToolNum(), businessUnitList, "O");
+                            dto.setBusinessUnit(tool.getBusinessUnit());
+                            dto.setToolNum(tool.getToolNum());
+                            dto.setGtMasterPk(tool.getGtMasterPk());
+                            dto.setGtCustTransPk(tu.getGtCustTransPk());
+                            dto.setCommentInText(transaction.getCommentInText());
+                            dto.setCalDueDate(transaction.getCalDueDate());
+                            dto.setCustomerNumber(transaction.getCustomerNumber());
+                            dto.setOwningContract(transaction.getOwningContract());
+                            dto.setContractAuthDoc(transaction.getContractAuthDoc());
+                            dto.setContractAuthDate(transaction.getContractAuthDate());
+                            dto.setReceivingDocument(transaction.getReceivingDocument());
+                            dto.setInDate(transaction.getInDate());
+                            dto.setContractPostDate(transaction.getContractPostDate());
+                            dto.setProgramCode(transaction.getProgramCode());
+                            dto.setLocation(transaction.getLocation());
+                            j++;
+                            transactionList.add(i+j, dto);
+                        }
+                    }
+                }
+
+                GtCustTrans gtCustTrans = gtCustTransDAO.getCustTransByPk(transaction.getGtCustTransPk());
                 GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
                         request.getStockRoom(), "A", businessUnitList);
                 // Update GT Master
@@ -1588,7 +1697,7 @@ public class GageAndToolService {
                 gtCustTrans.setToolNumStatus("I");
                 gtCustTrans.setGtStatusCode(gtMaster.getGtStatusCode());
                 gtCustTrans.setInEmployee(request.getEmployee());
-                gtCustTrans.setInDate(transaction.getInDate());
+                gtCustTrans.setInDate(currentDbDate);
                 gtCustTrans.setInStockRoom(gtMaster.getStockRoom());
                 gtCustTrans.setInLocation(transaction.getLocation());
                 if(gtLocation != null) {
@@ -1609,9 +1718,14 @@ public class GageAndToolService {
                 gtCustTrans.setContractDate(transaction.getContractPostDate());
                 gtCustTrans.setProgramCode(transaction.getProgramCode());
                 gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtCustTrans, gtMaster);
+                Map<String, GtMaster> advisory = validateAdvisoryCheckIn(gtType, gtMaster);
+                if(!advisory.isEmpty()){
+                    advisoryList.put(transaction.getToolNum(), advisory);
+                }
             }
         }
         response.setFailsList(failsList);
+        response.setAdvisoryList(advisoryList);
         return response;
     }
     
@@ -1619,6 +1733,7 @@ public class GageAndToolService {
         GtTransactionInByEmployeeResponseDTO response = new GtTransactionInByEmployeeResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Map<String, Map<String, String> > failsList = new HashMap();
+        Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<GtTransactionInByEmployeeRequestDTO> transactionList = request.getTransactionList();
         GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
@@ -1634,15 +1749,44 @@ public class GageAndToolService {
         }
         
         if(failsList.isEmpty()){
-            for(GtTransactionInByEmployeeRequestDTO transaction : transactionList){
-                GtToolUse gtToolUse = gtToolUseDAO.getGtToolUse(transaction.getGtToolUsePk());
+            for (int i = 0; i < transactionList.size(); i++) {
+                GtTransactionInByEmployeeRequestDTO transaction = transactionList.get(i);
                 GtMaster gtMaster = gtMasterDAO.getGtMasterByPk(transaction.getGtMasterPk());
+                if ("T".equals(gtMaster.getUseAsTstStation())) {
+                    List<GtMaster> stationList = toolDAO.getTestStationTools(gtMaster.getToolNum(), gtMaster.getBusinessUnit(), gtMaster.getGtype(), gtMaster.getStockRoom());
+                    List<GtMaster> stationTools = stationList.stream()
+                            .filter( t -> StringUtils.equals(t.getGtStatusCode(), gtMaster.getGtStatusCode()))
+                            .collect(Collectors.toList());
+                    if (stationTools != null && !stationTools.isEmpty()) {
+                        int j = 0;
+                        for (GtMaster tool : stationTools ) {
+                            GtTransactionInByEmployeeRequestDTO dto = new GtTransactionInByEmployeeRequestDTO();
+                            GtToolUse tu = gtToolUseDAO.getGtToolUse(tool.getToolNum(), request.getGtType(), "O", businessUnitList);
+                            dto.setBusinessUnit(tool.getBusinessUnit());
+                            dto.setToolNum(tool.getToolNum());
+                            dto.setGtMasterPk(tool.getGtMasterPk());
+                            dto.setGtToolUsePk(tu.getGtToolUsePk());
+                            dto.setCommentInText(transaction.getCommentInText());
+                            dto.setInEmployee(transaction.getInEmployee());
+                            dto.setInDate(transaction.getInDate());
+                            dto.setInLocation(transaction.getInLocation());
+                            dto.setInStockRoom(transaction.getInStockRoom());
+                            dto.setLocation(transaction.getLocation());
+                            dto.setWhoModified(transaction.getWhoModified());
+                            dto.setToolCriticalityCode(transaction.getToolCriticalityCode());
+                            dto.setPriority(transaction.getPriority());
+                            j++;
+                            transactionList.add(i+j, dto);
+                        }
+                    }
+                }
+                GtToolUse gtToolUse = gtToolUseDAO.getGtToolUse(transaction.getGtToolUsePk());
                 if(!isNullorEmpty(transaction.getCommentInText())){
                     gtToolUse.setToolUseInMtsn(memoService.saveMemo("GT", gtToolUse.getBusinessUnit(), transaction.getCommentInText(), gtToolUse.getToolUseInMtsn()));
                 }
                 gtToolUse.setToolNumStatus("I");
                 gtToolUse.setInEmployee(transaction.getInEmployee());
-                gtToolUse.setInDate(transaction.getInDate());
+                gtToolUse.setInDate(currentDbDate);
                 gtToolUse.setInLocation(transaction.getLocation());
                 gtToolUse.setInStockRoom(transaction.getInStockRoom());
 
@@ -1674,10 +1818,15 @@ public class GageAndToolService {
                 gtMaster.setPriority(transaction.getPriority());
                 this.clearEscalationInfoOnCheckIn(gtMaster);
                 gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtToolUse, gtMaster);
+                Map<String, GtMaster> advisory = validateAdvisoryCheckIn(gtType, gtMaster);
+                if(!advisory.isEmpty()){
+                    advisoryList.put(transaction.getToolNum(), advisory);
+                }
             }
             
         }
         response.setFailsList(failsList);
+        response.setAdvisoryList(advisoryList);
         return response;
         
     }
@@ -1689,7 +1838,7 @@ public class GageAndToolService {
         gtMaster.setEscCalibDate(null);
         gtMaster.setEscCalibLoginid(null);
         //Clear next PM escalation date and loginid for all checked in tools
-        List<GtPreventMaintenance> resultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getToolNum(), gtMaster.getBusinessUnit(), 0);
+        List<GtPreventMaintenance> resultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), 0);
         for(GtPreventMaintenance gtPmRecord : resultList) {
             gtPmRecord.setEscPmDate(null);
             gtPmRecord.setEscPmLoginid(null);
@@ -1706,22 +1855,41 @@ public class GageAndToolService {
 //        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(request.getEmployee(), request.getBusinessUnit());
 //        request.setEmpSupervisor(acIdsBum.getSupervisor());
         Map<String, String> fails = validateTransactionOutByEmployee(gtTypeMain, request.getWarningAccepted(), businessUnitList, request.getEmployeeScreenInfo(), request.getBusinessUnit(), transactionToolList);
-        
+
         if(fails.isEmpty() || request.isContinueCheckOut()){
+            fillInStati();
             List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
             List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
             List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList = new ArrayList<>();
-            for(String transactionTool : transactionToolList){
+            Set<String> addedByTstStation = new HashSet<>();
+            for(int i = 0; i < transactionToolList.size(); i++){
+                String transactionTool = transactionToolList.get(i);
                 // TODO: Validate Tools
-                boolean isToolValid = request.isContinueCheckOut() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE, currentDbDate);
+                boolean isToolValid = request.isAssetValidationAccepted() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, addedByTstStation, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE, currentDbDate);
                 if(isToolValid){
                     //Insert Tool Usage and Update Gt master
                     GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, request.getBusinessUnit(), null, null);
+                    if ("T".equals(gtMaster.getUseAsTstStation())) {
+                        List<GtMaster> stationList = toolDAO.getTestStationTools(gtMaster.getToolNum(), gtMaster.getBusinessUnit(), gtMaster.getGtype(), gtMaster.getStockRoom());
+                        List<String> stationTools = stationList.stream()
+                                .filter( t -> inStati.contains(t.getGtStatusCode()))
+                                .map( t -> t.getToolNum())
+                                .collect(Collectors.toList());
+                        if (stationTools != null && !stationTools.isEmpty()) {
+                            int j = 0;
+                            for (String tool : stationTools ) {
+                                j++;
+                                transactionToolList.add(i+j, tool);
+                            }
+                            addedByTstStation.addAll(stationTools);
+                        }
+                    }
                     String stockRoom = gtMaster.getStockRoom();
 
                     GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
-                    Date newDueDate =  isNull(request.getEmployeeScreenInfo().getDateOfExpectedReturn()) ? assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType) : request.getEmployeeScreenInfo().getDateOfExpectedReturn();
-                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
+                    Date newDueDate = request.getEmployeeScreenInfo().getDateOfExpectedReturn();
+//                    Date newDueDate =  isNull(request.getEmployeeScreenInfo().getDateOfExpectedReturn()) ? assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType) : request.getEmployeeScreenInfo().getDateOfExpectedReturn();
+                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE, gtType);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnits, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
                     if(!isNullorEmpty(gtMaster.getTransOutDisplayMessage())){
                         CheckOutToolDisplayMessageDTO checkedOutToolInfo = new CheckOutToolDisplayMessageDTO(transactionTool, gtMaster.getTransOutDisplayMessage());
@@ -1742,22 +1910,52 @@ public class GageAndToolService {
         
     }
         
-    private void insertGtToolUsageRecordForCheckOut( SaveGtTransactionOutRequestDTO request, Date currentDbDate, Date newDueDate, String stockRoom, GtMaster gtMaster, Enum trasnactionType) throws Exception{
+    private void insertGtToolUsageRecordForCheckOut( SaveGtTransactionOutRequestDTO request, Date currentDbDate, Date newDueDate, String stockRoom, GtMaster gtMaster, Enum trasnactionType, GtType gtType) throws Exception{
         if(ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE.equals(trasnactionType)){
             this.insertGtToolUsageForCheckOutByEmp(request, currentDbDate, newDueDate, stockRoom, gtMaster);
+            if (gtType.getCalculateToolUsage().equals("T") || gtType.getCalculateToolUsage().equals("B")) {
+                this.insertGtMasterAssetUsage(request, gtMaster, "EMPLOYEE");
+            }
         }
         else if(ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER.equals(trasnactionType)){
            this.insertGtVendUsageForCheckOutBySupp(request, currentDbDate, newDueDate, stockRoom, gtMaster);
+            if (gtType.getCalculateToolUsage().equals("T") || gtType.getCalculateToolUsage().equals("B")) {
+                this.insertGtMasterAssetUsage(request, gtMaster, "SUPPLIER");
+            }
         }  
         else if(ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER.equals(trasnactionType)){
            this.insertGtCustTransForCheckOutByCust(request, currentDbDate, newDueDate, stockRoom, gtMaster);
+            if (gtType.getCalculateToolUsage().equals("T") || gtType.getCalculateToolUsage().equals("B")) {
+                this.insertGtMasterAssetUsage(request, gtMaster, "CUSTOMER");
+            }
         }
         else if(ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER.equals(trasnactionType)){
            this.insertGtTransUseForCheckOutToTransfer(request, currentDbDate, stockRoom, gtMaster);
         }
     }
+
+    private void insertGtMasterAssetUsage(SaveGtTransactionOutRequestDTO request, GtMaster gtMaster, String transactionType) throws Exception, Exception {
+        //Creating new GT_MASTER_USAGE
+        long gtUsageSn = gtToolUseDAO.getNext("GT_MASTER_USAGE", request.getBusinessUnit(), "GT_USAGE_SN").getNextId();
+        GtMasterUsage gtMasterUsage = new GtMasterUsage();
+        gtMasterUsage.setGtUsageSn(gtUsageSn);
+        gtMasterUsage.setModule("GT");
+        gtMasterUsage.setToolNum(gtMaster.getToolNum());
+        gtMasterUsage.setDateUsed(dateUtils.getCurrentDBDate());
+        gtMasterUsage.setLoginid(userInfo.getLoginId());
+        gtMasterUsage.setBusinessUnit(request.getBusinessUnit());
+        if ("EMPLOYEE".equals(transactionType) && request.getEmployeeScreenInfo().getWorkOrder() != null) {
+            gtMasterUsage.setWorkOrder(request.getEmployeeScreenInfo().getWorkOrder());
+        }
+        if ("CUSTOMER".equals(transactionType) && request.getCustomerScreenInfo().getProgramCode() != null) {
+            gtMasterUsage.setProgramCode(request.getCustomerScreenInfo().getProgramCode());
+        }
+        //Saving GT_MASTER_USAGE
+        gtToolUseDAO.saveOrUpdateAssetUsageRecord(gtMasterUsage);
+    }
+
     
-    private void insertGtToolUsageForCheckOutByEmp(SaveGtTransactionOutRequestDTO request, Date currentDbDate, Date newDueDate, String stockRoom, GtMaster gtMaster) throws Exception, Exception{
+    private void insertGtToolUsageForCheckOutByEmp(SaveGtTransactionOutRequestDTO request, Date currentDbDate, Date newDueDate, String stockRoom, GtMaster gtMaster) throws Exception {
         GtToolUse gtToolUse = new GtToolUse(); //new GtToolUse();
         //assumes validation has been done otherwise we wouldn't be this far to insert another "O" record
         gtToolUse.setToolNumStatus("O");
@@ -1956,22 +2154,33 @@ public class GageAndToolService {
             }
             // For PM
 //            List<String> businessUnits = businessUnitService.getBusinessUnitList(gtMaster.getBusinessUnit());
+            Date today = dateUtils.getCurrentDBDate();
             if(gtPreventMaintenance != null && !gtPreventMaintenance.isEmpty()){
                 List<GtPreventMaintenance> usesPmList = gtPreventMaintenance.stream().filter(pmRec -> "Uses".equals(pmRec.getPmType())).collect(Collectors.toList());
                 if(usesPmList !=null && !usesPmList.isEmpty()){
                     // There can be only one "Uses" record hence 0
-                    usesPmList.get(0).getIntervalsQtyToDate().add(BigDecimal.ONE);
-                    usesPmList.get(0).setPmTotalNumUses(usesPmList.get(0).getPmTotalNumUses()  != null ? usesPmList.get(0).getPmTotalNumUses() + 1L : 1L);
-                    usesPmList.get(0).setPmCalUses(usesPmList.get(0).getPmCalUses()  != null ? usesPmList.get(0).getPmCalUses() + 1L : 1L);
-                    if( usesPmList.get(0).getPmCalUses() == usesPmList.get(0).getIntervalsQtyToDate().longValue()){
-                        usesPmList.get(0).setPmDueDate(currentDbDate);
+                    GtPreventMaintenance gtPreventMaintenanceUse = usesPmList.get(0);
+                    if(gtPreventMaintenanceUse.getIntervalsQtyToDate() == null) {
+                        gtPreventMaintenanceUse.setIntervalsQtyToDate(BigDecimal.ONE);
+                    } else {
+                        gtPreventMaintenanceUse.getIntervalsQtyToDate().add(BigDecimal.ONE);
                     }
-                    gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(usesPmList.get(0), false);
+
+                    gtPreventMaintenanceUse.setPmTotalNumUses(gtPreventMaintenanceUse.getPmTotalNumUses()  != null ? gtPreventMaintenanceUse.getPmTotalNumUses() + 1L : 1L);
+                    gtPreventMaintenanceUse.setPmCalUses(gtPreventMaintenanceUse.getPmCalUses()  != null ? gtPreventMaintenanceUse.getPmCalUses() + 1L : 1L);
+                    if (!isNull(gtPreventMaintenanceUse.getPmFrequency()) && !isNull(gtPreventMaintenanceUse.getPmCalUses()) && gtPreventMaintenanceUse.getPmFrequency().equals(gtPreventMaintenanceUse.getPmCalUses())) {
+                        gtPreventMaintenanceUse.setPmDueDate(today);
+                    }
+                    gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(gtPreventMaintenanceUse, false);
                 }
             }
         }
-        
-        gtMaster.setEscCalibDate(assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
+
+        if (isNull(newDueDate)) {
+            gtMaster.setEscCalibDate(assetManagementService.getEscCalibDate(gtMaster.getBusinessUnit(), gtMaster, gtType));
+        } else {
+            gtMaster.setEscCalibDate(null);
+        }
         gtMaster.setEscCalibLoginid(null);
         
         if(trasnactionType != ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER) {
@@ -2044,20 +2253,37 @@ public class GageAndToolService {
         Map<String, String> fails = validateTransactionOutToSupplier(gtTypeMain, request.getWarningAccepted(), request.getSupplierScreenInfo(), request.getBusinessUnit(), businessUnitList, transactionToolList);
 
         if(fails.isEmpty()){
+            fillInStati();
             List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
             List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
             List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList = new ArrayList<>();
-            for(String transactionTool : transactionToolList){       
+            Set<String> addedByTstStation = new HashSet<>();
+            for(int i = 0; i < transactionToolList.size(); i++){
+                String transactionTool = transactionToolList.get(i);
                 // TODO: Validate Tools
-                boolean isToolValid = request.isContinueCheckOut() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER, currentDbDate);
+                boolean isToolValid = request.isAssetValidationAccepted() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, addedByTstStation, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER, currentDbDate);
                 if(isToolValid){
                     //Insert Tool Usage and Update Gt master
                     GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, request.getBusinessUnit(), null, null);
+                    if ("T".equals(gtMaster.getUseAsTstStation())) {
+                        List<GtMaster> stationList = toolDAO.getTestStationTools(gtMaster.getToolNum(), gtMaster.getBusinessUnit(), gtMaster.getGtype(), gtMaster.getStockRoom());
+                        List<String> stationTools = stationList.stream()
+                                .filter( t -> inStati.contains(t.getGtStatusCode()))
+                                .map( t -> t.getToolNum()).collect(Collectors.toList());
+                        if (stationTools != null && !stationTools.isEmpty()) {
+                            int j = 0;
+                            for (String tool : stationTools ) {
+                                j++;
+                                transactionToolList.add(i+j, tool);
+                            }
+                            addedByTstStation.addAll(stationTools);
+                        }
+                    }
                     String stockRoom = gtMaster.getStockRoom();
                     
                     GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
                     Date newDueDate =  isNull(request.getSupplierScreenInfo().getDateOfExpectedReturn()) ? assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType) : request.getSupplierScreenInfo().getDateOfExpectedReturn();
-                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER);
+                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER, gtType);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnits, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER);
                     if(!isNullorEmpty(gtMaster.getTransOutDisplayMessage())){
                         CheckOutToolDisplayMessageDTO checkedOutToolInfo = new CheckOutToolDisplayMessageDTO(transactionTool, gtMaster.getTransOutDisplayMessage());
@@ -2082,20 +2308,37 @@ public class GageAndToolService {
         Map<String, String> fails = validateTransactionOutToCustomer(gtTypeMain, request.getWarningAccepted(), request.getCustomerScreenInfo(), request.getBusinessUnit(), businessUnitList);
 
         if(fails.isEmpty()){
+            fillInStati();
             List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
             List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
             List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList = new ArrayList<>();
-            for(String transactionTool : transactionToolList){       
+            Set<String> addedByTstStation = new HashSet<>();
+            for(int i = 0; i < transactionToolList.size(); i++){
+                String transactionTool = transactionToolList.get(i);
                 // TODO: Validate Tools
-                boolean isToolValid = request.isContinueCheckOut() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER, currentDbDate);
+                boolean isToolValid = request.isAssetValidationAccepted() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, addedByTstStation, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER, currentDbDate);
                 if(isToolValid){
                     //Insert Tool Usage and Update Gt master
                     GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, request.getBusinessUnit(), null, null);
+                    if ("T".equals(gtMaster.getUseAsTstStation())) {
+                        List<GtMaster> stationList = toolDAO.getTestStationTools(gtMaster.getToolNum(), gtMaster.getBusinessUnit(), gtMaster.getGtype(), gtMaster.getStockRoom());
+                        List<String> stationTools = stationList.stream()
+                                .filter( t -> inStati.contains(t.getGtStatusCode()))
+                                .map( t -> t.getToolNum()).collect(Collectors.toList());
+                        if (stationTools != null && !stationTools.isEmpty()) {
+                            int j = 0;
+                            for (String tool : stationTools ) {
+                                j++;
+                                transactionToolList.add(i+j, tool);
+                            }
+                            addedByTstStation.addAll(stationTools);
+                        }
+                    }
                     String stockRoom = gtMaster.getStockRoom();
 
                     GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
                     Date newDueDate =  assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
-                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER);
+                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER, gtType);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnitList, ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER);
                     if(!isNullorEmpty(gtMaster.getTransOutDisplayMessage())){
                         CheckOutToolDisplayMessageDTO checkedOutToolInfo = new CheckOutToolDisplayMessageDTO(transactionTool, gtMaster.getTransOutDisplayMessage());
@@ -2127,19 +2370,36 @@ public class GageAndToolService {
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         Map<String, String> fails = validateTransactionOutToTransfer(request.getWarningAccepted(), request.getBusinessUnit(), businessUnitList, transactionToolList);
         if (fails.isEmpty() && !transactionToolList.isEmpty()) {
+            fillInStati();
             List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
             List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList = new ArrayList<>();
             List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-            for (String transactionTool : transactionToolList) {
+            Set<String> addedByTstStation = new HashSet<>();
+            for (int i = 0; i < transactionToolList.size(); i++) {
+                String transactionTool = transactionToolList.get(i);
                 // Validate Tools
-                boolean isToolValid = request.isContinueCheckOut() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER, currentDbDate);
+                boolean isToolValid = request.isAssetValidationAccepted() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, addedByTstStation, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER, currentDbDate);
                 if (isToolValid) {
                     //Insert Tool Usage and Update Gt master
                     GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, request.getBusinessUnit(), null, null);
+                    if ("T".equals(gtMaster.getUseAsTstStation())) {
+                        List<GtMaster> stationList = toolDAO.getTestStationTools(gtMaster.getToolNum(), gtMaster.getBusinessUnit(), gtMaster.getGtype(), gtMaster.getStockRoom());
+                        List<String> stationTools = stationList.stream()
+                                .filter( t -> inStati.contains(t.getGtStatusCode()))
+                                .map( t -> t.getToolNum()).collect(Collectors.toList());
+                        if (stationTools != null && !stationTools.isEmpty()) {
+                            int j = 0;
+                            for (String tool : stationTools ) {
+                                j++;
+                                transactionToolList.add(i+j, tool);
+                            }
+                            addedByTstStation.addAll(stationTools);
+                        }
+                    }
                     String stockRoom = gtMaster.getStockRoom();
                     GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
                     Date newDueDate = assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
-                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER);
+                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER, gtType);
                     this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnits, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER);
                     if (!isNullorEmpty(gtMaster.getTransOutDisplayMessage())) {
                         CheckOutToolDisplayMessageDTO checkedOutToolInfo = new CheckOutToolDisplayMessageDTO(transactionTool, gtMaster.getTransOutDisplayMessage());
@@ -2187,7 +2447,9 @@ public class GageAndToolService {
         SaveGtTransactionInTransferInResponseDTO response = new SaveGtTransactionInTransferInResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Map<String, Map<String, String> > failsList = new HashMap();
+        Map<String, Map<String, GtMaster> > advisoryList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentDBDate();
+        GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         List<GtTransactionInTransferInDTO> transactionList = request.getTransactionList();
 //        GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         for(GtTransactionInTransferInDTO transaction : transactionList){
@@ -2200,15 +2462,39 @@ public class GageAndToolService {
 //                failsList.put(transaction.getToolNum(), fails);
 //            }
         }
-        
+
         if(failsList.isEmpty()){
-            for(GtTransactionInTransferInDTO transaction : transactionList){
-                GtTransUse gtTransUse = gtTransUseDAO.getGtTransUseByPk(transaction.getGtTransUsePk());
+            for (int i = 0; i < transactionList.size(); i++) {
+                GtTransactionInTransferInDTO transaction = transactionList.get(i);
                 GtMaster gtMaster = gtMasterDAO.getGtMasterByPk(transaction.getGtMasterPk());
+                if ("T".equals(gtMaster.getUseAsTstStation())) {
+                    List<GtMaster> stationList = toolDAO.getTestStationTools(gtMaster.getToolNum(), gtMaster.getBusinessUnit(), gtMaster.getGtype(), gtMaster.getStockRoom());
+                    GtMaster finalGtMaster = gtMaster;
+                    List<GtMaster> stationTools = stationList.stream()
+                            .filter( t -> StringUtils.equals(t.getGtStatusCode(), finalGtMaster.getGtStatusCode()))
+                            .collect(Collectors.toList());
+                    if (stationTools != null && !stationTools.isEmpty()) {
+                        int j = 0;
+                        for (GtMaster tool : stationTools ) {
+                            GtTransactionInTransferInDTO dto = new GtTransactionInTransferInDTO();
+                            GtTransUse tu = gtTransUseDAO.getTransUse(tool.getToolNum(), businessUnitList, "O");
+                            dto.setToolNum(tool.getToolNum());
+                            dto.setGtMasterPk(tool.getGtMasterPk());
+                            dto.setGtTransUsePk(tu.getGtTransUsePk());
+                            dto.setCommentInText(transaction.getCommentInText());
+                            dto.setCalDueDate(transaction.getCalDueDate());
+                            dto.setInDate(transaction.getInDate());
+                            dto.setLocation(transaction.getLocation());
+                            j++;
+                            transactionList.add(i+j, dto);
+                        }
+                    }
+                }
+                GtTransUse gtTransUse = gtTransUseDAO.getGtTransUseByPk(transaction.getGtTransUsePk());
                 GtLocation gtLocation = gtLocationdao.getStockRoomLocation(transaction.getLocation(), request.getGtType(),
                         request.getStockRoom(), "A", businessUnitList);
 //              TODO:  String outGtType = gtMaster.getGtype(); // for other table's updating
-                
+
                 //Update GT Master
                 gtMaster = updateTransactionInCommonData(gtMaster, currentDbDate);
                 gtMaster.setGtStatusCode("TI");
@@ -2218,10 +2504,10 @@ public class GageAndToolService {
                 gtMaster.setToolFamily(request.getGtType());
                 gtMaster.setStockRoom(request.getStockRoom());
                 this.clearEscalationInfoOnCheckIn(gtMaster);
-                //Update Gt Trans Use  
+                //Update Gt Trans Use
                 gtTransUse.setToolNumStatus("I");
                 gtTransUse.setInEmployee(request.getEmployee());
-                gtTransUse.setInDate(transaction.getInDate());
+                gtTransUse.setInDate(currentDbDate);
                 if(!isNullorEmpty(transaction.getCommentInText())){
                     gtTransUse.setTransUseInMtsn(memoService.saveMemo("GT", gtTransUse.getBusinessUnit(), transaction.getCommentInText(), gtTransUse.getTransUseInMtsn()));
                 }
@@ -2232,11 +2518,16 @@ public class GageAndToolService {
                     gtTransUse.setInAlternateGtLocContact(gtLocation.getAlternateGtLocationContact());
                 }
                 gtTransUse.setGtStatusCode("TI");
-                
+
                 gtMasterDAO.saveOrUpdateTransactionInAndGtMaster(gtTransUse, gtMaster);
+                Map<String, GtMaster> advisory = validateAdvisoryCheckIn(gtType, gtMaster);
+                if(!advisory.isEmpty()){
+                    advisoryList.put(transaction.getToolNum(), advisory);
+                }
             }
         }
         response.setFailsList(failsList);
+        response.setAdvisoryList(advisoryList);
         return response;
     }
     
@@ -2245,6 +2536,11 @@ public class GageAndToolService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), businessUnitList);
         if(gWorkOrder != null) {
+            GWorkOrderOperationSteps gWorkOrderOperationSteps = workOrderDAO.getGWorkOrderOperationStep(request.getWorkOrder(), request.getOperationCode(), Long.toString(request.getStepOrder()), Long.toString(request.getStepOrderSub()), request.getBusinessUnit(), "");
+            if(gWorkOrderOperationSteps == null) {
+                response.setMessage("INVALID_ROUTING_MESSAGE");
+                return response;
+            }
             GtMaster oldGtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
             if(oldGtMaster != null) {
                 if(gtToolUseDAO.checkGtStatusUsageMode(request.getToolNum(), request.getBusinessUnit(), businessUnitList)) {
@@ -2718,9 +3014,15 @@ public class GageAndToolService {
             
             if(request.isIsCompleting()){
                 if(!request.isToolValidWarningAccepted()){
-                    String toolValidationResp = toolAndCritStatusValidateForCriteria(request.getGtsn(), request.getBusinessUnit(), gtType);
+                    List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+                    List<gtToolCriteriaDTO> critList = commonCodeMaintService.transformToolCriteriaResults(businessUnits, request.getGtsn(), false);
+                    String toolValidationResp = toolAndCritStatusValidateForCriteria(request.getGtsn(), request.getBusinessUnit(), gtType, critList);
+                    response = new GtProcCalibResultsResponseDTO();
+                    criteriaResultDescValidate(gtType, critList, response);
+                    if(isNullorEmpty(toolValidationResp) && response.isCritResultDescValidFailed()) {
+                        toolValidationResp = "CRIT_RESULT_VALID_FAILED";
+                    }
                     if (!("".equals(toolValidationResp))) {
-                        response =  new GtProcCalibResultsResponseDTO();
                         response.setMessage(toolValidationResp);
                         response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                         return response;
@@ -2864,7 +3166,8 @@ public class GageAndToolService {
             
             gtCalRecordDAO.updateGtCalRecord(gtCalRecordFromReq);
             
-            if(request.isIsCompleting()){
+            if (request.isIsCompleting()) {
+                this.updatePreventiveMaintenanceRecords(request.getGtsn(), request.getBusinessUnit(), gtType);
                 this.updateToolsAndInsertIntoGtMasterUsage(request.getGtsn(), request.getBusinessUnit(), request.getRecordType(), gtType.getCalculateToolUsage(), today);
             }
             
@@ -2887,6 +3190,30 @@ public class GageAndToolService {
         }
         
         return response;  
+    }
+
+    private void updatePreventiveMaintenanceRecords(long gtsn, String businessUnit, GtType gtType) {
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<GtResultToolUsage> toolUsageList = gtResultToolUsageDAO.getGtResultToolUsageList(gtsn, buList);
+        List<String> toolList = new ArrayList<>();
+        toolUsageList.forEach(toolUsage -> {
+            toolList.add(toolUsage.getToolNum());
+        });
+
+        Date today = dateUtils.getCurrentDBDate();
+        if(!toolList.isEmpty()) {
+            List<GtPreventMaintenance> pmList = gtPreventMaintenanceDAO.getGtPreventMaintenanceByToolList(businessUnit, toolList);
+            for (GtPreventMaintenance record : pmList) {
+                if ("Uses".equals(record.getPmType()) && ("I".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage()))) {
+                    record.setPmCalUses(record.getPmCalUses() != null ? record.getPmCalUses() + 1 : 1);
+                    record.setPmTotalNumUses(record.getPmTotalNumUses() != null ? record.getPmTotalNumUses() + 1 : 1);
+                    if (!isNull(record.getPmFrequency()) && !isNull(record.getPmCalUses()) && (record.getPmFrequency().equals(record.getPmCalUses()))) {
+                        record.setPmDueDate(today);
+                    }
+                }
+                gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(record, false);
+            }
+        }
     }
     
     private void fillDataGtCalRecFromReq(GtCalRecord gtCalRecordFromReq, GtUpdateCaliResultsRequestObj request){
@@ -2965,10 +3292,27 @@ public class GageAndToolService {
         return errorString;
     }
     
-    private String toolAndCritStatusValidateForCriteria(long gtsn, String businessUnit, GtType gtType) throws SQLException, Exception{
+    private void criteriaResultDescValidate(GtType gtType, List<gtToolCriteriaDTO> critListParam, GtProcCalibResultsResponseDTO response) throws Exception{
+        List<String>  failedCritCodes = new ArrayList<>();
+        if("PM".contains(gtType.getReqResultText()) ){
+            for(gtToolCriteriaDTO critRec: critListParam){
+                if(isNullorEmpty(critRec.getResultText())){
+                    failedCritCodes.add(critRec.getCritCode());
+                }
+            }
+            if(!failedCritCodes.isEmpty()){
+                response.setCritResultDescValidFailed(true);
+                response.setCritResultDescFailedCriteriaList(failedCritCodes);
+            }
+        }
+    }
+    private String toolAndCritStatusValidateForCriteria(long gtsn, String businessUnit, GtType gtType, List<gtToolCriteriaDTO> critListParam) throws SQLException, Exception{
         String errorMsg = "";
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-        List<gtToolCriteriaDTO> critList = commonCodeMaintService.transformToolCriteriaResults(businessUnits, gtsn, false);
+        List<gtToolCriteriaDTO> critList = critListParam;
+        if(critListParam == null) {
+            critList = commonCodeMaintService.transformToolCriteriaResults(businessUnits, gtsn, false);
+        }
         List<String>  failedCritCodes = new ArrayList<>();
         if("T".equals(gtType.getStatusRequired())){
             for(gtToolCriteriaDTO critRec: critList){
@@ -3057,8 +3401,8 @@ public class GageAndToolService {
                             gtPreventMaintenance.setIntervalsQtyToDate(gtPreventMaintenance.getIntervalsQtyToDate() != null? gtPreventMaintenance.getIntervalsQtyToDate().add(BigDecimal.ONE) : BigDecimal.ONE);
                             gtPreventMaintenance.setPmTotalNumUses(gtPreventMaintenance.getPmTotalNumUses() != null? gtPreventMaintenance.getPmTotalNumUses() + 1 : 1);
                             gtPreventMaintenance.setPmCalUses(gtPreventMaintenance.getPmCalUses() != null? gtPreventMaintenance.getPmCalUses() + 1 : 1);
-                            Long currentIntvl = ((Number)gtPreventMaintenance.getIntervalsQtyToDate()).longValue();
-                            if(Objects.equals(currentIntvl, gtPreventMaintenance.getPmCalUses())){
+//                            Long currentIntvl = ((Number)gtPreventMaintenance.getIntervalsQtyToDate()).longValue();
+                            if(Objects.equals(gtPreventMaintenance.getPmFrequency(), gtPreventMaintenance.getPmCalUses())){
                                 gtPreventMaintenance.setPmDueDate(today);
                             }
                         }
@@ -3075,6 +3419,9 @@ public class GageAndToolService {
             gtMasterUsage.setGtUsageSn(0);
             gtMasterUsage.setModule("GT");
             gtMasterUsage.setModuleSn(gtsn);
+            if ("I".equals(calculateToolUsage) || "B".equals(calculateToolUsage)) {
+                gtMasterUsage.setDateUsed(today);
+            }
             gtMasterDAO.saveOrUpdateGtMasterUsage(gtMasterUsage);
         }
         
@@ -3320,8 +3667,10 @@ public class GageAndToolService {
                     saveResponseDTO = createGtToolCriteria(gtCalRecord, newCritList);
                 }
                 GtCalResult newResult = gtProcessDAO.getGtCalResult(saveResponseDTO.get(0).getBusinessUnit(), saveResponseDTO.get(0).getGtsn(), saveResponseDTO.get(0).getCritCode(), saveResponseDTO.get(0).getCritType());
-                copyProperties( newResult, updateCalRecord );
-                
+                if(newResult != null) {
+                    copyProperties( newResult, updateCalRecord );
+                }
+
             } else if (crit.isIsNewMeasurement()) {
                 gtToolCriteriaDTO gtCriteriaDTO = new gtToolCriteriaDTO();
                 copyProperties( crit, gtCriteriaDTO );
@@ -3462,7 +3811,7 @@ public class GageAndToolService {
         if(initObject.isSemiAnnual()){
             intervalType.add("Semi-Annual");
         }
-        if(initObject.isUses()){
+        if(initObject.isUses() && !isNull(initObject.getPrevMaintenanceList())){
             //add selected Prev Maintenance not all intervals 
             prevMaintenanceList.addAll(initObject.getPrevMaintenanceList());
             //intervalType.add("Uses");
@@ -3669,7 +4018,7 @@ public class GageAndToolService {
             calResult.setIsTextRevised( "F" );
             calResult.setCritCode(crit.getCritCode());
             calResult.setInsertedCriteriaSn(crit.getInstMtsn() != null ? crit.getInstMtsn() : 0L);
-            calResult.setResultAttachmentGrp(0L);
+            calResult.setResultAttachmentGrp(gtCalRecord.getAttachmentGrp());
             calResult.setInstAttachmentGrp(crit.getAttachmentGrp());
             calResult.setCritGroupOrder(0L);
             calResult.setCritDesc(!isNullorEmpty(crit.getCritDesc()) ? crit.getCritDesc() : null);
@@ -4468,8 +4817,10 @@ public class GageAndToolService {
         
         if ( dto.isDeleteCriteria() ) {
             GtCalResult gtCalResult = gtProcessDAO.getGtCalResult( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode(), dto.getCritType() );
-            gtProcessDAO.deleteObject(gtCalResult);
-            
+            if(gtCalResult != null) {
+                gtProcessDAO.deleteObject(gtCalResult);
+            }
+
             List<GtNumResult> gtNumResultList = gtProcessDAO.getGtNumResultList( dto.getBusinessUnit(), dto.getGtsn(), dto.getCritCode(), dto.getCritType() );
             for ( GtNumResult gtr : gtNumResultList ) {
                 gtProcessDAO.deleteObject(gtr);

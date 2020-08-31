@@ -1,12 +1,14 @@
-// LINT_TAG 9BBF4C0FF892810E9C993EA8C21CB965EF9704BBC90A1164894D6608115F29A8
+// LINT_TAG 4C3B3B32F1FBBF96A82C106A1F45EDFFBAFCADA0EB66D81665D940C9267BA793
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.Map;
 
 public class SaveGtTransactionInFromCustomerResponseDTO extends BaseDTO {
 
     Map<String, Map<String, String>> failsList;
+    Map<String, Map<String, GtMaster> > advisoryList;
 
     public SaveGtTransactionInFromCustomerResponseDTO() {
     }
@@ -17,5 +19,13 @@ public class SaveGtTransactionInFromCustomerResponseDTO extends BaseDTO {
 
     public void setFailsList(Map<String, Map<String, String>> failsList) {
         this.failsList = failsList;
+    }
+
+    public Map<String, Map<String, GtMaster>> getAdvisoryList() {
+        return advisoryList;
+    }
+
+    public void setAdvisoryList(Map<String, Map<String, GtMaster>> advisoryList) {
+        this.advisoryList = advisoryList;
     }
 }

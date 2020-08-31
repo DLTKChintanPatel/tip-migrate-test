@@ -1,4 +1,4 @@
-// LINT_TAG 8D29D2B41440D6E153885CC45C8CAACE9A52BF05F8CCDBDEDCAD4E155A912384
+// LINT_TAG C98C2B6F9EDD9E3CC437B5EC2614519CFDF98075FBC5E5C5E83E134C3722EBFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,7 +40,7 @@ public class GClassCodeDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GClassCode.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
-//        ca.add(Restrictions.eq("RStatus","A"));
+        ca.add(Restrictions.eq("RStatus","A"));
         List<GClassCode> response = ca.list(); 
         return response;
      }

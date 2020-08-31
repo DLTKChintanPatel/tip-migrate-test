@@ -1,4 +1,4 @@
-// LINT_TAG F937AB55E0DB47688759DB0CEED39A8B20A7BE77590FB6443F86342ECF977F0E
+// LINT_TAG 52359A3BB640196BC3C73EF6C73679A3D2CEDE6E934902DA45C3B295BFCD5E58
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -779,5 +779,11 @@ public class GInspSkillLevelDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "classScheduleSn", classScheduleSn));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         return querySingle(GSkillsToEmpTest.class, conditions);
+    }
+    public List<GSkillsToEmp> getSkillLevelRelationListByLoginId(String loginId, String businessUnit) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginId));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        return queryList(GSkillsToEmp.class, conditions);
     }
 }

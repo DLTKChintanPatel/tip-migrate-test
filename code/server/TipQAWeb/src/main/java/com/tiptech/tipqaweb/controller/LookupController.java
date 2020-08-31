@@ -1,4 +1,4 @@
-// LINT_TAG 272039BB58212E04CBB8A22C2F848674C3BFA806892B59A39F67A2142BBDFE9D
+// LINT_TAG F884BDB044F17F3E941DF13C206B536D135AF83B46F2EA6EE28C7809480475E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -472,6 +472,25 @@ public class LookupController {
         try {
             if (req != null && req.validate()) {
                 response = lookupService.getLoginIdList(req);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new FindFormLoginIdResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/find/getLoginIdForValidation", method = RequestMethod.PUT)
+    public FindFormLoginIdResponseDTO getLoginIdForValidation(@RequestBody FindFormLoginIdRequestDTO req) {
+        FindFormLoginIdResponseDTO response = null;
+        try {
+         if (req != null && req.validate()) {
+                response = lookupService.getLoginIdList(req);
+            }
+            if(response.getLoginIdList() == null || response.getLoginIdList().size() ==0) {
+                response.setMessage("INVALID_OWNER");
             }
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);

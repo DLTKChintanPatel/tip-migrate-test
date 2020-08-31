@@ -1,4 +1,4 @@
-// LINT_TAG 13DE1CA8C8B641B512C477FE1F7E55AA08FD4D004DD9DDF36DA49E7C3A08838
+// LINT_TAG 116D1428B62079933B2FDF0051409C92EE2E2F23A5554FC27F31B4A4158DC3FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1066,7 +1066,7 @@ public class GageAndToolController {
             headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
             response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");

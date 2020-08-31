@@ -1,4 +1,4 @@
-// LINT_TAG 455616591F893586632343DA62344F246DA7C489F2B1A83F892A748685903964
+// LINT_TAG B40649530D1B98309F1081E55FA112A567E7DC627825280D820B73DF46595C36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.domain.GtTypeExt;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
@@ -420,7 +421,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         clearEscFieldsForNC(nonconformRecord);
                                     } else {
                                         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), nonconformRecord.getBusinessUnit());
-                                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                             clearEscFieldsForNC(nonconformRecord);
                                         } else {
                                             nonconformRecord.setNextEscDate(dateEscalationDue);
@@ -463,7 +464,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.getLastSuccessfulSentId() != null) {
                                         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), nonconformRecord.getBusinessUnit());
-                                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                             clearEscFieldsForNC(nonconformRecord);
                                         } else {
                                             nonconformRecord.setNextEscDate(dateEscalationDue);
@@ -831,7 +832,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     } else {
                         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(),
                                 recordEsc.getBusinessUnit());
-                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                          if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                             clearEscFieldsForAM(recordEsc);
                         } else {
                             recordEsc.setNextEscDate(nextDateInRange.calculateNextDate(currentDate, amType.getEscOverdue().intValue(), recordEsc.getBusinessUnit()));
@@ -882,7 +883,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             if (amRecordList != null && amRecordList.size() > 0) {
                 for (AmRecord record : amRecordList) {
 
-                    AmType amType = auditDAO.getAmType(record.getAuditType(), record.getAuditTypeRev(), record.getBusinessUnit());
+                    AmType amType = auditDAO.getAmType(record.getAuditType(), record.getAuditTypeRev() != null ? record.getAuditTypeRev() : 0, record.getBusinessUnit());
                     AmTypeExt amTypeExt = auditDAO.getAmTypeExt(amType.getAmTypePk());
                     if (amTypeExt == null) {
                         amTypeExt = new AmTypeExt();
@@ -977,6 +978,9 @@ public class InterfaceCronsService extends InterfaceERPService {
         if (gtType == null) {
             gtType = new GtType();
         }
+        if (gtType.getGtTypeExt() == null) {
+            gtType.setGtTypeExt(new GtTypeExt());
+        }
         EmailResponseDTO emailResponse = null;
         Date dateEscalationDue = null;
         Integer escOverdue = getEscOverdueByGtStatus(gtType, notificationType);
@@ -1012,7 +1016,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             clearEscFieldsForGT(record, notificationType,pmRecord);
                         } else {
                             AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), record.getBusinessUnit());
-                            if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                            if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                 clearEscFieldsForGT(record, notificationType,pmRecord);
                             } else {
                                 if (EnumTypes.GT_NOTIFICATION_TYPE.CALIBRATION.equals(notificationType)) {
@@ -1036,7 +1040,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             record.setToolNumRev(record.getToolNumRev()+1);
                             gtMasterDAO.saveOrUpdateGtMaster(record, false);
                         } else {
-                            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(pmRecord, true);
+                            gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(pmRecord, false);
                         }
                         
                         agentLog.addAgentLogDetails(agentInfo, logId,
@@ -1064,7 +1068,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 try {
                     agentLog.addAgentLogDetails(agentInfo, logId,
                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                            "Started to send email for NonconformRecord  : " + record.getToolNum()+ ".",
+                            "Started to send email for GT  : " + record.getToolNum()+ ".",
                             logs);
                     if( "T".equalsIgnoreCase(gtType.getCcPrimaryLocationContact()) || "T".equalsIgnoreCase(gtType.getCcSecondaryLocationContact()) || "T".equalsIgnoreCase(gtType.getCcAlternateLocationContact())) {
                         GtLocation aRecord = gtLocationDao.getStockRoomLocation(record.getLocation(), record.getGtype(), record.getStockRoom(), "A", buList);
@@ -1084,7 +1088,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                     if (emailResponse != null && emailResponse.isSentSuccess()) {
                         if (emailResponse.getLastSuccessfulSentId() != null) {
                             AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), record.getBusinessUnit());
-                            if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                            if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                 clearEscFieldsForGT(record, notificationType, pmRecord);
                             } else {
                                 if (EnumTypes.GT_NOTIFICATION_TYPE.CALIBRATION.equals(notificationType)) {
@@ -1146,7 +1150,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         if (ncTaskPlanList != null && ncTaskPlanList.size() > 0) {
             for (NcTaskPlan record : ncTaskPlanList) {
                 Nonconform nonconformRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
-                if ("VD".equals(nonconformRecord.getNcStatus())) {
+                if ("VD".equals(nonconformRecord.getNcStatus()) || "CLS".equals(nonconformRecord.getNcStatus())) {
                     continue;
                 }
                 NcTaskCode ncTaskCode = nonconformanceGeneralDAO.getNcTaskCodeData(record.getTaskCode(), record.getBusinessUnit());
@@ -1160,7 +1164,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                 if ( taskEscOverdue != null && taskEscOverdue != 0 ) {
                     dateEscalationDue = dateUtils.addDay(currentDate, taskEscOverdue.intValue());
                 }
-                if (record.getNextEscDate() != null && record.getNextEscDate().compareTo(currentDate) < 1 &&
+                if (ncTaskCode != null && record.getNextEscDate() != null && record.getNextEscDate().compareTo(currentDate) < 1 &&
                     ((ncTaskCode.getTaskPlanType().equals("B") && record.getTaskComplete().equals("F") && record.getInspectComplete().equals("F"))
                     || (ncTaskCode.getTaskPlanType().equals("T") && record.getTaskComplete().equals("F")) 
                     || (ncTaskCode.getTaskPlanType().equals("I") && record.getInspectComplete().equals("F")))) {
@@ -1179,7 +1183,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     clearEscFieldsforNCTaskPlan(record);
                                 } else {
                                     AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), nonconformRecord.getBusinessUnit());
-                                    if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                    if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                         clearEscFieldsforNCTaskPlan(record);
                                     } else {
                                         record.setNextEscDate(dateEscalationDue);
@@ -1221,7 +1225,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             if (emailResponse != null && emailResponse.isSentSuccess()) {
                                 if (emailResponse.getLastSuccessfulSentId() != null) {
                                     AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), nonconformRecord.getBusinessUnit());
-                                    if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                    if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                         clearEscFieldsforNCTaskPlan(record);
                                     } else {
                                         record.setNextEscDate(dateEscalationDue);
@@ -1315,7 +1319,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                         "Started to send email for CaRecord : " + record.getCasn() + ".", logs);
                                 emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord,
-                                        templateDescription, null, true, true, "", false, "", "");
+                                        templateDescription, null, true, true, "", "", false, "", "");
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
                                         clearEscFieldsForCA(
@@ -1325,7 +1329,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(
                                                 emailResponse.getLastSuccessfulSentId().getLoginid(),
                                                 correctRecord.getBusinessUnit());
-                                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                             clearEscFieldsForCA(correctRecord);
                                         } else {
                                             correctRecord.setNextEscDate(dateEscalationDue);
@@ -1362,14 +1366,14 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                         "Started to send email for CaRecord :" + record.getCasn() + ".", logs);
                                 emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord,
-                                        templateDescription, null, true, false, "", false, "", "");
+                                        templateDescription, null, true, false, "", "", false, "", "");
 
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.getLastSuccessfulSentId() != null) {
                                         AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(
                                                 emailResponse.getLastSuccessfulSentId().getLoginid(),
                                                 correctRecord.getBusinessUnit());
-                                        if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                        if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                             clearEscFieldsForCA(correctRecord);
                                         } else {
                                             correctRecord.setNextEscDate(dateEscalationDue);
@@ -1424,7 +1428,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         if (caTaskPlanList != null && caTaskPlanList.size() > 0) {
             for (CaTaskPlan record : caTaskPlanList) {
                 Correct caRecord = correctiveActionDAO.getCaRecords(record.getBusinessUnit(), record.getCasn());
-                if ("VD".equals(caRecord.getCaStatus())) {
+                if ("VD".equals(caRecord.getCaStatus()) || "CLS".equals(caRecord.getCaStatus())) {
                     continue;
                 }
                 CaTypeHistDTO caTypeHist = caTypeDAO.getCaTypeHistDTO(caRecord.getCaType(),
@@ -1451,14 +1455,14 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     "Started to send email for CA Task Planning  : " + record.getCasn() + ".",
                                     logs);
                             emailResponse = notificationTemplateService.writeEmailRecordForCa(caRecord,
-                                    templateDescription, null, true, true, record.getAssignTo(), true, record.getCorrectCode(), record.getCorrectLongDesc());
+                                    templateDescription, null, true, true, record.getAssignTo(), record.getLastEscLoginid(), true, record.getCorrectCode(), record.getCorrectLongDesc());
 
                             if (emailResponse != null && emailResponse.isSentSuccess()) {
                                 if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
                                     clearEscFieldsforCATaskPlan(record);
                                 } else {
                                     AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), caRecord.getBusinessUnit());
-                                    if (StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+                                    if (acIdsBum == null || StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
                                         clearEscFieldsforCATaskPlan(record);
                                     } else {
                                         record.setNextEscDate(dateEscalationDue);
@@ -1496,7 +1500,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     "Started to send email for CA Task Planning : " + record.getCasn() + ".",
                                     logs);
                             emailResponse = notificationTemplateService.writeEmailRecordForCa(caRecord,
-                                    templateDescription, null, false, false, record.getAssignTo(), true, record.getCorrectCode(), record.getCorrectLongDesc());
+                                    templateDescription, null, false, false, record.getAssignTo(), "", true, record.getCorrectCode(), record.getCorrectLongDesc());
                             if (emailResponse != null && emailResponse.isSentSuccess()) {
                                 if (emailResponse.getLastSuccessfulSentId() != null) {
                                     AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), caRecord.getBusinessUnit());

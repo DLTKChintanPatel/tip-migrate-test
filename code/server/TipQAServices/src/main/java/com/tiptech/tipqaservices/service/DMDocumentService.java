@@ -1,4 +1,4 @@
-// LINT_TAG EEAE013C777D64ABA7A0FD6E20B0082B6DA57D650B0E357FFE0384A1FDFE368E
+// LINT_TAG E5F4E662F87142AF8B2242AE05B9014434EDA7F814BAEC5027B0EE5554F8F1A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -591,8 +591,6 @@ public class DMDocumentService {
             }
         } else {
             attachUpdateReq.setStoreDoc( "T" );
-            attachUpdateReq.setDmsn(req.getDmsn());
-            attachUpdateReq.setDmsnBusinessUnit(req.getDmsnBusinessUnit());
             attachUpdateReq.setDocRev( req.getDocRev() );
         }
 
@@ -608,6 +606,8 @@ public class DMDocumentService {
         attachUpdateReq.setStoreFile( "T" );
         attachUpdateReq.setModuleType( req.getModuleType() );
         attachUpdateReq.setLoginId(userInfo.getLoginId());
+        attachUpdateReq.setDmsn(req.getDmsn());
+        attachUpdateReq.setDmsnBusinessUnit(req.getDmsnBusinessUnit());
         AttachmentResponseDTO attachUpdateResponse;
         try {
             attachUpdateResponse = attachmentsDAO.updateAttachment( attachUpdateReq );
@@ -2517,7 +2517,8 @@ public class DMDocumentService {
         
         List<String> buList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         
-        List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(buList, dmTypesToView, qOptions);
+        List<DmDocumentResultDTO> tlist = dmDocumentDAO.getDmDocumentList(buList, dmTypesToView, qOptions,
+                isNullorEmpty(userInfo.getRestrictSupplier()) ? null: userInfo.getSuppliers());
         
         // Get set of those which are ONLY view
         Set<String> dmTypesAvailableToViewOnly = new HashSet<>();

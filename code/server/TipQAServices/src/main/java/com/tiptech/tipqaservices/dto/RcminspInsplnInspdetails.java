@@ -1,4 +1,4 @@
-// LINT_TAG 95AE1B8DD38D8739FD5A7C8A6585BE8C3F3C15A0A7B48400F1D465AAA3D38C5E
+// LINT_TAG 5AB0F2C065DB0D07A98FB5F991B5B749DE21650C7AEF7EBB16B748D2D3818A7D
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -26,7 +26,7 @@ public class RcminspInsplnInspdetails {
 
     public String getXmlString() {
         StringBuilder sb = new StringBuilder();
-        sb.append(" <RCMINSP_INSPLN_INSPDETAILS keys=\"PO_LN_NO\" tranType=\"%transType%\">\n");
+        sb.append(" <RCMINSP_INSPLN_INSPDETAILS keys=\"PO_LN_NO SUB_LN_KEY\" tranType=\"%transType%\">\n");
         if(!StringHelper.isNullorEmpty(accptLocId)) {
             sb.append(" <ACCPT_LOC_ID>%accptLocId%</ACCPT_LOC_ID>\n");
         }

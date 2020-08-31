@@ -1,4 +1,4 @@
-// LINT_TAG 516E7B7277D34F34B99A43D47A6F8BC8BD4E72E3DD547F1AAD6523146A7DB11D
+// LINT_TAG 678CFBC24B23F7DCC5F45C150230FF68759770F8ADEC48B7C31679AC91AF016F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1776,7 +1776,7 @@ public class CorrectiveActionReportService {
                 map.put("columnHeader3", "Description");
                 break;
             case "factoryCode":
-                map.put("joinCa", "ca.FACTORY_CODE");
+                map.put("joinCa", "ca.CA_FACTORY_CODE");
                 map.put("groupTable", "G_FACTORY_CODE");
                 map.put("joinGroup", "FACTORY_CODE");
                 map.put("groupDesc", "FACTORY_DESC");

@@ -1,4 +1,4 @@
-// LINT_TAG 178EB70DDBEC0B4DBCCF424368849D01013C98445EECCFCC162BB11EACC48835
+// LINT_TAG 957A8563232ADFEE8A11065638BCC1ADE9105AEE96BEF493158CFEE0FB327587
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2947,7 +2947,7 @@ public class TraceableConfigurationListService {
                 errorMessage = "DUPLICATE_NON_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0012
             }
         } else {
-            snUpperList = snUpperLevelDAO.getSnUpperLevelByTraceability(null, null, null, null, null, null, businessUnit, requestDTO.getUlPartNumber(), requestDTO.getUlSerialNumber());
+            snUpperList = snUpperLevelDAO.getSnUpperLevelListByPartSerial(requestDTO.getUlPartNumber(), requestDTO.getUlSerialNumber(), businessUnit);
             if(snUpperList != null && snUpperList.size() > 0) {
                 errorMessage = "DUPLICATE_SERIALIZED_TC_RECORD_EXIST"; //PREVENT-UM-0013
             }

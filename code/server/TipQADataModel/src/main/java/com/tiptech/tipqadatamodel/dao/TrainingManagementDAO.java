@@ -1,4 +1,4 @@
-// LINT_TAG E8FBD5009844FE389C0DCC0DE0DF8542E2E5EBBAB05E7C94C88C2A74048A161F
+// LINT_TAG 821F58E06AA1BAAF0C2C2F8303EDDE86572293483943001BA4E15F17EC34DCE3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
@@ -7,14 +7,14 @@ import com.tiptech.tipqadatamodel.domain.GSkillsToEmpHist;
 import com.tiptech.tipqadatamodel.domain.TmClassSchedule;
 import com.tiptech.tipqadatamodel.domain.TmClassScheduleHist;
 import com.tiptech.tipqadatamodel.domain.TmCourseTemplates;
-import com.tiptech.tipqadatamodel.domain.TmPersonnel;
-import com.tiptech.tipqadatamodel.domain.TmSetup;
-import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmJobCodeToSkills;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
+import com.tiptech.tipqadatamodel.domain.TmSetup;
+import com.tiptech.tipqadatamodel.domain.TmTrainingClass;
 import com.tiptech.tipqadatamodel.domain.TmTrainingClassHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
@@ -34,7 +34,6 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -51,6 +50,8 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import java.math.BigDecimal;
+import java.sql.Clob;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -473,14 +474,17 @@ public class TrainingManagementDAO extends BaseDAO {
         return response;
     }
 
-    public boolean checkDuplicateForClassSchedule(String personnelId, long trainingClassSn) {
+    public boolean checkDuplicateForClassSchedule(String personnelId, long trainingClassSn, long classScheduleSn, String businessUnit, Long tmClassSchedulePk) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<TmClassSchedule> criteria = builder.createQuery(TmClassSchedule.class);
         Root<TmClassSchedule> root = criteria.from(TmClassSchedule.class);
-        List<Predicate> predicates = new ArrayList<>(2);
+        List<Predicate> predicates = new ArrayList<>(5);
         predicates.add(builder.equal(root.get("personnelId"), personnelId));
         predicates.add(builder.equal(root.get("trainingClassSn"), trainingClassSn));
+        predicates.add(builder.equal(root.get("classScheduleSn"), classScheduleSn));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        predicates.add(builder.notEqual(root.get("tmClassSchedulePk"), tmClassSchedulePk));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<TmClassSchedule> classSchedules = session.createQuery(criteria).getResultList();
 
@@ -777,7 +781,7 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append("       AND ( TM_JOB_CODE_TO_SKILLS.JOB_CODE = :jobCode ) ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnits);
         query.setParameter("jobCode", jobCode);
 
@@ -806,7 +810,7 @@ public class TrainingManagementDAO extends BaseDAO {
         sql.append("       AND ( TM_JOB_CODE_TO_SKILLS.SKILL_LEVEL = :skillLevel ) ");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnits);
         query.setParameter("jobCode", jobCode);
         query.setParameter("skillLevel", skillLevel);
@@ -1082,7 +1086,18 @@ public class TrainingManagementDAO extends BaseDAO {
             idx++;
             dto.setWorkCenter((String) item[idx]);
             idx++;
-            dto.setCommentsText((String) item[idx]);
+            if (ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE )) {
+                Clob clob = (Clob) item[idx];
+                if (clob != null) {
+                    try {
+                        dto.setCommentsText(clob.getSubString(1, (int) clob.length()));
+                    } catch (SQLException e) {
+                        e.printStackTrace();
+                    }
+                }
+            } else {
+                dto.setCommentsText((String) item[idx]);
+            }
             idx++;
             dto.setBusinessUnit((String) item[idx]);
             idx++;
@@ -1271,12 +1286,16 @@ public class TrainingManagementDAO extends BaseDAO {
         sb.append(" SELECT TM_PERSONNEL_BUM_JOB.PISN,"+ 
                 "TM_PERSONNEL_BUM_JOB.ORIG_BUSINESS_UNIT,"+
                 "TM_PERSONNEL_BUM_JOB.TM_PERSONNEL_BUM_JOB_PK,"+
-            "TM_JOB_CODE.* \n");
-        sb.append("  FROM TM_PERSONNEL_BUM_JOB TM_PERSONNEL_BUM_JOB,\n" +
-            "TM_JOB_CODE  TM_JOB_CODE\n");
+                "TM_PERSONNEL_BUM_JOB.JOB_CODE,"+
+            "TM_JOB_CODE.BUSINESS_UNIT,\n" +
+            "TM_JOB_CODE.JOB_CODE_DESC,\n" +
+            "TM_JOB_CODE.R_STATUS,\n" +
+            "TM_JOB_CODE.TM_JOB_CODE_PK\n" );
+        sb.append("  FROM TM_PERSONNEL_BUM_JOB TM_PERSONNEL_BUM_JOB\n" +
+            " LEFT JOIN TM_JOB_CODE  TM_JOB_CODE\n"); // since invalid values can be inserted based on validation setup
+        sb.append(" ON (TM_JOB_CODE.JOB_CODE = TM_PERSONNEL_BUM_JOB.JOB_CODE )\n");
+        sb.append(" AND (TM_JOB_CODE.BUSINESS_UNIT = TM_PERSONNEL_BUM_JOB.BUSINESS_UNIT)\n" );
         sb.append("WHERE  (TM_PERSONNEL_BUM_JOB.PISN = :pisn )\n" +
-            " AND(TM_JOB_CODE.JOB_CODE = TM_PERSONNEL_BUM_JOB.JOB_CODE )\n" +
-            "AND (TM_JOB_CODE.BUSINESS_UNIT = TM_PERSONNEL_BUM_JOB.BUSINESS_UNIT)\n" +
             "AND (TM_PERSONNEL_BUM_JOB.BUSINESS_UNIT = :businessUnit)\n" +
             "AND TM_PERSONNEL_BUM_JOB.R_STATUS = 'A'\n");
 

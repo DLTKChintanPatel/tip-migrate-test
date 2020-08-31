@@ -1,4 +1,4 @@
-// LINT_TAG 4C2A2F49B5BBFB0FB63005C756ADDD5F674B1FFFE3A1B6F3162A25C330ED10F2
+// LINT_TAG 6B3F2799B8948B07EE8D2E4E394A990340F5BB96DE896DCFDC22E35CE766AB8D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1303,6 +1303,7 @@ public class ManufacturingPlanService {
                     manufacturingPlan.getPartRevision(),
                     manufacturingPlan.getAlternate(),
                     manufacturingPlan.getMrpRouteRev(),
+                    manufacturingPlan.getgManufacturingPlanPk(),
                     businessUnitList);
             if (mfgPlanDTO != null) {
                 if(manufacturingPlan.getgManufacturingPlanPk() == 0) {

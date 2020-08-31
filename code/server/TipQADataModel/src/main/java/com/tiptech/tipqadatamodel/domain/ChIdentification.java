@@ -1,12 +1,12 @@
-// LINT_TAG EF7FB9F15FE29AA6712E138C44F3AA26D0F7AB8737FAB722F247931668498901
+// LINT_TAG 2904E5BB4EA53F9C7C8C2479211D16A70D739A81BAF42FFCB6BAA20FA30546E8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -25,11 +25,11 @@ public class ChIdentification  extends DomainBase {
      private String chStatus;
      private String chRev;
      private String chAuthor;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
      private Date chDateCreat;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
      private Date chDateAware;
      private String chWhoResp;
      private String chDeptResp;
@@ -46,29 +46,29 @@ public class ChIdentification  extends DomainBase {
      private String customerNumber;
      private String customerType;
      private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
      private Date dateModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
      private Date processDateNew;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
      private Date processDateWc;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
      private Date processDateWe;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
      private Date processDateWa;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
      private Date processDateWca;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
      private Date processDateWcl;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using= JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
      private Date nextEscDate;
      private String lastEscLoginid;
      private String popupComplete;

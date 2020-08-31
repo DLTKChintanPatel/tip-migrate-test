@@ -1,4 +1,4 @@
-// LINT_TAG B3FF5C83588467653E2516C1AAE3CFC2B09D70F7F6FAA4BA5518E3C21E6D7DFE
+// LINT_TAG B0110DC9D75CE309EC7C5A1DF9C17A32EB486C0DDF839CC1C073B32B079B26FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,6 @@ import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtVendUseRequestDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -19,6 +18,13 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -184,7 +190,30 @@ public class GtVendUseDAO extends BaseDAO{
           System.out.println("list is geteting from db"+list);
         return list;
     
-}
+    }
+
+    public GtVendUse getVendUse(String toolNum, List<String> buList, String toolNumStatus) {
+
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GtVendUse> criteria = builder.createQuery(GtVendUse.class);
+        Root<GtVendUse> root = criteria.from(GtVendUse.class);
+
+        final List<Predicate> predicates = new ArrayList<>(3);
+
+        predicates.add(builder.equal(root.get("toolNum"), toolNum));
+        predicates.add(builder.equal(root.get("toolNumStatus"), toolNumStatus));
+        predicates.add(builder.in(root.get("businessUnit")).value(buList));
+
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        List<GtVendUse> rlist = session.createQuery(criteria).getResultList();
+        GtVendUse retval = null;
+        if (!rlist.isEmpty()) {
+            retval = rlist.get(0);
+        }
+        return retval;
+    }
     
      public GtVendUse getVendUse(String ToolNum,List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();

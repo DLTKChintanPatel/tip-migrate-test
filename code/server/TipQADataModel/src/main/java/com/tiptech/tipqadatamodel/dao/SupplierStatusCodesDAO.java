@@ -1,4 +1,4 @@
-// LINT_TAG F83087502F57FDC795F64980A98779C908A99FEA0AF14E6185575EE0F6F8CF34
+// LINT_TAG BFAA4166617FA24A091F22CB5D8986EBF758797BE6E7427EC8F6CB184CACB61D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -294,7 +294,7 @@ public class SupplierStatusCodesDAO extends BaseDAO{
             .append(" WHERE S.V_NUMBER = g.V_NUMBER AND s.BUSINESS_UNIT = g.BUSINESS_UNIT\n")
             .append("  AND g.FROM_HOST = 'T' AND s.BUSINESS_UNIT = :businessUnit AND s.TRANSTAT = 'R' AND s.HOST_ORGANIZATION in :hostOrganization\n")
 //            .append(" GROUP BY s.TRANS_ID, s.V_NUMBER, s.V_STATUS\n" )
-            .append(" ORDER BY s.TRANS_ID;");
+            .append(" ORDER BY s.TRANS_ID");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString(), GHostVendorStatus.class);
         query.setParameter("businessUnit", businessUnit);

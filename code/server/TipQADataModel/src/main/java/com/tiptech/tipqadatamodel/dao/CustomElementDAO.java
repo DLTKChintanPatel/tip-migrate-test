@@ -1,4 +1,4 @@
-// LINT_TAG 5BBFBEA6025B62F04AB6E62C723A29F2E0A9B3CF2BC95B6F8D6C55C71ED8BF5F
+// LINT_TAG 29F962751E6723FAF576D8A7300D797EC9F8320870AD16DB3E269F609C0E0DD0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,7 +120,8 @@ public class CustomElementDAO extends BaseDAO {
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
         maxRevisionQuery.add(Restrictions.eq("ncsn", ncsn));
-        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
+        maxRevisionQuery.add(Restrictions.or( Restrictions.eq("screenName", screenName), Restrictions.eq("screenName", "popup") ));
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
         if(!StringHelper.isNullorEmpty(ncLetter)) {
             maxRevisionQuery.add(Restrictions.eq("ncLetter", ncLetter));
         }
@@ -132,7 +133,7 @@ public class CustomElementDAO extends BaseDAO {
         Criteria cr = session.createCriteria(NcCustomData.class);
         cr.add(Restrictions.eq("elementId", elementId));
         cr.add(Restrictions.eq("ncsn", ncsn));
-        cr.add(Restrictions.eq("screenName", screenName));
+        cr.add( Restrictions.or( Restrictions.eq("screenName", screenName), Restrictions.eq("screenName", "popup") ) );
         if(!StringHelper.isNullorEmpty(ncLetter)) {
             cr.add(Restrictions.eq("ncLetter", ncLetter));
         }
@@ -141,8 +142,13 @@ public class CustomElementDAO extends BaseDAO {
         }
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        NcCustomData result = (NcCustomData) cr.uniqueResult();
-        return result;
+        cr.addOrder(Order.desc("NcCustomDataPk"));
+        List<NcCustomData> result = cr.list();
+        if(result.isEmpty()) {
+            return null;
+        } else {
+            return result.get(0);
+        }
     }
     
     public ChCustomData getAlreadyChSavedDataForElement(long elementId, long chsn, String chLetter, String screenName, String businessUnit) {
@@ -265,23 +271,29 @@ public class CustomElementDAO extends BaseDAO {
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
         maxRevisionQuery.add(Restrictions.eq("casn", casn));
-        maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
+        maxRevisionQuery.add(Restrictions.or( Restrictions.eq("screenName", screenName), Restrictions.eq("screenName", "popup") ));
         if(!StringHelper.isNullorEmpty(caLetter)) {
             maxRevisionQuery.add(Restrictions.eq("caLetter", caLetter));
         }
+        maxRevisionQuery.add(Restrictions.eq("businessUnit", businessUnit));
         maxRevisionQuery.setProjection(proj);
 
         Criteria cr = session.createCriteria(CaCustomData.class);
         cr.add(Restrictions.eq("elementId", elementId));
         cr.add(Restrictions.eq("casn", casn));
-        cr.add(Restrictions.eq("screenName", screenName));
+        cr.add( Restrictions.or( Restrictions.eq("screenName", screenName), Restrictions.eq("screenName", "popup") ) );
         if(!StringHelper.isNullorEmpty(caLetter)) {
             cr.add(Restrictions.eq("caLetter", caLetter));
         }
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        CaCustomData result = (CaCustomData) cr.uniqueResult();
-        return result;
+        cr.addOrder(Order.desc("CaCustomDataPk"));
+        List<CaCustomData> result = cr.list();
+        if(result.isEmpty()) {
+            return null;
+        } else {
+            return result.get(0);
+        }
     }
     
     public List<GUiElementsData> getSavedDataBySn(long moduleSn, List<Long> elementIdList) {

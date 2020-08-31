@@ -1,4 +1,4 @@
-// LINT_TAG 41A3A54B42E85D39D8E36FE557DB37A61211971CC25420CB86C4BC94051C159B
+// LINT_TAG 780527B3CCE62908C7CDA92B34145CEC8FBF980AD90EA2982E3E0789537EE1EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -704,7 +704,10 @@ public class DMDocumentDAO extends BaseDAO {
     }
     
     public List<DmDocumentResultDTO> getDmDocumentList(List<String> buList, List<String> dmTypes, QueryOptionsDTO qOptions) {
-        
+        return getDmDocumentList(buList, dmTypes, qOptions, null);
+    }
+    public List<DmDocumentResultDTO> getDmDocumentList(List<String> buList, List<String> dmTypes, QueryOptionsDTO qOptions, List<String> supplierList) {
+
         List<SelectDTO> selects = qOptions.getSelects();
         
         StringBuilder sql = new StringBuilder(2048);
@@ -809,6 +812,9 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append("LEFT JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN  \n");
         sql.append("             AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
         sql.append("             AND DM_RELEASED.DOC_REV = DM_DOCUMENT.DOC_REV \n");
+        if(supplierList != null && !supplierList.isEmpty()) {
+            sql.append("LEFT JOIN G_DM_VENDOR_REL RESTRICT_VEND_REL ON RESTRICT_VEND_REL.DMSN = DM_DOCUMENT.DMSN AND RESTRICT_VEND_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n");
+        }
         
         for ( String join : qOptions.getJoins() ) {
             sql.append(join);
@@ -822,6 +828,10 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append(crit);
             sql.append("\n");
         }
+
+        if(supplierList != null && !supplierList.isEmpty()) {
+            sql.append("AND RESTRICT_VEND_REL.SUPPLIER IN (:restrictSuppliers) \n");
+        }
         
         sql.append("ORDER BY DM_DOCUMENT.DMSN \n");
         
@@ -830,7 +840,12 @@ public class DMDocumentDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameterList("dmTypes", dmTypes);
         query.setParameterList("buList", buList);
-        
+
+
+        if(supplierList != null && !supplierList.isEmpty()) {
+            query.setParameterList("restrictSuppliers", supplierList);
+        }
+
         Map<String, List> vars = qOptions.getLists();
         for ( String key : vars.keySet() ) {
             query.setParameterList(key, vars.get(key));
@@ -2521,7 +2536,7 @@ public class DMDocumentDAO extends BaseDAO {
         } else {
             sql.append(" and doc.dm_status = 'WR' \n");
         }
-        
+        sql.append("and d2.dm_status not in ('WR', 'REL') \n");
         sql.append("and (chd.BUSINESS_UNIT=:BU)\n"
                 + "and CHD.OWNED_BY_PARENT = 'T'"
                 + "and chd.child_use_group = \n"

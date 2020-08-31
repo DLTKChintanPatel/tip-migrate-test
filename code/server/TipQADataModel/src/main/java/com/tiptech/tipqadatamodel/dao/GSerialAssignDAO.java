@@ -1,4 +1,4 @@
-// LINT_TAG 468BCC28D72ED26A40AAC890BE2028260A4D295BB7AE9083B100F66246CC0F15
+// LINT_TAG B9C8F4A47C7CF91C57257409F6082095C8DBB85902D79BC70DE27E130487EE94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -979,7 +979,10 @@ public class GSerialAssignDAO {
                     "            FROM SFE_PRIORITY\n" +
                     "           WHERE     SN_TRANS_HIST.WORK_ORDER = SFE_PRIORITY.WORK_ORDER\n" +
                     "                 AND (SFE_PRIORITY.BUSINESS_UNIT IN (:businessUnitList)))\n" +
-                    "             AS PRIORITY FROM SN_TRANS_HIST SN_TRANS_HIST \n" );
+                    "             AS PRIORITY, \n" +
+                    "       SFE_WORK_ORDER_GROUPS.GROUP_NUMBER\n" +
+                    "       FROM SN_TRANS_HIST SN_TRANS_HIST\n");
+
         if(!isNullorEmpty(ncNumber)){
             sql.append("  LEFT JOIN SN_TRANS_HIST_TOOLS SN_TRANS_HIST_TOOLS\n" +
                         "             ON     (SN_TRANS_HIST.SNSN = SN_TRANS_HIST_TOOLS.SNSN)\n" +
@@ -992,12 +995,23 @@ public class GSerialAssignDAO {
         sql.append(" LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER\n" +
                     "            ON SN_TRANS_HIST.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER\n" +
                 "                   AND (G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList))\n");
-        if(!isNullorEmpty(groupNumber)){
-            sql.append("  INNER JOIN SFE_WORK_ORDER_GROUPS SFE_WORK_ORDER_GROUPS\n" +
-                    "             ON     (SN_TRANS_HIST.SNSN = SFE_WORK_ORDER_GROUPS.SNSN)\n" +
-                    "                AND (SN_TRANS_HIST.BUSINESS_UNIT =\n" +
-                    "                         SFE_WORK_ORDER_GROUPS.BUSINESS_UNIT) \n");
-        }
+        sql.append("    LEFT JOIN G_WORK_ORDER_OPERATION_STEPS WOS\n"
+                + "          ON SN_TRANS_HIST.WORK_ORDER = WOS.WORK_ORDER\n"
+                + "          AND SN_TRANS_HIST.OPERATION = WOS.OPERATION_CODE\n"
+                + "          AND SN_TRANS_HIST.STEP_ORDER = WOS.STEP_ORDER\n"
+                + "          AND SN_TRANS_HIST.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB\n"
+                + "          LEFT JOIN SFE_WORK_ORDER_GROUPS\n"
+                + "          ON  (SFE_WORK_ORDER_GROUPS.SNSN = (\n"
+                + "                  SELECT MIN(STEP_SN)\n"
+                + "                  FROM G_WORK_ORDER_OPERATION_STEPS WOS_B\n"
+                + "                  WHERE WOS.WORK_ORDER = WOS_B.WORK_ORDER\n"
+                + "                  AND WOS.OPERATION_CODE = WOS_B.OPERATION_CODE\n"
+                + "                  AND WOS.STEP_ORDER = WOS_B.STEP_ORDER\n"
+                + "                  AND WOS.STEP_ORDER_SUB = WOS_B.STEP_ORDER_SUB\n"
+                + "                   AND WOS.BUSINESS_UNIT = WOS_B.BUSINESS_UNIT\n"
+                + "                  ))\n"
+                + "          AND(SN_TRANS_HIST.BATCH_NUMBER = SFE_WORK_ORDER_GROUPS.BATCH_NUMBER)\n"
+                + "          AND(SN_TRANS_HIST.BUSINESS_UNIT = SFE_WORK_ORDER_GROUPS.BUSINESS_UNIT)\n");
         sql.append(" WHERE  1 = 1 \n");
         if(!isNullorEmpty(serialnum)){
             if(serialnum.contains("%") || serialnum.contains("_")){

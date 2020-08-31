@@ -1,4 +1,4 @@
-// LINT_TAG D4AF6B377594704980E5A34D18195EB0455A0A8A062667FE03BB0D9CCFDFBDBA
+// LINT_TAG C444B53CFA8A73C3865BED5B5201EA8B5BFBEA736955953EBA25C82B48DBAA39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -253,7 +253,7 @@ public class NonconformanceReportService {
             Nonconform nc = nonconformanceDAO.getNonconformance(session, triple.getLeft(), busUnit);
             if (StringUtils.isBlank(pr.getMassEmailSelection())) {
                 unsent.add(triple);
-            } else if (!isNull(nc) && !nc.getNcSupplier().isEmpty()) {
+            } else if (!isNull(nc) && nc.getNcSupplier() != null && !nc.getNcSupplier().isEmpty()) {
                 reportsNc.add(ImmutableTriple.of(nc, triple.getMiddle(), triple.getRight()));
             } else {
                 unsent.add(triple);

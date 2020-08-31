@@ -1,4 +1,4 @@
-// LINT_TAG 361D496593E1761A45A764F319E3BF35B89E827076F97BC52C97B8828519CC23
+// LINT_TAG 3429EB6D1D97AE12DC0A665BA595291312D9EA187551908798B88D0855A1EF6C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -245,7 +245,7 @@ public class SrPartNumberStatusDAO extends BaseDAO {
                 .append(" and (GHVS.HOST_ORGANIZATION_ASL in :hostOrganization or GHVS.HOST_ORGANIZATION_PART in :hostOrganization)\n")
                 .append(" and GHVS.PART_NUMBER = GIM.PART_NUMBER and GHVS.BUSINESS_UNIT = GIM.BUSINESS_UNIT\n")
                 .append(" and GHVS.SUPPLIER_STATUS = SVS.SUPPLIER_STATUS and GHVS.BUSINESS_UNIT = SVS.BUSINESS_UNIT\n")
-                .append(" order by TRANS_ID;");
+                .append(" order by TRANS_ID");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());

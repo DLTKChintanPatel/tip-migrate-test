@@ -1,4 +1,4 @@
-// LINT_TAG 581FF12428A6DC61EE2033EF9EB9F9A8D43C5F919800166985B42A69239AF96D
+// LINT_TAG 4DB7D8AC1D9C94DF471BE8F9AF7E337FA24C58CEAAEB55CF6CD961739B3C3983
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -421,7 +421,13 @@ public class ComplaintHandlingService {
                     return req;
                 }
 
-                BeanUtils.copyProperties(request, chRecord, PropertyHelper.getNullPropertyNames(request));
+                String[] ignoredProperties;
+                ignoredProperties = (String[])ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(request), new String[]{"chDateCreat", "chDateAware", "processDateNew","processDateWc","processDateWe","processDateWa", "processDateWca", "processDateWcl"});
+
+                BeanUtils.copyProperties(request, chRecord, ignoredProperties);
+                chRecord.setChDateCreat(request.getChDateCreat());
+                chRecord.setChDateAware(request.getChDateAware());
+
                 this.initializeOrUpdateCh(req, chRecord, businessUnits, now);
                 if(chPkTemp != 0){
                     chRecord.setChIdentificationPk(chPkTemp);
@@ -1243,6 +1249,8 @@ public class ComplaintHandlingService {
                     String[] excludedProperties = {"chProductPk"};
                     BeanUtils.copyProperties(updatesChProduct, chProductUpdate, excludedProperties);
                     BeanUtils.copyProperties(updatesChProductStd, chProductStdUpdate, excludedProperties);
+                    chProductUpdate.setDateModified(now);
+                    chProductStdUpdate.setDateModified(now);
                     chProductUpdate.setRevision(chProductUpdate.getRevision() + 1);
                     chProductStdUpdate.setRevision(chProductStdUpdate.getRevision() + 1);
                     complaintHandlingDAO.updateChProduct(chProductUpdate, chProductStdUpdate, chProductUpdate.getCommentsText());
@@ -1327,6 +1335,8 @@ public class ComplaintHandlingService {
                     BeanUtils.copyProperties(updatesChComplaint, chComplaintUpdate, excludedProperties);
                     chComplaintUpdate.setRevision(chComplaintUpdate.getRevision() + 1);
                     BeanUtils.copyProperties(updatesChComplaintStd, chComplaintStdUpdate, excludedProperties);
+                    chComplaintUpdate.setDateModified(now);
+                    chComplaintStdUpdate.setDateModified(now);
                     chComplaintStdUpdate.setRevision(chComplaintStdUpdate.getRevision() + 1);
                     complaintHandlingDAO.updateChComplaint(chComplaintUpdate, chComplaintStdUpdate, chComplaintUpdate.getEventProblemDescription());
                 }
@@ -1505,6 +1515,8 @@ public class ComplaintHandlingService {
                     BeanUtils.copyProperties(updateChEvaluationStd, chEvaluationStdUpdate, excludedProperties);
                     chEvaluationUpdate.setRevision(chEvaluationUpdate.getRevision() + 1);
                     chEvaluationStdUpdate.setRevision(chEvaluationStdUpdate.getRevision() + 1);
+                    chEvaluationUpdate.setDateModified(now);
+                    chEvaluationStdUpdate.setDateModified(now);
                     complaintHandlingDAO.updateChEvaluation(chEvaluationUpdate, chEvaluationStdUpdate, chEvaluationUpdate.getCommentsText());
                 }
 //                chEvaluationResponse.add(chEvaluationUpdate);
@@ -1589,6 +1601,7 @@ public class ComplaintHandlingService {
                     String[] excludedProperties = {"chCcaPk"};
                     BeanUtils.copyProperties(updateChCca, chCcaUpdate, excludedProperties);
                     chCcaUpdate.setRevision(chCcaUpdate.getRevision() + 1);
+                    chCcaUpdate.setDateModified(now);
                     complaintHandlingDAO.updateChCca(chCcaUpdate, chCcaUpdate.getCauseDescription(), chCcaUpdate.getCorrectiveActionDescription(), chCcaUpdate.getPreventiveActionDescription());
                 }
                 chCcaResponse.add(chCcaUpdate);
@@ -1668,6 +1681,7 @@ public class ComplaintHandlingService {
                 } else {
                     String[] excludedProperties = {"chClosurePk"};
                     BeanUtils.copyProperties(updateChClosure, chClosureUpdate, excludedProperties);
+                    chClosureUpdate.setDateModified(now);
                     chClosureUpdate.setRevision(chClosureUpdate.getRevision() + 1);
                     complaintHandlingDAO.updateChClosure(chClosureUpdate, chClosureUpdate.getClsCommentsText());
                 }
@@ -2835,11 +2849,20 @@ public class ComplaintHandlingService {
         String previousStatus = fetched.getChStatus();
         String[] ignorePropertiesArr = PropertyHelper.getNullPropertyNames(updates);
         //mob 4/5/16 #32246: Exclude ncDateCreat during updateRelation; it doesn't need to be updated and causes data loss.
+
         if (fetched.getRevision() > 0) {
-            ignorePropertiesArr = (String[])ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(updates), new String[]{"chDateCreat", "chDateAware", "chDateNew","chDateWc","chDateWe","chDateWa", "chDateWca", "chDateWcl"});
+            ignorePropertiesArr = (String[])ArrayUtils.addAll(PropertyHelper.getNullPropertyNames(updates), new String[]{"chDateCreat", "chDateAware", "processDateNew","processDateWc","processDateWe","processDateWa", "processDateWca", "processDateWcl"});
         }
 
+
         BeanUtils.copyProperties(updates, fetched, ignorePropertiesArr);
+
+        fetched.setProcessDateNew(updates.getProcessDateNew());
+        fetched.setProcessDateWc(updates.getProcessDateWc());
+        fetched.setProcessDateWe(updates.getProcessDateWe());
+        fetched.setProcessDateWa(updates.getProcessDateWa());
+        fetched.setProcessDateWca(updates.getProcessDateWca());
+        fetched.setProcessDateWcl(updates.getProcessDateWcl());
 
         fetched.setRevision(revision);
         fetched.setDateModified(dateUtils.getCurrentDBDate());
@@ -4433,7 +4456,9 @@ public class ComplaintHandlingService {
         CHApprovalCommentsResponseDTO response = new CHApprovalCommentsResponseDTO();
         ChIdentification chRecord = null;
         chRecord = complaintHandlingDAO.getChRecord(req.getChsn(), req.getBusinessUnit());
-        BeanUtils.copyProperties(req.getChRecord(),chRecord);
+        //date fields' timestamp gets destroyed by copyproperties
+        String[] ignoredProperties = new String[]{"chDateCreat", "chDateAware", "processDateNew","processDateWc","processDateWe","processDateWa", "processDateWca", "processDateWcl"};
+        BeanUtils.copyProperties(req.getChRecord(),chRecord, ignoredProperties);
         if(req.getApprovalMtsn() == null){
             Integer zero = 0;
             long mtsn = zero.longValue();

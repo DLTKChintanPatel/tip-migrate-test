@@ -483,7 +483,7 @@ select
   PO.PO_RLSE_NO as RELEASE_NUM,
   PL.PO_LN_NO as PO_LINE, 
   (case	
-	when SHP.SCH_LN_KEY is null then '1'
+	when SHP.SCH_LN_KEY is null then 1
 	else SHP.SCH_LN_KEY 
   end) as SHIPMENT_NUM, 
   (case 
@@ -660,7 +660,7 @@ select
    PL.PO_LN_NO as LINE_NUMBER,
    RCT.PO_RLSE_NO as RELEASE_NUM, 
    (case	
-	 when RSHP.SCH_LN_KEY IS NULL then '1'
+	 when RSHP.SCH_LN_KEY IS NULL then 1
 	 else RSHP.SCH_LN_KEY 
     end) as SHIPMENT_NUM, 
    (case 
@@ -722,12 +722,12 @@ select
                      and (UOM.CONV_FACT_RT > 0) 
                      and (UOM.S_DIR_IND_CD='M') 
                      and (UOM.S_ROUND_TYPE='D')
-               then ROUND((RL.RECV_QTY * UOM.CONV_FACT_RT),0,1)
+               then ROUND((RL.RECV_QTY * UOM.CONV_FACT_RT),1)
          when (UOM.CONV_FACT_RT is not null) 
                      and (UOM.CONV_FACT_RT > 0) 
                      and (UOM.S_DIR_IND_CD='D') 
                      and (UOM.S_ROUND_TYPE='D')
-               then ROUND((RL.RECV_QTY / UOM.CONV_FACT_RT),0,1)
+               then ROUND((RL.RECV_QTY / UOM.CONV_FACT_RT),1)
          /*CATCH WHERE NO UOM SPECIFIED*/
          ELSE RL.RECV_QTY END) as LOT_QTY_UOM, 
    (case when (RL.INVT_ABBRV_CD is not null) or
@@ -1355,7 +1355,7 @@ select
 	 MR.COMP_LN_NO				as LL_ORDER
 	,MR.COMP_PART_ID			as LL_PART_NUMBER
 	,MR.COMP_PART_RVSN_ID		as LL_PART_REV
-	,MR.REQD_QTY				as LL_QUANTITY
+	,MB.COMP_QTY				as LL_QUANTITY
 	,null						as LL_CUST_CODE
 	,MB.REF_DESIGNATOR_NT   	as LL_REF_DESIGNATOR
 	,(case LP.SERIAL_REQD_FL 

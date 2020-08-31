@@ -17,10 +17,6 @@
 	</queryString>
 	<field name="message" class="java.lang.String"/>
 	<detail>
-		<band height="21" splitType="Prevent">
-			<line>
-				<reportElement positionType="Float" x="-20" y="10" width="550" height="1" uuid="8b0badf7-0dcf-4911-98f1-72a94e0d5211"/>
-			</line>
-		</band>
+		<band height="21" splitType="Prevent"/>
 	</detail>
 </jasperReport>

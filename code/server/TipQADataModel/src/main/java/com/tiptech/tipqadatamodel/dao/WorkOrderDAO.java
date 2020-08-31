@@ -1,4 +1,4 @@
-// LINT_TAG 539D6D4C3AF1CA0434E4FB1DE1D8E76C75F5B7BDE4A46D495C5C30EA34A68F02
+// LINT_TAG 10F0E0654FD2DC5048D4288546E7670D38E8530041D21C3F86D5DB9144DF59B0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
@@ -1569,7 +1569,8 @@ public class WorkOrderDAO extends BaseDAO {
             sb.append("                                         WHERE WOS_B.OPERATION_CODE = WOS.OPERATION_CODE \n ");
             sb.append("                                             AND WOS_B.STEP_ORDER = WOS.STEP_ORDER \n ");
             sb.append("                                             AND WOS_B.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB \n ");
-            sb.append("                                             AND WOS_B.BUSINESS_UNIT = WOS.BUSINESS_UNIT) \n ");
+            sb.append("                                             AND WOS_B.BUSINESS_UNIT = WOS.BUSINESS_UNIT \n ");
+            sb.append("                                             AND WOS_B.WORK_ORDER = WOS.WORK_ORDER) \n ");
         }
         
         if(req.isIsFromDashboard()) {

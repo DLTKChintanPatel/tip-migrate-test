@@ -1,4 +1,4 @@
-// LINT_TAG 5E5BD526FA7B3FE7D7379EAFE6E4E9A941BEB8025D1402516A579DBAF0E21341
+// LINT_TAG 94D0F2F853DE8885413E2AB94E943B3ADC888526AF1DCB33565036985319CB49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ public class SaveGtTransactionOutRequestDTO extends BaseRequestDTO{
     private CheckOutToCustScreenInfoObj customerScreenInfo;
     private CheckOutToTransScreenInfoObj transferScreenInfo;
     private boolean continueCheckOut;
+    private boolean assetValidationAccepted;
 
     public List<String> getTransactionToolList() {
         return transactionToolList;
@@ -122,7 +123,12 @@ public class SaveGtTransactionOutRequestDTO extends BaseRequestDTO{
     public void setContinueCheckOut(boolean continueCheckOut) {
         this.continueCheckOut = continueCheckOut;
     }
-    
-    
-    
+
+    public boolean isAssetValidationAccepted() {
+        return assetValidationAccepted;
+    }
+
+    public void setAssetValidationAccepted(boolean assetValidationAccepted) {
+        this.assetValidationAccepted = assetValidationAccepted;
+    }
 }

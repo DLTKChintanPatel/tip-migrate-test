@@ -1,4 +1,4 @@
-// LINT_TAG F12F8A0C2E66F4480061CD3E52B7A052FA62A12914E967C664E40DF690EDDF25
+// LINT_TAG B1C84858B2C422F963F9ACD235EBE61F23A2F4AD0D211FE093CEFD742DFCDE72
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -3116,12 +3116,12 @@ public class InspectionDAO extends BaseDAO {
         return response;
     }
     
-    public GetIpCriteriaHistAuditTrailResponseDTO getSpecificCriteriaForImport ( IpSpecificCriteriaRequestDTO request, List<String> buList) {
+    public GetIpCriteriaHistAuditTrailResponseDTO getSpecificCriteriaForImport ( IpSpecificCriteriaRequestDTO request, List<String> buList, String dfltKeyValue) {
         StringBuilder sb = new StringBuilder( 256 );
         sb.append( "SELECT * \n" );
         sb.append( "FROM IP_CRITERIA_HIST WHERE CRIT_STATUS = 'A'\n" );
-	sb.append( "AND (CRIT_CODE = :critCode)\n" ); 
-	sb.append( "AND CRIT_REV = \n" );
+	    sb.append( "AND (CRIT_CODE = :critCode)\n" );
+	    sb.append( "AND CRIT_REV = \n" );
         sb.append( "(SELECT MAX(CRIT_REV) \n" );
         sb.append( "FROM IP_CRITERIA_HIST B \n" );
         sb.append( "WHERE B.CRIT_SN = IP_CRITERIA_HIST.CRIT_SN \n" );
@@ -3134,19 +3134,19 @@ public class InspectionDAO extends BaseDAO {
         sb.append( "AND C.BUSINESS_UNIT = IP_CRITERIA_HIST.BUSINESS_UNIT ) \n" ); 
         
         if ( !isNullorEmpty( request.getOperationCode() ) ) {
-            sb.append( "         AND (OPERATION_CODE = :operationCode)\n" );
+            sb.append( "         AND ((OPERATION_CODE = :operationCode) or (OPERATION_CODE = :dflt))\n" );
         }
         if ( !isNullorEmpty( request.getPartNumber() ) ) {
-            sb.append( "         AND (PART_NUMBER = :partNumber)\n" );
+            sb.append( "         AND ((PART_NUMBER = :partNumber) or (PART_NUMBER = :dflt))\n" );
         }
         if ( !isNullorEmpty( request.getPartRevision() ) ) {
             sb.append( "         AND (PART_REVISION = :partRevision)\n" );
         }
         if ( !isNullorEmpty( request.getProcessCode() ) ) {
-            sb.append( "         AND (PROCESS_CODE = :processCode)\n" );
+            sb.append( "         AND ((PROCESS_CODE = :processCode) or (PROCESS_CODE = :dflt))\n" );
         }
         if ( !isNullorEmpty( request.getCustomer() ) ) {
-            sb.append( "         AND (CUSTOMER_NUMBER = :customerNumber)\n" );
+            sb.append( "         AND ((CUSTOMER_NUMBER = :customerNumber) or (CUSTOMER_NUMBER = :dflt))\n" );
         }
         sb.append( "         AND (BUSINESS_UNIT IN (:buList))\n" );
 
@@ -3155,21 +3155,25 @@ public class InspectionDAO extends BaseDAO {
         query.addEntity( IpCriteriaHist.class );
                 
         query.setParameterList( "buList", buList );
-	query.setParameter( "critCode", request.getCritCode() );
+	    query.setParameter( "critCode", request.getCritCode() );
         if ( !isNullorEmpty( request.getOperationCode() ) ) {
             query.setParameter( "operationCode", request.getOperationCode() );
+            query.setParameter( "dflt", dfltKeyValue );
         }
         if ( !isNullorEmpty( request.getPartNumber() ) ) {
             query.setParameter( "partNumber", request.getPartNumber() );
+            query.setParameter( "dflt", dfltKeyValue );
         }
         if ( !isNullorEmpty( request.getPartRevision() ) ) {
             query.setParameter( "partRevision", request.getPartRevision() );
         }
         if ( !isNullorEmpty( request.getCustomer() ) ) {
             query.setParameter( "customerNumber", request.getCustomer() );
+            query.setParameter( "dflt", dfltKeyValue );
         }
         if ( !isNullorEmpty( request.getProcessCode() ) ) {
             query.setParameter( "processCode", request.getProcessCode() );
+            query.setParameter( "dflt", dfltKeyValue );
         }
         GetIpCriteriaHistAuditTrailResponseDTO response = new GetIpCriteriaHistAuditTrailResponseDTO();
         List<IpCriteriaHist> ipCritListHist = query.list();

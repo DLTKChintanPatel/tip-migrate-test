@@ -1,4 +1,4 @@
-// LINT_TAG 937A2813D5812B63A36ED90664D29BB16B45CC27D451CFADA08D47040C10C116
+// LINT_TAG E31BA45B3FC902298E393B452FDA96CDB1283675D8A5D3480C2E6985B868698F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -246,10 +246,16 @@ public class AuditDAO extends BaseDAO{
         Criteria cr = session.createCriteria(AmType.class);
         cr.add(Restrictions.eq("auditTypeCode", amType));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("typeRev", typeRev));
-        
-        AmType amTypeRecord = (AmType)cr.uniqueResult();
-        return amTypeRecord; 
+        if(typeRev > 0) {
+            cr.add(Restrictions.eq("typeRev", typeRev));
+        }
+        cr.addOrder(Order.desc("typeRev"));
+        List<AmType> amTypeList = cr.list();
+        if(amTypeList.isEmpty()) {
+            return null;
+        } else {
+            return amTypeList.get(0);
+        }
     }
     
     public AmTypeExt getAmTypeExt(long amTypePk){

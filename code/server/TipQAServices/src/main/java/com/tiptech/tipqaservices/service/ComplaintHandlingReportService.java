@@ -1,4 +1,4 @@
-// LINT_TAG BF8756C91D18B4975EDC17CEC69F8D3296ECAC7106F9614AD24B619D7C1D2F01
+// LINT_TAG 3A988B79E60D7BA54F58F32FF2C3628692E6F8E0255496DD9B23752E23A4DF33
 package com.tiptech.tipqaservices.service;
 
 
@@ -222,18 +222,18 @@ public class ComplaintHandlingReportService {
             }
             if ("T".equals(rptTemplate.getShowIntroduction())) {
                 rptTemplate.setIntroductionText(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
-                        new MemoRequestDTO("CA", "A", isNull(rptTemplate.getIntroductionMtsn()) ? 0 : rptTemplate.getIntroductionMtsn(),
+                        new MemoRequestDTO("CH", "A", isNull(rptTemplate.getIntroductionMtsn()) ? 0 : rptTemplate.getIntroductionMtsn(),
                                 rptTemplate.getBusinessUnit()), rptTemplate.getBusinessUnit(), false).getMemoHtml()));
             }
             if ("T".equals(rptTemplate.getAddPageFooter())) {
                 rptTemplate.setPageFooterText(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
-                        new MemoRequestDTO("CA", "A",
+                        new MemoRequestDTO("CH", "A",
                                 isNull(rptTemplate.getPageFooterMtsn()) ? 0 : rptTemplate.getPageFooterMtsn(),
                                 rptTemplate.getBusinessUnit()), rptTemplate.getBusinessUnit(), false).getMemoHtml()));
             }
             if ("T".equals(rptTemplate.getShowClosing())) {
                 rptTemplate.setClosingText(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
-                        new MemoRequestDTO("CA", "A", isNull(rptTemplate.getClosingMtsn()) ? 0 : rptTemplate.getClosingMtsn(),
+                        new MemoRequestDTO("CH", "A", isNull(rptTemplate.getClosingMtsn()) ? 0 : rptTemplate.getClosingMtsn(),
                                 rptTemplate.getBusinessUnit()), rptTemplate.getBusinessUnit(), false).getMemoHtml()));
             }
 
@@ -356,7 +356,7 @@ public class ComplaintHandlingReportService {
                             }
                         } else {
                             //TODO
-                            throw new IOException("No write permission");
+                            throw new IOException("No write permission: " + insideFolder.getAbsolutePath());
                         }
                     }
                 }
@@ -415,7 +415,7 @@ public class ComplaintHandlingReportService {
         params.put("authorTitle", let.getAuthorTitle());
         params.put("complimentaryClose", let.getComplimentaryClose());
         params.put("salutation", let.getSalutation());
-        if ("T".equals(let.getShowClosing()) && let.getClosingMtsn() > 0) {
+        if ("T".equals(let.getShowClosing()) && !isNull(let.getClosingMtsn()) && let.getClosingMtsn() > 0) {
             MemoRequestDTO mreq = new MemoRequestDTO("CH", null, let.getClosingMtsn());
             MemoResponseDTO dto = memoService.getMemoText(mreq, let.getBusinessUnit());
             params.put("closing", s + dto.getMemoHtml() + e);
@@ -1207,7 +1207,7 @@ public class ComplaintHandlingReportService {
                 ProcessReportExpandDTO exp = new ProcessReportExpandDTO(item);
                 chCcaData.add(exp);
             }
-            chEvalDataSource = new JRBeanCollectionDataSource(chCcaData);
+            chCcaDataSource = new JRBeanCollectionDataSource(chCcaData);
         }
 
         //CH Approval Data
@@ -1219,7 +1219,9 @@ public class ComplaintHandlingReportService {
             ProcessRepSectDTO sect = new ProcessRepSectDTO();
             approvalData.setSectContent1(sect);
 
-            sect.setDescriptionText(StringHelper.filterHtmlAddBodyHtml(chRecord.getApprovalText()));
+            sect.setDescriptionText(StringHelper.filterHtmlAddBodyHtml(memoService.getMemoText(
+                    new MemoRequestDTO("CH", "A", isNull(chRecord.getApprovalMtsn()) ? 0 : chRecord.getApprovalMtsn(),
+                            chRecord.getBusinessUnit()), chRecord.getBusinessUnit(), false).getMemoHtml()));
 
             if (!isNull(chRecord.getAttachGrpAppr()) && (chRecord.getAttachGrpAppr() > 0)) {
                 List<String> list = reportService.getAttachmentList(attachMgr, new AttachmentRequestDTO("CA", "A",
@@ -1310,7 +1312,7 @@ public class ComplaintHandlingReportService {
         parameters.put("chProcessReportPk", rptTemplate.getChProcessReportPk());
         parameters.put("closingText", rptTemplate.getClosingText());
         parameters.put("introduction", rptTemplate.getIntroductionText());
-        parameters.put("pageFooter", rptTemplate.getPageFooterText());
+        parameters.put("reportFooter", rptTemplate.getPageFooterText());
         parameters.put("pageHeader", rptTemplate.getPageHeaderText());
         parameters.put("reportStyle", rptTemplate.getReportStyle());
         parameters.put("reportTitle", rptTemplate.getReportTitle());
@@ -1353,8 +1355,8 @@ public class ComplaintHandlingReportService {
 
         parameters.put("chCcaDataSource", chCcaDataSource);
 
-        parameters.put("chApprovalsDataSource", chApprovalDataSource);
-        if (approvalData != null) {
+        parameters.put("chApprovalDataSource", chApprovalDataSource);
+        if (approvalData != null && approvalData.getSectContent1() != null) {
             parameters.put("chApprovalAttachments", approvalData.getSectContent1().getAttachmentNames());
             parameters.put("chApprovalText", approvalData.getSectContent1().getDescriptionText());
         } else {
@@ -1511,10 +1513,32 @@ public class ComplaintHandlingReportService {
         Map<String, String> columnHeaderValues = getColumnHeadersForChPareto(request.getGroupBy());
 
         String sql = complaintHandlingDAO.prepareChParetoResultSql(request);
-        List<ChParetoReportResultDTO> chParetoData = complaintHandlingDAO.getChParetoResult(request, businessUnitList);
-        chParetoData = chParetoData.stream()
-                .filter(record -> record.getGroupValue() != null)
-                .collect(Collectors.toList());
+        List<ChParetoReportResultDTO> tParetoData = complaintHandlingDAO.getChParetoResult(request, businessUnitList);
+        // combine blank if we have 2
+        List<ChParetoReportResultDTO> chParetoData = new ArrayList<>();
+        ChParetoReportResultDTO b = null;
+        for (ChParetoReportResultDTO rec : tParetoData) {
+            if ("<BLANK>".equals(rec.getGroupValue())) {
+                if (b == null) {
+                    b = rec;
+                } else {
+                    b.setCount(b.getCount() + rec.getCount());
+                }
+            } else {
+                chParetoData.add(rec);
+            }
+        }
+        // insert blank, if we have one, in correct position
+        if (b != null) {
+            int idx = 0;
+            for (idx = 0; idx < chParetoData.size(); idx++) {
+                ChParetoReportResultDTO rec = chParetoData.get(idx);
+                if (b.getCount() >= rec.getCount()) {
+                    break;
+                }
+            }
+            chParetoData.add(idx, b);
+        }
         JRBeanCollectionDataSource chParetoGroupDataSource = new JRBeanCollectionDataSource(chParetoData);
 
         Map params = new HashMap();

@@ -1,4 +1,4 @@
-// LINT_TAG D9A49781CDC590A4E5C1D10BB11B21E72348D296C5498288F1C1B567ECBDD69A
+// LINT_TAG F2416BD42A24AC1491265B8CE2983A5EB60D3686D4DC163D1D11065B8C98B0A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3203,10 +3203,8 @@ public class ComplaintHandlingDAO extends BaseDAO {
             default:
                 break;
         }
-        if(!"partNumber".equals(request.getGroupBy())) {
-            sb.append(" , CH_PRODUCT ");
-        }
-        sb.append(" WHERE 1 =1 ");
+        sb.append(" WHERE CH_IDENTIFICATION.BUSINESS_UNIT = :businessUnit ");
+        sb.append(" AND (CH_IDENTIFICATION.CH_TYPE in( :chTypeList) )");
         if("complaintCodeUpperPart".equals(request.getGroupBy()) || "complaintCodeLowerPart".equals(request.getGroupBy()) ) {
             sb.append(" AND CH_IDENTIFICATION.CH_TYPE IN (SELECT CH_TYPE FROM CH_TYPE " +
                     "WHERE CH_TYPE.ACTIVATE_WC = activateWC " +
@@ -3235,8 +3233,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             sb.append("AND (CH_IDENTIFICATION.CUSTOMER_NUMBER = :customer) ");
         }
 
-        sb.append(" AND (CH_IDENTIFICATION.BUSINESS_UNIT = :businessUnit) ");
-        sb.append(" AND (CH_IDENTIFICATION.CH_TYPE in( :chTypeList) )");
+
         if (request.getStatusList() != null && !request.getStatusList().isEmpty()) {
             sb.append(" AND (CH_IDENTIFICATION.CH_STATUS in ( :chStatusList )) ");
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 910E473C70C6578FBE988A39FAD6CD5D279BB5FE4B7DB540912605F851CE1B98
+// LINT_TAG E6F87E08F17E43707C932D737A94DF98FA01FA80395027923A27CF49913E30CB
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -188,6 +188,7 @@ public class Correct  extends DomainBase {
      private BigDecimal partStdCost;
      private BigDecimal workOrderCost;
      private String workCenterDesc;
+    private String owner;
 
     public Correct() {
         super();
@@ -337,6 +338,14 @@ public class Correct  extends DomainBase {
        this.caDocumentPriority = caDocumentPriority;
        this.salesOrderNumber = salesOrderNumber;
        this.salesOrderLineNumber = salesOrderLineNumber;
+    }
+
+    public String getOwner() {
+        return owner;
+    }
+
+    public void setOwner(String owner) {
+        this.owner = owner;
     }
 
     public String getWorkCenterDesc() {

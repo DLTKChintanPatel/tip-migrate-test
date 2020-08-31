@@ -1,4 +1,4 @@
-// LINT_TAG 8C44A1A063285FEB457AC3DD33F9B8991B164E162743A6381B728382063B1517
+// LINT_TAG 16E34CA2F402BC3AFAEB3FC675D3FAD4D45F41D790223EA4EA6EE25C9730AF3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.CaTypeExt;
 import com.tiptech.tipqadatamodel.dto.CaTypeFactoryCdRelDTO;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
@@ -69,11 +70,16 @@ public class CaTypeDAO extends BaseDAO {
     
     public CaType getCaType(String aTypeCode, long aTypeRev, List<String> aBusinessUnitList) {
         CaType caType;
+        CaTypeExt caTypeExt;
 
         if (aTypeRev > 0) {
             CaTypeHist caTypeHist = getCaType(aBusinessUnitList, aTypeRev, aTypeCode );
+            CaTypeExtHist caTypeExtHist = caTypeHist.getCaTypeExt();
             caType = new CaType();
+            caTypeExt = new CaTypeExt();
             BeanUtils.copyProperties(caTypeHist, caType, PropertyHelper.getNullPropertyNames(caTypeHist));
+            BeanUtils.copyProperties(caTypeExtHist, caTypeExt, PropertyHelper.getNullPropertyNames(caTypeExtHist));
+            caType.setCaTypeExt(caTypeExt);
         } else { //lgh 12/9/2015: get current type from NC_TYPE
             Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(CaType.class);
@@ -268,6 +274,13 @@ public class CaTypeDAO extends BaseDAO {
     
     public void updateSaveCaTypeRecord(CaType caType, boolean isNew) {
         Session session = sessionFactory.getCurrentSession();
+
+        CaTypeExt caExt = caType.getCaTypeExt();
+        if(caExt == null){
+            caExt = new CaTypeExt();
+        }
+        caType.setCaTypeExt(caExt);
+        caExt.setCaType(caType);
         
         if(isNew) {
             session.save(caType);

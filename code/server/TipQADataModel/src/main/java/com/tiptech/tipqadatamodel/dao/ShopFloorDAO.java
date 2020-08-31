@@ -1,4 +1,4 @@
-// LINT_TAG DE63CF81B9D2C890EC5C841610BC27F1BE2F99B0ECA1B1CD15BA41A4C006688
+// LINT_TAG 8F6FE412CD907482B6AAC4DBB54F78A85B107FD719853B42BE88F33FCB1868E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1483,11 +1483,30 @@ public class ShopFloorDAO extends BaseDAO {
                 + "           WHERE     SN_TRANS_HIST.WORK_ORDER = SFE_PRIORITY.WORK_ORDER\n"
                 + "                 AND (SFE_PRIORITY.BUSINESS_UNIT IN (:businessUnitList)))\n"
                 + "             AS PRIORITY,\n"
-                +"           SN_TRANS_HIST.BATCH_NUMBER\n"
+                +"           SN_TRANS_HIST.BATCH_NUMBER,\n"
+                +"           SFE_WORK_ORDER_GROUPS.GROUP_NUMBER\n"
                 + "    FROM SN_TRANS_HIST SN_TRANS_HIST\n"
                 + "         LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS\n"
                 + "             ON     (SN_TRANS_HIST.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER)\n"
                 + "                AND (G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList))\n"
+
+                + "    LEFT JOIN G_WORK_ORDER_OPERATION_STEPS WOS\n"
+                + "          ON SN_TRANS_HIST.WORK_ORDER = WOS.WORK_ORDER\n"
+                + "          AND SN_TRANS_HIST.OPERATION = WOS.OPERATION_CODE\n"
+                + "          AND SN_TRANS_HIST.STEP_ORDER = WOS.STEP_ORDER\n"
+                + "          AND SN_TRANS_HIST.STEP_ORDER_SUB = WOS.STEP_ORDER_SUB\n"
+                + "          LEFT JOIN SFE_WORK_ORDER_GROUPS\n"
+                + "          ON  (SFE_WORK_ORDER_GROUPS.SNSN = (\n"
+                + "                  SELECT MIN(STEP_SN)\n"
+                + "                  FROM G_WORK_ORDER_OPERATION_STEPS WOS_B\n"
+                + "                  WHERE WOS.WORK_ORDER = WOS_B.WORK_ORDER\n"
+                + "                  AND WOS.OPERATION_CODE = WOS_B.OPERATION_CODE\n"
+                + "                  AND WOS.STEP_ORDER = WOS_B.STEP_ORDER\n"
+                + "                  AND WOS.STEP_ORDER_SUB = WOS_B.STEP_ORDER_SUB\n"
+                + "                   AND WOS.BUSINESS_UNIT = WOS_B.BUSINESS_UNIT\n"
+                + "                  ))\n"
+                + "          AND(SN_TRANS_HIST.BATCH_NUMBER = SFE_WORK_ORDER_GROUPS.BATCH_NUMBER)\n"
+                + "          AND(SN_TRANS_HIST.BUSINESS_UNIT = SFE_WORK_ORDER_GROUPS.BUSINESS_UNIT)\n"
                 + "   WHERE     1 = 1\n"
                 + "         AND (SN_TRANS_HIST.PART_NUMBER = :partNumber)\n"
                 + "         AND (SN_TRANS_HIST.STEP_ORDER = :stepOrder)\n"
@@ -1610,6 +1629,7 @@ public class ShopFloorDAO extends BaseDAO {
             temp.setGenNcNumber( (String) item[88] );
             temp.setPriority( (String) item[89] );
             temp.setBatchNumber((String) item[90]);
+            temp.setGroupNumber((String) item[91]);
 
             response.add( temp );
         }

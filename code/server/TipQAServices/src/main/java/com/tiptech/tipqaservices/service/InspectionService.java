@@ -1,4 +1,4 @@
-// LINT_TAG 52DFCEAA4F2DE6A729A1329577173F97513240F8A09A45815D3E1692CB50E55F
+// LINT_TAG C0E7EAFF69EFEA5ABF7206E37438900D5C1A77C2D11DA9BE3B341770F60F5F4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1048,7 +1048,7 @@ public class InspectionService {
 //            }
 //            inspectQty = inspectQty.negate();
 
-            inspectionUtilService.updateWOAndWOOperationStepRecords( ipRec.getWorkOrder(), ipRec.getBusinessUnit(), null, ipRec.getOperationCode(), Math.toIntExact( ipRec.getStepOrder() ), Math.toIntExact( ipRec.getStepOrderSub() ), true, inspectQty, scrapQty, userInfo.getLoginId(), now );
+            inspectionUtilService.updateWOAndWOOperationStepRecords( ipRec.getWorkOrder(), ipRec.getBusinessUnit(), null, ipRec.getOperationCode(), ( ( ipRec.getStepOrder() != null ) ? Math.toIntExact( ipRec.getStepOrder() ) : 0 ), ( ( ipRec.getStepOrderSub() != null ) ? Math.toIntExact( ipRec.getStepOrderSub() ) : 0 ), true, inspectQty, scrapQty, userInfo.getLoginId(), now );
             
         }
         
@@ -2142,6 +2142,10 @@ public class InspectionService {
             if ( "T".equals( ipType.getUseDefIfnoCrit() ) ) {
                 // this will use the MBU if there is one, otherwise the BU
                 int idx = buList.size() - 1;
+                // for standalone business unit
+                if (buList.get(idx) == null || buList.get(idx).isEmpty()) {
+                    idx = 0;
+                }
                 List<IpCriteriaIntfc> defaultCriteriaList = inspectionDAO.getDefaultCriteria( buList.get( idx ), ipRec.getIptype() );
                 criteriaDTOList.addAll( loadDefaultCriteria( defaultCriteriaList, lotQty, ipType, buList.get( 0 ), ipRec.getPartNumber(), ipRec.getOperationCode() ) );
             } else {
@@ -2965,13 +2969,15 @@ public class InspectionService {
                         ipTransact = new IpTransact();
                         BeanUtils.copyProperties( ipTransact, ipRecord );
                     }
-                    
+
                     ipTransact.setDateTransact( currentDBDate );
                     ipTransact.setMrpStatus( "A" );
                     ipTransact.setWhoResp(req.getInspBy() );
                     ipTransact.setUidConfirmed( "F" );
                     ipTransact.setQuantity( ipRecord.getLotQty() );
-                    transactionDAO.saveIpTransact( ipTransact );
+                    //should be writing sn record not ip transact record -- piggy backing off serialized write sn record.
+                    writeSnTestInspectRecord( ipRecord, ipTransact );
+                    //transactionDAO.saveIpTransact( ipTransact );
                     writeWoUpdates = true;
                 }
             }
@@ -4938,7 +4944,7 @@ public class InspectionService {
     
     //Sample Size calculation
     public  BigDecimal getSampleSizeByCalulation(Session session, String planCode, String currentLevel, String inspectLevel, BigDecimal aql, String businessUnit, Long percentQty, String measurementType, BigDecimal lotQty) {
-        BigDecimal sampleSize = null;
+        BigDecimal sampleSize = BigDecimal.ZERO;
         String letter = null;
         //BigDecimal pq;
         GAqlSample gas;
@@ -4959,18 +4965,20 @@ public class InspectionService {
                 } else {
                     autoLevel = gAutoLevelDAO.getAutoLevel(currentLevel, businessUnit);
                 }
-                switch(autoLevel.getPlanCode()) {
-                    case "%":
-                        //pq = new BigDecimal(autoLevel.getPercentQty());
+                if (autoLevel != null) {
+                    switch(autoLevel.getPlanCode()) {
+                        case "%":
+                            //pq = new BigDecimal(autoLevel.getPercentQty());
 //                        sampleSize = lotQty.multiply(pq).divide(BigDecimal.valueOf(100), RoundingMode.CEILING);
-                        sampleSize = new BigDecimal(((double) autoLevel.getPercentQty()/100) * (lotQty).longValue()); //DDD: changed to mach iframe calculation
-                        break;
-                    case "F":
-                        sampleSize = new BigDecimal(autoLevel.getPercentQty());
-                        break;
-                    default:
-                        sampleSize = BigDecimal.ZERO;
-                        break;
+                            sampleSize = new BigDecimal(((double) autoLevel.getPercentQty()/100) * (lotQty).longValue()); //DDD: changed to mach iframe calculation
+                            break;
+                        case "F":
+                            sampleSize = new BigDecimal(autoLevel.getPercentQty());
+                            break;
+                        default:
+                            sampleSize = BigDecimal.ZERO;
+                            break;
+                    }
                 }
                 break;
             case "Z14":
@@ -5485,7 +5493,7 @@ public class InspectionService {
             }
             critRequest.setBusinessUnit(request.getBusinessUnit());
             
-            critList = inspectionDAO.getSpecificCriteriaForImport(critRequest, businessUnits);
+            critList = inspectionDAO.getSpecificCriteriaForImport(critRequest, businessUnits, ipSetup.getDfltKeyValue());
             
             if(!isNull(critList.getIpCriteriaHistList()) &&  critList.getIpCriteriaHistList().size() > 0){
                 if (critList.getIpCriteriaHistList().size() == 1) {
@@ -5496,7 +5504,7 @@ public class InspectionService {
                 if (missingCriteria.length() == 0) {
                     missingCriteria.append("Unable to Import all Criteria Results. The following Specific Criteria could not be found: ");                    
                 }
-                missingCriteria.append("/n");
+                missingCriteria.append("\n");
                 missingCriteria.append(measurementData.getCritCode());
             }
         }
