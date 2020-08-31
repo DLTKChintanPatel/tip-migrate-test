@@ -1,10 +1,9 @@
-// LINT_TAG 13D9BA8208B4BDBD48AA131CF5BCE2880CE5C0FEF470A4F86F60DCDC185FCD19
+// LINT_TAG 7A03DCA884CD7CEF912C62655674731E2C823F52D12215FB09F637F61E048BFE
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class TraceableBOMDomain {
-
     constructor () {
         this.clear();
     }
@@ -19,9 +18,12 @@ class TraceableBOMDomain {
         this.savedIsScreenReadOnly = false;
         this.currentRecordIndex = 0;
         this.currentSelectedRecord = {};
+        this.currentSelectedRecordOriginalData = {};
         this.traceableBOMUpperListGridData = [];
+        this.traceableBOMUpperListOriginalGridData = [];
+        this.traceableBOMUpperGridResults = [];
         this.query = {
-            active: true
+            "active": true
         };
         this.itemConfigRequired = null;
         this.modKeyMemo = '';
