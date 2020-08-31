@@ -51,14 +51,14 @@ class HelpFormController {
 
     //This method reads the alais.xml file to find the path to the (default) .htm file that holds the content for the modal.
     getFile() {
-        var alaisFilePath = "./scripts/helpDoc/WHP/Data/Alias.xml";
+        var alaisFilePath = "../mchelp/helpDoc/WHP/Data/Alias.xml";
 
         $.get(alaisFilePath, function (data) {
             var dataInString = new XMLSerializer().serializeToString(data);     //Converts .xml file object to a string.
             var dataPath = dataInString.substring(dataInString.indexOf("\"" + fileHelpPage + "\"") + fileHelpPage.length + 2).trim();   //This uses the help page name passed from the html to lookup the correct line in the alias.xml.
             dataPath = dataPath.substring(dataPath.indexOf("Link=") + 5, dataPath.indexOf("ResolvedId")).trim();    //This gets the path after Link=" to ResolvedId.
 
-            var countThingsToRemove = (dataPath.match(/"/g) || []).length;      //Counts the things amount of " to remove. 
+            var countThingsToRemove = (dataPath.match(/"/g) || []).length;      //Counts the things amount of " to remove.
 
             while (countThingsToRemove > 0) {                       //Removes the " from the path.
                 dataPath = dataPath.replace("\"", "").trim();
@@ -69,7 +69,7 @@ class HelpFormController {
                 dataPath = dataPath.substring(1);
             }
 
-            var filePath = "./scripts/helpDoc/WHP/Content/" + dataPath;       //The path of the file to read in loadContents method.
+            var filePath = "../mchelp/helpDoc/WHP/Content/" + dataPath;       //The path of the file to read in loadContents method.
             childScope.loadContents(filePath);
         });
     }
@@ -205,7 +205,8 @@ class HelpFormController {
 
     //Open the Madcap web help page in a new tab. This method is called from a button press in the html.
     openHelp() {
-        FMCOpenHelp(fileHelpPage, null, null, null, null);
+        window.open('../mchelp/mchelp.html?docId=' + fileHelpPage, '_blank');
+        // FMCOpenHelp(fileHelpPage, null, null, null, null);
     }
 
     //This method will reset the focus to the element that called it when the user presses either the close or x button.
