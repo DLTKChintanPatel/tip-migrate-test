@@ -1,4 +1,4 @@
-// LINT_TAG E57E04CBBC8331EE15E5D0AC180E84590C5EF9FB03B318F5420E17781C21D0E3
+// LINT_TAG 3FE15DAD5D35564A60764A3A419530A1B6B860ECF8EADC72392C017EF4D40AC4
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -37,6 +37,8 @@ class loginIdListController extends LoginIdController {
         let self = this;
         this.loginIdListGridCanEdit = false; //This grid cannot be edited now since there is no save code.
         this.loadData();
+
+        this.setMenuItemAccess("ACfrmLoginIdSetup318");
 
         $scope.$on( 'tip:logout', () => {
             $log.info("loginIdList tip:logout");

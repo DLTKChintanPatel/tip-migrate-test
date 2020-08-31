@@ -16,10 +16,10 @@
                 </div>
                 <div class="col-md-4 has-feedback">
                     <input type="text" maxlength="20" class="form-control" id="personnelIdFld"
-                    ng-model="vm.domain.currentSelectedLoginIdDetail.personnelId" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.disablePersonnelId"
+                    ng-model="vm.domain.currentSelectedLoginIdDetail.personnelId" ng-disabled="(vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || vm.domain.disablePersonnelId"
                     ng-change="vm.domain.loginIdDataModified = true;vm.dataModified()" ng-blur="!vm.domain.isScreenReadOnly && vm.personnelIdInserted()" name="personnelIdFld"
-                    autocomplete="off"><span ng-click="!vm.domain.isScreenReadOnly && vm.openPersonnelIdFindFormModal()"
-                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="vm.domain.isScreenReadOnly || vm.domain.disablePersonnelId"
+                    autocomplete="off"><span ng-click="!(vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E')  && vm.openPersonnelIdFindFormModal()"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-hide="(vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || vm.domain.disablePersonnelId"
                     class="form-control-feedback" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_ID, 'Personnel_ID', '1a3e812f25442453c7ab484e322d7cf9b0c6e211706943c89396070a1bad600f:1')">
                 <i class="fa fa-ellipsis-v"></i></span>
                 </div>
@@ -33,8 +33,8 @@
                 <button class="btn" title="End"  ng-click="vm.lastRecord()" ng-disabled="vm.domain.isEditMode || vm.domain.isCreatingNew"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn" title="New" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.createNewLoginId()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew || vm.domain.cantAddNewLoginId"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Delete" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.deleteData()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.isEditMode || vm.domain.isCreatingNew"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                <button class="btn" title="Save" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.saveData()" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.isEditMode"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-                <button class="btn" title="Cancel" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.cancelData()" ng-disabled="vm.domain.isScreenReadOnly || !(vm.domain.isEditMode || vm.domain.isCreatingNew)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+                <button class="btn" title="Save" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.saveData()" ng-disabled="(vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !vm.domain.isEditMode"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn" title="Cancel" ng-hide="vm.domain.showingInactiveRecords" ng-click="vm.cancelData()" ng-disabled="(vm.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != 'E') || !(vm.domain.isEditMode || vm.domain.isCreatingNew)"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn btn-md btn-primary" ng-click="vm.reactivateLoginId()" ng-hide="!vm.domain.showingInactiveRecords">{{vm.vari[0].REACTIVATE}}</button>
             </div>
         </div>

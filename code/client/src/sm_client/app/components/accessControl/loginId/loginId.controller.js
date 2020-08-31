@@ -1,4 +1,4 @@
-// LINT_TAG 1F863089C69F2FE8BEECF3D7A3AA910AC27A34B5A18695730A915C57413B87F3
+// LINT_TAG 5BF97D14BD7F14C3A7CF1886526EE2DD7EE29BD4C6C9E0818CF727D878CF7841
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -151,7 +151,7 @@ class LoginIdController extends ComponentController {
     }
 
     userCanEditPage(menuItem) {
-        return (this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != "V" && !this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].accessType == 'E');
+        return (this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType != "V" && !this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) && this.userData.menuAccessMap[menuItem].accessType == 'E' && this.domain.acPwAdmin && this.domain.acPwAdmin.alwFullOrLimitedLoginEdit != 0);
     }
 
     firstRecord() {

@@ -1,4 +1,4 @@
-// LINT_TAG 97018EB07E5085C6D7DE3C2F78ECEB8835419901A14C0D62D1E7181A9EDF39F
+// LINT_TAG 51858F9335BFC203B3F9BF9B9AE33655C89D4AA0C019BC720DA9D657E33169D1
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -19,9 +19,7 @@ class LoginIdQueryController extends LoginIdController {
         if (!this.$state.previousState.name.includes("app.accesscontrol.loginid")) {
             this.initializeVariables();
         }
-        if ( this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V" ) {
-            this.domain.isScreenReadOnly = true;
-        }
+        this.setMenuItemAccess("ACfrmLoginIdSetup318");
         this.loginIdQueryService = loginIdQueryService;
         this.parentScope = $scope.$parent.$parent;
         let self = this;
