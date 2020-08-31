@@ -1,4 +1,4 @@
-// LINT_TAG 9EE00D966042CD00B36298293BB495BE483DA4ED0F24F85E69579D41F85D9069
+// LINT_TAG CE695FA871AA7DA960A8631E2333FB45B0A2AF8B90B8E686DA2912CA8D940900
 'use strict';
 import $log from 'hlog';
 
@@ -33,6 +33,7 @@ class IpTypeParamsDomain {
         this.manufacturerDisabled = true;
         // this.criteriaStatusList = [];
         this.partInformationList = [];
+        this.riPwAdmin = {};
     }
 
     clear () {

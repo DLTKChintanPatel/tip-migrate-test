@@ -2,9 +2,9 @@
     <div class="row">
         <div class="col-sm-12">
             <span ng-hide="vm.isRiMasterViewOnly()">
-                <button class="btn btn-default" ng-attr-title="{{vm.vari[0].SKIP_LOT_MASS_UPDATE }}" ng-click="vm.massUpdatePopup()" ng-disabled="!vm.multipleSelection"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].SKIP_LOT_MASS_UPDATE }}</div></button>
+                <button class="btn btn-default" ng-attr-title="{{vm.vari[0].SKIP_LOT_MASS_UPDATE }}" ng-click="vm.massUpdatePopup()" ng-disabled="vm.domain.riPwAdmin.allowMassUpdateMaster != 'T' || !vm.multipleSelection"><div class="fixed-length" style="width: 90px;">{{vm.vari[0].SKIP_LOT_MASS_UPDATE }}</div></button>
                 <label>
-                    <input type="checkbox" id="multipleSelection" ng-click="vm.toggleSelection()" ng-model="vm.multipleSelection" ng-disabled="!vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I'">
+                    <input type="checkbox" id="multipleSelection" ng-click="vm.toggleSelection()" ng-model="vm.multipleSelection" ng-disabled="vm.domain.riPwAdmin.allowMassUpdateMaster != 'T' || !vm.domain.selectedListRow || vm.domain.selectedListRow.rstatus == 'I'">
                     {{vm.vari[0].MULTIPLE_SELECTIONS}}
                 </label>
             </span>       
