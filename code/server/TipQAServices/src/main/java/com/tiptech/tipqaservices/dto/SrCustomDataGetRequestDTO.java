@@ -1,4 +1,4 @@
-// LINT_TAG E9F2A5963F8B3384A912AFD460389E9E9E07A1E29DB4B1A9074E6899C4EEAD61
+// LINT_TAG 3D840EECF9EC0CC811225EA819103AEEACE3CA804AA2E9647273B2A5B7628F9D
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -6,18 +6,18 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 
 public class SrCustomDataGetRequestDTO {
-    private List<Long> elementId;
+    private List<Long> elementIdList;
     private String vnumber;
     private String siteCode;
     private String screenName;
     private String businessUnit;
 
-    public List<Long> getElementId() {
-        return elementId;
+    public List<Long> getElementIdList() {
+        return elementIdList;
     }
 
-    public void setElementId(List<Long> elementId) {
-        this.elementId = elementId;
+    public void setElementIdList(List<Long> elementIdList) {
+        this.elementIdList = elementIdList;
     }
 
     public String getVnumber() {

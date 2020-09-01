@@ -1,4 +1,4 @@
-// LINT_TAG 6C3F802B4F850855A70B63D215EFB6B8E07EE8FF7F31818EEF34DC44C5F453EB
+// LINT_TAG AE131C9BE2B7FA3F3C8E407F11204B1C6FC68DEE89485619941E889A426F78E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2528,8 +2528,8 @@ public class CustomDataCaptureService {
 
     public SrCustomDataGetResponseDTO getSrCustomElementsData(SrCustomDataGetRequestDTO request) throws SQLException{
         SrCustomDataGetResponseDTO response = new SrCustomDataGetResponseDTO();
-        if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
-            List<Long> elementIdList = request.getElementId();
+        if(request.getElementIdList() != null && !request.getElementIdList().isEmpty() && !StringHelper.isNullorEmpty(request.getScreenName())) {
+            List<Long> elementIdList = request.getElementIdList();
             List<SrCustomData> savedData = customElementDao.getSrCustomElementsData(request.getVnumber(), request.getSiteCode(),
                     request.getScreenName(), elementIdList, request.getBusinessUnit());
             response.setCustomElementsData(savedData);
@@ -2540,7 +2540,7 @@ public class CustomDataCaptureService {
     public CustomElementSaveResponseDTO saveSrCustomData(SrCustomDataSaveRequestDTO req) throws SQLException, Exception{
         CustomElementSaveResponseDTO response = new CustomElementSaveResponseDTO();
         boolean success = true;
-        if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty()) {
+        if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty() && !StringHelper.isNullorEmpty(req.getScreenName())) {
             success = this.saveSrCustomElementData(req.getCustomElementsData(), req.getLoginId(), req.getVnumber(),
                     req.getSiteCode(), req.getScreenName(), req.getBusinessUnit());
         }
@@ -2556,23 +2556,7 @@ public class CustomDataCaptureService {
                     siteCode, screenName, businessUnit);
             SrCustomData srCustomData = new SrCustomData();
             if(srCustomDataOld != null) {
-                if((StringHelper.isNullorEmpty(srCustomDataOld.getTextValue()) ? StringHelper.isNullorEmpty(elementData.getTextValue())
-                            : srCustomDataOld.getTextValue().equals(elementData.getTextValue()))
-                        && ((srCustomDataOld.getNumberValue() == null) ? (elementData.getNumberValue() == null)
-                            : (srCustomDataOld.getNumberValue().compareTo(elementData.getNumberValue()) == 0))
-                        && ((srCustomDataOld.getTextMtsn()== 0) ? (elementData.getTextMtsn() == 0)
-                            : srCustomDataOld.getTextMtsn() == elementData.getTextMtsn())
-                        && ((srCustomDataOld.getAttachmentGrp()== 0) ? (elementData.getAttachmentGrp() == 0)
-                            : srCustomDataOld.getAttachmentGrp() == elementData.getAttachmentGrp())
-                        && ((srCustomDataOld.getStartTime() == null) ? (elementData.getStartTime() == null)
-                            : (elementData.getStartTime() != null) && (srCustomDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
-                        && ((srCustomDataOld.getEndTime()== null) ? (elementData.getEndTime() == null)
-                            : (elementData.getEndTime() != null) && (srCustomDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
-                        && ((srCustomDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null)
-                            : (srCustomDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
-                        && (!elementData.isIsMemoTextChanged())
-                        && ((srCustomDataOld.getDateValue() == null) ? (elementData.getDateValue() == null)
-                            : (elementData.getDateValue() != null) && (srCustomDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))) {
+                if(!isSrCustomDataModified(srCustomDataOld, elementData)) {
                     //skip the iteration without saving data if data is not being modified
                     continue;
                 }
@@ -2617,6 +2601,30 @@ public class CustomDataCaptureService {
             response.setAssetSpecData(assetSpecData);
         }
         return response;
+    }
+
+    private boolean isSrCustomDataModified(SrCustomData srCustomDataOld, NcCustomElementDataDTO elementData) {
+        boolean respone = true;
+        if((StringHelper.isNullorEmpty(srCustomDataOld.getTextValue()) ? StringHelper.isNullorEmpty(elementData.getTextValue())
+                    : srCustomDataOld.getTextValue().equals(elementData.getTextValue()))
+                && ((srCustomDataOld.getNumberValue() == null) ? (elementData.getNumberValue() == null)
+                    : (srCustomDataOld.getNumberValue().compareTo(elementData.getNumberValue()) == 0))
+                && ((srCustomDataOld.getTextMtsn()== 0) ? (elementData.getTextMtsn() == 0)
+                    : srCustomDataOld.getTextMtsn() == elementData.getTextMtsn())
+                && ((srCustomDataOld.getAttachmentGrp()== 0) ? (elementData.getAttachmentGrp() == 0)
+                    : srCustomDataOld.getAttachmentGrp() == elementData.getAttachmentGrp())
+                && ((srCustomDataOld.getStartTime() == null) ? (elementData.getStartTime() == null)
+                    : (elementData.getStartTime() != null) && (srCustomDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
+                && ((srCustomDataOld.getEndTime()== null) ? (elementData.getEndTime() == null)
+                    : (elementData.getEndTime() != null) && (srCustomDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
+                && ((srCustomDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null)
+                    : (srCustomDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
+                && (!elementData.isIsMemoTextChanged())
+                && ((srCustomDataOld.getDateValue() == null) ? (elementData.getDateValue() == null)
+                    : (elementData.getDateValue() != null) && (srCustomDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))) {
+            respone = false;
+        }
+        return respone;
     }
     
 }
