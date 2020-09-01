@@ -1,4 +1,4 @@
-// LINT_TAG 4F4B28EDD111A795CAFD134D6D1E1D241D19B771EC34F513527390AE906969C0
+// LINT_TAG C3C14992EF199E081F93930F226B285F0BA3F4807883FACCE49EEFF7CF5C9D3
 'use strict';
 import $log from 'hlog';
 
@@ -434,6 +434,18 @@ class ShopFloorExecutionService {
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.heatCode;
                     if (options.data.traceByHeatCode === 'T') {
+                        container.css('background-color', '#3693F8');
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'traceCode',
+                "allowEditing": userCanEdit,
+                "caption":      lang.TRACE_CODE,
+                "cellTemplate": function (container, options) {
+                    container[0].innerText = options.data.traceCode;
+                    if (options.data.traceByTraceCode === 'T') {
                         container.css('background-color', '#3693F8');
                     }
                 }
