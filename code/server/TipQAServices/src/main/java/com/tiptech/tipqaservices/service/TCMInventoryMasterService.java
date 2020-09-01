@@ -1,4 +1,4 @@
-// LINT_TAG F7B59BCBCD2784AE3FDE2F254468DD04BB5C90709D1C44187514E987C9A589FB
+// LINT_TAG 49FD927965DC788C7F54F56DA844F4B61E1D88AF8B298B5E6240BAEC46DAE1C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -401,6 +401,17 @@ public class TCMInventoryMasterService {
                         response.setFname(acIds.getFirstname());
                         response.setLname(acIds.getLastname());
                     }
+                }
+            }
+            if(StringHelper.isNullorEmpty(response.getMessage())){
+                List<RiTransact> transList = riTransactDAO.getRiTransactByReceiver(riRecord.getBusinessUnit(), tcmInventory.getReceiverNumber());
+                BigDecimal transQty = BigDecimal.ZERO;
+                for(RiTransact trans : transList) {
+                    transQty = transQty.add(trans.getQtySn());
+                }
+                RiTransact rTrans = riTransactDAO.getRiTransactRec(riRecord.getBusinessUnit(), tcmInventory.getLotCode(), tcmInventory.getReceiverNumber());
+                if((riRecord.getLotQty().compareTo(transQty) == -1 || riRecord.getLotQty().compareTo(transQty) == 0) && isNull(rTrans)) {
+                    response.setMessage("RECEIVER_HAS_NO_REMAINING_OPEN_QTY_PLEASE_ENTER_ALLOCATED_LOT");
                 }
             }
         }
