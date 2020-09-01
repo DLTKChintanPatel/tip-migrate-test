@@ -4,8 +4,8 @@ import $log from 'hlog';
 import AmCommonCriteriaController from './amCommonCriteria.controller';
 
 class AmCommonCriteriaStateController extends AmCommonCriteriaController {
-    constructor ( dataService, amcommoncriteriadomain, amCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
-        super( 'amcommoncriteria', dataService, amcommoncriteriadomain, amCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout );
+    constructor ( dataService, amcommoncriteriadomain, amCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
+        super( 'amcommoncriteria', dataService, amcommoncriteriadomain, amCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService );
         this.scope = $scope;
         this.activate();
     }
