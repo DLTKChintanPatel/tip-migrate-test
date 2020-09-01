@@ -1,4 +1,4 @@
-// LINT_TAG 8BC7AB9B74E8915A7B1E6978E4D6B38423C0D3E978C34F8129B14190958D36E8
+// LINT_TAG 59F3B39F30294E02A94F11F9797DFE41CBBE67FA9F94E49B6D8D4E7B904FCDB7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -435,7 +435,10 @@ public class SupplierMasterDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int i = 56;
+                int i = 53;
+                if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
+                    i = 57;
+                }
                 for ( SelectDTO s : selects ) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
