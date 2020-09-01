@@ -13,8 +13,10 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -606,5 +608,14 @@ public class DateUtils {
                 && (dateRangeMax.equals(theDate) || dateRangeMax.after(theDate));
     }
 
+    public Date getGreatestDate(List<Date> dateList) {
+        Date date;
+        try {
+            date = Collections.max(dateList);
+        } catch (Exception e) {
+            date = null;
+        }
+        return date;
+    }
 
 }
