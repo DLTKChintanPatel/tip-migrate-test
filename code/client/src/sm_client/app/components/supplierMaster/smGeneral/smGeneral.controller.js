@@ -1,4 +1,4 @@
-// LINT_TAG C2C0E517BBBCE4AED64781A859083E626C083244F91628775E846580E74B8885
+// LINT_TAG E47BB4C0876D3427EA10AE1EE7D350078F792E0FE445DB27B46AEA9B374526C9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -149,6 +149,9 @@ class SmGeneralController extends SupplierMasterController {
         $scope.$on('SR_RECORD_CREATE', function () {
             self.clickAdd();
         });
+
+        let displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("SMGeneralParentId", displayAdminPane);
     }
 
     populateCodes() {
@@ -322,7 +325,9 @@ class SmGeneralController extends SupplierMasterController {
             }
         };
 
-        if (this.userData.isWebAdmin == false || this.isFromSupplierCategoryUIConfig == false) {
+        if (this.userData.isWebAdmin == false
+            || this.isFromSupplierCategoryUIConfig == false
+            || (this.supplierCategoryDomain && this.supplierCategoryDomain.isSrSetupReadOnly)) {
             this.sortableOptionsSMDrawer = {
                 "disabled": true,
             };

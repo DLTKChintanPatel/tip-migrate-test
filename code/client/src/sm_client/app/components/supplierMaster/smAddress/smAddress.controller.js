@@ -1,4 +1,4 @@
-// LINT_TAG C37DF7FB6E3BDBDC2D666E92B3A8991B1412B69A0688E506F0B6D7382FFE5F19
+// LINT_TAG 415AE6A4DC372AE3575BFE83E6ACC15BA1665BFF9A30FC61A07CA3267E85340C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -129,6 +129,8 @@ class SmAddressController extends SupplierMasterController {
         });
 
         this.loginIdFindFromData = '';
+        let displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("SMAddressParentId", displayAdminPane);
     }
 
     activate() {
@@ -191,7 +193,9 @@ class SmAddressController extends SupplierMasterController {
                 this.updating = false;
             }
         };
-        if (this.userData.isWebAdmin == false || this.isFromSupplierCategoryUIConfig == false) {
+        if (this.userData.isWebAdmin == false
+            || this.isFromSupplierCategoryUIConfig == false
+            || (this.supplierCategoryDomain && this.supplierCategoryDomain.isSrSetupReadOnly)) {
             this.sortableOptionsSMDrawer = {
                 "disabled": true,
             };

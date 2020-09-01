@@ -1,4 +1,4 @@
-// LINT_TAG 4ADEC4EE47CC1BA2BFD8CF375D19D044C99E617BD27EDE4C164B631F88CE3937
+// LINT_TAG 7481D802A20A3ACFFCB3286EC96D1F88954D3F66828450F691294A8A7E4C98A1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -92,6 +92,9 @@ class SmSurveyResultsController extends SupplierMasterController {
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
             this.loadUILayout();
         });
+
+        let displayAdminPane = false;
+        this.handleAdminUIPaneOpenClose("SMSurveyResultsParentId", displayAdminPane);
 
         $scope.$on('tip:logout', () => {
             $log.info("smGeneral tip:logout");
@@ -258,7 +261,9 @@ class SmSurveyResultsController extends SupplierMasterController {
             }
         };
 
-        if (this.userData.isWebAdmin == false || this.isFromSupplierCategoryUIConfig == false) {
+        if (this.userData.isWebAdmin == false
+            || this.isFromSupplierCategoryUIConfig == false
+            || (this.supplierCategoryDomain && this.supplierCategoryDomain.isSrSetupReadOnly)) {
             this.sortableOptionsSMDrawer = {
                 "disabled": true
             };
