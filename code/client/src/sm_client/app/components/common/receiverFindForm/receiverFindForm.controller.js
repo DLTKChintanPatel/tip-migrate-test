@@ -1,4 +1,4 @@
-// LINT_TAG 9D43A6009BF71EDD063EC1E57935A09556CF987500DB9791274C6C567C3EF52D
+// LINT_TAG EC68B160FA5781729B964AF02E6161A73FC06129B8F76630FA96017FF3982527
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -279,7 +279,14 @@ class ReceiverFindFormController {
     }
 
     clearFields () {
-        this.findForm = {};
+        let savedPartNumber = this.isPartNumReadOnly ? this.findForm.partNumber : null;
+        let savedSupplier = this.isSupplierReadOnly ? this.findForm.supplier : null;
+        let savedSiteCode = this.isSupplierReadOnly ? this.findForm.siteCode : null;
+        this.findForm = {
+            "partNumber": savedPartNumber,
+            "supplier":   savedSupplier,
+            "siteCode":   savedSiteCode
+        };
         this.findForm.routingReleased = true;
         this.receiverRowData = {};
     }
