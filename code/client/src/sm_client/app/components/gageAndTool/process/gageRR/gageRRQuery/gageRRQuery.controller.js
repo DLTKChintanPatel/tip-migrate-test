@@ -1,4 +1,4 @@
-// LINT_TAG C3939F0B9206D9CE75C84DA85014EEDE2FF26B10CB53303089844234C5700B1B
+// LINT_TAG D82B4789CB7FE7F5E618507892E4AE9F56B193B97E2E465445EE3B28FE8C0687
 'use strict';
 import $log from 'hlog';
 import GageRRController from '../gageRR.controller';
@@ -6,7 +6,6 @@ import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/pa
 import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
 import { openAssetNumberFindForm } from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openAssetFamilyFindForm } from '../../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
-
 
 class GageRRQueryController extends GageRRController {
     constructor(gageRRQueryService, dataService, $state, gagerrdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -16,10 +15,11 @@ class GageRRQueryController extends GageRRController {
         this.fromState = $stateParams.fromState;
         this.gageRRQueryService = gageRRQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -39,18 +39,17 @@ class GageRRQueryController extends GageRRController {
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
         }, this);
-        
+
         if (!this.$state.previousState.name.includes('gagerr')) {
             this.initializeVariables();
         }
 
         this.domain.setCurrentGridResults(this.domain.gageRRGridData);
-
     }
 
-    initializeVariables(){
+    initializeVariables() {
         this.domain.queryObject.session = null;
-        this.domain.queryObject.customer ="";
+        this.domain.queryObject.customer = "";
         this.domain.queryObject.partNumber = "";
         this.domain.queryObject.nominal = null;
         this.domain.queryObject.tolerancePlus = null;
@@ -62,83 +61,82 @@ class GageRRQueryController extends GageRRController {
         this.domain.queryObject.toolFamily = "";
     }
 
-    performQuery(){
-        let params ={
-            businessUnit: this.userData.businessUnit,
-            session: this.domain.queryObject.session,
-            customer: this.domain.queryObject.customer,
-            partNumber: this.domain.queryObject.partNumber,
-            nominal: this.domain.queryObject.nominal,
-            tolerancePlus: this.domain.queryObject.tolerancePlus,
-            toleranceMinus: this.domain.queryObject.toleranceMinus,
-            gageNumber: this.domain.queryObject.gageNumber,
-            performedBy: this.domain.queryObject.performedBy,
-            toolFamily: this.domain.queryObject.toolFamily,
-            dateStartedFrom: this.domain.queryObject.dateStartedFrom ? this.dateToFrmtDate(this.domain.queryObject.dateStartedFrom) : this.domain.queryObject.dateStartedFrom,
-            dateStartedTo: this.domain.queryObject.dateStartedTo ? this.dateToFrmtDate(this.domain.queryObject.dateStartedTo) : this.domain.queryObject.dateStartedTo,
-        }
+    performQuery() {
+        let params = {
+            "businessUnit":    this.userData.businessUnit,
+            "session":         this.domain.queryObject.session,
+            "customer":        this.domain.queryObject.customer,
+            "partNumber":      this.domain.queryObject.partNumber,
+            "nominal":         this.domain.queryObject.nominal,
+            "tolerancePlus":   this.domain.queryObject.tolerancePlus,
+            "toleranceMinus":  this.domain.queryObject.toleranceMinus,
+            "gageNumber":      this.domain.queryObject.gageNumber,
+            "performedBy":     this.domain.queryObject.performedBy,
+            "toolFamily":      this.domain.queryObject.toolFamily,
+            "dateStartedFrom": this.domain.queryObject.dateStartedFrom ? this.dateToFrmtDate(this.domain.queryObject.dateStartedFrom) : this.domain.queryObject.dateStartedFrom,
+            "dateStartedTo":   this.domain.queryObject.dateStartedTo ? this.dateToFrmtDate(this.domain.queryObject.dateStartedTo) : this.domain.queryObject.dateStartedTo,
+        };
         let self = this;
         this.gageRRQueryService.getGageRrQueryResult(params).then(data =>{
             $log.info("getGageRrQueryResult: ", data);
-            if(data.message){
+            if (data.message) {
                 let warningMessage = self.getVariMessage(data.message);
                 self.dialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-            else{
+            } else {
                 this.domain.clear();
                 this.domain.gageRRGridData = data.gageRRAnalysisList || [];
                 this.$state.go( 'app.gagerr.gagerrlist' );
             }
-        })
+        });
     }
 
-    clearScreen(){
+    clearScreen() {
         this.initializeVariables();
     }
 
-    openPartNumberFindFormModal(){
+    openPartNumberFindFormModal() {
         openPartNumberFindForm(this, true);
     }
 
-    partNumberFindFormGridClickOK(selectedRows){
+    partNumberFindFormGridClickOK(selectedRows) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(selectedRows && selectedRows.length > 0){
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.partNumber = selectedRows[0].partNumber;
         }
     }
 
-    openCustomerFindFormModal(){
-        angular.element("#customerQuery").modal("show")
+    openCustomerFindFormModal() {
+        angular.element("#customerQuery").modal("show");
         openCustomerFindForm(this, null);
     }
 
-    customerFindFormGridClickOK(selectedListRows){
-        angular.element("#customerQuery").modal("hide")
-        if(selectedListRows && selectedListRows.length > 0){
+    customerFindFormGridClickOK(selectedListRows) {
+        angular.element("#customerQuery").modal("hide");
+        if (selectedListRows && selectedListRows.length > 0) {
             this.domain.queryObject.customer = selectedListRows[0].customer;
         }
     }
 
-    openAssetNumberFindFormModal(){
+    openAssetNumberFindFormModal() {
         angular.element("#assetNumberQuery").modal("show");
         openAssetNumberFindForm(this, false, null, null);
     }
 
-    assetNumberFindFormGridClickOK(selectedRows){
-        angular.element('#assetNumberQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    assetNumberFindFormGridClickOK(selectedRows) {
+        angular.element('#assetNumberQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.gageNumber = selectedRows[0].toolNum;
         }
     }
 
-    openAssetFamilyFindFormModal(){
+    openAssetFamilyFindFormModal() {
         angular.element("#assetFamilyQuery").modal("show");
         openAssetFamilyFindForm(this, false);
     }
 
-    assetFamilyFindFormGridClickOK(selectedRows){
-        angular.element('#assetFamilyQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    assetFamilyFindFormGridClickOK(selectedRows) {
+        angular.element('#assetFamilyQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.queryObject.toolFamily = selectedRows[0].toolFamily;
         }
     }
@@ -167,8 +165,7 @@ class GageRRQueryController extends GageRRController {
                 break;
         }
         return doLogout;
-     }
-  
+    }
 }
 
 export default GageRRQueryController;

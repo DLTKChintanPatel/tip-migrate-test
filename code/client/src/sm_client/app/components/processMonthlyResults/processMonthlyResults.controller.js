@@ -1,4 +1,4 @@
-// LINT_TAG A229BADC0F69B83DD75E6F4DA2F7C44F0D3E70F1EB005FB36B674C1012ED5966
+// LINT_TAG 114548D0066AB6620E867EE03B8A39DAFC8C2914C7F3F08ABD1E48D6C7D0D310
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -38,6 +38,7 @@ class ProcessMonthlyResultsController extends ComponentController {
         this.fromDateFormat = "";
         this.toDateFormat = "";
         this.vari = this.dataService.returnLanguage();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         let self = this;
 
         if (!this.vari) {

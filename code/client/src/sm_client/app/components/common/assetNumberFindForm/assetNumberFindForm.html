@@ -54,7 +54,7 @@
                                     <label>{{vm.vari[0].TOOL_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" class="form-control" capitalize="true" ng-model="vm.findForm.gtype" ng-disabled="vm.gtDataReadOnly == true" name="none" autocomplete="off"/>
+                                    <input id="findFormGtype" type="text" class="form-control" capitalize="true" ng-model="vm.findForm.gtype" ng-disabled="vm.gtDataReadOnly == true" name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
@@ -62,7 +62,7 @@
                                     <label>{{vm.vari[0].STOCK_ROOM}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" class="form-control" capitalize="true" ng-model="vm.findForm.stockRoom" ng-disabled="vm.gtDataReadOnly == true" name="none" autocomplete="off"/>
+                                    <input id="findFormStockRoom" type="text" class="form-control" capitalize="true" ng-model="vm.findForm.stockRoom" ng-disabled="vm.gtDataReadOnly == true" name="none" autocomplete="off"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows" ng-if="vm.isForTransfer">

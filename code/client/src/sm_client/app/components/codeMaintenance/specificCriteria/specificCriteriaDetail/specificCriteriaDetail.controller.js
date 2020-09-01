@@ -1,4 +1,4 @@
-// LINT_TAG 9A95E018094584C36419A162F8D4096BDADE3F66AE6DB82B68A0245AB75EB2C2
+// LINT_TAG E7D041C960B10B25FA6409B9BEE8BC27B0E29F5CE40BC8B657148545F640AACB
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -40,6 +40,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "save":   true,
             "cancel": true
         };
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         $scope.$on( 'tip:logout', () => {
             $log.info( "specificCriteriaDetail tip:logout" );
             self.removeOrAddListeners( false );

@@ -1,4 +1,4 @@
-// LINT_TAG D33886A2B2040277FAF4AB92A74B306E3BDC23FD84E0FCA0C90518CBC5F6C2A0
+// LINT_TAG C262659FB501C8FF1E66D89F3FEC23C0506682559AC09CB4F6E82155C9F4911D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -305,14 +305,14 @@ class AmTypeController extends ComponentController {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.amTypes) {
+                if (data.amTypes && data.amTypes.length > 0) {
                     this.domain.amTypeGridData = data.amTypes;
-                    if (data.amTypes.length) {
-                        this.domain.currentSelectedRecord = this.domain.amTypeGridData[0];
-                        this.domain.currentRecordIndex = 0;
-                    }
+                    this.domain.currentSelectedRecord = this.domain.amTypeGridData[0];
+                    this.domain.currentRecordIndex = 0;
                 } else {
                     this.domain.amTypeGridData = [];
+                    this.domain.currentSelectedRecord = {};
+                    this.domain.currentRecordIndex = -1;
                 }
                 this.domain.amTypeGridOriginalData = angular.copy(this.domain.amTypeGridData);
                 this.domain.firstLoad = true;

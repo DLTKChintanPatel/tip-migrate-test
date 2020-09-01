@@ -1,4 +1,4 @@
-// LINT_TAG 6B358DB91381D4E59591399210E0ADE4884F8CB2CDDAE54E9FE8C319AC070403
+// LINT_TAG 9287AB476351376B6E3F621C596ACD2FC64DFA28D6EC29946EED4BB841CD21D2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -30,6 +30,7 @@ class SpecificCriteriaController extends ComponentController {
         this.domain.requiredToolsList = [];
         this.domain.requiredToolChanged = false;
         this.vari = this.dataService.returnLanguage();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         // this.specificcriteriadomain = specificcriteriadomain
         this.$timeout = $timeout;
         if ( !this.vari ) {

@@ -22,17 +22,20 @@
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label ng-mouseenter="vm.openHelpInfo('Date_Next_Calibration_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="date" id="calDueDateTransferIn" ng-model="vm.currentSelectedRecord.calDueDate" ng-disabled="true"/>
+                                <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="date" id="calDueDateTransferIn" ng-model="vm.currentSelectedRecord.calDueDate"
+                                ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', '46cec41e874135f55144a91bf4f8f17957911489640accc32c37a36b040d7835:0')"/>
                             </div>
                         </div>
                     </div>
                     <div class="form-group col-xs-12 col-sm-6 col-md-4 col-lg-4">
                         <div class="row">
                             <div class="col-sm-12 has-feedback">
-                                <label ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                                <label>{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                                 <span ng-show="vm.gtSetup.locValidate == 'V'" class="required">*</span>
-                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="locationTransferIn" ng-model="vm.currentSelectedRecord.location" ng-disabled="vm.fieldReadOnly()" name="locationTransferIn" autocomplete="off"/>
+                                <input ng-change="vm.valueChanged()" class="form-control" type="text" capitalize="true" id="locationTransferIn" ng-model="vm.currentSelectedRecord.location"
+                                ng-disabled="vm.fieldReadOnly()" name="locationTransferIn" autocomplete="off"
+                                ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '46cec41e874135f55144a91bf4f8f17957911489640accc32c37a36b040d7835:1')" />
                                 <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openStockRoomLocFindForm()" style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>

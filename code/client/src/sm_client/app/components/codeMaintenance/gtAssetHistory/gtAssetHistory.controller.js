@@ -1,4 +1,4 @@
-// LINT_TAG FAAAC0618B7BC0D89FC93720EFA30942D8E186A837A44DCF6F2198347204F979
+// LINT_TAG EA9741D1CCD0F5DF3D159581551666657A21105E69F881671B6D807CFFAE1685
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -26,6 +26,7 @@ class gtAssetHistoryController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         // this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245.accessType || this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245.accessType != 'E';
         this.initialization();
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.activate();
     }
 
@@ -128,6 +129,9 @@ class gtAssetHistoryController extends CodeMaintenanceController {
                 }
             }
             if (days >= 0 && shipperDays >= 0) {
+                if (this.record.workOrder) {
+                    this.dataService.addMRUEntry('workOrderMRU', this.record.workOrder);
+                }
                 this.downloadReport();
             } else {
                 if (days < 0) {

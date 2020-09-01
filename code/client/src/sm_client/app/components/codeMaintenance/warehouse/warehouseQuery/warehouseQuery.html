@@ -18,24 +18,28 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Warehouse', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WAREHOUSE}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.warehouse" maxlength='8'  name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].WAREHOUSE}}</label>
+                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.warehouse" maxlength='8'  name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].WAREHOUSE, 'Warehouse', '1e257bca5d0b9b43b12acc1c739d61954f3fdc6d14da1d3bdde182316cb7dad7:0')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.location" maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <label>{{vm.vari[0].LOCATION_CODE}}</label>
+                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.location" maxlength='60'  name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '1e257bca5d0b9b43b12acc1c739d61954f3fdc6d14da1d3bdde182316cb7dad7:1')" />
+                <span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Country', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COUNTRY}}</label>
-                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.country" maxlength='3'  name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].COUNTRY}}</label>
+                <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.country" maxlength='3'  name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY, 'Country', '1e257bca5d0b9b43b12acc1c739d61954f3fdc6d14da1d3bdde182316cb7dad7:2')" />
             </div>
         </div>
     </div>

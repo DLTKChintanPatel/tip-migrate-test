@@ -1,4 +1,4 @@
-// LINT_TAG 11AC970901471D33C3FB4FC1A941DBA2E63ED16768A34FA948EA90836154B7E3
+// LINT_TAG 5A48B513CCEBBC9D34BD5199745239145FBCD4B2AEE14B8AD719751B40602058
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -15,7 +15,7 @@ class ncNcToCaRelationController extends ncReportsController {
         this.ncNcToCaRelationService = ncNcToCaRelationService;
         this.record = {};
         this.userData = this.dataService.getUser().getUserData();
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.activate();
         this.resetFields();
         let self = this;

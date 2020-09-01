@@ -33,12 +33,13 @@
         <div>
             <div class="row">
                 <div class="col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPROVAL_COMMENT}}</label>
+                    <label>{{vm.vari[0].APPROVAL_COMMENT}}</label>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                    <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfig()"
+                    ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_COMMENT, 'Comments_Global', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:0')" ></div>
                 </div>
             </div>
             <div class="row">
@@ -74,15 +75,17 @@
                             <label>{{ vm.vari[0].USER}}</label>
                         </div>
                         <div class="col-md-9">
-                            <input type="text" ng-model="vm.changeAppr.userId" class="form-control" name="none" autocomplete="off">
+                            <input type="text" ng-model="vm.changeAppr.userId" class="form-control" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].USER, 'USER', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:1')" >
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-3">
-                            <label ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PASSWORD}}</label>
+                            <label>{{ vm.vari[0].PASSWORD}}</label>
                         </div>
                         <div class="col-md-9">
-                            <input type="password" ng-model="vm.changeAppr.password" class="form-control">
+                            <input type="password" ng-model="vm.changeAppr.password" class="form-control"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '574333c3e6f699f4252ae600db9136e6a4046d465dd72d79de7ca2b71604130f:2')" >
                         </div>
                     </div>
                 </div>

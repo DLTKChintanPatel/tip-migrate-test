@@ -61,11 +61,11 @@
             <div class="modal-body">
                 <div class="row" style="padding-bottom: 10px;">
                     <div class="col-sm-2 text-right">
-                        <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
+                        <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>
                     </div>
                     <div class="col-sm-2">
                         <input type="text" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-model="vm.domain.currentSelectedLoginIdRecord.loginid"
-                            readonly name="none" autocomplete="off">
+                            readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '17b38bfe69094425b1cf356acd3645a191eb651f01463909e27b02f974a172f7:0')">
                     </div>
                 </div>
                 <div class="row">

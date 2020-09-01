@@ -1,4 +1,4 @@
-// LINT_TAG 36BF4E2CDED079694B480CD184A6FF32AC8AFD7BA54038A4428FBF4A86710BC6
+// LINT_TAG 5B4316929837E95DEE798F4F246704D2DC37BD536964E00A6287BD925B91E02F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -219,41 +219,28 @@ class IpInspectListController extends IpInspectController {
             let keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && lastSelectedRow == null ) {
                 dataGrid.selectRowsByIndexes( 0 );
-                if ( dataGrid.getSelectedRowsData( 0 )[0] ) {
-                    dataGrid.selectRowsByIndexes( 0 );
-                    //self.setHeaderInfo(e.component.getSelectedRowsData(0)[0], this.parentScope);
-                    self.domain.ipSelectRow = dataGrid.getSelectedRowsData( 0 )[0];
-                    self.domain.currentIpRecordIndex = 0;
-                }
-            } else if ( lastSelectedRow && keys.length != 0) {
-                var keysSelected =  keys.filter(row => (row.ipsn === lastSelectedRow.ipsn));
-                if (keysSelected.length == 0) {
-                    this.domain.ipSelectRow = keys[0];
-                } else {
-                    dataGrid.selectRowsByIndexes( dataGrid.getRowIndexByKey( lastSelectedRow ) );
-                }
-                //self.setHeaderInfo(lastSelectedRow, this.parentScope);
-            } else if ( lastSelectedRow) {
-                dataGrid.selectRowsByIndexes( dataGrid.getRowIndexByKey( lastSelectedRow ) );
+                self.domain.ipSelectRow = dataGrid.getSelectedRowsData( 0 )[0];
+                self.domain.currentIpRecordIndex = 0;
             }
 
             this.domain.ipMapSource.filter( filter ? filter : null );
             this.domain.ipMapSource.sort( sortOptions ? sortOptions : null );
 
-            this.domain.currentIpGridResults = this.domain.ipMapSource.store()._array.splice();
+            this.domain.currentIpGridResults = this.domain.ipMapSource.store()._array.slice();
 
             if ( filter || sortOptions ) {
                 this.domain.ipMapSource.load()
                     .done( function ( items ) {
                         $log.info( 'My filtered datasource', items );
                         self.domain.currentIpGridResults = items;
+                        self.domain.currentIpRecordIndex = self.domain.currentIpGridResults.findIndex( item => {
+                            return item.ipsn == self.domain.ipSelectRow.ipsn;
+                        });
                     } );
-            }
-            if ( self.firstLoad ) {
-                self.domain.currentIpRecordIndex = 0;
-                self.domain.ipSelectRow = self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
-                self.changeSelectedRow();
-                self.firstLoad = false;
+            } else {
+                self.domain.currentIpRecordIndex = self.domain.currentIpGridResults.findIndex( item => {
+                    return item.ipsn == self.domain.ipSelectRow.ipsn;
+                });
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
@@ -263,18 +250,10 @@ class IpInspectListController extends IpInspectController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if ( e.key ) {
-                let dataGrid = e.component;
-                var keys = dataGrid.getSelectedRowKeys();
-                var keysSelected =  keys.filter(row => (row.ipsn === e.key.ipsn));
-                if (keysSelected.length == 0) {
-                    self.domain.ipSelectRow = dataGrid.getSelectedRowsData()[0];
-                    self.domain.currentIpRecordIndex = self.domain.currentIpGridResults.findIndex( item => {
-                        return item.ipsn == self.domain.ipSelectRow.ipsn;
-                    });
-                } else {
-                    self.domain.ipSelectRow = e.data;
-                    self.domain.currentIpRecordIndex = e.dataIndex;
-                }
+                self.domain.ipSelectRow = e.data;
+                self.domain.currentIpRecordIndex = self.domain.currentIpGridResults.findIndex( item => {
+                    return item.ipsn == self.domain.ipSelectRow.ipsn;
+                });
                 //self.navigateToTab();
                 if (gridDoubleClick(e)) {
                     this.navigateToTab();

@@ -28,10 +28,11 @@
             </div>
             <div class="col-md-8">
                 <div class="col-sm-6 has-feedback">
-                    <label ng-mouseenter="vm.openHelpInfo('Date_Next_Calibration_Due', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
-                    <input ng-change="vm.valueChanged()" class="form-control" type="date"
+                    <label>{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</label>
+                    <input ng-change="vm.valueChanged()" class="form-control" type="datetime-local"
                         id="calDueDatebyEmployee" ng-model="vm.currentSelectedRecord.calDueDate"
-                        ng-disabled="true" />
+                        ng-disabled="true"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_NEXT_CALIBRATION_DUE, 'Date_Next_Calibration_Due', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:0')" />
                 </div>
             </div>
         </fieldset>
@@ -49,11 +50,12 @@
             <div class="col-sm-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
+                        <label>{{vm.vari[0].LOCATION_CODE}}</label>
                         <span class="required" ng-if="vm.domain.gtSetup.issuedToValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="locationCode" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.locationCode" ng-change="" name="none" autocomplete="off">
+                        <input type="text" id="locationCode" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.locationCode" ng-change="" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:1')" >
                         <span ng-click="vm.openLocationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -61,10 +63,11 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Factory_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FACTORY_CODE}}</label>
+                        <label>{{vm.vari[0].FACTORY_CODE}}</label>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="text" id="factoryCode" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.factoryCode" ng-change="" name="none" autocomplete="off">
+                        <input type="text" id="factoryCode" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.factoryCode" ng-change="" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].FACTORY_CODE, 'Factory_Code', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:2')" >
                         <span ng-click="vm.openFactoryFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -72,10 +75,11 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_CENTER}}</label>
+                        <label>{{vm.vari[0].WORK_CENTER}}</label>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="text" id="workCenter" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workCenter" ng-change="" name="none" autocomplete="off">
+                        <input type="text" id="workCenter" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workCenter" ng-change="" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Work_Order', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:3')" >
                         <span ng-click="vm.openWorkCenterFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -83,23 +87,27 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Project_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT}}</label>
+                        <label>{{vm.vari[0].PROJECT}}</label>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="project" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.project" ng-change="" name="none" autocomplete="off">
-                        <span ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                        <input type="text" id="project" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.project" 
+                            ng-disabled="vm.domain.gtSetup.editProject !== 'T'" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:4')" >
+                        <span ng-hide="vm.domain.gtSetup.editProject !== 'T'" ng-click="vm.openProjectFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Contract', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTRACT}}</label>
+                        <label>{{vm.vari[0].CONTRACT}}</label>
                         <span class="required" ng-if="vm.domain.gtSetup.contractValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="contract" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.contract" ng-change="" name="none" autocomplete="off">
-                        <span ng-click="vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
+                        <input type="text" id="contract" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.contract" 
+                            ng-disabled="vm.domain.gtSetup.editContract !== 'T'" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:5')" >
+                        <span ng-hide="vm.domain.gtSetup.editContract !== 'T'" ng-click="vm.openContractFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
                     </div>
@@ -108,11 +116,16 @@
             <div class="col-sm-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+                        <label>{{vm.vari[0].WORK_ORDER}}</label>
                         <span class="required" ng-if="vm.domain.gtSetup.woValidate == 'V'">*</span>
                     </div>
                     <div class="col-sm-8 has-feedback">
-                        <input type="text" id="workOrder" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="" name="none" autocomplete="off">
+                        <input type="text" id="workOrder" id="workOrderMRUList" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.workOrder" ng-change="" 
+                            ng-blur="vm.setProjectAndContractFromWorkOrder()" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:6')" >
+                        <datalist id="workOrderMRUList">
+                            <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                        </datalist>
                         <span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -120,28 +133,32 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Date_Taken', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_TAKEN}}</label>
+                        <label>{{vm.vari[0].DATE_TAKEN}}</label>
                         <span class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="date" id="dateTaken" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateTakenForUI" ng-change="" ng-disabled="vm.domain.gtSetup.allowModDtTaken == 'F'">
+                        <input type="date" id="datetime-local" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateTakenForUI" ng-change=""
+                        ng-disabled="vm.domain.gtSetup.allowModDtTaken == 'F'"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_TAKEN, 'Date_Taken', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:7')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Date_Expected_Return', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
+                        <label>{{vm.vari[0].DATE_OF_EXPECTED_RETURN}}</label>
                         <span ng-show="vm.domain.gtSetup.allowNullDateOfReturn == 'F'" class="required">*</span>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="date" id="dateOfExpectedReturnForUI" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateOfExpectedReturnForUI" ng-change="">
+                        <input type="date" id="dateOfExpectedReturnForUI" class="form-control" ng-model="vm.domain.outByEmployeeInfo.dateOfExpectedReturnForUI" ng-change=""
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_EXPECTED_RETURN, 'Date_Expected_Return', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:8')" >
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Program_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROGRAM_CODE}}</label>
+                        <label>{{vm.vari[0].PROGRAM_CODE}}</label>
                     </div>
                     <div class="col-sm-6 has-feedback">
-                        <input type="text" id="programCode" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.programCode" ng-change="" name="none" autocomplete="off">
+                        <input type="text" id="programCode" class="form-control" capitalize="true" ng-model="vm.domain.outByEmployeeInfo.programCode" ng-change="" name="none"
+                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Program_Code', 'b6ff280db574a77410cfdc1e906078ac9610c1178a9ae0a3f62e56c813a3a40b:9')" >
                         <span ng-click="vm.openProgramFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -189,7 +206,7 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <input type="radio" ng-model="vm.printSelection" value="A"/>
+                        <input type="radio" ng-model="vm.printSelection" ng-change="vm.printOptionChangedToAll()" value="A"/>
                         <label>{{vm.vari[0].PRINT_ALL_TOOLS}}</label>
                     </div>
                 </div>

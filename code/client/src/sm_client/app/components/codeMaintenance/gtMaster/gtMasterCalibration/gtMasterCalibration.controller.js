@@ -1,4 +1,4 @@
-// LINT_TAG 267D9568ABB75DE59EBCB6ED7ADF6877D1149A42FFC9259211DF20B42C277498
+// LINT_TAG 1029D2F393977A7FBC2BDBCE10F7E7F87BDBA11E9E28681928256721C36B2FAC
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -570,7 +570,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 "displayLabelID":          "DATE_NEXT_CALIBRATION_DUE",
                 "isVisible":               true,
                 "drawRedBorder":           false,
-                "isReadOnly":              false,
+                "isReadOnly":              this.domain.gtType.lockCalDueMaint == 'T',
                 "dataSourceName":          "domain.gtMaster",
                 "bindValue":               "calDueDate",
                 "ngChangeEventName":       "dataModified",

@@ -117,8 +117,12 @@
                             <div class="col-md-6">
                                 <div class="equal-margin has-feedback form-group">
                                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-                                    <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.workOrder"
-                                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm2()"
+                                    <input type="text" list="workOrderMRUList" class="form-control  has-feedback" ng-model="vm.domain.queryData.workOrder"
+                                        ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
+                                        <datalist id="workOrderMRUList" ng-disabled="vm.domain.screenIsViewOnly">
+                                            <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                                        </datalist>
+                                        <span ng-click="vm.openLoginIdFindForm2()"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>

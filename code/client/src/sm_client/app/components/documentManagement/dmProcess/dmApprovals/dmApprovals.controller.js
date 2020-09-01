@@ -325,6 +325,10 @@ class DmApprovalsController extends dmProcessController {
             disable = true;
         }
 
+        if (this.domain.pwAdmin.apprOverride != "T") {
+            disable = true;
+        }
+
         return disable;
     }
 

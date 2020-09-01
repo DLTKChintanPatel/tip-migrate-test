@@ -1,4 +1,4 @@
-// LINT_TAG CAA5706AE75CCD4B848CBDF19C5AC6095C51B2B54D35BA965D0E33C1B40CC9A3
+// LINT_TAG 1B6D0AAADE54438E55C7F7C581BA22648500BA08F7EC5288214615C7A8E5E172
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,6 +17,7 @@ class ReceiverFindFormController {
         this.receiverListGridContainer = 'receiverListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.$scope = $scope;
         this.$compile = $compile;
         this.enums = new Enums();

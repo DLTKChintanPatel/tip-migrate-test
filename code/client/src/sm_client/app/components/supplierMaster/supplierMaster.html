@@ -15,7 +15,9 @@
         <span class="left-menu-icon">
             <img src="images/icons/black_icons/supplier_management_black.png" title="Supplier Management">
         </span>
-        <label ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}: </label> <span class="blue-text"  style="display: inline-block;">{{vm.domain.currentSupplier.supplier}} - {{vm.domain.currentSupplier.supplierName }}</span>  
+        <!-- ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'fcd4e6a1b2de4c237ab93a60fbe7a83af3aeae646d95e20fb920a4cefed372d9:0')" Removed tag from label below -->
+        <label>{{vm.vari[0].SUPPLIER}}: </label> 
+        <span class="blue-text"  style="display: inline-block;">{{vm.domain.currentSupplier.supplier}} - {{vm.domain.currentSupplier.supplierName }}</span>  
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a> 
         <div style="padding-left:.74em;" ng-show="vm.activateBySiteCode">
             {{vm.vari[0].SITE_CODE}}: <span class="blue-text"  style="width: 400px; display: inline-block;">{{vm.domain.currentSiteCode}}</span> 
@@ -35,7 +37,7 @@
                 <button class="btn btn-default" title="Last Supplier" ng-disabled="vm.domain.dataEdited || !vm.hasNextSup()" ng-click="vm.moveToLastSupplier()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn btn-primary" type="button" name="button" ng-hide="!vm.viewReactivateButton()"  ng-click="vm.reactivateSupplier()">{{vm.vari[0].REACTIVATE}}</button>
                 <button class="btn btn-default" title="Create" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || vm.domain.dataEdited" ng-click="vm.createSupplier()"><span class="glyphicon glyphicon-plus"></span></button>
-                <button class="btn btn-default" title="Delete" ng-disabled="vm.domain.dataEdited || vm.domain.currentSupplier == null || vm.domain.viewOnly || vm.domain.currentSupplier.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSupplier.RStatus == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                <button class="btn btn-default" title="Delete" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E'  || vm.domain.dataEdited || vm.domain.currentSupplier == null || vm.domain.viewOnly || vm.domain.currentSupplier.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSupplier.RStatus == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn btn-default" title="Save" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || !vm.domain.dataEdited" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn btn-default" title="Cancel" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || !vm.domain.dataEdited" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </span>

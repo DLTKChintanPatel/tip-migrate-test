@@ -1,4 +1,4 @@
-// LINT_TAG E4A1FD8802B0AF6A88A3936EC8211E9D271CD9534DBFA95D6D3B07ECFDAF032D
+// LINT_TAG EC1FDC2A3CC6EDC5F545E800A8472C8AFC066394906CF2F0D54BCB922BE2F897
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -26,7 +26,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
         // TWJ- 360
         // if (this.domain.projectNcrApprovalData && this.domain.projectNcrApprovalData.length > 0) {
         //     this.projectToNcrApprovalRelationGridData = this.domain.projectNcrApprovalData;
-        // } else 
+        // } else
         if (this.domain.selectedProject) {
             this.loadProjectToNcrApprovalData();
         }
@@ -279,6 +279,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.loginid,
+                                "maxLength": 8,
                                 "inputAttr": {
                                     'style': "text-transform: lowercase"
                                 },

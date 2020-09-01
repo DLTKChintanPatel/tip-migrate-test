@@ -1,4 +1,4 @@
-// LINT_TAG E904BCFA550451777423EAB0586D2154795894515315881312ADEBDBC18BC42D
+// LINT_TAG E871B3FE5A8F63DF8EF6EDCF62208916150D8F27D9F87254F8314EFE8767C7BD
 'use strict';
 
 import $log from 'hlog';
@@ -45,23 +45,16 @@ class AssetFamilyQueryController extends AssetFamilyController {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    let modifiedData;
-                    if (data.gtToolFamilyResponseList != null) {
-                        modifiedData = data.gtToolFamilyResponseList.map(row => {
-                            row.dateModifiedValue = this.dateToFrmtDateDetailed(row.dateModified);
-                            row.gtCronRunDateValue = this.dateToFrmtDateDetailed(row.gtCronRunDate);
-                            return row;
-                        });
-                    }
-                    this.domain.originalGridData = modifiedData;
+                    this.domain.originalGridData = data.gtToolFamilyResponseList;
                     for (let item of this.domain.originalGridData) {
-                        item.dateRevised = this.frmtDateToDate(item.dateRevised);
+                        item.dateModified = this.frmtDateToDate(item.dateModified);
+                        item.gtCronRunDate = this.frmtDateToDate(item.gtCronRunDate);
                     }
                     this.domain.currentRecordIndex = 0;
-                    if (modifiedData.length > 0) {
-                        this.domain.currentSelectedRecord = modifiedData[0];
-                        this.domain.headerAssetFamily = modifiedData[0].toolFamily;
-                        this.domain.headerAssetFamilyDesc = modifiedData[0].toolFamilyDesc;
+                    if (this.domain.originalGridData.length > 0) {
+                        this.domain.currentSelectedRecord = this.domain.originalGridData[0];
+                        this.domain.headerAssetFamily = this.domain.originalGridData[0].toolFamily;
+                        this.domain.headerAssetFamilyDesc = this.domain.originalGridData[0].toolFamilyDesc;
                     } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.headerAssetFamily = null;

@@ -2,10 +2,10 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label ng-mouseenter="vm.openHelpInfo('Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY}}</label>
+                <label>{{vm.vari[0].PRIORITY}}</label>
                 <input type="text" maxlength="20" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"
                     class="form-control" ng-model="vm.record.priority" ng-change="vm.valueChanged()" name="none"
-                    capitalize="true" autocomplete="off" />
+                    capitalize="true" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Priority', '6d4e502eb73645b53922f916c06d4fe83d925272a4d05ac82d08d966f8034518:0')" />
             </div>
         </div>
     </div>
@@ -15,16 +15,16 @@
                 <label>{{vm.vari[0].PRIORITY_SEQ}}</label>
                 <input type="text" validate-number ng-disabled="vm.readOnly || vm.record.rstatus == 'I'" class="form-control"
                     ng-model="vm.record.prioritySequence" ng-change="vm.valueChanged()" name="none"
-                    autocomplete="off" />
+                    autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_SEQ, 'PRIORITY_SEQUENCE', '6d4e502eb73645b53922f916c06d4fe83d925272a4d05ac82d08d966f8034518:1')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
-                <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-change="vm.valueChanged()"
-                    readonly name="none" autocomplete="off" />
+                    readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '6d4e502eb73645b53922f916c06d4fe83d925272a4d05ac82d08d966f8034518:2')" />
             </div>
         </div>
     </div>

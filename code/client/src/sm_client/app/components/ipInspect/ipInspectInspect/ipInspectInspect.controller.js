@@ -1,4 +1,4 @@
-// LINT_TAG 8CADBAA87FA0661C084778F4D94598AE356452F45E892358E4C980E12407A668
+// LINT_TAG 822DB1B745F42B2CA60930BC7A084581F069B7A384A27B44DC5C40D2B26AD9ED
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1164,7 +1164,7 @@ class IpInspectInspectController extends IpInspectController {
     loadInspectionData () {
         $log.info("loadInspectionData");
         this.zoom = 1;
-        //this.loadMemoTexts();
+        this.loadMemoTexts();
         this.resultRemarksAttachSettings.attachmentGrp = this.selectedCriteria.resultAttachmentGrp;
         this.instructionAttachSettings.attachmentGrp = this.selectedCriteria.attachmentGrp;
         if ( this.selectedCriteria.attachment != null ) {
@@ -1351,7 +1351,7 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     loadMemoTexts() {
-        if (!this.selectedCriteria.isTextRevised) {
+        /*if (!this.selectedCriteria.isTextRevised) {
             this.selectedCriteria.result = '';
             this.getMemoText(this.selectedCriteria.resultMtsn).then(data => {
                 this.timeout(() => {
@@ -1360,7 +1360,7 @@ class IpInspectInspectController extends IpInspectController {
             }, message => {
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
-        }
+        }*/
 
         let params = {
             "critType":        this.selectedCriteria.critType,

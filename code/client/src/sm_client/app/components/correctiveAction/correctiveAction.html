@@ -352,26 +352,30 @@
                             <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="selectedCurCa"/>
-                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION}}</label>
+                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="selectedCurCa"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:0')" />
+                                    <label>{{vm.vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="listOfAllCa"/>
-                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
+                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="listOfAllCa"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:1')" />
+                                    <label>{{vm.vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="allCaInCq"/>
-                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
+                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="allCaInCq"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:2')" />
+                                    <label>{{vm.vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="selectedCa"/>
-                                    <label ng-mouseenter="vm.openHelpInfo('Report_Option', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS}}</label>
+                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="selectedCa"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS, 'Report_Option', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:3')" />
+                                    <label>{{vm.vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS}}</label>
                                 </div>
                             </div>
                         </fieldset>
@@ -380,10 +384,12 @@
                         <fieldset class="scheduler-border">
                             <div class="row">
                                 <div class="col-sm-5" style="text-align: right;margin-top: 9px;">
-                                    <label ng-mouseenter="vm.openHelpInfo('Report_Setup_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
+                                    <label>{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <select ng-disabled="vm.reportTypeDisable" class="form-control" ng-model="vm.processReport.reportType" ng-options="x for x in vm.reportTypeList" ng-change="vm.caProcessReportTypeChanged()"></select>
+                                    <select ng-disabled="vm.reportTypeDisable" class="form-control" ng-model="vm.processReport.reportType" ng-options="x for x in vm.reportTypeList"
+                                    ng-change="vm.caProcessReportTypeChanged()"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].REPORT_SETUP_TYPE, 'Report_Setup_Type', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:4')" ></select>
                                 </div>
                             </div>
                             <!-- <div class="row">
@@ -397,24 +403,27 @@
                             <div class="row"> 
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label ng-mouseenter="vm.openHelpInfo('Print_Related_Attachments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input ng-disabled="vm.printRelAttachDisable()" type="checkbox" ng-model="vm.processReport.printRelatedAttachments"/>
+                                        <label>{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                                        <input ng-disabled="vm.printRelAttachDisable()" type="checkbox" ng-model="vm.processReport.printRelatedAttachments"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].PRINT_RELATED_ATTACHMENTS, 'Print_Related_Attachments', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:5')" />
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label ng-mouseenter="vm.openHelpInfo('Show_SQL_Query', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_SUPPLIER_EMAIL_DESTINATION}}</label>
-                                        <input ng-disabled="vm.useSupEmailDisable()" type="checkbox" ng-model="vm.processReport.useEmail"/>
+                                        <label>{{vm.vari[0].USE_SUPPLIER_EMAIL_DESTINATION}}</label>
+                                        <input ng-disabled="vm.useSupEmailDisable()" type="checkbox" ng-model="vm.processReport.useEmail"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].USE_SUPPLIER_EMAIL_DESTINATION, 'Show_SQL_Query', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:6')" />
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label ng-mouseenter="vm.openHelpInfo('Include_Graphic_Image_on_Header', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
-                                        <input type="checkbox" ng-model="vm.processReport.headerImage"/>
+                                        <label>{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
+                                        <input type="checkbox" ng-model="vm.processReport.headerImage"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER, 'Include_Graphic_Image_on_Header', '55fe9fd6285552bffd0d8fc99525c4731f391889c9421774eeae1ee3d292993e:7')" />
                                     </div>
                                 </div>
                             </div>

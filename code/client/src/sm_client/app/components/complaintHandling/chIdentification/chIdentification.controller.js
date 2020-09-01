@@ -1,4 +1,4 @@
-// LINT_TAG 89C401A878CE5936930D61653FF22ACA1F73A5C9ECF06B87DD89376496383AA9
+// LINT_TAG 123DA86F6B10E0E1675A55B413A9C0F10DEB5A23138BD3E392A1964B8FBA46B4
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -517,12 +517,12 @@ class ChIdentificationController extends ComplaintHandlingController {
             let chRecordParams = {};
             chRecordParams.chRecord = angular.copy(this.chRecord);
             if (chRecordParams.chRecord.chDateCreat) {
-                chRecordParams.chRecord.chDateCreat = this.dateToFrmtDate(chRecordParams.chRecord.chDateCreat);
+                chRecordParams.chRecord.chDateCreat = this.dateToFrmtDateDetailed(chRecordParams.chRecord.chDateCreat);
             } else {
                 chRecordParams.chRecord.chDateCreat = $('#chDateCreat').val() ? $('#chDateCreat').val() : null;
             }
             if (chRecordParams.chRecord.chDateAware) {
-                chRecordParams.chRecord.chDateAware = this.dateToFrmtDate(chRecordParams.chRecord.chDateAware);
+                chRecordParams.chRecord.chDateAware = this.dateToFrmtDateDetailed(chRecordParams.chRecord.chDateAware);
             } else {
                 chRecordParams.chRecord.chDateAware = $('#chDateAware').val() ? $('#chDateAware').val() : null;
             }
@@ -1254,6 +1254,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
         this.lookUpUIElementById[element].isVisible = validateValue == 'D' ? false : true;
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessForChType;
 
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if (validateValue == 'D') {

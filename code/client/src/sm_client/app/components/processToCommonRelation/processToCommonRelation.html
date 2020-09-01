@@ -30,20 +30,22 @@
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
-                    <label ng-mouseenter="vm.openHelpInfo('Process_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PROCESS}}</label>
+                    <label>{{ vm.vari[0].PROCESS}}</label>
                 </div>    
                 <div class="col-md-5">
-                    <input type="text"  class="form-control" ng-model="vm.domain.currentSelectedProcessRecord.processCode" readonly name="none" autocomplete="off">
+                    <input type="text"  class="form-control" ng-model="vm.domain.currentSelectedProcessRecord.processCode" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].PROCESS, 'Process_Code', '22c1bc7bcd57926560423f8b91ef33fecc31bb444ecc42256fc0126fb787c2d7:0')" >
                 </div>
             </div>
         </div>
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
-                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DESCRIPTION}}</label>
+                    <label>{{ vm.vari[0].DESCRIPTION}}</label>
                 </div>    
                 <div class="col-md-7"><!--ng-model=""-->
-                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedProcessRecord.processDesc" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedProcessRecord.processDesc" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '22c1bc7bcd57926560423f8b91ef33fecc31bb444ecc42256fc0126fb787c2d7:1')" >
                 </div >
             </div>
         </div>

@@ -2,16 +2,20 @@
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}" ng-mouseenter="vm.openHelpInfo('Program', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROGRAM_CODE}}</label>
-                <input type="text" maxlength="20" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control uppercase" ng-model="vm.record.programCode" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
+                <input type="text" maxlength="20" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true"
+                class="form-control uppercase" ng-model="vm.record.programCode" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].PROGRAM_CODE, 'Program', '4aaa06e4fbf3ee370bc00f58b75946666abce1dcb624fcb5e848569f8ef707dd:0')">
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-8 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="50" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" class="form-control" ng-model="vm.record.programDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="50" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit"
+                class="form-control" ng-model="vm.record.programDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '4aaa06e4fbf3ee370bc00f58b75946666abce1dcb624fcb5e848569f8ef707dd:1')" >
             </div>
         </div>
     </div>
@@ -23,8 +27,9 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label ng-mouseenter="vm.openHelpInfo('Applies_to_FRACAS', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToFracas"/>
+                                    <label>{{vm.vari[0].APPLIES_TO_FRACAS}}</label>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.appliesToFracas"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].APPLIES_TO_FRACAS, 'Applies_to_FRACAS', '4aaa06e4fbf3ee370bc00f58b75946666abce1dcb624fcb5e848569f8ef707dd:2')" />
                                 </div>
                             </div>
                         </div>
@@ -33,8 +38,9 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label ng-mouseenter="vm.openHelpInfo('Auto_Generated_TraceCodes', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS}}</label>
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.useAutogenTraceInRi"/>
+                                    <label>{{vm.vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS}}</label>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.useAutogenTraceInRi"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].AUTO_GENERATED_TRACE_CODES_WILL_BE_APPLIED_TO_RECEIVERS, 'Auto_Generated_TraceCodes', '4aaa06e4fbf3ee370bc00f58b75946666abce1dcb624fcb5e848569f8ef707dd:3')" />
                                 </div>
                             </div>
                         </div>
@@ -43,8 +49,9 @@
                         <div class="col-md-12">
                             <div class="equal-margin has-feedback">
                                 <div class="pull-right">
-                                    <label ng-mouseenter="vm.openHelpInfo('Use_Program_to_NCR', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM}}</label>
-                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.useProgramMrbAppr"/>
+                                    <label>{{vm.vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM}}</label>
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.useProgramMrbAppr"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].USE_PROGRAM_TO_NCR_OR_PLAN_RELATION_FOR_APPROVING_THIS_PROGRAM, 'Use_Program_to_NCR', '4aaa06e4fbf3ee370bc00f58b75946666abce1dcb624fcb5e848569f8ef707dd:4')"/>
                                 </div>
                             </div>
                         </div>
@@ -55,8 +62,9 @@
         <div class="row">
             <div class="col-md-2 col-sm-6">
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.businessUnit" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '4aaa06e4fbf3ee370bc00f58b75946666abce1dcb624fcb5e848569f8ef707dd:5')">
                 </div>
             </div>
         </div>
@@ -64,7 +72,8 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'REVISED_BY', '4aaa06e4fbf3ee370bc00f58b75946666abce1dcb624fcb5e848569f8ef707dd:6')" >
                 </div>
             </div>
         </div>
@@ -73,7 +82,7 @@
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                     <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"
-                        autocomplete="off">
+                        autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'DATE_REVISED', '4aaa06e4fbf3ee370bc00f58b75946666abce1dcb624fcb5e848569f8ef707dd:7')" >
                 </div>
             </div>
         </div>

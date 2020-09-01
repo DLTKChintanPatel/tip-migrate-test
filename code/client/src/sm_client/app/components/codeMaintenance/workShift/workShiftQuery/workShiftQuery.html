@@ -18,16 +18,18 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Work_Shift', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_SHIFT}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.workShift" maxlength='20' capitalize="true" name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].WORK_SHIFT}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.queryData.workShift" maxlength='20' capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].WORK_SHIFT, 'Work_Shift', '9c53270e91505c57ae73ed6502007946f39bbb9e447b5502251fe1ac59e717dc:0')" />
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.workShiftDesc" maxlength='60'  name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.queryData.workShiftDesc" maxlength='60'  name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '9c53270e91505c57ae73ed6502007946f39bbb9e447b5502251fe1ac59e717dc:1')" />
             </div>
         </div>
     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 66A4F04E5201B9B47D75DCF7C662CACB0D2709EECB10BB6B802AAE260FD3A0FB
+// LINT_TAG FD56767A3FDE5051CB0AD564990BCC7D50602004FE1344D5CBDE0FD8589DAD0A
 'use strict';
 import $log from 'hlog';
 
@@ -48,6 +48,10 @@ class ComplaintHandlingDomain {
         this.isChSerialized = false;
         this.highestLetter = '';
         this.clearMemoText();
+    }
+
+    clearOnStateChange() {
+        this.keyMap = null;
     }
 
     setPwadmin ( pwadmin ) {

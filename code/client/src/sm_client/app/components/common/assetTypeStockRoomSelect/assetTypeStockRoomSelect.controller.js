@@ -160,7 +160,7 @@ class AssetTypeStockRoomSelectController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'gtypeDesc',
+                "dataField": 'gtTypeDesc',
                 "caption":   lang.DESCRIPTION
             },
             {

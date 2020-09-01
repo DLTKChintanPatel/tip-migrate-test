@@ -7,7 +7,8 @@
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <input id="notificationTemplate" type="text" class="form-control" ng-model="vm.domain.ncType.notiTempltReassigned"
-                        ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.validateNotificationTemplate()"/>
+                        ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly" ng-blur="vm.validateNotificationTemplate()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].NOTIFICATION_TEMPLATE, 'NOTIFICATION_TEMPLATE', '72a8d1e92b725113c715b3e27aa77f5f723ff52e5e2324dbc6dfeeca261b0a10:0')" />
                     <span ng-click="vm.openNotificationTemplateFindForm()"
                         ng-hide="vm.screenIsViewOnly"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
@@ -16,10 +17,11 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_NC_REASSIGNMENTS}}" ng-mouseenter="vm.openHelpInfo('Send_Email_with_NC_reassignments', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_NC_REASSIGNMENTS}}">
                         <input type="checkbox" ng-model="vm.domain.ncType.useEmailForNc"
                         ng-true-value="'T'" ng-false-value="'F'"
-                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"/>
+                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SEND_EMAILS_WITH_NC_REASSIGNMENTS, 'Send_Email_with_NC_reassignments', '72a8d1e92b725113c715b3e27aa77f5f723ff52e5e2324dbc6dfeeca261b0a10:1')" />
                         {{vm.vari[0].SEND_EMAILS_WITH_NC_REASSIGNMENTS}}
                     </label>
                 </div>

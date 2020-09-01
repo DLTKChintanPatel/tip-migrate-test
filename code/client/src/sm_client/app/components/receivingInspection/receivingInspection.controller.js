@@ -1,4 +1,4 @@
-// LINT_TAG 9D4BB92B8D816221966EA2AE29BED0A0B08BB15B0193E84E446C5228C26934BC
+// LINT_TAG D90831A830D8A008A5E895F2A10E9864EDAE217276B4FD3585F43D1FBA64F2FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -19,6 +19,7 @@ class ReceivingInspectionController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.receivingInspectionService = receivingInspectionService;
         this.vari = this.dataService.returnLanguage();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.timeout = $timeout;
         this.notificationService = notificationService;
         if (!this.vari) {
@@ -67,6 +68,87 @@ class ReceivingInspectionController extends ComponentController {
         } else {
             this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
         }
+    }
+
+    // checkAssignTraceCodesActive() {
+    //     return this.$q((resolve, reject) => {
+    //         if (this.domain.riSetup.allowAutoGenTraceCode == 'T') {
+    //             if (this.domain.modifiedRiIdentRec.riRecord.programCode) {
+    //                 let params = {
+    //                     "programCode": this.domain.modifiedRiIdentRec.riRecord.programCode,
+    //                     "businessUnit": this.userData.businessUnit
+    //                 };
+    //                 this.dataService.getProgramCode(params).then(result => result.data).then(data => {
+    //                     if (data.programRecord) {
+    //                         if (data.programRecord.useAutogenTraceInRi == 'T') {
+    //                             resolve(true);
+    //                         } else {
+    //                             resolve(false);
+    //                         }
+    //                     } else {
+    //                         resolve(false);
+    //                     }
+    //                 })
+    //             } else {
+    //                 resolve(true);
+    //             }
+    //         } else {
+    //             resolve(false);
+    //         }
+    //     });
+    // }
+
+    // assignTraceCodes (transactList) {
+    //     return this.checkAssignTraceCodesActive().then(active => {
+    //         if (active) {
+    //             if (this.domain.riSetup.traceCodeMethod == 'L') {
+    //                 let current = 1;
+    //                 for (let item of transactList) {
+    //                     item.traceCode = this.userData.businessUnit + this.domain.modifiedRiIdentRec.riRecord.receiverNum + `000${current}`.slice(-3);
+    //                     current++;
+    //                 }
+    //             } else {
+    //                 let current = this.domain.riSetup.lastShortValueUsed;
+    //                 if (!/^[A-Z]*$/.test(current)) {
+    //                     current = 'AAAAA';
+    //                 }
+    //                 current = this.convertLettersToNumber();
+    //                 for (let item of transactList) {
+    //                     item.traceCode = `AAAAA${this.convertNumberToLetters(current)}`.slice(-5);
+    //                     current++;
+    //                 }
+    //             }
+    //         }
+    //     });
+    // }
+
+    // convertLettersToNumber (letters) {
+    //     let current = 0;
+    //     for (let letter of letters) {
+    //         current = (current * 26) + (letter.charCodeAt() - 'A'.charCodeAt());
+    //     }
+    //     return current;
+    // }
+
+    // convertNumberToLetters (number) {
+    //     let letters = '';
+    //     while (number > 0) {
+    //         let digit = number % 26;
+    //         letters = String.fromCharCode(digit + 'A'.charCodeAt()) + 'A';
+    //         number = Math.floor(number / 26);
+    //     }
+    //     while (letters.length < 5) {
+    //         letters = 'A' + letters;
+    //     }
+    //     return letters;
+    // }
+
+    reinspectRecord() {
+        this.domain.modifiedRiIdentRec.riRecord.reinspect = 'T';
+        this.criticalView.forEach(obj => {
+            if (obj.bindValue == 'reinspect') obj.isReadOnly = true;
+        });
+        this.assignUILayoutDataSources(this.criticalView);
     }
 
     /**Called when user click on Add Data segment from NC Type setup */

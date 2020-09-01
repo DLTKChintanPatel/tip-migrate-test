@@ -5,12 +5,14 @@
                 <div class="row">
                     <div class="col-md-4"><h4>{{vm.vari[0].MASS_WORK_ORDER_UPDATE}}</h4></div>
                     <div class="col-md-3">
-                        <label ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTE_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.routeCode.routeCode" ng-disabled="true" name="none" autocomplete="off"/>
+                        <label>{{vm.vari[0].ROUTE_CODE}}</label>
+                        <input type="text" class="form-control" ng-model="vm.routeCode.routeCode" ng-disabled="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', '513307c1579674c76ac002b3e16fd62bb293f179e4e813b86916d67d0463cad2:0')" />
                     </div>
                     <div class="col-md-3">
-                        <label ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROUTING_NUMBER}}</label>
-                        <input type="text" validate-number class="form-control" ng-model="vm.routeCode.routeNumber" ng-disabled="true"/>
+                        <label>{{vm.vari[0].ROUTING_NUMBER}}</label>
+                        <input type="text" validate-number class="form-control" ng-model="vm.routeCode.routeNumber" ng-disabled="true"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', '513307c1579674c76ac002b3e16fd62bb293f179e4e813b86916d67d0463cad2:1')" />
                     </div>
                     <div class="col-md-2">
                         <button type="button" class="btn btn-primary pull-right" ng-click="vm.done()">{{vm.vari[0].DONE}}</button>
@@ -46,9 +48,11 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Specific_Instructions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                        <div id="specificInstructionMassUpdateWorkOrderContainer" dx-html-editor="vm.getEditorConfigSpecIns()"></div>
-                        <attachmentbar class="dropdown" settings="vm.attachmentSettings"></attachmentbar>
+                        <label>{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
+                        <div id="specificInstructionMassUpdateWorkOrderContainer" dx-html-editor="vm.getEditorConfigSpecIns()"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_INSTRUCTIONS, 'Specific_Instructions', '513307c1579674c76ac002b3e16fd62bb293f179e4e813b86916d67d0463cad2:2')" ></div>
+                        <attachmentbar class="dropdown" settings="vm.attachmentSettings"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_INSTRUCTIONS, 'Specific_Instructions', '513307c1579674c76ac002b3e16fd62bb293f179e4e813b86916d67d0463cad2:3')" ></attachmentbar>
                     </div>
                 </div>
                 

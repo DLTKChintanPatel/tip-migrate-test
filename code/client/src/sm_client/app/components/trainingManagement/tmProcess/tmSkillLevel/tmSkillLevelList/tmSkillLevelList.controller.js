@@ -1,4 +1,4 @@
-// LINT_TAG 5AAF0932879A90D2F915AE63E1E9AC5D3EEC39B0D5A141BDC65006CA402B0795
+// LINT_TAG 23D08C9349082CBB7637F1E42F9C1CE9CF335EFB3DA2B30EC386280DDED4494D
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
 
 class TmSkillLevelListController extends TmSkillLevelController {
-    constructor(tmSkillLevelListService, dataService, $state, tmskillleveldomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('tmSkillLevelList', dataService, tmskillleveldomain, tmSkillLevelListService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(tmSkillLevelListService, dataService, $state, tmskillleveldomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('tmSkillLevelList', dataService, tmskillleveldomain, tmSkillLevelListService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
 
         this.scope = $scope;
         this.location =  $location;

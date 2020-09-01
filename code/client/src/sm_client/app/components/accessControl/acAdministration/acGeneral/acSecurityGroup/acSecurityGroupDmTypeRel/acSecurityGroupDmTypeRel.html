@@ -4,8 +4,8 @@
             <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.domain.viewOnly)" ng-click="vm.openDmTypeGroupFindFormToInsertMultiple()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div> -->
         <div class="col-md-9 col-xs-12">
-            <label ng-mouseenter="vm.openHelpInfo('Project_Access_Privilege', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TYPE_ACCESS}}</label>
-            <select class="form-control input-sm" ng-disabled="vm.domain.viewOnly" ng-model="vm.domain.currentSelectedRecord.allowDenyDmType" ng-change="vm.domain.recordIsEdited()" ng-options="x for x in ['A','D']" style="width:auto; display:inline"></select>
+            <label>{{vm.vari[0].TYPE_ACCESS}}</label>
+            <select class="form-control input-sm" ng-disabled="vm.domain.viewOnly" ng-model="vm.domain.currentSelectedRecord.allowDenyDmType" ng-change="vm.domain.recordIsEdited()" ng-options="x for x in ['A','D']" style="width:auto; display:inline" ng-focus="vm.helpModalListener(vm.vari[0].TYPE_ACCESS, 'Project_Access_Privilege', '19a410c70ed7adc179fcbf8fcfd5b0b8890feb15469419a068416f47f3ab3180:0')"></select>
             A = {{vm.vari[0].A_ACCESS_TYPE}}; &nbsp;
             D = {{vm.vari[0].D_ACCESS_TYPE}}
         </div>

@@ -2,21 +2,24 @@
     <div class="white-bk" id="ipInspectIdentId">
         <div class="row col-sm-12">
             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.dateModified"  name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.dateModified"  name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:0')" />
             </div>
             <div class="form-group col-xs-12 col-sm-6 col-md-4">
-                <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+                <label>{{vm.vari[0].REVISED_BY}}</label>
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="text" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.whoModified"  name="none" autocomplete="off"/>
+                        <input type="text" class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.whoModified"  name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:1')" />
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.domain.inspectDetails.ipRec.whoModified, vm.vari[0].REVISED_BY, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                 </div>
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
-                <label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
-                <input type="text" validate-number class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.revision" />
+                <label>{{vm.vari[0].REVISION}}</label>
+                <input type="text" validate-number class="form-control" readonly ng-model="vm.domain.inspectDetails.ipRec.revision"
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', 'bf50699aff433c125f78704c7d3e099b19265526699f545a8239a9d6b95ac267:2')" />
             </div>
             <div class="form-group col-xs-6 col-sm-2 col-md-2">
                 <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('IP', vm.domain.inspectDetails.ipRec.ipsn)" style="margin-top:25px" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'">{{vm.vari[0].AUDIT_TRAIL}}</button>

@@ -1,4 +1,4 @@
-// LINT_TAG 654BFBAFC925DCAC3F216037F2289AED7233D6923F127877DAEDB6D71A43C301
+// LINT_TAG B1BE1E84074DD05A0BC035FE3BDDDB6342C434CDEF227F9551AD4D5F39C0CFB3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -82,12 +82,16 @@ class ComplaintHandlingController extends ComponentController {
         this.domain.isChUpdating = false;
         this.domain.isChCreating = false;
         this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
+        this.domain.userHasViewAccessForChType = this.getUserHasViewAccessForChType(this);
 
         this.setReassignButton();
 
         if (this.$state.previousState.name.includes('nonconformance') && this.domain.currentGridResults
             && this.domain.currentChRecordIndex) {
             this.setRecord(this.domain.currentGridResults[this.domain.currentChRecordIndex], this.Scope);
+        }
+        if (!this.$state.previousState.name.includes('app.complainthandling')) {
+            this.domain.clearOnStateChange();
         }
 
         let self = this;
@@ -528,12 +532,7 @@ class ComplaintHandlingController extends ComponentController {
             message = message.replace("%1%", invalid.join(", "));
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            if (this.domain.rowCount == 1) {
-                this.processParams.reportOption = "selectedCh";
-            }
-            if (this.domain.rowCount > 1) {
-                this.processParams.reportOption = "allSelected";
-            }
+            this.setProcessParamsWithDefaults();
             if ( this.domain.selectedRows && this.domain.selectedRows.length ) {
                 this.domain.typeReportList = this.domain.keyMap.get(this.typeGetProcessKey(this.domain.selectedRows[0].chType));
             } else {
@@ -541,6 +540,20 @@ class ComplaintHandlingController extends ComponentController {
             }
             angular.element('#processReport').modal('show');
         }
+    }
+
+    setProcessParamsWithDefaults() {
+        if (this.domain.rowCount < 1) {
+            this.processParams.reportOption = "listOfAllCh";
+        } else if (this.domain.rowCount == 1) {
+            this.processParams.reportOption = "selectedCh";
+        } else if (this.domain.rowCount > 1) {
+            this.processParams.reportOption = "allSelected";
+        }
+        this.processParams.reportType = null;
+        this.processParams.headerImage = true;
+        this.processParams.printAttach = false;
+        this.processParams.businessUnit = this.userData.businessUnit;
     }
 
     canPrintProcess() {
@@ -571,25 +584,34 @@ class ComplaintHandlingController extends ComponentController {
             case "allSelected":
                 for (let i = 0; i < this.domain.selectedRows.length; i++) {
                     let rec = this.domain.selectedRows[i];
-                    this.processParams.chList.push(rec.chsn);
+                    let idx = this.processParams.chList.findIndex( item => {
+                        return item == rec.chsn;
+                    });
+                    if (idx < 0) {
+                        this.processParams.chList.push(rec.chsn);
+                    }
                 }
                 this.getProcessReport();
                 break;
             case "allInQuery":
                 for (let i = 0; i < this.domain.chResults.length; i++) {
                     let rec = this.domain.chResults[i];
-                    this.processParams.chList.push(rec.chsn);
-
-                    let key = this.typeGetProcessKey(rec.chType);
-                    let list = this.domain.keyMap.get(key);
-                    if (list.indexOf(this.processParams.reportType) < 0) {
-                        failSet.add(rec.chType);
+                    let idx = this.processParams.chList.findIndex( item => {
+                        return item == rec.chsn;
+                    });
+                    if (idx < 0) {
+                        this.processParams.chList.push(rec.chsn);
+                        let key = this.typeGetProcessKey(rec.chType);
+                        let list = this.domain.keyMap.get(key);
+                        if (list.indexOf(this.processParams.reportType) < 0) {
+                            failSet.add(rec.chType);
+                        }
                     }
                 }
-                if (set.size) {
-                    let seta = failset.keys();
-                    let warningMessage = this.vari[0].this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    warningMessage = warning.Message.replace("%1%", seta.join());
+                if (failSet.size) {
+                    let seta = Array.from(failSet);
+                    let warningMessage = this.vari[0].CH_TYPE_LIMITS_WHICH_CH_REPORT_TYPES;
+                    warningMessage = warningMessage.replace("%1%", seta.join(", "));
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.getProcessReport();
@@ -2923,6 +2945,10 @@ class ComplaintHandlingController extends ComponentController {
                 }
             }
         });
+    }
+
+    getUserHasViewAccessForChType(thisScope) {
+        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.CHfrmChType506) && thisScope.userData.menuAccessMap.CHfrmChType506.accessType == 'V');
     }
 }
 

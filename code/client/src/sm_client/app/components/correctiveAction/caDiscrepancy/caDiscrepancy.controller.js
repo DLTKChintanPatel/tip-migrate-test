@@ -1,4 +1,4 @@
-// LINT_TAG 670B0B2D500A8B2AC890C6BB13AFBA7ABB185A654222972077A53FD788EFEB6B
+// LINT_TAG A1C9057C5E3C615816D8C4A235117BF7C314CF9C4FB450CAEED7B615B459D8BA
 
 'use strict';
 import $log from 'hlog';
@@ -850,6 +850,8 @@ class caDiscrepancyController extends CorrectiveActionController {
         }
         this.setElementState( "eraText", "F", "O", "F" );
         this.setElementState( "riskAssessmentText", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "F" );
+        //set containment element state - due to allowFullAccessDiscrep pwadmin param
+        this.setContainmentElementState("containmentText");
         setTimeout(() =>{
             $('#eraText').attr('contenteditable', !this.lookUpUIElementById["eraText"].isReadOnly);
             $('#riskAssessmentText').attr('contenteditable', !this.lookUpUIElementById["riskAssessmentText"].isReadOnly);
@@ -859,6 +861,18 @@ class caDiscrepancyController extends CorrectiveActionController {
         if (!this.lookUpUIElementById.dateContainmentDue.isReadOnly) {
             if (this.caRecord && (this.caRecord.caStatus != 'NEW' || this.caLineItem.containImplemented == 'T')) {
                 this.lookUpUIElementById.dateContainmentDue.isReadOnly = true;
+            }
+        }
+    }
+
+    setContainmentElementState(element) {
+        if ( this.userData.menuAccessMap.CAtsDiscrepancy336.accessType == "V" &&  this.caRecord.caStatus.match(/^(NEW|NA)$/) && this.caPwadmin.allowFullAccessDiscrep == "T") {
+            this.lookUpUIElementById[element].isReadOnly = false;
+        } else {
+            if (this.getIsStatusViewOnly() ) {
+                this.lookUpUIElementById[element].isReadOnly = true;
+            } else {
+                this.lookUpUIElementById[element].isReadOnly = !( (this.canEditThisStatus && this.caRecord.caStatus.match(/^(NEW|NA)$/) ) );
             }
         }
     }

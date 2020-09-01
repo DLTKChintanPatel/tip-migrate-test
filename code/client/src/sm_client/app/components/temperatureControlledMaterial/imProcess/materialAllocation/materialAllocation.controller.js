@@ -1,4 +1,4 @@
-// LINT_TAG 62204F1054227E1558B9789FB2C89B0B31F1A9F2B263E3A7C967685A1DA71127
+// LINT_TAG 8A872FAEE454F57887530E52A48FFDBAD05844431E327945CAFB896C1F01CD6B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -33,7 +33,7 @@ class MaterialAllocationController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();

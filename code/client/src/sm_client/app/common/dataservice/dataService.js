@@ -1,5 +1,5 @@
 
-// LINT_TAG 67170F06D7A32B4635C6D79929A3CAE102AAFE185141AB68097062B590B8C148
+// LINT_TAG 70513659482CC9AFFBA750B4ECBDE753D80241242C2C63A06179B72923AF02C2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3839,6 +3839,10 @@ class DataService {
         return this.doPut('find/getLoginIdList', params);
     }
 
+    getLoginIdForValidation(params) {
+        return this.doPut('find/getLoginIdForValidation', params);
+    }
+
     findProductGroupList(params) {
         return this.doPut('find/getProductGroupList', params);
     }
@@ -5348,6 +5352,10 @@ class DataService {
 
     deleteProcessToDefectCode(params) {
         return this.doPut('ncGeneral/deleteProcessToDefectCode', params);
+    }
+
+    getProgramCode (params) {
+        return this.doPut('/cm/getProgramCode', params);
     }
 
     getNCProgramList(params) {
@@ -8966,6 +8974,10 @@ class DataService {
 
     getSfeInstructionDataForGroupManagement(params) {
         return this.doPut('sf/getInstructionDataForGroupManagement', params);
+    }
+
+    getSkillLevelListByLoginId(params) {
+        return this.doPut('tm/getSkillLevelListByLoginId', params);
     }
 
     getSavedCustomElementDataForSr(params) {

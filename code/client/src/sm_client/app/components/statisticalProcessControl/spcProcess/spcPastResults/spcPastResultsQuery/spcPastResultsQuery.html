@@ -3,71 +3,77 @@
         <div class="col-sm-8">
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-mouseenter="vm.openHelpInfo('SPC_Session', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPC_SESSION}}</label>
+                    <label >{{vm.vari[0].SPC_SESSION}}</label>
                 </div>
                 <div class="col-sm-2 input-group add-on has-feedback">
-                    <input type="text" validate-number class="form-control input" step="1" min="1" ng-model="vm.domain.query.sessionSn" max="9999999999" onkeypress="if(this.value.length == 10) return false;">
+                    <input type="text" validate-number class="form-control input" step="1" min="1" ng-model="vm.domain.query.sessionSn" max="9999999999" onkeypress="if(this.value.length == 10) return false;" ng-focus="vm.helpModalListener(vm.vari[0].SPC_SESSION, 'SPC_Session', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:0')">
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+                    <label >{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-sm-9 input-group add-on has-feedback">
-                    <input type="text" class="form-control input" ng-model="vm.domain.query.workOrder" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" list="workOrderMRUList" class="form-control input" ng-model="vm.domain.query.workOrder" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:1')">
+                    <datalist id="workOrderMRUList">
+                        <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                    </datalist>
                     <span ng-click="vm.openWorkOrderFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-mouseenter="vm.openHelpInfo('Receiver_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                    <label >{{vm.vari[0].RECEIVER_NUMBER}}</label>
                 </div>
                 <div class="col-sm-9 input-group add-on has-feedback">
-                    <input type="text" class="form-control input" ng-model="vm.domain.query.receiverNum" name="none" autocomplete="off">
+                    <input type="text" class="form-control input" ng-model="vm.domain.query.receiverNum" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:2')">
                     <span ng-click="vm.openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label>
+                    <label >{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-sm-9 input-group add-on has-feedback">
-                    <input type="text" class="form-control input" ng-model="vm.domain.query.partNumber" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" list="partNumberMRUList" class="form-control input" ng-model="vm.domain.query.partNumber" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:3')">
+                    <datalist id="partNumberMRUList">
+                        <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                    </datalist>
                     <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
+                    <label >{{vm.vari[0].PART_REVISION}}</label>
                 </div>
                 <div class="col-sm-4 input-group add-on has-feedback">
-                    <input type="text" class="form-control input" maxlength = "20" ng-model="vm.domain.query.partRevision" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" class="form-control input" maxlength = "20" ng-model="vm.domain.query.partRevision" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:4')">
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION_CODE}}</label>
+                    <label >{{vm.vari[0].OPERATION_CODE}}</label>
                 </div>
                 <div class="col-sm-3 input-group add-on has-feedback">
-                    <input type="text" class="form-control input" ng-model="vm.domain.query.operationCode" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" class="form-control input" ng-model="vm.domain.query.operationCode" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:5')">
                     <span ng-click="vm.openOperationFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-mouseenter="vm.openHelpInfo('Machine_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MACHINE_CODE}}</label>
+                    <label >{{vm.vari[0].MACHINE_CODE}}</label>
                 </div>
                 <div class="col-sm-3 input-group add-on has-feedback">
-                    <input type="text" class="form-control input" ng-model="vm.domain.query.machine" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" class="form-control input" ng-model="vm.domain.query.machine" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MACHINE_CODE, 'Machine_Code', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:6')">
                     <span ng-click="vm.openMachineCodeFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-mouseenter="vm.openHelpInfo('Date_of_Session', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_OF_SESSION}}</label>
+                    <label >{{vm.vari[0].DATE_OF_SESSION}}</label>
                 </div>
                 <div class="col-sm-4 input-group add-on has-feedback">
-                    <input type="date" class="form-control input" ng-model="vm.domain.query.sessionDate">
+                    <input type="date" class="form-control input" ng-model="vm.domain.query.sessionDate" ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_SESSION, 'Date_of_Session', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:7')">
                 </div>
             </div>
             <div class="row equal-margin">
@@ -81,18 +87,18 @@
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STEP_ORDER}}</label>
+                    <label >{{vm.vari[0].STEP_ORDER}}</label>
                 </div>
                 <div class="col-sm-3 input-group add-on has-feedback">
-                    <input type="text" validate-number step="1" min="0" class="form-control input" ng-model="vm.domain.query.stepOrder">
+                    <input type="text" validate-number step="1" min="0" class="form-control input" ng-model="vm.domain.query.stepOrder" ng-focus="vm.helpModalListener(vm.vari[0].STEP_ORDER, 'Step_Order_Sub_Step_Order', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:8')">
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-sm-3 text-right">
-                    <label ng-mouseenter="vm.openHelpInfo('Step_Order_Sub_Step_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUB_STEP_ORDER}}</label>
+                    <label >{{vm.vari[0].SUB_STEP_ORDER}}</label>
                 </div>
                 <div class="col-sm-3 input-group add-on has-feedback">
-                    <input type="text" validate-number step="1" min="0" class="form-control input" ng-model="vm.domain.query.stepOrderSub">
+                    <input type="text" validate-number step="1" min="0" class="form-control input" ng-model="vm.domain.query.stepOrderSub" ng-focus="vm.helpModalListener(vm.vari[0].SUB_STEP_ORDER, 'Step_Order_Sub_Step_Order', 'f4d2423664618532aa73ea8f49483bdd1d9526ba106800091aba17044ae38398:9')">
                 </div>
             </div>
         </div>

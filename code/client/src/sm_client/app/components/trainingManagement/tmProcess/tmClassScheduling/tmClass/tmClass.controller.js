@@ -1,4 +1,4 @@
-// LINT_TAG 12108AC5E904C17D42CAA6F808410F71495E26D7D39321B0F73E87F2EEB4C6D9
+// LINT_TAG 35011AD1C48E24A4C0FA82AE908A1CCE54065EAEBD6F7C8C29E64636012F524E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11,7 +11,7 @@ import { showInfoDrilldown } from '../../../../common/infoDrilldownForm/infoDril
 
 class TmClassController extends TmClassSchedulingController {
     constructor ( tmClassService, dataService, $state, tmclassschedulingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
-        super( 'tmClass', dataService, tmclassschedulingdomain, tmClassService, $state, $stateParams, $q, $scope, $timeout, $location );
+        super( 'tmClass', dataService, tmclassschedulingdomain, tmClassService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

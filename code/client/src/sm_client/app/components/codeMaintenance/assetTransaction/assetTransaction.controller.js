@@ -1,4 +1,4 @@
-// LINT_TAG 2C114BD877845D7C7584540A2C5459FE64BD9AF5FCA7C890D107C31458C1B0D5
+// LINT_TAG 4958CAF7A2DAA27ADE0B3D959306BB5EDF735EC1578B237D7B32764392333D71
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -61,6 +61,11 @@ class AssetTransactionController extends CodeMaintenanceController {
                             this.domain.originalGridData.splice(index, 1, data.gtTransRecord);
                         }
                         this.domain.originalGridData.push(data.gtTransRecord);
+                        data.gtTransRecord.outDate = this.frmtDateToDate(data.gtTransRecord.outDate);
+                        data.gtTransRecord.inDate = this.frmtDateToDate(data.gtTransRecord.inDate);
+                        data.gtTransRecord.dueDate = this.frmtDateToDate(data.gtTransRecord.dueDate);
+                        data.gtTransRecord.contractAuthDate = this.frmtDateToDate(data.gtTransRecord.contractAuthDate);
+                        data.gtTransRecord.contractDate = this.frmtDateToDate(data.gtTransRecord.contractDate);
                         this.domain.currentGridResults[this.domain.currentRecordIndex] = data.gtTransRecord;
                         this.domain.currentSelectedRecord = data.gtTransRecord;
                         //this.domain.viewOnly = true;

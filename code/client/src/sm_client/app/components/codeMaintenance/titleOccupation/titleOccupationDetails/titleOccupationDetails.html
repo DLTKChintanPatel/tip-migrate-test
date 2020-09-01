@@ -2,23 +2,25 @@
     <div class="row">
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].TITLE_OCCUPATION}}" ng-mouseenter="vm.openHelpInfo('Title_Occupation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TITLE_OCCUPATION}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].TITLE_OCCUPATION}}">{{vm.vari[0].TITLE_OCCUPATION}}</label>
                 <input type="text" class="form-control" maxlength="40" 
                     ng-model="vm.titleOccupationRecord.personnelTitle"
                     ng-change="vm.onRecordChange()"
                     ng-disabled="vm.readOnly || !vm.domain.isCreatingNewTitleOccupation || vm.titleOccupationRecord.businessUnit != vm.userData.businessUnit "
                     capitalize="true"
-                 name="none" autocomplete="off">
+                 name="none" autocomplete="off"
+                 ng-focus="vm.helpModalListener(vm.vari[0].TITLE_OCCUPATION, 'Title_Occupation', 'b1d51d38713e40d5a311e847f1f9548c6f79cd50502f171568964b9040ad0373:0')" >
             </div>
         </div>
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" class="form-control" maxlength="80" 
                     ng-model="vm.titleOccupationRecord.personnelTitleDesc"
                     ng-change="vm.onRecordChange()"
                     ng-disabled="vm.readOnly || vm.titleOccupationRecord.rstatus == 'I' ||  vm.titleOccupationRecord.businessUnit != vm.userData.businessUnit"
-                 name="none" autocomplete="off">
+                 name="none" autocomplete="off"
+                 ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', 'b1d51d38713e40d5a311e847f1f9548c6f79cd50502f171568964b9040ad0373:1')" >
             </div>
         </div>
     </div>
@@ -31,26 +33,29 @@
     <div class="row">
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
                 <input type="text" class="form-control"
                     ng-model="vm.titleOccupationRecord.businessUnit"
                     ng-change="vm.onRecordChange()"
                     ng-disabled="true"
-                 name="none" autocomplete="off">
+                 name="none" autocomplete="off"
+                 ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'b1d51d38713e40d5a311e847f1f9548c6f79cd50502f171568964b9040ad0373:2')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.titleOccupationRecord.revisedBy" readonly name="none">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" ng-model="vm.titleOccupationRecord.revisedBy" readonly name="none"
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', 'b1d51d38713e40d5a311e847f1f9548c6f79cd50502f171568964b9040ad0373:3')" >
             </div>
         </div>
         <div class="col-md-3 col-sm-6">
             <div class="equal-margin">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
-                <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.titleOccupationRecord.dateRevised)" readonly name="none">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.titleOccupationRecord.dateRevised)" readonly name="none"
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', 'b1d51d38713e40d5a311e847f1f9548c6f79cd50502f171568964b9040ad0373:4')" >
             </div>
         </div>
     </div>

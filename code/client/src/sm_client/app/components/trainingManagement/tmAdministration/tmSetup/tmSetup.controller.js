@@ -207,7 +207,7 @@ class TmSetupController extends TrainingManagementController {
                     if (data.data.tmSetupRecord) {
                         this.resetFlags();
                         if (this.domain.originalGridData.length > 0) {
-                            this.domain.currentSelectedRecord = angular.copy(this.domain.originalRecord);
+                            this.domain.currentSelectedRecord = angular.copy(this.domain.originalSelectedRecord);
                             this.domain.currentSelectedRecord.isActive = "F";
                             this.domain.originalGridData[0] = angular.copy(this.domain.currentSelectedRecord);
                             data.data.tmSetupRecord.isActive = "T";
@@ -215,7 +215,7 @@ class TmSetupController extends TrainingManagementController {
                             this.domain.currentSelectedRecord = {};
                             this.domain.currentSelectedRecord = data.data.tmSetupRecord;
                             this.domain.currentSelectedRecord.revisionDateString = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
-                            this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+                            this.domain.originalSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
                             this.domain.originalGridData.splice(0, 0, this.domain.currentSelectedRecord);
                         } else {
                             this.domain.currentRecordIndex = 0;
@@ -223,7 +223,7 @@ class TmSetupController extends TrainingManagementController {
                             this.domain.currentSelectedRecord = data.data.tmSetupRecord;
                             this.domain.currentSelectedRecord.revisionDateString = this.dateToFrmtDateDetailed(this.domain.currentSelectedRecord.revisionDate);
                             this.domain.originalGridData.push(this.domain.currentSelectedRecord);
-                            this.domain.originalRecord = angular.copy(this.domain.currentSelectedRecord);
+                            this.domain.originalSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
                         }
                         this.$state.go( this.$state.current.name, {},  { "reload": this.$state.current.name } );
                     }

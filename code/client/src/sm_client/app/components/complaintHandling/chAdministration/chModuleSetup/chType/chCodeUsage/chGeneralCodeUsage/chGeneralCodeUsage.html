@@ -5,20 +5,23 @@
                     <legend class="scheduler-border">{{vm.vari[0].GENERAL}}</legend>
                     <div class="row equal-margin">
                         <div class="col-sm-12 text-right">
-                            <label ng-mouseenter="vm.openHelpInfo('Use_CH_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CUSTOMER_NUMBER_TO_PART_NUMBER_RELATION}}</label>
-                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useCustomerToPartRelValue"></div>
+                            <label>{{vm.vari[0].USE_CUSTOMER_NUMBER_TO_PART_NUMBER_RELATION}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useCustomerToPartRelValue"
+                            ng-focus="vm.helpModalListener(vm.vari[0].USE_CUSTOMER_NUMBER_TO_PART_NUMBER_RELATION, 'Use_CH_Type', 'fc1c12c9922c8a645156b4b5b887a9c9fdc6c4681a82c5aff017c17444575a7a:0')" ></div>
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-12 text-right">
-                            <label ng-mouseenter="vm.openHelpInfo('Auto_Fill_CA_Cause_Disposition_Defect', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE}}</label>
-                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.chShowCcDescValue"></div>
+                            <label>{{vm.vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.chShowCcDescValue"
+                            ng-focus="vm.helpModalListener(vm.vari[0].AUTO_FILL_CAUSE_CODE_DESCRIPTION_BASED_ON_CAUSE_CODE, 'Auto_Fill_CA_Cause_Disposition_Defect', 'fc1c12c9922c8a645156b4b5b887a9c9fdc6c4681a82c5aff017c17444575a7a:1')" ></div>
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-12 text-right">
-                            <label ng-mouseenter="vm.openHelpInfo('Auto_Fill_CA_Cause_Disposition_Defect', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE}}</label>
-                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.chShowCaDescValue"></div>
+                            <label>{{vm.vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.chShowCaDescValue"
+                            ng-focus="vm.helpModalListener(vm.vari[0].AUTO_FILL_CORRECTIVE_ACTION_DESCRIPTION_BASED_ON_CORRECTIVE_ACTION_CODE, 'Auto_Fill_CA_Cause_Disposition_Defect', 'fc1c12c9922c8a645156b4b5b887a9c9fdc6c4681a82c5aff017c17444575a7a:2')" ></div>
                         </div>
                     </div>
                 </fieldset>
@@ -30,39 +33,51 @@
                     <legend class="scheduler-border">{{vm.vari[0].CH_TYPE_RELATIONS}}</legend>
                     <div class="row equal-margin">
                         <div class="col-sm-12 text-right">
-                            <label ng-mouseenter="vm.openHelpInfo('Use_CH_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CH_TYPE_TO_CAUSE_CODE_RELATION}}</label>
-                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useCauseToTypeRelValue"></div>
+                            <label>{{vm.vari[0].USE_CH_TYPE_TO_CAUSE_CODE_RELATION}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                            ng-model="vm.domain.currentSelectedRecord.useCauseToTypeRelValue"
+                            ng-focus="vm.helpModalListener(vm.vari[0].USE_CH_TYPE_TO_CAUSE_CODE_RELATION, 'Use_CH_Type', 'fc1c12c9922c8a645156b4b5b887a9c9fdc6c4681a82c5aff017c17444575a7a:3')" ></div>
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-12 text-right">
-                            <label ng-mouseenter="vm.openHelpInfo('Use_CH_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CH_TYPE_TO_COMPLAINT_CODE_RELATION}}</label>
-                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useComplaintToTypeRelValue"></div>
+                            <label>{{vm.vari[0].USE_CH_TYPE_TO_COMPLAINT_CODE_RELATION}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                            ng-model="vm.domain.currentSelectedRecord.useComplaintToTypeRelValue"
+                            ng-focus="vm.helpModalListener(vm.vari[0].USE_CH_TYPE_TO_COMPLAINT_CODE_RELATION, 'Use_CH_Type', 'fc1c12c9922c8a645156b4b5b887a9c9fdc6c4681a82c5aff017c17444575a7a:4')" ></div>
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-12 text-right">
-                            <label ng-mouseenter="vm.openHelpInfo('Use_CH_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CH_TYPE_TO_SOURCE_CODE_RELATION}}</label>
-                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useSourceToTypeRelValue"></div>
+                            <label>{{vm.vari[0].USE_CH_TYPE_TO_SOURCE_CODE_RELATION}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                            ng-model="vm.domain.currentSelectedRecord.useSourceToTypeRelValue"
+                            ng-focus="vm.helpModalListener(vm.vari[0].USE_CH_TYPE_TO_SOURCE_CODE_RELATION, 'Use_CH_Type', 'fc1c12c9922c8a645156b4b5b887a9c9fdc6c4681a82c5aff017c17444575a7a:5')" ></div>
                         </div>
                     </div>
                     <div class="row equal-margin"></div>
                     <div class="row equal-margin">
                         <div class="col-sm-12 text-right">
-                            <label ng-mouseenter="vm.openHelpInfo('Use_CH_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CH_TYPE_TO_PRODUCT_GROUP_RELATION}}</label>
-                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useTypeToProdGrpRelValue"></div>
+                            <label>{{vm.vari[0].USE_CH_TYPE_TO_PRODUCT_GROUP_RELATION}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                            ng-model="vm.domain.currentSelectedRecord.useTypeToProdGrpRelValue"
+                            ng-focus="vm.helpModalListener(vm.vari[0].USE_CH_TYPE_TO_PRODUCT_GROUP_RELATION, 'Use_CH_Type', 'fc1c12c9922c8a645156b4b5b887a9c9fdc6c4681a82c5aff017c17444575a7a:6')" ></div>
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-12 text-right">
-                            <label ng-mouseenter="vm.openHelpInfo('Use_CH_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CH_TYPE_TO_PRODUCT_SUB_GROUP_RELATION}}</label>
-                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useTypeToProdSubgrpRelValue"></div>
+                            <label>{{vm.vari[0].USE_CH_TYPE_TO_PRODUCT_SUB_GROUP_RELATION}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                            ng-model="vm.domain.currentSelectedRecord.useTypeToProdSubgrpRelValue"
+                            ng-focus="vm.helpModalListener(vm.vari[0].USE_CH_TYPE_TO_PRODUCT_SUB_GROUP_RELATION, 'Use_CH_Type', 'fc1c12c9922c8a645156b4b5b887a9c9fdc6c4681a82c5aff017c17444575a7a:7')"></div>
                         </div>
                     </div>
                     <div class="row equal-margin">
                         <div class="col-sm-12 text-right">
-                            <label ng-mouseenter="vm.openHelpInfo('Use_CH_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].USE_CH_TYPE_TO_PROGRAM_CODE_RELATION}}</label>
-                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.useTypeToProgramRelValue"></div>
+                            <label>{{vm.vari[0].USE_CH_TYPE_TO_PROGRAM_CODE_RELATION}}</label>
+                            <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()"
+                            ng-model="vm.domain.currentSelectedRecord.useTypeToProgramRelValue"
+                            ng-focus="vm.helpModalListener(vm.vari[0].USE_CH_TYPE_TO_PROGRAM_CODE_RELATION, 'Use_CH_Type', 'fc1c12c9922c8a645156b4b5b887a9c9fdc6c4681a82c5aff017c17444575a7a:8')" ></div>
                         </div>
                     </div>
                 </fieldset>

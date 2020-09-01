@@ -40,7 +40,10 @@
                             <label for="Receiver">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-readonly="vm.isPartNumReadOnly" ng-model="vm.findForm.partNumber"  name="none" autocomplete="off"/>
+                            <input type="text" list="partNumberMRUList" class="form-control input-sm " ng-readonly="vm.isPartNumReadOnly" ng-model="vm.findForm.partNumber"  name="none" autocomplete="off"/>
+                            <datalist id="partNumberMRUList" ng-disabled="vm.isPartNumReadOnly">
+                                <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div> 
                     <div class="row margin-btn-rows">

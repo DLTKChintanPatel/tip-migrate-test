@@ -6,10 +6,10 @@
 				<div class="row margin-btn-rows">
 					<div class="col-md-4">
 						<ul class="no-bullets">
-							<li><label ng-attr-title="{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label></li>
-							<li><label ng-attr-title="{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label></li>
-							<li><label ng-attr-title="{{vm.vari[0].V_TO_TURN_V_ALIDATIONS_ON}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].V_TO_TURN_V_ALIDATIONS_ON}}</label></li>
-							<li><label ng-attr-title="{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label></li>
+							<li><label ng-attr-title="{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}" ng-focus="vm.helpModalListener(vm.vari[0].O_TO_TURN_VALIDATIONS_OFF, 'Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:0')" >{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label></li>
+							<li><label ng-attr-title="{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}" ng-focus="vm.helpModalListener(vm.vari[0].L_TO_TURN_LOOKUPS_ON, 'Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:1')" >{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label></li>
+							<li><label ng-attr-title="{{vm.vari[0].V_TO_TURN_V_ALIDATIONS_ON}}" ng-focus="vm.helpModalListener(vm.vari[0].V_TO_TURN_V_ALIDATIONS_ON, 'Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:2')" >{{vm.vari[0].V_TO_TURN_V_ALIDATIONS_ON}}</label></li>
+							<li><label ng-attr-title="{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}" ng-focus="vm.helpModalListener(vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES, 'Validation', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:3')" >{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label></li>
 						</ul>
 					</div>
 					<div class="col-md-8">
@@ -17,14 +17,15 @@
 							<div class="col-md-12">
 								<label>{{vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER}}</label>
 								<select ng-model="vm.domain.currentSelectedRecord.toolNumValidate" class="form-control" ng-disabled="vm.isFieldReadOnly()"
-									ng-options="type for type in vm.olnvOptions"></select>
+									ng-options="type for type in vm.olnvOptions"
+									ng-focus="vm.helpModalListener(vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER, 'STORAGE_LOCATION_ASSET_NUMBER', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:4')"></select>
 							</div>
 						</div>
 						<div class="row margin-btn-rows">
 							<div class="col-md-12">
-								<label ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
+								<label >{{vm.vari[0].LOCATION_CODE}}</label>
 								<select ng-model="vm.domain.currentSelectedRecord.locateCodeValidate" class="form-control" ng-disabled="vm.isFieldReadOnly()"
-									ng-options="type for type in vm.olnvOptions"></select>
+									ng-options="type for type in vm.olnvOptions" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:5')"></select>
 							</div>
 						</div>
 					</div>
@@ -44,7 +45,8 @@
 				</div>
 				<div class="col-sm-6">
 					<span>
-						<input type="text" class="form-control" ng-disabled="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRecord.matlOverConsNotifTemplate" name="none" autocomplete="off">
+						<input type="text" class="form-control" ng-disabled="vm.isFieldReadOnly()" ng-model="vm.domain.currentSelectedRecord.matlOverConsNotifTemplate" name="none" autocomplete="off"
+						ng-focus="vm.helpModalListener(vm.vari[0].MATERIAL_OVER_CONSUMPTION_NOTIFICATION_TEMPLATE, 'MATERIAL_OVER_CONSUMPTION_NOTIFICATION_TEMPLATE', '4bdc0c4f0ee5fe250b0a7c9441d21e3983c84d4cbf6f45f47a0cc20cc88dfeb8:6')">
 						<span ng-hide="vm.isFieldReadOnly()" ng-click="vm.openNotificationTemplateFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
 					</span>
 				</div>

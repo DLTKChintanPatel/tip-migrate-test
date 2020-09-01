@@ -5,10 +5,10 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].BEGINNING_INSPECTION}}">{{vm.vari[0].BEGINNING_INSPECTION}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Check_Work_Order_Part', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CHECK_WORK_ORDER_PART_REVISION_AGAINST_ITEM_MASTER_ONLY_WHEN_PART_REVISION_IS_NOT_NULL}}</label>
+                        <label style="float:right" >{{ vm.vari[0].CHECK_WORK_ORDER_PART_REVISION_AGAINST_ITEM_MASTER_ONLY_WHEN_PART_REVISION_IS_NOT_NULL}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.checkPartRev"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.checkPartRev" ng-focus="vm.helpModalListener(vm.vari[0].CHECK_WORK_ORDER_PART_REVISION_AGAINST_ITEM_MASTER_ONLY_WHEN_PART_REVISION_IS_NOT_NULL, 'Check_Work_Order_Part', '113ebf0f3c9009a7e3c4bd50693b06a2fba0dd91f1889169a3b68a32dc1a1536:0')"/>
                     </div>
                 </div>
             </fieldset>
@@ -19,10 +19,10 @@
             <fieldset class="scheduler-border">
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Substitute_Value_to_be_used_when', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUBSTITUTE_VALUE_FOR_PART_NUMBER_WHEN_PART_NUMBER_IS_NOT_USED_OR_IS_NULL}}</label>
+                        <label style="float:right" >{{ vm.vari[0].SUBSTITUTE_VALUE_FOR_PART_NUMBER_WHEN_PART_NUMBER_IS_NOT_USED_OR_IS_NULL}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.substPartNumber" name="none" autocomplete="off"/>
+                        <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.substPartNumber" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUBSTITUTE_VALUE_FOR_PART_NUMBER_WHEN_PART_NUMBER_IS_NOT_USED_OR_IS_NULL, 'Substitute_Value_to_be_used_when', '113ebf0f3c9009a7e3c4bd50693b06a2fba0dd91f1889169a3b68a32dc1a1536:1')"/>
                     </div>
                 </div>
             </fieldset>
@@ -33,10 +33,10 @@
             <fieldset class="scheduler-border">
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Substitute_Value_to_be_used_when', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUBSTITUTE_VALUE_FOR_SPECIFIC_INSTRUCTION_PART_REVISION_WHEN_PART_REVISION_IS_NOT_USED_OR_IS_NULL}}</label>
+                        <label style="float:right" >{{ vm.vari[0].SUBSTITUTE_VALUE_FOR_SPECIFIC_INSTRUCTION_PART_REVISION_WHEN_PART_REVISION_IS_NOT_USED_OR_IS_NULL}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="text" maxlength="20" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.substPartRevSpecInst" name="none" autocomplete="off"/>
+                        <input type="text" maxlength="20" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.substPartRevSpecInst" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUBSTITUTE_VALUE_FOR_SPECIFIC_INSTRUCTION_PART_REVISION_WHEN_PART_REVISION_IS_NOT_USED_OR_IS_NULL, 'Substitute_Value_to_be_used_when', '113ebf0f3c9009a7e3c4bd50693b06a2fba0dd91f1889169a3b68a32dc1a1536:2')"/>
                     </div>
                 </div>
             </fieldset>
@@ -47,10 +47,10 @@
             <fieldset class="scheduler-border">
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Substitute_Value_to_be_used_when', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SUBSTITUTE_VALUE_FOR_WORK_ORDER_WHEN_WORK_ORDER_IS_NOT_USED_OR_IS_NULL}}</label>
+                        <label style="float:right" >{{ vm.vari[0].SUBSTITUTE_VALUE_FOR_WORK_ORDER_WHEN_WORK_ORDER_IS_NOT_USED_OR_IS_NULL}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="text" maxlength="3" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.substWorkOrder" name="none" autocomplete="off"/>
+                        <input type="text" maxlength="3" class="form-control" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.substWorkOrder" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SUBSTITUTE_VALUE_FOR_WORK_ORDER_WHEN_WORK_ORDER_IS_NOT_USED_OR_IS_NULL, 'Substitute_Value_to_be_used_when', '113ebf0f3c9009a7e3c4bd50693b06a2fba0dd91f1889169a3b68a32dc1a1536:3')"/>
                     </div>
                 </div>
             </fieldset>
@@ -61,10 +61,10 @@
             <fieldset class="scheduler-border">
                 <div class="row margin-btn-rows">
                     <div class="col-md-9 col-sm-6 col-xs-6 ">
-                        <label style="float:right" ng-mouseenter="vm.openHelpInfo('Use_Date_Effectivity_Filtering_when', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].USE_DATE_EFFECTIVITY_FILTERING_WHEN_CREATING_A_CONFIGURATION_FROM_BOM}}</label>
+                        <label style="float:right" >{{ vm.vari[0].USE_DATE_EFFECTIVITY_FILTERING_WHEN_CREATING_A_CONFIGURATION_FROM_BOM}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6 ">
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useEffDateToCreateConfig"/>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useEffDateToCreateConfig" ng-focus="vm.helpModalListener(vm.vari[0].USE_DATE_EFFECTIVITY_FILTERING_WHEN_CREATING_A_CONFIGURATION_FROM_BOM, 'Use_Date_Effectivity_Filtering_when', '113ebf0f3c9009a7e3c4bd50693b06a2fba0dd91f1889169a3b68a32dc1a1536:4')"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows" ng-if="vm.domain.selectedListRow.useEffDateToCreateConfig == 'T'">
@@ -73,12 +73,12 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WO_CONFIG_EFFECTIVE_DATE}}">{{vm.vari[0].WO_CONFIG_EFFECTIVE_DATE}}</legend>
                             <div class="row margin-btn-rows">
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <input type="radio" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.woConfigEffDate" value="R"/>
-                                    <label ng-mouseenter="vm.openHelpInfo('Work_Order_Config_Eff_Date_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].USE_DATE_RELEASED}}</label>
+                                    <input type="radio" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.woConfigEffDate" value="R" ng-focus="vm.helpModalListener(vm.vari[0].USE_DATE_RELEASED, 'Work_Order_Config_Eff_Date_GB', '113ebf0f3c9009a7e3c4bd50693b06a2fba0dd91f1889169a3b68a32dc1a1536:5')"/>
+                                    <label >{{ vm.vari[0].USE_DATE_RELEASED}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <input type="radio" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.woConfigEffDate" value="E"/>
-                                    <label ng-mouseenter="vm.openHelpInfo('Work_Order_Config_Eff_Date_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].USE_DATE_CONFIG_EFFECTIVE}}</label>                            
+                                    <input type="radio" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.woConfigEffDate" value="E" ng-focus="vm.helpModalListener(vm.vari[0].USE_DATE_CONFIG_EFFECTIVE, 'Work_Order_Config_Eff_Date_GB', '113ebf0f3c9009a7e3c4bd50693b06a2fba0dd91f1889169a3b68a32dc1a1536:6')"/>
+                                    <label >{{ vm.vari[0].USE_DATE_CONFIG_EFFECTIVE}}</label>                            
                                 </div>
                             </div>
                         </fieldset>

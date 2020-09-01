@@ -6,16 +6,16 @@
                     <h4>{{ vm.vari[0].TCM_PARAMETERS}}</h4>
                 </div>
                 <div class="col-md-3">
-                    <label ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION}}</label>
-                    <input class="form-control" type="text" value="{{vm.domain.currentSelectedRecord.revision}}" readonly name="none" autocomplete="off"/>
+                    <label >{{vm.vari[0].REVISION}}</label>
+                    <input class="form-control" type="text" value="{{vm.domain.currentSelectedRecord.revision}}" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:0')"/>
                 </div>
                 <div class="col-md-3">
-                    <label ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
-                    <input class="form-control" type="text" value="{{vm.domain.currentSelectedRecord.revisionDate | date:'yyyy/MM/dd'}}" readonly name="none" autocomplete="off"/>
+                    <label >{{vm.vari[0].DATE_REVISED}}</label>
+                    <input class="form-control" type="text" value="{{vm.domain.currentSelectedRecord.revisionDate | date:'yyyy/MM/dd'}}" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:1')"/>
                 </div>
                 <div class="col-md-3">
-                    <label ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
-                    <input class="form-control" type="text" value="{{vm.domain.currentSelectedRecord.revisedBy}}" readonly name="none" autocomplete="off"/>
+                    <label n>{{vm.vari[0].REVISED_BY}}</label>
+                    <input class="form-control" type="text" value="{{vm.domain.currentSelectedRecord.revisedBy}}" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '9fbd5338fb0cc9b3686b8f6f445761257d15817f8aafdbc9c90b542ae70cb63d:2')"/>
                 </div>
             </div>
         </div>

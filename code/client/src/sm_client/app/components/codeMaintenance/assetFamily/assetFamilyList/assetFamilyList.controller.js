@@ -1,4 +1,4 @@
-// LINT_TAG 79610F94C1A8EFFB51D2261EE09922AAD6A75B5DC1394CCBF8532224F432A723
+// LINT_TAG 781BA0FCEFA250EFFEC12B60F084C30E939DACB131AFA795F6C1AA56CC8FA856
 'use strict';
 
 import $log from 'hlog';
@@ -105,9 +105,11 @@ class AssetFamilyListController extends AssetFamilyController {
                             $log.info('My filtered datasource', items);
                             self.domain.currentAssetFamilyGridResults = items;
                             self.domain.currentRecordIndex = self.domain.currentAssetFamilyGridResults.indexOf(self.domain.currentSelectedRecord);
+                            self.changeMovementFlags();
                         });
                 } else {
                     self.domain.currentRecordIndex = self.domain.currentAssetFamilyGridResults.indexOf(self.domain.currentSelectedRecord);
+                    self.changeMovementFlags();
                 }
             }
         };
@@ -125,7 +127,7 @@ class AssetFamilyListController extends AssetFamilyController {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.headerAssetFamily = e.data.toolFamily;
                 this.domain.headerAssetFamilyDesc = e.data.toolFamilyDesc;
-                this.domain.currentRecordIndex = this.domain.currentGridResults.indexOf(e.data);
+                this.domain.currentRecordIndex = this.domain.currentAssetFamilyGridResults.indexOf(e.data);
                 this.changeMovementFlags();
                 this.changeSelectedRow();
             }

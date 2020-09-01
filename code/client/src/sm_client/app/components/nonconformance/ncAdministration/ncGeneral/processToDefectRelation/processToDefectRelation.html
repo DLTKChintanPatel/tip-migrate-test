@@ -3,13 +3,15 @@
         <div class="col-md-8">
             <div class="row">
                 <div class="col-sm-2 col-md-2 col-lg-2">
-                    <label ng-mouseenter="vm.openHelpInfo('Process_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROCESS_CODE}}</label>
+                    <label>{{vm.vari[0].PROCESS_CODE}}</label>
                 </div>
                 <div class="col-md-4 col-lg-4">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedProcess.processCode" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedProcess.processCode" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Process_Code', '0f5fc157accedd37e4f2fa678f68c8414932659b6c8370748baf5c33067677ca:0')">
                 </div>
                 <div class="col-md-6 col-lg-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.selectedProcess.processDesc" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.selectedProcess.processDesc" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].PROCESS_CODE, 'Process_Code', '0f5fc157accedd37e4f2fa678f68c8414932659b6c8370748baf5c33067677ca:1')">
                 </div>
             </div>
         </div>

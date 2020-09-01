@@ -1,4 +1,4 @@
-// LINT_TAG BB25E91843D2E75EF8E4CD6A9337D015F448D8452289EE527EFC6B461CB4C0DD
+// LINT_TAG 5F533A1BA0322334D7899C304C6F6DD5C3FC31E5D1B312D29D61847FF0021857
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -77,6 +77,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
         //child Scope
         this.identScope = $scope;
+        this.isOwnerValid = true;
 
         if (this.$state.current.name.includes('catypeuiconfig')) {
             this.isFromCaUIConfig = true;
@@ -1323,6 +1324,25 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
+            {
+                "id":                      "owner",
+                "elementType":             "lowercasesearchableinput",
+                "displayLabelID":          "OWNER",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caRecord",
+                "bindValue":               "owner",
+                "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openOwnerFindForm",
+                "isDrilldown":             true,
+                "maxlength":               8,
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "drilldownClickEventName": "ownerDrillDownOpen"
+            }
         ];
         if (this.isViewOnlyUIConfig()) {
             this.disableValidationIcons(this.adminDrawerView);
@@ -1812,7 +1832,7 @@ class CaIdentificationController extends CorrectiveActionController {
     applyMenuItemAccess() {
         this.domain.userHasEditAccess = false;
         if (this.isFromCaUIConfig == false) {
-            if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
+            if (super.getUserCanViewPage(this, this.userData.menuAccessMap.CAtsDiscrepancy336) || this.caRecord.caStatus != "NEW") {
                 if (super.getUserHasEditAccess(this, this.userData.menuAccessMap.CAtsDiscrepancy336)) {
                     this.setIsStatusViewOnly(false);
                     this.domain.userHasEditAccess = true;
@@ -1821,8 +1841,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 }
             } else {
                 this.setScreenViewOnly();
-                this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
-                this.$state.go('error', { "data": this.warningMessage });
+                // this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
+                // this.$state.go('error', { "data": this.warningMessage });
             }
         } else {
             this.domain.userHasEditAccess = !this.caTypeDomain.isScreenReadOnly;
@@ -2259,6 +2279,9 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("caLn", this.caType.lockPoLineFld, this.caType.poNumberValidate, "F");
             this.setElementState("releaseNum", this.caType.lockPoFld, this.caType.poNumberValidate, "F");
 
+            //Owner validate
+            this.setElementState("owner", this.caType.ownerValidate, this.caType.ownerValidate, "F");
+
             //  Per discussion w/Jim on clarifying the requirements for Site Code:
             //  SiteCode "D" controls hiding the field, SiteCode Lock controls locking it, but Supplier Validate
             //  controls N,L,V,O if <businessUnit>.activateSupplierBySiteCode == 'T'.
@@ -2322,6 +2345,7 @@ class CaIdentificationController extends CorrectiveActionController {
             self.caType.forceInspectQty = self.lookUpUIElementById.caQtyInsp.forceRequired ? "T" : "F";
             self.caType.forceNcQty = self.lookUpUIElementById.caQtyNc.forceRequired ? "T" : "F";
             self.caType.poNumberValidate = self.lookUpUIElementById.caPo.validationType;
+            self.caType.ownerValidate = self.lookUpUIElementById.owner.validationType;
             self.caTypeDomain.recordEdited = true;
             self.caTypeDomain.saveDataDisable = false;
             if (self.caType.poNumberValidate === 'V') {
@@ -2549,13 +2573,21 @@ class CaIdentificationController extends CorrectiveActionController {
     }
 
     openLoginIdFindForm() {
+        this.findFormLoaded.workSupervisor = true;
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this);
     }
 
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
-        this.caRecord.workSupervisor = rows[0].loginId;
+        if (this.findFormLoaded.workSupervisor) {
+            this.caRecord.workSupervisor = rows[0].loginId;
+            this.findFormLoaded.workSupervisor = false;
+        } else if (this.findFormLoaded.owner) {
+            this.caRecord.owner = rows[0].loginId;
+            this.findFormLoaded.owner = false;
+            this.isOwnerValid = true;
+        }
         this.dataModified();
     }
 
@@ -3987,7 +4019,11 @@ class CaIdentificationController extends CorrectiveActionController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.chData.chProductComplaint = data2.chProductComplaint;
-                        this.getCaRecordInfoAfterDescrpCreation();
+                        this.getCaRecordInfoAfterDescrpCreation().then(() => {
+                            if (!this.objectIsEmpty(this.userData.menuAccessMap.CAtsDiscrepancy336) && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N') {
+                                this.$state.go('app.correctiveaction.cadiscrepancy');
+                            }
+                        });
                         // this.$state.go('app.correctiveaction.caidentification', { "casn": caRecord.casn, "caReturnState": this.$state.current.name });
                     }
                 });
@@ -4001,7 +4037,7 @@ class CaIdentificationController extends CorrectiveActionController {
             "loginId":      this.userData.loginId,
             "isCaViewOnly": true,
         };
-        this.caIdentificationService.getCaData(params)
+        return this.caIdentificationService.getCaData(params)
             .then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
@@ -4027,6 +4063,10 @@ class CaIdentificationController extends CorrectiveActionController {
         this.showInfoDrilldownFrom(this.caRecord.caPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
+    ownerDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.caRecord.owner, this.vari[0].OWNER, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
     showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
@@ -4040,6 +4080,14 @@ class CaIdentificationController extends CorrectiveActionController {
                 showInfoDrilldown(this, caption, params);
             }, 0);
         }
+    }
+
+    openOwnerFindForm() {
+        this.findFormLoaded.owner = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }, 0);
     }
 }
 

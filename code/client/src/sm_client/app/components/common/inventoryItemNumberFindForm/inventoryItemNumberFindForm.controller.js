@@ -1,4 +1,4 @@
-// LINT_TAG 3706225A42E86A8CBE6BC8AAB3DE2CBEB9FE298B8F9FB83A5AAE02ADC90BD2F8
+// LINT_TAG 334DF38925F4E413FCABA5025D622C205FF71AE05074F4A9BD47230DDEC9A851
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -23,6 +23,8 @@ class InventoryItemNumberFindFormController extends ComponentController {
         this.inventoryItemNumberListGridContainer = 'inventoryItemNumberListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.routeTypes = [];
         this.setupDone = true;
         this.forcedPartNumber = "";

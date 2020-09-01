@@ -1,4 +1,4 @@
-// LINT_TAG 63AECFBCF3FA9ADE402EAC33DD4203606EF37A8B48A22EF738D530EF55B7F1E1
+// LINT_TAG 5B565BD112141D39895B80B16CE9915B083FC69C39865476A19765FA1B674883
 'use strict';
 import $log from 'hlog';
 import AmTypeController from '../amType.controller';
@@ -118,7 +118,7 @@ class AmTypeListController extends AmTypeController {
                 self.domain.mapSource.filter(filter ? filter : null);
                 self.domain.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.amTypeGridResults = self.domain.mapSource.store()._array.splice();
+                self.domain.amTypeGridResults = self.domain.mapSource.store()._array.slice();
 
                 if (filter || sortOptions) {
                     self.domain.mapSource.load()

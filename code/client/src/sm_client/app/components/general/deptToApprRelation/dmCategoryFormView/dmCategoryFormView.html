@@ -4,31 +4,37 @@
             <div class="row">
                 <div class="col-md-4 col-sm-6">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_CATEGORY}}" ng-mouseenter="vm.openHelpInfo('DM_Category_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_CATEGORY}}</label>
-                        <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly && !vm.isNew" ng-model="vm.segmentRecord.dmCategory" maxlength="8" ng-change="vm.dataModified();" name="none" autocomplete="off">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DM_CATEGORY}}">{{vm.vari[0].DM_CATEGORY}}</label>
+                        <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly && !vm.isNew" ng-model="vm.segmentRecord.dmCategory" maxlength="8"
+                        ng-change="vm.dataModified();" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DM_CATEGORY, 'DM_Category_Code', '2d72ce33ee3bb87828d51377f5f466100cb1741bcd83fda2306dbc6e1fc4e78e:0')">
                     </div>
                 </div>
                 <div class="col-md-6 col-sm-6">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.groupName" maxlength="40" ng-change="vm.dataModified();" name="none" autocomplete="off">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                        <input type="text" class="form-control" ng-readonly="vm.screenIsViewOnly" ng-model="vm.segmentRecord.groupName" maxlength="40" ng-change="vm.dataModified();"
+                        name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '2d72ce33ee3bb87828d51377f5f466100cb1741bcd83fda2306dbc6e1fc4e78e:1')" >
                     </div>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <div class="equal-margin">
-                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
-                        <input type="text" class="form-control" ng-model="vm.segmentRecord.businessUnit" readonly name="none" autocomplete="off">
+                        <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                        <input type="text" class="form-control" ng-model="vm.segmentRecord.businessUnit" readonly name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '2d72ce33ee3bb87828d51377f5f466100cb1741bcd83fda2306dbc6e1fc4e78e:2')" >
                     </div>
                 </div>
             </div>
         </div>
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.segmentRecord.forceLoginidUse" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}" ng-mouseenter="vm.openHelpInfo('Force_Login_ID_to_be_used', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}</label>
+                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.segmentRecord.forceLoginidUse" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();"
+                ng-focus="vm.helpModalListener(vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP, 'Force_Login_ID_to_be_used', '2d72ce33ee3bb87828d51377f5f466100cb1741bcd83fda2306dbc6e1fc4e78e:3')" >    
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}">{{vm.vari[0].FORCE_LOGIN_ID_FOR_APPROVAL_GROUP}}</label>
             </div>
             <div class="equal-margin">
-                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.segmentRecord.sendReminderEmail" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
+                <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.segmentRecord.sendReminderEmail" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();"
+                ng-focus="vm.helpModalListener(vm.vari[0].SEND_REMINDER_TO_LAST_ACTION, 'SEND_REMINDER_TO_LAST_ACTION', '2d72ce33ee3bb87828d51377f5f466100cb1741bcd83fda2306dbc6e1fc4e78e:4')">    
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}">{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}</label>
             </div>
         </div>

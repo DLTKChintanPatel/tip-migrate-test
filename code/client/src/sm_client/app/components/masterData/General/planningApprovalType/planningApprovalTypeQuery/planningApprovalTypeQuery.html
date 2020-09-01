@@ -6,19 +6,22 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_TYPE}}">{{vm.vari[0].APPROVAL_TYPE}}</label>
-                            <input type="text" maxlength="50" class="form-control uppercase"  ng-model="vm.domain.queryModel.approvalType">
+                            <input type="text" maxlength="50" class="form-control uppercase"  ng-model="vm.domain.queryModel.approvalType"
+                            ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_TYPE, 'APPROVAL_TYPE', '973e2bc3d69936800648723e56beecca286c37213cc6ea3f73d1c901cc2108b1:0')" >
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text"  maxlength="240" class="form-control" ng-model="vm.domain.queryModel.approvalDesc">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                            <input type="text"  maxlength="240" class="form-control" ng-model="vm.domain.queryModel.approvalDesc"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '973e2bc3d69936800648723e56beecca286c37213cc6ea3f73d1c901cc2108b1:1')" >
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
-                            <label class="wrap-lablel"  ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}" ng-mouseenter="vm.openHelpInfo('Approval_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].APPROVAL_GROUP}}</label>
-                            <input type="text"  class="form-control" ng-model="vm.domain.queryModel.approvalGroup">
+                            <label class="wrap-lablel"  ng-attr-title="{{vm.vari[0].APPROVAL_GROUP}}">{{vm.vari[0].APPROVAL_GROUP}}</label>
+                            <input type="text"  class="form-control" ng-model="vm.domain.queryModel.approvalGroup"
+                            ng-focus="vm.helpModalListener(vm.vari[0].APPROVAL_GROUP, 'Approval_Group', '973e2bc3d69936800648723e56beecca286c37213cc6ea3f73d1c901cc2108b1:2')" >
                         </div>
                     </div>
                 </div>

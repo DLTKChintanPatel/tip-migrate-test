@@ -1,4 +1,4 @@
-// LINT_TAG 6682F1A4F3EEE5E3A02070143734DD579D0115608AE35C44FC55C5DF7EF85F6E
+// LINT_TAG 7D080396AF2EDDA15BF3A49E1EA93BE94F88355E37DE00C263147AD95797C6
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -1310,6 +1310,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.lookUpUIElementById[element].forceRequired = forceRequired == 'T' ? true : false;
         this.lookUpUIElementById[element].isRequired = (readOnlyValue != 'T') && (validateValue == 'V' || (validateValue != 'D' && forceRequired == 'T')) ? true : false;
         this.lookUpUIElementById[element].validationType = validateValue;
+        this.lookUpUIElementById[element].isViewOnlyUser = this.domain.userHasViewAccessForChType;
         //If field is disabled then move that field to side drawer instead of hiding it completely
         if ( validateValue == 'D' ) {
             let alreadyHidden = false;

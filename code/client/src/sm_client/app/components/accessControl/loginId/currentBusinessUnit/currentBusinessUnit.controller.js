@@ -1,4 +1,4 @@
-// LINT_TAG 9A04EEAB7EE8EA1433BCAD0317C6E2BF16CF0FD743A0B96D08885B6C023B98E1
+// LINT_TAG A3FAEA165572B3CFFF29C4C38E55F1BEA5252117CD7F245C32CA3382320C83D9
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -23,7 +23,9 @@ class CurrentBusinessUnitController extends LoginIdController {
 
         this.setMenuItemAccess("ACtsAccessControlPrivileges319");
         if (this.userData.menuAccessMap.ACtsAccessControlPrivileges319.accessType == "E" && this.domain.acPwAdmin && this.domain.acPwAdmin.alwFullOrLimitedLoginEdit == 0) {
-            this.domain.isScreenReadOnly = true;
+            this.isScreenReadOnly = false;
+        } else {
+            this.isScreenReadOnly = true;
         }
 
         $scope.$on('CANCEL_EDIT_MODE', function(event, arg) {

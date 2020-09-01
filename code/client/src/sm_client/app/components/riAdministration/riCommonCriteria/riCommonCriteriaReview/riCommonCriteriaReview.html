@@ -6,12 +6,14 @@
                 <button class="btn btn-md btn-primary" ng-click="vm.markAsApproved()" ng-disabled="vm.isScreenReadOnly || !vm.domain.selectedListRow || vm.domain.selectedListRow.critStatus =='N' || vm.domain.selectedListRow.critStatus =='A' ">{{vm.vari[0].MARK_AS_APPROVED}}</button>
             </div>
             <div class="col-sm-3">
-                <label ng-mouseenter="vm.openHelpInfo('Date_Approved', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_APPROVED }}</label>
-                <input type="text" class="form-control" ng-model="vm.dateApproved" readonly name="none" autocomplete="off">
+                <label>{{ vm.vari[0].DATE_APPROVED }}</label>
+                <input type="text" class="form-control" ng-model="vm.dateApproved" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_APPROVED, 'Date_Approved', '33c8ced70b22ccb87a4b2eea4e7dfbb61f413b5616129fe6f736b958c1aab948:0')" >
             </div>
             <div class="col-sm-3">
-                <label ng-mouseenter="vm.openHelpInfo('Approved_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].APPROVED_BY }}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.approvedBy" readonly name="none" autocomplete="off">
+                <label>{{ vm.vari[0].APPROVED_BY }}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.approvedBy" readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].APPROVED_BY, 'Approved_By', '33c8ced70b22ccb87a4b2eea4e7dfbb61f413b5616129fe6f736b958c1aab948:1')" >
             </div>
         </div>
     </div>

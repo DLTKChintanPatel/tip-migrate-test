@@ -1,4 +1,4 @@
-// LINT_TAG A8B1B09B4C742E380CEB007B432B82122DB5F5501B401371D469FEB343CAC8FF
+// LINT_TAG 1354DB116E5F2DAB9A77E542C80224E540C37FBC14B628886DF840C020B80997
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -200,6 +200,9 @@ class WorkOrderController extends MasterDataController {
                 "woOperationStepsList": this.opStepListGridData,
                 "priority":             this.workOrderData.priority
             };
+            if (this.domain.newRecord && this.workOrderData.workOrder) {
+                this.dataService.addMRUEntry('workOrderMRU', this.workOrderData.workOrder);
+            }
             var self = this;
             this.dataService.saveOrUpdateWorkOrderData(params).then(data => {
                 $log.info('woList: ', data);

@@ -28,7 +28,8 @@
                                 <label  ng-attr-title="{{vm.vari[0].TABLE_NAME}}">{{vm.vari[0].TABLE_NAME}}</label> 
                             </div>
                             <div class="col-md-3">
-                                <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.TableName"/>  
+                                <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.TableName"
+                                ng-focus="vm.helpModalListener(vm.vari[0].TABLE_NAME, 'TABLE_NAME', 'f7719cf923e7e7b1b6d3f246cfe114580afa9d8d60b83329e549b1145df5f636:0')"/>  
                             </div>
                         </div>
                     </div>
@@ -55,7 +56,8 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].PROFILE_NAME}}">{{vm.vari[0].PROFILE_NAME}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.HostProfileName"/>
+                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.HostProfileName"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PROFILE_NAME, 'PROFILE_NAME', 'f7719cf923e7e7b1b6d3f246cfe114580afa9d8d60b83329e549b1145df5f636:1')"/>
                     </div>
                 </div>
                
@@ -64,7 +66,8 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_DATABASE_TYPE}}">{{vm.vari[0].INTERFACE_DATABASE_TYPE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.InterfaceDbType">
+                        <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.InterfaceDbType"
+                        ng-focus="vm.helpModalListener(vm.vari[0].INTERFACE_DATABASE_TYPE, 'INTERFACE_DATABASE_TYPE', 'f7719cf923e7e7b1b6d3f246cfe114580afa9d8d60b83329e549b1145df5f636:2')">
                             <option ng-repeat="select in vm.interfaceDBType" value="{{select}}">{{select}}</option>
                         </select>
                     </div>
@@ -75,7 +78,8 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].CONNECTION_URL}}">{{vm.vari[0].CONNECTION_URL}}</label>
                     </div>
                     <div class="col-md-8 col-sm-6">
-                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.DbConnUrl"/>
+                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.DbConnUrl"
+                        ng-focus="vm.helpModalListener(vm.vari[0].CONNECTION_URL, 'CONNECTION_URL', 'f7719cf923e7e7b1b6d3f246cfe114580afa9d8d60b83329e549b1145df5f636:3')"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -83,15 +87,17 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].SCHEMA_NAME}}">{{vm.vari[0].SCHEMA_NAME}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.SchemaName" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.SchemaName" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].SCHEMA_NAME, 'SCHEMA_NAME', 'f7719cf923e7e7b1b6d3f246cfe114580afa9d8d60b83329e549b1145df5f636:4')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-5 col-xs-3">
-                        <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.vari[0].Password}}" ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PASSWORD}}</label>
+                        <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.vari[0].Password}}">{{vm.vari[0].PASSWORD}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="password" ng-disabled="vm.screenIsViewOnly" class="form-control" id="schPassword" ng-model="vm.queryData.SchemaPassword">
+                        <input type="password" ng-disabled="vm.screenIsViewOnly" class="form-control" id="schPassword" ng-model="vm.queryData.SchemaPassword"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', 'f7719cf923e7e7b1b6d3f246cfe114580afa9d8d60b83329e549b1145df5f636:5')">
                     </div>
                     <div class="col-md-3" style="padding-left: 0">
                         <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsViewOnly" ng-click="vm.testConnection()" ng-attr-title="{{vm.vari[0].TEST_CONNECTION}}">

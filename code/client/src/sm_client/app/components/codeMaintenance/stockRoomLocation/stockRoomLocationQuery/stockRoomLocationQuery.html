@@ -2,7 +2,9 @@
     <div class="row">
         <div class="col-md-12">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '2e2695a073b6c4e3a1080f0f7fbfc714a5151f6e5410f36aae7139bcef8cdcf2:0')" ></div>
+                <label> {{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                 <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
             </div>
@@ -11,40 +13,44 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
                 <input type="text" maxlength="25" class="form-control" ng-model="vm.domain.queryData.location"
-                    capitalize="true" name="none" autocomplete="off">
+                    capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '2e2695a073b6c4e3a1080f0f7fbfc714a5151f6e5410f36aae7139bcef8cdcf2:1')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.locationDesc" id="locationDesc" name="locationDesc" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="40" class="form-control" ng-model="vm.domain.queryData.locationDesc" id="locationDesc" name="locationDesc" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '2e2695a073b6c4e3a1080f0f7fbfc714a5151f6e5410f36aae7139bcef8cdcf2:2')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM}}</label>
-                <input type="text" maxlength="2" class="form-control" ng-model="vm.domain.queryData.stockRoom" id="stockRoom" name="stockRoom" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
+                <input type="text" maxlength="2" class="form-control" ng-model="vm.domain.queryData.stockRoom" id="stockRoom" name="stockRoom" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', '2e2695a073b6c4e3a1080f0f7fbfc714a5151f6e5410f36aae7139bcef8cdcf2:3')" >
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE }}" ng-mouseenter="vm.openHelpInfo('Tool_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOOL_TYPE }}</label>
-                <input type="text" maxlength="4" class="form-control" ng-model="vm.domain.queryData.gtype" id="gtype" name="gtype" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE }}">{{vm.vari[0].TOOL_TYPE }}</label>
+                <input type="text" maxlength="4" class="form-control" ng-model="vm.domain.queryData.gtype" id="gtype" name="gtype" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].TOOL_TYPE, 'Tool_Type', '2e2695a073b6c4e3a1080f0f7fbfc714a5151f6e5410f36aae7139bcef8cdcf2:4')" >
             </div>
         </div>
     </div>
 
     <div class="row">
         <div class="col-md-6 col-md-12">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_CONTACT}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Contact', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIMARY_CONTACT}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_CONTACT}}">{{vm.vari[0].PRIMARY_CONTACT}}</label>
 
             <!-- <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.primaryGtLocationContact"
                 capitalize="true">
@@ -56,7 +62,9 @@
             </datalist> -->
 
             <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.primaryGtLocationContact"
-                ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].PRIMARY_CONTACT, 'Stock_Room_Contact', '2e2695a073b6c4e3a1080f0f7fbfc714a5151f6e5410f36aae7139bcef8cdcf2:5')" >
+                <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                 class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span>
@@ -65,9 +73,11 @@
     </div>
     <div class="row">
         <div class="col-md-6 col-md-12">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_CONTACT}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Contact', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SECONDARY_CONTACT}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_CONTACT}}">{{vm.vari[0].SECONDARY_CONTACT}}</label>
             <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.secondaryGtLocationContact"
-                ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm1()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].SECONDARY_CONTACT, 'Stock_Room_Contact', '2e2695a073b6c4e3a1080f0f7fbfc714a5151f6e5410f36aae7139bcef8cdcf2:6')" >
+                <span ng-click="vm.openLoginIdFindForm1()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                 class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span>
@@ -76,9 +86,11 @@
 
     <div class="row">
         <div class="col-md-6 col-md-12">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE_CONTACT}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Contact', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALTERNATE_CONTACT}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE_CONTACT}}">{{vm.vari[0].ALTERNATE_CONTACT}}</label>
             <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
-                ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
+                ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE_CONTACT, 'Stock_Room_Contact', '2e2695a073b6c4e3a1080f0f7fbfc714a5151f6e5410f36aae7139bcef8cdcf2:7')" >
+                <span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                 class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
             </span>

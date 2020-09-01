@@ -20,9 +20,10 @@
                             title="{{vm.vari[0].SECONDARY_DOCUMEN}}">{{vm.vari[0].SECONDARY_DOCUMENT}}</legend>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_DOCUMENT}}" ng-mouseenter="vm.openHelpInfo('Document', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SECONDARY_DOCUMENT}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_DOCUMENT}}">{{vm.vari[0].SECONDARY_DOCUMENT}}</label>
                                 <input type="text" class="form-control  has-feedback" ng-model="vm.domain.dmData.dmRecord.filenameSecondary"
-                                    ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off">
+                                    ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SECONDARY_DOCUMENT, 'Document', '1f7e890fd9d658aca5148dc01afdfeb9bf06d4ead9ddbadea94d9277493b2f00:0')" >
                                 <span ng-click="vm.downloadImage()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                                     class="form-control-feedback">
                                     <i class="glyphicon glyphicon-info-sign"></i>
@@ -33,14 +34,16 @@
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_INSERTED}}">{{vm.vari[0].DATE_INSERTED}}</label>
                                 <input type="text" class="form-control" ng-model="vm.domain.dmData.dmRecord.dateCreateSecondary"
-                                    ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off">
+                                    ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_INSERTED, 'DATE_INSERTED', '1f7e890fd9d658aca5148dc01afdfeb9bf06d4ead9ddbadea94d9277493b2f00:1')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
                                 <input type="text" class="form-control  has-feedback" ng-model="vm.domain.dmData.dmRecord.whoModifiedSecondary"
-                                    ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off">
+                                    ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '1f7e890fd9d658aca5148dc01afdfeb9bf06d4ead9ddbadea94d9277493b2f00:2')" >
                                 <span ng-click="vm.drilldownAssignedTo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                                     class="form-control-feedback">
                                     <i class="glyphicon glyphicon-info-sign"></i>
@@ -49,23 +52,25 @@
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
                                 <input type="text" class="form-control" ng-model="vm.domain.dmData.dmRecord.dateModifiedSecondary"
-                                    ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off">
+                                    ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '1f7e890fd9d658aca5148dc01afdfeb9bf06d4ead9ddbadea94d9277493b2f00:3')" >
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILES_DATE_MODIFIED}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FILES_DATE_MODIFIED}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILES_DATE_MODIFIED}}">{{vm.vari[0].FILES_DATE_MODIFIED}}</label>
                                 <input type="text" class="form-control" ng-model="vm.domain.dmData.dmRecord.dateFileModifiedSecondary"
-                                    ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off">
+                                    ng-disabled="vm.domain.screenIsViewOnly" readonly name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].FILES_DATE_MODIFIED, 'Revised_By_or_Reviewed_By', '1f7e890fd9d658aca5148dc01afdfeb9bf06d4ead9ddbadea94d9277493b2f00:4')">
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-xs-12 col-sm-12 col-lg-8 col-md-8">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Sequence_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
                                 <input type="text" validate-number class="form-control" ng-model="vm.domain.dmData.dmRecord.dmrsnSecondary"
-                                    ng-disabled="vm.domain.screenIsViewOnly" readonly>
+                                    ng-disabled="vm.domain.screenIsViewOnly" readonly ng-focus="vm.helpModalListener(vm.vari[0].SEQUENCE_NUMBER, 'Sequence_Number', '1f7e890fd9d658aca5148dc01afdfeb9bf06d4ead9ddbadea94d9277493b2f00:5')">
                             </div>
                         </div>
                     </fieldset>

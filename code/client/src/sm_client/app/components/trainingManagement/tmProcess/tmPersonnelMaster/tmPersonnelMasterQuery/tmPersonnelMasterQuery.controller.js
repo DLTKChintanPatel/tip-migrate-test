@@ -1,11 +1,11 @@
-// LINT_TAG 561187D9E8C0088B8CF6A717891C92FE33A4CB4492A9D072EE2FE8D60454663F
+// LINT_TAG 7D5602CE16321B95179A9CD727886DE806A6F3CE63354D6FEC64F7ABE6599769
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 
 class TmPersonnelMasterQueryController extends TmPersonnelMasterController {
-    constructor ( tmPersonnelMasterQueryService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super( 'tmPersonnelMasterQuery', dataService, tmpersonnelmasterdomain, tmPersonnelMasterQueryService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( tmPersonnelMasterQueryService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
+        super( 'tmPersonnelMasterQuery', dataService, tmpersonnelmasterdomain, tmPersonnelMasterQueryService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -17,15 +17,14 @@ class TmPersonnelMasterQueryController extends TmPersonnelMasterController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+    }
 
-    } 
-
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {};
         //let params = angular.copy(this.domain.queryData);
@@ -39,8 +38,8 @@ class TmPersonnelMasterQueryController extends TmPersonnelMasterController {
                     angular.element('#warningMessLocationCodeQuery').modal('show');
                 } else {
                     this.domain.originalGridData = data.tmPersonnelDTO;
-                    if(this.domain.originalGridData){
-                        for(var i = 0; i < this.domain.originalGridData.size; i++){
+                    if (this.domain.originalGridData) {
+                        for (var i = 0; i < this.domain.originalGridData.size; i++) {
                             this.domain.originalGridData[i].dateHired = this.frmtDateToDate( this.domain.originalGridData[i].dateHired );
                             this.domain.originalGridData[i].plannedEndDate = this.frmtDateToDate( this.domain.originalGridData[i].plannedEndDate );
                             this.domain.originalGridData[i].dateAssessed = this.frmtDateToDate( this.domain.originalGridData[i].dateAssessed );
@@ -58,7 +57,6 @@ class TmPersonnelMasterQueryController extends TmPersonnelMasterController {
     listPersonnelMaster( params ) {
         return this.dataService.getPersonnelMasterList(params).then(result => result.data);
     }
-
 }
 
 export default TmPersonnelMasterQueryController;

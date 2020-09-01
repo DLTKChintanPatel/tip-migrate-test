@@ -1,4 +1,4 @@
-// LINT_TAG CDE419FA903EA9B2E0DE0149C7CAA00B05F27B27304C2F8031190F4C5419229
+// LINT_TAG D4CC3B595AAC0F23E2A1D854D718F28C7584B0A83D5B7C98C1F97AB83C8CDB9B
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsController from '../spcPastResults.controller';
@@ -16,6 +16,8 @@ class SpcPastResultsQueryController extends SpcPastResultsController {
         this.location = $location;
         this.spcPastResultsQueryService = spcPastResultsQueryService;
         this.parentScope = $scope.$parent.$parent;
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         let self = this;
     }
 

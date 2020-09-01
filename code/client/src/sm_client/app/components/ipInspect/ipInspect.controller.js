@@ -1,4 +1,4 @@
-// LINT_TAG 6E69D8EE3871747E3CB755AE15BE9EA6DE4D91AE56EA52E2246D3BFA405A0ACA
+// LINT_TAG 37A648F8696DE40B5A7ADA5E68302E0C47BC5E53BBA3914F9C621538B662EA67
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3119,6 +3119,9 @@ class IpInspectController extends ComponentController {
             "workOrder":               inspectionData.ipRec.workOrder,
             "ncPn":                    inspectionData.ipRec.partNumber,
             "ncPnRev":                 inspectionData.ipRec.partRevision,
+            "workCenter":              inspectionData.ipRec.workCenter,
+            "ncLocation":              inspectionData.ipRec.location,
+            "ncFactoryCode":           inspectionData.ipRec.factoryCode,
             "ncType":                  selectedNcType.typeCode,
             "ncTypeRev":               selectedNcType.typeRev,
             "ncQtyInsp":               ncInspQty,

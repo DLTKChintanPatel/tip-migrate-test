@@ -1,4 +1,4 @@
-// LINT_TAG C7ACE96C53315011792FE4D5F212213414D8F160C874D95E418F8E0BDC791748
+// LINT_TAG F4E65596CBD03987589F26994520BA505CF70BD4BE585ECCA7D8866096159226
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../../grid/grid.controller';
 
 class TmPersonnelMasterListController extends TmPersonnelMasterController {
-    constructor ( tmPersonnelMasterListService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super( 'tmPersonnelMasterList', dataService, tmpersonnelmasterdomain, tmPersonnelMasterListService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor ( tmPersonnelMasterListService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService) {
+        super( 'tmPersonnelMasterList', dataService, tmpersonnelmasterdomain, tmPersonnelMasterListService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService );
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -170,9 +170,12 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                         this.domain.originalGridData[i].nextAssessmentDate = this.frmtDateToDate( this.domain.originalGridData[i].nextAssessmentDate );
                         this.domain.originalGridData[i].dateModified = this.dateToFrmtDateDetailedCorrectHours( this.domain.originalGridData[i].dateModified );
                     }
+                    this.domain.currentRecordIndex = 0;
+                    this.domain.currentSelectedRecord = this.domain.originalGridData[0];
+                } else {
+                    this.domain.currentRecordIndex = -1;
+                    this.domain.originalGridData = [];
                 }
-                this.domain.currentRecordIndex = 0;
-                this.domain.currentSelectedRecord = this.domain.originalGridData[0];
                 this.tmPersonnelMasterListGridData = this.domain.originalGridData;
                 this.mapSource = new DevExpress.data.DataSource({
                     "store":    this.domain.originalGridData,

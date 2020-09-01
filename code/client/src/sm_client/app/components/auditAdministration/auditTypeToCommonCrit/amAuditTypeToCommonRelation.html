@@ -14,20 +14,22 @@
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
-                    <label ng-mouseenter="vm.openHelpInfo('Audit_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].AUDIT_TYPE}}</label>
+                    <label>{{ vm.vari[0].AUDIT_TYPE}}</label>
                 </div>    
                 <div class="col-md-5">
-                    <input type="text"  class="form-control" ng-model="vm.domain.getCurrentAuditTypeCodeData().auditTypeCode" readonly name="none" autocomplete="off">
+                    <input type="text"  class="form-control" ng-model="vm.domain.getCurrentAuditTypeCodeData().auditTypeCode" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].AUDIT_TYPE, 'Audit_Type', '2979aeb9883d1e3d76b1a0be238fca1d0b0efcf9bc2960350283f8db615d3075:0')" >
                 </div>
             </div>
         </div>
         <div class="col-md-5 col-sm-5">
             <div class="row">
                 <div class="col-md-3">
-                    <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DESCRIPTION}}</label>
+                    <label>{{ vm.vari[0].DESCRIPTION}}</label>
                 </div>    
                 <div class="col-md-7"><!--ng-model=""-->
-                    <input type="text" class="form-control" ng-model="vm.domain.getCurrentAuditTypeCodeData().typeDesc" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.getCurrentAuditTypeCodeData().typeDesc" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '2979aeb9883d1e3d76b1a0be238fca1d0b0efcf9bc2960350283f8db615d3075:1')" >
                 </div >
             </div>
         </div>

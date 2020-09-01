@@ -93,7 +93,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
 
     initAttachmentBars() {
         this.commentAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.isSmQualitativeViewOnly,
             "moduleType":          "SR",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,

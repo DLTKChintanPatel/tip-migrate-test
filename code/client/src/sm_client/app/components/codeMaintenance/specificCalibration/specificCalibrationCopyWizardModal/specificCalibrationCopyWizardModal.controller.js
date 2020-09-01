@@ -1,4 +1,4 @@
-// LINT_TAG EF8337228583F84F588A4EE346B047B053487BFEEDED2C10CFB8BA1333F09435
+// LINT_TAG 905A37BB1013A5CAD92535419F1D7A63F6A0B3DE5581A233E330C37B6EF2C44A
 'use strict';
 import $log from 'hlog';
 
@@ -40,7 +40,13 @@ class SpecificCalibrationCopyWizardModalController extends ComponentController {
     }
 
     openAssetFindForm(dataField) {
-        openAssetNumberFindForm(this);
+        let gtData = {
+            "gtype":       this.userData.gtData.gtype,
+            "stockRoom":   this.userData.gtData.stockRoom,
+            "calStandard": true,
+            "readOnly":    false
+        };
+        openAssetNumberFindForm(this, false, gtData, null);
         this.assetNumberFindFormDataField = dataField;
         angular.element('#assetNumberQuery').modal('show');
     }

@@ -1,4 +1,4 @@
-// LINT_TAG A2CF78A59A832EEB4A4E0C5F77E9228F7FF287B137A9E1CB8547FC5BF1B7741C
+// LINT_TAG 5202686E26DD8CD7CA16069E0EA69C099D0CAA5AF9A7424B3257D612B6C394B1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -235,7 +235,7 @@ class LinkedNcCreationPromptController {
                 "ncLocation":           this.parentRecord[this.propertyMap.ncLocation] ? this.parentRecord[this.propertyMap.ncLocation] : '',
                 "ncFactoryCode":        this.parentRecord[this.propertyMap.ncFactoryCode] ? this.parentRecord[this.propertyMap.ncFactoryCode] : '',
                 "fracasIdentifier":     this.parentRecord[this.propertyMap.fracasIdentifier] ? this.parentRecord[this.propertyMap.fracasIdentifier] : '',
-                "ncProgramCode":        this.parentRecord[this.propertyMap.ncProgramCode] ? this.parentRecord[this.propertyMap.ncProgramCode] : '',
+                "ncProgramcode":        this.parentRecord[this.propertyMap.ncProgramCode] ? this.parentRecord[this.propertyMap.ncProgramCode] : '',
                 "ncSummary":            this.parentRecord[this.propertyMap.ncSummary] ? this.parentRecord[this.propertyMap.ncSummary] : '',
                 "ncBuyer":              this.parentRecord[this.propertyMap.ncBuyer] ? this.parentRecord[this.propertyMap.ncBuyer] : '',
                 "ncSupPn":              this.parentRecord[this.propertyMap.ncSupPn] ? this.parentRecord[this.propertyMap.ncSupPn] : '',

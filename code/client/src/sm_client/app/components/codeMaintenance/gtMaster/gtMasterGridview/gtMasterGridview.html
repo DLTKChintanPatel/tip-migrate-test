@@ -42,17 +42,20 @@
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Owning_Contract', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].OWINING_CONTRACT }}</label>
+                                <label class="pull-right">{{ vm.vari[0].OWINING_CONTRACT }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
-                                <input type="text" class="form-control" maxlength="130"  ng-disabled="vm.owningContractClean == true" ng-model="vm.massUpdateOwningContract" name="none" autocomplete="off"><span
-                                    ng-click="vm.openContractFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" maxlength="130"  ng-disabled="vm.owningContractClean == true" ng-model="vm.massUpdateOwningContract" name="none"
+                                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OWINING_CONTRACT, 'Owning_Contract', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:0')">
+                                <span ng-click="vm.openContractFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.contractValidate == 'V'" ng-model="vm.owningContractClean"></div>
-                            <label ng-mouseenter="vm.openHelpInfo('Clear_Existing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.contractValidate == 'V'" ng-model="vm.owningContractClean"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:1')"></div>
+                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
@@ -61,72 +64,87 @@
                                 <label class="pull-right">{{ vm.vari[0].CONTRACT_AUTH_DOCUMENT }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8">
-                                <input type="text" class="form-control" ng-disabled="vm.contractAuthDocClean == true" maxlength="64" ng-model="vm.massUpdateContractAuthDoc" name="none" autocomplete="off">
+                                <input type="text" class="form-control" ng-disabled="vm.contractAuthDocClean == true" maxlength="64" ng-model="vm.massUpdateContractAuthDoc" name="none"
+                                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT_AUTH_DOCUMENT, 'CONTRACT_AUTH_DOCUMENT', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:2')" >
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div dx-check-box="{value: false}" ng-model="vm.contractAuthDocClean"></div>
-                            <label ng-mouseenter="vm.openHelpInfo('Clear_Existing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <div dx-check-box="{value: false}" ng-model="vm.contractAuthDocClean"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:3')" ></div>
+                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Date_of_Authorizing_Document', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT }}</label>
+                                <label class="pull-right">{{ vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8">
-                                <input type="date" class="form-control"  ng-disabled="vm.dateAuthDocClean == true" ng-model="vm.massUpdateContractAuthDate">
+                                <input type="date" class="form-control"  ng-disabled="vm.dateAuthDocClean == true" ng-model="vm.massUpdateContractAuthDate"
+                                ng-focus="vm.helpModalListener(vm.vari[0].DATE_OF_AUTHORIZING_DOCUMENT, 'Date_of_Authorizing_Document', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:4')" >
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div dx-check-box="{value: false}" ng-model="vm.dateAuthDocClean"></div>
-                            <label ng-mouseenter="vm.openHelpInfo('Clear_Existing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <div dx-check-box="{value: false}" ng-model="vm.dateAuthDocClean"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:5')" ></div>
+                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CUSTOMER }}</label>
+                                <label class="pull-right">{{ vm.vari[0].CUSTOMER }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
-                                <input type="text" class="form-control" maxlength="76" ng-disabled="vm.customerClean == true" ng-model="vm.massUpdateOwningOrganization" name="none" autocomplete="off"><span
-                                    ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" maxlength="76" ng-disabled="vm.customerClean == true" ng-model="vm.massUpdateOwningOrganization" name="none"
+                                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER, 'Customer', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:6')" >
+                                <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div dx-check-box="{value: false}" ng-model="vm.customerClean"></div>
-                            <label ng-mouseenter="vm.openHelpInfo('Clear_Existing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <div dx-check-box="{value: false}" ng-model="vm.customerClean"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:7')" ></div>
+                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].STOCK_ROOM_LOCATION }}</label>
+                                <label class="pull-right">{{ vm.vari[0].STOCK_ROOM_LOCATION }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
-                                <input type="text" class="form-control" ng-disabled="vm.stockRoomLocationClean == true" maxlength="8" ng-model="vm.massUpdateLocation" name="none" autocomplete="off">
+                                <input type="text" class="form-control" ng-disabled="vm.stockRoomLocationClean == true" maxlength="8" ng-model="vm.massUpdateLocation" name="none"
+                                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:8')" >
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.locValidate == 'V'" ng-model="vm.stockRoomLocationClean"></div>
-                            <label ng-mouseenter="vm.openHelpInfo('Clear_Existing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.locValidate == 'V'" ng-model="vm.stockRoomLocationClean"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:9')" ></div>
+                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-md-8">
                             <div class="col-md-4 col-sm-4">
-                                <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_NUMBER }}</label>
+                                <label class="pull-right">{{ vm.vari[0].PART_NUMBER }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
-                                <input type="text" class="form-control" maxlength="42" ng-disabled="vm.partNumClean == true" ng-model="vm.massUpdatePartNumber" name="none" autocomplete="off"><span
+                                <input type="text" class="form-control" id="partNumberInput" list="partNumberMRUList" maxlength="42" ng-disabled="vm.partNumClean == true" ng-model="vm.massUpdatePartNumber" name="none"
+                                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:10')" >
+                                <datalist id="partNumberMRUList" ng-disabled="vm.partNumClean == true">
+                                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                </datalist>
+                                <span
                                     ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.pnValidate" ng-model="vm.partNumClean"></div>
-                            <label ng-mouseenter="vm.openHelpInfo('Clear_Existing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.pnValidate" ng-model="vm.partNumClean"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:11')" ></div>
+                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                     <div class="row">
@@ -135,14 +153,17 @@
                                 <label class="pull-right">{{ vm.vari[0].ASSET_FAMILY }}</label>
                             </div>
                             <div class="col-md-8 col-sm-8 has-feedback">
-                                <input type="text" class="form-control" maxlength="42" ng-disabled="vm.assetFamilyClean == true" ng-model="vm.massUpdateAssetFamily" name="none" autocomplete="off"><span
-                                    ng-click="vm.openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" maxlength="42" ng-disabled="vm.assetFamilyClean == true" ng-model="vm.massUpdateAssetFamily" name="none"
+                                autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].ASSET_FAMILY, 'ASSET_FAMILY', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:12')" >
+                                <span ng-click="vm.openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                    <i class="fa fa-ellipsis-v"></i>
+                                </span>
                             </div>
                         </div>
                         <div class="col-md-4">
-                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.toolFamilyValidate" ng-model="vm.assetFamilyClean"></div>
-                            <label ng-mouseenter="vm.openHelpInfo('Clear_Existing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CLEAR_EXISTING}}</label>
+                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.toolFamilyValidate" ng-model="vm.assetFamilyClean"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING, 'Clear_Existing', 'ce807e7ebc466908bbff92ece7de2533acfe8a7513d9adafbe0f2e93f1a153d4:13')" ></div>
+                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
                 </div>

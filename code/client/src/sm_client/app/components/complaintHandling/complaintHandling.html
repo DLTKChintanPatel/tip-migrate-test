@@ -316,10 +316,11 @@
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
                 <div class="row" style="margin-bottom: 15px;">
                     <div class="col-md-1">
-                        <label for="chSubscriptionChsn" ng-attr-title="{{vm.vari[0].CHSN}}" ng-mouseenter="vm.openHelpInfo('CH_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CHSN}}</label>
+                        <label for="chSubscriptionChsn" ng-attr-title="{{vm.vari[0].CHSN}}">{{vm.vari[0].CHSN}}</label>
                     </div>
                     <div class="col-md-2">
-                        <input type="text" id="chSubscriptionChsn" class="form-control input-sm" ng-model="vm.chSubscriptionChsn" readonly name="chSubscriptionChsn" name="chSubscriptionChsn" autocomplete="off"/>
+                        <input type="text" id="chSubscriptionChsn" class="form-control input-sm" ng-model="vm.chSubscriptionChsn" readonly name="chSubscriptionChsn"
+                        name="chSubscriptionChsn" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CHSN, 'CH_Number', 'e07e5dac29a9e50a280f510e05a4789da694db9b2b88eec27e5041fab805d4c3:0')"/>
                     </div>
                     <div class="col-md-9">
                         <div class="pull-right">
@@ -412,6 +413,7 @@
                     <div class="col-sm-12">
                         <div class=" pull-right">
                             <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                            <button type="button" class="btn-sm btn-default" ng-click="vm.setProcessParamsWithDefaults()">{{vm.vari[0].CLEAR}}</button>
                             <button type="button" class="btn-sm btn-primary" ng-disabled="!vm.canPrintProcess()" ng-click="vm.printProcessReport()">{{vm.vari[0].PRINT}}</button>
                         </div>
                     </div>
@@ -422,7 +424,7 @@
                             <p>{{vm.vari[0].REPORT_OPTION}}</p>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.changeReportOption()" ng-disabled="vm.rowCount > 1 || vm.rowCount == 0" ng-model="vm.processParams.reportOption" value="selectedCh"/>
+                                    <input type="radio" ng-change="vm.changeReportOption()" ng-disabled="vm.domain.rowCount > 1 || vm.domain.rowCount == 0" ng-model="vm.processParams.reportOption" value="selectedCh"/>
                                     <label>{{vm.vari[0].PRINT_CURRENTLY_SELECTED_CH_DOC}}</label>
                                 </div>
                             </div>
@@ -440,7 +442,7 @@
                             </div>
                             <div class="row" style="margin-bottom:5px">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.changeReportOption()" ng-disabled="vm.rowCount == 1 || vm.rowCount == 0" ng-model="vm.processParams.reportOption" value="allSelected"/>
+                                    <input type="radio" ng-change="vm.changeReportOption()" ng-disabled="vm.domain.rowCount == 1 || vm.domain.rowCount == 0" ng-model="vm.processParams.reportOption" value="allSelected"/>
                                     <label>{{vm.vari[0].PRINT_SELECTED_CH_DOCS}}</label>
                                 </div>
                             </div>
@@ -460,7 +462,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label class="tipitem">{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input type="checkbox" ng-disabled="vm.processParams.reportType == 'listOfAllCh'" ng-model="vm.processParams.printAttach"/>
+                                        <input type="checkbox" ng-disabled="vm.processParams.reportOption == 'listOfAllCh'" ng-model="vm.processParams.printAttach"/>
                                     </div>
                                 </div>
                             </div>

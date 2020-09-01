@@ -3,19 +3,22 @@
         <div class="col-md-8 col-sm-8">
             <div class="row" style="margin-bottom: 10px !important;">
                 <div class="col-sm-2">
-                    <label ng-mouseenter="vm.openHelpInfo('CH_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CH_TYPE}}</label>
+                    <label>{{vm.vari[0].CH_TYPE}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.chType" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.chType" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].CH_TYPE, 'CH_Type', 'e32dd17732ff6084ebb9c378521f5fe89161a63c83d25622ffa59ab7b8f7dca9:0')" >
                 </div>
                 <div class="col-sm-4">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].CH_TYPE, 'CH_Type', 'e32dd17732ff6084ebb9c378521f5fe89161a63c83d25622ffa59ab7b8f7dca9:1')" >
                 </div>
                 <div class="col-sm-2 text-right">
-                    <label ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                    <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', 'e32dd17732ff6084ebb9c378521f5fe89161a63c83d25622ffa59ab7b8f7dca9:2')" >
                 </div>
                 <div class="col-sm-1">
                     <button class="btn btn-default" ng-hide="vm.domain.showHistory || vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-disabled="vm.domain.relationDataEdited || vm.domain.recordEdited" title="{{vm.vari[0].HISTORY}}" ng-click="vm.toggleHistory()">{{vm.vari[0].HISTORY}}</button>

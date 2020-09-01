@@ -1,4 +1,4 @@
-// LINT_TAG D74B2A67C741677690A9482DE2B679AA59AB86E62CEEAE8F2F5885734DECC2F1
+// LINT_TAG 1DA28007DC7BC723C3DD4298E9FCB052B49DCCA6769CA27BFF08B57E9C057E73
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -35,6 +35,7 @@ class WorkOrderFindFormController extends ComponentController {
         this.allOpenStatusSelected = true;
         this.toggleBtn = this.vari[0].CLEAR;
         this.findForm.workOrderStatus = [ "REL", "WIP" ];
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.getWorkOrderTypeList();
     }
     init() {

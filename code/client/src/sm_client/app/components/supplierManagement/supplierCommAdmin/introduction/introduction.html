@@ -3,9 +3,9 @@
         <div class="row form-inline">
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Todays_Date', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label class="pull-right" >
                             {{vm.vari[0].SHOW_TODAYS_DATE}}
-                            <input type="checkbox" id="showDate"  ng-disabled="vm.introductionService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.introductionService.commAdminData.showTodaysDate" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                            <input type="checkbox" id="showDate"  ng-disabled="vm.introductionService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.introductionService.commAdminData.showTodaysDate" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_TODAYS_DATE, 'Show_Todays_Date', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:0')">
                     </label>
                 </div>
     
@@ -15,9 +15,9 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Attention', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label class="pull-right" >
                             {{vm.vari[0].SHOW_ATTENTION_LINE}}
-                            <input type="checkbox" id="showAttenLines"  ng-disabled="vm.introductionService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.introductionService.commAdminData.showAttention" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                            <input type="checkbox" id="showAttenLines"  ng-disabled="vm.introductionService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.introductionService.commAdminData.showAttention" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_ATTENTION_LINE, 'Show_Attention', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:1')">
                         </label>
                 </div>
     
@@ -27,9 +27,9 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Subject_Line', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label class="pull-right" >
                             {{vm.vari[0].SHOW_SUBJECT_LINE}}
-                            <input type="checkbox" id="showSubjectLine" ng-disabled="vm.introductionService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.introductionService.commAdminData.showSubjectLine" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                            <input type="checkbox" id="showSubjectLine" ng-disabled="vm.introductionService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.introductionService.commAdminData.showSubjectLine" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SUBJECT_LINE, 'Show_Subject_Line', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:2')">
                             </label>
                 </div>
     
@@ -40,9 +40,9 @@
     
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Salutation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label class="pull-right" >
                             {{vm.vari[0].SHOW_SALUTATION}}
-                            <input type="checkbox" id="showSalutation" ng-disabled="vm.introductionService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.introductionService.commAdminData.showSalutation" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                            <input type="checkbox" id="showSalutation" ng-disabled="vm.introductionService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.introductionService.commAdminData.showSalutation" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_SALUTATION, 'Show_Salutation', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:3')">
                         </label>
                 </div>
     
@@ -52,9 +52,9 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Report_Title', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label class="pull-right" >
                             {{vm.vari[0].SHOW_REPORT_TITLE}}
-                            <input type="checkbox" id="showReportTitle" ng-disabled="vm.introductionService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.introductionService.commAdminData.showReportTitle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                            <input type="checkbox" id="showReportTitle" ng-disabled="vm.introductionService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.introductionService.commAdminData.showReportTitle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_REPORT_TITLE, 'Show_Report_Title', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:4')">
                     </label>
                 </div>
     
@@ -64,9 +64,9 @@
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-3">
-                    <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Show_Date_Range', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
+                    <label class="pull-right" >
                             {{vm.vari[0].SHOW_DATE_RANGE_LABEL}}
-                            <input type="checkbox" id="showDateRangeLbl" ng-disabled="vm.introductionService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.introductionService.commAdminData.showRangeLbl" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()">
+                            <input type="checkbox" id="showDateRangeLbl" ng-disabled="vm.introductionService.isLetterReadOnly || vm.domain.isScreenReadOnlyForAdmin" ng-model="vm.introductionService.commAdminData.showRangeLbl" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SHOW_DATE_RANGE_LABEL, 'Show_Date_Range', '9204f5597c5b58687099f4b299a15c91badff5fb8c17ab40fb3f49ec5afbeb9d:5')">
                         </label>
                 </div>
     

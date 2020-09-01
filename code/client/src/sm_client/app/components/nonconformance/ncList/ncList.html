@@ -98,8 +98,9 @@
                 <div ng-hide="vm.physAcctStatus != 'O'" class="row">
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIND_ID}}" ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
-                            <input type="text" class="form-control" ng-blur="vm.verifyLogin()" ng-model="vm.physAcctObj.loginId" name="none" autocomplete="off">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIND_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
+                            <input type="text" class="form-control" ng-blur="vm.verifyLogin()" ng-model="vm.physAcctObj.loginId" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '85a29d9876f6319503e2fee2263a20afc62d8a2c39469ca1f6b475fd3fe3341a:0')" >
                             <span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;margin-top: -4px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
@@ -117,8 +118,9 @@
                 <div class="row">
                     <div class="col-md-8">
                         <div class="equal-margin has-feedback">
-                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Location_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
-                            <input type="text" class="form-control" ng-disabled="vm.physAcctObj.clearLocation" ng-model="vm.physAcctObj.locationCode" capitalize="true" name="none" autocomplete="off">
+                            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                            <input type="text" class="form-control" ng-disabled="vm.physAcctObj.clearLocation" ng-model="vm.physAcctObj.locationCode" capitalize="true" name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Location_Code', '85a29d9876f6319503e2fee2263a20afc62d8a2c39469ca1f6b475fd3fe3341a:1')" >
                             <span ng-click="vm.openLocationForm()" style="pointer-events: auto;cursor:pointer;margin-top: -4px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
@@ -136,9 +138,9 @@
                 </div>
                 <div class="row">
                     <div class="col-md-12">
-                        <label ng-mouseenter="vm.openHelpInfo('Physical_Accountability_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_COMMENTS}}</label>
+                        <label>{{vm.vari[0].PHYSICAL_ACCOUNTABILITY_COMMENTS}}</label>
                         <textarea id="paComments" ng-disabled="vm.physAcctObj.clearComments" name="paComments" maxlength="255" class="form-control form-control-static ng-pristine ng-valid ng-touched ng-valid-maxlength"
-                            ng-model="vm.physAcctObj.paComments"></textarea>
+                            ng-model="vm.physAcctObj.paComments" ng-focus="vm.helpModalListener(vm.vari[0].PHYSICAL_ACCOUNTABILITY_COMMENTS, 'Physical_Accountability_GB', '85a29d9876f6319503e2fee2263a20afc62d8a2c39469ca1f6b475fd3fe3341a:2')" ></textarea>
                     </div>
                 </div>
             </div>

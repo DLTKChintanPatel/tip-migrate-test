@@ -1,4 +1,4 @@
-// LINT_TAG 39097FF9DC0FB6FC8B6B511ABE5967B0F4493B5A40816926215B4DCA9E77DAD6
+// LINT_TAG E2056208B91D964E581D56D9F0B7B7347769DB26CD01987A946C11437A9F2888
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -27,18 +27,15 @@ class CheckInTransactionController extends ComponentController {
         this.preventDefaultGridContainer = this.enums.PREVENT_DEFAULT_GRID_CONTAINER;
         this.preventDefaultGridConfig = this.getPreventDefaultGridConfig();
         this.domain.clearTab();
-        if (this.name != 'checkInTransaction') {
-            this.focusId('CheckInTransactionRequestEmployee');
-        } else {
-            if (!this.transactionDate) {
-                this.checkInTransactionService.getCurrentDBTime().then(data => {
-                    if (data.message) {
-                        this.transactionDate = new Date();
-                    } else {
-                        this.transactionDate = new Date(data.currentDate);
-                    }
-                });
-            }
+        this.focusId('gtTransactionInAssetNumber');
+        if (this.name == 'checkInTransaction' && !this.transactionDate) {
+            this.checkInTransactionService.getCurrentDBTime().then(data => {
+                if (data.message) {
+                    this.transactionDate = new Date();
+                } else {
+                    this.transactionDate = new Date(data.currentDate);
+                }
+            });
         }
         if (this.userData.gtData) {
             this.domain.gtPwAdmin = this.userData.gtData.gtPwadmin;
@@ -46,10 +43,7 @@ class CheckInTransactionController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-        if (this.objectIsEmpty(this.domain.gtSetup) || this.domain.gtSetup.gtType) {
-            this.getGtType();
-        }
-
+        this.getGtType();
         let self = this;
 
         if (this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233 && this.userData.gtData.gtAccessMap.GTfrmCheckInCustomer233.accessType == 'E') {
@@ -165,12 +159,10 @@ class CheckInTransactionController extends ComponentController {
                 this.showWarningMessage(data.message);
             } else {
                 this.domain.currentUserData = data.loginIdList[0];
-                if (this.name != 'checkInTransaction' && this.name != 'ByEmployee') {
-                    this.domain.header = {
-                        ...this.domain.currentUserData
-                    };
-                    this.domain.requestingEmployee = angular.copy(this.domain.currentUserData);
-                }
+                this.domain.header = {
+                    ...this.domain.currentUserData
+                };
+                this.domain.requestingEmployee = angular.copy(this.domain.currentUserData);
             }
         });
     }
@@ -189,7 +181,7 @@ class CheckInTransactionController extends ComponentController {
             if (this.domain.invalidPassword) {
                 this.promptForPassword();
             }
-        } else {
+        } else if (this.domain.gtSetup.employeeValidateTrans === 'T') {
             let params = {
                 "loginId":      this.domain.header.loginId,
                 "businessUnit": this.userData.businessUnit
@@ -718,6 +710,9 @@ class CheckInTransactionController extends ComponentController {
                     } else if (!this.objectIsEmpty(data.failsList)) {
                         this.validateCheckInServerSide(data.failsList);
                     } else {
+                        if (!this.objectIsEmpty(data.advisoryList)) {
+                            this.advisoryMessageDisplay(data.advisoryList);
+                        }
                         this.removeTransactionFromCheckIn();
                         this.resetScreenData();
                     }
@@ -794,6 +789,39 @@ class CheckInTransactionController extends ComponentController {
         treeList.deselectRows(keys);
     }
 
+    advisoryMessageDisplay(advisoryList) {
+        let calDueDate = [];
+        let pmDueDate = [];
+        for (let tool in advisoryList) {
+            let fails = advisoryList[tool];
+            for (let field in fails) {
+                if (field == "calDueDate") {
+                    if (!calDueDate[tool]) {
+                        calDueDate[tool] = fails;
+                    }
+                    continue;
+                } else if (field == "pmDueDate") {
+                    if (!pmDueDate[tool]) {
+                        pmDueDate[tool] = fails;
+                    }
+                    continue;
+                }
+            }
+        }
+        if (Object.keys(calDueDate).length || Object.keys(pmDueDate).length) {
+            let message = this.getVariMessage('ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM_BASE');
+            for (const [ key, value ] of Object.entries(calDueDate)) {
+                message = message + this.vari[0].ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM_END;
+                message = message.replace('%1%', key).replace("%2%", value.calDueDate.toolNumDesc || "").replace("%3%", value.calDueDate.calDueDate ? this.dateToFrmtDate(value.calDueDate.calDueDate) : '' ).replace("%4%", value.calDueDate.dueDate ? this.dateToFrmtDate(toolInfoObj.calDueDate.dueDate) : '');
+            }
+            for (const [ key, value ] of Object.entries(pmDueDate)) {
+                message = message + this.vari[0].ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_AND_OR_PM_END;
+                message = message.replace('%1%', key).replace("%2%", value.pmDueDate.toolNumDesc || "").replace("%3%", value.pmDueDate.calDueDate ? this.dateToFrmtDate(value.pmDueDate.calDueDate) : '' ).replace("%4%", value.pmDueDate.dueDate ? this.dateToFrmtDate(toolInfoObj.pmDueDate.dueDate) : '');
+            }
+            this.showWarningMessage(message);
+        }
+    }
+
     checkInTransactionDataResponse(params) {
         if (this.domain.screenName == "FromSupplier") {
             return this.checkInTransactionService.saveGtTransactionInFromSupplier(params);
@@ -815,9 +843,7 @@ class CheckInTransactionController extends ComponentController {
         });
     }
 
-    findMultipleAsset() {
-        angular.element('#assetNumberQuery').modal('show');
-        let statusList = this.domain.statusList;
+    getGtData() {
         let gtData = {
             "gtype":     this.userData.gtData.gtype,
             "stockRoom": this.userData.gtData.stockRoom,
@@ -825,7 +851,15 @@ class CheckInTransactionController extends ComponentController {
         };
         if (this.domain.screenName == "TransferIn") {
             gtData.isForTransfer = true;
+            gtData.readOnly = false;
         }
+        return gtData;
+    }
+
+    findMultipleAsset() {
+        angular.element('#assetNumberQuery').modal('show');
+        let statusList = this.domain.statusList;
+        let gtData = this.getGtData();
         openAssetNumberFindForm(this, true, gtData, {
             "statusList": [ ...statusList ]
         });
@@ -834,25 +868,19 @@ class CheckInTransactionController extends ComponentController {
     openAssetNumberFindForm() {
         angular.element('#assetNumberQuery').modal('show');
         let statusList = this.domain.statusList;
-        let gtData = {
-            "gtype":     this.userData.gtData.gtype,
-            "stockRoom": this.userData.gtData.stockRoom,
-            "readOnly":  true,
-        };
-        if (this.domain.screenName == "TransferIn") {
-            gtData.isForTransfer = true;
-        }
+        let gtData = this.getGtData();
         openAssetNumberFindForm(this, false, gtData, {
             "statusList": [ ...statusList ]
         });
     }
 
     assetNumberFindFormGridClickOK(dataList, multiple) {
-        if (multiple) {
+        //if (multiple) {
+        if (dataList && dataList.length > 0) {
             let params = {
                 "toolNumList":  dataList.map(row => row.toolNum),
-                "gtype":        this.userData.gtData.gtype,
-                "stockRoom":    this.userData.gtData.stockRoom,
+                "gtype":        dataList[0].gtype,
+                "stockRoom":    dataList[0].stockRoom,
                 "businessUnit": this.userData.businessUnit
             };
             let transactionPromise = this.fetchTransactionData(params);
@@ -867,10 +895,13 @@ class CheckInTransactionController extends ComponentController {
                     }
                 });
             }
-        } else {
-            this.domain.header.toolNum = dataList[0].toolNum;
         }
+        // } else {
+        //     this.domain.transactionTreeData = dataList ? dataList : [];
+        //     this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
+        // }
         angular.element('#assetNumberQuery').modal('hide');
+        this.focusId('gtTransactionInAssetNumber');
     }
 
     allowCreate() {
@@ -950,6 +981,14 @@ class CheckInTransactionController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    keypressOnAssetNumber(keyEvent) {
+        if (keyEvent.keyCode == 13 || keyEvent.keyCode == 9) {
+            this.createRecord();
+            this.domain.header.toolNum = "";
+            this.focusId('gtTransactionInAssetNumber');
+        }
     }
 }
 

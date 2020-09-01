@@ -32,10 +32,14 @@
             </div>
             <div class="col-sm-4">
                 <div>
-                    <input type="checkbox" ng-disabled="true" ng-model="vm.configurationComplete" />{{vm.vari[0].CONFIGURATION_COMPLETE}}
+                    <input type="checkbox" ng-disabled="true" ng-model="vm.configurationComplete"
+                    g-focus="vm.helpModalListener(vm.vari[0].CONFIGURATION_COMPLETE, 'CONFIGURATION_COMPLETE', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:0')" />
+                    {{vm.vari[0].CONFIGURATION_COMPLETE}}
                 </div>
                 <div>
-                    <input type="checkbox" ng-model="vm.domain.tcSelectedRow.deviceApproved" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'"/>{{vm.vari[0].DEVICE_APPROVED}}
+                    <input type="checkbox" ng-model="vm.domain.tcSelectedRow.deviceApproved" ng-disabled="true" ng-true-value="'T'" ng-false-value="'F'"
+                    g-focus="vm.helpModalListener(vm.vari[0].DEVICE_APPROVED, 'DEVICE_APPROVED', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:1')" />
+                    {{vm.vari[0].DEVICE_APPROVED}}
                 </div>
             </div>
             <div class="pull-right">
@@ -76,114 +80,114 @@
             <div class='row' style="width: 92%">
                 <div class='col-md-4 col-sm-6 col-xs-12'>    
                     <div class='form-group'>
-                        <label for="user_title" ng-mouseenter="vm.openHelpInfo('Upper_Level_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UPPER_LEVEL_SERIAL_NUMBER}}</label>
+                        <label for="user_title" >{{vm.vari[0].UPPER_LEVEL_SERIAL_NUMBER}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" ng-disabled="true" name="none" autocomplete="off"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].UPPER_LEVEL_SERIAL_NUMBER, 'Upper_Level_Serial_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:2')"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12'>
                     <div class='form-group'>
-                        <label for="user_firstname" ng-mouseenter="vm.openHelpInfo('Customer_Serial_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}</label>
+                        <label for="user_firstname" >{{vm.vari[0].CUSTOMER_SERIAL_NUMBER}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" ng-disabled="true" name="none" autocomplete="off"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.customerSerialNumber" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOMER_SERIAL_NUMBER, 'Customer_Serial_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:3')"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12'>
                     <div class='form-group'>
-                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_REVISION}}</label>
+                        <label for="user_lastname" >{{vm.vari[0].PART_REVISION}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-readonly="vm.configurationComplete || vm.lockPartRev(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" maxlength = "20" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-disabled="true" name="none" autocomplete="off"/>
+                        <input class="form-control" maxlength = "20" ng-model="vm.snUpperLevel.ulPartRev" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:4')"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
-                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Lot_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOT_CODE}}</label>
+                        <label for="user_lastname" >{{vm.vari[0].LOT_CODE}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" ng-disabled="true" name="none" autocomplete="off"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulLotCode" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:5')"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
-                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Heat_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].HEAT_CODE}}</label>
+                        <label for="user_lastname" >{{vm.vari[0].HEAT_CODE}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" ng-disabled="true" name="none" autocomplete="off"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulHeatCode" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Heat_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:6')"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
-                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Date_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_CODE}}</label>
+                        <label for="user_lastname" >{{vm.vari[0].DATE_CODE}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" ng-disabled="true" name="none" autocomplete="off"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulDateCode" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:7')"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
-                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+                        <label for="user_lastname" >{{vm.vari[0].WORK_ORDER}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" ng-disabled="true" name="none" autocomplete="off"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.workOrder" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:8')"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
-                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Receiver_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                        <label for="user_lastname" >{{vm.vari[0].RECEIVER_NUMBER}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" ng-disabled="true" name="none" autocomplete="off"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulReceiverNumber" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:9')"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.showTraceCodes">
                     <div class='form-group'>
-                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Trace_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRACE_CODE}}</label>
+                        <label for="user_lastname" >{{vm.vari[0].TRACE_CODE}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" ng-disabled="true"  name="none" autocomplete="off"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulTraceCode" type="text" ng-disabled="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRACE_CODE, 'Trace_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:10')"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
-                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OPERATION}}</label> 
+                        <label for="user_lastname" >{{vm.vari[0].OPERATION}}</label> 
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-disabled="true"  name="none" autocomplete="off"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulOperation" type="text" ng-disabled="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:11')"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
-                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Drawing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DRAWING_NUMBER}}</label>
+                        <label for="user_lastname" >{{vm.vari[0].DRAWING_NUMBER}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-disabled="true"  name="none" autocomplete="off"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.drawingNumber" type="text" ng-disabled="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DRAWING_NUMBER, 'Drawing_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:12')"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
-                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Configuration_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONFIGURATION_REVISION}}</label>
+                        <label for="user_lastname" >{{vm.vari[0].CONFIGURATION_REVISION}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="text" validate-number ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" /> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="text" validate-number ng-disabled="true"  name="none" autocomplete="off"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulRev" type="text" validate-number ng-disabled="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].CONFIGURATION_REVISION, 'Configuration_Revision', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:13')"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
-                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('System_Version', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SYSTEM_VERSION}}</label>
+                        <label for="user_lastname" >{{vm.vari[0].SYSTEM_VERSION}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();"  name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-disabled="true"  name="none" autocomplete="off"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.systemVersion" type="text" ng-disabled="true"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SYSTEM_VERSION, 'System_Version', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:14')"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
-                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('Drawing_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DRAWING_REVISION}}</label>
+                        <label for="user_lastname" >{{vm.vari[0].DRAWING_REVISION}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" ng-disabled="true" name="none" autocomplete="off"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.drawingRev" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DRAWING_REVISION, 'Drawing_Revision', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:15')"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
-                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('BOM_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BOM_REVISION}}</label>
+                        <label for="user_lastname" >{{vm.vari[0].BOM_REVISION}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="text" validate-number ng-readonly="vm.configurationComplete" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" /> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="text" validate-number ng-disabled="true" name="none" autocomplete="off"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.ulBomRev" type="text" validate-number ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].BOM_REVISION, 'BOM_Revision', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:16')"/>
                     </div>
                 </div>
                 <div class='col-md-4 col-sm-6 col-xs-12' ng-if="vm.domain.fullView">
                     <div class='form-group'>
-                        <label for="user_lastname" ng-mouseenter="vm.openHelpInfo('System_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SYSTEM_REVISION}}</label>
+                        <label for="user_lastname" >{{vm.vari[0].SYSTEM_REVISION}}</label>
                         <!-- <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" ng-readonly="vm.configurationComplete || vm.allowChangeNontraceFields(vm.configurationComplete)" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-change="vm.isInputFieldDataChange();" name="none" autocomplete="off"/> -->
-                        <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" ng-disabled="true" name="none" autocomplete="off"/>
+                        <input class="form-control" ng-model="vm.snUpperLevel.systemRevision" type="text" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SYSTEM_REVISION, 'System_Revision', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:17')"/>
                     </div>
                 </div>
             </div>
@@ -217,21 +221,21 @@
             <div class="slimAttachmentBar col-md-6 col-sm-12">
                 <div ng-attr-title="{{vm.vari[0].UPPER_LEVEL_COMMENTS}}">
                     <span>
-                        <label class="wrap-lablel" style="width:95px" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UPPER_LEVEL_COMMENTS}}</label>
+                        <label class="wrap-lablel" style="width:95px" >{{vm.vari[0].UPPER_LEVEL_COMMENTS}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.upperLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </span>
                     <div id="upperLevelCommentsContainer" dx-html-editor="vm.getEditorConfigForUpperComm()"></div>
-                    <attachmentbar class="dropdown" settings="vm.upperLevelAttachSettings" save-parent="vm.saveUpperLevelAttachments(attachmentGrp)"></attachmentbar>
+                    <attachmentbar class="dropdown" settings="vm.upperLevelAttachSettings" save-parent="vm.saveUpperLevelAttachments(attachmentGrp)" ng-focus="vm.helpModalListener(vm.vari[0].UPPER_LEVEL_COMMENTS, 'Comments_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:18')"></attachmentbar>
                 </div>
             </div>
             <div class="slimAttachmentBar col-md-6 col-sm-12">
                 <div ng-attr-title="{{vm.vari[0].LOWER_LEVEL_COMMENTS}}">
                     <span>
-                        <label class="wrap-lablel" style="width:95px" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOWER_LEVEL_COMMENTS}}</label>
+                        <label class="wrap-lablel" style="width:95px" >{{vm.vari[0].LOWER_LEVEL_COMMENTS}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </span>
                     <div id="lowerLevelCommentsContainer" dx-html-editor="vm.getEditorConfigForLowerComm()"></div>
-                    <attachmentbar class="dropdown" settings="vm.lowerLevelAttachSettings" save-parent="vm.saveLowerLevelAttachments(attachmentGrp)"></attachmentbar>
+                    <attachmentbar class="dropdown" settings="vm.lowerLevelAttachSettings" save-parent="vm.saveLowerLevelAttachments(attachmentGrp)" ng-focus="vm.helpModalListener(vm.vari[0].LOWER_LEVEL_COMMENTS, 'Comments_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:19')"></attachmentbar>
                 </div>
             </div>
         </div>
@@ -248,12 +252,16 @@
             </div>
             <div class='col-md-3 col-sm-6 col-xs-12'>
                 <div>
-                    <input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}
+                    <input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"
+                    g-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'TRACEABLE_ITEMS_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:20')" />
+                    {{vm.vari[0].TRACEABLE_ITEMS_ONLY}}
                 </div>
             </div>
             <div class='col-md-3 col-sm-6 col-xs-12'>
                 <div>
-                    <input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/>{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}
+                    <input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"
+                    g-focus="vm.helpModalListener(vm.vari[0].MISSING_TRACEABILITY_ONLY, 'MISSING_TRACEABILITY_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:21')" />
+                    {{vm.vari[0].MISSING_TRACEABILITY_ONLY}}
                 </div>
             </div>
             <div class='col-md-2 col-sm-6 col-xs-12'>    
@@ -302,15 +310,16 @@
         <div class="row" style="position:relative;">
             <div class="col-sm-4 col-md-4" ng-class="{'col-sm-3 col-md-3': vm.massDataEntry}">
                 <div>
-                    <label for="user_title" ng-mouseenter="vm.openHelpInfo('Part_Number_Filter', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER_FILTER}}</label>
+                    <label for="user_title" >{{vm.vari[0].PART_NUMBER_FILTER}}</label>
                 </div>
                 <div>
-                    <input class="form-control" ng-model="vm.partNumFilter" type="text" ng-change="vm.filterChange()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" capitalize="true" name="none" autocomplete="off"/>
+                    <input class="form-control" ng-model="vm.partNumFilter" type="text" ng-change="vm.filterChange()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER_FILTER, 'Part_Number_Filter', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:22')"/>
                 </div>
             </div>
             <div class="col-sm-5 col-md-4"  style="top: 30px;right: 0;" ng-if="vm.massDataEntry">
-                <label ng-mouseenter="vm.openHelpInfo('Traceable_Items_Only', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
-                <label><input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/>{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}</label>
+                <label ><input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" ng-focus="vm.helpModalListener(vm.vari[0].TRACEABLE_ITEMS_ONLY, 'Traceable_Items_Only', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:23')"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
+                <label><input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"
+                    g-focus="vm.helpModalListener(vm.vari[0].MISSING_TRACEABILITY_ONLY, 'MISSING_TRACEABILITY_ONLY', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:24')" />{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}</label>
             </div>
             <div class="col-sm-8 col-md-8" ng-class="{'col-sm-4 col-md-5': vm.massDataEntry}" style="position: absolute;bottom: 0;right: 0;">
                     <div ng-if="!vm.massDataEntry">
@@ -517,16 +526,16 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOGIN_ID }}</label>
+                        <label >{{ vm.vari[0].LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" ng-model="vm.userData.loginId" class="form-control" readonly name="none" autocomplete="off">
+                        <input type="text" ng-model="vm.userData.loginId" class="form-control" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:25')">
                     </div>
                     <div class="col-sm-2">
-                        <label ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PASSWORD }}</label>
+                        <label >{{ vm.vari[0].PASSWORD }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="password" ng-model="vm.password" class="form-control">
+                        <input type="password" ng-model="vm.password" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:26')">
                     </div>
                 </div>
             </div>
@@ -598,14 +607,14 @@
                         <div class="row">
                            <div class="col-md-6 col-sm-6 col-xs-6">    
                                 <div class="form-group">
-                                    <label for="user_title" class="ng-binding" ng-mouseenter="vm.openHelpInfo('Serial_Number_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">Serial Number</label>
-                                    <input class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" readonly="" name="none" autocomplete="off">
+                                    <label for="user_title" class="ng-binding" >Serial Number</label>
+                                    <input class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-model="vm.snUpperLevel.ulSerialNumber" type="text" readonly="" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].'Serial Number', 'Serial_Number_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:27')">
                                 </div>
                             </div>
                             <div class="col-md-6 col-sm-6 col-xs-6">    
                                 <div class="form-group">
-                                <label for="user_title" class="ng-binding" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">Part Number</label>
-                                <input class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-model="vm.snUpperLevel.ulPartNumber" type="text" readonly="" name="none" autocomplete="off">
+                                <label for="user_title" class="ng-binding" >Part Number</label>
+                                <input class="form-control ng-pristine ng-valid ng-not-empty ng-touched" ng-model="vm.snUpperLevel.ulPartNumber" type="text" readonly="" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].'Part Number', 'Part_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:28')">
                             </div>
                         </div>
                         </div>                
@@ -624,11 +633,11 @@
                             <div class="slimAttachmentBar col-md-12 col-sm-12" >
                                 <div ng-attr-title="{{vm.vari[0].UPPER_LEVEL_COMMENTS}}" title="Upper Level Comments">
                                     <span>
-                                        <label class="wrap-lablel ng-binding" style="width:95px" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">Upper Level Comments</label>
+                                        <label class="wrap-lablel ng-binding" style="width:95px" >Upper Level Comments</label>
                                         <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                     </span>
                                     <div id="upperLevelCommentsContainer1" dx-html-editor="vm.getEditorConfigForUpperComm1()"></div>
-                                    <attachmentbar class="dropdown ng-isolate-scope" settings="vm.upperLevelAuditAttachSettings" save-parent="">
+                                    <attachmentbar class="dropdown ng-isolate-scope" settings="vm.upperLevelAuditAttachSettings" save-parent="" ng-focus="vm.helpModalListener(vm.vari[0].'Upper Level Comments', 'Comments_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:29')">
                                     </attachmentbar>
                                 </div>
                             </div>
@@ -649,11 +658,11 @@
                             <div class="slimAttachmentBar col-md-12 col-sm-12">
                                 <div ng-attr-title="{{vm.vari[0].LOWER_LEVEL_COMMENTS}}" title="Lower Level Comments">
                                     <span>
-                                        <label class="wrap-lablel ng-binding" style="width:95px" ng-mouseenter="vm.openHelpInfo('Comments_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">Lower Level Comments</label>
+                                        <label class="wrap-lablel ng-binding" style="width:95px" >Lower Level Comments</label>
                                         <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                     </span>
                                     <div id="lowerLevelCommentsContainer1" dx-html-editor="vm.getEditorConfigForLowerComm1()"></div>
-                                    <attachmentbar class="dropdown ng-isolate-scope" settings="vm.lowerLevelAuditAttachSettings" save-parent="">
+                                    <attachmentbar class="dropdown ng-isolate-scope" settings="vm.lowerLevelAuditAttachSettings" save-parent="" ng-focus="vm.helpModalListener(vm.vari[0].'Lower Level Comments', 'Comments_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:30')">
                                     </attachmentbar>
                                 </div>
                             </div>
@@ -712,7 +721,7 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
-                <label ng-mouseenter="vm.openHelpInfo('Modify_Key_Data', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{ vm.vari[0].MODIFY_KEY_DATA }}</label>
+                <label ng-focus="vm.helpModalListener(vm.vari[0].MODIFY_KEY_DATA, 'Modify_Key_Data', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:31')" > {{ vm.vari[0].MODIFY_KEY_DATA }}</label>
             </div>
             <div class="modal-body">
                 <div class='row margin-btn-rows'>
@@ -725,34 +734,38 @@
                     <div class="col-md-12 col-sm-12 col-xs-12">   
                         <div class="row margin-btn-rows">
                             <div class="col-md-3 col-sm-6 col-xs-6">    
-                                <label ng-mouseenter="vm.openHelpInfo('Serial_Number_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SERIAL_NUMBER}}</label>
+                                <label >{{ vm.vari[0].SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control" ng-model="vm.modifyTcRecord.ulSerialNumber" type="text" readonly name="none" autocomplete="off">
+                                <input class="form-control" ng-model="vm.modifyTcRecord.ulSerialNumber" type="text" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:32')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-3 col-sm-6 col-xs-6">    
-                                <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_NUMBER}}</label>
+                                <label >{{ vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control required-field" ng-disabled="vm.isScreenViewOnly" ng-model="vm.modifyTcRecord.ulPartNumber" ng-blur="vm.getItemMasterRecordData(true)" type="text" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartNumberFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control required-field" list="partNumberMRUList" ng-disabled="vm.isScreenViewOnly" ng-model="vm.modifyTcRecord.ulPartNumber" ng-blur="vm.getItemMasterRecordData(true)" type="text" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:33')">
+                                <datalist id="partNumberMRUList" ng-disabled="vm.isScreenViewOnly">
+                                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                </datalist>
+                                <span ng-click="vm.openPartNumberFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-3 col-sm-6 col-xs-6">    
-                                <label ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].OPERATION_CODE}}</label>
+                                <label >{{ vm.vari[0].OPERATION_CODE}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control" id="modifyTcRecord_ulOperation" ng-blur="vm.operationCodeBlurred(false)" ng-model="vm.modifyTcRecord.ulOperation" ng-disabled="vm.isScreenViewOnly" type="text" capitalize="true" name="none" autocomplete="off"> <span ng-click="vm.openOperationFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control" id="modifyTcRecord_ulOperation" ng-blur="vm.operationCodeBlurred(false)" ng-model="vm.modifyTcRecord.ulOperation" ng-disabled="vm.isScreenViewOnly" type="text" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:34')"> <span ng-click="vm.openOperationFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-4 col-sm-6 col-xs-6">
-                                <label ng-mouseenter="vm.openHelpInfo('Configuration_Complete', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONFIGURATION_COMPLETE}}</label>
+                                <label >{{vm.vari[0].CONFIGURATION_COMPLETE}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenViewOnly" ng-model="vm.modifyTcRecord.isConfigComplete" ng-disabled="vm.snUpperLevel.isConfigComplete != 'T'">
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenViewOnly" ng-model="vm.modifyTcRecord.isConfigComplete" ng-disabled="vm.snUpperLevel.isConfigComplete != 'T'" ng-focus="vm.helpModalListener(vm.vari[0].CONFIGURATION_COMPLETE, 'Configuration_Complete', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:35')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -760,15 +773,20 @@
                                 <label>{{vm.vari[0].DEVICE_APPROVED}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenViewOnly" ng-model="vm.modifyTcRecord.deviceApproved" ng-disabled="vm.snUpperLevel.deviceApproved != 'T'">
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenViewOnly" ng-model="vm.modifyTcRecord.deviceApproved" ng-disabled="vm.snUpperLevel.deviceApproved != 'T'"
+                                g-focus="vm.helpModalListener(vm.vari[0].DEVICE_APPROVED, 'DEVICE_APPROVED', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:36')" >
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-3 col-sm-6 col-xs-6">    
-                                <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].WORK_ORDER}}</label>
+                                <label >{{ vm.vari[0].WORK_ORDER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control uppercase" ng-model="vm.modifyTcRecord.workOrder" ng-disabled="vm.isScreenViewOnly" ng-blur="vm.getWorkOrder(true)" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control uppercase" list="workOrderMRUListMK" ng-model="vm.modifyTcRecord.workOrder" ng-disabled="vm.isScreenViewOnly" ng-blur="vm.getWorkOrder(true)" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:37')">
+                                <datalist id="workOrderMRUListMK" ng-disabled="vm.isScreenViewOnly">
+                                    <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                                </datalist>
+                                <span ng-click="vm.openWorkOrderFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div> 
                         <hr style="margin-bottom: 2px">
@@ -776,42 +794,42 @@
                         <div ng-if="vm.domain.showTraceCodes">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <label ng-mouseenter="vm.openHelpInfo('Lot_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOT_CODE}}</label>
+                                    <label >{{ vm.vari[0].LOT_CODE}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <input class="form-control" ng-model="vm.modifyTcRecord.ulLotCode" ng-disabled="vm.isScreenViewOnly" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByLotCode == 'T' }]" name="none" autocomplete="off">
+                                    <input class="form-control" ng-model="vm.modifyTcRecord.ulLotCode" ng-disabled="vm.isScreenViewOnly" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByLotCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:38')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <label ng-mouseenter="vm.openHelpInfo('Date_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_CODE}}</label>
+                                    <label >{{ vm.vari[0].DATE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulDateCode" ng-disabled="vm.isScreenViewOnly" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByDateCode == 'T' }]" name="none" autocomplete="off">
+                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulDateCode" ng-disabled="vm.isScreenViewOnly" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByDateCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:39')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <label ng-mouseenter="vm.openHelpInfo('Heat_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].HEAT_CODE}}</label>
+                                    <label >{{ vm.vari[0].HEAT_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulHeatCode" ng-disabled="vm.isScreenViewOnly" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByHeatCode == 'T' }]" name="none" autocomplete="off">
+                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulHeatCode" ng-disabled="vm.isScreenViewOnly" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByHeatCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Heat_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:40')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <label ng-mouseenter="vm.openHelpInfo('Trace_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].TRACE_CODE}}</label>
+                                    <label >{{ vm.vari[0].TRACE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulTraceCode" ng-disabled="vm.isScreenViewOnly" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByTraceCode == 'T' }]" name="none" autocomplete="off">
+                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulTraceCode" ng-disabled="vm.isScreenViewOnly" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByTraceCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRACE_CODE, 'Trace_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:41')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <label ng-mouseenter="vm.openHelpInfo('Receiver_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].RECEIVER_NUMBER}}</label>
+                                    <label >{{ vm.vari[0].RECEIVER_NUMBER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulReceiverNumber" ng-disabled="vm.isScreenViewOnly" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off"><span ng-click="vm.openReceiverFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input class="form-control uppercase" ng-model="vm.modifyTcRecord.ulReceiverNumber" ng-disabled="vm.isScreenViewOnly" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:42')"><span ng-click="vm.openReceiverFindFormModal(true)" ng-if="!vm.isScreenViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <hr style="margin-bottom: 2px">
@@ -856,46 +874,52 @@
                     <div class="col-md-12 col-sm-12 col-xs-12">   
                         <div class="row margin-btn-rows">
                             <div class="col-md-3 col-sm-6 col-xs-6">    
-                                <label ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_NUMBER}}</label>
+                                <label >{{ vm.vari[0].PART_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control required-field" ng-model="vm.newTcRecord.ulPartNumber" type="text" ng-blur="vm.getItemMasterRecordData()" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control required-field" list="partNumberMRUListNC" ng-model="vm.newTcRecord.ulPartNumber" type="text" ng-blur="vm.getItemMasterRecordData()" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:43')">
+                                <datalist id="partNumberMRUListNC">
+                                    <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                </datalist>
+                                <span ng-click="vm.openPartNumberFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>     
                         <div class="row margin-btn-rows">
                             <div class="col-md-3 col-sm-6 col-xs-6">    
-                                <label ng-mouseenter="vm.openHelpInfo('Part_Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_REVISION}}</label>
+                                <label >{{ vm.vari[0].PART_REVISION}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6">    
-                                <input class="form-control" maxlength = "20" ng-model="vm.newTcRecord.ulPartRevision" ng-disabled="vm.domain.snSetup.revFromBomRecv != 'N'" type="text" name="none" autocomplete="off">
+                                <input class="form-control" maxlength = "20" ng-model="vm.newTcRecord.ulPartRevision" ng-disabled="vm.domain.snSetup.revFromBomRecv != 'N'" type="text" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].PART_REVISION, 'Part_Revision', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:44')">
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-3 col-sm-6 col-xs-6">    
-                                <label ng-mouseenter="vm.openHelpInfo('Operation_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].OPERATION_CODE}}</label>
+                                <label >{{ vm.vari[0].OPERATION_CODE}}</label>
                             </div>
                             <div class="col-md-5 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control" id="newTcRecord_ulOperation" ng-blur="vm.operationCodeBlurred(true)" ng-model="vm.newTcRecord.ulOperation" type="text" capitalize="true" name="none" autocomplete="off"> <span ng-click="vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control" id="newTcRecord_ulOperation" ng-blur="vm.operationCodeBlurred(true)" ng-model="vm.newTcRecord.ulOperation" type="text" capitalize="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].OPERATION_CODE, 'Operation_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:45')"> <span ng-click="vm.openOperationFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class=" col-md-offset-3 col-sm-offset-6 col-md-5 col-sm-6 col-xs-6">    
-                                <input ng-model="vm.specifyUseTraceBom" type="checkbox" ng-change="vm.specifyUseTraceBomChanged()"> <label>{{ vm.vari[0].USE_TRACE_BOM}}</label>
+                                <input ng-model="vm.specifyUseTraceBom" type="checkbox" ng-change="vm.specifyUseTraceBomChanged()"
+                                g-focus="vm.helpModalListener(vm.vari[0].USE_TRACE_BOM, 'USE_TRACE_BOM', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:46')" > <label>{{ vm.vari[0].USE_TRACE_BOM}}</label>
                             </div>
                         </div> 
                         <div class="row margin-btn-rows">
                             <div class=" col-md-offset-3 col-sm-offset-6 col-md-5 col-sm-6 col-xs-6">    
-                                <input ng-model="vm.newTcRecord.popLowerLvlUsingWoPickList" type="checkbox" ng-disabled="!vm.newTcRecord.workOrder"> <label>{{ vm.vari[0].USE_WO_PICK_LIST}}</label>
+                                <input ng-model="vm.newTcRecord.popLowerLvlUsingWoPickList" type="checkbox" ng-disabled="!vm.newTcRecord.workOrder"
+                                g-focus="vm.helpModalListener(vm.vari[0].USE_WO_PICK_LIST, 'USE_WO_PICK_LIST', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:47')" > <label>{{ vm.vari[0].USE_WO_PICK_LIST}}</label>
                             </div>
                         </div> 
                         <hr style="margin-bottom: 2px">
                         <hr style="margin-top: 2px">
                         <div class="row margin-btn-rows">
                             <div class="col-md-3 col-sm-6 col-xs-6">    
-                                <label ng-mouseenter="vm.openHelpInfo('Serial_Number_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SERIAL_NUMBER}}</label>
+                                <label >{{ vm.vari[0].SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control uppercase" ng-model="vm.newTcRecord.ulSerialNumber" ng-change="vm.newTcRecord.workOrder = ''" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceBySerialNumber == 'T' }]" name="none" autocomplete="off"><span ng-click="vm.openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control uppercase" ng-model="vm.newTcRecord.ulSerialNumber" ng-blur="vm.getSerialNumbers()" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceBySerialNumber == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].SERIAL_NUMBER, 'Serial_Number_Global', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:48')"><span ng-click="vm.openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div> 
                         <hr style="margin-bottom: 2px">
@@ -903,56 +927,60 @@
                         <div ng-if="vm.domain.showTraceCodes">
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <label ng-mouseenter="vm.openHelpInfo('Lot_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOT_CODE}}</label>
+                                    <label >{{ vm.vari[0].LOT_CODE}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <input class="form-control" ng-disabled="vm.userData.businessUnitObj.workOrderAsLotCode == 'T'" ng-model="vm.newTcRecord.ulLotCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByLotCode == 'T' }]" name="none" autocomplete="off">
+                                    <input class="form-control" ng-disabled="vm.userData.businessUnitObj.workOrderAsLotCode == 'T'" ng-model="vm.newTcRecord.ulLotCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByLotCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOT_CODE, 'Lot_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:49')">
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <label ng-mouseenter="vm.openHelpInfo('Quantity', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].QUANTITY}}</label>
+                                    <label >{{ vm.vari[0].QUANTITY}}</label>
                                 </div>
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <input class="form-control no-spin" ng-model="vm.newTcRecord.quantity" type="text" validate-number min="1">
+                                    <input class="form-control no-spin" ng-model="vm.newTcRecord.quantity" type="text" validate-number min="1" ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY, 'Quantity', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:50')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <label ng-mouseenter="vm.openHelpInfo('Date_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_CODE}}</label>
+                                    <label >{{ vm.vari[0].DATE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.ulDateCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByDateCode == 'T' }]" name="none" autocomplete="off">
+                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.ulDateCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByDateCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_CODE, 'Date_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:51')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <label ng-mouseenter="vm.openHelpInfo('Heat_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].HEAT_CODE}}</label>
+                                    <label >{{ vm.vari[0].HEAT_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.ulHeatCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByHeatCode == 'T' }]" name="none" autocomplete="off">
+                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.ulHeatCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByHeatCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].HEAT_CODE, 'Heat_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:52')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <label ng-mouseenter="vm.openHelpInfo('Trace_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].TRACE_CODE}}</label>
+                                    <label >{{ vm.vari[0].TRACE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.ulTraceCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByTraceCode == 'T' }]" name="none" autocomplete="off">
+                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.ulTraceCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByTraceCode == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TRACE_CODE, 'Trace_Code', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:53')">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <label ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].WORK_ORDER}}</label>
+                                    <label >{{ vm.vari[0].WORK_ORDER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.workOrder" ng-blur="vm.getWorkOrder()" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" ng-blur="vm.getWorkOrderSerialNumber()" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input class="form-control uppercase" list="workOrderMRUList" ng-model="vm.newTcRecord.workOrder" ng-blur="vm.getWorkOrder()" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" ng-blur="vm.getWorkOrderSerialNumber()" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:54')">
+                                    <datalist id="workOrderMRUList">
+                                        <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                                    </datalist>
+                                    <span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
                                 <div class="col-md-3 col-sm-6 col-xs-6">    
-                                    <label ng-mouseenter="vm.openHelpInfo('Receiver_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].RECEIVER_NUMBER}}</label>
+                                    <label >{{ vm.vari[0].RECEIVER_NUMBER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.ulReceiverNumber" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off"><span ng-click="vm.openReceiverFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.ulReceiverNumber" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].RECEIVER_NUMBER, 'Receiver_Number', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:55')"><span ng-click="vm.openReceiverFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <hr style="margin-bottom: 2px">
@@ -992,7 +1020,8 @@
                         <label>{{vm.vari[0].UPPER_LEVEL_PART_REVISION}}</label>
                     </div>
                     <div class="col-md-3 col-sm-4 col-xs-6">
-                        <input type="text" class="form-control" readonly ng-model="vm.newTcRecord.traceBomPartRev" name="none" autocomplete="off">
+                        <input type="text" class="form-control" readonly ng-model="vm.newTcRecord.traceBomPartRev" name="none" autocomplete="off"
+                        g-focus="vm.helpModalListener(vm.vari[0].UPPER_LEVEL_PART_REVISION, 'UPPER_LEVEL_PART_REVISION', '51711fdad809e08da0e7502f92e57b8d11d23783d6df63f55685eed28103a74b:56')" >
                     </div>
                 </div>  
                 <div class="row margin-btn-rows"> 

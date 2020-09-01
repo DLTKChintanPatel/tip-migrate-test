@@ -1,4 +1,4 @@
-// LINT_TAG 119A7B7ECA5DE8B3A6DB90757C3D99EC3B8769044EA4F99E9E16BCF111AA1C9E
+// LINT_TAG B2A8C8CCC2C5DCD064E34DA47787A6887CCB23F042D2957EBFB579F4EF682F03
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -21,8 +21,6 @@ class DocumentManagementModuleController {
     }
 
     processDataFromResponse(data) {
-
-
         data.dmPwadmin.alwReassign = data.dmPwadmin.alwReassign == 'T' ? true : false;
         data.dmPwadmin.modSpecificMotd = data.dmPwadmin.modSpecificMotd == 'T' ? true : false;
         data.dmPwadmin.allowDocumentCreation = data.dmPwadmin.allowDocumentCreation == 'T' ? true : false;
@@ -69,14 +67,25 @@ class DocumentManagementModuleController {
         return documentManagement;
     }
 
+    allowSubscribeAllLoginUpdated() {
+        if (this.vm.documentManagement) {
+            this.vm.documentManagement.allowSubscribeOwnLogin = this.vm.documentManagement.allowSubscribeAllLogin ? false : this.vm.documentManagement.allowSubscribeOwnLogin;
+        }
+    }
+
+    allowSubscribeOwnLoginUpdated() {
+        if (this.vm.documentManagement) {
+            this.vm.documentManagement.allowSubscribeAllLogin = this.vm.documentManagement.allowSubscribeOwnLogin ? false : this.vm.documentManagement.allowSubscribeAllLogin;
+        }
+    }
+
     initializeData() {
         this.documentManagement = {};
         let params = {
-            securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            moduleType: parentScope.domain.currentSelectedModule
-        }
-
+            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    parentScope.domain.currentSelectedModule
+        };
 
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
@@ -93,9 +102,8 @@ class DocumentManagementModuleController {
     performUpdate() {
         let requestdocumentManagement = this.processRequestForSave(lodash.cloneDeep(this.documentManagement));
         let params = {
-            dmPwadmin: requestdocumentManagement
-        }
-
+            "dmPwadmin": requestdocumentManagement
+        };
 
         this.dataService.saveOrUpdateDocumentManagementModule(params).then(result => {
             let data = result.data;

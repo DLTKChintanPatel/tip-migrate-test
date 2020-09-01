@@ -1,8 +1,9 @@
-// LINT_TAG 7741E3A82E837E0E809E954851A156FE0AB8D879FE6ACC975D84D20B2A8B9782
+// LINT_TAG FE69FC840796E82B248781FCF47EE51EE41ABA35F26F42FADCF9209588796F3E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { getDefaultHtmlEditorConfig } from '../../components.controller';
 var parentScope = {};
 var childScope = {};
 var multiSelect = false;
@@ -142,6 +143,7 @@ class DmTaskCodeFindFormController {
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.taskCodeRowData = e.component.getSelectedRowsData(0)[0];
+                this.getTaskCodeNotesData(this.taskCodeRowData);
             }
         };
         gridConfig['onRowClick'] = (e) => {
@@ -195,24 +197,26 @@ class DmTaskCodeFindFormController {
     }
 
     getTaskCodeNotesData(data) {
-        this.taskCodeAttachSettings.attachmentGrp = data.attachGrpTaskPlan;
-        this.dmTaskCodeNotes = data.memoText;
+        if (data) {
+            this.taskCodeAttachSettings.attachmentGrp = data.attachGrpTaskPlan;
+            this.dmTaskCodeNotes = data.stringTaskPlanMtsn;
+        }
     }
 
     updateText() {
         if (this.taskCodeDataEdited == false) {
-            this.selectedTaskCodeCopy = angular.copy(this.selectedTaskCode);
+            this.selectedTaskCodeCopy = angular.copy(this.taskCodeRowData);
         }
-        this.selectedTaskCode.memoText = this.dmTaskCodeNotes;
-        this.selectedTaskCode.textEdited = true;
+        this.taskCodeRowData.stringTaskPlanMtsn = this.dmTaskCodeNotes;
+        this.taskCodeRowData.textEdited = true;
         this.taskCodeDataEdited = true;
     }
 
     saveAttachments(grp) {
         if (this.taskCodeDataEdited == false) {
-            this.selectedTaskCodeCopy = angular.copy(this.selectedTaskCode);
+            this.selectedTaskCodeCopy = angular.copy(this.taskCodeRowData);
         }
-        this.selectedTaskCode.attachGrpTaskPlan = grp;
+        this.taskCodeRowData.attachGrpTaskPlan = grp;
         this.taskCodeDataEdited = true;
     }
 
@@ -223,6 +227,29 @@ class DmTaskCodeFindFormController {
     clearFields() {
         this.findForm = {};
         this.taskCodeRowData = {};
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.dmTaskCodeNotes',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

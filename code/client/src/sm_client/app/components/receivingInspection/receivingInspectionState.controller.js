@@ -1,4 +1,4 @@
-// LINT_TAG 4ECD1EE7A597636FBD464DA0784CABF9F028B16E55326A0023EBAF4256ECACEF
+// LINT_TAG 77108740AB53FFCD24635987CC814066B34EE23DB42BC03306437EFBB18C3308
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -142,6 +142,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     saveChanges() {
         let Promises = [];
+        let preventCancelChanges = false;
         if (this.domain.isIdentificationTabEdited) {
             let params = angular.copy(this.domain.modifiedRiIdentRec);
             this.domain.suffixFocusId = '';
@@ -153,6 +154,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     if (data.message) {
                         this.performNextStep = this.saveChanges;
                         this.handleValidationErrors(data.message);
+                        preventCancelChanges = true;
                         resolve([]);
                     } else {
                         this.saveCustomElementsData().then(() => {
@@ -170,7 +172,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             Promises.push(promise);
         }
         Promise.all(Promises).then(results => {
-            if (this.domain.checkEditStatusForAllTab()) {
+            if (this.domain.checkEditStatusForAllTab() && !preventCancelChanges) {
                 this.timeout(()=>{
                     this.domain.cancelChanges();
                 }, 0);
@@ -553,7 +555,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                         }
                     });
                 } else {
-                    this.performNextStep = this.saveChanges;
+                    this.performNextStep = this.actuallyDoInitiation;
+                    this.performNextStepParams = [ checkForAutomation ];
                     this.handleValidationErrors(data.message);
                 }
             } else {
@@ -801,7 +804,10 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             angular.element('#riconfirmmodal').modal('hide');
             this.domain.focusId = "";
             if (this.performNextStep) {
-                this.performNextStep();
+                if (this.objectIsEmpty(this.performNextStepParams)) {
+                    this.performNextStepParams = [];
+                }
+                this.performNextStep(...this.performNextStepParams);
             }
         }
     }

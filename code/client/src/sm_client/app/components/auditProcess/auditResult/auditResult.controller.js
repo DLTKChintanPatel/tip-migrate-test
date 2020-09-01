@@ -1,4 +1,4 @@
-// LINT_TAG 1A210993B9B67C3000D79798CE1258A999BF0FC56F295828C9F43E0EA0A90FD
+// LINT_TAG BEF2BBB85A43728F255B5D7622F66D4E4B3C5A4BEACFACBC9B3D2A8BA063E1B3
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -151,7 +151,7 @@ class AuditResultController extends AuditProcessController {
             }
         };
 
-        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration ) {
+        if (!this.userData.isWebAdmin || !this.domain.isFromUIConfiguration || (this.amTypeDomain && this.amTypeDomain.isScreenReadOnly)) {
             this.sortableObptions = {
                 "disabled": true
             };
@@ -1420,8 +1420,8 @@ class AuditResultController extends AuditProcessController {
         };
         var self = this;
         if (request.amSn && request.loginId && request.businessUnit) {
-            this.lockAudit(request.amsn).then(data => {
-                if (request.amsn == this.domain.lockedSn ) {
+            this.lockAudit(request.amSn).then(data => {
+                if (request.amSn == this.domain.lockedSn ) {
                     this.dataService.getAuditIdentificationData(request).then(response => {
                         let data = response.data;
                         $log.info('Received: ', data);

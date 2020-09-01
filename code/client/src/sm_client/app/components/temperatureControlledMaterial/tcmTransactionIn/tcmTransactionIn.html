@@ -101,23 +101,26 @@
             </div>
         </div>
         <div class="col-md-4">
-            <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Part_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PART_NUMBER}}</label><span>
+            <label class="ng-binding" >{{vm.vari[0].PART_NUMBER}}</label><span>
             </span>
             <select class="form-control" id="partNumberFld"
                 ng-options="type for type in vm.pnList"
                 ng-model="vm.currentRecord.partNumber"
-                ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly">
+                ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].PART_NUMBER, 'Part_Number', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:0')">
             </select>
         </div>
         <div class="col-md-4">
             <div class="row no-gutters has-feedback">
-                <label class="ng-binding" ng-mouseenter="vm.openHelpInfo('Work_Order', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_ORDER}}</label>
+                <label class="ng-binding" >{{vm.vari[0].WORK_ORDER}}</label>
                 <div class="input-group">
-                    <input type="text" id="tcm-workorder" ng-model="vm.currentRecord.workOrder"
+                    <input type="text" id="tcm-workorder" list="workOrderMRUList" ng-model="vm.currentRecord.workOrder"
                         class="form-control"
                         capitalize="true"
                         ng-keydown="vm.keydown($event, 'workOrder')"
-                        ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly" name="tcm-workorder" autocomplete="off">
+                        ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly" name="tcm-workorder" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].WORK_ORDER, 'Work_Order', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:1')">
+                        <datalist id="workOrderMRUList" ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly">
+                            <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                        </datalist>
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openWorkOrderFindForm()" class="btn btn-default"
                             style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly">
@@ -376,17 +379,17 @@
                 <div ng-if="vm.errorMessageShow" style="color: red"><span>{{ vm.getVariMessage(vm.authenticateWarningMessage) }}</span></div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-2">
-                        <label ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOGIN_ID }}</label>
+                        <label >{{ vm.vari[0].LOGIN_ID }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="text" ng-model="vm.supervisorLoginId" class="form-control">
+                        <input type="text" ng-model="vm.supervisorLoginId" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:2')">
                         <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.viewInfoDrilldown(vm.supervisorLoginId, vm.vari[0].LOGIN_ID, vm.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO)"><i class="glyphicon glyphicon-info-sign"></i></span>
                     </div>
                     <div class="col-sm-2">
-                        <label ng-mouseenter="vm.openHelpInfo('Password', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PASSWORD }}</label>
+                        <label >{{ vm.vari[0].PASSWORD }}</label>
                     </div>
                     <div class="col-sm-3">
-                        <input type="password" ng-model="vm.supervisorPassword" class="form-control">
+                        <input type="password" ng-model="vm.supervisorPassword" class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].PASSWORD, 'Password', 'a7cb55c1796e440a57288d86ad98436b5eb4ffd9187b0e68fa564420bd65e5ff:3')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

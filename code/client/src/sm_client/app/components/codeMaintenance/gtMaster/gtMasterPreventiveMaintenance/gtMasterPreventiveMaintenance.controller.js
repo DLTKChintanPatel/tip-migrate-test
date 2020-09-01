@@ -1,4 +1,4 @@
-// LINT_TAG 420D650E97DFED289E3D16C7FFBE8B0EF59BFEB8F450CCA8D3D6779C90277690
+// LINT_TAG 69B006384827B9C37092FEF466786A1B356EF21B6BD59F5D947254F8CBAAA9FD
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -33,7 +33,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         // if (this.preventiveMaintenanceListGridData) {
         //     this.preventiveMaintenanceListGridData = this.preventiveMaintenanceListGridData;
         // }
-        if (self.domain.currentSelectedRecord.toolNum) {
+        if (self.domain.currentSelectedRecord && self.domain.currentSelectedRecord.toolNum) {
             self.getMasterPreventiveMaintenance();
         }
         $scope.$on('RECORD_CHANGED', function () {
@@ -238,7 +238,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 }
                 if (e.rowType == 'data' && e.column.dataField == 'pmDueDate') {
                     e.component.columnOption("pmDueDate", "dataType", "date");
-                    e.component.columnOption("pmDueDate", "allowEditing", true);
+                    e.component.columnOption("pmDueDate", "allowEditing", self.domain.gtType.lockCalDueMaint == 'F');
                 }
                 if (e.rowType == 'data' && e.column.dataField == 'intervalType') {
                     e.component.columnOption("intervalType", "allowEditing", e.data.pmType == 'Interval' ? true : false);
@@ -492,6 +492,11 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             } else if (e.dataField == "pmDueDate") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.pmDueDate = args.value;
+                    self.dataModified();
+                };
+            } else if (e.dataField == "pmFrequency") {
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.pmFrequency = args.value;
                     self.dataModified();
                 };
             } else if (e.dataField == "intervalType") {
@@ -876,7 +881,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
     }
 
     showMaintenanceDetails(controller) {
-        openMaintenanceDetails(controller, controller.currentSelectedRecord);
+        openMaintenanceDetails(controller, controller.currentSelectedRecord, true);
     }
 
     openProcedureCodeFindForm() {

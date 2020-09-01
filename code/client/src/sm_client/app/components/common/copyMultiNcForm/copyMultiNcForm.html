@@ -112,7 +112,10 @@
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="workOrder" type="text" class="form-control input-sm " ng-model="vm.newNc.workOrder" ng-class="[{'required-field': vm.redBorder['workOrder']}]" ng-change="vm.setChanged()" name="workOrder" autocomplete="off"/>
+                                        <input id="workOrder" list="workOrderMRUList" type="text" class="form-control input-sm " ng-model="vm.newNc.workOrder" ng-class="[{'required-field': vm.redBorder['workOrder']}]" ng-change="vm.setChanged()" name="workOrder" autocomplete="off"/>
+                                        <datalist id="workOrderMRUList">
+                                            <option ng-repeat="mruData in vm.workOrderMRUValues" value="{{mruData}}"></option>
+                                        </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
                                         <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_WORK_ORDER}}" ng-click="vm.lookupWorkOrder()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>
@@ -125,7 +128,10 @@
                             <div class="row noMargin">
                                 <div class="col-sm-12 has-feedback">
                                     <div class="col-xs-11" style="padding: 0;">
-                                        <input id="ncPn" type="text" class="form-control input-sm " ng-model="vm.newNc.ncPn" ng-class="[{'required-field': vm.redBorder['ncPn']}]" ng-change="vm.setChanged()" name="ncPn" autocomplete="off"/>
+                                        <input id="ncPn" list="partNumberMRUList" type="text" class="form-control input-sm " ng-model="vm.newNc.ncPn" ng-class="[{'required-field': vm.redBorder['ncPn']}]" ng-change="vm.setChanged()" name="ncPn" autocomplete="off"/>
+                                        <datalist id="partNumberMRUList">
+                                            <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                                        </datalist>
                                     </div>
                                     <div class="col-xs-1"  style="padding: 0;">
                                         <button class="btn btn-sm btn-default " ng-attr-title="{{vm.vari[0].LKUP_PART_NUM}}" ng-click="vm.lookupPartNumber()"> <span class=""><i class="fa fa-ellipsis-v"/></span></button>

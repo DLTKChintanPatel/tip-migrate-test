@@ -13,8 +13,9 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
-                <label ng-mouseenter="vm.openHelpInfo('Priority', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY}}</label>
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.priority" capitalize="true" name="none" autocomplete="off"/>
+                <label>{{vm.vari[0].PRIORITY}}</label>
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.priority" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY, 'Priority', 'f484eb5b03f6aeeca4df8e969311b9a72656428e364f9259d64bac1df2e3a092:0')" />
             </div>
         </div>
     </div>

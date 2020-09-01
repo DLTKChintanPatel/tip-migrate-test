@@ -1,4 +1,4 @@
-// LINT_TAG 437C8BCA62BB4166B30DEDEC15DCF2DE9E591F32A405C5377515FC0A2609657A
+// LINT_TAG CA7FDCB1BB113A6C7B8A5CA27A5D6AFCC1A1106BAB9E2BB5C992A09E2E4F1E64
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -426,13 +426,18 @@ class TraceableBOMController extends ComponentController {
                 } else {
                     this.domain.currentSelectedRecord = data.upperLevel;
                     this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                    let index = this.domain.traceableBOMUpperListGridData.findIndex(item => {
-                        return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.ulRev == this.domain.currentSelectedRecord.ulRev && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
-                    });
-                    if (this.domain.currentRecordIndex != -1) {
+                    if (this.domain.newRecord) {
+                        let index = this.domain.traceableBOMUpperListGridData.findIndex(item => item.snBomUpperPk == 0);
                         this.domain.traceableBOMUpperListGridData.splice(index, 1, this.domain.currentSelectedRecord);
                     } else {
-                        this.domain.traceableBOMUpperListGridData.push(this.domain.currentSelectedRecord);
+                        let index = this.domain.traceableBOMUpperListGridData.findIndex(item => {
+                            return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.ulRev == this.domain.currentSelectedRecord.ulRev && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+                        });
+                        if (this.domain.currentRecordIndex != -1) {
+                            this.domain.traceableBOMUpperListGridData.splice(index, 1, this.domain.currentSelectedRecord);
+                        } else {
+                            this.domain.traceableBOMUpperListGridData.push(this.domain.currentSelectedRecord);
+                        }
                     }
                     this.domain.currentRecordIndex = this.domain.traceableBOMUpperGridResults.findIndex(item => {
                         return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.ulRev == this.domain.currentSelectedRecord.ulRev && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;

@@ -2,8 +2,10 @@
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback form-group">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                <input type="text" maxlength="25" id="location" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.location" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="location" autocomplete="off">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                <input type="text" maxlength="25" id="location" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true"
+                class="form-control" ng-model="vm.record.location" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="location" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM_LOCATION, 'Stock_Room_Location', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:0')" >
             </div>
         </div>
     </div>
@@ -11,8 +13,10 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.locationDesc" ng-change="vm.domain.recordIsEdited()" id="locationDesc" ng-disabled="vm.domain.viewOnly" name="locationDesc" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="40" class="form-control" ng-model="vm.record.locationDesc" ng-change="vm.domain.recordIsEdited()" id="locationDesc"
+                    ng-disabled="vm.domain.viewOnly" name="locationDesc" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:1')" >
                 </div>
             </div>
         </div>
@@ -27,15 +31,17 @@
 
         <div class="row">
             <div class="col-xs-3 col-sm-3 col-lg-2 col-md-2">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Global', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].STOCK_ROOM}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
             </div>
             <div class="row no-gutters col-sm-12 col-md-12">
                 <div class="col-xs-2 col-sm-3 col-lg-2 col-md-2">
                     <select class="form-control" ng-model="vm.record.stockRoom" ng-options="option.stockRoom as option.stockRoom for option in vm.gtStockRoomList"
-                    ng-change="vm.domain.recordIsEdited(); vm.stockRoomModified()" ng-disabled="vm.domain.viewOnly"></select>
+                    ng-change="vm.domain.recordIsEdited(); vm.stockRoomModified()" ng-disabled="vm.domain.viewOnly"
+                    ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:2')" ></select>
                 </div>
                 <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
-                    <input type="text" class="form-control" ng-model="vm.stockRoomObj.stockRoomDesc" readonly  name="none" autocomplete="off"/>
+                    <input type="text" class="form-control" ng-model="vm.stockRoomObj.stockRoomDesc" readonly  name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].STOCK_ROOM, 'Stock_Room_Global', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:3')" />
                 </div>
             </div>
         </div>
@@ -49,15 +55,17 @@
         </div> -->
         <div class="row">
             <div class="col-xs-3 col-sm-3 col-lg-2 col-md-2">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE }}" ng-mouseenter="vm.openHelpInfo('Tool_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOOL_TYPE }}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE }}">{{vm.vari[0].TOOL_TYPE }}</label>
             </div>
             <div class="row no-gutters col-sm-12 col-md-12">
                 <div class="col-xs-2 col-sm-3 col-lg-2 col-md-2">
                     <select class="form-control" ng-model="vm.record.gtype" ng-options="option.gtype as option.gtype for option in vm.toolTypeList"
-                        ng-change="vm.domain.recordIsEdited(); vm.toolTypeModified()" ng-disabled="vm.domain.viewOnly"></select>
+                        ng-change="vm.domain.recordIsEdited(); vm.toolTypeModified()" ng-disabled="vm.domain.viewOnly"
+                        ng-focus="vm.helpModalListener(vm.vari[0].TOOL_TYPE, 'Tool_Type', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:4')" ></select>
                 </div>
                 <div class="col-xs-7 col-sm-6 col-lg-4 col-md-4">
-                    <input type="text" class="form-control" ng-model="vm.toolTypeObj.gtypeDesc" readonly  name="none" autocomplete="off"/>
+                    <input type="text" class="form-control" ng-model="vm.toolTypeObj.gtypeDesc" readonly  name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].TOOL_TYPE, 'Tool_Type', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:5')" />
                 </div>
             </div>
         </div>
@@ -67,26 +75,31 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].LOCATION_CONTACTS}}">{{vm.vari[0].LOCATION_CONTACTS}}</legend>
                     <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_CONTACT}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Contact', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIMARY_CONTACT}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRIMARY_CONTACT}}">{{vm.vari[0].PRIMARY_CONTACT}}</label>
                     
                                 <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.primaryGtLocationContact"
-                                    tolowercase="true" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('primary')" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    tolowercase="true" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].PRIMARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:6')" >
+                                    <span ng-click="vm.openLoginIdFindForm('primary')" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     
-                                <datalist id="partNumberMRUList">
+                                <datalist id="partNumberMRUList" ng-focus="vm.helpModalListener(vm.vari[0].PRIMARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:7')" >
                                     <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_CONTACT}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Contact', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SECONDARY_CONTACT}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_CONTACT}}">{{vm.vari[0].SECONDARY_CONTACT}}</label>
                     
                                 <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.secondaryGtLocationContact"
-                                    tolowercase="true" id="secondaryGtLocationContact" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.viewOnly" name="secondaryGtLocationContact" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('second')" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    tolowercase="true" id="secondaryGtLocationContact" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.viewOnly"
+                                    name="secondaryGtLocationContact" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SECONDARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:8')" >
+                                    <span ng-click="vm.openLoginIdFindForm('second')" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     
-                                <datalist id="partNumberMRUList">
+                                <datalist id="partNumberMRUList" ng-focus="vm.helpModalListener(vm.vari[0].SECONDARY_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:9')" >
                                     <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
@@ -94,13 +107,16 @@
                     
                         <div class="row">
                             <div class="col-md-12">
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE_CONTACT}}" ng-mouseenter="vm.openHelpInfo('Stock_Room_Contact', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ALTERNATE_CONTACT}}</label>
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE_CONTACT}}">{{vm.vari[0].ALTERNATE_CONTACT}}</label>
                     
                                 <input type="text" class="form-control" list="partNumberMRUList" ng-model="vm.record.alternateGtLocationContact"
-                                    tolowercase="true" ng-disabled="vm.domain.viewOnly" id="alternateGtLocationContact" ng-change="vm.domain.recordIsEdited()" name="alternateGtLocationContact" autocomplete="off"><span ng-click="vm.openLoginIdFindForm('alternate')" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                                    tolowercase="true" ng-disabled="vm.domain.viewOnly" id="alternateGtLocationContact" ng-change="vm.domain.recordIsEdited()"
+                                    name="alternateGtLocationContact" autocomplete="off"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:10')" >
+                                    <span ng-click="vm.openLoginIdFindForm('alternate')" ng-if="!vm.domain.viewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     
-                                <datalist id="partNumberMRUList">
+                                <datalist id="partNumberMRUList" ng-focus="vm.helpModalListener(vm.vari[0].ALTERNATE_CONTACT, 'Stock_Room_Contact', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:11')" >
                                     <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
                                 </datalist>
                             </div>
@@ -111,14 +127,16 @@
         <div class="row">
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:12')" >
                 </div>
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED}}</label>
-                    <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                    <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '71b6e400659ecba38303765ea230892b9aa38051ceb70131979fda42a196cee9:13')" >
                 </div>
             </div>
         </div>

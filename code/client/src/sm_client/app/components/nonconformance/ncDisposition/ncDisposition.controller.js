@@ -1,4 +1,4 @@
-// LINT_TAG 5190B61F492F46BD3778DB942E8D5FF41D46D80CB7EF834B0D3FB9AB5CD10C8
+// LINT_TAG 3F1DF3724602E62FD75E82992F6BAC09373F9FC6E257A88ADB0C81879C78485E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -784,7 +784,10 @@ class ncDispositionController extends NonconformanceController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "numMaxValue":             "99999999",
+                "numMinValue":             "0",
+                "maxlength":               8
             },
             {
                 "id":                      "subtierSupplier",
@@ -1283,7 +1286,7 @@ class ncDispositionController extends NonconformanceController {
         $log.info( "isValidField" );
         if ( this.lookUpUIElementById[element].isRequired && this.isNullOrEmpty( value ) ) {
             this.lookUpUIElementById[element].drawRedBorder = true;
-            this.warningMessage = message + ": " + this.ncLineItem.ncLetter;
+            this.warningMessage = message + ": " + this.ncLineItem.ncLetter + this.ncLineItem.lineNumber;
             this.focusId = element;
             //angular.element( '#warningMessNcDisp' ).modal( 'show' );
             this.displayErrorMessage(this.warningMessage);
@@ -1561,7 +1564,7 @@ class ncDispositionController extends NonconformanceController {
             }
             let overWriteTaskPlan = false;
             promise1 = new Promise((resolve, reject) => {
-                if (this.checkForTaskPlan && this.ncLineItem.nclineDPk) {
+                if (this.checkForTaskPlan && this.ncLineItem.nclineDPk && this.ncLineItem.detailTaskPlanReq == 'T') {
                     let warningMessage = this.vari[0].CLEAR_OVERWRITE_TASK_PLANS;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                         .then(response => {

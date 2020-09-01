@@ -105,6 +105,7 @@ class NonconformanceController extends ComponentController {
         this.printRelAttachDisable = false;
         this.useSupEmailDisable = true;
         this.processReport.letters = [];
+        this.initModals();
     }
 
     getUserHasEditAccess(thisScope) {
@@ -170,6 +171,11 @@ class NonconformanceController extends ComponentController {
         //     this.domain.getSelectedListRow() &&
         //     this.domain.getSelectedListRow().isNcViewOnly == false &&
         //     this.domain.getSelectedListRow().ncStatus != 'CLS');
+    }
+
+    initModals () {
+        $('#ncSubscriptionModal').find('.modal-content').resizable({minWidth: 600, handles: 'e'});
+        $('#workflowModal').find('.modal-content').resizable({minWidth: 600, handles: 'e'});
     }
 
     getPwadmin() {

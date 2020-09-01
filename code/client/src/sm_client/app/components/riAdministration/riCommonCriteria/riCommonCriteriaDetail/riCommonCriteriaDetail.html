@@ -1,30 +1,38 @@
 <div id="specificCritDetailScreen" class=" white-bk" style="padding:20px">
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}" ng-mouseenter="vm.openHelpInfo('Common_Criteria_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COMMON_CRITERIA_CODE }}</label>
-                <input type="text" id="critCode" ng-disabled="!vm.domain.recordCreationInProcess" ng-model="vm.domain.selectedListRow.critCode" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="critCode" autocomplete="off" maxlength="20"/>
+                <label class="wrap-lablel" style="width:160px;"  ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].COMMON_CRITERIA_CODE }}</label>
+                <input type="text" id="critCode" ng-disabled="!vm.domain.recordCreationInProcess" ng-model="vm.domain.selectedListRow.critCode" class="form-control"
+                ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="critCode" autocomplete="off" maxlength="20"
+                ng-focus="vm.helpModalListener(vm.vari[0].COMMON_CRITERIA_CODE, 'Common_Criteria_Code', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:0')" />
             </div>
             <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION }}</label>
-                <input type="text" ng-model="vm.domain.selectedListRow.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off" maxlength="30"/>
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
+                <input type="text" ng-model="vm.domain.selectedListRow.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
+                ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off" maxlength="30"
+                ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:1')" />
             </div>
             <div class="col-md-3">
-                <label ng-mouseenter="vm.openHelpInfo('Classification_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CLASSIFICATION_CODE }}</label><span ng-show="vm.isRequired" class="required">*</span>
+                <label>{{ vm.vari[0].CLASSIFICATION_CODE }}</label>
+                <span ng-show="vm.isRequired" class="required">*</span>
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select id="classification" ng-model="vm.domain.selectedListRow.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.classCodeElementArrayList"
-                           >
+                        <select id="classification" ng-model="vm.domain.selectedListRow.classification" ng-disabled="vm.isScreenReadOnly" ng-change="vm.classCodeChanged()"
+                        class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.classCodeElementArrayList"
+                        ng-focus="vm.helpModalListener(vm.vari[0].CLASSIFICATION_CODE, 'Classification_Code', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:2')" >
                             <option value=""></option>
                         </select>
                     </div>
                 </div>
             </div>
             <div class="col-md-3">
-                <label ng-mouseenter="vm.openHelpInfo('Skill_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].SKILL_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
+                <label>{{ vm.vari[0].SKILL_LEVEL }}</label>
+                <span ng-show="vm.isRequired" class="required">*</span>
                 <div class="row no-gutters">
                     <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                        <select   ng-change="vm.skillLevelChanged()" ng-model="vm.domain.selectedListRow.skillLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.skillLevelElementArrayList"
-                        ng-disabled="vm.isScreenReadOnly"></select>
+                        <select ng-change="vm.skillLevelChanged()" ng-model="vm.domain.selectedListRow.skillLevel" class="form-control"
+                        ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.skillLevelElementArrayList"
+                        ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_LEVEL, 'Skill_Level', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:3')" ></select>
                         <option value=""></option>
                     </div>
                 </div>
@@ -32,24 +40,28 @@
         </div>
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Defect_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFECT_LOCATION }}</label>
-                <select class="form-control" ng-model="vm.domain.selectedListRow.defectLocation" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-options="temp.value as temp.label for temp in vm.defectLocationElementArrayList"></option>
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION }}</label>
+                <select class="form-control" ng-model="vm.domain.selectedListRow.defectLocation" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"
+                ng-options="temp.value as temp.label for temp in vm.defectLocationElementArrayList"
+                ng-focus="vm.helpModalListener(vm.vari[0].DEFECT_LOCATION, 'Defect_Location', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:4')">
                 </select> 
             </div>
             <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}" ng-mouseenter="vm.openHelpInfo('Reference_Location', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REFERENCE_LOCATION }}</label>
-                <input type="text" ng-model="vm.domain.selectedListRow.referenceLocation" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"  name="none" autocomplete="off" maxlength="20"/>
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}">{{vm.vari[0].REFERENCE_LOCATION }}</label>
+                <input type="text" ng-model="vm.domain.selectedListRow.referenceLocation" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
+                name="none" autocomplete="off" maxlength="20"  ng-focus="vm.helpModalListener(vm.vari[0].REFERENCE_LOCATION, 'Reference_Location', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:5')"/>
             </div>
         </div>
         <div class="row margin-btn-rows">   
             <div class="col-md-3">
-                <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}" ng-mouseenter="vm.openHelpInfo('Accountablitity_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACCOUNTABILITY_TYPE }}</label>
+                <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].ACCOUNTABILITY_TYPE}}">{{vm.vari[0].ACCOUNTABILITY_TYPE }}</label>
                 <select class="form-control" ng-model="vm.domain.selectedListRow.accountability" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
-                    ng-options="type.value as type.value for type in vm.accountabilityValues"></select>             
+                    ng-options="type.value as type.value for type in vm.accountabilityValues" ng-focus="vm.helpModalListener(vm.vari[0].ACCOUNTABILITY_TYPE, 'Accountablitity_Type', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:6')" ></select>             
             </div>
             <div class="col-md-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT }}</label>
-                <input type="text" ng-model="vm.domain.selectedListRow.businessUnit" class="form-control" readonly  name="none" autocomplete="off"/>
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT }}</label>
+                <input type="text" ng-model="vm.domain.selectedListRow.businessUnit" class="form-control" readonly  name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:7')" />
             </div>
             <!-- <div class="col-md-3">
                 <div style="margin-top:14px">
@@ -67,40 +79,64 @@
         <div class="row margin-btn-rows">   
             <div class="col-md-6">
                 <div class="tipitem margin-betn-divs">
-                    <label class="section-font-size-header" ng-mouseenter="vm.openHelpInfo('Criteria_Applies_to_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CRITERIA_APPLIES_TO_INSPECTION_TYPE }}</label>
+                    <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].CRITERIA_APPLIES_TO_INSPECTION_TYPE, 'Criteria_Applies_to_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:8')" >{{ vm.vari[0].CRITERIA_APPLIES_TO_INSPECTION_TYPE }}</label>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.firstarticle" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-mouseenter="vm.openHelpInfo('First_Article', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].FIRST_ARTICLE}}</label>
+                                <label>
+                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.firstarticle" ng-true-value="'T'" ng-false-value="'F'"
+                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].FIRST_ARTICLE, 'First_Article', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:9')" >
+                                    {{vm.vari[0].FIRST_ARTICLE}}
+                                </label>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.lotByLot" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-mouseenter="vm.openHelpInfo('Standard_Lot', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].STANDARD_LOT}}</label>
+                                <label>
+                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.lotByLot" ng-true-value="'T'" ng-false-value="'F'"
+                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].STANDARD_LOT, 'Standard_Lot', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:10')" >
+                                    {{vm.vari[0].STANDARD_LOT}}
+                                </label>
                             </div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.periodicInsp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-mouseenter="vm.openHelpInfo('Periodic', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].PERIODIC_INSP}}</label>
+                                <label>
+                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.periodicInsp" ng-true-value="'T'" ng-false-value="'F'"
+                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].PERIODIC_INSP, 'Periodic', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:11')" >
+                                    {{vm.vari[0].PERIODIC_INSP}}
+                                </label>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.engineering" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-mouseenter="vm.openHelpInfo('Engineering', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ENGINEERING}}</label>
+                                <label>
+                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.engineering" ng-true-value="'T'" ng-false-value="'F'"
+                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].ENGINEERING, 'Engineering', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:12')" >
+                                    {{vm.vari[0].ENGINEERING}}
+                                </label>
                             </div>
                         </div>
                     </div>   
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.sourceInsp" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-mouseenter="vm.openHelpInfo('Source_Inspection', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].SOURCE_INSPECTION}}</label>
+                                <label>
+                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.sourceInsp" ng-true-value="'T'" ng-false-value="'F'"
+                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].SOURCE_INSPECTION, 'Source_Inspection', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:13')" >
+                                    {{vm.vari[0].SOURCE_INSPECTION}}
+                                </label>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
                             <div>
-                                <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.appliesToCertify" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-mouseenter="vm.openHelpInfo('Certified', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].CERTIFIED}}</label>
+                                <label>
+                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.appliesToCertify" ng-true-value="'T'"
+                                    ng-false-value="'F'" ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].CERTIFIED, 'Certified', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:14')" >
+                                    {{vm.vari[0].CERTIFIED}}
+                                </label>
                             </div>
                         </div>
                     </div>          
@@ -109,12 +145,16 @@
             <div class="col-md-6">
                 <div class="row margin-btn-rows">
                     <div class="col-sm-6" style="height:58px;">
-                        <label ng-mouseenter="vm.openHelpInfo('DM_Template_Toolbar', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DM_TEMPLATE_TOOLBAR }}</label><span ng-show="vm.isRequired" class="required">*</span>
-                        <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.isScreenReadOnly"></attachmentbar>
+                        <label>{{ vm.vari[0].DM_TEMPLATE_TOOLBAR }}</label>
+                        <span ng-show="vm.isRequired" class="required">*</span>
+                        <attachmentbar id="dmTemplateToolbar" class="dropdown" settings="vm.dmTemplateAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)"
+                        ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].DM_TEMPLATE_TOOLBAR, 'DM_Template_Toolbar', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:15')" ></attachmentbar>
                     </div>
                     <div class="col-sm-6" style="height:58px;">
-                        <label ng-mouseenter="vm.openHelpInfo('Visible_Attachment', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].VISIBLE_ATTACHMENT }}</label><span ng-show="vm.isRequired" class="required">*</span>
-                        <attachmentbar id="visibleAttachment" class="dropdown" settings="vm.visibleAttachmentSettings" save-parent="vm.visibleAttachmentSaveEvent(attachmentGrp)" ng-disabled="vm.isScreenReadOnly"></attachmentbar>
+                        <label>{{ vm.vari[0].VISIBLE_ATTACHMENT }}</label>
+                        <span ng-show="vm.isRequired" class="required">*</span>
+                        <attachmentbar id="visibleAttachment" class="dropdown" settings="vm.visibleAttachmentSettings" save-parent="vm.visibleAttachmentSaveEvent(attachmentGrp)"
+                        ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].VISIBLE_ATTACHMENT, 'Visible_Attachment', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:16')" ></attachmentbar>
                     </div>
                 </div>
             </div>
@@ -125,47 +165,63 @@
                     <label class="section-font-size-header">{{ vm.vari[0].SAMPLING }}</label>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Sample_Method', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].METHOD }}</label><span ng-show="vm.isRequired" class="required">*</span>
+                            <label>{{ vm.vari[0].METHOD }}</label>
+                            <span ng-show="vm.isRequired" class="required">*</span>
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select   ng-change="vm.methodChanged()" ng-model="vm.domain.selectedListRow.planCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.methodElementArrayList"
-                                    ng-disabled="vm.isScreenReadOnly"></select>
+                                    <select   ng-change="vm.methodChanged()" ng-model="vm.domain.selectedListRow.planCode" class="form-control"
+                                    ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.methodElementArrayList"
+                                    ng-disabled="vm.isScreenReadOnly" ng-focus="vm.helpModalListener(vm.vari[0].METHOD, 'Sample_Method', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:17')" ></select>
                                 </div>
                             </div>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}" ng-mouseenter="vm.openHelpInfo('Quantity_Percent', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
-                            <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validate-number ng-model="vm.domain.selectedListRow.percentQty" ng-disabled="vm.isScreenReadOnly || vm.percentQtyDisable" ng-change="vm.dataChanged()" class="form-control" />    
+                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENTAGE}}">{{vm.vari[0].QUANTITY_OR_PERCENTAGE }}</label>
+                            <input max="9999999999" min="0" onkeypress="if(this.value.length == 10) return false;" type="text" validate-number ng-model="vm.domain.selectedListRow.percentQty"
+                            ng-disabled="vm.isScreenReadOnly || vm.percentQtyDisable" ng-change="vm.dataChanged()" class="form-control"
+                             ng-focus="vm.helpModalListener(vm.vari[0].QUANTITY_OR_PERCENTAGE, 'Quantity_Percent', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:18')"/>    
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AQL}}" ng-mouseenter="vm.openHelpInfo('AQL', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AQL }}</label>
-                            <select class="form-control" ng-model="vm.domain.selectedListRow.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.aqlDisable" ng-options="temp.aql as temp.aql for temp in vm.aqlArrayList | orderBy: 'order'" ></select>
+                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL }}</label>
+                            <select class="form-control" ng-model="vm.domain.selectedListRow.aql" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.aqlDisable"
+                            ng-options="temp.aql as temp.aql for temp in vm.aqlArrayList | orderBy: 'order'"
+                            ng-focus="vm.helpModalListener(vm.vari[0].AQL, 'AQL', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:19')" ></select>
                             <!-- <option ng-repeat="select in vm.aqlArrayList" >{{select}}</option> -->
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label ng-mouseenter="vm.openHelpInfo('Inspection_Level', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].INSPECTION_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
+                            <label>{{ vm.vari[0].INSPECTION_LEVEL }}</label>
+                            <span ng-show="vm.isRequired" class="required">*</span>
                             <div class="row no-gutters">
                                 <div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
-                                    <select id="inspectionLevel" ng-change="vm.inspectLevelChanged()" ng-model="vm.domain.selectedListRow.inspectionLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.levelElementArrayList"
-                                    ng-disabled="vm.isScreenReadOnly || vm.inspectionLevelDisable"></select>
+                                    <select id="inspectionLevel" ng-change="vm.inspectLevelChanged()" ng-model="vm.domain.selectedListRow.inspectionLevel" class="form-control"
+                                    ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp.value as temp.label for temp in vm.levelElementArrayList"
+                                    ng-disabled="vm.isScreenReadOnly || vm.inspectionLevelDisable"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_LEVEL, 'Inspection_Level', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:20')" ></select>
                                 </div>
                             </div>
                         </div>
                     </div>          
                 </div>
                 <div class="tipitem margin-betn-divs">
-                        <label class="section-font-size-header" ng-mouseenter="vm.openHelpInfo('Tool_Usage_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOOL_USAGE_CONTROL}}</label>
+                        <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].TOOL_USAGE_CONTROL, 'Tool_Usage_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:21')" >{{vm.vari[0].TOOL_USAGE_CONTROL}}</label>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
                                 <div>
                                     <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.toolNumbersRequired" ></div> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
-                                    <label ng-mouseenter="vm.openHelpInfo('Tool_Usage_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input ng-disabled="vm.isScreenReadOnly" type="checkbox" ng-model="vm.domain.selectedListRow.toolNumbersRequired" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.handleRequiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
+                                    <label>
+                                        <input ng-disabled="vm.isScreenReadOnly" type="checkbox" ng-model="vm.domain.selectedListRow.toolNumbersRequired" ng-true-value="'T'" ng-false-value="'F'"
+                                        ng-change="vm.handleRequiredToolChanged()" ng-focus="vm.helpModalListener(vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY, 'Tool_Usage_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:22')" >
+                                        {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                                 </div>
                                 <div class="col-sm-12" >
-                                    <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}" ng-mouseenter="vm.openHelpInfo('Unit_of_Measure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
-                                    <input max="9999999999" min="0" maxlength="10" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57 && this.value.length < 10" type="text" validate-number ng-model="vm.domain.selectedListRow.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>                     
+                                    <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
+                                    <input max="9999999999" min="0" maxlength="10"
+                                    onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57 && this.value.length < 10"
+                                    type="text" validate-number ng-model="vm.domain.selectedListRow.minimumNumberToolsRequired" ng-disabled="vm.isScreenReadOnly || vm.isToolNumberDisable"
+                                    class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED, 'Unit_of_Measure', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:23')" />                     
                                 </div>
                             </div>
                         </div>
@@ -208,30 +264,43 @@
             </div>
             <div class="col-md-6">
                 <div class="tipitem margin-betn-divs">
-                    <label class="section-font-size-header" ng-mouseenter="vm.openHelpInfo('Specification', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPECIFICATION}}</label>
+                    <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].SPECIFICATION, 'Specification', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:24')" >{{vm.vari[0].SPECIFICATION}}</label>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6">
-                            <label ng-attr-title="{{vm.vari[0].ATTRIBUTE }}" class="fixed-length" ng-mouseenter="vm.openHelpInfo('Attribute_Variable', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                                <input type="radio"  ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.measurementType" value="A"> {{ vm.vari[0].ATTRIBUTE }}
+                            <label ng-attr-title="{{vm.vari[0].ATTRIBUTE }}" class="fixed-length">
+                                <input type="radio"  ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly || vm.isToleranceTypeCustom"
+                                ng-model="vm.domain.selectedListRow.measurementType" value="A"
+                                ng-focus="vm.helpModalListener(vm.vari[0].ATTRIBUTE, 'Attribute_Variable', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:25')" >
+                                {{ vm.vari[0].ATTRIBUTE }}
                             </label>              
                         </div>
                         <div class="col-sm-6" >
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.measurementReq" ></div> {{vm.vari[0].MEASUREMENT_REQUIRED_FIELD}}</label> -->
-                                <label ng-mouseenter="vm.openHelpInfo('Measurements_Required', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-model="vm.domain.selectedListRow.measurementReq" ng-disabled="vm.isScreenReadOnly || vm.measurementReqDisable || vm.isToleranceTypeCustom" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.changeMeasurementReq()"> {{vm.vari[0].MEASUREMENT_REQUIRED_FIELD}}</label>
+                                <label>
+                                    <input type="checkbox" ng-model="vm.domain.selectedListRow.measurementReq" ng-disabled="vm.isScreenReadOnly || vm.measurementReqDisable || vm.isToleranceTypeCustom"
+                                    ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.changeMeasurementReq()"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].MEASUREMENT_REQUIRED_FIELD, 'Measurements_Required', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:26')">
+                                    {{vm.vari[0].MEASUREMENT_REQUIRED_FIELD}}</label>
                             </div>                 
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-6" >
-                            <label ng-attr-title="{{vm.vari[0].VARIABLE }}" class="fixed-length" ng-mouseenter="vm.openHelpInfo('Attribute_Variable', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                                <input type="radio"  ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.measurementType" value="V"> {{ vm.vari[0].VARIABLE }}
+                            <label ng-attr-title="{{vm.vari[0].VARIABLE }}" class="fixed-length">
+                                <input type="radio"  ng-change="vm.enableDisableMeasurmentReq()" ng-disabled="vm.isScreenReadOnly || vm.isToleranceTypeCustom"
+                                ng-model="vm.domain.selectedListRow.measurementType" value="V" ng-focus="vm.helpModalListener(vm.vari[0].VARIABLE, 'Attribute_Variable', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:27')" >
+                                {{ vm.vari[0].VARIABLE }}
                             </label>                
                         </div>
                         <div class="col-sm-6" >
                             <div>
                                 <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.allowAttributeSpecs" ></div> {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label> -->
-                                <label ng-mouseenter="vm.openHelpInfo('Show_Measurement_Limits', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" ng-model="vm.domain.selectedListRow.allowAttributeSpecs" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"> {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label>
+                                <label>
+                                    <input type="checkbox" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'"
+                                    ng-model="vm.domain.selectedListRow.allowAttributeSpecs" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].SHOW_MEASUREMENT_LIMITS, 'Show_Measurement_Limits', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:28')" >
+                                    {{vm.vari[0].SHOW_MEASUREMENT_LIMITS}}</label>
                             </div>                 
                         </div>
                     </div>
@@ -287,21 +356,27 @@
                             <div class="col-sm-12">
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-6">
-                                        <label class="section-font-size-header" ng-mouseenter="vm.openHelpInfo('GD_T', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].GD_AND_T }}</label>
+                                        <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].GD_AND_T, 'GD_T', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:29')" >{{ vm.vari[0].GD_AND_T }}</label>
                                     </div>
                                     <div class="col-sm-6">
-                                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}" ng-mouseenter="vm.openHelpInfo('Unit_of_Measure', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].UNIT_OF_MEASURE }}</label>
-                                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" ng-model="vm.domain.selectedListRow.units2" class="form-control"  name="none" autocomplete="off" maxlength="4"/> 
+                                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POS_TOLERANCE}}">{{vm.vari[0].UNIT_OF_MEASURE }}</label>
+                                        <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'"
+                                        ng-model="vm.domain.selectedListRow.units2" class="form-control"  name="none" autocomplete="off" maxlength="4"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].UNIT_OF_MEASURE, 'Unit_of_Measure', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:30')" /> 
                                     </div>
                                 </div>
                                 <div class="row margin-btn-rows">
                                     <div class="col-sm-6">
-                                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GD_AND_T}}" ng-mouseenter="vm.openHelpInfo('GD_T', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GD_AND_T }}</label>
-                                        <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.domain.selectedListRow.gdtPrimary" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" ng-options="temp for temp in vm.gdtPrimaryList"></select>
+                                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].GD_AND_T}}">{{vm.vari[0].GD_AND_T }}</label>
+                                        <select class="form-control" style="font-family: verisurfgdt;" ng-model="vm.domain.selectedListRow.gdtPrimary" ng-change="vm.dataChanged()"
+                                        ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" ng-options="temp for temp in vm.gdtPrimaryList"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].SPGD_AND_TRss, 'GD_T', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:31')" ></select>
                                     </div>
                                     <div class="col-sm-6">
-                                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION }}</label>
-                                        <input type="text" ng-model="vm.domain.selectedListRow.gdtDescription" ng-change="vm.dataChanged()" style="font-family: verisurfgdt;" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" class="form-control" name="none" autocomplete="off" maxlength="30"/> 
+                                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
+                                        <input type="text" ng-model="vm.domain.selectedListRow.gdtDescription" ng-change="vm.dataChanged()" style="font-family: verisurfgdt;"
+                                        ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" class="form-control" name="none" autocomplete="off" maxlength="30"
+                                        ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:32')" /> 
                                     </div>
                                 </div>
                             </div>
@@ -311,8 +386,9 @@
                         <label class="section-font-size-header">{{vm.vari[0].FLOW_RESULTS_TO_SPC}}</label>
                         <div class="row margin-btn-rows">
                             <div class="col-sm-6">
-                                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('SPC_Criteria_SN', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SPC_CRITERIA_SN }}</label>
-                                <input type="text" validate-number ng-model="vm.domain.selectedListRow.spcCritSn" class="form-control" ng-disabled="true"  ng-change="vm.dataChanged()" />            
+                                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].SPC_CRITERIA_SN }}</label>
+                                <input type="text" validate-number ng-model="vm.domain.selectedListRow.spcCritSn" class="form-control" ng-disabled="true"  ng-change="vm.dataChanged()"
+                                ng-focus="vm.helpModalListener(vm.vari[0].SPC_CRITERIA_SN, 'SPC_Criteria_SN', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:33')" />            
                                 <span 
                                     ng-click="vm.showInfoDrilldownFrom(vm.domain.selectedListRow.spcCritSn, vm.vari[0].SPC_CRITERIA, vm.enums.INFO_DRILLDOWN_TYPE.SPCCRITERIA)" 
                                     ng-show="vm.domain.selectedListRow.spcCritSn != null && vm.domain.selectedListRow.spcCritSn > 0" 
@@ -412,23 +488,29 @@
         <div class="row margin-btn-rows">
             <div class="col-md-12">
                 <div class="tipitem margin-betn-divs">
-                    <label class="section-font-size-header" ng-mouseenter="vm.openHelpInfo('Preload_Data_Capture_Grid', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PRELOAD_DATA_CAPTURE_GRID }}</label>
+                    <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].PRELOAD_DATA_CAPTURE_GRID, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:34')" >{{ vm.vari[0].PRELOAD_DATA_CAPTURE_GRID }}</label>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label ng-attr-title="{{vm.vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length" ng-mouseenter="vm.openHelpInfo('Preload_Data_Capture_Grid', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                                <input type="radio"  ng-change="vm.dataChanged()"  ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.preloadQtyType" value="1"> {{ vm.vari[0].ONE_ROW_PER_CRITERIA }}
+                            <label ng-attr-title="{{vm.vari[0].ONE_ROW_PER_CRITERIA }}" class="fixed-length">
+                                <input type="radio"  ng-change="vm.dataChanged()"  ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.preloadQtyType" value="1"
+                                ng-focus="vm.helpModalListener(vm.vari[0].ONE_ROW_PER_CRITERIA, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:35')">
+                                {{ vm.vari[0].ONE_ROW_PER_CRITERIA }}
                             </label>  
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12"> 
-                            <label ng-attr-title="{{vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}" class="fixed-length" ng-mouseenter="vm.openHelpInfo('Preload_Data_Capture_Grid', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                                <input type="radio"  ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.preloadQtyType" value="M"> {{ vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}
+                            <label ng-attr-title="{{vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}" class="fixed-length">
+                                <input type="radio"  ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.preloadQtyType" value="M"
+                                ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_SMAPLE_QUANTITY, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:36')">
+                                {{ vm.vari[0].MINIMUM_SMAPLE_QUANTITY }}
                             </label>                     
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label ng-attr-title="{{vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length" ng-mouseenter="vm.openHelpInfo('Preload_Data_Capture_Grid', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                                <input type="radio"  ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.preloadQtyType" value="S"> {{ vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
+                            <label ng-attr-title="{{vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}" class="fixed-length">
+                                <input type="radio"  ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.selectedListRow.preloadQtyType" value="S"
+                                ng-focus="vm.helpModalListener(vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE, 'Preload_Data_Capture_Grid', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:37')">
+                                {{ vm.vari[0].SPECIFIC_NUMBER_OF_ROWS_PER_PIECE }}
                             </label> 
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
@@ -443,51 +525,75 @@
                 <div class="tipitem margin-betn-divs">
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-3 col-xs-6">
-                            <label class="section-font-size-header" ng-mouseenter="vm.openHelpInfo('Tolerance_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TOLERANCE_CONTROL}}</label>
+                            <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].TOLERANCE_CONTROL, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:38')" >{{vm.vari[0].TOLERANCE_CONTROL}}</label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
-                            <label ng-attr-title="{{vm.vari[0].BI_LATETERAL }}" ng-mouseenter="vm.openHelpInfo('Tolerance_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType" value="B"> {{ vm.vari[0].BI_LATETERAL }}
+                            <label ng-attr-title="{{vm.vari[0].BI_LATETERAL }}">
+                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
+                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
+                                value="B" ng-focus="vm.helpModalListener(vm.vari[0].BI_LATETERAL, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:39')" >
+                                {{ vm.vari[0].BI_LATETERAL }}
                             </label>                      
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
-                            <label ng-attr-title="{{vm.vari[0].UNILATERAL }}" ng-mouseenter="vm.openHelpInfo('Tolerance_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType" value="U"> {{ vm.vari[0].UNILATERAL }}
+                            <label ng-attr-title="{{vm.vari[0].UNILATERAL }}">
+                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
+                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
+                                value="U"  ng-focus="vm.helpModalListener(vm.vari[0].UNILATERAL, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:40')" >
+                                {{ vm.vari[0].UNILATERAL }}
                             </label> 
     
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
-                            <label ng-attr-title="{{vm.vari[0].UNILATERAL_MAX_ONLY }}" ng-mouseenter="vm.openHelpInfo('Tolerance_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType" value="X"> {{ vm.vari[0].UNILATERAL_MAX_ONLY }}
+                            <label ng-attr-title="{{vm.vari[0].UNILATERAL_MAX_ONLY }}">
+                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
+                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
+                                value="X" ng-focus="vm.helpModalListener(vm.vari[0].UNILATERAL_MAX_ONLY, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:41')">
+                                {{ vm.vari[0].UNILATERAL_MAX_ONLY }}
                             </label>                   
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-3 col-xs-6">
-                            <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_ONLY }}" ng-mouseenter="vm.openHelpInfo('Tolerance_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType" value="N"> {{ vm.vari[0].UNILATERAL_MIN_ONLY }}
+                            <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_ONLY }}">
+                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
+                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
+                                value="N" ng-focus="vm.helpModalListener(vm.vari[0].UNILATERAL_MIN_ONLY, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:42')">
+                                {{ vm.vari[0].UNILATERAL_MIN_ONLY }}
                             </label> 
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
-                            <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_MAX }}" ng-mouseenter="vm.openHelpInfo('Tolerance_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType" value="M"> {{ vm.vari[0].UNILATERAL_MIN_MAX }}
+                            <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_MAX }}">
+                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
+                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
+                                value="M"  ng-focus="vm.helpModalListener(vm.vari[0].UNILATERAL_MIN_MAX, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:43')">
+                                {{ vm.vari[0].UNILATERAL_MIN_MAX }}
                             </label>                   
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
-                            <label ng-attr-title="{{vm.vari[0].TARGET_ONLY }}" ng-mouseenter="vm.openHelpInfo('Tolerance_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType" value="T"> {{ vm.vari[0].TARGET_ONLY }}
+                            <label ng-attr-title="{{vm.vari[0].TARGET_ONLY }}">
+                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
+                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
+                                value="T" ng-focus="vm.helpModalListener(vm.vari[0].TARGET_ONLY, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:44')">
+                                {{ vm.vari[0].TARGET_ONLY }}
                             </label> 
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">  
-                            <label ng-attr-title="{{vm.vari[0].DATA_COLLECTION }}" ng-mouseenter="vm.openHelpInfo('Tolerance_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType" value="D"> {{ vm.vari[0].DATA_COLLECTION }}
+                            <label ng-attr-title="{{vm.vari[0].DATA_COLLECTION }}">
+                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
+                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
+                                value="D" ng-focus="vm.helpModalListener(vm.vari[0].DATA_COLLECTION, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:45')">
+                                {{ vm.vari[0].DATA_COLLECTION }}
                             </label>                   
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-3 col-sm-3 col-xs-6">  
-                            <label ng-attr-title="{{vm.vari[0].CUSTOM }}" ng-mouseenter="vm.openHelpInfo('Tolerance_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType" value="C"> {{ vm.vari[0].CUSTOM }}
+                            <label ng-attr-title="{{vm.vari[0].CUSTOM }}">
+                                <input type="radio"  ng-change="vm.handleTolearenceTypeSelection()"
+                                ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable || vm.isToleranceTypeCustom" ng-model="vm.domain.selectedListRow.toleranceType"
+                                value="C" ng-focus="vm.helpModalListener(vm.vari[0].CUSTOM, 'Tolerance_Control_GB', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:46')" >
+                                {{ vm.vari[0].CUSTOM }}
                             </label>                   
                         </div>
                     </div>
@@ -499,41 +605,59 @@
                 <div class="tipitem margin-betn-divs">
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="section-font-size-header" ng-mouseenter="vm.openHelpInfo('Characteristic', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].CHARECTERISTIC }}</label>
+                            <label class="section-font-size-header" ng-focus="vm.helpModalListener(vm.vari[0].CHARECTERISTIC, 'Characteristic', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:47')" >{{ vm.vari[0].CHARECTERISTIC }}</label>
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}" ng-mouseenter="vm.openHelpInfo('Minimum_Decimal_Precision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
-                            <input type="text" validate-number ng-change="vm.dataChanged()" id="minDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" ng-model="vm.domain.selectedListRow.minimumDecimalPrecision" class="form-control" />                      
+                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION }}</label>
+                            <input type="text" validate-number ng-change="vm.dataChanged()" id="minDecimalPrecision"
+                            ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementReq != 'T'" ng-model="vm.domain.selectedListRow.minimumDecimalPrecision"
+                            class="form-control" ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM_DECIMAL_PRECISION, 'Minimum_Decimal_Precision', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:48')" />                      
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}" ng-mouseenter="vm.openHelpInfo('Minimum_Measurement', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MINIMUM }}</label>
-                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('specMin')" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.specMinDisable" ng-model="vm.domain.selectedListRow.specMin" class="form-control"  name="none" autocomplete="off"/>                      
+                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM }}</label>
+                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('specMin')"
+                            ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.specMinDisable" ng-model="vm.domain.selectedListRow.specMin"
+                            class="form-control"  name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].MINIMUM, 'Minimum_Measurement', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:49')"/>                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].NEGATIVE_TOLERANCE}}" ng-mouseenter="vm.openHelpInfo('Tolerance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NEGATIVE_TOLERANCE }}</label>
-                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('negativeTolerance')" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' || vm.negativeToleranceDisable" ng-model="vm.domain.selectedListRow.negativeTolerance" class="form-control"  name="none" autocomplete="off"/>                      
+                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].NEGATIVE_TOLERANCE}}">{{vm.vari[0].NEGATIVE_TOLERANCE }}</label>
+                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('negativeTolerance')"
+                            ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' || vm.negativeToleranceDisable"
+                            ng-model="vm.domain.selectedListRow.negativeTolerance" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].NEGATIVE_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:50')" />                      
                         </div>
                     </div>    
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TARGET}}" ng-mouseenter="vm.openHelpInfo('Target', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TARGET }}</label>
-                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('target')" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.targetDisable"  ng-model="vm.domain.selectedListRow.target" class="form-control"  name="none" autocomplete="off"/>                      
+                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].TARGET}}">{{vm.vari[0].TARGET }}</label>
+                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('target')"
+                            ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.targetDisable"
+                            ng-model="vm.domain.selectedListRow.target" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].TARGET, 'Target', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:51')" />                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BILETERAL_TOLERANCE}}" ng-mouseenter="vm.openHelpInfo('Tolerance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BILETERAL_TOLERANCE }}</label>
-                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('bilateralTolerance')" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.bilateralToleranceDisable" ng-model="vm.domain.selectedListRow.bilateralTolerance" class="form-control"  name="none" autocomplete="off"/>                      
+                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BILETERAL_TOLERANCE}}">{{vm.vari[0].BILETERAL_TOLERANCE }}</label>
+                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('bilateralTolerance')"
+                            ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.bilateralToleranceDisable"
+                            ng-model="vm.domain.selectedListRow.bilateralTolerance" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].BILETERAL_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:52')" />                      
                         </div>
                     </div>      
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}" ng-mouseenter="vm.openHelpInfo('Maximum_Measurement', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].MAXIMUM }}</label>
-                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('specMax')" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.specMaxDisable" ng-model="vm.domain.selectedListRow.specMax" class="form-control"  name="none" autocomplete="off"/>                      
+                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MAXIMUM}}">{{vm.vari[0].MAXIMUM }}</label>
+                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('specMax')"
+                            ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.specMaxDisable" ng-model="vm.domain.selectedListRow.specMax"
+                            class="form-control"  name="none" autocomplete="off"  ng-focus="vm.helpModalListener(vm.vari[0].MAXIMUM, 'Maximum_Measurement', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:53')" />                      
                         </div>
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POSITIVE_TOLERANCE}}" ng-mouseenter="vm.openHelpInfo('Tolerance', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].POSITIVE_TOLERANCE }}</label>
-                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('positiveTolerance')" ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.positiveToleranceDisable" ng-model="vm.domain.selectedListRow.positiveTolerance" class="form-control"  name="none" autocomplete="off"/>                      
+                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].POSITIVE_TOLERANCE}}">{{vm.vari[0].POSITIVE_TOLERANCE }}</label>
+                            <input type="text" oninput = "makeValidFloatingPointData(this,7,6)" ng-change="vm.validateNumberValue('positiveTolerance')"
+                            ng-blur="vm.calculateToleranceFieldValues()" ng-disabled="vm.isScreenReadOnly || vm.domain.selectedListRow.measurementType == 'A' ||vm.positiveToleranceDisable"
+                            ng-model="vm.domain.selectedListRow.positiveTolerance" class="form-control"  name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].POSITIVE_TOLERANCE, 'Tolerance', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:54')" />                      
                         </div>
                     </div>  
                 </div>
@@ -542,7 +666,7 @@
         <div class="margin-btn-rows">
             <div class="row">
                 <div class="col-sm-12">
-                    <label ng-mouseenter="vm.openHelpInfo('Instructions', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].INSTRUCTIONS }}</label>
+                    <label>{{ vm.vari[0].INSTRUCTIONS }}</label>
                     <span ng-show="vm.element.isRequired" class="required">*</span>
                     <span class="pull-right">
                         <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.changeExpand()">
@@ -550,27 +674,32 @@
                             <span ng-if="vm.expanded"><i class="fa fa-compress noMargin"></i></span>
                         </button>
                     </span>
-                    <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                    <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfig()"
+                    ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:55')" ></div>
                 </div>
             </div>
             <div class="row">
                 <div class="col-sm-12" style="height:24px;">
-                    <attachmentbar class="dropdown" settings="vm.instructionAttachSettings" save-parent="vm.instAttachmentSaveEvent(attachmentGrp)" ></attachmentbar>
+                    <attachmentbar class="dropdown" settings="vm.instructionAttachSettings" save-parent="vm.instAttachmentSaveEvent(attachmentGrp)"
+                    ng-focus="vm.helpModalListener(vm.vari[0].INSTRUCTIONS, 'Instructions', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:56')" ></attachmentbar>
                 </div>
             </div>
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}" ng-mouseenter="vm.openHelpInfo('Date_Revised_or_Date_Reviewed', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_REVISED }}</label>
-                <input type="date" ng-model="vm.critDate" ng-disabled="vm.isScreenReadOnly" class="form-control"  readonly/>                
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED }}</label>
+                <input type="date" ng-model="vm.critDate" ng-disabled="vm.isScreenReadOnly" class="form-control"  readonly
+                ng-focus="vm.helpModalListener(vm.vari[0].DATE_REVISED, 'Date_Revised_or_Date_Reviewed', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:57')" />                
             </div>
             <div class="col-sm-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}" ng-mouseenter="vm.openHelpInfo('Revised_By_or_Reviewed_By', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISED_BY }}</label>
-                <input type="text" ng-model="vm.domain.selectedListRow.whoModified" ng-disabled="vm.isScreenReadOnly" class="form-control"  readonly name="none" autocomplete="off"/>                
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY }}</label>
+                <input type="text" ng-model="vm.domain.selectedListRow.whoModified" ng-disabled="vm.isScreenReadOnly" class="form-control"  readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISED_BY, 'Revised_By_or_Reviewed_By', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:58')" />                
             </div>
             <div class="col-sm-3">
-                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}" ng-mouseenter="vm.openHelpInfo('Revision', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].REVISION }}</label>
-                <input type="text" ng-model="vm.domain.selectedListRow.critRev" ng-disabled="vm.isScreenReadOnly"  class="form-control"  readonly name="none" autocomplete="off"/>                
+                <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION }}</label>
+                <input type="text" ng-model="vm.domain.selectedListRow.critRev" ng-disabled="vm.isScreenReadOnly"  class="form-control"  readonly name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].REVISION, 'Revision', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:59')" />                
             </div>
             <div class="col-sm-3">
                 <button class="btn btn-primary" ng-hide="vm.userData.consolidatedSecurityGroup.allowAcAuditTrail === 'F'" ng-click="vm.openRiCommonCriteriaHistory()">{{ vm.vari[0].AUDIT_TRAIL }}</button>
@@ -647,13 +776,17 @@
             </div>
             <div class="modal-body">
                 <div class="col-md-6">
-                    <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER }}" ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">
-                        <input type="radio"  ng-change="vm.handleAssetType()" ng-model="vm.searchOnAssetType" ng-checked="vm.searchOnAssetType" value="assetNumber"> {{ vm.vari[0].ASSET_NUMBER }}
+                    <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER }}">
+                        <input type="radio"  ng-change="vm.handleAssetType()" ng-model="vm.searchOnAssetType" ng-checked="vm.searchOnAssetType" value="assetNumber"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:60')">
+                        {{ vm.vari[0].ASSET_NUMBER }}
                     </label>                      
                 </div>
                 <div class="col-md-6">
                     <label ng-attr-title="{{vm.vari[0].ASSET_FAMILY }}" >
-                        <input type="radio"  ng-change="vm.handleAssetType()" ng-model="vm.searchOnAssetType" ng-checked="vm.searchOnAssetType" value="assetFamily"> {{ vm.vari[0].ASSET_FAMILY }}
+                        <input type="radio"  ng-change="vm.handleAssetType()" ng-model="vm.searchOnAssetType" ng-checked="vm.searchOnAssetType" value="assetFamily"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ASSET_FAMILY, 'ASSET_FAMILY', '45e5636ef87524f4b293c1ddda9505cc80f6a662802baedd053038b2c1efcb8a:61')">
+                        {{ vm.vari[0].ASSET_FAMILY }}
                     </label>                      
                 </div>
             </div>

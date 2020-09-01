@@ -51,9 +51,11 @@
     </div>
     <div class="row margin-btn-rows">
         <div class="col-md-12">
-            <label ng-mouseenter="vm.openHelpInfo('Inspectors_Remarks', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
-            <div id="inspRemarkContainer" dx-html-editor="vm.getEditorConfig()"></div>
-            <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)"> </attachmentbar>
+            <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
+            <div id="inspRemarkContainer" dx-html-editor="vm.getEditorConfig()"
+            ng-focus="vm.helpModalListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:0')" ></div>
+            <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)"
+            ng-focus="vm.helpModalListener(vm.vari[0].INSPECTORS_REMARKS, 'Inspectors_Remarks', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:1')"></attachmentbar>
         </div>
     </div>
     <div class="row" style="margin-top:5px; margin-bottom:5px;">
@@ -129,16 +131,18 @@
             <div class="modal-body" >
                     <div class="row margin-btn-rows">   
                         <div class="col-md-2 col-sm-6 col-xs-6">
-                            <label ng-mouseenter="vm.openHelpInfo('Asset_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ASSET_NUMBER}}</label>
+                            <label>{{vm.vari[0].ASSET_NUMBER}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input type="text" class="form-control" ng-model="vm.domain.gtSelectRow.toolNum" readonly name="none" autocomplete="off">
+                            <input type="text" class="form-control" ng-model="vm.domain.gtSelectRow.toolNum" readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].ASSET_NUMBER, 'Asset_Number', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:2')" >
                         </div>
                         <div class="col-md-2 col-sm-6 col-xs-6">
-                            <label ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
+                            <label>{{vm.vari[0].DESCRIPTION}}</label>
                         </div>
                         <div class="col-md-4 col-sm-6 col-xs-6">
-                            <input type="text" class="form-control" ng-model="vm.domain.gtSelectRow.toolNumDesc" readonly name="none" autocomplete="off">
+                            <input type="text" class="form-control" ng-model="vm.domain.gtSelectRow.toolNumDesc" readonly name="none" autocomplete="off"
+                            ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '8daed493c93c802795a31975c902830ef5a54763e2252870c1a1bfb3289d3252:3')" >
                         </div>
                     </div>  
                 <div class="row margin-btn-rows">   

@@ -1,4 +1,4 @@
-// LINT_TAG 333A7ED2B8F3C020CD2CB30AD5802FCBF94BFD085A23CA08C521EE3EEDC5E057
+// LINT_TAG A98BC83684DCF252A2745C5EEC4134332A60CA038F4E3D1128CA306D86CD75FF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,6 +18,7 @@ class RouteCodeFindFormController {
         this.$state = $state;
         currentScope = this;
         this.isBUOracleERPIntegrated = this.getBUIntegratedInterfaceInfo("ORACLE");
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.initialize();
     }
 

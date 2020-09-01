@@ -1,4 +1,4 @@
-// LINT_TAG 70F89883CA2BAA05D14EAEC0363EDCA893C49E90E5E0F6DB8AF0DF9DDC9A6CF
+// LINT_TAG 6555912A3370DF7FC6766AE164FDCFEFFCAA3E633E00AA908A9FF8B049F7EC83
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -16,6 +16,8 @@ class SerialAssignFindFormController {
         this.serialAssignListGridContainer = 'serialAssignListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.initialize();
         currentScope = this;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 65685EEA6EEDB2BC038BADD03881A297C34C11D935BE078347DCF4FE3A8168D0
+// LINT_TAG 5B5A9C2258DD1E1C39BA5747B26415D1B2F6BC6D6015A011B15C1E9364A706B1
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -13,6 +13,7 @@ import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skill
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openPoNumberFindForm } from '../../../common/poNumberFindForm/poNumberFindForm.controller';
 
 class GTMasterIdentificationController extends GTMasterController {
     constructor(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService, notificationService) {
@@ -747,6 +748,7 @@ class GTMasterIdentificationController extends GTMasterController {
         this.setElementState("manufacturer", "F", gtType.manufacturerValidate, "F");
         this.setElementState("toolClass", "F", gtType.toolClassValidate, "F");
         this.setElementState("poNumber", "F", gtType.poValidate, "F");
+        this.setElementState("lineNumber", "F", gtType.poValidate, "F");
         this.setElementState("partNumber", "F", gtType.pnValidate, "F");
     }
 
@@ -1071,6 +1073,23 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isDrilldown":             true,
                 "drilldownClickEventName": "partNumberDrillDownOpen",
                 "maxlength":               "50"
+            },
+            {
+                "id":                      "partRevision",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "PART_REVISION",
+                "isVisible":               true,
+                "drawRedBorder":           false,
+                "isReadOnly":              false,
+                "dataSourceName":          "domain.gtMaster",
+                "bindValue":               "partRevision",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
+                "maxlength":               "20"
             },
             {
                 "id":                      "modelNum",
@@ -1614,14 +1633,15 @@ class GTMasterIdentificationController extends GTMasterController {
         this.poDetailView = [
             {
                 "id":                      "poNumber",
-                "elementType":             "input",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "PO_NUMBER",
-                "isVisible":               this.gtType.maintScreen == 5,
+                "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSourceName":          "domain.gtMaster",
                 "bindValue":               "poNumber",
                 "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openPoNumberFindForm",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
@@ -1631,9 +1651,9 @@ class GTMasterIdentificationController extends GTMasterController {
             },
             {
                 "id":                      "lineNumber",
-                "elementType":             "input",
+                "elementType":             "number",
                 "displayLabelID":          "PO_LINE",
-                "isVisible":               this.gtType.maintScreen == 5,
+                "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSourceName":          "domain.gtMaster",
@@ -1650,7 +1670,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "id":                      "purchaseDate",
                 "elementType":             "date",
                 "displayLabelID":          "DATE_OF_PO",
-                "isVisible":               this.gtType.maintScreen == 5,
+                "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSourceName":          "domain.gtMaster",
@@ -2194,6 +2214,20 @@ class GTMasterIdentificationController extends GTMasterController {
         angular.element('#manufacturerQuery').modal('hide');
         this.domain.gtMaster.manufacturer = selectedRow[0].manufacturer;
         this.dataModified();
+    }
+
+    openPoNumberFindForm() {
+        angular.element('#poNumberQuery').modal('show');
+        openPoNumberFindForm(this);
+    }
+
+    poNumberFindFormGridClickOK(selectedRows) {
+        angular.element('#poNumberQuery').modal('hide');
+        if (selectedRows && selectedRows.length) {
+            this.domain.gtMaster.poNumber = selectedRows[0].poNumber;
+            this.domain.gtMaster.lineNumber = selectedRows[0].poLine;
+            this.dataModified();
+        }
     }
 
     openContractFindForm() {

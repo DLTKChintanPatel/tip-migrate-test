@@ -1,4 +1,4 @@
-// LINT_TAG EDCDE66D85D6AE74FD67A9249DF40277EE81EE0042B857356A20C4EE9828B7E3
+// LINT_TAG 1025B9FE7CF6B825E4C2F586FCEA62E6FCC5E9D84F4AB909F12536A19C9BC9F3
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -323,7 +323,8 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
             {
                 "alignment": 'center',
                 "dataField": 'stdToolNum',
-                "caption":   lang.STANDARD_TOOL_NUMBER
+                "caption":   lang.STANDARD_TOOL_NUMBER,
+                "cssClass":  "uppercase"
             },
             {
                 "alignment":    'center',
@@ -627,7 +628,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 for (var j = 0; j < this.standardToolNumListGridData.length; j++) {
                     exists = false;
 
-                    if (!this.multiSelectProgramFindForm && data[i].isToolNumberUpdated && this.gridDataCopyBeforeInserting[j].stdToolNum && (this.gridDataCopyBeforeInserting[j].stdToolNum == data[i].stdToolNum)) {
+                    if (!this.multiSelectProgramFindForm && data[i].isToolNumberUpdated && this.gridDataCopyBeforeInserting[j] && this.gridDataCopyBeforeInserting[j].stdToolNum && (this.gridDataCopyBeforeInserting[j].stdToolNum == data[i].stdToolNum)) {
                         exists = true;
                         break;
                     } else if (this.multiSelectProgramFindForm && this.standardToolNumListGridData[j].stdToolNum == data[i].stdToolNum) {
@@ -673,7 +674,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         if (params.gtStdUsedRequestList.length > 0) {
             this.dataService.saveAndUpdareGtStdUsed(params).then(result => {
                 if (result.data.message) {
-                    this.warningMessage = result.data.message;
+                    this.warningMessage = this.vari[0][result.data.message] ? this.vari[0][result.data.message] : result.data.message;
                     angular.element('#gtMasterStandardToolWarningModal').modal('show');
                 } else {
                     this.relationDataEdited = false;
@@ -685,6 +686,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                     this.standardToolNumListGridData = this.domain.GtMasterStnRelationData ? this.domain.GtMasterStnRelationData : [];
                     this.stnCurrentSelectedRecord = this.standardToolNumListGridData[0] ? this.standardToolNumListGridData[0] : {};
                     getGridInstance(this.gridStandardListContainer).refresh();
+                    this.gridDataCopyBeforeInserting = angular.copy(this.standardToolNumListGridData);
                 }
             });
         }
@@ -769,9 +771,15 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
             this.multiSelectProgramFindForm = false;
             let key = datagrid.getKeyByRowIndex(index);
             if (key) {
+                let gtData = {
+                    "gtype":     this.userData.gtData.gtype,
+                    "stockRoom": this.userData.gtData.stockRoom,
+                    "readOnly":  true
+                };
+
                 datagrid.byKey(key).then(data => {
                     angular.element('#assetNumberQuery').modal('show');
-                    openAssetNumberFindForm(this, false);
+                    openAssetNumberFindForm(this, false, gtData, null);
                 });
             }
         }
@@ -780,7 +788,12 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
     openAssetNumberFindForm() {
         angular.element('#assetNumberQuery').modal('show');
         this.multiSelectProgramFindForm = true;
-        openAssetNumberFindForm(this, true);
+        let gtData = {
+            "gtype":     this.userData.gtData.gtype,
+            "stockRoom": this.userData.gtData.stockRoom,
+            "readOnly":  true
+        };
+        openAssetNumberFindForm(this, true, gtData, null);
     }
 
     assetNumberFindFormGridClickOK(data) {
@@ -877,6 +890,13 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
             }
         }
         return doLogout;
+    }
+
+    updateStdAssetToolNum() {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.toolNum) {
+            this.domain.recordIsEdited();
+            super.lockGtMaster(this.domain.currentSelectedRecord.toolNum);
+        }
     }
 }
 

@@ -26,8 +26,9 @@
     </div>
     <div class="row">
         <div class="col-md-12">
-            <label ng-mouseenter="vm.openHelpInfo('Parent_Document_CB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PARENT_DOCUMENT}}</label>
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.relationIsScreenReadOnly" ng-change="vm.dataUpdated()" ng-model="vm.domain.dmData.dmRecord.parentDocument"/>
+            <label>{{vm.vari[0].PARENT_DOCUMENT}}</label>
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.relationIsScreenReadOnly" ng-change="vm.dataUpdated()"
+            ng-model="vm.domain.dmData.dmRecord.parentDocument" ng-focus="vm.helpModalListener(vm.vari[0].PARENT_DOCUMENT, 'Parent_Document_CB', 'fb21d487cffe3569c71941c6bfd900c45fcbb1092ed54666c66f50f59c00e57d:0')" />
         </div>
     </div>
     <div class="row">

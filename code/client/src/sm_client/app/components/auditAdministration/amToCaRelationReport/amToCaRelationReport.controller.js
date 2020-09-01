@@ -1,4 +1,4 @@
-// LINT_TAG 3709B3A1E61D9DD14732722EF446E0A238ECA736296EEE33956A616388982246
+// LINT_TAG 9A2D05B95EC58CBAFB3D2150E6750608EA95F684319E2838677ACCAFD5A16A0B
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -27,6 +27,7 @@ class amToCaRelationReportController extends auditAdministrationController {
         this.record.dateCreatedFrom = fromDate;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.activate();
 
         this.siteCodeList = [];
@@ -64,6 +65,9 @@ class amToCaRelationReportController extends auditAdministrationController {
     }
 
     triggerReport() {
+        if (this.record.partNumber) {
+            this.dataService.addMRUEntry('partNumberMRU', this.record.partNumber);
+        }
         this.downloadReport();
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG B08D637121CA97000E540E56B4ECC2D7228FFF6DC60A4BB277A3C6BBAE344B6B
+// LINT_TAG A710EC41B9B764196A5A9085A945CE36963781CC35789F794D688CD64207FAE7
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -12,7 +12,7 @@ class gageAndToolModuleController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         currentScope = this;
-        
+
         if (this.userData.menuAccessMap.ACfrmAcAccessSetup318.accessType == "E") {
             this.viewOnlyUser = false;
         } else {
@@ -21,8 +21,6 @@ class gageAndToolModuleController {
     }
 
     processDataFromResponse(data) {
-
-
         data.gtPwadmin.allowCalibrationInspection = data.gtPwadmin.allowCalibrationInspection == 'T' ? true : false;
         data.gtPwadmin.allowEditCalPf = data.gtPwadmin.allowEditCalPf == 'T' ? true : false;
         data.gtPwadmin.allowEditClosedPm = data.gtPwadmin.allowEditClosedPm == 'T' ? true : false;
@@ -49,29 +47,28 @@ class gageAndToolModuleController {
     }
 
     processRequestForSave(gageAndTool) {
-
-        gageAndTool.allowCalibrationInspection = gageAndTool.allowCalibrationInspection == true ? 'T' : 'F'
-        gageAndTool.allowEditCalPf = gageAndTool.allowEditCalPf == true ? 'T' : 'F'
-        gageAndTool.allowEditClosedPm = gageAndTool.allowEditClosedPm == true ? 'T' : 'F'
-        gageAndTool.allowEditDueDate = gageAndTool.allowEditDueDate == true ? 'T' : 'F'
-        gageAndTool.allowEditInvLastAccounted = gageAndTool.allowEditInvLastAccounted == true ? 'T' : 'F'
-        gageAndTool.allowEditRecalcDueDate = gageAndTool.allowEditRecalcDueDate == true ? 'T' : 'F'
-        gageAndTool.allowEditViewTransaction = gageAndTool.allowEditViewTransaction == true ? 'T' : 'F'
-        gageAndTool.allowMaintainRecalcStatus = gageAndTool.allowMaintainRecalcStatus == true ? 'T' : 'F'
-        gageAndTool.allowPreventMaint = gageAndTool.allowPreventMaint == true ? 'T' : 'F'
-        gageAndTool.allowPrintCert = gageAndTool.allowPrintCert == true ? 'T' : 'F'
-        gageAndTool.alwRvrsRvsCal = gageAndTool.alwRvrsRvsCal == true ? 'T' : 'F'
-        gageAndTool.alwRvrsRvsPm = gageAndTool.alwRvrsRvsPm == true ? 'T' : 'F'
-        gageAndTool.allowSubToolDeletion = gageAndTool.allowSubToolDeletion == true ? 'T' : 'F'
-        gageAndTool.allowToolTypeTransfer = gageAndTool.allowToolTypeTransfer == true ? 'T' : 'F'
-        gageAndTool.editClosedCal = gageAndTool.editClosedCal == true ? 'T' : 'F'
-        gageAndTool.editContractFields = gageAndTool.editContractFields == true ? 'T' : 'F'
-        gageAndTool.editInventoryFields = gageAndTool.editInventoryFields == true ? 'T' : 'F'
-        gageAndTool.insertCriteria = gageAndTool.insertCriteria == true ? 'T' : 'F'
-        gageAndTool.limitRepairToCurrGtype = gageAndTool.limitRepairToCurrGtype == true ? 'T' : 'F'
-        gageAndTool.modSpecificHlp = gageAndTool.modSpecificHlp == true ? 'T' : 'F'
-        gageAndTool.modSpecificMotd = gageAndTool.modSpecificMotd == true ? 'T' : 'F'
-        gageAndTool.stkRoomChecking = gageAndTool.stkRoomChecking == true ? 'T' : 'F'
+        gageAndTool.allowCalibrationInspection = gageAndTool.allowCalibrationInspection == true ? 'T' : 'F';
+        gageAndTool.allowEditCalPf = gageAndTool.allowEditCalPf == true ? 'T' : 'F';
+        gageAndTool.allowEditClosedPm = gageAndTool.allowEditClosedPm == true ? 'T' : 'F';
+        gageAndTool.allowEditDueDate = gageAndTool.allowEditDueDate == true ? 'T' : 'F';
+        gageAndTool.allowEditInvLastAccounted = gageAndTool.allowEditInvLastAccounted == true ? 'T' : 'F';
+        gageAndTool.allowEditRecalcDueDate = gageAndTool.allowEditRecalcDueDate == true ? 'T' : 'F';
+        gageAndTool.allowEditViewTransaction = gageAndTool.allowEditViewTransaction == true ? 'T' : 'F';
+        gageAndTool.allowMaintainRecalcStatus = gageAndTool.allowMaintainRecalcStatus == true ? 'T' : 'F';
+        gageAndTool.allowPreventMaint = gageAndTool.allowPreventMaint == true ? 'T' : 'F';
+        gageAndTool.allowPrintCert = gageAndTool.allowPrintCert == true ? 'T' : 'F';
+        gageAndTool.alwRvrsRvsCal = gageAndTool.alwRvrsRvsCal == true ? 'T' : 'F';
+        gageAndTool.alwRvrsRvsPm = gageAndTool.alwRvrsRvsPm == true ? 'T' : 'F';
+        gageAndTool.allowSubToolDeletion = gageAndTool.allowSubToolDeletion == true ? 'T' : 'F';
+        gageAndTool.allowToolTypeTransfer = gageAndTool.allowToolTypeTransfer == true ? 'T' : 'F';
+        gageAndTool.editClosedCal = gageAndTool.editClosedCal == true ? 'T' : 'F';
+        gageAndTool.editContractFields = gageAndTool.editContractFields == true ? 'T' : 'F';
+        gageAndTool.editInventoryFields = gageAndTool.editInventoryFields == true ? 'T' : 'F';
+        gageAndTool.insertCriteria = gageAndTool.insertCriteria == true ? 'T' : 'F';
+        gageAndTool.limitRepairToCurrGtype = gageAndTool.limitRepairToCurrGtype == true ? 'T' : 'F';
+        gageAndTool.modSpecificHlp = gageAndTool.modSpecificHlp == true ? 'T' : 'F';
+        gageAndTool.modSpecificMotd = gageAndTool.modSpecificMotd == true ? 'T' : 'F';
+        gageAndTool.stkRoomChecking = gageAndTool.stkRoomChecking == true ? 'T' : 'F';
 
         if (!gageAndTool.businessUnit) gageAndTool.businessUnit = this.userData.businessUnit;
         return gageAndTool;
@@ -80,11 +77,10 @@ class gageAndToolModuleController {
     initializeData() {
         this.gageAndTool = {};
         let params = {
-            businessUnit: this.userData.businessUnit,
-            moduleType: parentScope.domain.currentSelectedModule,
-            acGtsn: parentScope.domain.gtTool.menuGtAccessRecord.acGtsn
-        }
-
+            "businessUnit": this.userData.businessUnit,
+            "moduleType":   parentScope.domain.currentSelectedModule,
+            "acGtsn":       parentScope.domain.gtTool.menuGtAccessRecord.acGtsn
+        };
 
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
@@ -101,10 +97,9 @@ class gageAndToolModuleController {
     performUpdate() {
         let requestgageAndTool = this.processRequestForSave(lodash.cloneDeep(this.gageAndTool));
         let params = {
-            gtPwadmin: requestgageAndTool,
-            acGtsn: parentScope.domain.gtTool.menuGtAccessRecord.acGtsn
-        }
-
+            "gtPwadmin": requestgageAndTool,
+            "acGtsn":    parentScope.domain.gtTool.menuGtAccessRecord.acGtsn
+        };
 
         this.dataService.saveOrUpdateGageAndToolModule(params).then(result => {
             let data = result.data;
@@ -112,6 +107,16 @@ class gageAndToolModuleController {
                 angular.element('#gageAndToolModule').modal('hide');
             }
         });
+    }
+
+    checkAndOrChangeAllowEditRecalcDueDate() {
+        let isAllowMaintainRecalcStatusChangingToFalse = this.gageAndTool.allowMaintainRecalcStatus;
+        // When ng-Click on checkbox is called, the previous value still persists.
+        // So, when ALLOW_USER_TO_MAINTAIN_GT_MASTER_WITH_RECALCULATE_CALIBRATION_DUE_TOOL_STATUS
+        // checkbox is clicked to uncheck the box, it's value is still true.
+        if (isAllowMaintainRecalcStatusChangingToFalse) {
+            this.gageAndTool.allowEditRecalcDueDate = false;
+        }
     }
 }
 

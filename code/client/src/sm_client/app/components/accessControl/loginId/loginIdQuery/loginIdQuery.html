@@ -2,103 +2,131 @@
     <div class="row">
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
-                <input type="text" maxlength="8" class="form-control"  ng-model="vm.domain.loginIdQuery.loginid" tolowercase="true" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
+                <input type="text" maxlength="8" class="form-control"  ng-model="vm.domain.loginIdQuery.loginid" tolowercase="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:0')" >
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PERSONNEL_ID}}" ng-mouseenter="vm.openHelpInfo('Personnel_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERSONNEL_ID}}</label>
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.loginIdQuery.personnelId" capitalize="true" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PERSONNEL_ID}}">{{vm.vari[0].PERSONNEL_ID}}</label>
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.loginIdQuery.personnelId" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_ID, 'Personnel_ID', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:1')">
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ALIAS}}" ng-mouseenter="vm.openHelpInfo('Login_Alias', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ALIAS}}</label>
-                <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.loginIdQuery.loginidAlias" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ALIAS}}">{{vm.vari[0].LOGIN_ALIAS}}</label>
+                <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.loginIdQuery.loginidAlias" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ALIAS, 'Login_Alias', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:2')">
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIRST_NAME}}" ng-mouseenter="vm.openHelpInfo('First_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FIRST_NAME}}</label>
-                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.loginIdQuery.firstname" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
+                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.loginIdQuery.firstname" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].FIRST_NAME, 'First_Name', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:3')" >
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}" ng-mouseenter="vm.openHelpInfo('Last_Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LAST_NAME}}</label>
-                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.loginIdQuery.lastname" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
+                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.loginIdQuery.lastname" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].LAST_NAME, 'Last_Name', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:4')" >
             </div>
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Department_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.loginIdQuery.departmentNumber" maxlength="20" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.loginIdQuery.departmentNumber" maxlength="20" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Department_Number', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:5')" >
+                <span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPERVISOR_LOGIN_ID}}" ng-mouseenter="vm.openHelpInfo('Supervisor', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPERVISOR_LOGIN_ID}}</label>
-                <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.loginIdQuery.supervisorId" tolowercase="true" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPERVISOR_LOGIN_ID}}">{{vm.vari[0].SUPERVISOR_LOGIN_ID}}</label>
+                <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.loginIdQuery.supervisorId" tolowercase="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR_LOGIN_ID, 'Supervisor', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:6')" >
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].INSPECTION_STAMP}}" ng-mouseenter="vm.openHelpInfo('Inspection_Stamp', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].INSPECTION_STAMP}}</label>
-                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.loginIdQuery.inspStampId" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].INSPECTION_STAMP}}">{{vm.vari[0].INSPECTION_STAMP}}</label>
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.loginIdQuery.inspStampId" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].INSPECTION_STAMP, 'Inspection_Stamp', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:7')" >
             </div>
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SECURITY_GROUP}}" ng-mouseenter="vm.openHelpInfo('Security_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SECURITY_GROUP}}</label>
-                <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.loginIdQuery.securityGroupId" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openSecurityGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SECURITY_GROUP}}">{{vm.vari[0].SECURITY_GROUP}}</label>
+                <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.loginIdQuery.securityGroupId" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].SECURITY_GROUP, 'Security_Group', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:8')">
+                <span ng-click="vm.openSecurityGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COUNTRY_CODE}}" ng-mouseenter="vm.openHelpInfo('Country', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].COUNTRY_CODE}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.countryCodeId" maxlength="3" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCountryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COUNTRY_CODE}}">{{vm.vari[0].COUNTRY_CODE}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.countryCodeId" maxlength="3" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_CODE, 'Country', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:9')" >
+                <span ng-click="vm.openCountryCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="col-md-5 col-sm-5">
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL}}" ng-mouseenter="vm.openHelpInfo('Email_Local_AC_TM', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].EMAIL}}</label>
-                <input type="text" maxlength="100" class="form-control" ng-model="vm.domain.loginIdQuery.email" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL}}">{{vm.vari[0].EMAIL}}</label>
+                <input type="text" maxlength="100" class="form-control" ng-model="vm.domain.loginIdQuery.email" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].EMAIL, 'Email_Local_AC_TM', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:10')" >
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ACCESS_TO_BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Access_to_BU', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACCESS_TO_BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.accesToBusinessUnit" maxlength="3" capitalize="true" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ACCESS_TO_BUSINESS_UNIT}}">{{vm.vari[0].ACCESS_TO_BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.accesToBusinessUnit" maxlength="3" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].ACCESS_TO_BUSINESS_UNIT, 'Access_to_BU', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:11')">
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Default_Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.dfltBusinessUnit" maxlength="3" capitalize="true" name="none" autocomplete="off">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}">{{vm.vari[0].DEFAULT_BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.dfltBusinessUnit" maxlength="3" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].DEFAULT_BUSINESS_UNIT, 'Default_Business_Unit', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:12')">
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_LAST_LOGGED_IN}}" ng-mouseenter="vm.openHelpInfo('Date_Last_Logged_In', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_LAST_LOGGED_IN}}</label>
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_LAST_LOGGED_IN}}">{{vm.vari[0].DATE_LAST_LOGGED_IN}}</label>
                 <div class="row">
                     <div class="col-sm-1">
-                        <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Date_Last_Logged_In', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_FROM}}</label>
+                        <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="date" class="form-control" ng-model="vm.domain.loginIdQuery.lastLoggedInDateFrom" ng-change="vm.dateChanged('lastLoggedInDateFrom')">
+                        <input type="date" class="form-control" ng-model="vm.domain.loginIdQuery.lastLoggedInDateFrom" ng-change="vm.dateChanged('lastLoggedInDateFrom')"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_FROM, 'Date_Last_Logged_In', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:13')">
                     </div>
                     <div class="col-sm-1">
-                        <label class="wrap-lablel" ng-mouseenter="vm.openHelpInfo('Date_Last_Logged_In', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DATE_TO}}</label>
+                        <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
                     </div>
                     <div class="col-sm-5" style="padding-left: 0 !important;">
-                        <input type="date" class="form-control" ng-model="vm.domain.loginIdQuery.lastLoggedInDateTo" ng-blur="vm.dateChanged('lastLoggedInDateTo')">
+                        <input type="date" class="form-control" ng-model="vm.domain.loginIdQuery.lastLoggedInDateTo" ng-blur="vm.dateChanged('lastLoggedInDateTo')"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DATE_TO, 'Date_Last_Logged_In', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:14')">
                     </div>
                 </div>
             </div>
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FAILED_LOGIN_COUNT}}" ng-mouseenter="vm.openHelpInfo('User_Access_Control_GB', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FAILED_LOGIN_COUNT}}</label>
-                <input type="text" validate-number class="form-control" ng-model="vm.domain.loginIdQuery.failedLogins">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FAILED_LOGIN_COUNT}}">{{vm.vari[0].FAILED_LOGIN_COUNT}}</label>
+                <input type="text" validate-number class="form-control" ng-model="vm.domain.loginIdQuery.failedLogins"
+                ng-focus="vm.helpModalListener(vm.vari[0].FAILED_LOGIN_COUNT, 'User_Access_Control_GB', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:15')" >
             </div>
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE}}">{{vm.vari[0].RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE}}</label>
                 <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}" ng-mouseenter="vm.openHelpInfo('Supplier', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPPLIER}}</label>
-                    <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.loginIdQuery.supplier" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
+                    <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.loginIdQuery.supplier" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER, 'Supplier', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:16')" >
+                    <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="equal-margin">
-                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SITE}}" ng-mouseenter="vm.openHelpInfo('Site_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SITE}}</label>
-                    <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.loginIdQuery.siteCode" capitalize="true" name="none" autocomplete="off">
+                    <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SITE}}">{{vm.vari[0].SITE}}</label>
+                    <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.loginIdQuery.siteCode" capitalize="true" name="none" autocomplete="off"
+                    ng-focus="vm.helpModalListener(vm.vari[0].SITE, 'Site_Code', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:17')">
                 </div>
             </div>
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}" ng-mouseenter="vm.openHelpInfo('Restrict_Access_to_Supplier_Customer', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}</label>
-                <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.loginIdQuery.restrictAccessToCustomer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}">{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}</label>
+                <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.loginIdQuery.restrictAccessToCustomer" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER, 'Restrict_Access_to_Supplier_Customer', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:18')" >
+                <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin has-feedback">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PROJECT}}" ng-mouseenter="vm.openHelpInfo('Project_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT}}</label>
-                <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.loginIdQuery.project" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
+                <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.loginIdQuery.project" capitalize="true" name="none" autocomplete="off"
+                ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:19')" >
+                <span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="col-md-3 col-sm-3">
             <div class="pull-right">
-                <div dx-check-box='{value: true}' ng-model="vm.domain.loginIdQuery.activeRecords"></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ACTIVE}}</label>
+                <div dx-check-box='{value: true}' ng-model="vm.domain.loginIdQuery.activeRecords"
+                ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', 'eb7ddde3130211cf6e00c5053bbe69d35b24482468369968dcd728290ec98bda:20')" ></div>
+                <label>{{vm.vari[0].ACTIVE}}</label>
                 <button class="btn btn-md  btn-primary" ng-click="vm.clear()">{{ vm.vari[0].CLEAR }}</button>
                 <button class="btn btn-md  btn-primary" ng-click="vm.performQuery()">{{ vm.vari[0].OK }}</button>
             </div>

@@ -1,10 +1,11 @@
-// LINT_TAG AE7FB74FA2424AA5533CFDA57EF6C52B77B04098356C059EBA1DE04677C189A9
+// LINT_TAG DDCF58BCF656CFF02B9B842F544127D011BD3926F2BE970400592DA6DB2805C6
 'use strict';
 import $log from 'hlog';
 import chReportsController from '../chReports.controller';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openDepartmentFindForm } from "../../../../common/departmentFindForm/departmentFindForm.controller";
 import { openCustomerFindForm } from "../../../../common/customerFindForm/customerFindForm.controller";
+import { openPartNumberFindForm } from "../../../../common/partNumberFindForm/partNumberFindForm.controller";
 
 class chParetoController extends chReportsController {
     constructor(chParetoService, dataService, $state, chreportsdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {

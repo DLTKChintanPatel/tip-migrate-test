@@ -72,10 +72,11 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3">
-                        <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Routing_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].ROUTING_NUMBER }}</label>
+                        <label class="pull-right">{{ vm.vari[0].ROUTING_NUMBER }}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 ">
-                        <input type="text" class="form-control" ng-model="vm.routeNumber"  name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.routeNumber"  name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ROUTING_NUMBER, 'Routing_Number', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:0')" >
                     </div>
                 </div>
             </div>
@@ -96,62 +97,86 @@
             <div class="modal-body">
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3">
-                        <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Part_Family', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_FAMILY }}</label>
+                        <label class="pull-right">{{ vm.vari[0].PART_FAMILY }}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.partFamily" ng-disabled="vm.clearPartFamily == 'T'" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.clearPartFamily == 'T'" ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.partFamily" ng-disabled="vm.clearPartFamily == 'T'" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PART_FAMILY, 'Part_Family', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:1')" >
+                        <span ng-disabled="vm.clearPartFamily == 'T'" ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-3 col-md-8 col-sm-offset-2 col-sm-8">
-                        <label ng-mouseenter="vm.openHelpInfo('Clear_Existing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-model="vm.clearPartFamily"  ng-change="vm.partFamily = ''" ng-true-value="'T'" ng-false-value="'F'"> {{ vm.vari[0].CLEAR_EXISTING_PART_FAMILY }} </label>
+                        <label>
+                            <input type="checkbox" ng-model="vm.clearPartFamily" ng-change="vm.partFamily = ''" ng-true-value="'T'" ng-false-value="'F'"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING_PART_FAMILY, 'Clear_Existing', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:2')">
+                            {{vm.vari[0].CLEAR_EXISTING_PART_FAMILY}}
+                        </label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3">
-                        <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Route_Code', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].ROUTE_CODE }}</label>
+                        <label class="pull-right">{{vm.vari[0].ROUTE_CODE}}</label>
                     </div>
                     <div class="col-md-4 col-sm-4 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.routeCode" ng-disabled="vm.clearRouteCode == 'T'" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.clearRouteCode == 'T'" ng-click="vm.openRouteFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.routeCode" ng-disabled="vm.clearRouteCode == 'T'" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].ROUTE_CODE, 'Route_Code', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:3')" >
+                        <span ng-disabled="vm.clearRouteCode == 'T'" ng-click="vm.openRouteFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-3 col-md-8 col-sm-offset-2 col-sm-8">
-                        <label ng-mouseenter="vm.openHelpInfo('Clear_Existing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-model="vm.clearRouteCode" ng-change="vm.routeCode = ''" ng-true-value="'T'" ng-false-value="'F'"> {{ vm.vari[0].CLEAR_EXISTING_ROUTE_CODE}} </label>
+                        <label>
+                            <input type="checkbox" ng-model="vm.clearRouteCode" ng-change="vm.routeCode = ''" ng-true-value="'T'" ng-false-value="'F'"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING_ROUTE_CODE, 'Clear_Existing', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:4')">
+                            {{vm.vari[0].CLEAR_EXISTING_ROUTE_CODE}}
+                        </label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3">
-                        <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Part_Group', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].PART_GROUP }}</label>
+                        <label class="pull-right">{{vm.vari[0].PART_GROUP}}</label>
                     </div>
                     <div class="col-md-4 col-sm-4 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.partGroup" ng-disabled="vm.clearPartGroup == 'T'" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.clearRouteCode == 'T'" ng-click="vm.openPartGroupForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.partGroup" ng-disabled="vm.clearPartGroup == 'T'" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].PART_GROUP, 'Part_Group', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:5')">
+                        <span ng-disabled="vm.clearRouteCode == 'T'" ng-click="vm.openPartGroupForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-3 col-md-8 col-sm-offset-2 col-sm-8">
-                        <label ng-mouseenter="vm.openHelpInfo('Clear_Existing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-model="vm.clearPartGroup" ng-change="vm.partGroup = ''" ng-true-value="'T'" ng-false-value="'F'"> {{ vm.vari[0].CLEAR_EXISTING_PART_GROUP}} </label>
+                        <label>
+                            <input type="checkbox" ng-model="vm.clearPartGroup" ng-change="vm.partGroup = ''" ng-true-value="'T'" ng-false-value="'F'"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING_PART_GROUP, 'Clear_Existing', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:6')">
+                            {{vm.vari[0].CLEAR_EXISTING_PART_GROUP}}
+                        </label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3">
-                        <label class="pull-right" ng-mouseenter="vm.openHelpInfo('Country', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].COUNTRY_CODE }}</label>
+                        <label class="pull-right">{{vm.vari[0].COUNTRY_CODE}}</label>
                     </div>
                     <div class="col-md-4 col-sm-4 has-feedback">
-                        <input type="text" class="form-control" ng-model="vm.countryCode" ng-disabled="vm.clearCountryCode == 'T'" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.clearCountryCode == 'T'" ng-click="vm.openCountryCodeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" class="form-control" ng-model="vm.countryCode" ng-disabled="vm.clearCountryCode == 'T'" capitalize="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].COUNTRY_CODE, 'Country', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:7')" >
+                        <span ng-disabled="vm.clearCountryCode == 'T'" ng-click="vm.openCountryCodeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-offset-3 col-md-8 col-sm-offset-2 col-sm-8">
-                        <label ng-mouseenter="vm.openHelpInfo('Clear_Existing', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"><input type="checkbox" ng-model="vm.clearCountryCode" ng-change="vm.countryCode = ''" ng-true-value="'T'" ng-false-value="'F'"> {{ vm.vari[0].CLEAR_EXISTING_COUNTRY_CODE}} </label>
+                        <label>
+                            <input type="checkbox" ng-model="vm.clearCountryCode" ng-change="vm.countryCode = ''" ng-true-value="'T'" ng-false-value="'F'"
+                            ng-focus="vm.helpModalListener(vm.vari[0].CLEAR_EXISTING_COUNTRY_CODE, 'Clear_Existing', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:8')">
+                            {{vm.vari[0].CLEAR_EXISTING_COUNTRY_CODE}}
+                        </label>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3">
-                        <label class="pull-right" ng-mouseenter="vm.openHelpInfo('COTS_Item', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].COTS_ITEM }}</label>
+                        <label class="pull-right">{{vm.vari[0].COTS_ITEM}}</label>
                     </div>
                     <div class="col-md-2 col-sm-2">
-                        <select class="form-control" ng-model="vm.cotsItem" >
+                        <select class="form-control" ng-model="vm.cotsItem" ng-focus="vm.helpModalListener(vm.vari[0].COTS_ITEM, 'COTS_Item', '966cc2fd0131d4992b4737cf5744448006d780364bea9712ee635571c33beb0b:9')">
                             <option ng-repeat="select in vm.cotsItemArray" value="{{select}}">{{select}}</option>
                         </select> 
                     </div>

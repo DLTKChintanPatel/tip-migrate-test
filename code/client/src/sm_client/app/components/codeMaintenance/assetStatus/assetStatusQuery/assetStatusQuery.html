@@ -2,7 +2,9 @@
         <div class="row">
             <div class="col-md-12">
                 <div class="pull-right">
-                    <div dx-check-box='{value: true}' ng-model="vm.domain.active"></div><label ng-mouseenter="vm.openHelpInfo('Active_Status', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)"> {{vm.vari[0].ACTIVE}}</label>
+                    <div dx-check-box='{value: true}' ng-model="vm.domain.active"
+                    ng-focus="vm.helpModalListener(vm.vari[0].ACTIVE, 'Active_Status', '9fe4ce4982a408cb7d4d888f8fc2f7771e2268d074bd457826f64026d953f51b:0')" ></div>
+                    <label> {{vm.vari[0].ACTIVE}}</label>
                     <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
                     <button class="btn btn-md btn-primary" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
                 </div>
@@ -19,8 +21,9 @@
         <div class="row">
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}" ng-mouseenter="vm.openHelpInfo('Description', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.statusDesc" id="statusDesc"  autocomplete="off" name="statusDesc"/>
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.statusDesc" id="statusDesc"  autocomplete="off" name="statusDesc"
+                    ng-focus="vm.helpModalListener(vm.vari[0].DESCRIPTION, 'Description', '9fe4ce4982a408cb7d4d888f8fc2f7771e2268d074bd457826f64026d953f51b:1')" />
                 </div>
             </div>
         </div>
@@ -33,8 +36,9 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}">{{vm.vari[0].PREVENT_RECORD_USE_STANDARD_TOOL_ON_INSPECTION}}</label>                         
                         </div>
                         <div class="row equal-margin form-group-checkbox">
-                            <div id="preventTransChkOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.preventTransChkOut"></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}" ng-mouseenter="vm.openHelpInfo('Prevent_Transaction_Checkout', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label>
+                            <div id="preventTransChkOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.preventTransChkOut"
+                            ng-focus="vm.helpModalListener(vm.vari[0].PREVENT_TRANSACTION_CHECKOUT, 'Prevent_Transaction_Checkout', '9fe4ce4982a408cb7d4d888f8fc2f7771e2268d074bd457826f64026d953f51b:2')" ></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}">{{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label>
                         </div>
                     </div>
 
@@ -48,15 +52,21 @@
                     <div class="row">
                         <div class="col-xs-12 col-sm-12  col-md-12">
                             <div class="equal-margin form-group-checkbox pl10">
-                                <div id="recalcCalDueChkOutEmp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.recalcCalDueChkOutEmp"></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}" ng-mouseenter="vm.openHelpInfo('Recalculate_CalDueDate', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label>
+                                <div id="recalcCalDueChkOutEmp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.recalcCalDueChkOutEmp"
+                                ng-focus="vm.helpModalListener(vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS, 'Recalculate_CalDueDate', '9fe4ce4982a408cb7d4d888f8fc2f7771e2268d074bd457826f64026d953f51b:3')" ></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}">{{vm.vari[0].OUT_BY_EMPLOYEE_TRANSACTIONS}}</label>
                             </div>
                             <div class="equal-margin form-group-checkbox pl10">
-                                <div id="recalcCalDueChkOutSup" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.recalcCalDueChkOutSup"></div>&nbsp;
-                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}" ng-mouseenter="vm.openHelpInfo('Recalculate_CalDueDate', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>                              
+                                <div id="recalcCalDueChkOutSup" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.recalcCalDueChkOutSup"
+                                ng-focus="vm.helpModalListener(vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS, 'Recalculate_CalDueDate', '9fe4ce4982a408cb7d4d888f8fc2f7771e2268d074bd457826f64026d953f51b:4')"></div>&nbsp;
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}">{{vm.vari[0].OUT_TO_SUPPLIER_TRANSACTIONS}}</label>                              
                             </div>
                             <div class="equal-margin form-group-checkbox pl10">
-                                    <div id="recalcCalDueTransOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.recalcCalDueTransOut"></div>&nbsp;<label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANS_OUT_TRANSACTION}}" ng-mouseenter="vm.openHelpInfo('Recalculate_CalDueDate', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRANS_OUT_TRANSACTION}}</label>
+                                    <div id="recalcCalDueTransOut" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.recalcCalDueTransOut"
+                                    ng-focus="vm.helpModalListener(vm.vari[0].TRANS_OUT_TRANSACTION, 'Recalculate_CalDueDate', '9fe4ce4982a408cb7d4d888f8fc2f7771e2268d074bd457826f64026d953f51b:5')" ></div>
+                                    &nbsp;
+                                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TRANS_OUT_TRANSACTION}}"
+                                    >{{vm.vari[0].TRANS_OUT_TRANSACTION}}</label>
                             </div>
                         </div>
                     </div>
@@ -66,8 +76,11 @@
         <div class="row">
             <div class="col-xs-12 col-sm-6 col-md-6">
                 <div class="equal-margin form-group-checkbox pl10">
-                        <div id="preventToolsFromReport" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.preventToolsFromReport"></div>&nbsp;
-                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}" ng-mouseenter="vm.openHelpInfo('Filter_Tools_with', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}</label>
+                        <div id="preventToolsFromReport" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.preventToolsFromReport"
+                        ng-focus="vm.helpModalListener(vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS, 'Filter_Tools_with', '9fe4ce4982a408cb7d4d888f8fc2f7771e2268d074bd457826f64026d953f51b:6')"></div>&nbsp;
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}">
+                            {{vm.vari[0].FILTER_ASSET_WITH_THIS_STATUS}}
+                        </label>
                   
                 </div>
             </div>

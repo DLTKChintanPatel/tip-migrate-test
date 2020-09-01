@@ -152,7 +152,10 @@
                             <label>{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partNumber" capitalize="true" />
+                            <input type="text" list="partNumberMRUList" class="form-control input-sm " ng-model="vm.findForm.partNumber" capitalize="true" />
+                            <datalist id="partNumberMRUList">
+                                <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                            </datalist>
                         </div>
                     </div>    
                     <div class="row margin-btn-rows">

@@ -1,4 +1,4 @@
-// LINT_TAG 83DF0B548FD4167592743560DAE64D50675CEC532759E070E9CBA5FF988F6D2C
+// LINT_TAG 3AE4410DFD2F6EC57B12792C802082FAC90965EF212A8EBC7D5BE2F81CFC1AB0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -22,7 +22,7 @@ class RiMasterRelationController extends ComponentController {
         this.riMasterRelationService = rimasterrelationservice;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -36,7 +36,29 @@ class RiMasterRelationController extends ComponentController {
             this.domain.riSetup = null;
             this.domain.partInformationList = null;
         }
+        this.getPwAdmin();
         this.getRiSetup();
+    }
+
+    getPwAdmin() {
+        if (this.objectIsEmpty(this.domain.riPwAdmin)) {
+            let params = {
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+
+            return this.dataService.getSiPwAdmin(params)
+                .then(data => {
+                    $log.info('get pwadmin: ', data);
+                    if (data.data.message) {
+                        this.$state.go('error', {
+                            "data": this.getVariMessage(data.message)
+                        });
+                    } else {
+                        this.domain.riPwAdmin = data.data.riPwAdmin;
+                    }
+                });
+        }
     }
 
     getRiSetup () {

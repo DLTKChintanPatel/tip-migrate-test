@@ -1,4 +1,4 @@
-// LINT_TAG EF36FCF9736AFDBC133418BBB7B362069538EFAF6835EFA489599975E8037D31
+// LINT_TAG 54BE44C1BDAB08ECBE377B489752624422CFECB6145904CCAFBED07515E4A7CC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -40,7 +40,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
         this.activate();
         // this.loadCustomElements();
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         let self = this;
         this.$stateParams = $stateParams;
         $log.info("TestInspect Constructor for[", name, "]");
@@ -941,6 +941,9 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             angular.element('#warningMess').modal('show');
         } else if (this.warnAboutMultipleSerialsForFailChain()) {
             this.warningMessage = 'The defect code selected requires that a fail chain be generated, however, a fail chain transaction cannot be generated on more than one serial number. If a failure chain is needed, then perform this operation on a single serial number.';
+            angular.element('#warningMess').modal('show');
+        } else if (!this.dataObject.inspQty) {
+            this.warningMessage = this.vari[0].INSP_QTY_CAN_NOT_BE_BLANK_OR_ZERO;
             angular.element('#warningMess').modal('show');
         } else {
             this.preDoTestInspectComplete();
@@ -2256,7 +2259,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
 
     validateInspQty() {
         if (this.dataObject.inspQty > this.workOrderQty) {
-            this.warningMessage = this.vari[0].INSPQTY_WARNING;
+            this.warningMessage = this.vari[0].INSP_QTY_GREATER_THAN_WO_QTY;
             angular.element('#warningMess').modal('show');
             this.dataObject.inspQty = this.workOrderQty;
         }

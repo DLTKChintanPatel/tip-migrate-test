@@ -33,106 +33,106 @@
         <div class="col-md-4">
             <div class="row equal-margin">
                 <div class="col-xs-9">
-                    <label ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
+                    <label ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}" >{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.deptValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.deptValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes" ng-focus="vm.helpModalListener(vm.vari[0].DEPARTMENT_NUMBER, 'Validation', '1874204b2ee394c5d1d10f858f0ae7158f40f344ef28b7a2dff970f6a297d036:0')"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-xs-9">
-                    <label ng-attr-title="{{vm.vari[0].WORK_CENTER}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_CENTER}}</label>
+                    <label ng-attr-title="{{vm.vari[0].WORK_CENTER}}" >{{vm.vari[0].WORK_CENTER}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.workCenterValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.workCenterValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes" ng-focus="vm.helpModalListener(vm.vari[0].WORK_CENTER, 'Validation', '1874204b2ee394c5d1d10f858f0ae7158f40f344ef28b7a2dff970f6a297d036:1')"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-xs-9">
-                    <label ng-attr-title="{{vm.vari[0].JOB_CODE}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].JOB_CODE}}</label>
+                    <label ng-attr-title="{{vm.vari[0].JOB_CODE}}" >{{vm.vari[0].JOB_CODE}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.jobCodeValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.jobCodeValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes" ng-focus="vm.helpModalListener(vm.vari[0].JOB_CODE, 'Validation', '1874204b2ee394c5d1d10f858f0ae7158f40f344ef28b7a2dff970f6a297d036:2')"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-xs-9">
-                    <label ng-attr-title="{{vm.vari[0].LOCATION_CODE}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOCATION_CODE}}</label>
+                    <label ng-attr-title="{{vm.vari[0].LOCATION_CODE}}" >{{vm.vari[0].LOCATION_CODE}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.locationValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.locationValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes" ng-focus="vm.helpModalListener(vm.vari[0].LOCATION_CODE, 'Validation', '1874204b2ee394c5d1d10f858f0ae7158f40f344ef28b7a2dff970f6a297d036:3')"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-xs-9">
-                    <label ng-attr-title="{{vm.vari[0].SUPERVISOR}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SUPERVISOR}}</label>
+                    <label ng-attr-title="{{vm.vari[0].SUPERVISOR}}" >{{vm.vari[0].SUPERVISOR}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.supervisorValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.supervisorValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes" ng-focus="vm.helpModalListener(vm.vari[0].SUPERVISOR, 'Validation', '1874204b2ee394c5d1d10f858f0ae7158f40f344ef28b7a2dff970f6a297d036:4')"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-xs-9">
-                    <label ng-attr-title="{{vm.vari[0].PERSONNEL_TYPE}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERSONNEL_TYPE}}</label>
+                    <label ng-attr-title="{{vm.vari[0].PERSONNEL_TYPE}}" >{{vm.vari[0].PERSONNEL_TYPE}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.personnelTypeValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.personnelTypeValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_TYPE, 'Validation', '1874204b2ee394c5d1d10f858f0ae7158f40f344ef28b7a2dff970f6a297d036:5')"/>
                 </div>
             </div>
             <div class="row equal-margin">
                 <div class="col-xs-9">
-                    <label ng-attr-title="{{vm.vari[0].PERSONNEL_CLASS}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PERSONNEL_CLASS}}</label>
+                    <label ng-attr-title="{{vm.vari[0].PERSONNEL_CLASS}}" >{{vm.vari[0].PERSONNEL_CLASS}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.personnelClassValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.personnelClassValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes" ng-focus="vm.helpModalListener(vm.vari[0].PERSONNEL_CLASS, 'Validation', '1874204b2ee394c5d1d10f858f0ae7158f40f344ef28b7a2dff970f6a297d036:6')"/>
                 </div>
             </div>
             <div class="row equal-margin" >
                 <div class="col-xs-9">
-                    <label ng-attr-title="{{vm.vari[0].TRAINING_TYPE}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRAINING_TYPE}}</label>
+                    <label ng-attr-title="{{vm.vari[0].TRAINING_TYPE}}" >{{vm.vari[0].TRAINING_TYPE}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.trainingTypeValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.trainingTypeValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes" ng-focus="vm.helpModalListener(vm.vari[0].TRAINING_TYPE, 'Validation', '1874204b2ee394c5d1d10f858f0ae7158f40f344ef28b7a2dff970f6a297d036:7')"/>
                 </div>
             </div>
             <div class="row equal-margin" >
                 <div class="col-xs-9">
-                    <label ng-attr-title="{{vm.vari[0].WORK_SHIFT}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].WORK_SHIFT}}</label>
+                    <label ng-attr-title="{{vm.vari[0].WORK_SHIFT}}" >{{vm.vari[0].WORK_SHIFT}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.workShiftValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.workShiftValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes" ng-focus="vm.helpModalListener(vm.vari[0].WORK_SHIFT, 'Validation', '1874204b2ee394c5d1d10f858f0ae7158f40f344ef28b7a2dff970f6a297d036:8')"/>
                 </div>
             </div>
             <div class="row equal-margin" ng-hide="vm.domain.module == 'AC'">
                 <div class="col-xs-9">
-                    <label ng-attr-title="{{vm.vari[0].TRAINING_METHOD}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TRAINING_METHOD}}</label>
+                    <label ng-attr-title="{{vm.vari[0].TRAINING_METHOD}}" >{{vm.vari[0].TRAINING_METHOD}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.trainingMethodValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.trainingMethodValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes" ng-focus="vm.helpModalListener(vm.vari[0].TRAINING_METHOD, 'Validation', '1874204b2ee394c5d1d10f858f0ae7158f40f344ef28b7a2dff970f6a297d036:9')"/>
                 </div>
             </div>
             <div class="row equal-margin" ng-hide="vm.domain.module == 'AC'">
                 <div class="col-xs-9">
-                    <label ng-attr-title="{{vm.vari[0].ROOM_SETUP}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].ROOM_SETUP}}</label>
+                    <label ng-attr-title="{{vm.vari[0].ROOM_SETUP}}" >{{vm.vari[0].ROOM_SETUP}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.roomSetupValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.roomSetupValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes" ng-focus="vm.helpModalListener(vm.vari[0].ROOM_SETUP, 'Validation', '1874204b2ee394c5d1d10f858f0ae7158f40f344ef28b7a2dff970f6a297d036:10')"/>
                 </div>
             </div>
             <div class="row equal-margin" ng-hide="vm.domain.module == 'AC'">
                 <div class="col-xs-9">
-                    <label ng-attr-title="{{vm.vari[0].SURVEY_FOLLOW_UP_FREQUENCY}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SURVEY_FOLLOW_UP_FREQUENCY}}</label>
+                    <label ng-attr-title="{{vm.vari[0].SURVEY_FOLLOW_UP_FREQUENCY}}" >{{vm.vari[0].SURVEY_FOLLOW_UP_FREQUENCY}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.surveyFreqValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.surveyFreqValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes" ng-focus="vm.helpModalListener(vm.vari[0].SURVEY_FOLLOW_UP_FREQUENCY, 'Validation', '1874204b2ee394c5d1d10f858f0ae7158f40f344ef28b7a2dff970f6a297d036:11')"/>
                 </div>
             </div>
             <div class="row equal-margin" ng-hide="vm.domain.module == 'AC'">
                 <div class="col-xs-9">
-                    <label ng-attr-title="{{vm.vari[0].SKILL_CLASSIFICATION}}" ng-mouseenter="vm.openHelpInfo('Validation', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SKILL_CLASSIFICATION}}</label>
+                    <label ng-attr-title="{{vm.vari[0].SKILL_CLASSIFICATION}}" >{{vm.vari[0].SKILL_CLASSIFICATION}}</label>
                 </div>
                 <div class="col-xs-3">
-                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.skillClassValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes"/>
+                    <select class="form-control pull-right" ng-model="vm.domain.currentSelectedRecord.skillClassValidate" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" style="min-width:53px; max-width:80px;" ng-options="x for x in vm.validationTypes" ng-focus="vm.helpModalListener(vm.vari[0].SKILL_CLASSIFICATION, 'Validation', '1874204b2ee394c5d1d10f858f0ae7158f40f344ef28b7a2dff970f6a297d036:12')"/>
                 </div>
             </div>
         </div>

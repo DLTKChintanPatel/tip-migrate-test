@@ -9,7 +9,7 @@
                 </a>
             </li>
             <li id="dashboardChartingTab" role="presentation" class="tablinks"
-                onclick="openTab(event, 'dashboardCharting')">
+                onclick="openTab(event, 'dashboardCharting')" ng-click="vm.reRenderChart()">
                 <a id="dashboardChartingLink" ng-attr-title="{{vm.vari[0].CHARTING}}" class="inner_tab wrap-lablel "
                     aria-controls="">
                     {{vm.vari[0].CHARTING}}

@@ -1,4 +1,4 @@
-// LINT_TAG A950B65C97641CAF806D89DEB88546329C58AFBC0E9BB335E3D7AA9EC681C963
+// LINT_TAG 4D0724365C3C0F87CD0578E670D372E46A5C299366E9CEDC28664E576F8069F4
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -84,7 +84,7 @@ class AssetStatusController extends CodeMaintenanceController {
                     self.domain.currentSelectedRecord.gtStatusCode = data.gtStatusCode;
                     self.domain.currentSelectedRecord.statusDesc = data.statusDesc;
                     self.domain.currentSelectedRecord.revisedBy = data.revisedBy;
-                    self.domain.currentSelectedRecord.dateRevised = data.dateRevised;
+                    self.domain.currentSelectedRecord.dateRevised = this.frmtDateToDate(data.dateRevised);
 
                     self.domain.currentSelectedRecord.preventModUsage = data.preventModUsage == "T" ? "T" : "F";
                     self.domain.currentSelectedRecord.preventTransChkOut = data.preventTransChkOut == "T" ? "T" : "F";

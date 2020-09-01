@@ -1,4 +1,4 @@
-// LINT_TAG 83F71B0F6575D765C1F4A0AD1D38E14090697AC11C8E24317843E9E92F05436C
+// LINT_TAG 34932DC6AFED5757444A5CD8AF03B88A6E4121E7445208A61030B20D4BA5ACE1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -28,6 +28,8 @@ class NonconformanceFindFormController {
         this.nonconformanceListGridContainer = 'nonconformanceListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.initialize();
     }
 

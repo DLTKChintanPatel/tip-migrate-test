@@ -1,19 +1,22 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}" ng-mouseenter="vm.openHelpInfo('Project_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
             <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedProjectCodeRecord.project"
-                ng-disabled="vm.domain.isScreenReadOnly" readonly>
+                ng-disabled="vm.domain.isScreenReadOnly" readonly
+                ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', '92155a971f920dfb8f23ab1b7f62bd33a634c859109e65a319fe5638314275db:0')" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}" ng-mouseenter="vm.openHelpInfo('Contract', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTRACT}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
             <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedProjectCodeRecord.contract"
-                ng-disabled="vm.domain.isScreenReadOnly" readonly>
+                ng-disabled="vm.domain.isScreenReadOnly" readonly
+                ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', '92155a971f920dfb8f23ab1b7f62bd33a634c859109e65a319fe5638314275db:1')" >
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}" ng-mouseenter="vm.openHelpInfo('Business_Unit', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].BUSINESS_UNIT}}</label>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
             <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedProjectCodeRecord.businessUnit"
-                ng-disabled="vm.domain.isScreenReadOnly" readonly>
+                ng-disabled="vm.domain.isScreenReadOnly" readonly
+                ng-focus="vm.helpModalListener(vm.vari[0].BUSINESS_UNIT, 'Business_Unit', '92155a971f920dfb8f23ab1b7f62bd33a634c859109e65a319fe5638314275db:2')" >
         </div>
     </div>
     <br>

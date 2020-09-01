@@ -1,4 +1,4 @@
-// LINT_TAG E673E866F3B0512826DFC91833B873F2BBED37BE9C98470E7BF8185B9FFE0516
+// LINT_TAG 84DFAB907876F298F4D46877D477A3B0CE66CF35BEACE9C518BF058C39791F40
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -30,7 +30,8 @@ class SpecificInstructionController extends ComponentController {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
             this.$state.go('error', { "data": this.warningMessage });
         }
-
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
         this.domain.accessType =
             ((!this.userData.menuAccessMap.SNfrmSnSpecInstruct218 || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType != "E") &&
              (!this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 || this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType != 'E')) ? 'V' : 'E';
@@ -280,7 +281,7 @@ class SpecificInstructionController extends ComponentController {
             state = "app.operationcode.operationcodequery";
         }
         this.$state.go( state,
-            { "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null) });
+            { "operationCode": (this.domain.currentSelectedSpecificInstructionRecord ? this.domain.currentSelectedSpecificInstructionRecord.operationCode : null),"accessType": this.domain.accessType });
     }
 
     showWarningMessage(msg, decision) {

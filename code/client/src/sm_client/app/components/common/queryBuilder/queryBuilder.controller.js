@@ -1,4 +1,4 @@
-// LINT_TAG 852AF2AC966F1DDAE9910C6EB577EF9CF407F2C64B8C90CF5F7803CE94CE90BB
+// LINT_TAG 48C2942451733348B4020A4411FB438B19AD78355635608714A2A811DDF5BFAD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -414,6 +414,10 @@ class QueryBuilderController extends ComponentController {
                 }
                 $log.info("qfDetails: ", this.qfDetails);
 
+                this.setup.fields = this.setup.fields.filter(item => {
+                    return this.userData.businessUnitObj.allowSearchComments == 'T' || (item.displayKey != 'CA_MEMO' && item.displayKey != 'NC_MEMO');
+                });
+
                 for ( let item of this.setup.fields ) {
                     if ( "SUPPLIER_NUMBER" == item.displayKey || "SUPPLIER" == item.displayKey ) {
                         this.supplierField = item.id;
@@ -429,6 +433,10 @@ class QueryBuilderController extends ComponentController {
                     };
                     this.columns.push(newc);
                 }
+
+                this.setup.quickFields = this.setup.quickFields.filter(item => {
+                    return this.userData.businessUnitObj.allowSearchComments == 'T' || (item.displayKey != 'CA_MEMO' && item.display != 'NC_MEMO');
+                });
 
                 this.firstQuick = null;
                 for ( let item of this.setup.quickFields ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 67EEDF1C149D8AB011225E3B96D50ECA62C16B929F13CC406CF38D437F21EABA
+// LINT_TAG 56AD9C23FB3C2EC2783AFF412DB5A6FE4EE6F384034A5DD6B3D6A3FC9B4B84A1
 import * as dx from 'DevExpress/dist/js/dx.all';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -823,11 +823,15 @@ class CorrectiveActionController extends ComponentController {
                 canSave = true;
             }
         }
+        if (this.domain.getCaRecord() && this.domain.getCaRecord().caStatus.match(/^(NEW|NA)$/) && this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowFullAccessDiscrep == "T" && this.userData.menuAccessMap.CAtsDiscrepancy336.accessType == "V" && this.isEditingRecord()) {
+            canSave = true;
+        }
         return canSave;
     }
 
     canCreateCorrectiveAction () {
-        return (  this.domain.getCaPwadmin() && this.domain.userHasEditAccess && !this.isEditingRecord() && ( this.domain.getCaPwadmin().allowDocumentCreation == 'T' ) );
+        return (  this.domain.getCaPwadmin() && this.domain.userHasEditAccess && !this.isEditingRecord() && ( this.domain.getCaPwadmin().allowDocumentCreation == 'T' )
+            && (this.userData.menuAccessMap.CAtsDiscrepancy336 && this.userData.menuAccessMap.CAtsDiscrepancy336 != 'N'));
     }
 
     //no CA delete functionality
@@ -1388,7 +1392,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     allowSubscription () {
-        return this.caSubscriptionCasn && this.domain.userHasEditAccess && this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T');
+        return this.caSubscriptionCasn && this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T');
     }
 
     warningClickOk () {
@@ -2242,25 +2246,30 @@ class CorrectiveActionController extends ComponentController {
 
     /**Save custom element data in DB*/
     saveCustomElementsData ( caLetter ) {
-        let dataToSave = this.createCustomElementDataDto();
-        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
-            let params = {
-                "customElementsData": dataToSave,
-                "loginId":            this.userData.loginId,
-                "businessUnit":       this.userData.businessUnit,
-                "casn":               this.domain.getCaRecord().casn,
-                "screenName":         this.name,
-                "caLetter":           caLetter
-            };
-            this.dataService.saveCustomElementDataForCa( params ).then( data => {
-                data = data.data;
-                let message = data.message;
-                if ( message ) {
-                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage(this.warningMessage);
-                }
-            } );
-        }
+        return this.$q((resolve, reject) => {
+            let dataToSave = this.createCustomElementDataDto();
+            if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                let params = {
+                    "customElementsData": dataToSave,
+                    "loginId":            this.userData.loginId,
+                    "businessUnit":       this.userData.businessUnit,
+                    "casn":               this.domain.getCaRecord().casn,
+                    "screenName":         this.name,
+                    "caLetter":           caLetter
+                };
+                this.dataService.saveCustomElementDataForCa( params ).then( data => {
+                    data = data.data;
+                    let message = data.message;
+                    if ( message ) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        this.displayErrorMessage(this.warningMessage);
+                    }
+                    resolve([]);
+                } );
+            } else {
+                resolve([]);
+            }
+        });
     }
 
     /**Creat custom element data dto for save request*/

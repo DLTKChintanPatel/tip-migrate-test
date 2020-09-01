@@ -6,14 +6,14 @@
         <div class="col-md-4">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</legend>
-                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].AM_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToAm" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true"> 
-                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CA_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToCa" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true"> 
-                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].GT_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToGt" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true"> 
-                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].IP_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToIp" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true"> 
-                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].NC_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToNc" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true"> 
-                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].RI_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToRi" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true"> 
-                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SN_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToSn" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true"> 
-                <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].TM_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToTm" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true"> 
+                <label >{{vm.vari[0].AM_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToAm" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].AM_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:0')"> 
+                <label >{{vm.vari[0].CA_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToCa" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].CA_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:1')"> 
+                <label >{{vm.vari[0].GT_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToGt" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].GT_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:2')"> 
+                <label >{{vm.vari[0].IP_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToIp" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].IP_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:3')"> 
+                <label >{{vm.vari[0].NC_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToNc" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].NC_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:4')"> 
+                <label >{{vm.vari[0].RI_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToRi" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].RI_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:5')"> 
+                <label >{{vm.vari[0].SN_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToSn" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].SN_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:6')"> 
+                <label >{{vm.vari[0].TM_MODULE}}</label> <input type="checkbox" ng-model="vm.selectedSkillRowData.appliesToTm" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-focus="vm.helpModalListener(vm.vari[0].TM_MODULE, 'Applies_to', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:7')"> 
             </fieldset>
         </div>
         <div class="col-md-3">
@@ -137,24 +137,24 @@
                 </div>                
                 <div class="row margin-btn-rows">
                     <div class="col-md-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Test_Results_button', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].TEST_RESULT}}</label>
+                        <label >{{ vm.vari[0].TEST_RESULT}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" ng-model="vm.testModalRecord.testResult" readonly name="none" autocomplete="off">                    
+                        <input type="text" class="form-control" ng-model="vm.testModalRecord.testResult" readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].TEST_RESULT, 'Test_Results_button', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:8')">                    
                     </div>
                     <div class="col-md-4">
-                        <select ng-model="vm.testModalRecord.newTestResult" class="form-control"  ng-options="temp for temp in vm.testResultArray" ></select>
+                        <select ng-model="vm.testModalRecord.newTestResult" class="form-control"  ng-options="temp for temp in vm.testResultArray" ng-focus="vm.helpModalListener(vm.vari[0].TEST_RESULT, 'Test_Results_button', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:9')"></select>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4">
-                        <label ng-mouseenter="vm.openHelpInfo('Date_Tested', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].DATE_TESTED}}</label>
+                        <label >{{ vm.vari[0].DATE_TESTED}}</label>
                     </div>
                     <div class="col-md-4">
-                        <input type="text" class="form-control" ng-model="vm.testModalRecord.dateTested" ng-attr-title="{{vm.testModalRecord.dateTested}}"  readonly name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.testModalRecord.dateTested" ng-attr-title="{{vm.testModalRecord.dateTested}}"  readonly name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].DATE_TESTED, 'Date_Tested', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:10')">
                     </div>
                     <div class="col-md-4">
-                        <input type="date" class="form-control" ng-model="vm.testModalRecord.newDateTested" max="{{vm.currentDate}}">
+                        <input type="date" class="form-control" ng-model="vm.testModalRecord.newDateTested" max="{{vm.currentDate}}" ng-focus="vm.helpModalListener(vm.vari[0].DATE_TESTED, 'Date_Tested', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:11')">
                     </div>
                 </div>
             </div>
@@ -176,21 +176,21 @@
             <div class="modal-body" >
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-6">
-                        <label ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].LOGIN_ID}}</label>
+                        <label >{{ vm.vari[0].LOGIN_ID}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 ">
-                        <input type="text" ng-model="vm.domain.selectedListRow.loginId" class="form-control" ng-disabled="true" name="none" autocomplete="off">
+                        <input type="text" ng-model="vm.domain.selectedListRow.loginId" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:12')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-6">
-                        <label ng-mouseenter="vm.openHelpInfo('Name', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{ vm.vari[0].NAME}}</label>
+                        <label >{{ vm.vari[0].NAME}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 ">
-                        <input type="text" ng-model="vm.domain.selectedListRow.firstname" class="form-control" ng-disabled="true" name="none" autocomplete="off">
+                        <input type="text" ng-model="vm.domain.selectedListRow.firstname" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NAME, 'Name', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:13')">
                     </div>
                     <div class="col-md-3 col-sm-6 ">
-                        <input type="text" ng-model="vm.domain.selectedListRow.lastname" class="form-control" ng-disabled="true" name="none" autocomplete="off">
+                        <input type="text" ng-model="vm.domain.selectedListRow.lastname" class="form-control" ng-disabled="true" name="none" autocomplete="off" ng-focus="vm.helpModalListener(vm.vari[0].NAME, 'Name', '3acd759c526bf40fbfdd2c7e58d5d6fb9a926445e99499d2dbe1b0d038f4651b:14')">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">   

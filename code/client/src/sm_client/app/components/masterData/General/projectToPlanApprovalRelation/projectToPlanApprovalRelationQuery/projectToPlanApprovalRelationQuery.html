@@ -2,21 +2,25 @@
     <div class="row">
         <div class="col-md-4 col-lg-4">
             <div>
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}" ng-mouseenter="vm.openHelpInfo('Project_Number', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PROJECT}}</label>
-                <input type="text" class="form-control input-sm" ng-model="vm.domain.queryData.project">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
+                <input type="text" class="form-control input-sm" ng-model="vm.domain.queryData.project"
+                ng-focus="vm.helpModalListener(vm.vari[0].PROJECT, 'Project_Number', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:0')">
             </div>
             <div>
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}" ng-mouseenter="vm.openHelpInfo('Contract', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].CONTRACT}}</label>
-                <input type="text" class="form-control input-sm uppercase" ng-model="vm.domain.queryData.contract">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONTRACT}}">{{vm.vari[0].CONTRACT}}</label>
+                <input type="text" class="form-control input-sm uppercase" ng-model="vm.domain.queryData.contract"
+                ng-focus="vm.helpModalListener(vm.vari[0].CONTRACT, 'Contract', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:1')" >
             </div>
             <div>
                 <label class="wrap-lablel"
-                    ng-attr-title="{{vm.vari[0].PRIORITY_RATING}}" ng-mouseenter="vm.openHelpInfo('Priority_Rating', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].PRIORITY_RATING}}</label>
-                <input type="text" class="form-control input-sm uppercase" ng-model="vm.domain.queryData.priorityRating">
+                    ng-attr-title="{{vm.vari[0].PRIORITY_RATING}}">{{vm.vari[0].PRIORITY_RATING}}</label>
+                <input type="text" class="form-control input-sm uppercase" ng-model="vm.domain.queryData.priorityRating"
+                ng-focus="vm.helpModalListener(vm.vari[0].PRIORITY_RATING, 'Priority_Rating', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:2')" >
             </div>
             <div>
-                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-mouseenter="vm.openHelpInfo('Login_ID', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].LOGIN_ID}}</label>
-                <input type="text" class="form-control input-sm uppercase" ng-model="vm.domain.queryData.loginId">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
+                <input type="text" class="form-control input-sm uppercase" ng-model="vm.domain.queryData.loginId"
+                ng-focus="vm.helpModalListener(vm.vari[0].LOGIN_ID, 'Login_ID', 'af29f97e06d295ee9234ceb946df835271fefc10c3c1ae3e3d394900b9952e1e:3')" >
             </div>
         </div>
         <div class="col-md-6 col-lg-6"></div>

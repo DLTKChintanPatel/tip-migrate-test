@@ -1,10 +1,9 @@
-// LINT_TAG B6A21984548611898AA2B2222B7DED4B5CAF7C3210D46350436C475D6376BF94
+// LINT_TAG FE3E8AB7ED1C16FB6FF0A8ECC4CEA3E2859A4C5BC6302B7AA6C614062DF8EB6A
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
 class AmTypeDomain {
-
     constructor () {
         this.clear();
     }
@@ -35,23 +34,23 @@ class AmTypeDomain {
     }
 
     updateAmTypeGridData() {
-        if(this.currentSelectedRecordOriginalData.typeRev > 1) {
-            if(this.amTypeGridOriginalData && this.amTypeGridOriginalData.length > 0) {
+        if (this.currentSelectedRecordOriginalData.typeRev > 1) {
+            if (this.amTypeGridOriginalData && this.amTypeGridOriginalData.length > 0) {
                 let rowIndex = this.amTypeGridOriginalData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
-                if(rowIndex != -1) {
+                if (rowIndex != -1) {
                     this.amTypeGridOriginalData[rowIndex] = this.currentSelectedRecordOriginalData;
                 }
             }
-            if(this.amTypeGridData && this.amTypeGridData.length > 0) {
+            if (this.amTypeGridData && this.amTypeGridData.length > 0) {
                 let rowIndex = this.amTypeGridData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
-                if(rowIndex != -1) {
+                if (rowIndex != -1) {
                     this.amTypeGridData[rowIndex] = this.currentSelectedRecordOriginalData;
                     this.createMapSource();
                 }
             }
-            if(this.amTypeGridResults && this.amTypeGridResults.length > 0) {
+            if (this.amTypeGridResults && this.amTypeGridResults.length > 0) {
                 let rowIndex = this.amTypeGridResults.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
-                if(rowIndex != -1) {
+                if (rowIndex != -1) {
                     this.amTypeGridResults[rowIndex] = this.currentSelectedRecordOriginalData;
                 }
             }
@@ -65,8 +64,8 @@ class AmTypeDomain {
 
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.amTypeGridData.slice(),
-            paginate: false
+            "store":    this.amTypeGridData.slice(),
+            "paginate": false
         });
     }
 
@@ -74,6 +73,7 @@ class AmTypeDomain {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
+        this.memoTextEdited = false;
     }
 
     dumpToLog () {

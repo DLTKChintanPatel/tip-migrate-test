@@ -1,4 +1,4 @@
-// LINT_TAG 3EA3FC7470600696A604654B5DCF714631384C77A4B6A88B34E91D5049E95BC2
+// LINT_TAG 33770C8C7253E101F0E60E9757CB77FDA1DDB09E09B46F5FAC54BAD9979E7A20
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1937,7 +1937,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         if (this.domain.currentSelectedRICriteria && !this.domain.currentSelectedRICriteria.isTextRevised) {
             this.getMemoText(this.domain.currentSelectedRICriteria.resultMtsn).then(data => {
                 this.timeout(() => {
-                    if (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.resultText) {
+                    if (this.domain.currentSelectedRICriteria) {
                         this.domain.currentSelectedRICriteria.resultText = data;
                         $('#resultRemarks').html(this.domain.currentSelectedRICriteria.resultText);
                     }
@@ -1947,7 +1947,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             });
             this.getInstructionMemoText(this.domain.currentSelectedRICriteria.instMtsn, this.domain.currentSelectedRICriteria.critCode, this.domain.currentSelectedRICriteria.critRev, this.domain.currentSelectedRICriteria.critType, this.domain.currentSelectedRICriteria.critSn).then(data => {
                 this.timeout(() => {
-                    if (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.instructionsText) {
+                    if (this.domain.currentSelectedRICriteria) {
                         this.domain.currentSelectedRICriteria.instructionsText = data;
                         $('#instructions').html(this.domain.currentSelectedRICriteria.instructionsText);
                         this.tryAutoExpandInstructions();

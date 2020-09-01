@@ -16,13 +16,15 @@
                 </div>
                 <div class="col-xs-12">
                     <div class="col-xs-2">
-                        <label ng-mouseenter="vm.openHelpInfo('DM_Type', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].DM_TYPE}}</label>
+                        <label>{{vm.vari[0].DM_TYPE}}</label>
                     </div>
                     <div class="col-xs-2">
-                        <input type="text" class="col-xs-3 form-control" ng-disabled="true" ng-model="vm.domain.dmType.dmTypeCode" name="none" autocomplete="off"/>
+                        <input type="text" class="col-xs-3 form-control" ng-disabled="true" ng-model="vm.domain.dmType.dmTypeCode" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DM_TYPE, 'DM_Type', 'bbae491f08377fc3ae74250db93d2e9c04086feb7a94ca0d1428b0b5ab218f6e:0')"/>
                     </div>
                     <div class="col-xs-8">
-                        <input type="text" class="col-xs-6 form-control" ng-model="vm.domain.dmType.typeDesc" ng-disabled="true" name="none" autocomplete="off"/>
+                        <input type="text" class="col-xs-6 form-control" ng-model="vm.domain.dmType.typeDesc" ng-disabled="true" name="none" autocomplete="off"
+                        ng-focus="vm.helpModalListener(vm.vari[0].DM_TYPE, 'DM_Type', 'bbae491f08377fc3ae74250db93d2e9c04086feb7a94ca0d1428b0b5ab218f6e:1')"/>
                     </div>
                 </div>
             </div>

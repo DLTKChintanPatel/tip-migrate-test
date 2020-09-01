@@ -1,10 +1,11 @@
-// LINT_TAG CBB263FF98847C25372AC38E1DF6C0D7DBB949065BA4D9AC245653310819B1D
+// LINT_TAG D34F35AA9A4B4D13FB159C80834A546C091A289D2590FD65F7D892708D77C05C
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance } from './../../../../grid/grid.controller';
+import lodash from 'lodash';
 // import { openCaCategoryFindForm } from '../../../../common/caCategoryFindForm/caCategoryFindForm.controller';
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 
@@ -173,6 +174,15 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
                                     self.domain.relationDataEdited = true;
                                     self.supplierChanged(e.value ? e.value.toUpperCase() : "");
+                                },
+                                "onKeyDown": (e) => {
+                                    if (e.event.keyCode == 9) {
+                                        let supplier = lodash.get(e, 'event.target.value');
+                                        options.setValue(supplier ? supplier.toUpperCase() : null);
+                                        if (supplier) {
+                                            self.supplierChanged(supplier);
+                                        }
+                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -224,6 +234,8 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
         this.gridData[this.selectedRelationIndex].srCategory = selectedRow.srCategory;
         this.gridData[this.selectedRelationIndex].supplierName = selectedRow.vName;
         this.gridData[this.selectedRelationIndex].supplierType = selectedRow.vType;
+        let dataGrid = getGridInstance(this.gridContainer);
+        dataGrid.refresh();
         this.domain.relationDataEdited = true;
     }
 
@@ -298,6 +310,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                         this.selectedRelation.gdmVendorRelPk = data.dmVendorRel.gdmVendorRelPk;
                         this.selectedRelation.whoModified = data.dmVendorRel.whoModified;
                         this.selectedRelation.dateModified = data.dmVendorRel.dateModified;
+                        this.selectedRelation.siteCode = data.dmVendorRel.siteCode;
                         this.domain.dmData.suppliers = angular.copy(this.gridData);
                     }
                 });

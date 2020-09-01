@@ -1,4 +1,4 @@
-// LINT_TAG 6B732416CD7D83A2837275BE81BADE39B3161B105392DE8BBD3899534529E36
+// LINT_TAG 1CCD1AA2106538E34A69386AC73ADD157229D4EEB2E9AF3E34558D6D43B9B3F4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -37,6 +37,8 @@ class CopyMultiNcFormController {
 
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.workOrderMRUValues = this.dataService.getMRUList("workOrderMRU");
+        this.partNumberMRUValues = this.dataService.getMRUList("partNumberMRU");
         this.enums =  new Enums();
         this.copyMultiNcListGridContainer = 'copyMultiNcListGridContainer';
         this.copyMultiNcListLineGridContainer = 'copyMultiNcListLineGridContainer';
