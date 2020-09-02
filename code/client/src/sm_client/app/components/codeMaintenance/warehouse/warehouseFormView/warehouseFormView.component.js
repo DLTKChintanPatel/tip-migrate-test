@@ -1,17 +1,17 @@
-// LINT_TAG E852CB2F7B2E2B18A1ED4CEA682C947635792B71FD593277C2912084C09AB035
+// LINT_TAG EA9D0EBE15AE53B3845A2701F46BA0D3BDEC264B95A7796B139AE96BBCB8F2E0
 'use strict';
 import template from './warehouseFormView.html!text';
 import controller from './warehouseFormView.controller';
 
-let warehouseFormViewComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let warehouseFormViewComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default warehouseFormViewComponent;
