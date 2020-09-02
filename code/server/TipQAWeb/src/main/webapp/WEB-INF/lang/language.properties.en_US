@@ -9698,3 +9698,6 @@ FIRST_SUPPLIER = First Supplier
 PREVIOUS_SUPPLIER = Previous Supplier
 NEXT_SUPPLIER = Next Supplier
 LAST_SUPPLIER = Last Supplier
+ASSET_NUMBER_WARN = A valid Asset Number is required which has not been provided. Do you wish to continue?
+ASSET_NUMBER_INVALID = A valid Asset Number is required
+ASSET_NUMBER_INVALID_AND_NOT_EMPTY = Either a valid Asset Number or no Asset Number is required
