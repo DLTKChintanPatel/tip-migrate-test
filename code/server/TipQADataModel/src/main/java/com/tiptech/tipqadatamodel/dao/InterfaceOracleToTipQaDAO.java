@@ -589,7 +589,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if (!agentOptions.organizationID.isEmpty()) {
                         List<String> organizationIDs = Arrays.asList(organizationID.split(";"));
                         organizationIDs = new ArrayList<>(organizationIDs);
-                        if(!agentOptions.masterItemOrganization.isEmpty()) {
+                        if(agentOptions.masterItemOrganization != null && !agentOptions.masterItemOrganization.isEmpty()) {
                             organizationIDs.add(agentOptions.masterItemOrganization);
                         }
                         query.setParameterList("warehouseFilters", organizationID.split(";"));
