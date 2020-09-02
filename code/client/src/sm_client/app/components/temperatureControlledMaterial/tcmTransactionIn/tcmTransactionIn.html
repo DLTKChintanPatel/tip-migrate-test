@@ -86,9 +86,11 @@
     <div class="row margin-btn-rows">
         <div class="col-md-4">
             <div class="equal-margin">
-                <label>{{vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER}}</label>
+                <label>{{vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER}}</label><span ng-if="(vm.tcmSetup.reqToolNum == 'T' || vm.tcmSetup.toolNumValidate == 'V') && !vm.screenReadOnly">
+                    <font color="red">*</font>
+                </span>
                 <div class="input-group">
-                    <input type="text" class="form-control" ng-model="vm.currentRecord.toolNum" id="assetNumberFld"
+                    <input type="text" class="form-control" ng-class="{'required-field': (vm.tcmSetup.reqToolNum == 'T' || vm.tcmSetup.toolNumValidate == 'V') && !vm.screenReadOnly}" ng-model="vm.currentRecord.toolNum" id="assetNumberFld"
                         ng-change="vm.valueChanged($event,'toolNum')" ng-disabled="vm.screenReadOnly"  name="none" autocomplete="off"/>
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openAssetNumberFindForm()"
