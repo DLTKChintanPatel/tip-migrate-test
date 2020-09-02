@@ -16,6 +16,7 @@ import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import amCommonCriteriaQuery from './amCommonCriteriaQuery/amCommonCriteriaQuery';
 import amCommonCriteriaList from './amCommonCriteriaList/amCommonCriteriaList';
 import amCommonCriteriaDetail from './amCommonCriteriaDetail/amCommonCriteriaDetail';
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 let AmCommonCriteria = angular.module( 'app.amcommoncriteria', [
     'ui.router',
@@ -25,7 +26,8 @@ let AmCommonCriteria = angular.module( 'app.amcommoncriteria', [
     'grid',
     amCommonCriteriaQuery.name,
     amCommonCriteriaList.name,
-    amCommonCriteriaDetail.name
+    amCommonCriteriaDetail.name,
+    messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

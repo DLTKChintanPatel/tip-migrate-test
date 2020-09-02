@@ -1,4 +1,4 @@
-// LINT_TAG 5678E2641645A4FA2A93C728CD717CA9149158925410B357EE7FBB8A11A13107
+// LINT_TAG 8C3739A84F292DA332E4E06C44AB6DF86672AFFE7887245D3C224C5C6D5EBC58
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -76,7 +76,13 @@ class TraceableBOMUpperListController extends TraceableBOMController {
         gridConfig.export = {
             "enabled": true
         };
-        gridConfig['paging'] = {
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowAdding":   false,
+            "allowDeleting": false,
+            "allowUpdating": false
+        };
+        gridConfig.paging = {
             "enabled":  false,
             "pageSize": 10
         };
@@ -93,7 +99,7 @@ class TraceableBOMUpperListController extends TraceableBOMController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.traceableBOMUpperListGridContainer);
 
-            if (this.domain.traceableBOMUpperListGridData.length > 0) {
+            if (self.domain.traceableBOMUpperListGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -103,8 +109,8 @@ class TraceableBOMUpperListController extends TraceableBOMController {
                     e.component.selectRowsByIndexes(0);
                     self.traceableBOMUpperRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.traceableBOMUpperRowData) {
-                        this.domain.currentSelectedRecord = self.traceableBOMUpperRowData;
-                        this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
+                        self.domain.currentSelectedRecord = self.traceableBOMUpperRowData;
+                        self.domain.currentSelectedRecordOriginalData = angular.copy(self.domain.currentSelectedRecord);
                     }
                 }
 
