@@ -1,4 +1,4 @@
-// LINT_TAG 4F6F65840DAE616B750D4FFB93469FA146BBC430E03250A664057BB430ED395
+// LINT_TAG 7A7F2E63DE0E112413FABDFE394C42EFF2FC954A4DB006E5FE2B6DEFC639B3DA
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -22,28 +22,26 @@ class FactoryToDispositionRelationController extends ComponentController {
 
     getFactoryData(factoryData, onClick) {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            factoryCode: factoryData.factoryCode,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "factoryCode":  factoryData.factoryCode,
+        };
         this.dataService.getFactoryDispCommentsData(params)
             .then(data => {
                 $log.info('factoryDispositionData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#generalFactoryDispWarningModal').modal('show');
-                }
-                else {
-                    if( data.data.factoryDispositionData ){
+                } else {
+                    if ( data.data.factoryDispositionData ) {
                         this.domain.factoryDispositionData = data.data.factoryDispositionData;
-                    }else{
+                    } else {
                         this.domain.factoryDispositionData = [];
-                    }        
+                    }
                     if (onClick) {
                         this.navigateToResultTab();
                     } else {
                         this.Scope.$broadcast('FACTORY_CODE_CHANGED');
                     }
-
                 }
             });
     }
@@ -55,39 +53,37 @@ class FactoryToDispositionRelationController extends ComponentController {
     navigateToResultTab() {
         this.$state.go('app.factorytodispositionrelation.factorytodispositionrelationresult');
     }
-    
+
     //navigation
     prevRecord() {
         if (this.domain.factoryList && this.domain.factoryList.length > 1 && this.domain.selectedFactoryIndex > 0) {
             this.domain.selectedFactoryIndex--;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex]
-            this.getFactoryData(this.domain.selectedFactory)
+            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
+            this.getFactoryData(this.domain.selectedFactory);
         }
     }
 
     nextRecord() {
         if (this.domain.factoryList && this.domain.factoryList.length > 1 && this.domain.selectedFactoryIndex < this.domain.factoryList.length - 1) {
             this.domain.selectedFactoryIndex++;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex]
-            this.getFactoryData(this.domain.selectedFactory)
+            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
+            this.getFactoryData(this.domain.selectedFactory);
         }
-
     }
 
     firstRecord() {
         if (this.domain.factoryList && this.domain.factoryList.length > 1) {
             this.domain.selectedFactoryIndex = 0;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex]
-            this.getFactoryData(this.domain.selectedFactory)
+            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
+            this.getFactoryData(this.domain.selectedFactory);
         }
-
     }
 
     lastRecord() {
         if (this.domain.factoryList && this.domain.factoryList.length > 1) {
             this.domain.selectedFactoryIndex = this.domain.factoryList.length - 1;
-            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex]
-            this.getFactoryData(this.domain.selectedFactory)
+            this.domain.selectedFactory = this.domain.factoryList[this.domain.selectedFactoryIndex];
+            this.getFactoryData(this.domain.selectedFactory);
         }
     }
 
