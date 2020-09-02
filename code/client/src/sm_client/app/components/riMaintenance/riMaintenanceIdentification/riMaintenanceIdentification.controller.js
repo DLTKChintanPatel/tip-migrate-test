@@ -1,4 +1,4 @@
-// LINT_TAG 979B98425F178072A0BBAC7AFFE53FEC96DA88F9626754FFBB3D021940E3556A
+// LINT_TAG 5AEFC6606385A7423A257E5DD372BE3EE3B7227F2D65E42C4F7F559C5E6B1F52
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -878,7 +878,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType":             "number",
                 "displayLabelID":          "QUANTITY_ACCEPTED",
                 "isVisible":               true,
-                "isReadOnly":              this.domain.isFieldsReadOnly,
+                "isReadOnly":              this.domain.isFieldsReadOnly || (!this.domain.recordNew && this.domain.riPwAdmin.editQtysOnMaint != 'T'),
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
@@ -897,7 +897,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType":             "number",
                 "displayLabelID":          "QUANTITY_RTV",
                 "isVisible":               true,
-                "isReadOnly":              this.domain.isFieldsReadOnly,
+                "isReadOnly":              this.domain.isFieldsReadOnly || (!this.domain.recordNew && this.domain.riPwAdmin.editQtysOnMaint != 'T'),
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
@@ -916,7 +916,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType":             "number",
                 "displayLabelID":          "QUANTITY_NCR",
                 "isVisible":               true,
-                "isReadOnly":              this.domain.isFieldsReadOnly,
+                "isReadOnly":              this.domain.isFieldsReadOnly || (!this.domain.recordNew && this.domain.riPwAdmin.editQtysOnMaint != 'T'),
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
@@ -935,7 +935,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType":             "number",
                 "displayLabelID":          "QUANTITY_SCRAPPED",
                 "isVisible":               true,
-                "isReadOnly":              this.domain.isFieldsReadOnly,
+                "isReadOnly":              this.domain.isFieldsReadOnly || (!this.domain.recordNew && this.domain.riPwAdmin.editQtysOnMaint != 'T'),
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
@@ -954,7 +954,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType":             "number",
                 "displayLabelID":          "QUANTITY_DESTROYED_IN_TEST",
                 "isVisible":               true,
-                "isReadOnly":              this.domain.isFieldsReadOnly,
+                "isReadOnly":              this.domain.isFieldsReadOnly || (!this.domain.recordNew && this.domain.riPwAdmin.editQtysOnMaint != 'T'),
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
@@ -973,7 +973,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType":             "number",
                 "displayLabelID":          "QUANTITY_STOCKED",
                 "isVisible":               true,
-                "isReadOnly":              this.domain.isFieldsReadOnly,
+                "isReadOnly":              this.domain.isFieldsReadOnly || (!this.domain.recordNew && this.domain.riPwAdmin.editQtysOnMaint != 'T'),
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
