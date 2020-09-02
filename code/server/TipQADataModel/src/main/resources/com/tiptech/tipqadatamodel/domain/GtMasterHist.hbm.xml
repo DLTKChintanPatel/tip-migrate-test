@@ -201,7 +201,7 @@
       </column>
     </property>
     <property name="accuracy" type="string">
-      <column length="25" name="ACCURACY">
+      <column length="50" name="ACCURACY">
         <comment>Accuracy: A user-defined field to collect data relative to the accuracy of a tool, gauge, etc. within the Gage and Tool Module. This is only applicable to
                 Screen Type Measurement and Test 1 or 2.</comment>
       </column>

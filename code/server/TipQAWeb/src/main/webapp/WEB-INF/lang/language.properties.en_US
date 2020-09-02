@@ -9693,3 +9693,4 @@ PRESENT_WARNING_MESSAGE_IF_RETEST_IS_CHECKED_FOR_A_SERIAL_NUM_PAN_COMB=Present W
 THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE = The Serial Number / Part Number Combination is not on file.
 WOULD_YOU_LIKE_TO_CREATE_A_WO_QTY_FOR_ALL_OPERATIONS_WITH_UNASSIGNED_OPEN_QTY = Would you like to create a Working Quantity for all Operations with an Unassigned open Quantity?
 RECEIVER_HAS_NO_REMAINING_OPEN_QTY_PLEASE_ENTER_ALLOCATED_LOT = Receiver has no remaining open quantity for this Lot Code to allocate. Please enter allocated Lot Code or cancel.
+WHEN_USING_BOM_WHEN_CREATING_A_NEW_TRACEABLE_CONFIGURATION_AND_WORK_ORDER_IS_NA_SEARCH_FOR_PART_REVISIONS = When using BOM when creating a new Traceable Configuration and Work Order is N/A search for all Part Revisions
