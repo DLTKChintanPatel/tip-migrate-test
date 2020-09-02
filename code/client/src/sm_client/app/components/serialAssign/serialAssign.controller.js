@@ -1,4 +1,4 @@
-// LINT_TAG ED1957D59494E4F768606188BBEA8FA70B159CB7073CF94CCE0CD371280EBFF7
+// LINT_TAG D59100373BE5766C8CFECF2A606D30942097A20494A993E1CBEC058E574B4B2D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2039,6 +2039,7 @@ class SerialAssignController extends ComponentController {
                             angular.element( '#bomPartRevisionModal' ).modal( 'show' );
                             getGridInstance(this.selectBOMPartRevContainer).clearSelection();
                             getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                            this.configurationPartRev = this.snBOMUpperList[0].ulPartRev;
                         }
                     }
                 } else {
