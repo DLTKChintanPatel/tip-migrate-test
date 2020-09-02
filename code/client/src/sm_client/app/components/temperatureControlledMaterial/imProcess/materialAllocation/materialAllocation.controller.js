@@ -340,10 +340,10 @@ class MaterialAllocationController extends ComponentController {
                         result.workOrder.workingQty = result.workOrder.orderQty;
                     }
                     this.domain.upperGridData.push(result.workOrder);
-                    if (this.domain.upperGridData.length == 1) {
-                        let dataGrid = getGridInstance(this.upperGridContainer);
-                        dataGrid.selectRows(result.workOrder);
-                    }
+
+                    let dataGrid = getGridInstance(this.upperGridContainer);
+                    dataGrid.selectRows(result.workOrder);
+
                     this.clearWorkOrder();
                     this.focusId('workOrderMetarialAllocation');
                 }
