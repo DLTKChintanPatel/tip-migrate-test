@@ -1528,7 +1528,7 @@ public class TrainingManagementService {
             tmPersonnelBum.setInstructor("F"); 
         }
         BeanUtils.copyProperties(tmPersonnel , tmPersonnelDTO);
-        String[] ignorProps = {"allowBuAccess", "tmPersonnelBumPk"};
+        String[] ignorProps = {"tmPersonnelBumPk"};
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelBum, ignorProps);
         TmPersonnelBumAudit tmPersonnelBumAudit =  new TmPersonnelBumAudit();
         trainingManagementDAO.saveUpdateObject(tmPersonnelBum);
