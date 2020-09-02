@@ -1,4 +1,4 @@
-// LINT_TAG 3B312203113FBFBEA959E2328450E8CA7A4874B80C2948789D4BA845F194BA84
+// LINT_TAG 1FBB571ADCE5DCD389894A63DEBB5D09964A5CE347E6CACAE8D94DDD7A27EDC9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -23,7 +23,7 @@ class ProcessCodeFindFormController {
     }
 
     initialize() {
-        $('#processCodeQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#processCodeQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#processCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#processCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
@@ -48,6 +48,8 @@ class ProcessCodeFindFormController {
             screen = "AM";
         } else if (parentScope.name == "ipInspect") {
             screen = "IP";
+        } else if (parentScope.name == "ncIdentification") {
+            screen = "NC_IDENTIFICATION";
         }
         this.processCodeListGridData = [];
         let params = {
