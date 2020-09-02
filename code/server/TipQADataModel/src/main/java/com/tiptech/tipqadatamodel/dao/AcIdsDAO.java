@@ -91,6 +91,7 @@ public class AcIdsDAO extends BaseDAO {
             }
 
             sqlQuery.addEntity(AcIds.class);
+            sqlQuery.setMaxResults(1);
             acIds = (AcIds) sqlQuery.uniqueResult();
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
