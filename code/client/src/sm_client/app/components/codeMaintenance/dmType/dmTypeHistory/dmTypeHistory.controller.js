@@ -109,7 +109,7 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
             $log.info('onSelectionChanged', e);
             // self.domain.clear();
             //this.loadHistoryData(e.currentSelectedRowKeys);
-        };
+        };  
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.loadHistoryData(e.data);
@@ -132,7 +132,7 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
         if (data && data.commentsMtsn > 0) {
             let memoRequestDto = {
                 "moduleType":   "DM",
-                "rStatus":      "I",
+                "rStatus":      "A",
                 "mtsn":         data.commentsMtsn,
                 "businessUnit": data.businessUnit
             };
