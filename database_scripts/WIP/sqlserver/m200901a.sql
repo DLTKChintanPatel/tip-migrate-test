@@ -27,6 +27,7 @@ Begin
 	-- ----------------------------------------------------------------------
 		
 	ALTER TABLE GT_MASTER ALTER COLUMN ACCURACY NVARCHAR(50) NULL;
+	ALTER TABLE GT_MASTER_HIST ALTER COLUMN ACCURACY NVARCHAR(50) NULL;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
