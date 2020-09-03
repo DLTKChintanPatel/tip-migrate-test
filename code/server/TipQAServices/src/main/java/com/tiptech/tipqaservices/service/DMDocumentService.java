@@ -824,10 +824,9 @@ public class DMDocumentService {
                 if(!isNullorEmpty(req.getUseHistory()) && ("T").equals(req.getUseHistory())){
                     dmType2.setDmTypePk(0l);
                 }
-                    Long commentsMtsnToSave = ((dmType != null && dmType.getCommentsMtsn() != null) ?
-                     dmType.getCommentsMtsn() : 0L);
+//                    Long commentsMtsnToSave = ((dmType != null && dmType.getCommentsMtsn() != null) ? dmType.getCommentsMtsn() : 0L);
                     long savedComments = memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(),
-                            commentsMtsnToSave);
+                            0L);
                 dmType2.setCommentsMtsn(savedComments);
                 DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType2);
                 dmType1.setDmType(dmType3);

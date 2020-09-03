@@ -533,7 +533,11 @@ public class SupplierPerformanceService {
                     
                     /* Prior month's NC Rating */
                     if (!isNull(priorSrVendorRateQm)) {
-                        if (spRatingResult.getNcRate().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {   //NOPMD
+                        if(spRatingResult.getRiDelivery().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.RECEIVE) && spRatingResult.getNcRate().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {
+                            //If there is receiving activity for current month but no NC activity that means Supplier is good.
+                            spRatingResult.getNcRate().setFinalRating(new BigDecimal(100));
+                            spRatingResult.getNcRate().setTrueRating(new BigDecimal(100));
+                        } else if (spRatingResult.getNcRate().getActivity().equals(EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE)) {   //NOPMD
 //                            spRatingResult.setNcRate(supplierPerformanceNonconformanceService.getPriorMonthNcRating(priorSrVendorRateQm));
                             spRatingResult.getNcRate().setFinalRating(supplierPerformanceNonconformanceService.getPriorMonthNcRating(priorSrVendorRateQm).getFinalRating());
                             spRatingResult.getNcRate().setTrueRating(supplierPerformanceNonconformanceService.getPriorMonthNcRating(priorSrVendorRateQm).getTrueRating());

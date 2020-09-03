@@ -29,6 +29,7 @@ BEGIN
 	  
     BEGIN
       EXECUTE IMMEDIATE 'ALTER TABLE GT_MASTER MODIFY ACCURACY VARCHAR2(50 CHAR)';
+      EXECUTE IMMEDIATE 'ALTER TABLE GT_MASTER_HIST MODIFY ACCURACY VARCHAR2(50 CHAR)';
     END;
     
 	  -- ----------------------------------------------------------------------
