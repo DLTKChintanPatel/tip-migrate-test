@@ -1,4 +1,4 @@
-// LINT_TAG AE131C9BE2B7FA3F3C8E407F11204B1C6FC68DEE89485619941E889A426F78E0
+// LINT_TAG 6A8B24DD15823890876CB38134C1DDD7A366289FB75809A923D70BC999064547
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -74,6 +74,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.QueryCriteria;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.AmCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCustomDataGetResponseDTO;
@@ -2605,23 +2606,15 @@ public class CustomDataCaptureService {
 
     private boolean isSrCustomDataModified(SrCustomData srCustomDataOld, NcCustomElementDataDTO elementData) {
         boolean respone = true;
-        if((StringHelper.isNullorEmpty(srCustomDataOld.getTextValue()) ? StringHelper.isNullorEmpty(elementData.getTextValue())
-                    : srCustomDataOld.getTextValue().equals(elementData.getTextValue()))
-                && ((srCustomDataOld.getNumberValue() == null) ? (elementData.getNumberValue() == null)
-                    : (srCustomDataOld.getNumberValue().compareTo(elementData.getNumberValue()) == 0))
-                && ((srCustomDataOld.getTextMtsn()== 0) ? (elementData.getTextMtsn() == 0)
-                    : srCustomDataOld.getTextMtsn() == elementData.getTextMtsn())
-                && ((srCustomDataOld.getAttachmentGrp()== 0) ? (elementData.getAttachmentGrp() == 0)
-                    : srCustomDataOld.getAttachmentGrp() == elementData.getAttachmentGrp())
-                && ((srCustomDataOld.getStartTime() == null) ? (elementData.getStartTime() == null)
-                    : (elementData.getStartTime() != null) && (srCustomDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
-                && ((srCustomDataOld.getEndTime()== null) ? (elementData.getEndTime() == null)
-                    : (elementData.getEndTime() != null) && (srCustomDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
-                && ((srCustomDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null)
-                    : (srCustomDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
+        if(StringHelper.areEqual(srCustomDataOld.getTextValue(), elementData.getTextValue())
+                && TipUtils.bigDecimalEqual(srCustomDataOld.getNumberValue(), elementData.getNumberValue())
+                && TipUtils.longEqual(srCustomDataOld.getTextMtsn(), elementData.getTextMtsn())
+                && TipUtils.longEqual(srCustomDataOld.getAttachmentGrp(), elementData.getAttachmentGrp())
+                && TipUtils.dateEqual(srCustomDataOld.getStartTime(), elementData.getStartTime())
+                && TipUtils.dateEqual(srCustomDataOld.getEndTime(), elementData.getEndTime())
+                && TipUtils.longEqual(srCustomDataOld.getElapsedTime(), elementData.getElapsedTime())
                 && (!elementData.isIsMemoTextChanged())
-                && ((srCustomDataOld.getDateValue() == null) ? (elementData.getDateValue() == null)
-                    : (elementData.getDateValue() != null) && (srCustomDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))) {
+                && TipUtils.dateEqual(srCustomDataOld.getDateValue(), elementData.getDateValue())) {
             respone = false;
         }
         return respone;
