@@ -1,4 +1,4 @@
-// LINT_TAG 44F8368817C4B5DB458A7678DAB10249A44B3363703DBF67CFF461378AD69B31
+// LINT_TAG 53C5AD379095730426DB963CA67A79D3FC74735A6209CE421DF7C30CF8412B0E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -538,11 +538,11 @@ class SupplierMasterController extends ComponentController {
 
         if (!this.isNullOrEmpty(smRecord) && !this.isNullOrEmpty(smRecord.supplier) && elementIdList.length > 0) {
             let params = {
-                "elementId":    elementIdList,
-                "vnumber":      smRecord.supplier,
-                "siteCode":     smRecord.siteCodem,
-                "screenName":   this.name,
-                "businessUnit": smRecord.businessUnit
+                "elementIdList": elementIdList,
+                "vnumber":       smRecord.supplier,
+                "siteCode":      smRecord.siteCode,
+                "screenName":    this.name,
+                "businessUnit":  smRecord.businessUnit
             };
             return this.dataService.getSavedCustomElementDataForSr( params ).then(result => result.data).then( data => {
                 let message = data.message;
