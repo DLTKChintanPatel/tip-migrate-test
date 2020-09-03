@@ -1,15 +1,17 @@
-// LINT_TAG B7183AE7A39E3C496E29242735782ADD6BD6A3D5293C504D0AB5D6B2C27FE9CD
+// LINT_TAG 73F7AB6C9C3D0518731190BA9DA9487216E9C953B90D3BDABE5BB0EBA8311485
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
 import { openBinLocationFindForm } from '../../common/binLocationFindForm/binLocationFindForm.controller';
 import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
+import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import { openModelNumberFindForm } from '../../common/modelNumberFindForm/modelNumberFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -3250,7 +3252,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "ncCommodity",
-            "elementType":             "input",
+            "elementType":             "searchableinput",
             "displayLabelID":          "COMMODITY_CODE",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -3258,6 +3260,8 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncCommodity",
             "maxlength":               81,
+            "ngClickEventName":        "commodityFindForm",
+            "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
@@ -3266,7 +3270,7 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "ncModelNumber",
-            "elementType":             "input",
+            "elementType":             "searchableinput",
             "displayLabelID":          "NC_MODEL_NUMBER",
             "isVisible":               true,
             "drawRedBorder":           false,
@@ -3274,6 +3278,8 @@ class NcIdentificationController extends NonconformanceController {
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncModelNumber",
             "maxlength":               50,
+            "ngClickEventName":        "modelNumberFindForm",
+            "ngChangeEventName":       "dataModified",
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
@@ -5003,6 +5009,34 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncSupplier = selectedRow[0].supplier;
         this.dataModified();
         this.loadPartNumberDetails(this.ncRecord.ncPn);
+    }
+
+    commodityFindForm() {
+        this.findFormLoaded.commodity = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#commodityQuery').modal('show');
+            openCommodityFindForm(this, false);
+        }, 0);
+    }
+
+    commodityFindFormGridClickOK(rows) {
+        angular.element('#commodityQuery').modal('hide');
+        this.ncRecord.ncCommodity = rows[0].commRefNum;
+        this.dataModified();
+    }
+
+    modelNumberFindForm() {
+        this.findFormLoaded.model = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#modelNumberQuery').modal('show');
+            openModelNumberFindForm(this);
+        }, 0);
+    }
+
+    modelNumberFindFormGridClickOK(row) {
+        angular.element('#modelNumberQuery').modal('hide');
+        this.ncRecord.ncModelNumber = row.modelNumber;
+        this.dataModified();
     }
 
     openCustomerFindForm() {
