@@ -1,4 +1,4 @@
-// LINT_TAG 29F962751E6723FAF576D8A7300D797EC9F8320870AD16DB3E269F609C0E0DD0
+// LINT_TAG EA18B216D2CA788CA97A0E65866BAD4DE8A01435252F95DE598A092FAD70517A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1512,9 +1512,7 @@ public class CustomElementDAO extends BaseDAO {
                 "LEFT JOIN SR_CUSTOM_DATA B\n" +
                 "ON A.ELEMENT_ID = B.ELEMENT_ID\n" +
                 "AND A.V_NUMBER = B.V_NUMBER\n" );
-        if(!StringHelper.isNullorEmpty(siteCode)) {
-            sql.append("AND A.SITE_CODE = B.SITE_CODE\n ");
-        }
+        sql.append("AND A.SITE_CODE = B.SITE_CODE\n ");
         sql.append("AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
                 "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
                 "AND A.REVISION < B.REVISION\n" +
@@ -1525,6 +1523,8 @@ public class CustomElementDAO extends BaseDAO {
                 "AND (A.SCREEN_NAME = :screenName)\n");
         if(!StringHelper.isNullorEmpty(siteCode)) {
             sql.append(" AND A.SITE_CODE = :siteCode \n ");
+        } else {
+            sql.append(" AND A.SITE_CODE IS NULL \n ");
         }
 
         Session session = sessionFactory.getCurrentSession();
