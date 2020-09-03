@@ -1,4 +1,4 @@
-// LINT_TAG C3C14992EF199E081F93930F226B285F0BA3F4807883FACCE49EEFF7CF5C9D3
+// LINT_TAG 9D25B2C71FFD92BC012EAA186D746CD74A18168027492E36BB8164565E23EE21
 'use strict';
 import $log from 'hlog';
 
@@ -89,6 +89,10 @@ class ShopFloorExecutionService {
 
     getSFEInstructionData(request) {
         return this.dataService.getSFEInstructionData(request).then(result => result.data);
+    }
+
+    getTraceableConfigList ( params ) {
+        return this.dataService.getTraceableConfigList( params ).then( result => result.data );
     }
 
     getOpListGridColumns(lang) {

@@ -1,4 +1,4 @@
-// LINT_TAG F73DD61A72072F7AC0BA5DE9F0063C9165AA2365BB939A494C4541DC7B2BAB14
+// LINT_TAG E89ACEC4B1652FC342A01E2FE146377874728E7D439703F531916D5714D3C94B
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -246,6 +246,12 @@ class TcListController extends TraceableConfigurationController {
                     if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         angular.element('#warningMessageTcList').modal('show');
+                        this.traceableConfigList = [];
+                        this.domain.tcList = [];
+                        this.mapSource = new DevExpress.data.DataSource({
+                            "store":    this.domain.tcList,
+                            "paginate": false
+                        });
                     } else {
                         this.traceableConfigList = data.tcList;
                         this.domain.tcList = this.traceableConfigList;
