@@ -1,4 +1,4 @@
-// LINT_TAG 59F3B39F30294E02A94F11F9797DFE41CBBE67FA9F94E49B6D8D4E7B904FCDB7
+// LINT_TAG 8DF89F848C6B918DA51C5998EB445919C737E2A52137DFA8228694F5E4D7834E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -423,11 +423,13 @@ public class SupplierMasterDAO {
             supplier.setEntidDCageCode((String)item[51]);
             supplier.setEntidLdDoDaac((String)item[52]);
             supplier.setEntidUnDuns((String)item[53]);
+            int startIndexForAdditionalFields = 54;
             if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
                 supplier.setQualityContact((String) item[54]);
                 supplier.setQualityContactPhone((String) item[55]);
                 supplier.setQualityContactEmail((String) item[56]);
                 supplier.setSiteCode((String)item[57]);
+                startIndexForAdditionalFields = 58;
             }
             
             getRatingInfo(supplier, buInfo);
@@ -435,17 +437,14 @@ public class SupplierMasterDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if ( selects.size() > 0 ) {
-                int i = 53;
-                if ("T".equals(buInfo.getActivateSupplierBySiteCode())) {
-                    i = 57;
-                }
+                int i = startIndexForAdditionalFields;
                 for ( SelectDTO s : selects ) {
-                    i++;
                     CustomDataDTO data = new CustomDataDTO();
                     data.setName(s.getSelectAs());
                     data.setDisplayName(s.getDisplayKey());
                     data.setCustomValue(item[i]);
                     addFields.add(data);
+                    i = i + 1;
                 }
             }
             supplier.setAdditionalFields(addFields);
