@@ -9694,3 +9694,5 @@ THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_NOT_ON_FILE = The Serial Number / Part N
 WOULD_YOU_LIKE_TO_CREATE_A_WO_QTY_FOR_ALL_OPERATIONS_WITH_UNASSIGNED_OPEN_QTY = Would you like to create a Working Quantity for all Operations with an Unassigned open Quantity?
 RECEIVER_HAS_NO_REMAINING_OPEN_QTY_PLEASE_ENTER_ALLOCATED_LOT = Receiver has no remaining open quantity for this Lot Code to allocate. Please enter allocated Lot Code or cancel.
 WHEN_USING_BOM_WHEN_CREATING_A_NEW_TRACEABLE_CONFIGURATION_AND_WORK_ORDER_IS_NA_SEARCH_FOR_PART_REVISIONS = When using BOM when creating a new Traceable Configuration and Work Order is N/A search for all Part Revisions
+TRACEABLE_CONFIGURATION_IS_NOT_REQUIRED_NONE_EXIST_FOR_WO = A Traceable Configuration is not required and none exist for this Work Order.
+TRACEABLE_CONFIGURATION_IS_REQUIRED_NONE_EXIST_FOR_WO = A Traceable Configuration record is required but none exist for this Work Order.
