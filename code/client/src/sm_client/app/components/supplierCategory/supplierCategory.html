@@ -669,10 +669,6 @@
                             <select ng-model="vm.capabilityValidate" ng-options="code for code in vm.capabilityValidations" class="form-control" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].CAPABILITY, 'Validation', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:80')"></select>
                         </div>
                         <div class="equal-margin">
-                            <label class="wrap-lablel" style="width:100px;" ng-attr-title="{{vm.vari[0].SUPPLIER_TYPE}}" >{{vm.vari[0].SUPPLIER_TYPE}}</label>
-                            <select ng-model="vm.vendorTypeValidate" ng-options="code for code in vm.supplierTypeValidations" class="form-control" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].SUPPLIER_TYPE, 'Validation', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:81')"></select>
-                        </div>
-                        <div class="equal-margin">
                             <label class="wrap-lablel" style="width:120px;" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}" >{{vm.vari[0].COMMODITY_CODE}}</label>
                             <select ng-model="vm.commodityValidate" ng-options="code for code in vm.commodityCodeValidations" class="form-control" ng-disabled="vm.domain.isSrSetupReadOnly" ng-change="vm.updateField()" ng-focus="vm.helpModalListener(vm.vari[0].COMMODITY_CODE, 'Validation', '02a1cf8edbe4b78dfeeb122dc9b28a330f103c0eb691e61a11f4b9f6fce64034:82')"></select>
                         </div>
