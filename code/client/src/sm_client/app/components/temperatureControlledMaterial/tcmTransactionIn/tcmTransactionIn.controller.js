@@ -1,4 +1,4 @@
-// LINT_TAG D2E10A9982A07B622058028ADA25A64F6197EDD2EBFFED72F13AFE9E8058951D
+// LINT_TAG 398DA1F031C57CB6107247A85909269C7EDC4F4174D1D33CE7169BE612C7E3CF
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -313,7 +313,7 @@ class TcmTransactionInController extends ComponentController {
         });
     }
 
-    submitTransactions() {
+    submitTransactions(validateAssetNumber = true) {
         if (this.currentRecord.inventoryStatus && (
             this.currentRecord.transactionType != 'WorkOrder' ||
                 this.currentRecord.allocationStatus
@@ -329,11 +329,32 @@ class TcmTransactionInController extends ComponentController {
                         "transactionType":           this.currentRecord.transactionType,
                         "storageType":               this.currentRecord.storageType,
                         "materialExpirSupOverrides": this.materialExpirSupOverrides,
-                        "loginId":                   this.userData.loginId
+                        "loginId":                   this.userData.loginId,
+                        "validateAssetNumber":       validateAssetNumber
                     };
                     this.tcmTransactionInService.saveTcmTransactionInRecord(params).then(data => {
                         if (data.message) {
-                            this.showWarningMessage(data.message);
+                            if (data.message == "ASSET_NUMBER_WARN") {
+                                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                        this.submitTransactions(false);
+                                    } else {
+                                        this.$timeout(() => {
+                                            $('#assetNumberFld').focus();
+                                        }, 100);
+                                    }
+                                });
+                                return;
+                            } else if (data.message == "ASSET_NUMBER_INVALID" || data.message == "TOOL_NUM_REQUIRED" || data.message == "ASSET_NUMBER_INVALID_AND_NOT_EMPTY") {
+                                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                    this.$timeout(() => {
+                                        $('#assetNumberFld').focus();
+                                    }, 100);
+                                });
+                                return;
+                            } else {
+                                this.showWarningMessage(data.message);
+                            }
                         } else {
                             if (data.transactionPkList && this.tcmSetup.autoGenLabel == 'T') {
                                 this.printSheet(data.transactionPkList);

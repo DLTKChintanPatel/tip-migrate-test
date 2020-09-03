@@ -1,4 +1,4 @@
-// LINT_TAG 3C9289B948B0A8E614D2FC931DB2D3E566A0A84317B548877A413660ACB62A2F
+// LINT_TAG B7B40DCC932FE6BC71B9B3DB00BDC2EAC2C4765DC34DCE277482F39CDFE8579A
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 import { openDispositionCodeFindForm } from '../../../../common/dispositionCodeFindForm/dispositionCodeFindForm.controller';
 
 class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
-    constructor(ncTypeSetupDispCodeRelationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, $compile){
+    constructor(ncTypeSetupDispCodeRelationService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout, $compile) {
         super('ncTypeSetupDispCodeRelation', dataService, nctypesetupdomain, ncTypeSetupDispCodeRelationService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -54,12 +54,11 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
             self.isGridDataModified = false;
             self.loadGridData();
         } );
-        
 
         this.loadGridData();
     }
 
-    loadGridData(){
+    loadGridData() {
         let self = this;
         this.dataLoading = true;
         this.manageScreenAccess();
@@ -70,39 +69,38 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
         }, 300 );
         if ( this.vari ) {
             this.ncTypeDispCodeRelationListGridConfig = this.disCodeToNcTypeGetGridConfig( this );
-        } 
-    }
-
-    manageScreenAccess(){
-        this.isScreenReadOnlyGrid = false;
-        this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if(this.isNcTypeModuleViewOnly()){
-            this.isScreenReadOnlyGrid = true;
-            this.gridCanEdit = !this.isScreenReadOnlyGrid
         }
     }
 
-    getNcTypeToDispCodeTypeListData(){
-        if(this.domain.ncType && this.domain.ncType.typeCode){
-            let params ={
-                typeCode:       this.domain.ncType.typeCode,
-                businessUnit:   this.domain.ncType.businessUnit
-            }
+    manageScreenAccess() {
+        this.isScreenReadOnlyGrid = false;
+        this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        if (this.isNcTypeModuleViewOnly()) {
+            this.isScreenReadOnlyGrid = true;
+            this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        }
+    }
+
+    getNcTypeToDispCodeTypeListData() {
+        if (this.domain.ncType && this.domain.ncType.typeCode) {
+            let params = {
+                "typeCode":     this.domain.ncType.typeCode,
+                "businessUnit": this.domain.ncType.businessUnit
+            };
             this.ncTypeSetupDispCodeRelationService.getNcTypeToDispositionCodeList(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
+                if (data.message) {
+                    this.warningMessage = data.message;
                     angular.element("#dispCodeWarningMess").modal("show");
-                }
-                else{
+                } else {
                     this.ncTypeDispCodeRelationList = data.ncTypeToDispCodeList ? data.ncTypeToDispCodeList : [];
                     this.orignalGridData = [];
                     this.orignalGridData = angular.copy(this.ncTypeDispCodeRelationList);
                 }
-            })
+            });
         }
     }
 
-    disCodeToNcTypeGetGridConfig(self){
+    disCodeToNcTypeGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getDispCodeToNcTypeListColumn( this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -122,7 +120,7 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
             "dataSource": 'vm.results',
         };
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": this.gridCanEdit,
             // "allowDeleting": this.gridCanEdit,
             // "allowAdding":   this.gridCanEdit,
@@ -130,7 +128,7 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance( self.ncTypeDispCodeRelationListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && !this.newRecIndex) {
@@ -151,11 +149,11 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self.domain.disCodeList
+                                "store": self.domain.disCodeList
                             };
                             return dataSourceConfiguration;
                         },
-                        "valueExpr": 'disCode',
+                        "valueExpr":   'disCode',
                         "displayExpr": 'disCode'
                     };
                 }
@@ -163,13 +161,11 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-            // if ( e.parentType == 'dataRow' ) {
-                if ( e.dataField == 'disCode' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.maxLength = 3;
-                    self.columnValueChanged(e, "disCode");
-                }
-            // }
+            if ( e.parentType == 'dataRow' && e.dataField == 'disCode' ) {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.maxLength = 3;
+                self.columnValueChanged(e, "disCode");
+            }
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -194,18 +190,15 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
                 e.cancel = true;
             }
             // self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (self.isGridDataModified == false) {
-                let data =  e.selectedRowsData.length > 0? e.selectedRowsData[0] : null;
-                if(data){
+                let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
+                if (data) {
                     self.selectedRelationIndex = self.ncTypeDispCodeRelationList.indexOf(data);
-
-                }
-                else{
-                    self.selectedRelationIndex = self.ncTypeDispCodeRelationList.length-1;
+                } else {
+                    self.selectedRelationIndex = self.ncTypeDispCodeRelationList.length - 1;
                 }
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
@@ -221,9 +214,9 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
             // if ( this.itemMasterRecord.businessUnit != this.userData.businessUnit ) {
             //     e.cancel = true;
             // } else {
-                let defer = $.Deferred();
-                this.deleteRow( e.data, defer, e);
-                e.cancel = defer.promise();
+            let defer = $.Deferred();
+            this.deleteRow( e.data, defer, e);
+            e.cancel = defer.promise();
             // }
         };
         gridConfig.stateStoring = initGridStateStoring( self, self.ncTypeDispCodeRelationListGridContainer, self.ncTypeDispCodeRelationListGenericName );
@@ -235,54 +228,56 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
         return gridConfig;
     }
 
-    getDispCodeToNcTypeListColumn(lang){
+    getDispCodeToNcTypeListColumn(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'disCode',
+                "alignment":    'center',
+                "dataField":    'disCode',
                 "allowEditing": true,
-                caption: lang.DISPOSITION_CODE,
+                "caption":      lang.DISPOSITION_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'description',
+                "alignment":    'center',
+                "dataField":    'description',
                 "allowEditing": false,
-                caption: lang.DESCRIPTION,
-                cssClass: 'readonly'
+                "caption":      lang.DESCRIPTION,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'origBusinessUnit',
+                "alignment":    'center',
+                "dataField":    'origBusinessUnit',
                 "allowEditing": false,
-                caption: lang.ORIGINATING_BUSINESS_UNIT,
-                cssClass: 'readonly',
+                "caption":      lang.ORIGINATING_BUSINESS_UNIT,
+                "cssClass":     'readonly',
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
+                "alignment":    'center',
+                "dataField":    'whoModified',
                 "allowEditing": false,
-                caption: lang.WHO_MODIFIED,
-                cssClass: 'readonly',
+                "caption":      lang.WHO_MODIFIED,
+                "cssClass":     'readonly',
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
+                "alignment":    'center',
+                "dataField":    'dateModified',
                 "allowEditing": false,
-                dataType: "date",
-                caption: lang.DATE_MODIFIED,
-                cssClass: 'readonly',
+                "dataType":     "date",
+                "caption":      lang.DATE_MODIFIED,
+                "cssClass":     'readonly',
             }
         ];
         return columns;
     }
 
-    columnValueChanged(e, fieldName){
+    columnValueChanged(e, fieldName) {
         let self = this;
         e.editorOptions.onValueChanged = function (args) {
             $log.info('onValueChanged', args);
-            e.row.data[fieldName] = args.value;
-            e.row.data.isEdited = "T";
-            self.dataChangedInGrid();
+            if (e.row && e.row.data) {
+                e.row.data[fieldName] = args.value;
+                e.row.data.isEdited = "T";
+                self.dataChangedInGrid();
+            }
         };
     }
 
@@ -292,48 +287,45 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
         }
     }
 
-    cancelChange(){
+    cancelChange() {
         this.ncTypeDispCodeRelationList = angular.copy(this.orignalGridData);
         getGridInstance(this.ncTypeDispCodeRelationListGridContainer).refresh();
         this.isGridDataModified = false;
     }
 
-    addRow(){
-        let row ={            
-            "ncTypeCcCdRelPk":          0,
-            "ncType":                   this.domain.ncType.typeCode,
-            "disCode":                "",
-            "origBusinessUnit":         "",
-            "businessUnit":             this.domain.ncType.businessUnit,
-            "isNew":                    "T",
-            "isEdited":                 "F",
-            "isDelete":                 "F"
-        }
+    addRow() {
+        let row = {
+            "ncTypeCcCdRelPk":  0,
+            "ncType":           this.domain.ncType.typeCode,
+            "disCode":          "",
+            "origBusinessUnit": "",
+            "businessUnit":     this.domain.ncType.businessUnit,
+            "isNew":            "T",
+            "isEdited":         "F",
+            "isDelete":         "F"
+        };
         this.ncTypeDispCodeRelationList.push(row);
         this.selectedRelationIndex = this.ncTypeDispCodeRelationList.length - 1;
         this.newRecIndex = this.selectedRelationIndex;
         let dataGrid = getGridInstance(this.ncTypeDispCodeRelationListGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
         this.dataChangedInGrid();
-
     }
-
-
 
     saveData (ncTypeDispCodeRelationList) {
         let error = false;
-        for(let i = 0;i<ncTypeDispCodeRelationList.length;i++){
-            if(!this.ncTypeDispCodeRelationList[i].disCode){
-                this.warningMessage = this.vari[0].PLEASE_ENTER_DEFECT_CODE
+        for (let i = 0;i < ncTypeDispCodeRelationList.length;i++) {
+            if (!this.ncTypeDispCodeRelationList[i].disCode) {
+                this.warningMessage = this.vari[0].PLEASE_ENTER_DEFECT_CODE;
                 angular.element( "#dispCodeWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
         }
-        if(!error){
-            for(let i = 0;i<ncTypeDispCodeRelationList.length && !error;i++){
-                for(let j =0;j<this.orignalGridData.length && ncTypeDispCodeRelationList[i].isEdited == "T" && !error;j++){
-                    if( this.orignalGridData[j].disCode == ncTypeDispCodeRelationList[i].disCode){
+        if (!error) {
+            for (let i = 0;i < ncTypeDispCodeRelationList.length && !error;i++) {
+                for (let j = 0;j < this.orignalGridData.length && ncTypeDispCodeRelationList[i].isEdited == "T" && !error;j++) {
+                    if ( this.orignalGridData[j].disCode == ncTypeDispCodeRelationList[i].disCode) {
                         this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_DEFECT_CODE_EXIST;
                         angular.element( "#dispCodeWarningMess" ).modal( "show" );
                         error = true;
@@ -342,10 +334,10 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
                 }
             }
         }
-        if(!error){
+        if (!error) {
             let params = {
-                ncTypeToDispCodeRelationList: ncTypeDispCodeRelationList,
-                businessUnit: this.domain.ncType.businessUnit,
+                "ncTypeToDispCodeRelationList": ncTypeDispCodeRelationList,
+                "businessUnit":                 this.domain.ncType.businessUnit,
             };
             this.ncTypeSetupDispCodeRelationService.createUpdateDeleteNcTypeToDispCodeList( params ).then( data =>{
                 $log.info( 'Received: ', data );
@@ -354,8 +346,7 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
                         this.warningMessage = this.vari[0].DUPLICATE_NC_TYPE_TO_DISP_CODE_EXIST;
                     } else if ( data.message == "INVALID_DISP_CODE" ) {
                         this.warningMessage = this.vari[0].INVALID_DEFECT_CODE;
-                    }
-                    else{
+                    } else {
                         this.warningMessage = data.message;
                     }
                     angular.element( "#dispCodeWarningMess" ).modal( "show" );
@@ -388,8 +379,8 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
             row.isDelete = "T";
             ncTypeToDispCodeArray.push(row);
             let params = {
-                ncTypeToDispCodeRelationList: ncTypeToDispCodeArray,
-                businessUnit: this.domain.ncType.businessUnit,
+                "ncTypeToDispCodeRelationList": ncTypeToDispCodeArray,
+                "businessUnit":                 this.domain.ncType.businessUnit,
             };
             this.ncTypeSetupDispCodeRelationService.createUpdateDeleteNcTypeToDispCodeList( params ).then( data =>{
                 if ( data.message ) {
@@ -408,48 +399,47 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
         }
     }
 
-    openMultiSelectDispCodeFindForm(){
+    openMultiSelectDispCodeFindForm() {
         angular.element("#dispositionCodeQuery").modal("show");
         openDispositionCodeFindForm(this, true);
     }
 
-    dispositionCodeFindFormMultipleGridClickOK(selectedRowData){
-        if(selectedRowData && selectedRowData.length > 0){
-            for(let i = 0;i<selectedRowData.length;i++){
-                let row ={            
-                    "ncTypDisCdRelPk":          0,
-                    "ncType":                   this.domain.ncType.typeCode,
-                    "disCode":                  selectedRowData[i].disCode,
-                    "origBusinessUnit":         selectedRowData[i].businessUnit,
-                    "businessUnit":             this.domain.ncType.businessUnit,
-                    "isNew":                    "T",
-                    "isEdited":                 "F",
-                    "isDelete":                 "F"
-                }
+    dispositionCodeFindFormMultipleGridClickOK(selectedRowData) {
+        if (selectedRowData && selectedRowData.length > 0) {
+            for (let i = 0;i < selectedRowData.length;i++) {
+                let row = {
+                    "ncTypDisCdRelPk":  0,
+                    "ncType":           this.domain.ncType.typeCode,
+                    "disCode":          selectedRowData[i].disCode,
+                    "origBusinessUnit": selectedRowData[i].businessUnit,
+                    "businessUnit":     this.domain.ncType.businessUnit,
+                    "isNew":            "T",
+                    "isEdited":         "F",
+                    "isDelete":         "F"
+                };
                 this.ncTypeDispCodeRelationList.push(row);
             }
             this.selectedRelationIndex = this.ncTypeDispCodeRelationList.length - 1;
             this.newRecIndex = this.selectedRelationIndex;
             let dataGrid = getGridInstance(this.ncTypeDispCodeRelationListGridContainer);
             dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
-            this.dataChangedInGrid()
+            this.dataChangedInGrid();
             this.saveData(this.ncTypeDispCodeRelationList);
         }
     }
 
-    getDispCodeList(){
-        if(this.domain.disCodeList && this.domain.disCodeList.length == 0){
-            let params ={
-                disCode: "",
-                disLongDesc: "",
-                businessUnit: this.userData.businessUnit
-            }
+    getDispCodeList() {
+        if (this.domain.disCodeList && this.domain.disCodeList.length == 0) {
+            let params = {
+                "disCode":      "",
+                "disLongDesc":  "",
+                "businessUnit": this.userData.businessUnit
+            };
             this.dataService.findDispositionCodeList(params).then(data =>{
-                if(data.data.message){
+                if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#dispCodeWarningMess').modal('show');
-                }
-                else{
+                } else {
                     this.domain.disCodeList = data.data.dispositionCodeList;
                 }
             });
@@ -482,7 +472,6 @@ class ncTypeSetupDispCodeRelationController extends ncTypeSetupController {
         }
         return doLogout;
     }
-
 }
 
 export default ncTypeSetupDispCodeRelationController;

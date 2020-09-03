@@ -1,4 +1,4 @@
-// LINT_TAG EC1FDC2A3CC6EDC5F545E800A8472C8AFC066394906CF2F0D54BCB922BE2F897
+// LINT_TAG DC7A98F3458E3790BF3E0594579194F7B94682408F530A10A236FF4C80E7615F
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -309,7 +309,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "loginid") {
+            if (e.dataField == "loginid" && e.parentType == 'dataRow') {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.loginid = args.value;
