@@ -1,4 +1,4 @@
-// LINT_TAG 6A8B24DD15823890876CB38134C1DDD7A366289FB75809A923D70BC999064547
+// LINT_TAG 96305B5FF39FB2BF7CED4A9A9DA464A5DA2C1CF238BACB89A4203AC519FE71BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2531,7 +2531,7 @@ public class CustomDataCaptureService {
         SrCustomDataGetResponseDTO response = new SrCustomDataGetResponseDTO();
         if(request.getElementIdList() != null && !request.getElementIdList().isEmpty() && !StringHelper.isNullorEmpty(request.getScreenName())) {
             List<Long> elementIdList = request.getElementIdList();
-            List<SrCustomData> savedData = customElementDao.getSrCustomElementsData(request.getVnumber(), request.getSiteCode(),
+            List<SrCustomData> savedData = customElementDao.getSrCustomElementsData(request.getVnumber(),
                     request.getScreenName(), elementIdList, request.getBusinessUnit());
             response.setCustomElementsData(savedData);
         }
@@ -2543,18 +2543,18 @@ public class CustomDataCaptureService {
         boolean success = true;
         if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty() && !StringHelper.isNullorEmpty(req.getScreenName())) {
             success = this.saveSrCustomElementData(req.getCustomElementsData(), req.getLoginId(), req.getVnumber(),
-                    req.getSiteCode(), req.getScreenName(), req.getBusinessUnit());
+                    req.getScreenName(), req.getBusinessUnit());
         }
         response.setSuccess(success);
         return response;
     }
 
-    public boolean saveSrCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, String vnumber, String siteCode,
+    public boolean saveSrCustomElementData(List<NcCustomElementDataDTO> elementDataList, String whoModified, String vnumber,
                                            String screenName, String businessUnit) throws Exception {
         boolean success = true;
         for(NcCustomElementDataDTO elementData : elementDataList){
             SrCustomData srCustomDataOld = customElementDao.getAlreadySrSavedDataForElement(elementData.getElementId(), vnumber,
-                    siteCode, screenName, businessUnit);
+                    screenName, businessUnit);
             SrCustomData srCustomData = new SrCustomData();
             if(srCustomDataOld != null) {
                 if(!isSrCustomDataModified(srCustomDataOld, elementData)) {
@@ -2571,7 +2571,6 @@ public class CustomDataCaptureService {
                 srCustomData.setScreenName(screenName);
                 srCustomData.setBusinessUnit(businessUnit);
                 srCustomData.setVnumber(vnumber);
-                srCustomData.setSiteCode(siteCode);
             }
             //Starts--------actual data attributes
             if(elementData.isIsMemoTextChanged()) {

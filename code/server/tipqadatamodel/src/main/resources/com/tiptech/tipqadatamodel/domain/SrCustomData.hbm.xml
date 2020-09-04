@@ -45,9 +45,6 @@
         <property name="vnumber" type="string">
             <column name="V_NUMBER" length="30" not-null="true"/>
         </property>
-        <property name="siteCode" type="string">
-            <column name="SITE_CODE" length="15"/>
-        </property>
         <property name="screenName" type="string">
             <column name="SCREEN_NAME" length="80"/>
         </property>

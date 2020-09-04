@@ -1,4 +1,4 @@
-// LINT_TAG 3165DAFA48FF19887674D03B625A845F7D7BAB553A8C1D5BAD34DD7A6CCD840B
+// LINT_TAG C26C38CD4AF1F0233B73BDB7141208AC43A8BDF3EBFD6D3C4FFB582CCF5F3E8
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -9,7 +9,6 @@ public class SrCustomDataSaveRequestDTO {
     private List<NcCustomElementDataDTO> customElementsData;
     private String loginId;
     private String vnumber;
-    private String siteCode;
     private String screenName;
     private String businessUnit;
 
@@ -35,14 +34,6 @@ public class SrCustomDataSaveRequestDTO {
 
     public void setVnumber(String vnumber) {
         this.vnumber = vnumber;
-    }
-
-    public String getSiteCode() {
-        return siteCode;
-    }
-
-    public void setSiteCode(String siteCode) {
-        this.siteCode = siteCode;
     }
 
     public String getScreenName() {

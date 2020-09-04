@@ -1,4 +1,4 @@
-// LINT_TAG 3D840EECF9EC0CC811225EA819103AEEACE3CA804AA2E9647273B2A5B7628F9D
+// LINT_TAG 941995D7849AD7DCABA8C959F6818EEA9485FF0C42A4C6D4E1C0B2EE6CA09582
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -8,7 +8,6 @@ import java.util.List;
 public class SrCustomDataGetRequestDTO {
     private List<Long> elementIdList;
     private String vnumber;
-    private String siteCode;
     private String screenName;
     private String businessUnit;
 
@@ -26,14 +25,6 @@ public class SrCustomDataGetRequestDTO {
 
     public void setVnumber(String vnumber) {
         this.vnumber = vnumber;
-    }
-
-    public String getSiteCode() {
-        return siteCode;
-    }
-
-    public void setSiteCode(String siteCode) {
-        this.siteCode = siteCode;
     }
 
     public String getScreenName() {

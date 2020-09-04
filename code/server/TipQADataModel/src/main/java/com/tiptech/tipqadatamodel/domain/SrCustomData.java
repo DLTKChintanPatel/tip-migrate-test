@@ -1,4 +1,4 @@
-// LINT_TAG 82A1C500EDEA17B898364EF1F7D91773347760A2ED4DA0D2998EE84AC6A0006A
+// LINT_TAG 3845A0B2DC49E1BA8289702D0D7F22228331B7724EB15C07001852419D8E3EE8
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -33,7 +33,6 @@ public class SrCustomData {
     private Date dateModified;
     private long revision;
     private String vnumber;
-    private String siteCode;
     private String screenName;
     private long GUiElementsFk;
     private long elementId;
@@ -144,14 +143,6 @@ public class SrCustomData {
 
     public void setVnumber(String vnumber) {
         this.vnumber = vnumber;
-    }
-
-    public String getSiteCode() {
-        return siteCode;
-    }
-
-    public void setSiteCode(String siteCode) {
-        this.siteCode = siteCode;
     }
 
     public String getScreenName() {

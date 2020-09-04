@@ -1,4 +1,4 @@
-// LINT_TAG EA18B216D2CA788CA97A0E65866BAD4DE8A01435252F95DE598A092FAD70517A
+// LINT_TAG 6A158A00B763978FF8C9546CF0A6F43338C203DC575A87049E40FBE379AEE7F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1504,15 +1504,13 @@ public class CustomElementDAO extends BaseDAO {
         return response;
     }
 
-    public List<SrCustomData> getSrCustomElementsData(String vnumber, String siteCode, String screenName,
-                                    List<Long> elementIdList, String businessUnit) {
+    public List<SrCustomData> getSrCustomElementsData(String vnumber, String screenName, List<Long> elementIdList, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                 "FROM SR_CUSTOM_DATA A\n" +
                 "LEFT JOIN SR_CUSTOM_DATA B\n" +
                 "ON A.ELEMENT_ID = B.ELEMENT_ID\n" +
                 "AND A.V_NUMBER = B.V_NUMBER\n" );
-        sql.append("AND A.SITE_CODE = B.SITE_CODE\n ");
         sql.append("AND A.SCREEN_NAME = B.SCREEN_NAME\n" +
                 "AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n" +
                 "AND A.REVISION < B.REVISION\n" +
@@ -1521,11 +1519,6 @@ public class CustomElementDAO extends BaseDAO {
                 "AND A.V_NUMBER = :vnumber \n" +
                 "AND A.BUSINESS_UNIT = :businessUnit \n" +
                 "AND (A.SCREEN_NAME = :screenName)\n");
-        if(!StringHelper.isNullorEmpty(siteCode)) {
-            sql.append(" AND A.SITE_CODE = :siteCode \n ");
-        } else {
-            sql.append(" AND A.SITE_CODE IS NULL \n ");
-        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -1533,33 +1526,24 @@ public class CustomElementDAO extends BaseDAO {
         query.setParameter("vnumber", vnumber);
         query.setParameter("screenName", screenName);
         query.setParameter("businessUnit", businessUnit);
-        if(!StringHelper.isNullorEmpty(siteCode)) {
-            query.setParameter("siteCode", siteCode);
-        }
         query.setParameterList("elementIdList", elementIdList);
         List<SrCustomData> result = query.list();
         return result;
     }
 
-    public SrCustomData getAlreadySrSavedDataForElement(long elementId, String vnumber, String siteCode, String screenName, String businessUnit) {
+    public SrCustomData getAlreadySrSavedDataForElement(long elementId, String vnumber, String screenName, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SrCustomData.class);
         Projection proj = Projections.max("revision");
         maxRevisionQuery.add(Restrictions.eq("elementId", elementId));
         maxRevisionQuery.add(Restrictions.eq("vnumber", vnumber));
         maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
-        if(!StringHelper.isNullorEmpty(siteCode)) {
-            maxRevisionQuery.add(Restrictions.eq("siteCode", siteCode));
-        }
         maxRevisionQuery.setProjection(proj);
 
         Criteria cr = session.createCriteria(SrCustomData.class);
         cr.add(Restrictions.eq("elementId", elementId));
         cr.add(Restrictions.eq("vnumber", vnumber));
         cr.add(Restrictions.eq("screenName", screenName));
-        if(!StringHelper.isNullorEmpty(siteCode)) {
-            cr.add(Restrictions.eq("siteCode", siteCode));
-        }
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         SrCustomData result = (SrCustomData) cr.uniqueResult();
