@@ -1,4 +1,4 @@
-// LINT_TAG 415AE6A4DC372AE3575BFE83E6ACC15BA1665BFF9A30FC61A07CA3267E85340C
+// LINT_TAG 27DE1947ED670B2CE48CC6D5CDDA2974271FB572F535591F371BF7771CAECBEF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -115,7 +115,7 @@ class SmAddressController extends SupplierMasterController {
 
         $scope.$on('SR_CATEGORY_UI_CONFIG_LOADED', (event, categoryInfo) => {
             if (categoryInfo) {
-                this.getSrSetupToSaveConfiguration(categoryInfo);
+                this.getSrSetupAndSaveConfiguration(categoryInfo);
             } else {
                 this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
                 this.loadUILayout();
@@ -956,7 +956,7 @@ class SmAddressController extends SupplierMasterController {
     enableDisableField() {
     }
 
-    getSrSetupToSaveConfiguration(categoryInfo) {
+    getSrSetupAndSaveConfiguration(categoryInfo) {
         this.getSrSetupRecord(categoryInfo).then(data => {
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);

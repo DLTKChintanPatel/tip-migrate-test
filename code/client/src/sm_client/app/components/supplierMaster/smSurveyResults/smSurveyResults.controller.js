@@ -1,4 +1,4 @@
-// LINT_TAG 7481D802A20A3ACFFCB3286EC96D1F88954D3F66828450F691294A8A7E4C98A1
+// LINT_TAG 1FF4E83CE7656AA5B17B664BFB8F85F5E827E8B8C1A26F077DF593975FF341E0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -80,7 +80,7 @@ class SmSurveyResultsController extends SupplierMasterController {
 
         $scope.$on('SR_CATEGORY_UI_CONFIG_LOADED', (event, categoryInfo) => {
             if (categoryInfo) {
-                this.getSrSetupToSaveConfiguration(categoryInfo);
+                this.getSrSetupAndSaveConfiguration(categoryInfo);
             } else {
                 this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
                 this.loadUILayout();
@@ -656,7 +656,7 @@ class SmSurveyResultsController extends SupplierMasterController {
         });
     }
 
-    getSrSetupToSaveConfiguration(categoryInfo) {
+    getSrSetupAndSaveConfiguration(categoryInfo) {
         this.getSrSetupRecord(categoryInfo).then(data => {
             this.supplierCategoryDomain.srCategorySpecificData.supplierCategory = data;
             this.domain.setSrSetup(this.supplierCategoryDomain.srCategorySpecificData.supplierCategory);
