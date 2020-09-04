@@ -1,4 +1,4 @@
-// LINT_TAG 53C5AD379095730426DB963CA67A79D3FC74735A6209CE421DF7C30CF8412B0E
+// LINT_TAG AAEEA41C315574E580BC463D26DFC78FD30E64713E9C417938320B29F5E38E75
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -492,7 +492,7 @@ class SupplierMasterController extends ComponentController {
     loadCustomElements() {
         let moduleFk = lodash.get(this.domain, 'srSetup.srSetupPk');
         let moduleRev = lodash.get(this.domain, 'srSetup.srCategoryRev');
-        let moduleSn = lodash.get(this.domain, 'srSetup.srCategoryRev');
+        let moduleSn = 0;
         let params = {
             "moduleFk":     moduleFk,
             "moduleRev":    moduleRev,

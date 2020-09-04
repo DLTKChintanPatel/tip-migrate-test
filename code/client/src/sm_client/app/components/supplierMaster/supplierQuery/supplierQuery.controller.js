@@ -1,4 +1,4 @@
-// LINT_TAG CE2156E1334E66694B98C1F34E42224B96E51609F5580E40CBF7D70952870C76
+// LINT_TAG 42866687756D305F996AD894E062781E2E2C410DC5788020AF8561683F6902BA
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -213,7 +213,9 @@ class SupplierQueryController extends SupplierMasterController {
                     self.domain.setCurrentSupplierNumber(self.smRowData.supplier);
                     self.domain.setSupplierBusinessUnit(self.smRowData.businessUnit);
                     self.domain.setSupplierReadOnly((self.smRowData.businessUnit == self.userData.businessUnit && self.smRowData.rstatus == 'A') ? false : true);
-                    self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
+                    self.timeout(() => {
+                        self.getSrSetupRecord(self.smRowData).then(data => self.domain.setSrSetup(data));
+                    }, 360);
                 }
             }
         };
