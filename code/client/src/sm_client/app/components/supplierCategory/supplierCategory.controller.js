@@ -1,4 +1,4 @@
-// LINT_TAG CED11A39A339F91BDEC9F21D9CFC4DDB58011EB43931713842A73AA50A63BD6D
+// LINT_TAG EF76BD16ABB30778E43E8533E821841862DC32F1B758C5FCCFD201FA7720BB95
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -12,8 +12,11 @@ class SupplierCategoryController extends ComponentController {
     constructor(dataService, supplierCategoryService, suppliercategorydomain, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService) {
         super('supplierCategory', dataService, $state, $q, $scope, suppliercategorydomain);
 
-        $("#list").css("display", "block");
-        $("#listTab").addClass(" active").css("height", "40px");
+        let currentState = lodash.get(this.$state, 'current.name');
+        if (!currentState.includes("suppliercategoryuiconfig")) {
+            $("#list").css("display", "block");
+            $("#listTab").addClass("active").css("height", "40px");
+        }
         $log.info('Suppier category Constructor for[', name, ']');
         this.$scope = $scope;
         this.$compile = $compile;
@@ -1715,8 +1718,8 @@ class SupplierCategoryController extends ComponentController {
                 break;
             default:
                 this.uiConfigTabActive = false;
+                this.$state.go("app.suppliercategory");
                 this.$timeout(()=> {
-                    this.$state.go("app.suppliercategory");
                     openTab($event, tabId);
                 }, 300);
                 break;

@@ -1,4 +1,4 @@
-// LINT_TAG E47BB4C0876D3427EA10AE1EE7D350078F792E0FE445DB27B46AEA9B374526C9
+// LINT_TAG 2728C51BC90EBCB341C42EFB9495D524118DB68A28623CC34A714CF79EAA78CC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -714,7 +714,7 @@ class SmGeneralController extends SupplierMasterController {
             });
     }
 
-    saveData() {
+    saveData(acceptWarning) {
         if (this.validateRequiredField()) {
             if (this.validateSubtierType()) {
                 this.smRecord.supplierType = this.smLineItem.supplierType;
@@ -752,7 +752,8 @@ class SmGeneralController extends SupplierMasterController {
                     "supplierStatus":           this.smRecord.supplierStatus,
                     "comments":                 this.smRecord.comments,
                     "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false,
-                    "defaultSiteCode":          this.userData.businessUnitObj.defaultSiteCode
+                    "defaultSiteCode":          this.userData.businessUnitObj.defaultSiteCode,
+                    "acceptWarning":            acceptWarning
                 };
 
                 if (this.orignalSmRecord && this.orignalSmRecord.data) {
@@ -774,12 +775,7 @@ class SmGeneralController extends SupplierMasterController {
                         $log.info('Received: ', data);
                         let message = data.message;
                         if (message) {
-                            if (message.indexOf("exception") >= 0) {
-                                this.warningMessage = message;
-                            } else {
-                                this.warningMessage = this.vari[0][message];
-                            }
-                            angular.element('#warningMess').modal('show');
+                            this.handleValidationErrors(message);
                         } else {
                             this.saveCustomElementsData(this.smRecord).then(() => {
                                 if (data.defualtSiteCreated) {
@@ -814,6 +810,20 @@ class SmGeneralController extends SupplierMasterController {
             }
         } else {
             this.drawRedBorders();
+        }
+    }
+
+    handleValidationErrors(message) {
+        if (message == "DO_YOU_WISH_TO_CONTINUE_WITH_INVALID_SUPPLIER_TYPE") {
+            this.messageDialogBoxService
+                .show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                .then(res => {
+                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.saveData(true);
+                    }
+                });
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
