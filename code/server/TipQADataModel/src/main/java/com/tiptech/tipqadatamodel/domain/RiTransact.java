@@ -1,4 +1,4 @@
-// LINT_TAG 70CF98B182C9FE52A979B1E68F1A9F8B91DF7B317348EA4CAB6BD1129308E217
+// LINT_TAG 6E5CE764CFD065FFD3ABD367BBCE1C2C0781C8519A1867E238145D793EF3BF5D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -55,6 +55,8 @@ public class RiTransact  extends DomainBase {
      private String manufacturer;
      private String systemLot;
      private String hostOrderNumber;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date shelfLifeExpire;
      private String inventoryItemNumber;
      
