@@ -1,4 +1,4 @@
-// LINT_TAG 6B7E023A24175F2BE2347974A22B4A6D6EDD0F5621F8A8583C56C4EE3EC7A13C
+// LINT_TAG 6B6F6F64C40E27DF78C267081CAC79713C214D8020BC7F577017BB725181F584
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -149,7 +149,6 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             this.saveFunction = this.saveChanges;
             params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
             params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
-            params.transactList = this.convertDateForRiTransactRecord(params.transactList);
 
             let promise = this.$q((resolve, reject) => {
                 this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
