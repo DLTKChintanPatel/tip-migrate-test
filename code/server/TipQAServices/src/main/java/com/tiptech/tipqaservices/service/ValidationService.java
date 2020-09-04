@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierTypeDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
@@ -103,6 +104,7 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.domain.SrVendorType;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelClass;
@@ -351,6 +353,9 @@ public class ValidationService {
 
     @Autowired
     private GDepartmentsDAO gDepartmentsDAO;
+
+    @Autowired
+    private SupplierTypeDAO supplierTypeDAO;
 
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
@@ -1102,6 +1107,23 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getReceiverNum()) && "A".equals(aRecord.getRStatus()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Receiver number", value);
+            }
+        }
+
+        return resultPair;
+    }
+
+    public ResultAndMessage validateSupplierType(String value, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+
+        if(commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<SrVendorType> srVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits, "A", value, "");
+            resultPair.isSuccessful = (srVendorTypeList != null && srVendorTypeList.size() > 0);
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Supplier Type", value);
             }
         }
 
