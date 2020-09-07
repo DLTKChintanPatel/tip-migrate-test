@@ -53,6 +53,10 @@
                         ng-focus="vm.helpModalListener('RI', 'Applies_to', '1c27b5643cd1193998aba63d72d41486cb5b70bc8541e4284d69e515abe8fd3e:7')" ></div>
                         <label>RI</label>
                     </div>
+                    <div class="col-sm-3 col-md-3">
+                        <div id="appliesToSR" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToSR"></div>
+                        <label ng-mouseenter="vm.openHelpInfo('Applies_to', vm)" ng-mouseleave="vm.cleanHelpTimer(vm.timer)">{{vm.vari[0].SR_MODULE}}</label>
+                    </div>
                 </div>
                 <hr style="background: #ddd; height: 2px; margin: 5px 0;">
                 <div class="row">

@@ -1,4 +1,4 @@
-// LINT_TAG C22E3ECD590E1A9F12606447AC2152DDF98B9BB43043BD064A3CDEBB5D0A481F
+// LINT_TAG 66C0C906AD3457680E3CFA5AF8EBB7CCDCF4B32DC1ECE8CD54CFA99AD58B8BD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,7 +19,7 @@ class WorkOrderOperationStepsFindFormController {
     }
 
     initialize() {
-        $('#workOrderOperationStepsQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#workOrderOperationStepsQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#workOrderOperationStepsQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#workOrderOperationStepsQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

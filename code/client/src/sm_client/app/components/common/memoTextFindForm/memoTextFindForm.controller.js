@@ -1,4 +1,4 @@
-// LINT_TAG 42DCB8434EB9FAFA854D5F64277FFE7D932226A91E78B5321B212E7EA929D36F
+// LINT_TAG EA1EBA2504415D27A00DBD17A651E3776F6653FF5D4DD99D615DBB335B33DAD9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -54,7 +54,7 @@ class MemoTextFindFormController {
             '#warningMessMemo'
         ];
         for (let id of ids) {
-            $(id).find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+            $(id).find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
             $(id).find('.modal-dialog').draggable({ "handle": '.modal-header' });
             $(id).on('show.bs.modal', function () {
                 $(this).find('.modal-body').css({

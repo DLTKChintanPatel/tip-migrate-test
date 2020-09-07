@@ -1,4 +1,4 @@
-// LINT_TAG 935555A6063A49CA75513BEEB225F5B6A88FE05E29B4331992B71FE15579A58F
+// LINT_TAG 1E1B793DF403C80AD23060AD8035B67E508641EC620745E10ACDFA19D0AA3B1C
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -202,7 +202,6 @@ class dmReleaseController extends dmProcessController {
             // if (this.domain.dmData.dmType.alwReleaseSecdOnly === "T") {
             //     this.domain.dmData.dmRecord.alwReleaseSecdOnly = 'T';
             // }
-
         }
     }
 

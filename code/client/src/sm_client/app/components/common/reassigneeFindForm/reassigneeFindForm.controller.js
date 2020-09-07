@@ -1,4 +1,4 @@
-// LINT_TAG F74FC82BF5DF00A16948A4A523FF748D620FD84722CC6104476D0076EEE867DB
+// LINT_TAG 6AEEC34C0D881FD05947287472F9C4CDF93EEA6C8A69555517418BB39F185CB4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -39,7 +39,7 @@ class ReassigneeFindFormController {
     }
 
     initialize() {
-        $('#reassignModel').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#reassignModel').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#reassignModel').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#reassignModel').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

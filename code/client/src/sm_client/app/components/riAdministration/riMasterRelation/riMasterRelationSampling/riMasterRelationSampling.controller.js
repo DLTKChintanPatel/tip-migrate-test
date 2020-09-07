@@ -1,4 +1,4 @@
-// LINT_TAG 1E03CFEAC4D600F06CB107263B095B8C22DFA12F88557923F0B8F0023E8110F7
+// LINT_TAG 89F5D00DEC6C8E0936DA459EFEDDBE30ABDE653134E38393561ECF47355EB14B
 'use strict';
 import $log from 'hlog';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';

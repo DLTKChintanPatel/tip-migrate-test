@@ -1,4 +1,4 @@
-// LINT_TAG 951EE254E1271E9D987E9D774B71CCE3B041DAB00A1747216D87F32070B8E976
+// LINT_TAG 6AB4BC59CC37C1BD672943551676CB4C0731CF2C7A456A61C21B6ABFA29A1F94
 -'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,7 +17,7 @@ class PersonnelTitleFindFormController {
     }
 
     initialize() {
-        $('#personnelTitleQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#personnelTitleQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#personnelTitleQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#personnelTitleQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

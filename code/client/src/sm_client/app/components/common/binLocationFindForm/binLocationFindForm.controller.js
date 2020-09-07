@@ -1,4 +1,4 @@
-// LINT_TAG 37D50B507203F310702323A5E677EE05CE85CD6D89EF99966C406870CE3C2142
+// LINT_TAG 2CDDA67A7015E3A0E6F3A0067B4F0ADDCE8753FFD2DC1C4C12B61309E09E8079
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,7 +24,7 @@ class BinLocationFindFormController {
     }
 
     initialize () {
-        $('#binLocationQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#binLocationQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#binLocationQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#binLocationQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

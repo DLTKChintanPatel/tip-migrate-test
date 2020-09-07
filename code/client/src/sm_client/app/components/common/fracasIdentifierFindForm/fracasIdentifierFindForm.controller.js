@@ -1,4 +1,4 @@
-// LINT_TAG 18252488ED8294DF3EC71204E1F038956A95D2E06422442CC348BD9416CEB71D
+// LINT_TAG 121C89EB533339BB9D18419A5FB96EE52987DE0DB528C7723AFA1B76213974F4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,7 +18,7 @@ class FracasIdentifierFindFormController {
     }
 
     initialize() {
-        $('#fracasIdentifierQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#fracasIdentifierQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#fracasIdentifierQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#fracasIdentifierQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

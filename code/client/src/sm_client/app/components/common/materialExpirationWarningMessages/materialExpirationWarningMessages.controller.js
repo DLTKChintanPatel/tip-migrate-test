@@ -1,4 +1,4 @@
-// LINT_TAG DB08C465E27D7EA6477C8357325B4CDC3D649365BB18DB2DE5E8B80DC68B9AD1
+// LINT_TAG CC7D43C0DE40FD8BC52574D648D1809732BA55A835AAD61136ED118F0734FBC1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,7 +18,7 @@ class MaterialExpirationWarningMessagesController {
     }
 
     initialize() {
-        $('#materialExpirationWarningMessagesId').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#materialExpirationWarningMessagesId').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#materialExpirationWarningMessagesId').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#materialExpirationWarningMessagesId').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

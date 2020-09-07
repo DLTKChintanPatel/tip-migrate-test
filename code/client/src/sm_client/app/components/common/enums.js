@@ -1,5 +1,5 @@
 
-// LINT_TAG A3220149EC06CCB5AF22063A904E8873A2C75A8D7F05EE58C62CFEE5435CD36
+// LINT_TAG 1E97896A9063F43D227CAD7C3E33793CB9751707A2C27089D88E63CDBBA9214F
 'use strict';
 
 class Enums {
@@ -669,13 +669,16 @@ class Enums {
 
         //Message Dialog Box
         this.MESSAGE_DIALOG_BOX = {
-            "YES":         "Yes",
-            "NO":          "No",
-            "CANCEL":      "CANCEL",
-            "OK":          "Ok",
-            "YESNO":       "YesNo",
-            "YESNOCANCEL": "YesNoCancel",
-            "OKCANCEL":    "OkCancel"
+            "YES":            "Yes",
+            "NO":             "No",
+            "CANCEL":         "CANCEL",
+            "OK":             "Ok",
+            "YESNO":          "YesNo",
+            "YESNOCANCEL":    "YesNoCancel",
+            "OKCANCEL":       "OkCancel",
+            "WIPE":           "Wipe",
+            "KEEP":           "Keep",
+            "WIPEKEEPCANCEL": "WipeKeepCancel"
         };
 
         //Ca Type List

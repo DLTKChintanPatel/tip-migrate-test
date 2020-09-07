@@ -1,4 +1,4 @@
-// LINT_TAG 4D67ACAC489A76748B0490A7735047335770D567FC647CC841F36F6A7D80CA9A
+// LINT_TAG 4780BE5A907CB3BA8B2BF440AFF457CFC575D2E6BD12A2261D8AD8F1DD659460
 'use strict';
 import Enums from '../common/enums';
 
@@ -13,6 +13,8 @@ class MessageDialogBoxController {
         this.showYes = false;
         this.showCancel = false;
         this.showOk = false;
+        this.showWipe = false;
+        this.showKeep = false;
         let self = this;
         switch (modalMode) {
             case this.enum.MESSAGE_DIALOG_BOX.OK:
@@ -29,6 +31,11 @@ class MessageDialogBoxController {
                 break;
             case this.enum.MESSAGE_DIALOG_BOX.OKCANCEL:
                 this.showOk = true;
+                this.showCancel = true;
+                break;
+            case this.enum.MESSAGE_DIALOG_BOX.WIPEKEEPCANCEL:
+                this.showWipe = true;
+                this.showKeep = true;
                 this.showCancel = true;
                 break;
         }
