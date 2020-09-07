@@ -2,8 +2,8 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
-       date: 08/10/2020
-   versions: WEB
+       date: 09/07/2020
+   versions: 10.0.0.15
       issue: TWJ-630
        desc: New Table SR_CUSTOM_DATA
 */
@@ -14,8 +14,8 @@ DECLARE
   object_exists EXCEPTION;
   PRAGMA EXCEPTION_INIT(object_exists, -955);
 BEGIN
-  filename := 'o200810a';
-  res := update_begin_step(filename, '10.0.0.14');
+  filename := 'o200907b';
+  res := update_begin_step(filename, '10.0.0.15');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
@@ -44,7 +44,6 @@ BEGIN
             DATE_MODIFIED date,
             REVISION NUMBER(10,0) NOT NULL,
             V_NUMBER VARCHAR2(30 char) NOT NULL,
-            SITE_CODE VARCHAR2(15 char),
             SCREEN_NAME VARCHAR2(80 char) NOT NULL,
             G_UI_ELEMENTS_FK NUMBER(10,0) NOT NULL,
             ELEMENT_ID NUMBER(10,0) NOT NULL,
