@@ -1,4 +1,4 @@
-// LINT_TAG AAEEA41C315574E580BC463D26DFC78FD30E64713E9C417938320B29F5E38E75
+// LINT_TAG D75560787C4BC8FC9C270CE103C1815FAEA5EFDA223D35647C46D895AE75B73C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -423,7 +423,7 @@ class SupplierMasterController extends ComponentController {
                     this.messageDialogBoxService.show(this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let newElementToAdd = angular.copy(selectedElements[i]);
-                    this.prepareElementToDisplay(newElementToAdd);
+                    this.prepareElementToDisplay(newElementToAdd, true);
                     this.adminDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
@@ -434,11 +434,11 @@ class SupplierMasterController extends ComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay(elementToView) {
+    prepareElementToDisplay(elementToView, isReadOnly) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
-        elementToView.isReadOnly = false;
+        elementToView.isReadOnly = this.customElementDataReadOnly(isReadOnly);
         elementToView.isVisible = true;
         elementToView.isCustomElement = true;
         elementToView.canDelete = false;
@@ -465,18 +465,18 @@ class SupplierMasterController extends ComponentController {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
-            elementToView.attachmentSettings = this.getAttachmentSettings();
+            elementToView.attachmentSettings = this.getAttachmentSettings(isReadOnly);
             elementToView.attachmentSaveEvent = () => {
                 this[elementToView.ngChangeEventName]();
             };
         }
     }
 
-    getAttachmentSettings() {
+    getAttachmentSettings(isReadOnly) {
         let attachmentSetting = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.customElementDataReadOnly(isReadOnly),
             "moduleType":          "SR",
-            "canInsertAttachment": true,
+            "canInsertAttachment": this.customElementDataReadOnly(isReadOnly),
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -514,7 +514,7 @@ class SupplierMasterController extends ComponentController {
                         this.isCustomElementUpdated = false;
                         for (let i = 0; i < data.elements.length; i++) {
                             data.elements[i].isCustomElement = true;
-                            this.prepareElementToDisplay(data.elements[i]);
+                            this.prepareElementToDisplay(data.elements[i], false);
                             this.adminDrawerView.push(data.elements[i]);
                         }
                     }
@@ -734,6 +734,22 @@ class SupplierMasterController extends ComponentController {
                 }
             });
         }
+    }
+
+    customElementDataReadOnly(isReadOnly) {
+        let accessMap = '';
+        switch (this.name) {
+            case 'smGeneral':
+                accessMap = this.domain.accessMap.tsGeneralInfo7;
+                break;
+            case 'smAddress':
+                accessMap = this.domain.accessMap.tsAddress7;
+                break;
+            case 'smSurveyResults':
+                accessMap = this.domain.accessMap.tsSurveyResults7;
+                break;
+        }
+        return (accessMap != 'E' || isReadOnly);
     }
 }
 export default SupplierMasterController;
