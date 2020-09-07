@@ -1,4 +1,4 @@
-// LINT_TAG 88330ED3384DA085985996BC3C4D66A1B42B116C2BFE0D4D7A2F7616BE0E0318
+// LINT_TAG 7DE1D7541A5432E850D7821919166E1ECB109075402DCC8888D975E716B2768D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import java.util.Date;
  */
 public class GtTstStationResponseDTO extends BaseDTO {
 
+    private long gtTstStationPk;
     private long gtMasterPk;
     private String toolNum;
     private String subToolNum;
@@ -324,5 +325,12 @@ public class GtTstStationResponseDTO extends BaseDTO {
     public void setGtMasterPk(long gtMasterPk) {
         this.gtMasterPk = gtMasterPk;
     }
-    
+
+    public long getGtTstStationPk() {
+        return gtTstStationPk;
+    }
+
+    public void setGtTstStationPk(long gtTstStationPk) {
+        this.gtTstStationPk = gtTstStationPk;
+    }
 }

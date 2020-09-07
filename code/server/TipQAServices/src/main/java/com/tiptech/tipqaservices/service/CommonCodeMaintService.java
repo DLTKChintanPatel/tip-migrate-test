@@ -1,4 +1,4 @@
-// LINT_TAG BC8867B0F1E6B71AAF72BA4E81DA31C1818D83AD52C411CF45B459193F91817A
+// LINT_TAG AE065619963EED89913008A3CA8926A051AE5E007F79B28EE0FE05FC1C4D5A11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4635,10 +4635,14 @@ public class CommonCodeMaintService {
         gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
         for(GtTstStation gtTstStn : gtTstStation) {
             GtTstStationResponseDTO response = new GtTstStationResponseDTO();
+            // Need to get Tst Station List using a raw SQL query
+            // because we are calling this getGtMaster method for each tst station record
+            GtMaster subToolGtMaster = gtMasterDAO.getGtMaster(gtTstStn.getBusinessUnit(), gtTstStn.getSubToolNum());
+            response.setGtTstStationPk(gtTstStn.getGtTstStationPk());
             response.setToolNum(gtTstStn.getToolNum());
             response.setSubToolNum(gtTstStn.getSubToolNum());
             response.setBusinessUnit(gtTstStn.getBusinessUnit());
-            response.setLocation(gtMaster.getLocation());
+            response.setLocation(subToolGtMaster.getLocation());
             response.setToolNumDesc(gtMaster.getToolNumDesc());
             response.setGtStatusCode(gtMaster.getGtStatusCode());
             response.setManufacturerSn(gtMaster.getManufacturerSn());
@@ -4683,29 +4687,15 @@ public class CommonCodeMaintService {
                 GtMaster gtMaster = new GtMaster();
                 String whoModified = userInfo.getLoginId();
                 Date dateModified = dateUtils.getCurrentDBDate();
-                gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), request.getToolNum());
+                gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getSubToolNum());
 
                 GtTstStation gtTstStation = new GtTstStation();
-                gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
-                gtMaster.setToolNum(toolNum);
-                gtMaster.setBusinessUnit(req.getBusinessUnit());
-                gtMaster.setLocation(req.getLocation());
-                gtMaster.setToolNumDesc(req.getToolNumDesc());
-                gtMaster.setGtStatusCode(req.getGtStatusCode());
-                gtMaster.setManufacturerSn(req.getManufacturerSn());
-                gtMaster.setPartNumber(req.getPartNumber());
-                gtMaster.setCalDueDate(req.getCalDueDate());
-                gtMaster.setGtype(req.getGtype());
-                gtMaster.setStockRoom(req.getStockRoom());
-                gtMaster.setLocationCode(req.getLocationCode());
-                gtMaster.setCustodian(req.getCustodian());
-                gtMaster.setOwningOrganization(req.getOwningOrganization());
-                gtMaster.setOwningDepartment(req.getOwningDepartment());
-                gtMaster.setLocationCmnts(req.getLocationCmnts());
-                gtMaster.setModelNum(req.getModelNum());
-                gtMaster.setOwningContract(req.getOwningContract());
-                gtMaster.setRangeNum(req.getRangeNum());
-                gtMaster.setWhoModified(whoModified);
+                if (gtMaster.getLocation() != req.getLocation()) {
+                    gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                    gtMaster.setLocation(req.getLocation());
+                    gtMaster.setWhoModified(whoModified);
+                    gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
+                }
                 if (req.isIsDeleted()) {
                     gtTstStationDAO.deleteGtTstStation(req.getBusinessUnit(), req.getToolNum(), req.getSubToolNum());
                 } else if(isValidSubToolNumber(req)) {
@@ -4715,7 +4705,7 @@ public class CommonCodeMaintService {
 
                         //     gtMasterDAO.saveOrUpdate(gtMaster, req.isIsNew());
                     } else {
-
+                        gtTstStation.setGtTstStationPk(req.getGtTstStationPk());
                         gtTstStation.setToolNum(toolNum);
                         gtTstStation.setSubToolNum(req.getSubToolNum());
                         gtTstStation.setBusinessUnit(req.getBusinessUnit());
