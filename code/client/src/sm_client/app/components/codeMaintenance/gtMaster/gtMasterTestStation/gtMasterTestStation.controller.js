@@ -1,4 +1,4 @@
-// LINT_TAG 358B742956025A5DCF57FE3B8BAD0C1244F5ABB28AF18EBADB86780363CFB2F2
+// LINT_TAG 7B653A03769F5386BE517306C05E7386EC805F6D1026C412D64F8A72078390C3
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -66,8 +66,10 @@ class GTMasterTestStationController extends GTMasterController {
 
         $scope.$on('RECORD_CHANGED', function () {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
+            self.getStockRoomLocationsList();
             self.getMasterTestStation();
         });
+        this.getStockRoomLocationsList();
     }
 
     dataModified() {
@@ -213,18 +215,20 @@ class GTMasterTestStationController extends GTMasterController {
     saveTestStation() {
         let data = [];
         let param = {
-            "gtMasterPk":   0,
-            "subToolNum":   this.currentTestStationSelectedRecord.subToolNum ? this.currentTestStationSelectedRecord.subToolNum.toUpperCase() : null,
-            "businessUnit": this.currentTestStationSelectedRecord.businessUnit,
-            "isNew":        this.currentTestStationSelectedRecord.isNew ? this.currentTestStationSelectedRecord.isNew : false
+            "gtMasterPk":     0,
+            "subToolNum":     this.currentTestStationSelectedRecord.subToolNum ? this.currentTestStationSelectedRecord.subToolNum.toUpperCase() : null,
+            "businessUnit":   this.currentTestStationSelectedRecord.businessUnit,
+            "isNew":          this.currentTestStationSelectedRecord.isNew ? this.currentTestStationSelectedRecord.isNew : false,
+            "gtTstStationPk": this.currentTestStationSelectedRecord.gtTstStationPk ? this.currentTestStationSelectedRecord.gtTstStationPk : 0,
+            "location":       this.currentTestStationSelectedRecord.location
         };
         data.push(param);
         if (!this.multiSelectProgramFindForm) {
-            this.saveUpdateTestStation(data);
+            this.saveUpdateTestStation(data, true);
         }
     }
 
-    saveUpdateTestStation(data) {
+    saveUpdateTestStation(data, manualInsertUpdate) {
         let params = {
             "gtTstStationRequestList": [],
             "toolNum":                 this.domain.currentSelectedRecord.toolNum,
@@ -238,28 +242,34 @@ class GTMasterTestStationController extends GTMasterController {
             }
             if (data[i].subToolNum) {
                 exists = false;
+                let duplicateCnt = 0;
                 for (var j = 0; j < this.gtMasterTestStationListGridData.length; j++) {
                     exists = false;
 
                     if (!this.multiSelectProgramFindForm && this.gridDataCopyBeforeInserting[j].subToolNum && (this.gridDataCopyBeforeInserting[j].subToolNum == data[i].subToolNum)) {
                         exists = true;
-                        break;
+                        duplicateCnt++;
                     } else if (this.multiSelectProgramFindForm && this.gtMasterTestStationListGridData[j].subToolNum == data[i].subToolNum) {
                         exists = true;
-                        break;
+                        duplicateCnt++;
                     }
                 }
-                if (!exists) {
+                if (manualInsertUpdate && duplicateCnt > 1) {
+                    manualInsertUpdate = false;
+                }
+                if (!exists || manualInsertUpdate) {
                     var gtTstStationRequest = {
-                        "gtMasterPk":   data[i].gtMasterPk ? data[i].gtMasterPk : 0,
-                        "toolNumDesc":  data[i].toolNumDesc,
-                        "stockRoom":    data[i].stockRoom,
-                        "locationCode": data[i].locationCode,
-                        "subToolNum":   data[i].subToolNum,
-                        "whoModified":  this.userData.loginId,
-                        "dateModified": this.getCurrentDate(),
-                        "businessUnit": data[i].businessUnit,
-                        "isNew":        data[i].isNew ? data[i].isNew : false
+                        "gtMasterPk":     data[i].gtMasterPk ? data[i].gtMasterPk : 0,
+                        "toolNumDesc":    data[i].toolNumDesc,
+                        "stockRoom":      data[i].stockRoom,
+                        "locationCode":   data[i].locationCode,
+                        "subToolNum":     data[i].subToolNum,
+                        "whoModified":    this.userData.loginId,
+                        "dateModified":   this.getCurrentDate(),
+                        "businessUnit":   data[i].businessUnit,
+                        "isNew":          data[i].isNew ? data[i].isNew : false,
+                        "location":       data[i].location,
+                        "gtTstStationPk": data[i].gtTstStationPk ? data[i].gtTstStationPk : 0
                     };
                     params.gtTstStationRequestList.push(gtTstStationRequest);
                     params.oldRecordKey = this.oldRecord.gtMasterPk ? this.oldRecord.gtMasterPk : 0;
@@ -275,12 +285,13 @@ class GTMasterTestStationController extends GTMasterController {
                 }
             } else {
                 exists = true;
+                manualInsertUpdate = false;
                 this.warningMessage = this.vari[0].ENTER_VALID_SUB_TOOL_NUMBER;
                 angular.element('#gtMastertestStationWarningModal').modal('show');
                 //this.setParamOnError();
             }
         }
-        if (!exists) {
+        if (!exists || manualInsertUpdate) {
             this.dataService.saveAndUpdateGtTstStation(params).then(result => {
                 if (result.data.message) {
                     // if (result.data.message == "ENTER_VALID_PROGRAM_CODE") {
@@ -464,12 +475,30 @@ class GTMasterTestStationController extends GTMasterController {
                         },
                     ];
                 }
+
+                if (col.dataField === "location") {
+                    col.lookup = {
+                        "dataSource": function(options) {
+                            var dataSourceConfiguration = {
+                                "store": self.domain.gtMaster.gtLocations
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   "location",
+                        "displayExpr": "location"
+                    };
+                }
             });
         };
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-
+            e.editorOptions.onValueChanged = function(args) {
+                self.dataModified();
+                if (e.dataField == "location") {
+                    e.row.data.location = args.value;
+                }
+            };
             if (e.dataField == "subToolNum") {
                 // e.editorOptions.onValueChanged = function (args) {
                 //     $log.info('onValueChanged', args);
@@ -552,7 +581,7 @@ class GTMasterTestStationController extends GTMasterController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'locationCode',
+                "dataField": 'location',
                 "caption":   lang.STOCK_ROOM_LOCATION
             },
             {

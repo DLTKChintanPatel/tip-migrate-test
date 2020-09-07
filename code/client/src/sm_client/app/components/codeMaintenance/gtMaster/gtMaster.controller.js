@@ -1,4 +1,4 @@
-// LINT_TAG C4E1E2CE6217EFD8B0978EC9A2B89BB8C8B05CB4A4BFB537D126705B08D639AA
+// LINT_TAG F1804E5D2561DBC6E37BAF5A70CB05DE10F650DDF6B970DCDA3852AD7D11CDE6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1583,6 +1583,33 @@ class GTMasterController extends CodeMaintenanceController {
         newGtMasterRecord.recalcCalStatusDate = this.dateToFrmtDate(newGtMasterRecord.recalcCalStatusDate);
         newGtMasterRecord.dateConfirmed = this.dateToFrmtDate(newGtMasterRecord.dateConfirmed);
         newGtMasterRecord.dateModified = this.dateToFrmtDate(newGtMasterRecord.dateModified);
+    }
+
+    getStockRoomLocationsList() {
+        if (!this.domain.gtMaster.stockRoom) {
+            this.domain.gtMaster.stockRoom = this.userData.gtData.stockRoom;
+        }
+        if (!this.domain.gtLocations || this.domain.gtLocations.length == 0 || this.domain.gtLocations[0].gtype != this.domain.gtMaster.gtype || this.domain.gtLocations[0].stockRoom != this.domain.gtMaster.stockRoom) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "status":       "A",
+                "stockRoom":    this.domain.gtMaster.stockRoom,
+                "gtype":        this.domain.gtMaster.gtype
+            };
+            this.dataService.listStockRoomLocation(params).then(data => {
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMessGTMasterIdentification').modal('show');
+                } else {
+                    this.domain.gtLocations = data.data.gtLocationList;
+                    this.domain.gtMaster.gtLocations = data.data.gtLocationList;
+                    this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
+                }
+            });
+        } else {
+            this.domain.gtMaster.gtLocations = this.domain.gtLocations;
+            this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
+        }
     }
 }
 
