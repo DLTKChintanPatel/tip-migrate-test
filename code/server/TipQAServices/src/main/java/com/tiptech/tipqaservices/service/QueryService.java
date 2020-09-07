@@ -1,4 +1,4 @@
-// LINT_TAG 7E48936AF5EF8C26266B7DC1FD6CBD5DF6D3309C4AEE198079F097677666BF63
+// LINT_TAG E530C8BDDF7DD53AECB3A8BCDE3437054762E542D96D3BC886AE006058E6C854
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,7 +12,6 @@ import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.QChoice;
 import com.tiptech.tipqadatamodel.domain.QField;
 import com.tiptech.tipqadatamodel.domain.QJoin;
@@ -646,6 +645,11 @@ public class QueryService {
                 jtext = jtext.replace("%1%", tName);
                 jtext = jtext.replace("%2%", parts[2]);
                 jtext = jtext.replace("%3%", parts[3]);
+                if(jtext.contains("%4%")) {
+                    String tName2 = "CTAB" + Integer.toString(varCnt) + "_2";
+                    String selectQuery = getSelectQueryForSrCustomData(parts, tName, tName2);
+                    jtext = jtext.replaceAll("%4%", selectQuery);
+                }
                 join.setJoinText(jtext);
                 joins.addJoin(join);
                 newSelect.setDbField(tName + "." + parts[1]);
@@ -1370,5 +1374,19 @@ public class QueryService {
             sql.append("(").append(crit).append(")");
             isFirst = false;
         }
+    }
+
+    private String getSelectQueryForSrCustomData(String[] parts, String tName, String tName2) {
+        String selectQuery = "( SELECT MAX(%5%.REVISION) FROM SR_CUSTOM_DATA %5%" +
+                " WHERE %1%.V_NUMBER = %5%.V_NUMBER" +
+                " AND %1%.BUSINESS_UNIT = %5%.BUSINESS_UNIT" +
+                " AND %5%.ELEMENT_ID = %2% " +
+                " AND %5%.SCREEN_NAME = '%3%' )";
+
+        selectQuery = selectQuery.replaceAll("%1%", tName);
+        selectQuery = selectQuery.replaceAll("%2%", parts[2]);
+        selectQuery = selectQuery.replaceAll("%3%", parts[3]);
+        selectQuery = selectQuery.replaceAll("%5%", tName2);
+        return selectQuery;
     }
 }

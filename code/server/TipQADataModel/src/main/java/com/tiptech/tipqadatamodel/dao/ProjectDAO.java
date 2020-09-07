@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 
 import com.tiptech.tipqadatamodel.domain.GProject;
-import com.tiptech.tipqadatamodel.domain.GProjectTask;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
@@ -21,7 +20,6 @@ import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;

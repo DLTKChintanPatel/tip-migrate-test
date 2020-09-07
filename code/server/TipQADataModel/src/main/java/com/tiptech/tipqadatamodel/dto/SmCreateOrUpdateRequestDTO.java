@@ -1,4 +1,4 @@
-// LINT_TAG 14AF50047ED2A6875DCC9221B90846106BAEF044ED39FDC17E956CC54B726A34
+// LINT_TAG F04EE378A2CBD134C68465D4BB4414F534D74784F7BBC4B75A163BE158BA9E82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +55,7 @@ public class SmCreateOrUpdateRequestDTO {
     private String defaultSiteCode;
     private BigDecimal VPercentGoal;
     private BigDecimal VNumberGoal;
+    private boolean acceptWarning;
 
     public BigDecimal getVPercentGoal() {
         return VPercentGoal;
@@ -307,6 +308,14 @@ public class SmCreateOrUpdateRequestDTO {
 
     public void setDefaultSiteCode(String defaultSiteCode) {
         this.defaultSiteCode = defaultSiteCode;
+    }
+
+    public boolean isAcceptWarning() {
+        return acceptWarning;
+    }
+
+    public void setAcceptWarning(boolean acceptWarning) {
+        this.acceptWarning = acceptWarning;
     }
 
     public boolean validate() throws Exception {

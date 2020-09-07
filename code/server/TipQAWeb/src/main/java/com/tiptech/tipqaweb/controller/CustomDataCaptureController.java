@@ -1,4 +1,4 @@
-// LINT_TAG 1A06E266EED34675C1A091CE895E05BB103CD63B07F17B9A3A0C84DF6FA9DAB0
+// LINT_TAG 9B6BD696556A20F65746B52B5D252DCAA76D07D0FB256A5BD1F0D1C3C3FAE154
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,6 +41,9 @@ import com.tiptech.tipqaservices.dto.GetGUiAssetSpecDataResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetRequestDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataGetResponseDTO;
 import com.tiptech.tipqaservices.dto.NcCustomDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.SrCustomDataGetRequestDTO;
+import com.tiptech.tipqaservices.dto.SrCustomDataGetResponseDTO;
+import com.tiptech.tipqaservices.dto.SrCustomDataSaveRequestDTO;
 import com.tiptech.tipqaservices.service.CustomDataCaptureService;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AmCustomDataGetResponseDTO;
@@ -637,6 +640,36 @@ public class CustomDataCaptureController {
             }
         } catch (Exception e) {
             response = new CustomElementGetSaveDataForMultipleStepsResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sr/dataCapture/getSavedData", method = RequestMethod.PUT)
+    public @ResponseBody SrCustomDataGetResponseDTO getSavedCustomElementDataForNc(@RequestBody SrCustomDataGetRequestDTO request) {
+        SrCustomDataGetResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.getSrCustomElementsData(request);
+            }
+        } catch (Exception e) {
+            response = new SrCustomDataGetResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sr/dataCapture/saveData", method = RequestMethod.PUT)
+    public @ResponseBody CustomElementSaveResponseDTO saveCustomElementDataForSr(@RequestBody SrCustomDataSaveRequestDTO request) {
+        CustomElementSaveResponseDTO response = null;
+        try {
+            if(request != null && request.validate()){
+                response = customDataCaptureService.saveSrCustomData(request);
+            }
+        } catch (Throwable e) {
+            response = new CustomElementSaveResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

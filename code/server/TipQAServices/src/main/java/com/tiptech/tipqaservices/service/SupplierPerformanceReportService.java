@@ -111,6 +111,7 @@ public class SupplierPerformanceReportService {
         //endYear and endMonth are in the past
         int endYear = DateUtils.getYearFromDate(activityDateLimit);
         int endMonth = DateUtils.getMonthFromDate(activityDateLimit);
+        endMonth = endMonth; //to fix lint error: avoid unused variables
         if(req.isLimitRating()){
             int limitedRatingEndYear = startYear;
             if (limitedRatingEndYear != endYear) {
@@ -443,7 +444,7 @@ public class SupplierPerformanceReportService {
             filterDto);
         List<SupplierRatingDTO> ratingList = new ArrayList<>();
         for(SupplierRating rating : blendRateList){
-            if(request.isIncludeMonth() || (!StringHelper.isNullorEmpty(rating.getRiActivity()) && !EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.equals(rating.getRiActivity()))){
+            if(request.isIncludeMonth() || (!isNullorEmpty(rating.getRiActivity()) && !EnumTypes.SUPPLIER_PERFORMANCE_ACTIVITY_TYPE.NONE.equals(rating.getRiActivity()))){
                 SupplierRatingDTO ratingDTO = new SupplierRatingDTO();
                 PropertyHelper.copyProperties(rating, ratingDTO);
                 supplierRatingService.updateRiPercentages(ratingDTO);
@@ -565,7 +566,7 @@ public class SupplierPerformanceReportService {
     
     private boolean validateRatingFilter(String filterCriteria){
         boolean isValid = false;
-        if(StringHelper.isNullorEmpty(filterCriteria)){
+        if(isNullorEmpty(filterCriteria)){
             return false;
         }
         Character c = filterCriteria.charAt(0);

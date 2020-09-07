@@ -9704,3 +9704,9 @@ ASSET_NUMBER_INVALID_AND_NOT_EMPTY = Either a valid Asset Number or no Asset Num
 DATA_CAPTURE_REVISION = Data Capture RevisionWHEN_USING_BOM_WHEN_CREATING_A_NEW_TRACEABLE_CONFIGURATION_AND_WORK_ORDER_IS_NA_SEARCH_FOR_PART_REVISIONS = When using BOM when creating a new Traceable Configuration and Work Order is N/A search for all Part Revisions
 TRACEABLE_CONFIGURATION_IS_NOT_REQUIRED_NONE_EXIST_FOR_WO = A Traceable Configuration is not required and none exist for this Work Order.
 TRACEABLE_CONFIGURATION_IS_REQUIRED_NONE_EXIST_FOR_WO = A Traceable Configuration record is required but none exist for this Work Order.
+SR_CATEGORY_LIST = SR Category List
+DO_YOU_WISH_TO_WIPE_OUT_THE_DATA_OR_KEEP_THE_DATA_STORED_FOR_SUPPLIER_CATEGORY = You are attempting to change the Supplier Category which may have a customized UI layout or Custom Data Segments. Do you wish to wipe out the data from fields no longer used, keep the data stored but hidden or cancel this change?
+KEEP = Keep
+WIPE = Wipe
+INVALID_SUPPLIER_TYPE = Please enter a valid Supplier Type before continuing.
+DO_YOU_WISH_TO_CONTINUE_WITH_INVALID_SUPPLIER_TYPE = Entered Supplier Type is invalid. Do you wish to continue?
