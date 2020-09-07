@@ -1,4 +1,4 @@
-// LINT_TAG 720E1DAED7BB65631EF7E492E8337B2819A196325432B21C2DA2C2240EDB2CEA
+// LINT_TAG 2C23D31FE4762A75EF3763DFBD077906645257FFEED769F11CFE987BDBA52305
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -13,8 +13,10 @@ import java.text.DateFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.Date;
 import java.util.EnumSet;
+import java.util.List;
 import java.util.Objects;
 
 /**
@@ -606,5 +608,14 @@ public class DateUtils {
                 && (dateRangeMax.equals(theDate) || dateRangeMax.after(theDate));
     }
 
+    public Date getGreatestDate(List<Date> dateList) {
+        Date date;
+        try {
+            date = Collections.max(dateList);
+        } catch (Exception e) {
+            date = null;
+        }
+        return date;
+    }
 
 }

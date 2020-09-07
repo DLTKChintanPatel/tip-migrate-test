@@ -1,4 +1,4 @@
-// LINT_TAG AB748DA9675527D3C700CDABA8D229D368CCDDE857A87235A549DB5EC55C9407
+// LINT_TAG 263C94FF8A3497E3B54DF1CEF67DAFC29D6E02D062C3DA213C7C9E8888534955
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1528,7 +1528,7 @@ public class TrainingManagementService {
             tmPersonnelBum.setInstructor("F"); 
         }
         BeanUtils.copyProperties(tmPersonnel , tmPersonnelDTO);
-        String[] ignorProps = {"allowBuAccess", "tmPersonnelBumPk"};
+        String[] ignorProps = {"tmPersonnelBumPk"};
         BeanUtils.copyProperties(tmPersonnelDTO , tmPersonnelBum, ignorProps);
         TmPersonnelBumAudit tmPersonnelBumAudit =  new TmPersonnelBumAudit();
         trainingManagementDAO.saveUpdateObject(tmPersonnelBum);

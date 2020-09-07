@@ -1,3 +1,4 @@
+// LINT_TAG 901FB806C952476A205D5B6D4BAC7ACBC3B3305314585F04304AB1EE630837A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +30,7 @@ public class NcTaskPlanReportDTO {
     private String taskPlanText;    //instruction text
     private List<String> resultsAttachmentsNames;
     private List<String> instructionAttachmentsNames;
+    private Long lineNumber;
 
     public String getTaskCode() {
         return taskCode;
@@ -173,6 +175,12 @@ public class NcTaskPlanReportDTO {
     public void setInstructionAttachmentsNames(List<String> instructionAttachmentsNames) {
         this.instructionAttachmentsNames = instructionAttachmentsNames;
     }
-    
-    
+
+    public Long getLineNumber() {
+        return lineNumber;
+    }
+
+    public void setLineNumber(Long lineNumber) {
+        this.lineNumber = lineNumber;
+    }
 }

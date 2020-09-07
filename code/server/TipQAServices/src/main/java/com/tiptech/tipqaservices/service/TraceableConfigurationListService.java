@@ -1,4 +1,4 @@
-// LINT_TAG 957A8563232ADFEE8A11065638BCC1ADE9105AEE96BEF493158CFEE0FB327587
+// LINT_TAG C7921A7FDD45E1D808E8B8EB6A9F533AFB2DEB622B13B2F07473A5EC3A877390
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -1883,7 +1883,19 @@ public class TraceableConfigurationListService {
                     tcList.add(traceableConfigurationItem);
                 }
             }
+
             response.setTcList(tcList);
+
+            if(response.getTcList() == null || response.getTcList().size() == 0) {
+                GItemMaster itemMaster = itemDAO.getItemMasterWithMatchingWorkOrder(request.getWorkOrder(), businessUnits);
+                if(!isNull(itemMaster)) {
+                    if("T".equals(itemMaster.getConfigurationRequired())) {
+                        response.setMessage("TRACEABLE_CONFIGURATION_IS_REQUIRED_NONE_EXIST_FOR_WO");
+                    } else {
+                        response.setMessage("TRACEABLE_CONFIGURATION_IS_NOT_REQUIRED_NONE_EXIST_FOR_WO");
+                    }
+                }
+            }
         }
         return response;
     }
