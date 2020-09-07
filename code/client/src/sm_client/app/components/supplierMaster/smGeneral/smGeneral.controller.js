@@ -1,4 +1,4 @@
-// LINT_TAG E32543D6B948851BA65EFC184D0E390ABA47B4EF14FAE8918DF9123F74B4D352
+// LINT_TAG 3A334488C33952F004F49B1FF96AB7DAA5DC98A212935A5E1858CB36713865AC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -700,7 +700,7 @@ class SmGeneralController extends SupplierMasterController {
                     this.domain.isCreating = false;
                 } else if (res == this.enums.MESSAGE_DIALOG_BOX.WIPE) {
                     let params = {
-                        "srCategory":   this.smRecord.srCategory,
+                        "srCategory":   this.smLineItem.srCategory,
                         "businessUnit": this.smRecord.businessUnit
                     };
                     this.getSrSetupRecord(params).then(data => {
