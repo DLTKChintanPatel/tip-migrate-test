@@ -80,6 +80,14 @@
         <div class="col-md-10 col-sm-12 col-xs-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-11 col-sm-6 col-xs-6">
+                    <label style="float:right" >{{ vm.vari[0].WHEN_USING_BOM_WHEN_CREATING_A_NEW_TRACEABLE_CONFIGURATION_AND_WORK_ORDER_IS_NA_SEARCH_FOR_PART_REVISIONS}}</label>
+                </div>
+                <div class="col-md-1 col-sm-6 col-xs-6 ">
+                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.useAllRevsWhenUsingBom"/>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-11 col-sm-6 col-xs-6">
                     <label style="float:right" >{{ vm.vari[0].WHEN_UPDATING_ITEM_MASTER_TRACEABILITY_REQUIREMENTS_PROMPT_USER_TO_UPDATE_MATCHING_TRACEABLE_BOM_LL_RECORDS}}</label>
                 </div>
                 <div class="col-md-1 col-sm-6 col-xs-6 ">

@@ -1,4 +1,4 @@
-// LINT_TAG 2E397D18EE2E9F0446F376C7AF2D009C5D36FFF02EC46BAA4B139553FD2B1315
+// LINT_TAG 27FB907B0E3C1F579DD3C13BACA4C8C765D01A7DBEFC3B88CB4A985D5D20B2E9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -844,7 +844,7 @@ class RIResultController extends ReceivingInspectionController {
             "businessUnit":         angular.copy(this.domain.modifiedRiIdentRec.riRecord.businessUnit),
             "riRecord":             angular.copy(this.domain.modifiedRiIdentRec.riRecord),
             "inspectorMemoChanged": false,
-            "transactList":         angular.copy(this.domain.modifiedRiIdentRec.transactList),
+            "transactList":         angular.copy(this.convertDateForRiTransactRecord(this.domain.modifiedRiIdentRec.transactList)),
             "userAcceptedWarnings": angular.copy(this.resultAcceptedWarnings),
         };
         this.resultAcceptedWarnings = [];

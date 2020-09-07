@@ -1,4 +1,4 @@
-// LINT_TAG 3743153071DEF890D7611885951F5512C86908D440D1281A64750CD2C2A1BC91
+// LINT_TAG 28665F9FA1C0A6CC28BF440611967F8B2EBC3FDEC641F3BB4BF492490EE40FBB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -11288,6 +11288,22 @@ class ShopFloorExecutionController extends ComponentController {
             angular.element("#assetUsageModal").modal("show");
             this.setFocusToBarcodeInput("barCodeInputAssetUsageModal");
         }
+    }
+
+    checkTraceability() {
+        let wparams = {
+            "workOrder":    this.domain.selectedWorkOrderData.workOrder,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.shopFloorExecutionService.getTraceableConfigList(wparams).then(data => {
+            let message = data.message;
+            if (message) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element('#sfeWarningMess').modal('show');
+            } else {
+                this.recordTraceability();
+            }
+        });
     }
 
     recordTraceability() {

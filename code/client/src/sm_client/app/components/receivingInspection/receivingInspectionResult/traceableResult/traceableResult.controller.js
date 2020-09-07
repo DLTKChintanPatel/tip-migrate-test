@@ -1,4 +1,4 @@
-// LINT_TAG B83C054A876A359E946791A1D8645FD9A78E1FF66B7C892AA621DBF934A278BB
+// LINT_TAG 99D6411DFC60547AC4F57DD63C63D419CD3F21C20F5C5FD2F3EBB8CA56BE38F
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -162,15 +162,25 @@ class TraceableResultController extends RIResultController {
         dataGrid.selectRows(this.domain.currentRITraceableResultRecord, false);
     }
 
+    enableTraceFieldsToEdit() {
+        return (this.domain.riPwAdmin.editClosedSerial == 'T' && ( this.domain.modifiedRiIdentRec &&
+            this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspStatus == 'C'));
+    }
+
     getListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.traceableResultService.getListGridColumns(this.vari[0]);
+        gridConfig.editing = {
+            'mode':          'cell',
+            'allowUpdating': true
+        };
+        gridConfig.columns = self.traceableResultService.getListGridColumns(this.vari[0], this.enableTraceFieldsToEdit());
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.repaintChangesOnly = true;
         gridConfig.export = {
             "enabled": true
         };
+
         gridConfig.scrolling = {
             "mode": 'standard'
         };
@@ -184,9 +194,9 @@ class TraceableResultController extends RIResultController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
+
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.RITraceableResultGridContainer);
-
             if (this.domain.RITraceableResultData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
@@ -262,6 +272,47 @@ class TraceableResultController extends RIResultController {
                     };
                 }
             });
+        };
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+        };
+
+        gridConfig.onEditorPreparing = (e) => {
+            if ( e.dataField == "heatCode" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.heatCode = args.value;
+                    self.valueChanged();
+                };
+            }
+            if ( e.dataField == "lotCode" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.lotCode = args.value;
+                    self.valueChanged();
+                };
+            }
+            if ( e.dataField == "dateCode" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.dateCode = args.value;
+                    self.valueChanged();
+                };
+            }
+            if ( e.dataField == "traceCode" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.traceCode = args.value;
+                    self.valueChanged();
+                };
+            }
+            if ( e.dataField == "shelfLifeExpire" ) {
+                e.editorOptions.onValueChanged = function ( args ) {
+                    $log.info( 'onValueChanged', args );
+                    e.row.data.shelfLifeExpire =  self.traceableResultService.dateToFrmtDateDetailed(args.value);
+                    self.valueChanged();
+                };
+            }
         };
         return gridConfig;
     }

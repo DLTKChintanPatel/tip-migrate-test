@@ -1,4 +1,4 @@
-// LINT_TAG 5942BD9E7A18ABEFA2525CDD6E5B3E33C96F4A36E1BDD07D4B98BCA301D2F78F
+// LINT_TAG 5C96E64C89B3D8254ACD7F6B9DCA6B20D74D7C3050850ED9B9EB659913AC8EBC
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -437,6 +437,8 @@ class inventoryController extends InventoryMasterController {
                                     angular.element('#manufactureDate').focus();
                                 }
                             });
+                        } else if (data.data.message === "RECEIVER_HAS_NO_REMAINING_OPEN_QTY_PLEASE_ENTER_ALLOCATED_LOT") {
+                            self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                         } else if (data.data.messageType == 'ERROR' && data.data.message !== null) {
                             self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
                             angular.element('#containerInput').focus();

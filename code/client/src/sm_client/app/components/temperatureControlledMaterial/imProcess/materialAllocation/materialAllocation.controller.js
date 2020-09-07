@@ -1,4 +1,4 @@
-// LINT_TAG 8A872FAEE454F57887530E52A48FFDBAD05844431E327945CAFB896C1F01CD6B
+// LINT_TAG 65562F4F8508154A153B2F94E3DFF72B0FBDCBA4D5032BD3F0F056FCC1207010
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -340,6 +340,10 @@ class MaterialAllocationController extends ComponentController {
                         result.workOrder.workingQty = result.workOrder.orderQty;
                     }
                     this.domain.upperGridData.push(result.workOrder);
+
+                    let dataGrid = getGridInstance(this.upperGridContainer);
+                    dataGrid.selectRows(result.workOrder);
+
                     this.clearWorkOrder();
                     this.focusId('workOrderMetarialAllocation');
                 }

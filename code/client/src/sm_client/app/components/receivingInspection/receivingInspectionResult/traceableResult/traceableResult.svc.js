@@ -1,4 +1,4 @@
-// LINT_TAG 1E5DBD687EB1400625B6EC26217B0C1A08B6422A98414FD3DFBF2A87583BADC2
+// LINT_TAG 94AB5B9B6056E67F6767CAC7F2A4C8D5CCE2C777D449D2F6FF2E07149EA620B8
 'use strict';
 
 class TraceableResultService {
@@ -10,127 +10,150 @@ class TraceableResultService {
         return this.dataService.splitRiTransact(params).then(result => result.data);
     }
 
-    getListGridColumns(lang) {
+    getListGridColumns(lang, flag) {
         // TODO: update unknown fields with correct data fields
         let columns = [ {
             "alignment":          'center',
             "dataField":          'configCreated',
             "caption":            lang.CONFIGURATION_CREATED,
             "dataType":           'boolean',
+            "allowEditing":       false,
             "calculateCellValue": function ( data ) {
                 let cellvalue = ( data.configCreated == 'T' || data.configCreated == true ) ? true : false;
                 return cellvalue;
             },
         },
         {
-            "alignment": 'center',
-            "dataField": 'beginningSn',
-            "caption":   lang.SERIAL_NUMBER
+            "alignment":    'center',
+            "dataField":    'beginningSn',
+            "allowEditing": false,
+            "caption":      lang.SERIAL_NUMBER
         },
         {
-            "name":      'qtySn',
-            "alignment": 'center',
-            "dataField": 'qtySn',
-            "caption":   lang.QUANTITY
+            "name":         'qtySn',
+            "alignment":    'center',
+            "dataField":    'qtySn',
+            "allowEditing": false,
+            "caption":      lang.QUANTITY
         }, {
-            "alignment": 'center',
-            "dataField": 'lotCode',
-            "caption":   lang.LOT_CODE
+            "alignment":    'center',
+            "dataField":    'lotCode',
+            "allowEditing": flag,
+            "caption":      lang.LOT_CODE
         },
         {
-            "alignment": 'center',
-            "dataField": 'dateCode',
-            "caption":   lang.DATE_CODE
+            "alignment":    'center',
+            "dataField":    'dateCode',
+            "allowEditing": flag,
+            "caption":      lang.DATE_CODE
         },
         {
-            "alignment": 'center',
-            "dataField": 'heatCode',
-            "caption":   lang.HEAT_CODE
+            "alignment":    'center',
+            "dataField":    'heatCode',
+            "allowEditing": flag,
+            "caption":      lang.HEAT_CODE
         },
         {
-            "alignment": 'center',
-            "dataField": 'traceCode',
-            "caption":   lang.TRACE_CODE
+            "alignment":    'center',
+            "dataField":    'traceCode',
+            "allowEditing": flag,
+            "caption":      lang.TRACE_CODE
         },
         {
             "alignment":          'center',
             "dataField":          'shelfLifeExpire',
+            "allowEditing":       flag,
             "caption":            lang.SHELF_LIFE_EXPIRATION,
             "calculateCellValue": (data) => {
                 let cellValue = (data) ? this.dateToFrmtDateDetailed(data.shelfLifeExpire) : '';
                 return cellValue;
             },
+            "dataType": 'date'
         },
         {
-            "alignment": 'center',
-            "dataField": 'manufacturer',
-            "caption":   lang.MANUFACTURER
+            "alignment":    'center',
+            "dataField":    'manufacturer',
+            "allowEditing": false,
+            "caption":      lang.MANUFACTURER
         },
         {
-            "alignment": 'center',
-            "dataField": 'manufacturerDesc',
-            "caption":   lang.MANUFACTURER_DESCRIPTION
+            "alignment":    'center',
+            "dataField":    'manufacturerDesc',
+            "allowEditing": false,
+            "caption":      lang.MANUFACTURER_DESCRIPTION
         },
         {
-            "alignment": 'center',
-            "dataField": 'systemLot',
-            "caption":   lang.SYSTEM_LOT
+            "alignment":    'center',
+            "dataField":    'systemLot',
+            "allowEditing": false,
+            "caption":      lang.SYSTEM_LOT
         },
         {
-            "alignment": 'center',
-            "dataField": 'action',
-            "caption":   lang.DISPOSITION_CODE
+            "alignment":    'center',
+            "dataField":    'action',
+            "allowEditing": false,
+            "caption":      lang.DISPOSITION_CODE
         },
         {
-            "alignment": 'center',
-            "dataField": 'supplierSn',
-            "caption":   lang.SUPPLIER_SERIAL_NUMBER
+            "alignment":    'center',
+            "dataField":    'supplierSn',
+            "allowEditing": false,
+            "caption":      lang.SUPPLIER_SERIAL_NUMBER
         },
         {
-            "alignment": 'center',
-            "dataField": 'ncnumber',
-            "caption":   lang.NC_NUMBER
+            "alignment":    'center',
+            "dataField":    'ncnumber',
+            "allowEditing": false,
+            "caption":      lang.NC_NUMBER
         },
         {
-            "alignment": 'center',
-            "dataField": 'ncStatus',
-            "caption":   lang.STATUS
+            "alignment":    'center',
+            "dataField":    'ncStatus',
+            "allowEditing": false,
+            "caption":      lang.STATUS
         },
         {
-            "alignment": 'center',
-            "dataField": 'hostOrderNumber',
-            "caption":   lang.HOST_ORDER_NUMBER
+            "alignment":    'center',
+            "dataField":    'hostOrderNumber',
+            "allowEditing": false,
+            "caption":      lang.HOST_ORDER_NUMBER
         },
         {
-            "alignment": 'center',
-            "dataField": 'whoResp',
-            "caption":   lang.REVISED_BY
+            "alignment":    'center',
+            "dataField":    'whoResp',
+            "allowEditing": false,
+            "caption":      lang.REVISED_BY
         },
         {
-            "alignment": 'center',
-            "dataField": 'dateTransact',
-            "dataType":  'datetime',
-            "caption":   lang.DATE_TRANSACTED
+            "alignment":    'center',
+            "dataField":    'dateTransact',
+            "dataType":     'datetime',
+            "allowEditing": false,
+            "caption":      lang.DATE_TRANSACTED
         },
         {
-            "alignment": 'center',
-            "dataField": 'storedUid',
-            "caption":   lang.STORED_UID
+            "alignment":    'center',
+            "dataField":    'storedUid',
+            "allowEditing": false,
+            "caption":      lang.STORED_UID
         },
         {
-            "alignment": 'center',
-            "dataField": 'concatenatedUid',
-            "caption":   lang.CONCATENATED_UID
+            "alignment":    'center',
+            "dataField":    'concatenatedUid',
+            "allowEditing": false,
+            "caption":      lang.CONCATENATED_UID
         },
         {
-            "alignment": 'center',
-            "dataField": 'uidConfirmed',
-            "caption":   lang.UID_CONFIRMED
+            "alignment":    'center',
+            "dataField":    'uidConfirmed',
+            "allowEditing": false,
+            "caption":      lang.UID_CONFIRMED
         },
         {
-            "alignment": "center",
-            "dataField": "inventoryItemNumber",
-            "caption":   lang.INVENTORY_ITEM_NUMBER
+            "alignment":    "center",
+            "dataField":    "inventoryItemNumber",
+            "allowEditing": false,
+            "caption":      lang.INVENTORY_ITEM_NUMBER
         },
         ];
         return columns;

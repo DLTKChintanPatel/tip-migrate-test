@@ -138,6 +138,15 @@
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
                         <div>
+                            <label>
+                                <input type="checkbox" ng-model="vm.critRecord.appliesToPmUses" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.isScreenReadOnly"
+                                    ng-change="vm.dataChanged()" ng-focus="vm.helpModalListener(vm.vari[0].USES, 'Criteria_Applies_to_Preventive_Maintenance', 'd0897781839ed5ca24a2c247410bbfca9ffd2c30de5e70228d779eaa6b0a5577:59')">
+                                {{vm.vari[0].USES}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-sm-6 col-xs-12">
+                        <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.engineering" ></div> {{vm.vari[0].ENGINEERING}}</label> -->
                             <label>
                                 <input type="checkbox" ng-model="vm.critRecord.appliesToPmMonthly" ng-true-value="'T'" ng-disabled="vm.isScreenReadOnly"

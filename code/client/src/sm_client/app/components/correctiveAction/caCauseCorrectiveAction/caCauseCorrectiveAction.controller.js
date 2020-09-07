@@ -1,4 +1,4 @@
-// LINT_TAG CFCAD5D013F6BC755C956E335193BF701FA5AB7143C0BFD6358E8BF07FD851E
+// LINT_TAG 6E68FDF4B3C12C8B8B01DB76AE238938CCB8A72DA9999CD5DD5A6CC7B79F1468
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1059,8 +1059,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.setElementState( "causeDescription", "F", "O", this.caType.mustEnterCauseDesc == "P" ? "T" : "F", this.caType.editCauseDescOnCauseTab );
             this.setElementState( "correctiveActionDescription", "F", "O", this.caType.mustEnterCaDesc == "P" ? "T" : "F", this.caType.editCaDescOnCauseTab );
             this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F", this.caType.editPrevDescOnCauseTab);
-            this.setElementState( "firstPassYield",  this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", "O",  "F");
-            this.setElementState( "firstPassApprovalDate", this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", "O", "F");
+            this.setElementState( "firstPassYield",  this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", this.caType.activateFirstPass == "F" ? "D" : "O",  "F");
+            this.setElementState( "firstPassApprovalDate", this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", this.caType.activateFirstPass == "F" ? "D" : "O", "F");
         }
         this.setElementState( "actionDueDate", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", "F" );
         setTimeout(() =>{
@@ -1115,9 +1115,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     "businessUnit":   this.userData.businessUnit,
                     "loginId":        this.userData.loginId
                 };
-    
+
                 this.domain.clearMemoText();
-    
+
                 if (cleanup) {
                     super.saveAndCleanup(params, cleanup);
                 } else {

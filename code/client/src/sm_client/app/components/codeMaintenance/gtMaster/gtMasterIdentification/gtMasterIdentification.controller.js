@@ -1,4 +1,4 @@
-// LINT_TAG 5B5A9C2258DD1E1C39BA5747B26415D1B2F6BC6D6015A011B15C1E9364A706B1
+// LINT_TAG 3515A493928E3F652F04D6CC575514BC8E302A1C06C687631FD9DD8144AC91AB
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -1157,7 +1157,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
-                "maxlength":               "25"
+                "maxlength":               "50"
             },
             {
                 "id":                      "wearTolerrance",

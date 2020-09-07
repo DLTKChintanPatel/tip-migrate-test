@@ -1,14 +1,15 @@
-// LINT_TAG 92B063CCF055462DACF40CDAEE0C660B814B52A928DCC0006E997D1FE8529C9F
+// LINT_TAG 4719DD30E779F9C2D0DE593DCF294D70C0DA4D4AD031E8A2567B0303EC8D0D75
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class AmCommonCriteriaController extends ComponentController {
-    constructor ( name, dataService, amcommoncriteriadomain, amCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor ( name, dataService, amcommoncriteriadomain, amCommonCriteriaService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = amcommoncriteriadomain;
         this.amCommonCriteriaService = amCommonCriteriaService;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.critCodeScope = $scope;
         this.$state = $state;
@@ -331,6 +332,17 @@ class AmCommonCriteriaController extends ComponentController {
                 this.setRecord( data.auditCommonCriteria, this.Scope );
             }
         } );
+    }
+
+    openReactiveConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].COMMON_CRITERIA_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateCrit();
+                }
+            });
     }
 
     reactivateCrit () {

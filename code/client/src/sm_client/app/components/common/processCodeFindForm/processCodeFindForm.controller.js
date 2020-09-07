@@ -1,4 +1,4 @@
-// LINT_TAG C2015B326D59D655AED4AA5637BB008DCBD4D887F4968582BFABF1ECBF2675AF
+// LINT_TAG 14F04F6D03F804DF860D7FC79FD20A54D8B9DEA36E9582A9E758A340360B2F39
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -48,6 +48,8 @@ class ProcessCodeFindFormController {
             screen = "AM";
         } else if (parentScope.name == "ipInspect") {
             screen = "IP";
+        } else if (parentScope.name == "ncIdentification") {
+            screen = "NC_IDENTIFICATION";
         }
         this.processCodeListGridData = [];
         let params = {

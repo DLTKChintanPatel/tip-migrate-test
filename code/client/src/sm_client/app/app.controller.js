@@ -1,4 +1,4 @@
-// LINT_TAG 8AB247A60C493B626E0AB9EB3BAFE386ECFF11A3844881AE7645823D6B33769A
+// LINT_TAG 950DB7CE29F53AF83F493C231CDF808FE9A66F388ABA350776B6A2E44FD8139
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3328,6 +3328,13 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
+                                        "isVisible":  this.userCanViewPage('NCfrmNcAgingRpt119'),
+                                        "name":       lang.NC_AGING,
+                                        "url":        "app.ncreports.ncreportsaging",
+                                        "parentName": "app.ncreports.ncreportsaging",
+                                        "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcAgingRpt119 ? this.userData.menuAccessMap.NCfrmNcAgingRpt119.accessType : "N"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('NCfrmNcDailyNcRpt119'),
                                         "name":       lang.NC_DAILY_ACTIVITY_LOG,
                                         "url":        "app.ncreports.ncdailyactivitylog",
@@ -3335,18 +3342,25 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcDailyNcRpt119 ? this.userData.menuAccessMap.NCfrmNcDailyNcRpt119.accessType : "N"
                                     },
                                     {
+                                        "isVisible":  this.userCanViewPage('NCfrmNcHistoryRpt119'),
+                                        "name":       lang.NC_HISTORY,
+                                        "url":        "app.ncreports.ncreportshistory",
+                                        "parentName": "app.ncreports.ncreportshistory",
+                                        "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcHistoryRpt119 ? this.userData.menuAccessMap.NCfrmNcHistoryRpt119.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmNcListingRpt119'),
+                                        "name":       lang.NC_LISTING,
+                                        "url":        "app.ncreports.ncreportslisting",
+                                        "parentName": "app.ncreports.ncreportslisting",
+                                        "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcListingRpt119 ? this.userData.menuAccessMap.NCfrmNcListingRpt119.accessType : "N"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('NCfrmNcParetoRpt119'),
                                         "name":       lang.NC_PARETO,
                                         "url":        "app.ncreports.ncreportspareto",
                                         "parentName": "app.ncreports.ncreportspareto",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcParetoRpt119 ? this.userData.menuAccessMap.NCfrmNcParetoRpt119.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcAgingRpt119'),
-                                        "name":       lang.NC_AGING,
-                                        "url":        "app.ncreports.ncreportsaging",
-                                        "parentName": "app.ncreports.ncreportsaging",
-                                        "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcAgingRpt119 ? this.userData.menuAccessMap.NCfrmNcAgingRpt119.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('NCfrmNcRelaNcToCaRpt119'),
@@ -3363,26 +3377,12 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcRelaNcToChRpt119 ? this.userData.menuAccessMap.NCfrmNcRelaNcToChRpt119.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcHistoryRpt119'),
-                                        "name":       lang.NC_HISTORY,
-                                        "url":        "app.ncreports.ncreportshistory",
-                                        "parentName": "app.ncreports.ncreportshistory",
-                                        "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcHistoryRpt119 ? this.userData.menuAccessMap.NCfrmNcHistoryRpt119.accessType : "N"
-                                    },
-                                    {
                                         "isVisible":  this.userCanViewPage('NCfrmGblRouterRpt119'),
                                         "name":       lang.WORK_ORDER_SPECIFIC_ROUTER,
                                         "url":        "app.ncreports.ncworkorderspecificrouter",
                                         "parentName": "app.ncreports.ncworkorderspecificrouter",
                                         "accessType": this.userData && this.userData.menuAccessMap.NCfrmGblRouterRpt119 ? this.userData.menuAccessMap.NCfrmGblRouterRpt119.accessType : "N"
                                     },
-                                    {
-                                        "isVisible":  this.userCanViewPage('NCfrmNcListingRpt119'),
-                                        "name":       lang.NC_LISTING,
-                                        "url":        "app.ncreports.ncreportslisting",
-                                        "parentName": "app.ncreports.ncreportslisting",
-                                        "accessType": this.userData && this.userData.menuAccessMap.NCfrmNcListingRpt119 ? this.userData.menuAccessMap.NCfrmNcListingRpt119.accessType : "N"
-                                    }
                                 ]
                             }
                         ]
@@ -3535,25 +3535,18 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaActionPendRpt112'),
+                                        "name":       lang.CA_ACTION_PENDING,
+                                        "url":        "app.careports.careportsactionpending",
+                                        "parentName": "app.careports.careportsactionpending",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CAfrmCaActionPendRpt112 ? this.userData.menuAccessMap.CAfrmCaActionPendRpt112.accessType : "N"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('CAfrmCaAgingRpt112'),
                                         "name":       lang.CA_AGING,
                                         "url":        "app.careports.careportsaging",
                                         "parentName": "app.careports.careportsaging",
                                         "accessType": this.userData && this.userData.menuAccessMap.CAfrmCaAgingRpt112 ? this.userData.menuAccessMap.CAfrmCaAgingRpt112.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('CAfrmCaParetoRpt112'),
-                                        "name":       lang.CA_PARETO,
-                                        "url":        "app.careports.careportspareto",
-                                        "parentName": "app.careports.careportspareto",
-                                        "accessType": this.userData && this.userData.menuAccessMap.CAfrmCaParetoRpt112 ? this.userData.menuAccessMap.CAfrmCaParetoRpt112.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('CAfrmCaLateNoticeRpt112'),
-                                        "name":       lang.CA_LATE_LETTER,
-                                        "url":        "app.careports.careportslateletter",
-                                        "parentName": "app.careports.careportslateletter",
-                                        "accessType": this.userData && this.userData.menuAccessMap.CAfrmCaLateNoticeRpt112 ? this.userData.menuAccessMap.CAfrmCaLateNoticeRpt112.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('CAfrmCaHistoryRpt112'),
@@ -3563,11 +3556,25 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.CAfrmCaHistoryRpt112 ? this.userData.menuAccessMap.CAfrmCaHistoryRpt112.accessType : "N"
                                     },
                                     {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaLateNoticeRpt112'),
+                                        "name":       lang.CA_LATE_LETTER,
+                                        "url":        "app.careports.careportslateletter",
+                                        "parentName": "app.careports.careportslateletter",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CAfrmCaLateNoticeRpt112 ? this.userData.menuAccessMap.CAfrmCaLateNoticeRpt112.accessType : "N"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('CAfrmCaListCaRpt112'),
                                         "name":       lang.CA_LISTING,
                                         "url":        "app.careports.careportslisting",
                                         "parentName": "app.careports.careportslisting",
                                         "accessType": this.userData && this.userData.menuAccessMap.CAfrmCaListCaRpt112 ? this.userData.menuAccessMap.CAfrmCaListCaRpt112.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaParetoRpt112'),
+                                        "name":       lang.CA_PARETO,
+                                        "url":        "app.careports.careportspareto",
+                                        "parentName": "app.careports.careportspareto",
+                                        "accessType": this.userData && this.userData.menuAccessMap.CAfrmCaParetoRpt112 ? this.userData.menuAccessMap.CAfrmCaParetoRpt112.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('CAfrmCaRespPendRpt112'),
@@ -3596,13 +3603,6 @@ class AppController extends ComponentController {
                                         "url":        "app.careports.careportstoncrelation",
                                         "parentName": "app.careports.careportstoncrelation",
                                         "accessType": this.userData && this.userData.menuAccessMap.CAfrmCaRelaCaToNcRpt112 ? this.userData.menuAccessMap.CAfrmCaRelaCaToNcRpt112.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('CAfrmCaActionPendRpt112'),
-                                        "name":       lang.CA_ACTION_PENDING,
-                                        "url":        "app.careports.careportsactionpending",
-                                        "parentName": "app.careports.careportsactionpending",
-                                        "accessType": this.userData && this.userData.menuAccessMap.CAfrmCaActionPendRpt112 ? this.userData.menuAccessMap.CAfrmCaActionPendRpt112.accessType : "N"
                                     }
                                 ]
                             }

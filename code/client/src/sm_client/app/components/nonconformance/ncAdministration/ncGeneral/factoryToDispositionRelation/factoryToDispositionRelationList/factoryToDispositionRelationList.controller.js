@@ -1,4 +1,4 @@
-// LINT_TAG 5B7598D8E7B9A6C109B083C8547138C4E6818DF0E30C7021B568657CAA08CED7
+// LINT_TAG CFFBF91E8658AB584F30643FCEA27CD5CE7346FA08F4BCE84E5816A30C042EB3
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -41,7 +41,6 @@ class factoryToDispositionRelationListController extends factoryToDispositionRel
         this.activate();
     }
 
-
     activate() {
         if (this.domain.factoryList) {
             this.factoryListGridData = this.domain.factoryList;
@@ -70,18 +69,18 @@ class factoryToDispositionRelationListController extends factoryToDispositionRel
                 self.domain.selectedFactory = (self.domain.factoryList && self.domain.factoryList.length > 0) ? self.domain.factoryList[0] : {};
                 self.getFactoryData(self.domain.selectedFactory, false);
             } else {
-               // if (self.domain.factoryList.length > 0) {
-                    e.component.selectRowsByIndexes(self.domain.factoryList.indexOf(self.domain.selectedFactory));
-                    self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(self.domain.selectedFactory);
-                    self.domain.selectedFactory = self.domain.factoryList[self.domain.factoryList.indexOf(self.domain.selectedFactory)];
+                // if (self.domain.factoryList.length > 0) {
+                e.component.selectRowsByIndexes(self.domain.factoryList.indexOf(self.domain.selectedFactory));
+                self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(self.domain.selectedFactory);
+                self.domain.selectedFactory = self.domain.factoryList[self.domain.factoryList.indexOf(self.domain.selectedFactory)];
                 //}
-
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             self.domain.selectedFactoryIndex = self.domain.factoryList.indexOf(e.selectedRowsData[0]);
             self.domain.selectedFactory = self.domain.factoryList[self.domain.factoryList.indexOf(e.selectedRowsData[0])];
+            self.getFactoryData(self.domain.selectedFactory, false);
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -98,19 +97,19 @@ class factoryToDispositionRelationListController extends factoryToDispositionRel
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'factoryCode',
-                caption: lang.FACTORY_CODE
+                "alignment": 'center',
+                "dataField": 'factoryCode',
+                "caption":   lang.FACTORY_CODE
             },
-			{
-                alignment: 'center',
-                dataField: 'factoryDesc',
-                caption: lang.DESCRIPTION
-            }, 
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'factoryDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;

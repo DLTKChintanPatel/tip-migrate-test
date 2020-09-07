@@ -1,4 +1,4 @@
-// LINT_TAG C489DA03C047661AFE9C1469005C95E7AB5482EC89D43E440D4107F6E9092228
+// LINT_TAG A1387D9D6239DE9D38F48AB5B7D375651263C8900166C66A1AFAA7B2D8913C30
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -63,8 +63,12 @@ class TraceableBOMQueryController extends TraceableBOMController {
                     this.domain.traceableBOMUpperListOriginalGridData = angular.copy(data.snBOMUpperList);
                     this.domain.currentRecordIndex = 0;
                     this.domain.currentSelectedRecord = this.domain.traceableBOMUpperListGridData[0];
+                    this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
                 } else {
                     this.domain.traceableBOMUpperListGridData = [];
+                    this.domain.traceableBOMUpperListOriginalGridData = [];
+                    this.domain.currentSelectedRecord = {};
+                    this.domain.currentSelectedRecordOriginalData = {};
                 }
                 this.$state.go('app.traceablebom.traceablebomupperlist');
                 this.loadTraceableConfiguration();

@@ -1,4 +1,4 @@
-// LINT_TAG 2C21AF3EBB3A2A5FAF53539122BFC93846963D8176FB80E615F04114C00ABA3B
+// LINT_TAG 16C0A4A7245CD2B17EB8195230B9F246F149FFCD672ECC523B704BEF563500F6
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -131,12 +131,9 @@ class CaTaskPlanController extends CorrectiveActionController {
             "mode": "multiple"
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'virtual'
         };
         gridConfig.height = 400;
-        gridConfig.paging = {
-            "pageSize": 8
-        };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = ( columns, refreshColumnOnly ) => {
             superCustomizeColumns( columns );
