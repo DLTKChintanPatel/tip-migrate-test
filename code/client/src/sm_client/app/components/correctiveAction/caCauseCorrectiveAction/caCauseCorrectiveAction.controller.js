@@ -1,4 +1,4 @@
-// LINT_TAG 3AB539399CF973BB1635A9FF6D431240436A502225843FFAA3348F92B174C0B7
+// LINT_TAG 773F426FAC774BAA95EFFEA7FCFDC613EA5A3140D9F5B3F15D9FEA359FB7C86C
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1059,8 +1059,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.setElementState( "causeDescription", "F", "O", this.caType.mustEnterCauseDesc == "P" ? "T" : "F", this.caType.editCauseDescOnCauseTab );
             this.setElementState( "correctiveActionDescription", "F", "O", this.caType.mustEnterCaDesc == "P" ? "T" : "F", this.caType.editCaDescOnCauseTab );
             this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F", this.caType.editPrevDescOnCauseTab);
-            this.setElementState( "firstPassYield",  this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", "O",  "F");
-            this.setElementState( "firstPassApprovalDate", this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", "O", "F");
+            this.setElementState( "firstPassYield",  this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", this.caType.activateFirstPass == "F" ? "D" : "O",  "F");
+            this.setElementState( "firstPassApprovalDate", this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", this.caType.activateFirstPass == "F" ? "D" : "O", "F");
         }
         this.setElementState( "actionDueDate", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", "F" );
         setTimeout(() =>{
