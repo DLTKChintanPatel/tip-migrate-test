@@ -963,12 +963,9 @@ public class CriteriaDAO extends BaseDAO{
         sb.append("crit.SKILL_LEVEL, crit.INST_MTSN, crit.MIN_SCORE, crit.MAX_SCORE, crit.WEIGHT, crit.PASS_FAIL_REQUIRED, crit.R_STATUS, \n");
         sb.append("crit.ATTACHMENT_GRP, crit.BUSINESS_UNIT, crit.ATTACHMENT_GRP_TEMPLATE, crit.AM_COMM_CRIT_PK \n");
         sb.append("FROM AM_COMM_CRIT crit \n ");
-        sb.append("INNER JOIN (SELECT CRIT_CODE, MAX(CRIT_REV) as maxRev \n");
-        sb.append(" FROM AM_COMM_CRIT \n");
-        sb.append(" GROUP BY CRIT_CODE) groupedRec \n");
-        sb.append(" ON groupedRec.CRIT_CODE = crit.CRIT_CODE \n");
-        sb.append(" AND groupedRec.maxRev = crit.CRIT_REV \n");
         sb.append("WHERE crit.BUSINESS_UNIT IN :businessUnitList \n");
+        sb.append(" AND crit.CRIT_REV = (select max(tr.CRIT_REV) from AM_COMM_CRIT tr where crit.CRIT_CODE = tr.CRIT_CODE and crit.BUSINESS_UNIT = tr.BUSINESS_UNIT) \n");
+
         if(!isNullorEmpty(critCode)){
            if(critCode.contains("%") || critCode.contains("_")){
                 sb.append(" AND crit.CRIT_CODE like :critCode \n");
