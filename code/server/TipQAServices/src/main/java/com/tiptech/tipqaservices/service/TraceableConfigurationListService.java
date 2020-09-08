@@ -1,4 +1,4 @@
-// LINT_TAG 6EC99F02A8C0299BF280D63E28D506CAA9A510F19BC83AC3B6A856B84EFD8305
+// LINT_TAG EB15ED67BBE6B12BA561BBB25863AEF39527AE17A98ADD8D376520617F7A02EA
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2319,7 +2319,7 @@ public class TraceableConfigurationListService {
 
         } else if(req.isrStatusToggle()) {
             SnBomUpper upper = getSnBomUpperLevel(req, buList);
-            if(upper != null) {
+            if(upper != null && "A".equals(upper.getRStatus())) {
                 req.getUpper().setRStatus("I");
             } else {
                 req.getUpper().setRStatus("A");
