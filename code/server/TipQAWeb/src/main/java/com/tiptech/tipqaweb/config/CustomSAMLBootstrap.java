@@ -1,3 +1,4 @@
+// LINT_TAG 8DAA278552B7A5957C671F2E3F9074981D3ED9F2613F17AF04C908558A1EFEA4
 package com.tiptech.tipqaweb.config;
 
 import org.opensaml.Configuration;

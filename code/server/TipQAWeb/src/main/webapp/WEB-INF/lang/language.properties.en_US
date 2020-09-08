@@ -9704,3 +9704,12 @@ ASSET_NUMBER_INVALID_AND_NOT_EMPTY = Either a valid Asset Number or no Asset Num
 DATA_CAPTURE_REVISION = Data Capture RevisionWHEN_USING_BOM_WHEN_CREATING_A_NEW_TRACEABLE_CONFIGURATION_AND_WORK_ORDER_IS_NA_SEARCH_FOR_PART_REVISIONS = When using BOM when creating a new Traceable Configuration and Work Order is N/A search for all Part Revisions
 TRACEABLE_CONFIGURATION_IS_NOT_REQUIRED_NONE_EXIST_FOR_WO = A Traceable Configuration is not required and none exist for this Work Order.
 TRACEABLE_CONFIGURATION_IS_REQUIRED_NONE_EXIST_FOR_WO = A Traceable Configuration record is required but none exist for this Work Order.
+SR_CATEGORY_LIST = SR Category List
+DO_YOU_WISH_TO_WIPE_OUT_THE_DATA_OR_KEEP_THE_DATA_STORED_FOR_SUPPLIER_CATEGORY = You are attempting to change the Supplier Category which may have a customized UI layout or Custom Data Segments. Do you wish to wipe out the data from fields no longer used, keep the data stored but hidden or cancel this change?
+KEEP = Keep
+WIPE = Wipe
+INVALID_SUPPLIER_TYPE = Please enter a valid Supplier Type before continuing.
+DO_YOU_WISH_TO_CONTINUE_WITH_INVALID_SUPPLIER_TYPE = Entered Supplier Type is invalid. Do you wish to continue?
+DUPLICATE_IP_WARNING_MESSAGE = There is either no remaining Work Order Quantity or there are no remaining Serial Numbers for the Operation / Step Order / Sub Step Order that have not already been used in an Open Inspection.\nYou can select a different Operation Code / Step Order / Sub Step Order combination or flag this Inspection as a Reinspection.\nAlternatively you can query to find the existing Open Inspection and complete that one first.\n(You Cannot reinspect an open Inspection. It must be completed first before reinspection can occur.)
+OLD_MRP_REVISION = Old MRP Revision
+NEW_MRP_REVISION = New MRP Revision
