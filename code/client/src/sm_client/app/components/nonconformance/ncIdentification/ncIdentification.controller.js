@@ -458,6 +458,7 @@ class NcIdentificationController extends NonconformanceController {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
+
             "receive":     () => {
                 this.receiving = true;
             },
