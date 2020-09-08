@@ -59,7 +59,7 @@ class ChEscalationQueryController extends ChEscalationController {
 
     selectAllOpenStatus() {
         if (!this.domain.queryData.allOpenStatusSelected) {
-            this.domain.queryData.selectedStatus = [ "NEW", "WC", "WE", "WCA", "WA", "WCL" ];
+            this.domain.queryData.selectedStatus = [ "NEW", "WE", "WCA", "WA", "WCL" ];
             this.domain.queryData.allOpenStatusSelected = true;
             this.domain.toggleBtn = this.vari[0].CLEAR;
         } else {

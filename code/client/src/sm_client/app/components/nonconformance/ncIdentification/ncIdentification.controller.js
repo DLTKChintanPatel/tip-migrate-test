@@ -2029,82 +2029,78 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     validateTraceByLot() {
-        if (this.traceByLotGridData.length > 0) {
-            let quantity = 0;
-            for (let i = 0; i < this.traceByLotGridData.length; i++) {
-                let warningMessage = null;
-                if (this.traceByLotGridData[i].quantity == null) {
-                    warningMessage = this.vari[0].QUANTITY_NOT_EMPTY;
-                }
-                if (warningMessage != null) {
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
-                        if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                            angular.element('#traceByLot').modal('show');
-                        }
-                    });
-                    return this.$q.resolve(false);
-                }
-                quantity = quantity + this.traceByLotGridData[i].quantity;
+        let quantity = 0;
+        for (let i = 0; i < this.traceByLotGridData.length; i++) {
+            let warningMessage = null;
+            if (this.traceByLotGridData[i].quantity == null) {
+                warningMessage = this.vari[0].QUANTITY_NOT_EMPTY;
             }
-            if (quantity > this.ncRecord.ncQtyNc) {
-                this.warningMessForLot = this.vari[0].SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC;
-                angular.element('#traceByLot').modal('hide');
-                angular.element('#warningMessForLot').modal('show');
+            if (warningMessage != null) {
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        angular.element('#traceByLot').modal('show');
+                    }
+                });
                 return this.$q.resolve(false);
             }
-            if (this.partInfo && this.partInfo.isValid) {
-                if (this.domain.ncTypeObject.invokeTraceControl == 'M' || this.domain.ncTypeObject.invokeTraceControl == 'P') {
-                    if (this.partInfo.traceByLotCode == 'T' || this.partInfo.traceByDateCode == 'T' || this.partInfo.traceByHeatCode == 'T') {
-                        let failures = [];
-                        if (!this.traceByLotGridData || !this.traceByLotGridData.length) {
+            quantity = quantity + this.traceByLotGridData[i].quantity;
+        }
+        if (this.traceByLotGridData.length > 0 && quantity > this.ncRecord.ncQtyNc) {
+            this.warningMessForLot = this.vari[0].SUM_OF_QTY_MUST_BE_EQUAL_TO_NCQTYNC;
+            angular.element('#traceByLot').modal('hide');
+            angular.element('#warningMessForLot').modal('show');
+            return this.$q.resolve(false);
+        }
+        if (this.partInfo && this.partInfo.isValid) {
+            if (this.domain.ncTypeObject.invokeTraceControl == 'M' || this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                if (this.partInfo.traceByLotCode == 'T' || this.partInfo.traceByDateCode == 'T' || this.partInfo.traceByHeatCode == 'T') {
+                    let failures = [];
+                    if (!this.traceByLotGridData || !this.traceByLotGridData.length) {
+                        if (this.partInfo.traceByLotCode == 'T') {
+                            failures.push(this.getVariMessage('LOT_CODE'));
+                        }
+                        if (this.partInfo.traceByDateCode == 'T') {
+                            failures.push(this.getVariMessage('DATE_CODE'));
+                        }
+                        if (this.partInfo.traceByHeatCode == 'T') {
+                            failures.push(this.getVariMessage('HEAT_CODE'));
+                        }
+                    } else {
+                        for (let item of this.traceByLotGridData) {
                             if (this.partInfo.traceByLotCode == 'T') {
-                                failures.push(this.getVariMessage('LOT_CODE'));
+                                if (!item.lotCode) {
+                                    if (failures.indexOf(this.getVariMessage('LOT_CODE')) == -1) {
+                                        failures.push(this.getVariMessage('LOT_CODE'));
+                                    }
+                                }
                             }
                             if (this.partInfo.traceByDateCode == 'T') {
-                                failures.push(this.getVariMessage('DATE_CODE'));
+                                if (!item.dateCode) {
+                                    if (failures.indexOf(this.getVariMessage('DATE_CODE')) == -1) {
+                                        failures.push(this.getVariMessage('DATE_CODE'));
+                                    }
+                                }
                             }
                             if (this.partInfo.traceByHeatCode == 'T') {
-                                failures.push(this.getVariMessage('HEAT_CODE'));
-                            }
-                        } else {
-                            for (let item of this.traceByLotGridData) {
-                                if (this.partInfo.traceByLotCode == 'T') {
-                                    if (!item.lotCode) {
-                                        if (failures.indexOf(this.getVariMessage('LOT_CODE')) == -1) {
-                                            failures.push(this.getVariMessage('LOT_CODE'));
-                                        }
-                                    }
-                                }
-                                if (this.partInfo.traceByDateCode == 'T') {
-                                    if (!item.dateCode) {
-                                        if (failures.indexOf(this.getVariMessage('DATE_CODE')) == -1) {
-                                            failures.push(this.getVariMessage('DATE_CODE'));
-                                        }
-                                    }
-                                }
-                                if (this.partInfo.traceByHeatCode == 'T') {
-                                    if (!item.heatCode) {
-                                        if (failures.indexOf(this.getVariMessage('HEAT_CODE')) == -1) {
-                                            failures.push(this.getVariMessage('HEAT_CODE'));
-                                        }
+                                if (!item.heatCode) {
+                                    if (failures.indexOf(this.getVariMessage('HEAT_CODE')) == -1) {
+                                        failures.push(this.getVariMessage('HEAT_CODE'));
                                     }
                                 }
                             }
                         }
-                        if (failures.length > 0) {
-                            let failureString = failures.join(', ');
-                            if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
-                                let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_PREVENT');
-                                this.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.OK);
-                                return this.$q.resolve(false);
-                            } else {
-                                let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_WARN');
-                                return this.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
-                                    return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
-                                });
-                            }
+                    }
+                    if (failures.length > 0) {
+                        let failureString = failures.join(', ');
+                        if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                            let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_PREVENT');
+                            this.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            return this.$q.resolve(false);
                         } else {
-                            return this.$q.resolve(true);
+                            let template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_WARN');
+                            return this.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                return choice == this.enums.MESSAGE_DIALOG_BOX.YES;
+                            });
                         }
                     } else {
                         return this.$q.resolve(true);
