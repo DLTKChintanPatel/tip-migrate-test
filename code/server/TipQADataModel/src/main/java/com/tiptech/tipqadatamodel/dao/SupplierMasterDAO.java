@@ -1,4 +1,4 @@
-// LINT_TAG 6B146C4801DC22A0D53679E102DF54091A9EB95903606D2471499EDB9615C141
+// LINT_TAG 14FB49846CE1F2A55411CFFE6E1AAD9E906BD9225A707A4675CBB0D66D2E7292
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,8 +29,6 @@ import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
-import org.hibernate.Query;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -147,7 +145,7 @@ public class SupplierMasterDAO {
         sql.append("order by vr.r_yr desc, vr.r_mnt desc\n");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("bu", supplier.getBusinessUnit());
         query.setParameter("supplier", supplier.getSupplier());
         if ( "T".equals(buInfo.getActivateSupplierBySiteCode()) ) {
@@ -351,7 +349,7 @@ public class SupplierMasterDAO {
         logger.log(Level.DEBUG, "SupplierMasterDAO: " + sql.toString());
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         if(isNullorEmpty(req.getrStatus())){
              query.setParameter("rStatus", 'A');
         }else{
@@ -635,7 +633,7 @@ public class SupplierMasterDAO {
         
                                         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("supplierNumber", supplierNumber);
         if(!isNullorEmpty(siteCode)){
@@ -681,7 +679,7 @@ public class SupplierMasterDAO {
                         " BUSINESS_UNIT = :businessUnit " );
                 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         Object[]  item = (Object[]) query.uniqueResult();
         
@@ -710,7 +708,7 @@ public class SupplierMasterDAO {
             " sr_setup.r_status = 'A' \n");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("supplierNumber", supplierNumber);
         Object[]  item = (Object[]) query.uniqueResult();
@@ -729,7 +727,7 @@ public class SupplierMasterDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM SR_PART_NUMBER_STATUS \n" +
                     "WHERE SR_PART_NUMBER_STATUS_PK= :SR_PART_NUMBER_STATUS_PK");     
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("SR_PART_NUMBER_STATUS_PK", srPartNumberStatusPk);
         query.executeUpdate();
         return true;
@@ -741,7 +739,7 @@ public class SupplierMasterDAO {
         StringBuilder sb = new StringBuilder(2000);
         sb.append("DELETE FROM SR_COMMODITY_STATUS \n" +
                     "WHERE SR_COMMODITY_STATUS_PK= :SR_COMMODITY_STATUS_PK");     
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("SR_COMMODITY_STATUS_PK", srCommodityStatusPk);
         query.executeUpdate();
         return true;
@@ -777,7 +775,7 @@ public class SupplierMasterDAO {
                 sql.append(" AND SETTING_TYPE = :settingType ");
                 sql.append(" AND GENERIC_NAME = :genericName ");
                 sql.append(" AND SPECIFIC_NAME = :specificName ");
-                SQLQuery query = session.createSQLQuery(sql.toString());
+                NativeQuery query = session.createNativeQuery(sql.toString());
                 query.setParameter("version", 0);
                 query.setParameter("loginid", loginId);
                 query.setParameter("module", MODULE);
@@ -830,7 +828,7 @@ public class SupplierMasterDAO {
                 sql.append("SET L_DATA = :ldata ");
                 sql.append(",VERSION = :version ");
                 sql.append("WHERE G_USER_SETTINGS_PK = :gUserSettingsPK ");
-                SQLQuery query = session.createSQLQuery(sql.toString());
+                NativeQuery query = session.createNativeQuery(sql.toString());
                 query.setParameter("gUserSettingsPK", gUserSettings.getGUserSettingsPk());
                 query.setParameter("version", VERSION);
                 // rjw: doing updateRelation via execute, needed to treat as string or
@@ -932,7 +930,7 @@ public class SupplierMasterDAO {
         logger.log(Level.DEBUG, "getVNumbers: " + sql.toString());
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);
 
         Map<String, List> vars = qOptions.getLists();
@@ -959,11 +957,11 @@ public class SupplierMasterDAO {
         sql.append("select GDM.* , DM.REVISION,DM.DM_STATUS,DM.OWNER,DM.DOC_TITLE FROM  G_DM_VENDOR_REL GDM, DM_DOCUMENT DM \n"
                 + "WHERE GDM.SUPPLIER=:SUPPLIER AND GDM.DMSN=DM.DMSN AND GDM.DMSN=DM.DMSN AND GDM.BUSINESS_UNIT= DM.BUSINESS_UNIT AND GDM.BUSINESS_UNIT= :BUSINESS_UNIT ");
         Session session = sessionFactory.getCurrentSession();
-        Query nativequerySQLQuery = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         List<SupplierMasterAssocitedDocumentsForReportDTO> result = new ArrayList<>();
-        nativequerySQLQuery.setParameter("SUPPLIER", supplier);
-        nativequerySQLQuery.setParameter("BUSINESS_UNIT", businesUnit);
-        List<Object[]> resultList = nativequerySQLQuery.list();
+        query.setParameter("SUPPLIER", supplier);
+        query.setParameter("BUSINESS_UNIT", businesUnit);
+        List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
             SupplierMasterAssocitedDocumentsForReportDTO record = new SupplierMasterAssocitedDocumentsForReportDTO(element);
             result.add(record);
@@ -1099,7 +1097,7 @@ public class SupplierMasterDAO {
                 + " and (SITE_CODE = :defaultSiteCode) "
                 + (activeRecord ? " and (R_STATUS = 'A') " : "")
                 + " and %s in (select V_NUMBER from G_VENDOR_SITES where (BUSINESS_UNIT = :businessUnit) and (SITE_CODE <> :defaultSiteCode))"; 
-        SQLQuery query = session.createSQLQuery(String.format(sql, tableName, supplierField));
+        NativeQuery query = session.createNativeQuery(String.format(sql, tableName, supplierField));
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("defaultSiteCode", defaultSiteCode);
         query.executeUpdate();
