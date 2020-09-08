@@ -1,4 +1,4 @@
-// LINT_TAG AC016EF2A5367B83056A01A2D84817BF42AC867D7041162CC2BF0A8E57310CEB
+// LINT_TAG C70FF4159D68C7C44466BAC6A08547BF325D6325C88D70C6526E69517A0FE233
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -2075,32 +2075,6 @@ class GTMasterIdentificationController extends GTMasterController {
         this.getFedSupplyCodeList();
         this.getFedSupplyClassificationList();
         this.getAssetStatusList();
-    }
-
-    getStockRoomLocationsList() {
-        if (this.domain.gtMaster.stockRoom) {
-            if (!this.domain.gtLocations || this.domain.gtLocations.length == 0 || this.domain.gtLocations[0].gtype != this.domain.gtMaster.gtype || this.domain.gtLocations[0].stockRoom != this.domain.gtMaster.stockRoom) {
-                let params = {
-                    "businessUnit": this.userData.businessUnit,
-                    "status":       "A",
-                    "stockRoom":    this.domain.gtMaster.stockRoom,
-                    "gtype":        this.domain.gtMaster.gtype
-                };
-                this.dataService.listStockRoomLocation(params).then(data => {
-                    if (data.data.message) {
-                        this.warningMessage = data.data.message;
-                        angular.element('#warningMessGTMasterIdentification').modal('show');
-                    } else {
-                        this.domain.gtLocations = data.data.gtLocationList;
-                        this.domain.gtMaster.gtLocations = data.data.gtLocationList;
-                        this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
-                    }
-                });
-            } else {
-                this.domain.gtMaster.gtLocations = this.domain.gtLocations;
-                this.domain.gtMaster.gtLocations.sort((a, b) => (a.location > b.location) ? 1 : -1);
-            }
-        }
     }
 
     getCurrentDate() {

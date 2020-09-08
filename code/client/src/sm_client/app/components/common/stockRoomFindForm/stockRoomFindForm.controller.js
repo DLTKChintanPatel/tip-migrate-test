@@ -1,4 +1,4 @@
-// LINT_TAG A7C900CAC8620C0C755784A1252CDE359D70F4379BBDB872EB6C7B7EBEB5EA81
+// LINT_TAG 2F8991EE1CA34BC8233ED2A94CF1DCADEF5E167D6601F0C21F584D4EEA0AC6C0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -24,7 +24,7 @@ class StockRoomFindFormController {
     }
 
     initialize() {
-        $('#stockRoomFindFormQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#stockRoomFindFormQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#stockRoomFindFormQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#stockRoomFindFormQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

@@ -1,4 +1,4 @@
-// LINT_TAG 4BF7D84D31E5C49F740772F1E97272AD68B3B45E54717F8818EFBF7562973524
+// LINT_TAG 3E45FF327DD8C190FECB3A20DB242567E4F13348A21250876C72C2673E186184
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../dmType.controller';
@@ -109,7 +109,7 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
             $log.info('onSelectionChanged', e);
             // self.domain.clear();
             //this.loadHistoryData(e.currentSelectedRowKeys);
-        };  
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.loadHistoryData(e.data);

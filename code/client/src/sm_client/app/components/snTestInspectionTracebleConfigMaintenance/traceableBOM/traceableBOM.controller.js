@@ -1,4 +1,4 @@
-// LINT_TAG C5073CEB2F81F62A5988DF7DEB4A13AFD1CC90B2B3B9D8C1C4D3339547F6A7B0
+// LINT_TAG B51733AA279DDE72C8A204BA02E69D80A0774E01F2DA58C2AAA83B3531ABE756
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -480,9 +480,10 @@ class TraceableBOMController extends ComponentController {
                 const message = this.vari[0][data.message] || data.message;
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                let index = this.domain.traceableBOMUpperListGridData.indexOf(this.domain.currentRecordIndex);
+                let index = this.domain.traceableBOMUpperListGridData.indexOf(this.domain.currentSelectedRecord);
                 this.domain.traceableBOMUpperListGridData.splice(index, 1);
-                this.domain.traceableBOMUpperGridResults.splice(this.domain.currentRecordIndex, 1);
+                index = this.domain.traceableBOMUpperGridResults.indexOf(this.domain.currentSelectedRecord);
+                this.domain.traceableBOMUpperGridResults.splice(index, 1);
                 if (this.domain.traceableBOMUpperGridResults.length) {
                     this.domain.currentSelectedRecord = this.domain.traceableBOMUpperGridResults[0];
                     this.domain.currentRecordIndex = 0;

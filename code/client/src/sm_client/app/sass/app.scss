@@ -4784,3 +4784,7 @@ a.title, a > span.title {
 .elem-span {
   margin-left: -80px;
 }
+
+#instructionsMemoForModal .dx-toolbar-after {
+    z-index: -10;
+}

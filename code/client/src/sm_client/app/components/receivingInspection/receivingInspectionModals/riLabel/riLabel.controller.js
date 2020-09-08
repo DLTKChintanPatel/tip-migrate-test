@@ -1,4 +1,4 @@
-// LINT_TAG CB566DDD6140CFDDF2360C87C71CFB8A235EF1F69B79CD74D2F61342DC5B95FD
+// LINT_TAG 4208C600B0646CCE9EFF180E08932024C00884524C7300B6FDDD55174616F4A0
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController, { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller';

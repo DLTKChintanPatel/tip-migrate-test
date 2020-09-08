@@ -1,4 +1,4 @@
-// LINT_TAG 3751019446046F0B7497A1579F6E6AF05DE4B7DF0E4E0BE9A6356BCDD2BCB58
+// LINT_TAG AE9FA4E6D74B01E217CD864C4B51E7943EDF4A12B7F8F7FA71B476DF9006B8F6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1206,6 +1206,16 @@ class ReceivingInspectionController extends ComponentController {
                     this.updateLockStatus(data.data.recordLock.lockSn);
                 }
             }
+        });
+    }
+
+    convertDateForRiTransactRecord(riTransactList) {
+        if (!riTransactList || riTransactList.length == 0) {
+            return riTransactList;
+        }
+        return riTransactList.map( (data) => {
+            data.shelfLifeExpire = this.dateToFrmtDateDetailed(new Date( data.shelfLifeExpire));
+            return data;
         });
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 358B88F4DA7B9A19E6D4B5991C53C57ED3A37A54FFEF76FD461EC9A7A97E8377
+// LINT_TAG 3F1DF3724602E62FD75E82992F6BAC09373F9FC6E257A88ADB0C81879C78485E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -653,11 +653,11 @@ class ncDispositionController extends NonconformanceController {
     enableDisableTaskPlanButton () {
         if ( !super.objectIsEmpty( this.ncLineItem ) && this.ncLineItem.detailTaskPlanReq == 'T' ) {
             this.taskPlanEnable = true;
-            if( this.ncLineItem.dispDescription != this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
+            if ( this.ncLineItem.dispDescription != this.vari[0].NC_DESCRIPTION_TASK_PLAN) {
                 this.ncLineItem.dispDescription = this.vari[0].NC_DESCRIPTION_TASK_PLAN;
                 this.ncLineItem.isTextRevised = 'T';
             }
-           
+
             this.ncLineItem.deleteTaskPlans = false;
             this.dataModified();
         } else {

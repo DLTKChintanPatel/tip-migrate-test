@@ -1,3 +1,4 @@
+// LINT_TAG D87593CA1951A37B0FD3867FA2B2829FA76C2B4125DE16CC9000B94F0F9D1794
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -36,6 +37,7 @@ import smQualitativeAnalysis from './smQualitativeAnalysis/smQualitativeAnalysis
 /// import auditResult from './auditResult/auditResult';
 //import SupplierMasterDomain from './supplierMaster.domain';
 import 'angular-ui-sortable';
+import dataSegmentFindForm from '../common/dataSegmentFindForm/dataSegmentFindForm';
 
 let supplierMaster = angular.module('app.suppliermaster', [
     'ui.router',
@@ -55,7 +57,8 @@ let supplierMaster = angular.module('app.suppliermaster', [
     smStatusUpdate.name,
     smSupplierRecovery.name,
     smReportSetup.name,
-    smQualitativeAnalysis.name
+    smQualitativeAnalysis.name,
+    dataSegmentFindForm.name
 //     smClosure.name,
 //     smDiscrepancy.name,
 //     smFollowUp.name,
@@ -66,11 +69,11 @@ let supplierMaster = angular.module('app.suppliermaster', [
 
         $stateProvider
             .state('app.suppliermaster', {
-                abstract: true,
-                url: '/suppliermaster',
-                template: '<suppliermaster></suppliermaster>'
+                "abstract": true,
+                "url":      '/suppliermaster',
+                "template": '<suppliermaster></suppliermaster>'
             });
     })
-.directive('suppliermaster', supplierMasterComponent)
-.factory('suppliermasterdomain', supplierMasterDomain.factory);
+    .directive('suppliermaster', supplierMasterComponent)
+    .factory('suppliermasterdomain', supplierMasterDomain.factory);
 export default supplierMaster;

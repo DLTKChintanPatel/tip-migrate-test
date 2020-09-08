@@ -1,4 +1,4 @@
-// LINT_TAG 1899B841D027C6C2D39991900DD422F3744DDEFA95AF5387866B0D047B53F601
+// LINT_TAG 50A59F0B6C0A1B6376067D0ECE0D1597DC2BA174070F4D4FBF6DC662966929DB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,7 +22,7 @@ class SkillLevelOverrideController {
     }
 
     initialize() {
-        $('#skillLevelOverrideModal').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#skillLevelOverrideModal').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#skillLevelOverrideModal').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#skillLevelOverrideModal').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

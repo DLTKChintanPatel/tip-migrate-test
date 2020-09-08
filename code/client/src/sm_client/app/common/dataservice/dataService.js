@@ -1,5 +1,5 @@
 
-// LINT_TAG E09134956E03DFE1D8799772CDB3A3C06B72187557746C86A885CFB58FBF20F6
+// LINT_TAG 70513659482CC9AFFBA750B4ECBDE753D80241242C2C63A06179B72923AF02C2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8978,6 +8978,14 @@ class DataService {
 
     getSkillLevelListByLoginId(params) {
         return this.doPut('tm/getSkillLevelListByLoginId', params);
+    }
+
+    getSavedCustomElementDataForSr(params) {
+        return this.doPut('sr/dataCapture/getSavedData', params);
+    }
+
+    saveCustomElementDataForSr(params) {
+        return this.doPut('sr/dataCapture/saveData', params);
     }
 
     static factory($q, $http, restService) {

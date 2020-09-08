@@ -1,4 +1,4 @@
-// LINT_TAG 2BF05E18657A22582237478E66FAD1D6C73BCEA7760BB5FC47E726B348627127
+// LINT_TAG 58522F5DED988F92469EFBD88D16A05F567A90E967BF76671F68EA0FB7A66E6A
 'use strict';
 import $log from 'hlog';
 
@@ -13,7 +13,7 @@ class RiSpecificCriteriaDomain {
         this.saveDataDisable = false;
         this.recordCreationInProcess = false;
 
-        this.mapSource = [];  
+        this.mapSource = [];
         this.criteriaGridData = [];
         this.selectedListRow = null;
         this.currentCritRecordIndex = 0;

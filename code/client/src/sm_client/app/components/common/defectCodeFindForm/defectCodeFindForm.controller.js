@@ -1,4 +1,4 @@
-// LINT_TAG 58291F2C88BE3E2A7FCE5BE1CB23B89E9217C36F13353BFF82192B3BE5F786BB
+// LINT_TAG 152837019770D6BAAF32A624C9AC9AC44D6E342162D32BEDAD8EE0CC88653373
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -22,7 +22,7 @@ class DefectCodeFindFormController {
     }
 
     initialize() {
-        $('#defectCodeFindForm').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#defectCodeFindForm').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#defectCodeFindForm').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#defectCodeFindForm').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

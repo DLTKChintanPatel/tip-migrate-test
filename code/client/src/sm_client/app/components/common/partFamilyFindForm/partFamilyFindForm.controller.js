@@ -1,4 +1,4 @@
-// LINT_TAG 10DB6A5D401D467462CDDD288749414BF78B884AD236070221C736A066D5BA4
+// LINT_TAG 6060FAD1FBCEF9A240BD772084A7BDBED3A82430556CFAAAE27BE21215E7CF0E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -39,7 +39,7 @@ class PartFamilyFindFormController extends ComponentController {
     }
 
     initModal() {
-        $('#partFamilyQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#partFamilyQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#partFamilyQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#partFamilyQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

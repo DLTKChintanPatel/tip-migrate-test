@@ -1,4 +1,4 @@
-// LINT_TAG 5D64EF47A814A493F033D1FBFFC509E42FEBAFBD0A657A41029C481854526420
+// LINT_TAG 4CC3498CA899D1BDB1B30876609AD2FE023D9E735746275F2212E24DE669D8F9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -19,7 +19,7 @@ class InspectionSkillLevelFindFormController {
     }
 
     initialize() {
-        $('#inspSkillLevelQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#inspSkillLevelQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#inspSkillLevelQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#inspSkillLevelQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
