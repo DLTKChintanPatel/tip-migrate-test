@@ -1,4 +1,4 @@
-// LINT_TAG 22058EC3D552FD644B26F35AB4AE2E073628E4F1D548B279AEF3525F3C9E586B
+// LINT_TAG ADDE5F5F13AFAA9DDF2242B99B9E04E598C1CA2A893A69209832AF5172032205
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,8 +27,8 @@ public class NcSQMListDTO {
     private String ncType;
     private String ncStatus;
     private String ncPartNumber;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date ncDateCreated;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
