@@ -1,4 +1,4 @@
-// LINT_TAG 1C910A180DE8D2035ACE6B554E9C91D135EC484F183CA016F61818DBF30A8F55
+// LINT_TAG E1449B4335B6C5F425FA0AE53917AD95220541F9B94697A2E5370DE343AED526
 'use strict';
 import $log from 'hlog';
 
@@ -49,7 +49,12 @@ class ncListService {
 
     getListGridColumns(lang, $scope, $compile) {
         let columns = [
-
+            {
+                "alignment": 'center',
+                "dataField": 'ncsn',
+                "dataType":  'number',
+                "caption":   lang.NCSN
+            },
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
@@ -132,7 +137,8 @@ class ncListService {
             {
                 "alignment": 'center',
                 "dataField": 'ncDateCreated',
-                "dataType":  "date",
+                "dataType":  "datetime",
+                "format":    "MM/dd/yyyy hh:mm:ss a",
                 "caption":   lang.DATE_CREATED
             },
             {
