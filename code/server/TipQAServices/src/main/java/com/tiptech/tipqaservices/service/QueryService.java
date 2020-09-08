@@ -1,4 +1,4 @@
-// LINT_TAG E530C8BDDF7DD53AECB3A8BCDE3437054762E542D96D3BC886AE006058E6C854
+// LINT_TAG 3FEAD803B9C9D05093673187EFA38C64232724798F270FEADCE8D6EBCF337B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,17 @@ import com.tiptech.tipqaservices.dto.QuerySetupRequestDTO;
 import com.tiptech.tipqaservices.dto.QuerySetupResponseDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedRequestDTO;
 import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
+import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.time.DateUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Scope;
+import org.springframework.stereotype.Service;
+
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -55,16 +66,6 @@ import java.util.Set;
 import java.util.Stack;
 import java.util.TreeMap;
 import java.util.stream.Collectors;
-import org.apache.commons.lang.StringUtils;
-import org.apache.commons.lang3.time.DateUtils;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Scope;
-import org.springframework.stereotype.Service;
 
 /**
  *
