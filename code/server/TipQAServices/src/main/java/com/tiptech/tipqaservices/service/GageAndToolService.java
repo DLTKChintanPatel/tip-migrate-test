@@ -1511,8 +1511,20 @@ public class GageAndToolService {
         if (("T").equals(gtType.getCalDueOnCkIn()) && gtMaster.getCalDueDate() != null && gtMaster.getCalDueDate().before(dateUtils.getCurrentDBDate())) {
             advisory.put("calDueDate", gtMaster);
         }
-        if (("T").equals(gtType.getPmDueBfCkOut()) && gtMaster.getDueDate() != null && gtMaster.getDueDate().before(dateUtils.getCurrentDBDate())) {
-            advisory.put("pmDueDate", gtMaster);
+        if (("T").equals(gtType.getPmDueOnCkIn())) {
+            List<GtPreventMaintenance> resultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), 0);
+            List<GtPreventMaintenance> pmList = new ArrayList<>();
+            for(GtPreventMaintenance pm : resultList) {
+                if(pm.getPmDueDate() != null && pm.getPmDueDate().before(dateUtils.getCurrentDBDate())) {
+                    pmList.add(pm);
+
+                }
+            }
+            if(pmList.size() > 0) {
+                gtMaster.setPmList(pmList);
+                advisory.put("pmDueDate", gtMaster);
+            }
+
         }
         return advisory;
     }
