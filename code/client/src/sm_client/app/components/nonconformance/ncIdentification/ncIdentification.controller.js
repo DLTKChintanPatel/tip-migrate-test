@@ -1,4 +1,4 @@
-// LINT_TAG 9CCE029B68497B1138B931509EA2D2567A00D0C2C470793F41B14E3D5C6EABA0
+// LINT_TAG 70E94DE6F9A70F2D594293376045F8FF94247A73A3D10EB2AB9283B1CE4298D3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4981,6 +4981,7 @@ class NcIdentificationController extends NonconformanceController {
         } else {
             this.ncRecord.partExtendedCost = null;
         }
+        this.serialPattern = rec.patternNumber ? rec.patternNumber : "";
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
