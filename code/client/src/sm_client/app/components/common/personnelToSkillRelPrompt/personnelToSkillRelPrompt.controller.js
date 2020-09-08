@@ -1,4 +1,4 @@
-// LINT_TAG D527A756EAE154176423D2A3E9551D7BF683C3F06487D7F49BCEDD61C3628451
+// LINT_TAG 2434F1B08D4EB9D0FE89E83115D97ABFAD729B3575F9D289E937F06C00A0804B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,7 +18,7 @@ class PersonnelToSkillRelPrompt {
     }
 
     initialize() {
-        $('#personnelToSkillRelationRelUpdatePrompt').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#personnelToSkillRelationRelUpdatePrompt').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#personnelToSkillRelationRelUpdatePrompt').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#personnelToSkillRelationRelUpdatePrompt').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

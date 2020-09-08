@@ -1,4 +1,4 @@
-// LINT_TAG 841CBE8AC0C7262F925E7425BD001C92DEC8E00A6780873FAFA7B39658414C64
+// LINT_TAG AC6C5E9F568988A3F4B8B76C7B1FAF79288AC9054CDCC3DFBEB9E39F8A49071
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +21,7 @@ class SupplierMasterDomain {
         this.dataEdited = false;
         this.isCreating = false;
         this.currentGridResults = [];
+        this.srSetup = {};
     }
 
     setSupplierList(supplierList) {
@@ -182,6 +183,14 @@ class SupplierMasterDomain {
     saveCancel () {
         this.dataEdited = false;
         this.isCreating = false;
+    }
+
+    setSrSetup(srSetup) {
+        this.srSetup = srSetup;
+    }
+
+    getSrSetup() {
+        return this.srSetup;
     }
 
     static factory () {

@@ -1,4 +1,4 @@
-// LINT_TAG BBBDF9489CAB0FD1FEDEC9C2FCD3FD20E455446C7553556FCC9A57081E7C7372
+// LINT_TAG 53B6ED1255E3767315C51A7C2E12C5A58EDF628F08A6F4923B5B02991F0DBDEA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -20,7 +20,7 @@ class MfgPlanFindFormController extends ComponentController {
         this.setupDone = false;
         ffo = this;
         //this.initialize();
-        $('#mfgPlanQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#mfgPlanQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#mfgPlanQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#mfgPlanQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

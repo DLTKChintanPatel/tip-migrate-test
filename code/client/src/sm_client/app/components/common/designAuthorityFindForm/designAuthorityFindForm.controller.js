@@ -1,4 +1,4 @@
-// LINT_TAG 207D95130CD38156D7B98D395922CCA4FAD8D5BCC4DFDA23DC0C339D9354F44D
+// LINT_TAG 2E40765840F0A2F82965B402AA54A0FB362B5C30FE0FDCCB71270ED7E3F381FE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,7 +17,7 @@ class DesignAuthorityFindFormController {
     }
 
     initialize() {
-        $('#designAuthorityQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#designAuthorityQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#designAuthorityQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#designAuthorityQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

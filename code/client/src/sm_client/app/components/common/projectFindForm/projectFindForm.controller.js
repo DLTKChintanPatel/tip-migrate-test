@@ -1,4 +1,4 @@
-// LINT_TAG 892EFC55F288659D268EBCB8851DDB7B17B09F5FBD91036F2F3F91530BC0DFD1
+// LINT_TAG 8323AA5EA1BE7E0072CB131DB92C0517B5B5E6F265F8C2F3F16E2751A165983C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,7 +21,7 @@ class ProjectFindFormController {
     }
 
     initialize() {
-        $('#projectQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#projectQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#projectQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#projectQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

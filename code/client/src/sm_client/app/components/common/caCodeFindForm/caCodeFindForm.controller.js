@@ -1,4 +1,4 @@
-// LINT_TAG C5938AD9651B58C331F5B7F92857DFB8657952615EB4AABFEB4690716DF45114
+// LINT_TAG E70FFAB78269FFB11E271BEDC01330FEB626FC130C35C7BE0A4A987EED7EFDF7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -53,7 +53,7 @@ class CaCodeFindFormController {
     }
 
     initialize() {
-        $('#caCodeQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#caCodeQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#caCodeQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#caCodeQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

@@ -252,6 +252,14 @@
                         <input type="text" class="form-control" readonly ng-model="vm.domain.routingData.routeCode.routeNumber" name="none" autocomplete="off">
                     </div>
                 </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vm.vari[0].OLD_MRP_REVISION }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control" readonly ng-model="vm.domain.routingData.routeCode.mrpRouteRev" name="none" autocomplete="off">
+                    </div>
+                </div>
                 <div class="margin-btn-rows">
                     <label>{{ vm.vari[0].COPY_TO }}</label>
                 </div>
@@ -277,6 +285,14 @@
                     </div>
                     <div class="col-sm-7">
                         <input type="text" class="form-control"  ng-model="vm.newRouteCodeNumber" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-offset-1 col-sm-3">
+                        <label>{{ vm.vari[0].NEW_MRP_REVISION }}</label>
+                    </div>
+                    <div class="col-sm-7">
+                        <input type="text" class="form-control"  ng-model="vm.mrpRouteRev" capitalize="true" maxlength="6" name="none" autocomplete="off">
                     </div>
                 </div>
             </div>

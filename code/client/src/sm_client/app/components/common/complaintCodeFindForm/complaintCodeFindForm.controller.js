@@ -1,4 +1,4 @@
-// LINT_TAG C663904238E359833F86BB49EE0A855F3E38B14E66F1F28741F03616A39CDB3C
+// LINT_TAG B46E7B1265DE80F3BBAC03F344E4C03BF1794977488DBEC69B64BC378711FACC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -28,7 +28,7 @@ class ComplaintCodeFindFormController {
     }
 
     initialize() {
-        $('#complaintQuery').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#complaintQuery').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#complaintQuery').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#complaintQuery').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({

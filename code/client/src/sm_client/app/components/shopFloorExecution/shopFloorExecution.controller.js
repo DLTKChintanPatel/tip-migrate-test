@@ -1,4 +1,4 @@
-// LINT_TAG 4256E06B19CC4109DFF6FB1474142BD66061A182F4B1CFA97F1C7FD242DDB885
+// LINT_TAG 511BFA984EEFC4FD8233152C198FCBD7C9F950F846599A3C2CA19F10A4EC049C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7168,10 +7168,13 @@ class ShopFloorExecutionController extends ComponentController {
                 this.mapSource = {};
                 this.newData = {};
                 this.tcDetailService.updateTcDetailData(data.itemList, this);
-                if (!this.isOperationalizedBom) {
-                    this.showCurrentOperationSelected = false;
-                } else {
-                    this.showCurrentOperationSelected = true;
+                if (this.openingRecordTraceabilityModal) {
+                    if (!this.isOperationalizedBom) {
+                        this.showCurrentOperationSelected = false;
+                    } else {
+                        this.showCurrentOperationSelected = true;
+                    }
+                    this.openingRecordTraceabilityModal = false;
                 }
                 setTimeout(function () {
                     self.filterChange(self);
@@ -11357,6 +11360,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.gridCanEdit = !this.recordIsViewOnly;
         this.tcLowerLevelGridContainer = 'tcLowerLevelShopDataGridContainer';
         this.tcLowerLevelConfigGenericName = 'tcLowerLevelShopData';
+        this.openingRecordTraceabilityModal = true;
         this.tcLowerLevelList = this.getTcLowerLevelListForMassDataEntry();
         this.getLowerLevelTransactionTypeList();
         this.isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;

@@ -1,4 +1,4 @@
-// LINT_TAG 46EB0F0C8726BF8DCBCC738BA3F6F0B872E69E0B8355EAFEF95DB156F0E471A9
+// LINT_TAG E45F850E7F0A9B71AA28493FC91FCAAC055D08CF291328FB43310E459F03ED5A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -17,7 +17,7 @@ class SubscriptionIdentifierFindFormController {
     }
 
     initialize() {
-        $('#subscriptionIdentifierFind').find('.modal-content').resizable({minWidth: 400, handles: 'e'});
+        $('#subscriptionIdentifierFind').find('.modal-content').resizable({ "minWidth": 400, "handles": 'e' });
         $('#subscriptionIdentifierFind').find('.modal-dialog').draggable({ "handle": '.modal-header' });
         $('#subscriptionIdentifierFind').on('show.bs.modal', function () {
             $(this).find('.modal-body').css({
