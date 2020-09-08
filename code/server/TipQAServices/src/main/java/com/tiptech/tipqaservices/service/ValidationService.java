@@ -1,4 +1,4 @@
-// LINT_TAG C79A181E6E73A302FBA8CDFDCFCF916BE2F2DF9166E62376C90B32F213848C83
+// LINT_TAG 9ACFEEF0A73E9E0D09EBA4E01990B1EF16AD1997E07D4FB6E6AC21D241617FB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierTypeDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
@@ -103,6 +104,7 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
+import com.tiptech.tipqadatamodel.domain.SrVendorType;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelClass;
@@ -351,6 +353,9 @@ public class ValidationService {
 
     @Autowired
     private GDepartmentsDAO gDepartmentsDAO;
+
+    @Autowired
+    private SupplierTypeDAO supplierTypeDAO;
 
     public ValidationType convertNMPtoValidationType(String in) {
         ValidationType validationType;
@@ -1102,6 +1107,23 @@ public class ValidationService {
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getReceiverNum()) && "A".equals(aRecord.getRStatus()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Receiver number", value);
+            }
+        }
+
+        return resultPair;
+    }
+
+    public ResultAndMessage validateSupplierType(String value, String aBusinessUnit, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+
+        if(commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            List<SrVendorType> srVendorTypeList = supplierTypeDAO.getSupplierTypes(businessUnits, "A", value, "");
+            resultPair.isSuccessful = (srVendorTypeList != null && srVendorTypeList.size() > 0);
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Supplier Type", value);
             }
         }
 
@@ -2345,7 +2367,7 @@ public class ValidationService {
                 if (snSetup.getAllowSuppressExtParts().equals("T") && !isNull(gItemMaster) && gItemMaster.getExternallyManaged().equals("T")) {
                     isSerialNumberValid = true;
                 } else {
-                    if (isNullorEmpty(serialNumber) && (traceBySerialNumber.equals("F") || ValidationType.NullAllow.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
+                    if (isNullorEmpty(serialNumber) && ("F".equals(traceBySerialNumber) || ValidationType.NullAllow.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
                         isSerialNumberValid = true;
                     } else if(!isValidateSerialNumber && ValidationType.Lookup.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
                         isSerialNumberValid = true;

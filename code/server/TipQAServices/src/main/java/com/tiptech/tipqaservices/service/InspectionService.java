@@ -1,4 +1,4 @@
-// LINT_TAG 5278E881A40255042423B962C08239E4CEE9A03ED09EAA3C9B4BDB2B67F44E17
+// LINT_TAG 19F4569D5C50F06A60FD447F68942A813D1DBF988956F7A7A4087801B207B617
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -869,6 +869,16 @@ public class InspectionService {
                 return response;
             }
         }
+
+        if (!isNullorEmpty(req.getIpRec().getWorkOrder()) && !isNullorEmpty(req.getIpRec().getPartNumber()) && !isNullorEmpty(req.getIpRec().getOperationCode())) {
+            ipDuplicateDTO duplicateIP = checkForDuplicateIP(req);
+            if (!isNullorEmpty(duplicateIP.getDuplicateWarning())) {
+                response.setDuplicateWarning(duplicateIP);
+                response.setMessage("DUPLICATE_WARNING");
+                return response;
+            }
+        }
+
         IPInspectRecord reqRec = req.getIpRec();
         if ( reqRec.getBusinessUnit() == null ) {
             reqRec.setBusinessUnit( userInfo.getBusinessUnit() );
@@ -5917,5 +5927,22 @@ public class InspectionService {
         response.setSuccess(true);
 
         return response;
+    }
+
+    private ipDuplicateDTO checkForDuplicateIP(IPInspectionResponseDTO req) {
+        ipDuplicateDTO warning = new ipDuplicateDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getIpRec().getBusinessUnit());
+        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList(businessUnits, req.getIpRec().getWorkOrder(), req.getIpRec().getOperationCode(), null, null, req.getIpRec().getPartNumber(), null);
+        if (ipList.isEmpty()) {
+            return warning;
+        }
+        boolean open = false;
+        for (IPInspectRecord exRec : ipList) {
+            open |= (!exRec.getInspStatus().equals("C"));
+        }
+        if (open || req.getIpRec().getReinspect().equals("F")) {
+            warning.setDuplicateWarning("DUPLICATE_IP_WARNING_MESSAGE");
+        }
+        return warning;
     }
 }
