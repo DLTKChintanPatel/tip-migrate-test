@@ -1,4 +1,4 @@
-// LINT_TAG B7183AE7A39E3C496E29242735782ADD6BD6A3D5293C504D0AB5D6B2C27FE9CD
+// LINT_TAG 6C5391B6E44AB84AE759145F14B37FC2C6BA92A5704C97BDB67744C8C0956E7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -455,7 +455,8 @@ class NcIdentificationController extends NonconformanceController {
         this.sortableOptionsCriticalView = {
             "connectWith": '#NCIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper":      'clone',
+            //"helper":      'clone',
+            "tolerance":   "pointer",
             "receive":     () => {
                 this.receiving = true;
             },
