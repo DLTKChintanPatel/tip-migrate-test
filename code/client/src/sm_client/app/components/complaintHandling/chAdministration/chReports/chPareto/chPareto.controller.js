@@ -19,10 +19,6 @@ class chParetoController extends chReportsController {
                 "display": "NEW New,Add Detail"
             },
             {
-                "id":      "WC",
-                "display": "WC  Waiting Complaint"
-            },
-            {
                 "id":      "WE",
                 "display": "WE  Waiting Evaluation"
             },
@@ -48,7 +44,7 @@ class chParetoController extends chReportsController {
             }
         ];
 
-        this.openStati = [ "NEW", "WC", "WE", "WCA", "WA", "WCL" ];
+        this.openStati = [ "NEW", "WE", "WCA", "WA", "WCL" ];
         this.chTypeListAll = [];
         this.chTypeListActive = [];
         this.chType = [];
