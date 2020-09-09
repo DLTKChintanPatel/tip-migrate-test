@@ -1257,6 +1257,18 @@ sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m200828a.sql  -b -r 1 
 IF %ERRORLEVEL% NEQ 0 GOTO ERROR
 sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m200901a.sql  -b -r 1 >> %logname%
 IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m200907a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m200907b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m200907c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m200907c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m200908a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m200909a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
 REM --------------------------------------------
 REM Set the date/time of the upgrade
 REM --------------------------------------------
