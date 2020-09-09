@@ -740,6 +740,7 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     markAsApprove ( clickedYes, approvalGroup ) {
+        //alert('Entering to Mark As Approved');
         super.lockNc(this.ncRecord.ncsn);
         if ( !clickedYes ) {
             if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
@@ -762,13 +763,20 @@ class NcApprovalsController extends NonconformanceController {
                             angular.element( '#warningMessNcAppr' ).modal( 'show' );
                         } else {
                             if ( data.isValid == true ) {
+                                //alert('Admin as approver');
                                 this.markAsApprovalMsg = "Do you want to mark as 'Approved' the line assigned to " + this.selectedRowData.presp + " ?";
                                 angular.element( '#markAsApproval' ).modal( 'show' );
+                            } else if(this.userData.loginId !== 'admin') {
+                                var url = "https://tiptech.oktapreview.com/app/tiptechnologiesdev832756_tipqaweb_1/exk8d0s6n2AApW4jC0h7/sso/saml"; //This will be changed dynamically in futrue.
+                                //alert(this.userData.loginId);
+                                let params = 'scrollbars=no,resizable=no,status=no,location=no,toolbar=no,menubar=no,width=600,height=600,left=600,top=400';
+                                window.open(url, "sso_window", params);
                             } else {
+                                //alert('Tip Authentication Approval');
                                 angular.element( '#changeApprovalModel' ).modal( 'show' );
                             }
                         }
-                    } );
+                    });
             }
         } else {
             let params = {
@@ -818,6 +826,7 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     changeLogin() {
+        //alert('Entering changeLogin');
         angular.element( '#changeLoginModel' ).modal( 'hide' );
         if ( !this.ApprUserName && !this.ApprPassword ) {
             this.warningMessage = "Please enter a valid login and Password combination before continuing.";
@@ -930,6 +939,7 @@ class NcApprovalsController extends NonconformanceController {
 
     //copyed functionality not ideal but works for now
     markAsReject( clickedYes, approvalGroup ) {
+        //alert('Entering to Mark As Reject');
         super.lockNc(this.ncRecord.ncsn);
         if ( !clickedYes ) {
             if ( this.selectedRowData.datetimeAppr || this.selectedRowData.approvedby ) {
