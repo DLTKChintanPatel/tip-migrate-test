@@ -1,4 +1,4 @@
-// LINT_TAG 7AE1C44862B1F2C059E86FB18604500B268A6B9787F959A414D6FE9D41105FAF
+// LINT_TAG 4599FD65D2D624625AAD5E90F2DEF7F2EB421F1E3650AB4BE420C0B5AB32CD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1689,6 +1689,7 @@ public class ShopFloorService {
             transCurr.setDateCodeQuantity( 1L );
             transCurr.setPassFail( "P" );
             transCurr.setLineQty( 0L );
+            transCurr.setLastOperation(op);
             transCurr.setOpcodeRevision( opRev );
             transCurr.setAccepted( "F" );
             transCurr.setStepOrder( stepOrder );

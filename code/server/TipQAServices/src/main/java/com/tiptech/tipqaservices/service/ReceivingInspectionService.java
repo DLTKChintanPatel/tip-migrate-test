@@ -1,4 +1,4 @@
-// LINT_TAG 8B5875BA0358D94A35F370E3F58A22FBCF9340227D45CDFF30D9716FF795B370
+// LINT_TAG 27833E9219105BCF12B1730E8D89547D190ADCAF02AA537F59D9E636C31A4745
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -8483,7 +8483,7 @@ public class ReceivingInspectionService {
                         shouldProcessAutomation = true;
                     } else if("P".equals(riSetup.getUseSupOrPnCert()) && !partNonCertified) {
                         shouldProcessAutomation = true;
-                    } else if("B".equals(riSetup.getUseSupOrPnCert()) && supplierCertified && !partNonCertified) {
+                    } else if("B".equals(riSetup.getUseSupOrPnCert()) && (supplierCertified || !partNonCertified)) {
                         shouldProcessAutomation = true;
                     }
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 912A9AB314024503562D4A7BF8F87B041A82DF3AD082522E16D67ED282865DF5
+// LINT_TAG 9ACFEEF0A73E9E0D09EBA4E01990B1EF16AD1997E07D4FB6E6AC21D241617FB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2367,7 +2367,7 @@ public class ValidationService {
                 if (snSetup.getAllowSuppressExtParts().equals("T") && !isNull(gItemMaster) && gItemMaster.getExternallyManaged().equals("T")) {
                     isSerialNumberValid = true;
                 } else {
-                    if (isNullorEmpty(serialNumber) && (traceBySerialNumber.equals("F") || ValidationType.NullAllow.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
+                    if (isNullorEmpty(serialNumber) && ("F".equals(traceBySerialNumber) || ValidationType.NullAllow.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate())))) {
                         isSerialNumberValid = true;
                     } else if(!isValidateSerialNumber && ValidationType.Lookup.equals(ValidationType.fromString(snSetup.getCnfgLSnValidate()))) {
                         isSerialNumberValid = true;

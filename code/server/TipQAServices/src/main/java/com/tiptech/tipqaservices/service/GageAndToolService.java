@@ -1,4 +1,4 @@
-// LINT_TAG BA31577C1899445DE6A49DEE6819FE0CAC082E38CF2F0284396D05EC6EA2ECF5
+// LINT_TAG BC5EB92CE8A2A20EB9ADF6894B0BE36FAD992A5B4BC4337C752E9F77480EAF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1511,8 +1511,20 @@ public class GageAndToolService {
         if (("T").equals(gtType.getCalDueOnCkIn()) && gtMaster.getCalDueDate() != null && gtMaster.getCalDueDate().before(dateUtils.getCurrentDBDate())) {
             advisory.put("calDueDate", gtMaster);
         }
-        if (("T").equals(gtType.getPmDueBfCkOut()) && gtMaster.getDueDate() != null && gtMaster.getDueDate().before(dateUtils.getCurrentDBDate())) {
-            advisory.put("pmDueDate", gtMaster);
+        if (("T").equals(gtType.getPmDueOnCkIn())) {
+            List<GtPreventMaintenance> resultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(gtMaster.getBusinessUnit(), gtMaster.getToolNum(), 0);
+            List<GtPreventMaintenance> pmList = new ArrayList<>();
+            for(GtPreventMaintenance pm : resultList) {
+                if(pm.getPmDueDate() != null && pm.getPmDueDate().before(dateUtils.getCurrentDBDate())) {
+                    pmList.add(pm);
+
+                }
+            }
+            if(pmList.size() > 0) {
+                gtMaster.setPmList(pmList);
+                advisory.put("pmDueDate", gtMaster);
+            }
+
         }
         return advisory;
     }
