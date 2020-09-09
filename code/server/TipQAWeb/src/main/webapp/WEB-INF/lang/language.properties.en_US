@@ -9721,3 +9721,5 @@ SAP_WEBSERVICE_URL = SAP WebService URL
 SAP_INTERFACE = SAP Interface
 PLANT_CODE = Plant (Factory Code)
 SEPARATE_WITH_SEMICOLON = Separate With Semicolon
+NUMBER_OF_LICENSED_USERS = Number of Licensed Users
+MODULE_LICENSE = Module License

@@ -1,8 +1,10 @@
-// LINT_TAG BA9C53AE113C0625B24DC229A4E1475EE225975985242041D81CC20919677BB1
+// LINT_TAG C4AC650ABD9636704E5226C8C05946B871AB89180C8FD40F686A87D8E355475C
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
 import com.tiptech.tipqadatamodel.dao.LoggedInUsersDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
 import com.tiptech.tipqadatamodel.domain.LoggedInUsersList;
 import com.tiptech.tipqadatamodel.dto.LoggedInUserHistObjDTO;
@@ -14,6 +16,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Date;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service(value = "LoggedInUsersService")
 public class LoggedInUsersService {
@@ -22,6 +25,9 @@ public class LoggedInUsersService {
 
     @Autowired
     private UtilDAO utilDAO;
+
+    @Autowired
+    private AcIdsDAO acIdsDAO;
 
     public LoggedInUsersResponseDTO getLoggedInUsersList(LoggedInUsersRequestDTO request) throws Throwable {
         LoggedInUsersResponseDTO response = new LoggedInUsersResponseDTO();
@@ -46,6 +52,14 @@ public class LoggedInUsersService {
             response.setMonthPeak(countMonth[0] != null ? Long.parseLong(((Number) countMonth[0]).toString()) : 0L);
             response.setMonthAvg(countMonth[1] != null ? Long.parseLong(((Number) countMonth[1]).toString()) : 0L);
         }
+        List<String> loginIds = loggedInUsers.stream().map(x -> x.getLoginId()).collect(Collectors.toList());
+        List<AcIds> acIdsList = acIdsDAO.getAcIdsList(loginIds);
+        loggedInUsers = loggedInUsers.stream().map(user -> {
+            AcIds acIds = acIdsList.stream().filter(x -> x.getLoginid().equals(user.getLoginId())).findFirst().orElse(new AcIds());
+            user.setFirstName(acIds.getFirstname());
+            user.setLastName(acIds.getLastname());
+            return user;
+        }).collect(Collectors.toList());
         return response;
     }
 

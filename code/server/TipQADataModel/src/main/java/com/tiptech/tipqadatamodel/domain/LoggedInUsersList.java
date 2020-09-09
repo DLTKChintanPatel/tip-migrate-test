@@ -1,4 +1,4 @@
-// LINT_TAG D53BEF2996BF24472FE5F79AEF58ECFB01DF92BB783B2A5517D168C32062BF89
+// LINT_TAG A337935252AB4083E697CAA25B2FE281C8D92B9855CE958F6808B649353B19BF
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -9,6 +9,8 @@ public class LoggedInUsersList {
     private String machine;
     private Date connectTime;
     private Date lastActive;
+    private String firstName;
+    private String lastName;
 
     public LoggedInUsersList() {
     }
@@ -59,5 +61,21 @@ public class LoggedInUsersList {
 
     public void setLastActive(Date lastActive) {
         this.lastActive = lastActive;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
 }
