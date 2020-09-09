@@ -1,4 +1,4 @@
-// LINT_TAG D22F36576973AB375B5437EC32E016F57439AC1977C290BC302A279C680EF295
+// LINT_TAG CBC794D45DFF1E60E3F8714F996CBE000AE89B654634E4EB0581D2A4BA5A3A21
 package com.tiptech.tipqaservices.service;
 
 import org.springframework.http.HttpEntity;
@@ -6,7 +6,8 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.RestTemplate;
-import sun.misc.BASE64Encoder;
+
+import java.util.Base64;
 
 public class InterfaceRestService {
     private RestTemplate restTemplate;
@@ -27,7 +28,7 @@ public class InterfaceRestService {
     public void addBasicAuthentication(String username, String password) {
         this.httpHeaders.remove("Authorization");
         String authString = username + ":" + password;
-        String authStringEnc = new BASE64Encoder().encode(authString.getBytes());
+        String authStringEnc = Base64.getEncoder().encodeToString(authString.getBytes());
         this.httpHeaders.add("Authorization", "Basic " + authStringEnc);
     }
 
