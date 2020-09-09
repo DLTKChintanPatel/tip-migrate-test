@@ -1,4 +1,4 @@
-// LINT_TAG B1DBA50FB22930CD7764CBC01311BC10C6FAD579F575134A93DD19BB1CCEACF1
+// LINT_TAG D22F36576973AB375B5437EC32E016F57439AC1977C290BC302A279C680EF295
 package com.tiptech.tipqaservices.service;
 
 import org.springframework.http.HttpEntity;
@@ -32,7 +32,7 @@ public class InterfaceRestService {
     }
 
     ResponseEntity<String> get(String url) {
-        String URL = httpServer + '/' + url + "&$expand=etmarc&$format=json";
+        String URL = httpServer + '/' + url + "$format=json";
         HttpEntity<String> requestEntity = new HttpEntity<>("", httpHeaders);
         return restTemplate.exchange(URL, HttpMethod.GET, requestEntity, String.class);
     }

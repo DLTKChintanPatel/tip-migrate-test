@@ -1,4 +1,4 @@
-// LINT_TAG C0B5DD01FDFCAA156A7AD5D8E54D8741C6D12D389C0B59B2E91928346F59E96E
+// LINT_TAG D89078D5AFB097BA5AF26D813726D30C26BEA9FB66D4857418D46613F3A1BD72
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -176,10 +176,10 @@ public class InterfaceERPService extends BaseBackgroundService {
         restConnectionRequestDTO.setPassword(interfaceProfile.getSchemaPassword());
         restConnectionRequestDTO.setWebServiceUrl(interfaceProfile.getDbConnUrl());
         if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
-            restConnectionRequestDTO.setTestUrl("TIP/TIPQADATA_SRV_01/etmaraSet?$filter=materialNo eq '78'"); //todo ASk question about test URL
+            restConnectionRequestDTO.setTestUrl("TIP/TIPQADATA_SRV_01/etmaraSet?$filter=materialNo eq '78'&$expand=etmarc&"); //todo ASk question about test URL
         }
         BaseDTO response = interfaceService.testRestConnection(restConnectionRequestDTO);
-        if("Connection Success!".equals(response.getMessage())) {
+        if(!"Connection Success!".equals(response.getMessage())) {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     "Can not connect to host :" + response.getMessage()+"\n Trying To Reconnect ");
             return false;
