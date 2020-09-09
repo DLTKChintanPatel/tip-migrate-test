@@ -1,4 +1,4 @@
-// LINT_TAG 9C925F57260B94F14088129D9EA520A965CB366F4D2ECBF7F7B33953985AB2CB
+// LINT_TAG 3BA8F47C28F518F294E65AE561DBDCD14016D2ECE4AA7B9F91536806E0F60B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -688,7 +688,7 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public List<AuditListResultDTO> getAuditList(List<String> suppliers, List<String> businessUnitList, List<String> auditTypes, QueryOptionsDTO qOptions, String rStatus, String customer) {
+    public List<AuditListResultDTO> getAuditList(List<String> suppliers, List<String> businessUnitList, List<String> auditTypes, QueryOptionsDTO qOptions, String rStatus, String customer, int limit) {
         
         List<AuditListResultDTO> response = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
@@ -770,6 +770,9 @@ public class AuditDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         
         SQLQuery query = session.createSQLQuery(sql.toString());
+        if(limit > 0L) {
+            query.setMaxResults(limit);
+        }
         
         if ((suppliers != null) && !suppliers.isEmpty()){
           query.setParameterList("supplier", suppliers);
