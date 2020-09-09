@@ -43,6 +43,9 @@ class hostMappingController extends configurationInterface {
                 this.inboundOptionsDataKey = 'TDeltekToQAOptions.Data';
                 this.outboundOptionsDataKey = 'TQAToDeltekOptions.Data';
                 break;
+            case 'SAP':
+                this.inboundOptionsDataKey = 'TSAPOptions.Data';
+                break;
             default:
                 break;
         }
@@ -63,6 +66,7 @@ class hostMappingController extends configurationInterface {
         this.organizations = options.Organizations;
         this.warehouses = options.Warehouses;
         this.masterOrganizationCode = options.MasterItemOrganization;
+        this.plantCodes = options.plantCodes;
         if (agent.mrpType == 'DELTEK') {
             this.loadGridForDeltek(options);
         }
@@ -129,6 +133,16 @@ class hostMappingController extends configurationInterface {
         };
     }
 
+    setDataForSAP(agent) {
+        let agentOptionsString = agent.interfaceOptionsString;
+        let agentOptionsJson = JSON.parse(agentOptionsString);
+        agentOptionsJson["TSAPOptions.Data"].plantCodes = this.plantCodes;
+        return {
+            "interfaceOptionsPk":     agent.interfaceOptionsPk,
+            "interfaceOptionsString": JSON.stringify(agentOptionsJson)
+        };
+    }
+
     getGridAgentOrganizationConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = [ { "dataField": 'FilterField', "caption": this.vari[0].ORGANIZATION_ID } ];
@@ -178,10 +192,15 @@ class hostMappingController extends configurationInterface {
 
     saveOrganizationId() {
         let paramList = this.domain.originalGridData.map(agent => {
-            if (this.mrpType == 'ORACLE') {
-                return this.setDataForOracle(agent);
-            } else if (this.mrpType == 'DELTEK') {
-                return this.setDataForDeltek(agent);
+            switch (this.mrpType) {
+                case 'ORACLE':
+                    return this.setDataForOracle(agent);
+                case 'DELTEK':
+                    return this.setDataForDeltek(agent);
+                case 'SAP':
+                    return this.setDataForSAP(agent);
+                default:
+                    break;
             }
         });
 
