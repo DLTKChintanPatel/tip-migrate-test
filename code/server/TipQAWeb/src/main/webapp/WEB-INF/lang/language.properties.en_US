@@ -9717,3 +9717,7 @@ NC_REQUIRED_FOR_ASSET_REPAIR = A Nonconformance is required. Please initiate a N
 TRACEABLE_CONFIGURATION_IS_REQUIRED_NONE_EXIST_FOR_WO = A Traceable Configuration record is required but none exist for this Work Order.
 ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_CALIB_END = ( Asset Number: %1%, Description: %2%, Date Calibration Due: %3%)
 ONE_OR_MORE_ASSETS_THAT_YOU_ARE_ATTEMPTING_TO_TRANSACT_ARE_DUE_FOR_PM_END = ( Asset Number: %1%, Description: %2%, PM Type: %3%, Date PM Due: %4%)
+SAP_WEBSERVICE_URL = SAP WebService URL
+SAP_INTERFACE = SAP Interface
+PLANT_CODE = Plant (Factory Code)
+SEPARATE_WITH_SEMICOLON = Separate With Semicolon

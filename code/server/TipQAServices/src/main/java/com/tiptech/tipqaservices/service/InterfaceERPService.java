@@ -1,4 +1,4 @@
-// LINT_TAG C0B5DD01FDFCAA156A7AD5D8E54D8741C6D12D389C0B59B2E91928346F59E96E
+// LINT_TAG D89078D5AFB097BA5AF26D813726D30C26BEA9FB66D4857418D46613F3A1BD72
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,7 +13,9 @@ import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
+import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -70,7 +72,8 @@ public class InterfaceERPService extends BaseBackgroundService {
     @Autowired
     private InterfacePurgeRecordService interfacePurgeRecordService;
 
-
+    @Autowired
+    private InterfaceService interfaceService;
 
     final static Logger logger = LogManager.getLogger(InterfaceERPService.class);
 
@@ -143,25 +146,58 @@ public class InterfaceERPService extends BaseBackgroundService {
         int reConnectTry = 0;
         boolean canOpen = false;
         while (reConnectTry < 3) {
-            SessionFactory sessionFactory = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            if(sessionFactory == null) {
+            if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
+                canOpen = checkRestConnection(agentInfo);
+            } else {
+                canOpen = checkDbConnection(agentInfo);
+            }
+            if(canOpen){
                 break;
             }
-            canOpen = canConnectionOpen(sessionFactory, agentInfo);
-            if (canOpen) {
-                break;
-            }
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Can not Connect to host database. Trying To Reconnect");
             Thread.sleep(5000);
             reConnectTry++;
         }
 
         if (!canOpen) {
             agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Can not Connect to host database. Tried 3 times");
+                    "Can not Connect to host. Tried 3 times");
         }
 
+        return canOpen;
+    }
+
+    private boolean checkRestConnection(AgentInfoDTO agentInfo) throws Exception {
+        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+        if(interfaceProfile == null) {
+            return false;
+        }
+        RestConnectionRequestDTO restConnectionRequestDTO = new RestConnectionRequestDTO();
+        restConnectionRequestDTO.setUsername(interfaceProfile.getSchemaName());
+        restConnectionRequestDTO.setPassword(interfaceProfile.getSchemaPassword());
+        restConnectionRequestDTO.setWebServiceUrl(interfaceProfile.getDbConnUrl());
+        if(agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue())) {
+            restConnectionRequestDTO.setTestUrl("TIP/TIPQADATA_SRV_01/etmaraSet?$filter=materialNo eq '78'&$expand=etmarc&"); //todo ASk question about test URL
+        }
+        BaseDTO response = interfaceService.testRestConnection(restConnectionRequestDTO);
+        if(!"Connection Success!".equals(response.getMessage())) {
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    "Can not connect to host :" + response.getMessage()+"\n Trying To Reconnect ");
+            return false;
+        }
+        return true;
+    }
+
+    private boolean checkDbConnection(AgentInfoDTO agentInfo) throws Exception {
+        SessionFactory sessionFactory = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+        if(sessionFactory == null) {
+            return false;
+        }
+        boolean canOpen = canConnectionOpen(sessionFactory, agentInfo);
+        if (canOpen) {
+            return true;
+        }
+        agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                "Can not Connect to host database. Trying To Reconnect");
         return canOpen;
     }
 

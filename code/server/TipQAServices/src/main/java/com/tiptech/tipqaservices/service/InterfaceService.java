@@ -1,4 +1,4 @@
-// LINT_TAG F49DED55429BAC823F9582810B62D2E6704AF29C95AE3400047D80C72F648241
+// LINT_TAG C97E0864F53F7323902E0F063AFFF5F9964129084EB4A1FCA160C0C927A3B36A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,6 +107,7 @@ import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.MrpTypesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MrpVersionsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RefreshSendAndCompleteResponseAndBUDTO;
+import com.tiptech.tipqadatamodel.dto.RestConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SoapConnectionRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -153,6 +154,8 @@ import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.util.Strings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 /**
@@ -295,7 +298,27 @@ public class InterfaceService {
         }
         return response;
     }
-    
+
+    public BaseDTO testRestConnection(RestConnectionRequestDTO request) {
+        BaseDTO response = new BaseDTO();
+        InterfaceRestService restService = new InterfaceRestService();
+        restService.addBasicAuthentication(request.getUsername(), request.getPassword());
+        restService.setHttpServer(request.getWebServiceUrl());
+        try {
+            ResponseEntity<String> restResponse = restService.get(request.getTestUrl());
+            HttpStatus statusCode = restResponse.getStatusCode();
+            if(statusCode == HttpStatus.OK) {
+                response.setMessage("Connection Success!");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+            } else {
+                response.setMessage(statusCode.getReasonPhrase());
+            }
+        } catch (Exception e) {
+            response.setMessage(e.toString());
+        }
+        return response;
+    }
+
     public AgentInfoListResponseDTO getAgentInfo(long pk) throws SQLException, IOException {
         AgentInfoListResponseDTO response = new AgentInfoListResponseDTO();
         AgentInfoDTO agentStatus = interfaceDAO.getAgentsInfoByStatusPk(pk);
