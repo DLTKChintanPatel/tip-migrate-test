@@ -1,4 +1,4 @@
-// LINT_TAG A4B9588D337C442249F27730C9AFF0A8CCA31DEB3B3BBEE7C1FF288045771143
+// LINT_TAG EF2B27A8258FB1DC3B9B7FA779721C1F2A30A23A43662D45F06E3F7C6B457BA
 'use strict';
 import $log from 'hlog';
 
@@ -8,14 +8,14 @@ class AuditListService {
     }
 
     // TODO remove this call
-    getAuditListData() {
-        let userData = this.dataService.getUser().getUserData();
-        let request = {
-            "suppliers":    userData.suppliers,
-            "businessUnit": userData.businessUnit
-        };
-        return this.dataService.getAuditList(request).then(result => result.data);
-    }
+    // getAuditListData() {
+    //     let userData = this.dataService.getUser().getUserData();
+    //     let request = {
+    //         "suppliers":    userData.suppliers,
+    //         "businessUnit": userData.businessUnit
+    //     };
+    //     return this.dataService.getAuditList(request).then(result => result.data);
+    // }
 
     getAuditListGridColumns(lang, $scope, $compile) {
         let columns = [
