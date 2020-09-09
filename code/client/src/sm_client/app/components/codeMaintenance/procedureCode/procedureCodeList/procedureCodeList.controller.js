@@ -1,4 +1,4 @@
-// LINT_TAG 9C817A883AA779498CFE55EEC279FCB2FA44DD49F8939E5718062008190C231A
+// LINT_TAG CB0187ADFF6A7A21CE13995BEEA279B96C5EFCF6994DC3B3BC7AA4801005FE7A
 'use strict';
 import $log from 'hlog';
 import ProcedureCodeController from '../procedureCode.controller';
@@ -49,8 +49,10 @@ class ProcedureCodeListController extends ProcedureCodeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {

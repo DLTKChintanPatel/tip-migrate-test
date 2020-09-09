@@ -1,4 +1,4 @@
-// LINT_TAG 49F428490877FDFFA9642E3F20C162D01CB14066B5A5C8C610D79E0EADC6A41C
+// LINT_TAG F0C0386118CEA6B6BA11B7BCB48C033D79D9331C0F0A40996558463C1C5D004E
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -30,7 +30,7 @@ class AmPartGroupQueryController extends PartGroupToCommonRelationController {
                 angular.element('#warningMessage').modal('show');
             } else {
                 this.domain.clearPartGroupToCommCritDomain();
-                this.domain.setPartGroupListForUI(data.partGroupList);
+                this.domain.amPartGroupListGridData = data.partGroupList;
                 // this.domain.setPartGroupList({});
                 this.$state.go('app.ampartgrouptocommonrelation.ampartgrouplist');
             }

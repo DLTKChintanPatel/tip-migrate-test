@@ -1,4 +1,4 @@
-// LINT_TAG 3EFDE32D7839FD9B1A0B0336365F9FC5A47C057734F5F1BBA5342A6CFB46C42D
+// LINT_TAG 64619C4C6C4FBA9A0C75B911DC88EACDED211ABBA10D4FF79F6B5AEE733E0820
 'use strict';
 import $log from 'hlog';
 
@@ -18,37 +18,31 @@ class PartGroupToCommonRelationDomain {
         $log.info( 'amPartGroupToCommonRelationDomain', AP.get( this ) );
     }
 
-    setPartGroupList(data){
+    setPartGroupList(data) {
         this.partGroupList = data;
     }
 
-    getPartGroupList(){
-        return this.partGroupList
+    getPartGroupList() {
+        return this.partGroupList;
     }
 
-    getCurrentPartGroupData(){
-        return this.currentPartGroupData 
+    getCurrentPartGroupData() {
+        return this.currentPartGroupData;
     }
 
-    setCurrentPartGroupData(data){
-        this.currentRecordIndex = this.partGroupListForUI.findIndex(audit => audit.partGroup === data.partGroup);
-        this.currentPartGroupData = data
+    setCurrentPartGroupData(data) {
+        if (data) {
+            this.currentRecordIndex = this.partGroupList.findIndex(audit => audit.partGroup === data.partGroup);
+        }
+        this.currentPartGroupData = data;
     }
 
-    getPartGroupListForUI(){
-        return this.partGroupListForUI
-    }
-
-    setPartGroupListForUI(data){
-        this.partGroupListForUI = data
-    }
-
-    clearPartGroupToCommCritDomain(){
-        this.partGroupList = []
-        this.currentPartGroupData ={};
-        this.currentPartGroupRecordIndex = 0
-        this.partGroupListForUI =[]
-        this.partGroupGridState = {}
+    clearPartGroupToCommCritDomain() {
+        this.partGroupList = [];
+        this.currentPartGroupData = {};
+        this.currentPartGroupRecordIndex = 0;
+        this.amPartGroupListGridData = [];
+        this.partGroupGridState = {};
     }
 
     static factory () {
